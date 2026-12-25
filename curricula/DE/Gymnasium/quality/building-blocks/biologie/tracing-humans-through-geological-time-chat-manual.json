@@ -1,0 +1,1101 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "78e40a01-ac1f-56a1-ad41-5bbe6635201b",
+ "label": "tracing-humans-through-geological-time",
+ "title": "Die Spur des Menschen in der Erdgeschichte",
+ "taskId": "0a491b01-c8ab-5481-b7e6-9eafd1b65001",
+ "contentSha256": "sha256:25c5759f033b2bebe4b145d326ee039ce09484c87332bd02f279b680a8f760b2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb8aea64b974a16cfe84a6bac350d04c55bf73b68c86f13e987265c9a52a2f24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 10,
+  "sequence": [
+   "how-new-cells-receive-their-genetic-material",
+   "how-gametes-generate-diversity",
+   "inheritance-in-family-pedigrees",
+   "what-a-karyogram-can-reveal",
+   "where-genetic-changes-occur",
+   "comparing-genetic-and-environmental-effects",
+   "how-inherited-traits-become-more-common",
+   "similar-animals-different-species",
+   "tracing-humans-through-geological-time",
+   "what-people-learn-from-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-10/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:3f95e41e261bc544760cda66ba7192ede51a4f14353d3814a595963164753d19",
+   "sha256": "sha256:54b2d0b9460c0aacc3876dbed6bf5706a3cf0d5e157caebf840d8efc4f8e02c4",
+   "bytes": 427779,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 92,
+   "firstGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 91
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+     "completed": true,
+     "turn": 94,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+     "completed": true,
+     "turn": 98,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "430b2b73-641a-5122-bb6d-162b0d1eaf2d",
+     "completed": true,
+     "turn": 100,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 96,
+   "conversation": 17,
+   "stoppedAtGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 97,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0a491b01-c8ab-5481-b7e6-9eafd1b65001",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0c98af221da0a9ff45d37fdf35bc90afb2ef4b15c38f78cb2fd7231339e99170",
+    "rubricRevision": "sha256:422e0a2fcd97f33480abdee5173469259a8e6e51fe75a2c99e5a1524ec92285d",
+    "fingerprint": "sha256:cd32bc1376bb44f2088f1e96d07a44d4839ee0bbcd182aed6727bf20ff3bf3dd",
+    "passedAt": "2026-12-25T09:54:50.646255Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 101,
+   "taskCoverage": 1,
+   "handedInTurn": 102,
+   "evaluatedInTurn": 102,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 102,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 102,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0c98af221da0a9ff45d37fdf35bc90afb2ef4b15c38f78cb2fd7231339e99170",
+    "rubricRevision": "sha256:422e0a2fcd97f33480abdee5173469259a8e6e51fe75a2c99e5a1524ec92285d",
+    "fingerprint": "sha256:cd32bc1376bb44f2088f1e96d07a44d4839ee0bbcd182aed6727bf20ff3bf3dd",
+    "passedAt": "2026-12-25T09:54:50.646255Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+   "toTitle": "Heutige Wirkungen kultureller Evolution analysieren",
+   "to": {
+    "block": "what-people-learn-from-each-other",
+    "unitId": "c7376732-76a6-5868-b4d8-c65afb47ea14"
+   },
+   "turn": 103,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 91,
+   "goalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 95,
+   "goalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 99,
+   "goalId": "430b2b73-641a-5122-bb6d-162b0d1eaf2d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 101,
+   "goalId": "0a491b01-c8ab-5481-b7e6-9eafd1b65001",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 103,
+   "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:52:27.967Z",
+   "endedAt": "2026-12-25T09:53:09.138Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:53:09.768Z",
+   "endedAt": "2026-12-25T09:55:14.486Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "632b6042-0c0e-5bb6-a879-f03ad4be6eee": "Modernen Menschen erdgeschichtlich einordnen",
+  "5c7f0085-7ca8-5a67-bc87-57319acec749": "Homo sapiens systematisch einordnen",
+  "430b2b73-641a-5122-bb6d-162b0d1eaf2d": "Biologische Evolution des Menschen aus Fossilien rekonstruieren",
+  "0a491b01-c8ab-5481-b7e6-9eafd1b65001": "Der letzte Filmabschnitt",
+  "80235254-ca58-5ba0-9319-b842350d6eb2": "Heutige Wirkungen kultureller Evolution analysieren",
+  "7d2da9ab-aed0-562b-a99a-840825fca009": "Menschliches Verhalten aus Abstammung erklären"
+ },
+ "cost": {
+  "coachUsd": 0.878,
+  "learnerUsd": 0.2207,
+  "totalUsd": 1.0987
+ },
+ "startedAt": "2026-12-25T09:52:27.967Z",
+ "finishedAt": "2026-12-25T09:55:14.486Z",
+ "transcript": [
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modernen Menschen erdgeschichtlich einordnen\n\nIn einem Steinbruch kommen Knochen eines riesigen Langhalsdinosauriers zum Vorschein. Könnten Menschen ihn noch lebend gesehen haben?\n\nReste und Spuren von Lebewesen aus früheren Zeiten heißen **Fossilien**. Kennst du ihr Alter, kannst du sie auf einem Zeitstrahl ordnen. Du zählst die Jahre von heute aus zurück. Das Ereignis mit der größten Zahl ist das älteste. Das kleine a steht für ein Jahr.\n\n- Vor etwa 3 500 000 000 a gab es winzige Lebewesen aus einer einzigen Zelle.\n- Vor etwa 500 000 000 a schwammen im Meer schon frühe Fische.\n- Vor etwa 66 000 000 a starben alle Dinosaurier außer den Vögeln aus.\n- Etwa 300 000 a alt sind die ältesten Knochen unserer Art, des modernen Menschen (*Homo sapiens*) aus Afrika. Sie belegen, dass es unsere Art damals schon gab. Wann genau sie entstand, verraten sie nicht.\n\nZwischen dem Aussterben der letzten Langhalsdinosaurier und diesen Menschen liegen 66 000 000 a − 300 000 a = 65 700 000 a. Kein Mensch hat also einen lebenden Langhalsdinosaurier gesehen.\n\nGleichmäßig verteilte Zeilen in einer Liste können täuschen. Seit den frühen Lebensspuren verging etwa siebenmal so viel Zeit wie seit den frühen Fischfunden. Viel kürzer ist die Zeit seit den ältesten Knochen unserer Art.\n\n**Deine Aufgabe: Ein Streifen Papier für die Geschichte des Lebens**\n\nAuf einem Papierstreifen liegt die Gegenwart ganz rechts. Für je 1 000 000 a gehst du 1 mm nach links. Verwende diese gerundeten Angaben:\n\n| Ereignis | Zeit vor heute |\n| --- | --- |\n| Ein früher Vogel lebt im heutigen Bayern. | 150 000 000 a |\n| Ein Mensch unserer Art lebt im heutigen China. | 40 000 a |\n| Pflanzen wachsen bereits an Land. | 440 000 000 a |\n\n1. Skizziere die Geschichte auf dem Streifen in Worten oder als Tabelle. Wo liegen die drei Marken?\n2. Zeige mit dem ungefähren Alter der ältesten Knochen unserer Art aus der Lektion, wie viel Platz ihre ganze bekannte Geschichte auf dem Streifen einnimmt.\n3. Ein Stift zieht Striche von 1 mm Breite. Wie kannst du den Fund aus China und den Beginn der bekannten Geschichte unserer Art deutlich getrennt zeigen, ohne die Zeitabstände auf dem Streifen zu verfälschen?\n\nSchreib mir gern deine Überlegungen. Wenn du eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Modernen Menschen erdgeschichtlich einordnen\n\nSchön, dass du weiterlernst! Du hast schon 29 von 36 Zielen in Klasse 10 geschafft.\n\n**Einstieg:** In einem Steinbruch findet man die Knochen eines riesigen Langhalsdinosauriers. Könnten Menschen ihn noch lebend gesehen haben? Was vermutest du?\n\nWenn du magst, schreib mir deine erste Idee. Du kannst auch sagen, dass ich dir direkt erkläre, wie man solche Zeiträume auf einem Zeitstrahl ordnet."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Menschen den Dinosaurier nicht mehr lebend gesehen haben. Die Dinosaurier sind, glaube ich, vor ungefähr 66 Millionen Jahren ausgestorben, und den modernen Menschen gibt es erst seit ein paar hunderttausend Jahren.",
+   "coach": [
+    "Genau, das stimmt. Du hast die zwei wichtigen Zahlen schon genannt. Die Dinosaurier außer den Vögeln sind vor etwa 66 000 000 a ausgestorben. Die ältesten bekannten Knochen unserer Art, *Homo sapiens*, sind etwa 300 000 a alt. Dazwischen liegen rund 65 700 000 a. Kein Mensch hat also einen lebenden Langhalsdinosaurier gesehen.\n\nJetzt kommt die Anwendung. Dabei geht es darum, wie wenig Zeit auf der Zeitachse auf uns Menschen entfällt.\n\n**Aufgabe: Ein Streifen Papier für die Geschichte des Lebens**\n\nAuf einem Papierstreifen liegt die Gegenwart ganz rechts. Für je 1 000 000 a gehst du 1 mm nach links. Verwende diese gerundeten Angaben:\n\n| Ereignis | Zeit vor heute |\n| --- | --- |\n| Ein früher Vogel lebt im heutigen Bayern. | 150 000 000 a |\n| Ein Mensch unserer Art lebt im heutigen China. | 40 000 a |\n| Pflanzen wachsen bereits an Land. | 440 000 000 a |\n\n1. Skizziere die Geschichte auf dem Streifen in Worten oder als Tabelle. Wo liegen die drei Marken?\n2. Zeige mit dem ungefähren Alter der ältesten Knochen unserer Art (aus der Lektion), wie viel Platz ihre ganze bekannte Geschichte auf dem Streifen einnimmt.\n3. Ein Stift zieht Striche von 1 mm Breite. Wie kannst du den Fund aus China und den Beginn der bekannten Geschichte unserer Art deutlich getrennt zeigen, ohne die Zeitabstände auf dem Streifen zu verfälschen?\n\nNimm dir Zeit und schreib mir deine Lösung. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die drei Marken** (1 mm pro 1 000 000 a, Gegenwart ganz rechts = 0 mm)\n\n- Früher Vogel: 150 000 000 a ÷ 1 000 000 a = 150, also 150 mm links vom rechten Ende (15 cm).\n- Mensch in China: 40 000 a ÷ 1 000 000 a = 0,04, also 0,04 mm links vom rechten Ende.\n- Pflanzen an Land: 440 000 000 a ÷ 1 000 000 a = 440, also 440 mm links vom rechten Ende (44 cm).\n\nDer Streifen muss also mindestens 44 cm lang sein. Reihenfolge von links nach rechts: Pflanzen an Land (440 mm), früher Vogel (150 mm), Mensch in China (0,04 mm), Gegenwart (0 mm).\n\n**2. Älteste Knochen unserer Art**\n\n300 000 a ÷ 1 000 000 a = 0,3 mm. Die ganze bekannte Geschichte von *Homo sapiens* nimmt also nur 0,3 mm am rechten Ende ein. Das ist weniger als die Breite eines Stiftstrichs (1 mm). Zur Probe: 0,3 mm von 440 mm sind weniger als 0,07 %, also winzig.\n\n**3. Getrennt zeigen**\n\nDer Fund aus China liegt bei 0,04 mm, der Beginn bei 0,3 mm. Der Abstand ist 0,3 mm − 0,04 mm = 0,26 mm. Das kann ein 1-mm-Strich nicht auflösen, die Striche würden ineinander verschwimmen.\n\nOhne die Abstände zu verfälschen, kann ich so vorgehen: Ich lasse den Streifen maßstabsgetreu und zeichne neben das rechte Ende einen Ausschnitt als Lupe (Vergrößerung). Ich markiere am Streifen den Bereich 0 bis 0,3 mm mit einer Klammer und zeichne daneben einen zweiten Streifen mit einem größeren Maßstab, zum Beispiel 1 mm für 10 000 a. Dann liegt China bei 40 000 a ÷ 10 000 a = 4 mm und der Beginn bei 300 000 a ÷ 10 000 a = 30 mm. Der Abstand ist 26 mm und deutlich zu sehen. Wichtig ist, den neuen Maßstab dazuzuschreiben, damit man die beiden Streifen nicht verwechselt.",
+   "coach": [
+    "Sehr gut gelöst. Das Lernziel „Modernen Menschen erdgeschichtlich einordnen“ ist aus meiner Sicht gemeistert und gespeichert.\n\n- **Marken:** Du hast richtig umgerechnet: 440 mm für die Pflanzen, 150 mm für den frühen Vogel und 0,04 mm für den Menschen in China. Auch die Reihenfolge stimmt.\n- **Platz unserer Art:** 300 000 a entsprechen 0,3 mm. Das ist weniger als ein Stiftstrich breit. Dein Vergleich mit den 440 mm zeigt, wie jung unsere Art erdgeschichtlich ist.\n- **Trennen ohne Verfälschen:** Der Abstand von 0,26 mm lässt sich mit einem Stiftstrich nicht auflösen. Deine Lupe mit zweitem Streifen löst das gut. Du hast dort 1 mm für 10 000 a gewählt, den Maßstab dazugeschrieben und innerhalb des Streifens gleiche Verhältnisse behalten (4 mm und 30 mm).\n\nAls Nächstes schlage ich **„Homo sapiens systematisch einordnen“** vor. Dabei ordnest du den modernen Menschen mit anatomischen und molekularbiologischen Merkmalen in das natürliche System ein. Passt das für dich, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Homo sapiens systematisch einordnen\n\nEin Schimpanse greift nach einem Zweig. An seinen Fingern siehst du flache Nägel. Auch ein Gorilla hat solche Nägel, genau wie wir. **Mit wem von beiden sind wir näher verwandt?** Und woran könnte man das erkennen?\n\nSchreib mir gern deine erste Vermutung. Wenn du möchtest, erkläre ich dir auch direkt, wie man Lebewesen im natürlichen System einordnet und was DNA-Vergleiche verraten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "80235254-ca58-5ba0-9319-b842350d6eb2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die gute Mitarbeit heute! „Modernen Menschen erdgeschichtlich einordnen“ ist gespeichert. Wenn du weitermachst, steigst du bei „Homo sapiens systematisch einordnen“ ein. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Homo sapiens systematisch einordnen\n\nSchön, dass du weitermachst! Ein Schimpanse greift nach einem Zweig. Seine Finger haben flache Nägel, bei Gorillas und bei uns ist das genauso. Mit wem von beiden sind wir näher verwandt?\n\nIm natürlichen System ordnet man Lebewesen nach gemeinsamer Abstammung. Die Gruppen liegen dabei ineinander. Wir gehören zu den Säugetieren und innerhalb davon zu den Primaten, wie Schimpansen und Gorillas auch. Um die Verwandtschaft genauer zu klären, vergleicht man die DNA. Dabei sucht man nach zusätzlichen DNA-Stücken an vergleichbaren Stellen.\n\nHier ist eine Aufgabe für dich, **„Was verrät die Nase?“**:\n\nKapuzineraffen, Makaken und Menschen sind Primaten.\n- Bei Kapuzineraffen liegen die Nasenlöcher weit auseinander und weisen eher zur Seite.\n- Bei Makaken und Menschen liegen sie eng beieinander und weisen nach unten.\n- Makaken zählen zu den Schmalnasenaffen, Kapuzineraffen zu den Breitnasenaffen.\n\nIn einem vereinfachten DNA-Beispiel kam jedes zusätzliche Stück einmal hinzu und blieb bei allen Nachkommen erhalten. Stück P kommt bei allen dreien vor. Die Stücke Q und T kommen nur bei Makaken und Menschen vor.\n\n1. Zu welcher der beiden Gruppen gehört der Mensch? Begründe mit der Nase und mit der DNA.\n2. Welches Stück hilft dir bei der Entscheidung am wenigsten, und warum?\n3. Makaken sind keine Menschenaffen. Deshalb streicht jemand auch beim Menschen den Eintrag „Menschenaffe“. Ist das nötig? Erkläre, welche der beiden Gruppen die kleinere ist.\n\nVersuch es zuerst in eigenen Worten. Wenn etwas unklar ist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "80235254-ca58-5ba0-9319-b842350d6eb2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+      "expectedStateVersion": 72
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Antworten:\n\n1. Der Mensch gehört zu den Schmalnasenaffen. Bei der Nase liegen die Nasenlöcher bei Menschen und Makaken eng beieinander und zeigen nach unten, bei Kapuzineraffen weit auseinander und zur Seite. Bei der DNA kommen die Stücke Q und T nur bei Makaken und Menschen vor. Weil jedes Stück nur einmal hinzukam und bei allen Nachkommen blieb, haben Makaken und Menschen einen gemeinsamen Vorfahren, den die Kapuzineraffen nicht haben.\n\n2. Stück P hilft am wenigsten. Es kommt bei allen dreien vor, also kann man damit nicht unterscheiden, wer enger verwandt ist. Es zeigt nur, dass alle drei Primaten sind.\n\n3. Nein, das ist nicht nötig. Die Menschenaffen (Schimpanse, Gorilla) liegen als kleinere Gruppe innerhalb der Schmalnasenaffen. Dass Makaken keine Menschenaffen sind, sagt nichts darüber, ob der Mensch dazugehört. Er könnte trotzdem in der kleineren Gruppe liegen, wenn er mit Schimpanse und Gorilla einen näheren gemeinsamen Vorfahren hat als mit den Makaken. Für diese Entscheidung bräuchte man DNA-Stücke, die nur bei Menschen und Menschenaffen vorkommen, nicht den Vergleich mit Makaken.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt, und zwar in allen drei Teilen.\n\n1. **Einordnung:** Du ordnest den Menschen richtig den Schmalnasenaffen zu. Die Nase belegst du mit Lage und Richtung der Nasenlöcher. Bei der DNA deutest du Q und T richtig: Sie wurden einmal erworben und blieben erhalten. Makaken und Menschen haben deshalb einen gemeinsamen Vorfahren, den die Kapuzineraffen nicht haben.\n2. **Stück P:** Es kommt bei allen dreien vor und trennt deshalb nicht zwischen den Arten. Das hast du sauber begründet.\n3. **Menschenaffen:** Auch hier liegst du richtig. Die Menschenaffen sind die kleinere Gruppe innerhalb der Schmalnasenaffen. Dass Makaken keine Menschenaffen sind, sagt nichts über den Menschen. Entscheidend wären Stücke, die nur Menschen und Menschenaffen teilen.\n\nDu hast Anatomie und DNA selbstständig zusammengebracht und die Gruppen sinnvoll ineinander eingeordnet. Nach meiner Einschätzung hast du das Lernziel **„Homo sapiens systematisch einordnen“** gemeistert, und das ist gespeichert.\n\nAls Nächstes wäre **„Biologische Evolution des Menschen aus Fossilien rekonstruieren“** an der Reihe. Passt das für dich, oder möchtest du vorher noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+      "expectedStateVersion": 72
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "430b2b73-641a-5122-bb6d-162b0d1eaf2d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biologische Evolution des Menschen aus Fossilien rekonstruieren\n\nDas Skelett „Lucy“ hat lange Arme und ein kurzes, breites Becken. Konnte sie trotzdem aufrecht gehen? Ihr Becken konnte den Rumpf aufrecht tragen, und ihre Oberschenkelknochen verliefen schräg nach innen. So kam beim Gehen das Knie des Standbeins unter den Körper. Das spricht für den Gang auf zwei Beinen. Klettern war wohl trotzdem möglich.\n\nLucy (*Australopithecus afarensis*) lebte vor etwa 3,2 Millionen Jahren. Der Junge vom Turkana-See (*Homo erectus*) lebte vor etwa 1,6 Millionen Jahren, und seine Beine waren schon so lang wie bei heutigen Menschen. Daraus lässt sich eine Hypothese ableiten: Der aufrechte Gang könnte älter sein als die langen Beine. Zwei Skelette allein zeigen aber nicht, wie sich erbliche Merkmale über Generationen verändert haben. Das Alter sagt nur, wer früher lebte. Ein älterer Fund muss kein Vorfahr sein, er kann auch zu einem Seitenzweig gehören.\n\nJetzt bist du dran mit der Aufgabe **„Schritte in feuchter Asche“**:\n\nIn Laetoli in Tansania blieben etwa 3 600 000 Jahre alte Fußspuren in Vulkanasche erhalten.\n- Sie stammen von Menschenverwandten, die auf zwei Beinen gingen.\n- Die große Zehe zeigt wie bei uns nach vorn.\n- Der Abdruck zeigt, wie die Ferse aufsetzte und sich der Fuß über die Zehen abstieß.\n\nDas etwa 4 400 000 Jahre alte Skelett „Ardi“ aus Äthiopien hat eine seitlich abstehende große Zehe, mit der sich Äste greifen ließen. Teile des Beckens sprechen dafür, dass Ardi auch auf zwei Beinen gehen konnte.\n\n1. Ordne die beiden Funde zeitlich und formuliere eine begründete Vermutung, wie sich der Fuß bei frühen Verwandten des Menschen verändert haben könnte.\n2. Was belegt die Spur über das Gehen direkter als das Skelett?\n3. Belegen die Abdrücke auch, dass die Urheber der Spuren niemals auf Bäume kletterten? Begründe.\n\nSchreib gern in eigenen Worten. Wenn etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "430b2b73-641a-5122-bb6d-162b0d1eaf2d",
+      "expectedStateVersion": 73
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "430b2b73-641a-5122-bb6d-162b0d1eaf2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "80235254-ca58-5ba0-9319-b842350d6eb2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "430b2b73-641a-5122-bb6d-162b0d1eaf2d",
+      "expectedStateVersion": 74
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "430b2b73-641a-5122-bb6d-162b0d1eaf2d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Antworten:\n\n1. Zeitlich ist Ardi mit etwa 4,4 Millionen Jahren älter als die Spuren von Laetoli mit etwa 3,6 Millionen Jahren. Meine Vermutung: Bei frühen Verwandten des Menschen war die große Zehe zuerst seitlich abstehend und zum Greifen geeignet (Ardi). Später rückte sie nach vorn und der Fuß wurde zum Gehen geeigneter (Laetoli). Das ist aber nur eine Vermutung, weil Ardi nicht unbedingt ein direkter Vorfahr der Laetoli-Urheber sein muss. Sie könnte auch zu einem Seitenzweig gehören.\n\n2. Die Spur zeigt das Gehen selbst, also wie der Fuß tatsächlich aufgesetzt und abgestoßen wurde: Ferse setzt auf, Abstoß über die Zehen. Beim Skelett sieht man nur, was der Körper wahrscheinlich konnte, zum Beispiel am Becken. Die Spur belegt, dass das Gehen auf zwei Beinen wirklich stattfand.\n\n3. Nein, das belegen die Abdrücke nicht. Sie zeigen nur, dass die Urheber an diesem Tag auf zwei Beinen am Boden gingen. Ob sie auch kletterten, sagt eine Fußspur nicht aus, denn Klettern hinterlässt in der Asche keine Abdrücke. Auch bei Lucy sprechen die langen Arme dafür, dass Klettern wohl trotzdem möglich war. Eine nach vorn zeigende große Zehe spricht aber eher für weniger Greifen mit dem Fuß.",
+   "coach": [
+    "Das ist alles richtig, und du hast die Aufgabe selbstständig gelöst.\n\n1. **Zeitliche Ordnung und Vermutung:** Ardi (ca. 4,4 Mio. Jahre) ist älter als die Spuren von Laetoli (ca. 3,6 Mio. Jahre). Aus der Zehenstellung leitest du eine mögliche Veränderung ab: von der seitlich abstehenden Greifzehe zur nach vorn gerichteten Zehe. Besonders gut finde ich, dass du die Grenze der Aussage selbst genannt hast. Ardi muss kein direkter Vorfahr sein, sie könnte auch zu einem Seitenzweig gehören.\n2. **Spur und Skelett:** Du unterscheidest sauber zwischen dem, was der Körper wahrscheinlich konnte (Becken), und dem, was tatsächlich stattfand (Fersenaufsatz und Abstoß in der Spur).\n3. **Klettern:** Eine Fußspur zeigt nur, dass die Urheber an diesem Tag am Boden auf zwei Beinen gingen. Gelegentliches Klettern schließt sie nicht aus.\n\nNach meiner Einschätzung hast du das Lernziel **„Biologische Evolution des Menschen aus Fossilien rekonstruieren“** gemeistert, und das ist gespeichert.\n\nAls Nächstes schlägt das System die Prüfung **„Der letzte Filmabschnitt“** vor. Sie ordnet den Menschen in die Geschichte des Lebens und in den Stammbaum der Primaten ein und prüft, welche Schlüsse Schädelfunde zulassen. Alternativ kannst du auch bei einem der beiden anderen Themen weitermachen: „Heutige Wirkungen kultureller Evolution analysieren“ oder „Menschliches Verhalten aus Abstammung erklären“.\n\nPasst es für dich, mit der Prüfung weiterzumachen, oder möchtest du lieber noch bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "430b2b73-641a-5122-bb6d-162b0d1eaf2d",
+      "expectedStateVersion": 74
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "430b2b73-641a-5122-bb6d-162b0d1eaf2d",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0a491b01-c8ab-5481-b7e6-9eafd1b65001"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der letzte Filmabschnitt\n\nDas ist eine Prüfung wie eine schriftliche Arbeit. Du bearbeitest alles allein und gibst am Ende einmal ab. Bis dahin kann ich keine Teile prüfen und keine Hinweise geben. Erreichbar sind maximal **12 Punkte**.\n\n---\n\nEin Film erzählt die Geschichte des Lebens. Die Zeit im Film läuft immer gleich schnell. Die Schnittkarten zeigen mit gerundeten Beispieldaten, wie alt die Funde sind. Die beiden Schädel sind erfunden und an Funde von *Homo sapiens* angelehnt. Der Gehirnschädel ist der Teil des Schädels, der das Gehirn umgibt.\n\n| Fund | Alter |\n| --- | --- |\n| Schädel mit flachem Gesicht und rundlichem Gehirnschädel | 28 000 a |\n| Spuren winziger Lebewesen im Gestein | 3 450 000 000 a |\n| Schädel mit flachem Gesicht und länglichem Gehirnschädel | 315 000 a |\n| Wurzelspuren aus einem frühen Wald | 385 000 000 a |\n\n**A · Der Filmschnitt**\n\nSkizziere mit allen Karten den Verlauf bis heute in Worten. Zeige am Verhältnis der Zeitspannen, wie nah der ältere Nachweis unserer Art an der Gegenwart liegt. Prüfe dazu, ob seit den ältesten Lebensspuren der Tabelle mehr als tausendmal so viel Zeit vergangen ist wie seit dem älteren Menschenfund. Gib auch die Dauer des Abschnitts zwischen den Schädeln an.\n\nFür eine Rückblende vergleicht das Filmteam heutige Primaten. Paviane haben einen sichtbaren Schwanz. Gibbons, Orang-Utans und Menschen haben keinen. Gibbons gehören zu den kleinen Menschenaffen, Orang-Utans zu den großen Menschenaffen. Denke an einen Stammbaum, in dem nur diese Primaten vorkommen. Jedes zusätzliche Stück DNA in der Tabelle kam im Modell einmal hinzu und blieb bei allen Nachkommen erhalten.\n\n| DNA-Stücke | Bei diesen Primaten vorhanden |\n| --- | --- |\n| Gruppe R | Gibbon, Orang-Utan und Mensch |\n| Gruppe S | Orang-Utan und Mensch |\n\nOrdne den Menschen mit Körperbau und DNA einer der beiden Menschenaffengruppen zu. Zeige dabei, wie weit dich der Schwanzvergleich bringt. Auf welchem Ast dieses Stammbaums kam S hinzu? Beschreibe den Ast in Worten oder zeichne den Stammbaum und kennzeichne den Ast.\n\nHeute sind ein flaches Gesicht und ein rundlicher Gehirnschädel typisch für unsere Art. Welche Reihenfolge für die Entwicklung dieser beiden Merkmale legen die Karten nahe? Begründe mit den Fundmerkmalen. Jetzt stellt sich heraus, dass die beiden Teile des älteren Schädels von verschiedenen Personen aus derselben Zeit stammen könnten. Welche Annahme deiner Begründung wird dadurch unsicher?\n\n**B · Eine weitere Szene**\n\nIn einem erfundenen Beispiel enthält eine ältere Höhlenschicht Kiefer mit kräftigem und mit schwachem Kinn. In der jüngeren Schicht haben alle erhaltenen Kiefer ein kräftiges Kinn. Die Sprecherin sagt: „In der jüngeren Schicht finden wir nur noch die kräftige Form. Damals war die andere Form also überall verschwunden.“ Prüfe beide Sätze. Begründe die Grenze des Schlusses mit einer anderen möglichen Erklärung. Nenne einen Fund, der das behauptete Verschwinden widerlegen würde.\n\n---\n\nSchick mir deine Antworten gern gesammelt. Wenn du einen Stammbaum zeichnest, brauche ich dafür ein gut lesbares Foto. Wenn du nur einen Teil schickst, frage ich nach, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a491b01-c8ab-5481-b7e6-9eafd1b65001",
+      "expectedStateVersion": 75
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a491b01-c8ab-5481-b7e6-9eafd1b65001",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "80235254-ca58-5ba0-9319-b842350d6eb2"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a491b01-c8ab-5481-b7e6-9eafd1b65001",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Der Filmschnitt**\n\nVerlauf in Worten: Zuerst gibt es Spuren winziger Lebewesen (vor 3 450 000 000 a). Viel später folgen die Wurzelspuren eines frühen Waldes (vor 385 000 000 a). Dann kommt der Schädel mit flachem Gesicht und länglichem Gehirnschädel (vor 315 000 a), danach der Schädel mit flachem Gesicht und rundlichem Gehirnschädel (vor 28 000 a). Zuletzt kommt die Gegenwart.\n\nRechnung zum Verhältnis (älterer Menschenfund = 315 000 a):\n3 450 000 000 : 315 000 ≈ 10 952\nProbe: 315 000 · 10 000 = 3 150 000 000. Der Rest von 300 000 000 geteilt durch 315 000 ergibt etwa 952. Das stimmt.\nEs ist also mehr als tausendmal so viel Zeit vergangen. Ja, die Vermutung stimmt sogar etwa elftausendfach. Der ältere Nachweis unserer Art liegt im Film ganz am Ende, bei etwa 0,009 % der Gesamtzeit.\n\nDauer zwischen den Schädeln: 315 000 − 28 000 = 287 000 Jahre.\n\n**Primaten**\n\n- Schwanzvergleich: Der Mensch hat wie Gibbon und Orang-Utan keinen Schwanz. Das trennt ihn von den Pavianen, passt also zu den Menschenaffen. Zwischen kleinen und großen Menschenaffen entscheidet es nicht, weil Gibbon und Orang-Utan beide schwanzlos sind.\n- DNA: Stück S kommt nur bei Orang-Utan und Mensch vor und kam einmal hinzu. Also haben beide einen gemeinsamen Vorfahren, den der Gibbon nicht hat. Der Mensch gehört damit zu den großen Menschenaffen.\n- Ast: S kam auf dem Ast hinzu, der vom gemeinsamen Vorfahren von Gibbon, Orang-Utan und Mensch zum gemeinsamen Vorfahren von Orang-Utan und Mensch führt. Das ist nach dem Abzweig des Gibbons und vor der Trennung von Orang-Utan und Mensch. R kam auf einem Ast davor hinzu. Der Pavian zweigt noch früher ab.\n\n**Reihenfolge der Merkmale**\n\nBeide Schädel haben ein flaches Gesicht. Der ältere hat einen länglichen, der jüngere einen rundlichen Gehirnschädel. Die Karten legen nahe: Zuerst gab es das flache Gesicht (schon vor 315 000 a), der rundliche Gehirnschädel kam später (bis vor 28 000 a).\n\nUnsicher wird dabei die Annahme, dass Gesicht und Gehirnschädel des älteren Schädels zu einer Person gehören. Stammen die Teile von verschiedenen Personen, ist unklar, ob ein flaches Gesicht wirklich zusammen mit einem länglichen Gehirnschädel vorkam. Dann ist auch unklar, ob das flache Gesicht wirklich früher da war. Es bleibt nur die Vermutung, dass beide Schädel zur selben Linie gehören.\n\n**Teil B: Eine weitere Szene**\n\n- Satz 1 ist richtig. Er beschreibt den Fund: In der jüngeren Schicht sind alle erhaltenen Kiefer kräftig.\n- Satz 2 ist nicht gedeckt. Aus „wir finden nur noch die kräftige Form\" folgt nicht, dass die andere Form überall verschwunden war.\n- Andere Erklärung: Die Form mit schwachem Kinn könnte weiter gelebt haben, aber an einem anderen Ort. Oder ihre Kiefer sind nicht erhalten geblieben oder nur nicht gefunden worden, weil es nur wenige Funde gibt.\n- Widerlegender Fund: Ein Kiefer mit schwachem Kinn, der gleich alt oder jünger ist als die jüngere Schicht, auch aus einer anderen Höhle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Der letzte Filmabschnitt“ ist bestanden und gespeichert (Bestehensgrenze: 10 Punkte).\n\n**A1 – Filmschnitt (3/3):** Deine Reihenfolge der Karten stimmt. Du hast das Verhältnis gerechnet (≈ 10 950, also weit mehr als tausendfach) und mit einer Probe abgesichert. Die Dauer zwischen den Schädeln hast du richtig mit 287 000 Jahren angegeben. Die Musterlösung kommt über einen Vergleich zum selben Ergebnis: Schon der Wald ist älter als das Tausendfache von 315 000 Jahren. Beide Wege zählen voll.\n\n**A2 – Primaten (3/3):**\n- Der fehlende Schwanz trennt den Menschen von den Pavianen, aber er unterscheidet nicht zwischen Gibbon und Orang-Utan.\n- S verbindet den Menschen enger mit dem Orang-Utan, also gehört er zu den großen Menschenaffen.\n- Den Ast hast du genau verortet: nach der Abzweigung des Gibbons und vor der Trennung von Orang-Utan und Mensch.\n\n**A3 – Merkmalsreihenfolge (3/3):** Deine Hypothese „flaches Gesicht vor rundlichem Gehirnschädel“ ist gut begründet. Du hast sie als Vermutung formuliert und nicht als sichere Abstammung. Außerdem hast du erkannt, dass bei getrennten Teilen unsicher wird, ob Gesicht und Gehirnschädel zusammengehören. Die Musterlösung ergänzt: Zum flachen Gesicht könnte schon ein rundlicher Gehirnschädel gehört haben.\n\n**B – Höhlenszene (3/3):** Satz 1 gibt den Fund richtig wieder, Satz 2 geht darüber hinaus. Du hast zwei passende alternative Erklärungen genannt, nämlich ein anderer Ort und Funde, die nicht erhalten oder gefunden wurden. Mit dem gleich alten oder jüngeren Kiefer mit schwachem Kinn hast du einen widerlegenden Fund genannt.\n\nIn der Musterlösung steht nichts, was dir fehlte. Wenn du zu einem Teil Fragen oder Diskussionsbedarf hast, gehen wir das gern durch.\n\nAls Nächstes schlägt das System **„Heutige Wirkungen kultureller Evolution analysieren“** vor. Alternativ gibt es **„Menschliches Verhalten aus Abstammung erklären“**. Passt es für dich, mit dem vorgeschlagenen Thema weiterzumachen, oder möchtest du vorher noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0a491b01-c8ab-5481-b7e6-9eafd1b65001"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a491b01-c8ab-5481-b7e6-9eafd1b65001",
+      "expectedStateVersion": 76,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a491b01-c8ab-5481-b7e6-9eafd1b65001",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "80235254-ca58-5ba0-9319-b842350d6eb2"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 19.2
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Heutige Wirkungen kultureller Evolution analysieren\n\nIm Schulgarten liegt Stroh zwischen den Salatpflanzen. Auf dem alten Foto ist dort nur nackte Erde zu sehen. Wie kam der Garten zu seiner neuen Decke?\n\nStell dir vor, ein Gärtner zeigt einer Klasse, wie er Stroh um die Pflanzen verteilt. Die Klasse probiert es aus und zeichnet für die nächste Klasse eine Anleitung. Die neuen Schüler ergänzen eine Zeichnung, wie man einen Schlauch unter das Stroh legt. Hier verbreitet und verändert sich eine Idee, weil Menschen voneinander lernen. Das nennt man **kulturelle Evolution**. Bei der **genetischen Vererbung** geben dagegen Eltern über Ei- und Samenzelle Erbinformation weiter.\n\nÄhnlichkeit in einer Familie verrät allein nicht, wie sie zustande kam. Wie man ein Beet abdeckt, kann eine Tochter vom Vater lernen, oder sie zeigt es ihm nach der Gartenstunde.\n\nJetzt bist du dran mit der Aufgabe **„Ein zweites Leben für die Schultasche“**:\n\nIn einer erfundenen Schulwerkstatt zeigt eine Schülerin anderen, wie sie ausgediente Fahrradschläuche als Griffe an Taschen näht. Ein Mitschüler ergänzt eine Stoffhülle, damit die Griffe weicher sind. Er zeigt den Trick seinem Großvater. Später zeigen die beiden einer anderen Gruppe, wie das geht.\n\nIn der letzten Woche hat die Gruppe 18 Taschen repariert.\n- Bei 13 davon hätten die Besitzer sonst eine neue Tasche gekauft und die alte weggeworfen.\n- Die übrigen wären auch mit kaputtem Griff weiter in Gebrauch geblieben.\n- Für jeden neuen Griff braucht die Gruppe 20 min.\n- Jede Tasche bekommt einen Griff.\n\n1. Beschreibe, wie sich das Verfahren verändert und verbreitet hat. Woran erkennst du besonders gut, dass es erlernt ist?\n2. Wie viel Arbeitszeit hat die Gruppe insgesamt eingesetzt? Erkläre an den Zahlen, was sich dadurch für die Besitzer und die Umwelt ändert.\n3. Eine Überschrift lautet „Jede Reparatur spart eine neue Tasche“. Passt sie?\n\nSchreib gern in eigenen Worten, und frag nach, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+      "expectedStateVersion": 77
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7d2da9ab-aed0-562b-a99a-840825fca009"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+      "expectedStateVersion": 78
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

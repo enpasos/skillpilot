@@ -1,0 +1,830 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "3d579068-c51f-52c0-95c6-5e80e9ff8bee",
+ "label": "life-as-a-caterpillar-and-as-a-butterfly",
+ "title": "Ein Leben als Raupe und als Falter",
+ "taskId": "0a5d5775-30b2-519b-8d52-e032ccf90e42",
+ "contentSha256": "sha256:06838873b49bc7660df96105dad3d78dd3b4496492ab05e5c8c8f2e4ff243995",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 114,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/autopilot/walk-autopilot-transcript-114.json",
+   "finalSha256": "sha256:a3077ac1a8bc760e07505dcecffd23ce5b9282d219f44267bf81c598a8cd44da",
+   "sha256": "sha256:ca56f459e7c059a258a3378c1691414e3dd86bb3711fadb5442db1ecdb2a2de3",
+   "bytes": 395064,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 48,
+   "firstGoalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+   "chosenBy": "backend",
+   "startedInTurn": 47
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+     "completed": true,
+     "turn": 49,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+     "completed": true,
+     "turn": 52,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fcc20f50-8eb3-5d6c-b37f-5be13c7d314e",
+     "completed": true,
+     "turn": 54,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 50,
+   "conversation": 9,
+   "stoppedAtGoalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 51,
+   "newLearningSession": true,
+   "resumedAtGoalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0a5d5775-30b2-519b-8d52-e032ccf90e42",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b8ea0aa0f10d4664d4820413c7e39bfa6b170e09f7ed9c591736d109e7a15643",
+    "rubricRevision": "sha256:d9937f23dc10baa3e7d0101c5db0227d7265d11b5a03d0dfa242810ae6bebb8a",
+    "fingerprint": "sha256:ed1ce052812e48fe8852fb410216bcdea255a9d9f388c99818db34442dcfad65",
+    "passedAt": "2026-12-25T09:32:39.568599Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 55,
+   "taskCoverage": 0.967,
+   "handedInTurn": 56,
+   "evaluatedInTurn": 56,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 56,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 56,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b8ea0aa0f10d4664d4820413c7e39bfa6b170e09f7ed9c591736d109e7a15643",
+    "rubricRevision": "sha256:d9937f23dc10baa3e7d0101c5db0227d7265d11b5a03d0dfa242810ae6bebb8a",
+    "fingerprint": "sha256:ed1ce052812e48fe8852fb410216bcdea255a9d9f388c99818db34442dcfad65",
+    "passedAt": "2026-12-25T09:32:39.568599Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+   "toTitle": "Wahrnehmung und Unterschiede",
+   "to": {
+    "block": "how-bees-find-flowers",
+    "unitId": "de0cd8ac-5660-5c49-abdc-56194eae56ef"
+   },
+   "turn": 56,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 47,
+   "goalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "fcc20f50-8eb3-5d6c-b37f-5be13c7d314e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "0a5d5775-30b2-519b-8d52-e032ccf90e42",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:30:43.630Z",
+   "endedAt": "2026-12-25T09:31:14.493Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:31:15.132Z",
+   "endedAt": "2026-12-25T09:32:45.922Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "64569988-1fbe-5a0b-a685-3a7da99d0229": "Mundwerkzeuge von Insekten als Nahrungsanpassung vergleichen",
+  "47391e58-6937-5a47-bef0-19c6fcd27b4b": "Fortpflanzung von Insekten und Wirbeltieren vergleichen",
+  "fcc20f50-8eb3-5d6c-b37f-5be13c7d314e": "Individualentwicklung von Insekten und Wirbeltieren vergleichen",
+  "0a5d5775-30b2-519b-8d52-e032ccf90e42": "Die Apfelkisten vom Schulhof",
+  "eee09949-587f-51d2-8f51-aa6c40c71bbf": "Wahrnehmung und Unterschiede",
+  "80cf8056-3285-5384-a79e-f23eac6dbb41": "Unter der Wiese und am Baumstamm"
+ },
+ "cost": {
+  "coachUsd": 0.6819,
+  "learnerUsd": 0.2041,
+  "totalUsd": 0.886
+ },
+ "startedAt": "2026-12-25T09:30:43.630Z",
+ "finishedAt": "2026-12-25T09:32:45.922Z",
+ "transcript": [
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung „Unter der Wiese und am Baumstamm\"**\n\n**A · Beine im Einsatz**\n\n*Schnur am Grabbein:*\nBei beiden Modellen setzt die Schnur am festen Teil des Beins an, und zwar ein Stück vom Gelenk entfernt. Das andere Ende hängt am breiten, beweglichen Teil, nahe hinter dem Gelenk. Beim Maulwurf ist der feste Teil der Oberarmknochen, innen am Skelett. Bei der Maulwurfsgrille ist es die feste Wand des Außenskeletts, die Muskeln sitzen innen.\n\nDie Schnur muss seitlich am Drehpunkt vorbeilaufen, weil sie sonst nicht drehen kann. Läuft sie genau durch den Drehpunkt, zieht sie den Teil nur gegen das Gelenk und hat keinen Hebelarm. Läuft sie daneben, entsteht ein Drehmoment, und der breite Teil dreht sich.\n\n*Kletterfuß:*\nUnter der Kappe steckt die gebogene Spitze, also eine Kralle. Ein Haftpolster würde an der glatten Fläche halten, aber der Fuß hält dort nicht. Er hält nur, wenn er am Rand der Kerbe sitzt. Dort hakt sich die Spitze ein. Das passt zur rissigen Rinde, denn deren Risse und Kanten bieten der Kralle viele Haltepunkte.\n\nDas breite Bein der Maulwurfsgrille hilft auf andere Weise. In lockerer Erde schiebt die große Fläche viel Erde zur Seite, und die lockere Erde gibt nach. Ein Haken würde dort nichts nützen. Die Kralle passt also zum festen Halt an Unebenheiten, das breite Bein zum Wegschieben von Material.\n\n*Letzter Test:*\nDas Stück wird genau wieder eingesetzt, die Kerbe ist bündig gefüllt, und der Fuß hält nicht. Das ist eine Kontrolle. Sie zeigt, dass nicht das Herausschneiden oder die Schnittstelle den Halt gebracht hat, sondern wirklich die Kerbe. Alles andere ist gleich geblieben.\n\n*Versorgung des Muskels:*\n\nMaulwurfsgrille (Insekt):\n- Vor dem Stopp: Die Luft gelangt durch die Öffnungen an den Körperseiten in die Tracheen. Diese verzweigen sich fein bis an die Muskelzellen. Der Sauerstoff tritt aus den feinsten Tracheen durch die dünne Wand ins Muskelgewebe über.\n- Nach dem Stopp: Der Weg bleibt gleich, denn die Luftwege sind offen. Der Muskel bekommt weiter Sauerstoff.\n- Nährstoffe: Sie kommen mit der Hämolymphe. Nach dem Stopp kommen keine neuen Nährstoffe aus dem Darm mehr an. Der Muskel hat nur noch seine Vorräte.\n\nMaulwurf (Säugetier):\n- Vor dem Stopp: Die Luft gelangt in die Lunge, und dort tritt der Sauerstoff ins Blut über. Das Blut fließt durch Gefäße zum Muskel. In den feinen Gefäßen am Muskel tritt der Sauerstoff ins Gewebe über.\n- Nach dem Stopp: Der Übertritt in der Lunge läuft weiter, weil dort frische Luft ankommt. Aber das Blut fließt nicht mehr zum Bein, deshalb kommt kein Sauerstoff am Muskel an.\n- Nährstoffe: Auch hier kommen keine neuen mehr an.\n\nDer Unterschied: Beim Insekt hängt der Sauerstoff nicht vom Strom der Körperflüssigkeit ab, beim Maulwurf schon.\n\n**B · Wiese und Waldrand**\n\n*Wiese:* Die Vorhersage stimmt. Die Beinbreite ist erblich, und Tiere mit breiten Beinen haben im Schnitt mehr Nachwuchs. Sie geben die Anlage weiter, deshalb wird der Anteil breiter Beine über viele Generationen größer.\n\n*Waldrand:* Die Vorhersage stimmt nicht. Schmale und breite Tiere haben gleich viel Nachwuchs, also gibt es keinen Vorteil für breite Beine. Der Anteil muss dort nicht steigen und bleibt im Schnitt etwa gleich. Zufällig kann er etwas schwanken.\n\nAuch die Begründung „durch Übung breitere Beine\" ist falsch. Was eine einzelne Grille durch Gebrauch an ihrem Körper verändert, steckt nicht in den Erbanlagen ihrer Keimzellen, und ihre Jungen erben es deshalb nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten.** Nach meiner Einschätzung ist sie gemeistert und gespeichert.\n\n**Bewertung der Teile:**\n- **A1, Schnur am Grabbein (3/3):** Du hast beide Modelle verglichen. Bei der Grille liegt der Zug innen an der festen Beinhülle des Außenskeletts, beim Maulwurf am Knochen. Dass die Schnur seitlich am Drehpunkt vorbeilaufen muss, hast du über den Hebelarm und das Drehmoment erklärt. Kleiner Hinweis: In der Musterlösung liegt die Schnur beim Maulwurf außen am Knochen, aber unter der Haut. Deine Formulierung „innen am Skelett“ war dafür etwas ungenau, der Kern stimmt aber.\n- **A2, Kletterfuß (3/3):** Du hast die gebogene Spitze erschlossen, weil der Fuß nur am Rand der Kerbe hält. Passend dazu hast du sie mit der rissigen Rinde verglichen und gegen das breite Grabbein in lockerer Erde abgegrenzt. Auch der letzte Test war richtig: Er kontrolliert, ob wirklich die Kerbe den Halt bringt und nicht der Schnitt.\n- **A3, Versorgung des Muskels (3/3):** Beim Maulwurf fällt der Sauerstoff nach dem Stopp aus, weil das Blut ihn nicht mehr zum Muskel bringt. Bei der Grille bleibt der Weg über die Tracheen offen. Außerdem hast du bei beiden den fehlenden Nachschub an Nährstoffen genannt.\n- **B, Wiese und Waldrand (3/3):** Auf der Wiese steigt der Anteil breiter Beine, weil sie mehr Nachwuchs bringen und die Breite erblich ist. Am Waldrand gibt es keinen Vorteil. Die „Vererbung durch Übung“ hast du als falsch erkannt.\n\nAls Nächstes steht **„Mundwerkzeuge von Insekten als Nahrungsanpassung vergleichen“** an. Dabei geht es um Beißen, Saugen und Stechen und darum, was das für uns Menschen bedeutet. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "80cf8056-3285-5384-a79e-f23eac6dbb41"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 20.4
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mundwerkzeuge von Insekten als Nahrungsanpassung vergleichen\n\nDu hast „Angepasstheit beschreiben“ schon geschafft. Darauf bauen wir jetzt auf.\n\n**Einstieg:** Auf einem Kohlblatt sitzt ein weißer Schmetterling, und am Blattrand fehlen Stücke. Hat der Falter sie abgebissen? Sag mir kurz, was du vermutest und warum. Du kannst dabei an die Mundwerkzeuge denken, also an die Teile, mit denen ein Insekt Nahrung aufnimmt. Wenn dir das Thema noch neu ist, erkläre ich es dir gern zuerst.\n\n**Aufgabe: Nektar am Grund der Blüte**\n\nIn einer Gärtnerei wächst eine Pflanze mit engen Blütenröhren. Die Daten sind Beispieldaten. Die Rüssel beider Insekten passen durch die Blütenöffnung. Der Nektar liegt 8 mm tief. Eine Fliege hat einen 3 mm langen Saugrüssel, eine Hummel einen 11 mm langen. Beide können auch Nektar von offenen, flachen Blüten trinken.\n\n1. Vergleiche, wo die Tiere an Nektar kommen. Wie viel fehlt dem kürzeren Rüssel in der Röhre?\n2. Beim Trinken kann die Hummel eine Blüte bestäuben. Dabei gelangt Blütenstaub auf die Narbe, die klebrige Spitze des weiblichen Blütenteils. Nur bestäubte Blüten dieser Pflanze bilden Früchte, höchstens eine pro Blüte. Die Gärtnerei beobachtet 30 Blüten. Sie zählt 23 Hummelbesuche, bei denen jeweils Blütenstaub auf die Narbe gelangt. 7 Blüten werden zweimal besucht, die übrigen höchstens einmal. Ohne Besuch bleibt die Bestäubung aus. Wie viele Früchte können höchstens entstehen? Erkläre, was die Hummeln für die Ernte bedeuten.\n\nSchreib mir deine Überlegungen und die Rechenwege. Ich schaue sie mir danach an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "47391e58-6937-5a47-bef0-19c6fcd27b4b"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Einstieg:** Ich vermute, dass nicht der Falter die Stücke abgebissen hat. Schmetterlinge haben einen Saugrüssel für flüssige Nahrung wie Nektar. Die Löcher stammen wohl von Raupen, die beißend-kauende Mundwerkzeuge haben.\n\n**Aufgabe 1:**\nDer Nektar liegt 8 mm tief.\n- Fliege: 8 mm − 3 mm = 5 mm. Dem Rüssel fehlen also 5 mm, und die Fliege kommt in der Röhre nicht an den Nektar.\n- Hummel: 11 mm − 8 mm = 3 mm. Ihr Rüssel ist 3 mm länger als nötig und reicht bis zum Nektar.\n\nDie Hummel kommt in der engen Röhre an den Nektar, die Fliege nur bei offenen, flachen Blüten. Der lange Rüssel ist eine Angepasstheit an Nahrung aus tiefen Blüten.\n\n**Aufgabe 2:**\n- 7 Blüten werden zweimal besucht: 7 · 2 = 14 Besuche.\n- Übrige Besuche: 23 − 14 = 9. Diese 9 Besuche gehen an 9 verschiedene Blüten, die je einmal besucht werden.\n- Bestäubte Blüten: 7 + 9 = 16.\n- Unbesucht bleiben 30 − 16 = 14 Blüten.\n\nPro Blüte entsteht höchstens eine Frucht, und eine zweite Bestäubung bringt keine zusätzliche Frucht. Es können also höchstens 16 Früchte entstehen.\n\nProbe: 16 · 1 + 7 (zweiter Besuch) = 23 Besuche, das passt.\n\nFür die Ernte bedeuten die Hummeln: Ohne ihre Besuche wäre die Bestäubung ausgeblieben, und es gäbe nach den Angaben keine Früchte. Mit ihnen sind es bis zu 16 von 30 Blüten.",
+   "coach": [
+    "Das war sauber gelöst, und in meiner Einschätzung ist dieses Lernziel damit gemeistert und gespeichert.\n\n- **Einstieg:** Du hast die Löcher im Kohlblatt den Raupen zugeordnet. Du hast das mit den Mundwerkzeugen begründet: Saugrüssel beim Falter, beißend-kauende Mundwerkzeuge bei der Raupe.\n- **Aufgabe 1:** Du hast die Reichweiten richtig verglichen. Der Fliege fehlen 5 mm, die Hummel hat 3 mm Reserve. Den langen Rüssel hast du als Angepasstheit an tiefe Blüten erklärt.\n- **Aufgabe 2:** Du hast die Doppelbesuche nicht doppelt gezählt (7 · 2 = 14, 23 − 14 = 9, also 16 bestäubte Blüten). Die Probe stimmt. Daraus hast du die Obergrenze von 16 Früchten abgeleitet und die Bedeutung der Hummeln für die Ernte erklärt.\n\nAls Nächstes käme das Thema **„Fortpflanzung von Insekten und Wirbeltieren vergleichen“**. Passt das für dich, oder möchtest du noch beim Thema Mundwerkzeuge bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen! Dein Fortschritt ist gespeichert. Das nächste Mal geht es mit der Fortpflanzung von Insekten und Wirbeltieren weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fortpflanzung von Insekten und Wirbeltieren vergleichen\n\nUnter einem Blatt kleben Marienkäfereier. Im Teich haften Karpfeneier an Pflanzen. Beide Tiere legen Eier. Ist bei ihnen auch die Befruchtung gleich?\n\nDazu helfen dir zwei getrennte Fragen:\n1. **Wo** verschmilzt die Samenzelle mit der Eizelle? Im Körper des Weibchens ist das innere Befruchtung. Außerhalb, zum Beispiel im Wasser, ist das äußere Befruchtung.\n2. **Wo** wächst das Junge danach heran? Das kann ein abgelegtes Ei sein oder der Körper der Mutter.\n\nBeim Marienkäfer findet die Befruchtung im Weibchen statt, das Junge wächst danach im abgelegten Ei. Beim Karpfen treffen sich die Zellen im Wasser. Beim Kaninchen findet die Befruchtung im Weibchen statt, und das Junge wächst auch dort heran.\n\nNun bist du dran:\n\n**Eine Kugel und ein Nest**\nBei einer Art von Dungkäfern verschmelzen Ei- und Samenzelle im Weibchen. Das Weibchen legt ein Ei in eine Kugel aus Tierkot unter der Erde. Die Eltern bleiben nicht bei der Kugel. Die Larve, also das Jungtier des Käfers, frisst später davon.\n\nEin Dreistachliger Stichling ist ein Fisch. Das Weibchen legt Eier in ein Nest unter Wasser. Erst danach gibt das Männchen Samenzellen darüber. Es bewacht die Eier und fächelt ihnen frisches, sauerstoffreiches Wasser zu.\n\n1. Vergleiche den Ort der Befruchtung und den Ort, an dem sich die Jungen bis zum Schlüpfen entwickeln.\n2. Was leisten die Eltern bei jeder Art für den Nachwuchs?\n3. Prüfe die Aussage „Nur wer seine Eier bewacht, sorgt für seine Jungen vor.“ mit beiden Beispielen.\n\nWenn du magst, schreib zuerst deine eigene Idee dazu. Wenn du eine weitere Erklärung brauchst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eee09949-587f-51d2-8f51-aa6c40c71bbf"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee dazu:\n\n1. Beim Dungkäfer findet die Befruchtung im Weibchen statt (innere Befruchtung). Beim Stichling treffen sich die Zellen im Wasser im Nest (äußere Befruchtung). Bei beiden entwickeln sich die Jungen im abgelegten Ei bis zum Schlüpfen, beim Käfer in der Kotkugel unter der Erde, beim Fisch im Nest unter Wasser.\n\n2. Der Dungkäfer legt das Ei in eine Kotkugel. Die Kugel ist Versteck und zugleich Futter für die Larve, danach kümmern sich die Eltern nicht mehr. Beim Stichling baut das Männchen ein Nest, es bewacht die Eier und fächelt ihnen sauerstoffreiches Wasser zu. Das Weibchen legt die Eier ins Nest.\n\n3. Die Aussage stimmt nicht, weil das Wort „nur\" nicht passt. Der Stichling bewacht seine Eier und sorgt so vor. Der Dungkäfer bewacht nichts, sorgt aber trotzdem vor, denn er legt das Ei in einen Futtervorrat an einem geschützten Ort. Vorsorge geht also auch ohne Bewachen.\n\nStimmt das so, oder habe ich beim Ort der Befruchtung etwas durcheinandergebracht?",
+   "coach": [
+    "Ja, das stimmt so, und beim Ort der Befruchtung hast du nichts durcheinandergebracht.\n\n- **Befruchtung:** Beim Dungkäfer findet sie im Weibchen statt (innere Befruchtung). Beim Stichling treffen sich die Zellen im Wasser, weil das Männchen die Samenzellen erst über die gelegten Eier gibt (äußere Befruchtung).\n- **Entwicklung:** Bei beiden wachsen die Jungen bis zum Schlüpfen im abgelegten Ei heran. Du hast auch die Orte richtig genannt, nämlich die Kotkugel unter der Erde und das Nest unter Wasser.\n- **Vorsorge der Eltern:** Der Dungkäfer sorgt mit der Kugel vor, die Versteck und Futtervorrat zugleich ist. Der Stichling baut das Nest, bewacht die Eier und fächelt ihnen sauerstoffreiches Wasser zu.\n- **Die Aussage mit „nur“:** Du hast sie mit beiden Beispielen geprüft. Der Dungkäfer bewacht nichts und sorgt trotzdem vor. Damit ist die Aussage widerlegt.\n\nDeine Antwort deckt alle Aspekte dieses Ziels ab. Meiner Einschätzung nach ist dieses Lernziel gemeistert und gespeichert.\n\nAls Nächstes steht „Individualentwicklung von Insekten und Wirbeltieren vergleichen“ an. Dabei geht es um Häutung und vollständige oder unvollständige Verwandlung, zum Beispiel bei Schmetterling, Heuschrecke und Frosch. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "47391e58-6937-5a47-bef0-19c6fcd27b4b",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcc20f50-8eb3-5d6c-b37f-5be13c7d314e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcc20f50-8eb3-5d6c-b37f-5be13c7d314e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Individualentwicklung von Insekten und Wirbeltieren vergleichen\n\nAn einem Grashalm hängt eine leere Hülle. Daneben sitzt eine kleine Heuschrecke. Ist sie gerade geschlüpft, oder hat sie beim Wachsen ihre alte Haut abgestreift?\n\n**Häutung:** Wenn ein Insekt wächst, wird seine feste Außenhaut zu eng. Es streift sie ab.\n\n**Unvollständige Verwandlung (Heuschrecke):**\n- Die junge Heuschrecke sieht der erwachsenen schon ähnlich und kann gleich laufen und springen.\n- Über mehrere Häutungen wachsen Flügelanlagen heran. Erst nach der letzten Häutung entfalten sich die vollen Flügel.\n- Es gibt keine Puppe. Die leere Hülle kann also von einer Häutung der jungen Heuschrecke stammen.\n\n**Vollständige Verwandlung (Schmetterling):**\n- Die Larve, die du als Raupe kennst, schlüpft aus dem Ei und häutet sich mehrmals.\n- Bei der letzten Häutung kommt die Puppe zum Vorschein. Unter ihrer Hülle wird der Körper stark umgebaut, und schließlich schlüpft der Falter.\n- Raupe und Falter sind dasselbe Tier in verschiedenen Lebensabschnitten. Beim Kohlweißling nehmen sie sich kaum Nahrung weg, weil die Raupe Blätter frisst und der Falter Nektar saugt.\n\n**Und der Frosch?** Auch beim Grasfrosch verändert sich der Körper stark. Der Kaulquappe wachsen Beine, und Kiemen und Schwanz bilden sich zurück. Der junge Frosch atmet über Lungen und Haut und kann an Land leben. Trotzdem gibt es keine Puppe.\n\nNun bist du dran:\n\n**An der Regentonne und am Gartenteich**\nIn einer Regentonne schwimmt die Larve einer Stechmücke. Sie wird zu einer Puppe, die durchs Wasser tauchen kann. Aus ihr schlüpft die erwachsene Mücke mit Flügeln.\n\nAm Teich klettert eine junge Libelle aus dem Wasser. An ihrem Rücken reißt die Haut auf. Nach dieser letzten Häutung entfalten sich die Flügel. Eine Puppe gab es nie.\n\nAm Ufer schlüpft eine Zauneidechse aus einem Ei im Sand. Dieses Wirbeltier läuft schon wie eine erwachsene Eidechse.\n\n1. Vergleiche die Entwicklung der Insekten mit der der Eidechse. Welche Art der Verwandlung durchlaufen die Insekten jeweils?\n2. Erkläre, ob du an einem Wechsel vom Wasser in die Luft erkennen kannst, dass es eine Puppe gab.\n3. Was können beide Insekten durch den Wechsel gewinnen?\n\nSchreib gern zuerst deine eigene Idee dazu. Wenn du eine weitere Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcc20f50-8eb3-5d6c-b37f-5be13c7d314e",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcc20f50-8eb3-5d6c-b37f-5be13c7d314e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee dazu:\n\n1. Die Stechmücke hat eine vollständige Verwandlung: Ei, Larve, Puppe, erwachsene Mücke. Die Libelle hat eine unvollständige Verwandlung: Ei, Larve, mehrere Häutungen, dann die erwachsene Libelle, ohne Puppe. Die Eidechse häutet sich nicht wie die Insekten und verwandelt sich nicht. Sie schlüpft schon als kleine Eidechse, die einer erwachsenen ähnlich sieht, und wächst einfach weiter.\n\n2. Nein, den Wechsel vom Wasser in die Luft kann man nicht als Zeichen für eine Puppe nehmen. Die Mücke hat zwar eine Puppe und wechselt vom Wasser in die Luft. Die Libelle wechselt auch vom Wasser in die Luft, hat aber keine Puppe, sondern nur eine letzte Häutung. Ob es eine Puppe gab, erkennt man also daran, ob zwischen Larve und erwachsenem Tier ein Puppenstadium liegt, nicht am Lebensraumwechsel.\n\n3. Durch den Wechsel können Larve und erwachsenes Tier verschiedene Lebensräume und verschiedene Nahrung nutzen, so nehmen sie sich kaum etwas weg. Die Larven fressen im Wasser, die erwachsenen Tiere können mit Flügeln fliegen, neue Orte besiedeln und Partner oder Eiablageplätze finden. Bei der Mücke ernährt sich die Larve zum Beispiel von Kleinstlebewesen im Wasser, das erwachsene Tier saugt Nektar oder Blut.\n\nStimmt das so, oder habe ich bei der Eidechse etwas durcheinandergebracht, zum Beispiel beim Häuten?",
+   "coach": [
+    "Fast alles stimmt, nur bei der Eidechse musst du etwas genauer sein.\n\n**Was du richtig gemacht hast**\n- **Verwandlung:** Die Mücke hat eine vollständige Verwandlung mit Puppe. Die Libelle hat eine unvollständige Verwandlung ohne Puppe, mit mehreren Häutungen und Flügeln erst nach der letzten.\n- **Eidechse:** Sie schlüpft schon als kleine Eidechse und wächst einfach weiter. Das ist der entscheidende Unterschied zu beiden Insekten.\n- **Wechsel in die Luft:** Er sagt nichts darüber, ob es eine Puppe gab. Mücke und Libelle wechseln beide, aber nur die Mücke hatte eine Puppe. Entscheidend ist ein Puppenstadium zwischen Larve und erwachsenem Tier.\n- **Vorteil des Wechsels:** Larve und erwachsenes Tier nutzen andere Nahrung und andere Lebensräume und nehmen sich so kaum etwas weg. Mit Flügeln kann das erwachsene Tier neue Orte besiedeln und Partner oder Eiablageplätze finden.\n\n**Zum Häuten bei der Eidechse:** Sie häutet sich tatsächlich auch, aber anders als ein Insekt. Ihre Haut erneuert sich immer wieder, und das Tier wächst weiter. Sie hat keine feste Außenhülle, die zu eng wird, und keine Verwandlung. Deine Aussage „nicht wie die Insekten“ passt also.\n\nMeiner Einschätzung nach ist dieses Lernziel gemeistert und gespeichert.\n\nAls Nächstes steht eine Prüfung an: „Die Apfelkisten vom Schulhof“. Sie behandelt Insekten und ihre Nahrung am Apfel, Fortpflanzung und Entwicklung der Tiere am Baum und eine Rechenaufgabe. Du bearbeitest sie allein und gibst sie einmal ab. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum letzten Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fcc20f50-8eb3-5d6c-b37f-5be13c7d314e",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fcc20f50-8eb3-5d6c-b37f-5be13c7d314e",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a5d5775-30b2-519b-8d52-e032ccf90e42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a5d5775-30b2-519b-8d52-e032ccf90e42",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Apfelkisten vom Schulhof\n\nDas ist eine Prüfung, die du allein bearbeitest und einmal abgibst. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Du kannst höchstens **12 Punkte** erreichen. Schick am besten alle Teile in einer Nachricht.\n\n---\n\nIn einem Apfelbaum auf dem Schulhof leben Apfelwickler, Marmorierte Baumwanzen und Blaumeisen. Die Klasse hat Filme vom Baum ausgewertet. Hier sind ihre erfundenen Notizen.\n\n| Tier | Was im Film zu sehen ist |\n| --- | --- |\n| Apfelwickler | Das Weibchen legt ein Ei neben einen Apfel. Das Junge kriecht allein zur Frucht. Es trennt mit den Mundwerkzeugen Stückchen ab. Nach dem Aufschneiden sieht man einen Gang bis zu den Kernen. In einer späteren Aufnahme verlässt das Junge die Frucht und verpuppt sich unter loser Rinde. Ein geflügelter Nachtfalter schlüpft. |\n| Baumwanze | Aus den Eiern unter einem Blatt schlüpfen kleine Wanzen. Mit jeder Häutung sehen sie den Erwachsenen ähnlicher. Bei der letzten Häutung entfalten sich die Flügel. Eine Wanze kurz vor der letzten Häutung sticht wie eine erwachsene Wanze in einen Apfel und nimmt Flüssigkeit auf. An den Einstichstellen sinkt die Schale später ein. |\n| Blaumeise | Aus Eiern in einer Baumhöhle schlüpfen fast nackte Küken. Die Küken bleiben zunächst in der Höhle. Sie können noch nicht klettern oder fliegen. Später wachsen ihnen Federn. Schließlich fliegen sie aus. |\n\n**A · Vom Schlüpfen bis zum ersten Flug**\n\n1. Vergleiche, wie die Mundwerkzeuge der beiden jungen Insekten zur jeweiligen Nahrung im Apfel passen. Welche Fraßspur passt jeweils dazu?\n2. Bei einer Notiz fehlt der Tiername. Sie gehört zum Apfelwickler oder zur Blaumeise: „Seit die Eltern nicht mehr kommen, bleiben die frisch geschlüpften Jungen hungrig. In der Nähe gibt es genug Futter.“ Zu welchem Tier passt das? Begründe deine Wahl, indem du vergleichst, wie die Jungen beider Arten nach dem Schlüpfen an das erste Futter kommen.\n3. Bei beiden verschmelzen Ei- und Samenzelle vor der Eiablage im Weibchen. Wie heißt diese Gemeinsamkeit?\n4. Im Klassenheft steht unter jedem Tier nur „schlüpft aus dem Ei, kann später fliegen“. Vergleiche, durch welche Veränderungen die Tiere flugfähig werden. Benenne bei beiden Insekten die Form der Verwandlung. Erkläre an einem Tier, was es durch Fliegen leichter erreicht als zuvor.\n\n**B · Am Verkaufsstand**\n\nDie Klasse verkauft nur Äpfel ohne Gänge und ohne eingesunkene Stellen. Andere Schäden gibt es in dieser Beispielernte nicht. Von \\(80\\) Äpfeln haben \\(24\\) einen Gang und \\(15\\) eingesunkene Stellen. Bei \\(6\\) Äpfeln kommt beides vor.\n\nEine Schülerin meint: „Mehr Äpfel haben Gänge als eingesunkene Stellen. Zusammen verlieren wir also \\(39\\) Äpfel für den Verkauf.“\n\n5. Prüfe beide Sätze.\n6. Zeige mit deiner Rechnung, wie viele Äpfel die Klasse verkaufen kann.\n\n---\n\nViel Erfolg! Gib deine Lösung ab, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a5d5775-30b2-519b-8d52-e032ccf90e42",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1.** Die junge Raupe des Apfelwicklers hat beißend-kauende Mundwerkzeuge. Damit trennt sie feste Stückchen vom Apfel ab. Dazu passt der Fraßgang bis zu den Kernen. Die junge Wanze hat einen Stechrüssel, mit dem sie sticht und Flüssigkeit saugt. Dazu passen die Einstichstellen, an denen die Schale später einsinkt. Beide Larven fressen also am selben Apfel, aber auf verschiedene Weise, mit verschiedenen Mundwerkzeugen und verschiedenen Spuren.\n\n**2.** Die Notiz gehört zur Blaumeise. Die Küken sind fast nackt und können weder klettern noch fliegen. Sie kommen nicht selbst an Futter und brauchen die Eltern, die es bringen. Wenn die Eltern ausbleiben, bleiben sie hungrig, obwohl Futter in der Nähe wäre. Das Apfelwicklerjunge kriecht dagegen allein zur Frucht und frisst sofort selbst. Es ist von den Eltern nicht abhängig.\n\n**3.** Das ist innere Befruchtung.\n\n**4.**\n- **Apfelwickler:** Er hat eine vollständige Verwandlung (Ei, Larve, Puppe, Falter). In der Puppe wird der Körper stark umgebaut, erst der Falter hat Flügel. Durch Fliegen findet der Falter leichter einen Partner und einen Apfelbaum für die Eiablage, ohne weit zu kriechen.\n- **Baumwanze:** Sie hat eine unvollständige Verwandlung. Sie sieht schon als Larve ähnlich aus und hat keine Puppe. Über mehrere Häutungen wachsen die Flügelanlagen, und erst nach der letzten Häutung entfalten sich die Flügel.\n- **Blaumeise:** Sie hat keine Verwandlung. Die Küken wachsen weiter und bekommen Federn, dann fliegen sie aus.\n\n**Teil B**\n\n**5.** Der erste Satz stimmt, denn 24 Äpfel mit Gang sind mehr als 15 mit eingesunkenen Stellen. Der zweite Satz ist falsch. Die Rechnung 24 + 15 = 39 zählt die 6 Äpfel mit beiden Schäden doppelt.\n\n**6.** Rechnung:\n- Äpfel mit mindestens einem Schaden: 24 + 15 − 6 = 33\n- Verkaufbare Äpfel: 80 − 33 = 47\n\nProbe: Nur Gang sind 24 − 6 = 18, nur eingesunken sind 15 − 6 = 9, beides sind 6. Es gilt 18 + 9 + 6 = 33, und 80 − 33 = 47. Die Klasse kann 47 Äpfel verkaufen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Meiner Einschätzung nach ist dieses Lernziel gemeistert und gespeichert.\n\n**Teil A · Mundwerkzeuge (3 von 3 Punkten)**\n- Du hast die beißend-kauenden Mundwerkzeuge der Apfelwickler-Raupe mit dem Stechrüssel der jungen Wanze verglichen.\n- Den Fraßgang hast du dem Apfelwickler zugeordnet, die eingesunkenen Stellen der Wanze.\n\n**Teil A · Fehlende Notiz (3 von 3 Punkten)**\n- Du hast die Notiz der Blaumeise zugeordnet. Die Küken sind auf gebrachtes Futter angewiesen, die Apfelwicklerraupe kriecht allein zur Frucht.\n- Die Gemeinsamkeit hast du als innere Befruchtung benannt.\n\n**Teil A · Flugfähigkeit (3 von 3 Punkten)**\n- Du hast die vollständige Verwandlung mit Puppe beim Apfelwickler von der unvollständigen Verwandlung ohne Puppe bei der Wanze unterschieden.\n- Bei der Blaumeise hast du das Heranwachsen mit Federbildung genannt.\n- Den Vorteil des Fliegens hast du am Falter erklärt, der leichter Partner und Eiablageplätze findet.\n\n**Teil B · Verkaufsstand (3 von 3 Punkten)**\n- Du hast richtig erkannt, dass 24 + 15 = 39 die 6 Äpfel mit beiden Schäden doppelt zählt.\n- Mit 24 + 15 − 6 = 33 beschädigten Äpfeln kommst du auf 80 − 33 = **47 verkäufliche Äpfel**. Deine Probe mit 18 + 9 + 6 = 33 ist eine saubere Kontrolle.\n\nDie Musterlösung führt zum selben Ergebnis. Sie nennt nur ein anderes Beispiel für den Vorteil des Fliegens, nämlich den Wechsel von Baum zu Baum bei der Meise.\n\nAls Nächstes steht „Wahrnehmung und Unterschiede“ an. Dabei geht es um die Frage, wie Bienen Blüten wahrnehmen, zum Beispiel Streifen, die wir nicht sehen, und wie man das in Modellen zeigt. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0a5d5775-30b2-519b-8d52-e032ccf90e42",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a5d5775-30b2-519b-8d52-e032ccf90e42",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a5d5775-30b2-519b-8d52-e032ccf90e42",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 11.2
+   }
+  }
+ ]
+}

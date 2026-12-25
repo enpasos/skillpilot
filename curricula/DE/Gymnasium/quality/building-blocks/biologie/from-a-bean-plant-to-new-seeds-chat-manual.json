@@ -1,0 +1,1063 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "d10bb92d-a93f-5237-a63c-1a22c63099c3",
+ "label": "from-a-bean-plant-to-new-seeds",
+ "title": "Von der Bohnenpflanze zu neuen Samen",
+ "taskId": "d1304213-2237-553b-8f6f-8df58cc4bd08",
+ "contentSha256": "sha256:9953ae116ea7b2ee2c5d2ec514a473f8efd18a7037cc6487bf44806e1e7028a3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 32: working note before get_skillpilot_coach_context: \"Ratings change state, so reload context first.\"",
+  "turn 32: working note in English before set_skillpilot_active_goal: \"Plain \"weiter\" chooses the suggested goal: activate the exam.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "what-a-bean-needs-to-germinate",
+   "from-a-bean-plant-to-new-seeds",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [
+   "Heimische Laubbäume: Namen und Merkmale merken"
+  ],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:0bf30dbd693ec90b21c5a98476d9ddcbb2b4d4e110d8b4d16c6bf46d71b05eb9",
+   "sha256": "sha256:01a3e636600ca92a96251da708adba8a5ea80ddf3e795f5168ee509d995f434f",
+   "bytes": 436280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 23,
+   "firstGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 22
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+     "completed": true,
+     "turn": 25,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+     "completed": true,
+     "turn": 30,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 27,
+   "conversation": 5,
+   "stoppedAtGoalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 28,
+   "newLearningSession": true,
+   "resumedAtGoalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d1304213-2237-553b-8f6f-8df58cc4bd08",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:60c4600782aab9753e2efe12ffa63e8aaa646cde6af527cf0f77d805bea4624c",
+    "rubricRevision": "sha256:221c74989a583e2daabcd62e49165b6a4113b31930bc613085adb4a0196c3c4d",
+    "fingerprint": "sha256:96e4909241a0c807af81b2c46d762f580c58b3607135102f17195122ac931612",
+    "passedAt": "2026-12-25T08:59:03.397170Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 32,
+   "taskCoverage": 0.895,
+   "handedInTurn": 33,
+   "evaluatedInTurn": 33,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 33,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 33,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:60c4600782aab9753e2efe12ffa63e8aaa646cde6af527cf0f77d805bea4624c",
+    "rubricRevision": "sha256:221c74989a583e2daabcd62e49165b6a4113b31930bc613085adb4a0196c3c4d",
+    "fingerprint": "sha256:96e4909241a0c807af81b2c46d762f580c58b3607135102f17195122ac931612",
+    "passedAt": "2026-12-25T08:59:03.397170Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+   "toTitle": "Beobachtungen dokumentieren und auswerten",
+   "to": {
+    "block": "identifying-deciduous-trees-by-their-leaves",
+    "unitId": "8b17234f-21b9-5617-860c-a9999ee19ef1"
+   },
+   "turn": 34,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 22,
+   "goalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 26,
+   "goalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "d1304213-2237-553b-8f6f-8df58cc4bd08",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 34,
+   "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 32,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Ratings change state, so reload context first."
+  },
+  {
+   "turn": 32,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_active_goal",
+   "text": "Plain \"weiter\" chooses the suggested goal: activate the exam."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:57:07.446Z",
+   "endedAt": "2026-12-25T08:57:45.688Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:57:46.326Z",
+   "endedAt": "2026-12-25T08:59:27.503Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "892a1d3a-9923-5ac2-affa-f2d5c38e3c54": "Bau von Wurzel, Spross und Blatt",
+  "be06115e-96e8-537e-b18a-313056e6cbe8": "Blütenaufbau und Funktion",
+  "d1304213-2237-553b-8f6f-8df58cc4bd08": "Die Ernte am Gartenzaun",
+  "0f1549f6-8341-53b0-8161-5eaeb2b37809": "Beobachtungen dokumentieren und auswerten",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "0380f992-723a-513d-8c3f-8ca7f8e0394f": "Lebewesen mit Bestimmungshilfen bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.8272,
+  "learnerUsd": 0.1988,
+  "totalUsd": 1.026
+ },
+ "startedAt": "2026-12-25T08:57:07.446Z",
+ "finishedAt": "2026-12-25T08:59:27.503Z",
+ "transcript": [
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bau von Wurzel, Spross und Blatt\n\nAn einer Kürbispflanze wird eine Frucht immer dicker. Sie liegt im Schatten unter einem Blatt. Woher bekommt sie Zucker zum Wachsen? Die Antwort ergibt sich, wenn du den Weg des Wassers und des Zuckers durch die Pflanze verfolgst.\n\n**Kurz erklärt:**\n- **Wurzel:** Nach einem Regen sickert Wasser in den Boden. Die Wurzeln verzweigen sich und halten die Pflanze fest. Viele feine Haare vergrößern die Fläche, die den feuchten Boden berührt. Dort nimmt die Pflanze Wasser auf, dazu gelöste Mineralstoffe.\n- **Spross:** Dazu gehören Stängel, Blätter, Blüten und Früchte. Der Stängel trägt die Blätter. In feinen Röhren leitet er das Wasser bis in die Blätter.\n- **Blatt:** Ein breites grünes Blatt fängt viel Licht auf. Durch winzige Öffnungen nimmt es Kohlenstoffdioxid aus der Luft auf. Mit der Energie des Lichts bildet es aus Wasser und Kohlenstoffdioxid Zucker.\n- **Weg des Zuckers:** Er kommt nicht fertig aus der Erde. Durch andere Röhren fließt er, in Wasser gelöst, vom Blatt zu den Teilen, die ihn brauchen. Deshalb bekommt auch der Kürbis im Schatten Zucker. Der Zucker kann zu wachsenden Teilen über und unter dem Blatt gelangen.\n\n**Deine Aufgabe: „Eine Kartoffel unter der Erde“**\nUnter der Erde wächst an einem seitlichen Stängel eine Kartoffel. Sie speichert Stoffe, die die Pflanze aus Zucker aufbaut. Über der Erde breiten sich grüne Blätter aus.\n\n1. Erkläre, wie Wasser aus dem Boden bis in ein Blatt kommt. Was leisten dabei die feinen Haare an der Wurzel und die Röhren im Stängel?\n2. Warum sind die breiten Blätter für die Kartoffel im Dunkeln wichtig?\n3. Fließen im Stängel alle Stoffe nach oben? Erkläre das.\n\nSchreib einfach los. Wenn dir etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f1549f6-8341-53b0-8161-5eaeb2b37809"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bau von Wurzel, Spross und Blatt\n\nWillkommen zurück! Wir bleiben bei der Bohnenpflanze und ihrem Weg zu neuen Samen.\n\n**Zum Einstieg eine Frage:** An einer Kürbispflanze wird eine Frucht immer dicker. Sie liegt im Schatten unter einem Blatt. Woher bekommt sie den Zucker zum Wachsen?\n\nSchreib mir einfach deine Idee, auch wenn du dir unsicher bist. Wenn dir das Thema neu ist, erkläre ich es dir gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f1549f6-8341-53b0-8161-5eaeb2b37809"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Frucht den Zucker aus den Blättern bekommt, weil dort die Fotosynthese stattfindet. Wahrscheinlich wird er über Leitungsbahnen im Spross, vielleicht das Phloem, zur Frucht transportiert, auch wenn sie selbst im Schatten liegt.",
+   "coach": [
+    "Genau, das ist der Kern. Das Blatt bildet mit Licht, Wasser und Kohlenstoffdioxid den Zucker. Er fließt in Wasser gelöst durch eigene Röhren (Phloem) zu den Teilen, die ihn brauchen. Deshalb wächst auch eine Frucht im Schatten.\n\nEin Teil fehlt noch: Dein Beispiel erklärt nur den Zuckerweg. Das Ziel umfasst auch Wurzel und Stängel.\n\n**Aufgabe: Eine Kartoffel unter der Erde**\nUnter der Erde wächst an einem seitlichen Stängel eine Kartoffel. Sie speichert Stoffe, die die Pflanze aus Zucker aufbaut. Über der Erde breiten sich grüne Blätter aus.\n\n1. Erkläre, wie Wasser aus dem Boden bis in ein Blatt kommt. Was leisten dabei die feinen Haare an der Wurzel und die Röhren im Stängel?\n2. Warum sind die breiten Blätter für die Kartoffel im Dunkeln wichtig?\n3. Fließen im Stängel alle Stoffe nach oben? Begründe.\n\nAntworte gern in eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Wasser aus dem Boden ins Blatt: Die feinen Wurzelhaare vergrößern die Oberfläche der Wurzel stark. So kann die Wurzel viel Wasser mit gelösten Mineralstoffen aus dem Boden aufnehmen. Das Wasser gelangt durch die Wurzel in die Röhren im Stängel (Xylem, aus toten, langen Röhren). Diese leiten es nach oben bis in die Blätter. Dort verdunstet Wasser über die Spaltöffnungen. Dieser Sog zieht neues Wasser in den Röhren nach, wie bei einem Strohhalm. Ein Teil des Wassers wird im Blatt für die Fotosynthese gebraucht.\n\n2. Die breiten Blätter fangen viel Licht ein, weil sie eine große Fläche haben. Nur dort findet die Fotosynthese statt, denn die Kartoffel unter der Erde hat kein Licht und kein Blattgrün. Aus Zucker baut die Pflanze Stärke auf, die in der Kartoffel gespeichert wird. Ohne Blätter würde die Knolle also nichts zum Wachsen bekommen.\n\n3. Nein, nicht alles fließt nach oben. Wasser und Mineralstoffe gehen im Xylem von der Wurzel nach oben. Der Zucker aus den Blättern fließt im Phloem dagegen nach unten, zum Beispiel zur Kartoffel und zur Wurzel. Er kann aber auch nach oben zu Früchten oder jungen Trieben fließen. Das Phloem leitet also dorthin, wo der Zucker gebraucht wird.",
+   "coach": [
+    "Sehr gut, deine Antworten waren richtig und vollständig:\n\n- **Wurzel:** Die Wurzelhaare vergrößern die Oberfläche, deshalb nimmt die Wurzel viel Wasser und viele Mineralstoffe auf.\n- **Stängel:** Das Wasser steigt in den Röhren (Xylem) bis ins Blatt. Der Sog durch die Verdunstung an den Spaltöffnungen zieht es nach.\n- **Blatt:** Die breite Fläche fängt viel Licht ein. Dort entsteht der Zucker, aus dem die Kartoffel ihre Stärke aufbaut.\n- **Zuckertransport:** Er läuft im Phloem und folgt dem Bedarf. Er fließt nach unten zur Knolle und nach oben zu jungen Trieben und Früchten.\n\nMeiner Einschätzung nach ist das Ziel „Bau von Wurzel, Spross und Blatt“ damit gemeistert und gespeichert.\n\nAls Nächstes schlage ich **„Blütenaufbau und Funktion“** vor. Dabei geht es um die Blütenbestandteile und ihre Rolle bei der Fortpflanzung. Passt das für dich, oder möchtest du noch bei Wurzel, Spross und Blatt bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "be06115e-96e8-537e-b18a-313056e6cbe8"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Blütenaufbau und Funktion\n\nZum Einstieg eine Frage: Auf einer Apfelblüte landet eine Biene, und an ihren Haaren klebt gelber Staub. Werden aus diesen kleinen Körnern später die Apfelkerne?\n\nSchreib mir deine Idee, auch wenn du dir unsicher bist. Wenn du magst, erkläre ich dir danach den Weg von der Blüte zum Samen Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f1549f6-8341-53b0-8161-5eaeb2b37809"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute „Bau von Wurzel, Spross und Blatt“ gemeistert. Starte beim nächsten Mal einfach wieder über skillpilot.com mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Blütenaufbau und Funktion\n\nDu hast dieses Ziel schon begonnen. Falls du früher Aufgaben dazu gelöst hast, kann ich das nicht sehen. Wir machen deshalb mit einer neuen Aufgabe weiter.\n\n**Einstieg:** Eine Biene landet auf einer Apfelblüte. An ihren Haaren klebt gelber Staub. Werden aus diesen Körnern später die Apfelkerne? Was denkst du?\n\n**Aufgabe: Der Weg durch die Kirschblüte**\n\nIm harten Stein einer Süßkirsche liegt meist ein Samen. Wie ist er entstanden? Diese Tabelle hilft dir, dich in der Blüte zurechtzufinden:\n\n| Wo schaust du hin? | Was findest du dort? |\n| --- | --- |\n| außen | Grüne Kelchblätter schützen die Knospe. Weiße Kronblätter locken Insekten an. |\n| weiter innen | Jedes Staubblatt trägt auf einem dünnen Staubfaden einen Staubbeutel. Darin entsteht der Pollen. |\n| in der Mitte | Der Stempel hat oben eine klebrige Spitze, die Narbe. Der schmale Griffel verbindet sie mit dem dicken Fruchtknoten unten. |\n\nIm Fruchtknoten sitzen die Samenanlagen. Jede enthält eine weibliche Zelle, die Eizelle. Nach der Befruchtung kann aus jeder ganzen Samenanlage ein Samen werden. Aus dem Fruchtknoten wird die Kirsche. Der Stein ist der harte innere Teil der Fruchtwand.\n\n1. Welche Blätter schützen die Blüte vor dem Öffnen und welche locken Bienen an?\n2. Erkläre mit den Namen der Blütenteile den Weg von einem Staubbeutel bis zur Befruchtung in einer anderen passenden Blüte.\n3. Eine Kirschblüte hat zwei Samenanlagen. Eine wächst weiter, die andere verkümmert. Wie viele Samen können daraus noch werden? Begründe.\n\nSchreib einfach auf, was du schon weißt. Wenn du unsicher bist, erkläre ich dir gern etwas, bevor du antwortest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f1549f6-8341-53b0-8161-5eaeb2b37809"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zum Einstieg: Ich glaube nicht, dass die Apfelkerne direkt aus dem gelben Staub werden. Der Staub ist wahrscheinlich Pollen, der zur Befruchtung gebraucht wird.\n\n1. Die grünen Kelchblätter schützen die Blüte, solange sie noch eine Knospe ist. Die weißen Kronblätter locken Bienen an.\n\n2. Im Staubbeutel entsteht der Pollen. Eine Biene bleibt daran hängen und fliegt zu einer anderen Kirschblüte. Dort landet der Pollen auf der klebrigen Narbe des Stempels. Von dort wächst er durch den Griffel bis in den Fruchtknoten. In der Samenanlage trifft er auf die Eizelle und befruchtet sie.\n\n3. Es kann nur noch ein Samen daraus werden. Aus jeder ganzen Samenanlage kann nach der Befruchtung ein Samen werden. Weil eine Samenanlage verkümmert, bleibt nur eine übrig. Also entsteht höchstens ein Samen.",
+   "coach": [
+    "Das ist schon sehr gut. Dein Einstieg stimmt: Der gelbe Staub ist Pollen, und aus dem Pollenkorn selbst wird kein Kern.\n\n**Teil 1 ist richtig.** Die Kelchblätter schützen die Knospe, und die Kronblätter locken Bienen an.\n\n**Teil 3 ist richtig und gut begründet.** Aus jeder weiterwachsenden Samenanlage wird höchstens ein Samen, hier also höchstens einer.\n\n**In Teil 2 fehlt noch Genauigkeit.** Der Weg stimmt im Großen: Staubbeutel, Biene, Narbe, Fruchtknoten, Samenanlage. Zwei Stellen kannst du noch präzisieren:\n- Das Pollenkorn selbst wandert nicht durch den Griffel und befruchtet die Eizelle auch nicht selbst. Was passiert stattdessen auf der Narbe? Und was gelangt tatsächlich zur Eizelle?\n- Die Fachwörter für die beiden Schritte fehlen noch. Wie heißt das Übertragen des Pollens auf die Narbe, und wie heißt das Verschmelzen der Zellen?\n\n**Neue Aufgabe:** Beschreibe den Weg noch einmal und beantworte dabei:\na) Wie heißt der Teil des Staubblatts, der den Staubbeutel trägt?\nb) Was bildet das Pollenkorn auf der Narbe, und was wandert darin zur Eizelle?\nc) Eine Bohnenblüte hat vier Samenanlagen, und alle werden befruchtet. Wie viele Samen können entstehen? Wie ändert sich das Ergebnis, wenn nur zwei Pollenkörner einen Schlauch bilden und jeder Schlauch nur eine Samenanlage erreicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Der Staubfaden trägt den Staubbeutel.\n\nNeuer Weg: Im Staubbeutel entsteht der Pollen. Die Biene bleibt daran hängen und überträgt ihn auf die Narbe einer anderen Kirschblüte. Das nennt man Bestäubung. Auf der klebrigen Narbe keimt das Pollenkorn und bildet einen Pollenschlauch. Der wächst durch den Griffel bis in den Fruchtknoten zur Samenanlage.\n\nb) Das Pollenkorn bildet auf der Narbe den Pollenschlauch. Darin wandert die männliche Zelle (Spermazelle) zur Eizelle. Wenn sie mit der Eizelle verschmilzt, nennt man das Befruchtung. Das Pollenkorn selbst bleibt auf der Narbe.\n\nc) Bei vier befruchteten Samenanlagen können höchstens vier Samen entstehen, weil aus jeder befruchteten Samenanlage ein Samen wird. Wenn nur zwei Pollenkörner einen Schlauch bilden und jeder Schlauch nur eine Samenanlage erreicht, werden nur zwei Samenanlagen befruchtet. Dann können nur höchstens zwei Samen entstehen. Die anderen zwei Samenanlagen bleiben unbefruchtet und werden kein Samen.\n\nKontrolle: 4 befruchtet gibt 4 Samen, 2 befruchtet gibt 2 Samen. Das Ergebnis ist also zwei weniger.",
+   "coach": [
+    "Das hast du sehr gut gemacht. Meiner Einschätzung nach hast du **„Blütenaufbau und Funktion“ gemeistert, und das ist gespeichert.**\n\n- **Kelch- und Kronblätter:** Du hast ihre Aufgaben richtig zugeordnet.\n- **Der Weg zur Befruchtung:** Du hast Staubfaden und Staubbeutel richtig benannt. Dazu kommen Bestäubung, Narbe, Pollenschlauch und die männliche Zelle, die zur Eizelle wandert. Du hast auch gesagt, dass das Pollenkorn selbst auf der Narbe bleibt. Genau das war vorher die unscharfe Stelle.\n- **Samenzahl:** Du hast sie jedes Mal aus der Zahl der befruchteten Samenanlagen begründet, auch bei der Bohnenblüte.\n\nAls Nächstes sind **3 Lernkarten** dieser Einheit fällig. Danach wäre das vorgeschlagene nächste Ziel die Prüfung **„Die Ernte am Gartenzaun“**.\n\nMöchtest du mit den Lernkarten weitermachen? Oder bleibst du lieber noch bei der Blüte, falls du Fragen hast?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be06115e-96e8-537e-b18a-313056e6cbe8",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d1304213-2237-553b-8f6f-8df58cc4bd08"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 3 fälligen Lernkarten liegen jetzt für dich bereit. Du siehst sie und bewertest sie direkt dort, nicht hier im Chat.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann geht es mit der Prüfung „Die Ernte am Gartenzaun“ weiter, oder mit einem anderen Ziel deiner Wahl."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-j5",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ratings change state, so reload context first.",
+    "Plain \"weiter\" chooses the suggested goal: activate the exam.",
+    "Dein aktives Lernziel: Die Ernte am Gartenzaun\n\nDas ist eine Prüfung, die wie eine Klassenarbeit abläuft. Du bearbeitest alles allein und gibst es einmal ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder kommentieren. Du kannst höchstens **12 Punkte** erreichen.\n\n**Aufgabe**\n\nStell dir vor, am Zaun keimt eine Feuerbohne. Mit Wasser, Luft und passender Wärme wächst die kleine Pflanze im Samen los. Anfangs lebt sie von ihren Vorräten. Zuerst kommt die Wurzel heraus. Dann wächst ein Stängel mit Blättern nach oben. Später trägt die Pflanze viele rote Blüten. Wie können aus der einen Bohne so viele neue Bohnen werden?\n\n**A · An der Bohnenpflanze**\n\nDie Vorräte vom Start sind längst verbraucht. Über einem großen grünen Blatt wächst eine junge Frucht. Die Erde ist trocken. Sam schlägt vor, Wasser über die Frucht zu gießen, statt die Erde zu wässern.\n\n1. Erkläre, warum es der Pflanze beim Zuckerbilden hilft, wenn sie Wasser aus dem Boden aufnehmen kann.\n2. Welche Merkmale von Wurzel, Stängel und Blatt helfen bei der Versorgung der Frucht mit Zucker?\n3. Was nimmt die Wurzel außer Wasser noch aus dem Boden auf?\n\nAuf einem Foto klebt frischer Pollen am Kopf einer Hummel. Sie ist gerade in eine andere Feuerbohnenblüte gekrabbelt.\n\n4. Was muss ihr Kopf dort berühren, damit die Hummel Pollen an der richtigen Stelle abstreift?\n5. Erkläre den Weg vom Ort der Pollenbildung bis zu diesem Ziel. Nenne die beiden Stellen und die größeren Blütenteile, zu denen sie gehören.\n6. Welche Aufgabe haben dabei die roten Kronblätter?\n\nDie längliche Frucht der Feuerbohne heißt Hülse. Bei der Ernte findet die Klasse in einer Hülse sechs reife Bohnen, in einer anderen neun. Das sind Beispieldaten. Jede Hülse ist aus einer eigenen Blüte entstanden.\n\n7. Wie viele Samenanlagen muss jede dieser Blüten mindestens gehabt haben? Begründe mit der Entstehung der Samen.\n8. Erkläre auch, wie die vielen Blüten zur Zahl der Bohnen an der ganzen Pflanze beitragen.\n\n**B · Die Aufnahme**\n\nEine Nahaufnahme aus einer anderen Blüte zeigt, dass aus einem Pollenkorn ein Schlauch wächst. „Der Schlauch wächst. Die Eizelle ist also schon befruchtet“, meint Lou.\n\n9. Was hat Lou richtig beobachtet?\n10. Was muss der Film zusätzlich zeigen, damit eine Befruchtung belegt ist?\n\nSchreib deine Antworten auf und schick sie als eine Abgabe ab. Wenn du feststeckst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1304213-2237-553b-8f6f-8df58cc4bd08"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d1304213-2237-553b-8f6f-8df58cc4bd08",
+      "expectedStateVersion": 32
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1304213-2237-553b-8f6f-8df58cc4bd08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f1549f6-8341-53b0-8161-5eaeb2b37809"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1304213-2237-553b-8f6f-8df58cc4bd08",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · An der Bohnenpflanze**\n\n1. Die Pflanze braucht Wasser und Kohlenstoffdioxid, um mit Licht in den grünen Blättern Zucker zu bilden (Fotosynthese). Das Wasser kommt über die Wurzel aus dem Boden. Ohne Wasser fehlt ein Ausgangsstoff, und es entsteht kein Zucker. Sams Idee hilft nicht, weil die Wurzel das Wasser aufnimmt, nicht die Frucht.\n\n2. Wurzel: Sie ist stark verzweigt und hat viele feine Wurzelhaare. So hat sie eine große Oberfläche und nimmt viel Wasser auf. Stängel: Er hat Leitungsbahnen. Darin wird Wasser nach oben transportiert und Zucker zu den Früchten. Außerdem hält er das Blatt hoch zum Licht. Blatt: Es ist flach und groß und hat viel Chlorophyll. So fängt es viel Licht ein und bildet Zucker. Kleine Öffnungen lassen Kohlenstoffdioxid hinein.\n\n3. Die Wurzel nimmt auch Mineralstoffe (gelöste Salze, zum Beispiel Stickstoffverbindungen) auf.\n\n4. Der Kopf muss die Narbe des Stempels berühren. Sie ist klebrig, deshalb bleibt der Pollen dort hängen.\n\n5. Der Pollen entsteht im Staubbeutel. Der gehört zum Staubblatt. Die Hummel überträgt ihn auf die Narbe. Sie gehört zum Stempel. Das ist die Bestäubung. Auf der Narbe keimt das Pollenkorn und bildet einen Pollenschlauch. Er wächst durch den Griffel zum Fruchtknoten, ebenfalls Teil des Stempels. Darin wandert die Spermazelle zur Eizelle in der Samenanlage. Beide Stellen (Staubbeutel und Narbe) gehören also zu Staubblatt und Stempel.\n\n6. Die roten Kronblätter locken Hummeln und andere Insekten an. So kommt der Pollen zur Bestäubung in eine andere Blüte.\n\n7. Aus jeder befruchteten Samenanlage wird ein Samen. Bei sechs Bohnen musste die Blüte mindestens 6 Samenanlagen haben, bei neun Bohnen mindestens 9. Es können mehr gewesen sein, weil nicht jede Samenanlage befruchtet werden muss oder weiterwächst.\n\n8. Jede Blüte kann eine Hülse mit mehreren Samen bilden. Je mehr Blüten bestäubt und befruchtet werden, desto mehr Hülsen entstehen und desto mehr Bohnen hat die ganze Pflanze. Rechenbeispiel: 10 Blüten mit je 6 Bohnen ergeben 60 Bohnen.\n\n**B · Die Aufnahme**\n\n9. Lou hat richtig beobachtet, dass das Pollenkorn gekeimt ist und einen Pollenschlauch bildet. Das gehört zum Weg zur Befruchtung.\n\n10. Der Film muss zeigen, dass der Pollenschlauch die Samenanlage erreicht und die Spermazelle mit der Eizelle verschmilzt. Erst dieses Verschmelzen ist die Befruchtung. Ein wachsender Schlauch allein belegt sie nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Die Ernte am Gartenzaun“ mit 12 von 12 Punkten bestanden. Das Ergebnis ist gespeichert.**\n\n**Bewertung der Teile**\n\n- **A1, Versorgung mit Zucker (3 von 3):** Du hast erklärt, dass die Pflanze den Zucker im Blatt selbst bildet. Dafür braucht sie Wasser aus der Wurzel, Kohlenstoffdioxid und Licht. Die Wurzelhaare vergrößern die Oberfläche. Die Leitungsbahnen im Stängel bringen Wasser nach oben und Zucker zur Frucht. Das Blatt hat eine große grüne Fläche. Auch die Mineralstoffe hast du genannt. Deine Begründung, warum Sams Idee nicht hilft, ist richtig: Das Wasser nimmt die Wurzel auf, nicht die Frucht.\n- **A2, Pollentransport (3 von 3):** Der Weg ist vollständig: Staubbeutel am Staubblatt, Hummel, Narbe am Stempel. Dazu kommen Pollenschlauch, Griffel, Fruchtknoten und Samenanlage. Die Kronblätter locken Insekten an. Auch das hast du richtig genannt.\n- **A3, Rückwärtsfrage (3 von 3):** Jede Bohne ist ein Samen und ist aus einer eigenen befruchteten Samenanlage entstanden. Darum hatten die Blüten mindestens sechs und mindestens neun Samenanlagen. Dass es mehr gewesen sein können, hast du auch gesehen. Mit den vielen Blüten und Hülsen hast du die Bohnenzahl der ganzen Pflanze erklärt.\n- **B, Lous Schluss (3 von 3):** Du hast Lous richtige Beobachtung benannt, nämlich das Keimen und das Wachsen des Schlauchs. Du hast auch klar gesagt, dass erst das Verschmelzen von männlicher Zelle und Eizelle die Befruchtung belegt. Genau diese Stelle war im Gespräch vorher noch unscharf.\n\n**Zur Musterlösung:** Sie deckt sich inhaltlich mit deiner Abgabe. Dein Rechenbeispiel mit 10 Blüten zu je 6 Bohnen war eine schöne Zugabe.\n\nAls Nächstes schlägt SkillPilot das Ziel **„Beobachtungen dokumentieren und auswerten“** vor. Möchtest du damit weitermachen, oder bleibst du noch bei der Prüfung, falls du Fragen hast?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d1304213-2237-553b-8f6f-8df58cc4bd08"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d1304213-2237-553b-8f6f-8df58cc4bd08",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d1304213-2237-553b-8f6f-8df58cc4bd08",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f1549f6-8341-53b0-8161-5eaeb2b37809"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beobachtungen dokumentieren und auswerten\n\nHier geht es darum, genau hinzuschauen und das **Gesehene** vom **Vermuteten** zu trennen. An einem Strauch hat ein Blatt Löcher, das nächste sieht ganz heil aus. Hat da eine Raupe gefressen? Das weißt du noch nicht. Die Löcher könnten auch von einem Käfer stammen.\n\nAls Beispiel steht hier ein Rohprotokoll vom Wiesenrand im Sommer:\n\n| Blatt | Rand | Löcher |\n| --- | --- | --- |\n| links | kleine Zähne | keine |\n| rechts | kleine Zähne | mehrere |\n\nDie Ränder gleichen sich. Bei den Löchern kann man zwei Gruppen bilden: ohne Löcher (links), mit Löchern (rechts). Wenn du „Raupe“ in die letzte Spalte schreibst, geht die Beobachtung verloren.\n\n**Deine Aufgabe: Was wächst am Rand des Wegs?**\n\nSchau dir etwa 4 Minuten lang von einem sicheren Weg aus verschiedene niedrige Pflanzen an. Lass sie unberührt.\n\n- Achte darauf, wie weit die Blüten sind: geschlossene Knospen, offene Blüten und verblühte Reste.\n- Wähle selbst noch ein Merkmal, zum Beispiel die Blattform.\n- Schreib dein Rohprotokoll gleich als Tabelle mit Ort, Jahreszeit und einer Zeile pro Pflanze.\n- Unterscheide „keine Blüten“ von „nicht erkennbar“.\n\nDanach beantwortest du diese Fragen:\n\n1. Zeige in Gruppen, bei welchen Pflanzen du Knospen, offene Blüten oder verblühte Reste siehst. Eine Pflanze kann in mehreren Gruppen stehen.\n2. Was haben die Pflanzen bei deinem eigenen Merkmal gemeinsam, und was ist verschieden?\n3. Kannst du entscheiden, welche Pflanze zuerst geblüht hat? Begründe.\n\nFalls du gerade keine Blüten siehst, vergleiche diese Beispieldaten von einem Wiesenweg im Sommer. Links sind Blüten offen, die Blätter schmal. Rechts siehst du nur geschlossene Knospen und schmale Blätter. Halte auch dann deine eigene Beobachtung im Rohprotokoll fest.\n\nDu kannst deine Tabelle und die Antworten hier einfügen. Wenn du vorher etwas erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0380f992-723a-513d-8c3f-8ca7f8e0394f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+      "expectedStateVersion": 35
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

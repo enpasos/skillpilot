@@ -1,0 +1,766 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "14721ec2-0988-5578-a443-f60edea6b399",
+ "label": "how-learning-changes-connections",
+ "title": "Wie Lernen Verbindungen verändert",
+ "taskId": "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb",
+ "contentSha256": "sha256:3d92077cbb27b965ec1eb74ba756674692b69582b6958f24e0568f9004bff8c1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback how-learning-changes-connections: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5295340fc4e67e19fc5dc7e3a36c2e6465a7f1a70703064908f92bc56e5da113"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "mating-and-competition-in-primates",
+   "the-african-origins-of-our-species",
+   "tools-language-and-dispersal",
+   "how-sensory-cells-convert-stimuli",
+   "nerves-and-hormones-under-stress",
+   "how-excitation-and-inhibition-interact",
+   "how-learning-changes-connections",
+   "recording-and-imaging-neural-activity",
+   "when-signals-in-the-brain-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-lk/autopilot/walk-autopilot-transcript-79.json",
+   "finalSha256": "sha256:64c74adcd3c8545fdbcb0ddde889f403491d9424dc9f381691782bf470487cac",
+   "sha256": "sha256:32d67cb1ed7c9bee2e29604bd8f87523ebdf44a425c778acb2da4c63c4c7d613",
+   "bytes": 317929,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 49,
+   "firstGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+   "chosenBy": "backend",
+   "startedInTurn": 48
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+     "completed": true,
+     "turn": 52,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+     "completed": true,
+     "turn": 55,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 53,
+   "conversation": 13,
+   "stoppedAtGoalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 54,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e0b5a84877bb8a65a51f20a4e9e92758ffcd01cad0fcb8c4e5c3715b6aaaec1c",
+    "rubricRevision": "sha256:23927f23ae9c44f68b91d21a801da6f250f0dc02f5dbca840751d28e1391c854",
+    "fingerprint": "sha256:ac7c1ab85a61388fea2c5f20bf8ac494948d3862710f795a1fe6fc4ffe80000e",
+    "passedAt": "2026-12-25T08:39:17.399436Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 56,
+   "taskCoverage": 1,
+   "handedInTurn": 57,
+   "evaluatedInTurn": 57,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 57,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 57,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e0b5a84877bb8a65a51f20a4e9e92758ffcd01cad0fcb8c4e5c3715b6aaaec1c",
+    "rubricRevision": "sha256:23927f23ae9c44f68b91d21a801da6f250f0dc02f5dbca840751d28e1391c854",
+    "fingerprint": "sha256:ac7c1ab85a61388fea2c5f20bf8ac494948d3862710f795a1fe6fc4ffe80000e",
+    "passedAt": "2026-12-25T08:39:17.399436Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+   "toTitle": "Neurophysiologische Verfahren",
+   "to": {
+    "block": "recording-and-imaging-neural-activity",
+    "unitId": "92620ddc-3a05-5cdb-b234-4161dc50723a"
+   },
+   "turn": 57,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 48,
+   "goalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 55,
+   "goalId": "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 57,
+   "goalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:37:13.630Z",
+   "endedAt": "2026-12-25T08:38:09.281Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:38:10.164Z",
+   "endedAt": "2026-12-25T08:39:24.005Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "347110a1-1d2e-5195-8acc-64e7e3893ce5": "Zelluläre Lernprozesse",
+  "a46cafde-7359-5249-8754-19aaa3174ba4": "Plastische Verbindungsänderungen an gegebenen Netzmodellen erklären",
+  "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb": "Ein Duft an der Weggabelung",
+  "afde0001-d7d7-5ed3-8a60-383e8da5620e": "Neurophysiologische Verfahren",
+  "c1262ffc-f072-53d4-b1ae-56a8b39dc81a": "Ein spitzer Stein unter der Pfote"
+ },
+ "cost": {
+  "coachUsd": 0.6483,
+  "learnerUsd": 0.1786,
+  "totalUsd": 0.8269
+ },
+ "startedAt": "2026-12-25T08:37:13.630Z",
+ "finishedAt": "2026-12-25T08:39:24.005Z",
+ "transcript": [
+  {
+   "index": 48,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: „Ein spitzer Stein unter der Pfote“**\n\n**A · Die Bewegung**\n\n*Bahn still, Summation:*\n- Bei 18 ms wirkt nur der erste Impuls von P: +7,5 mV. Das reicht weder für M (13,5 mV) noch für N (16,5 mV).\n- Bei 24 ms gilt: 4,5 + 7,5 + 5,5 = 17,5 mV.\n- Zwischen 18 und 24 ms steigt die Summe geradlinig von 7,5 auf 17,5 mV. Danach klingt sie ab. Der höchste Wert ist also 17,5 mV.\n- 17,5 ≥ 13,5, also feuert M. 17,5 ≥ 16,5, also feuert N. Beide Gruppen ziehen.\n- Die zeitliche Summation ist die Addition der beiden P-Impulse. Die räumliche Summation ist die Addition von P und Q an verschiedenen Synapsen.\n- Der erste Beitrag von P ist von 7,5 auf 4,5 mV gesunken. Er hat 7,5 − 4,5 = 3,0 mV verloren, das sind 40 %.\n\n*Bahn aktiv, Ende von H:*\n- Bei 24 ms gilt: 17,5 − 3,25 = 14,25 mV am Ziel von H. Bei 18 ms wirkt H nicht, dort bleibt es bei 7,5 mV.\n- Endet H an M, hat M 14,25 mV. Das ist über 13,5, also feuert M weiter. N hat 17,5 mV und feuert auch. Beide Gruppen ziehen, die Bahn würde nichts ändern.\n- Endet H an N, hat N 14,25 mV. Das ist unter 16,5, also feuert N nicht. M hat 17,5 mV und feuert. Nur eine Gruppe zieht.\n- Also endet H an N.\n- Die stumme Zelle N bleibt beim höchsten Potenzial 16,5 − 14,25 = 2,25 mV unter ihrer Schwelle.\n\n*Warum Erregung und Hemmung:*\n- Ohne Hemmung ziehen immer beide Gruppen. Die Zugkraft ließe sich dann nicht verringern.\n- Ohne Erregung gäbe es kein Signal, das H abschwächen könnte.\n- Ohne die Synapsen von Q gilt bei stiller Bahn: 4,5 + 7,5 = 12 mV. Das ist der höchste Anstieg. Er liegt unter 13,5 und unter 16,5, also zieht dann keine Gruppe. Q bringt also erst beide Gruppen über die Schwelle.\n- Erst die Hemmung durch H an N nimmt eine Gruppe wieder heraus. So wird die Kraft bei gleichem Reiz von „beide Gruppen“ auf „eine Gruppe“ verändert.\n\n**B · Ein anderer Zeitpunkt**\n\nAm Ziel von H gilt:\n- Bei 18 ms: 7,5 − 3,25 = 4,25 mV.\n- Bei 24 ms: 17,5 − 0,5 = 17,0 mV.\n- Dazwischen steigt die Summe geradlinig. Der höchste Wert ist 17,0 mV.\n\n*Satz 1: „H senkt den ersten Messwert stärker als zuvor.“* Das stimmt. In A war H bei 18 ms ohne Beitrag, jetzt sind es −3,25 mV. Der Messwert fällt von 7,5 auf 4,25 mV.\n\n*Satz 2: „Darum muss die Bewegung jetzt noch schwächer sein.“* Das stimmt nicht.\n- Entscheidend ist der höchste Wert bei 24 ms. Dort hemmt H nur noch mit −0,5 statt −3,25 mV.\n- Der höchste Wert am Ziel von H liegt jetzt bei 17,0 mV statt 14,25 mV.\n- Endet H an N, liegt N mit 17,0 mV um 0,5 mV über der Schwelle von 16,5 mV und feuert. Endet H an M, feuert M mit 17,0 mV erst recht.\n- In beiden Fällen feuern M und N, und beide Gruppen ziehen. Die Bewegung ist also nicht schwächer, sondern so stark wie bei stiller Bahn.\n- Der Schluss aus dem ersten Messwert ist falsch, weil das Feuern vom Maximum abhängt, nicht vom frühen Wert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und „Ein spitzer Stein unter der Pfote“ ist damit gemeistert.\n\n**Bewertung der Teile**\n\n- **A1, Summation (3 von 3):** Bei 18 ms reichen 7,5 mV für keine der beiden Zellen. Bei 24 ms ergibt 4,5 + 7,5 + 5,5 = 17,5 mV. Die zeitliche Summation (zwei P-Impulse) und die räumliche Summation (P und Q) hast du richtig getrennt. Der Verlust des ersten P-Beitrags beträgt 3,0 mV.\n- **A2, Ende von H (3 von 3):** Du hast beide Verschaltungen verglichen. Endet H an M, feuern M und N weiter. Das widerspricht der Beobachtung, dass nur eine Gruppe zieht. Also endet H an N, das 2,25 mV unter der Schwelle bleibt.\n- **A3, beide Synapsentypen (3 von 3):** Ohne Q bleibt der höchste Anstieg bei 12 mV, und keine Gruppe zieht. Ohne Hemmung würden immer beide Gruppen ziehen. Erst die gezielte Hemmung von N nimmt eine Gruppe heraus und stuft so die Kraft ab.\n- **B, Prüfung der beiden Sätze (3 von 3):** Der erste Satz stimmt, denn bei 18 ms bleiben nur 4,25 statt 7,5 mV. Der zweite Satz ist falsch. Entscheidend ist der Höchstwert bei 24 ms, und der liegt mit 17,0 mV über beiden Schwellen. Deshalb ziehen beide Gruppen.\n\nDie Musterlösung kommt zum selben Ergebnis wie du, auch bei den Zwischenwerten (14,25 mV, 2,25 mV, 12 mV, 4,25 mV und 17,0 mV). Besonders gut war, dass du in Teil B nicht auf den frühen Messwert hereingefallen bist und mit dem Maximum argumentiert hast.\n\n**Wie geht es weiter?** Das nächste Thema ist „Zelluläre Lernprozesse“. Es geht darum, was sich beim Üben zwischen zwei Nervenzellen verändern kann, zum Beispiel neue Kontakte, mehr Botenstoff oder mehr Rezeptoren. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 21.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zelluläre Lernprozesse\n\nStell dir eine Bühnenhelferin vor, die den Ablauf eines Stücks übt. Am Anfang sagt ihr der kurze Klingelton wenig. Nach einigen Proben greift sie beim Klingeln zum Seil für den Vorhang. Was kann sich dabei zwischen zwei Nervenzellen verändert haben?\n\nErzähl mir gern zuerst deine eigene Idee dazu. Wenn dir das Thema neu ist oder du unsicher bist, erkläre ich es dir auch direkt an einem Beispiel.\n\nDanach kommt eine Aufgabe zum Anwenden:\n\n**Ein Muster aus erhabenen Punkten**\nEin Modell zeigt eine erregende Synapse in einem Netz, das Tastmuster verarbeitet. Eine Gruppe übt, Punktmuster zu unterscheiden. Eine Vergleichsgruppe berührt dieselben Muster gleich lange, aber ohne diese Aufgabe. Vorher und einige Tage später löst ein einzelner Impuls am untersuchten Kontakt jeweils ein EPSP aus. Die Werte in der Tabelle sind erfundene Mittelwerte aus vielen Wiederholungen bei gleichem Ruhepotenzial.\n\n| Gruppe | EPSP vorher | EPSP später |\n| --- | --- | --- |\n| mit Übung | 1,2 mV | 1,8 mV |\n| ohne Übung | 1,2 mV | 1,2 mV |\n\nNur in der Gruppe mit Übung verschmelzen später pro Impuls im Mittel mehr Bläschen mit der Membran des Endknöpfchens. Alle Bläschen enthalten gleich viel Botenstoff. Die Rezeptoren sind noch nicht alle besetzt.\n\n1. Erkläre mit den Bläschen einen möglichen Grund für den Unterschied zwischen den Gruppen. Wie stark hat sich das mittlere EPSP in jeder Gruppe geändert?\n2. Stell dir vor, du gibst vor und nach dem Üben dieselbe Menge Botenstoff auf dieselbe Weise direkt an die empfangende Membran. Welches Ergebnis erwartest du, wenn sich allein die Freisetzung geändert hat? Was würde eine größere Antwort bei diesem Vergleich bedeuten?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "afde0001-d7d7-5ed3-8a60-383e8da5620e"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sich die Synapse beim Üben verstärkt hat: Die Endknöpfchen setzen mehr Botenstoff frei, oder die empfangende Seite reagiert stärker, zum Beispiel durch mehr Rezeptoren. Dadurch wird das EPSP größer, und die Verbindung zwischen den beiden Nervenzellen wird beim Klingelton wirksamer.",
+   "coach": [
+    "Deine Idee passt gut. Sie nennt schon die zwei Seiten, an denen sich etwas ändern kann. Die sendende Seite gibt mehr Botenstoff ab. Die empfangende Seite baut mehr Rezeptoren ein. Beides macht das EPSP größer. Dann wirkt derselbe Klingelton stärker auf die nachgeschaltete Zelle. Solche Veränderungen können auch Tage nach dem Üben noch bestehen.\n\nDas ist noch keine Aufgabenlösung. Dafür musst du die Zahlen aus der Tabelle benutzen und unterscheiden, welche Seite sich verändert hat. Bearbeite jetzt bitte die Aufgabe:\n\n1. Um wie viel mV und um wie viel Prozent hat sich das mittlere EPSP in jeder Gruppe geändert? Erkläre mit den Bläschen den Weg von der Veränderung am Endknöpfchen bis zum größeren EPSP. Warum dient die Gruppe ohne Übung als Vergleich?\n2. Du gibst vor und nach dem Üben dieselbe Menge Botenstoff direkt auf die empfangende Membran. Welches Ergebnis erwartest du, wenn sich allein die Freisetzung geändert hat? Was würde es bedeuten, wenn die Antwort nach dem Üben größer wäre?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Änderung des EPSP**\n\nMit Übung: 1,8 mV − 1,2 mV = 0,6 mV. Prozent: 0,6 / 1,2 = 0,5, also +50 %.\nOhne Übung: 1,2 mV − 1,2 mV = 0 mV, also 0 %.\nKontrolle: 1,2 · 1,5 = 1,8. Das stimmt.\n\n**Weg vom Endknöpfchen zum größeren EPSP:**\nNach dem Üben verschmelzen pro Impuls im Mittel mehr Bläschen mit der Membran des Endknöpfchens. Jedes Bläschen enthält gleich viel Botenstoff, also gelangt insgesamt mehr Botenstoff in den synaptischen Spalt. Er diffundiert zur empfangenden Membran und bindet dort an mehr Rezeptoren, weil noch nicht alle besetzt waren. Dadurch öffnen sich mehr Ionenkanäle, es strömen mehr positive Ionen ein, und die Membran wird stärker depolarisiert. Das EPSP ist größer.\n\n**Warum die Gruppe ohne Übung?**\nSie berührt dieselben Muster gleich lange, nur ohne die Übungsaufgabe. Wäre das EPSP nur durch Zeit, wiederholte Reize oder Berührung größer geworden, müsste es sich auch bei ihr ändern. Es bleibt aber gleich. Die Verstärkung hängt also mit dem Üben zusammen und nicht mit bloßem Berühren oder dem Vergehen der Zeit.\n\n**2. Direkte Gabe von Botenstoff**\n\nWenn sich allein die Freisetzung geändert hat, ist die empfangende Seite unverändert. Dieselbe Menge Botenstoff direkt auf die Membran sollte dann vorher und nachher etwa dieselbe Antwort auslösen, also gleich großes EPSP bzw. gleiche Depolarisation, im Rahmen der Messschwankung.\n\nWäre die Antwort nach dem Üben größer, hätte sich auch die empfangende Seite verändert, zum Beispiel durch mehr Rezeptoren oder eine höhere Empfindlichkeit der Kanäle. Dann wäre die Verstärkung nicht nur durch mehr Freisetzung erklärt, sondern zumindest teilweise postsynaptisch.",
+   "coach": [
+    "Diese Aufgabe hast du sauber gelöst:\n\n- **Zahlen:** Mit Übung steigt das EPSP um 0,6 mV (+50 %), ohne Übung um 0 mV. Dein Gegencheck 1,2 · 1,5 = 1,8 stimmt.\n- **Weg zum größeren EPSP:** Mehr Bläschen setzen mehr Botenstoff frei. Mehr Rezeptoren werden besetzt, mehr Kanäle öffnen sich, und es strömt mehr positive Ladung ein.\n- **Kontrollgruppe:** Sie zeigt, dass die Verstärkung am Üben liegt und nicht an Zeit oder bloßer Berührung.\n- **Direkte Gabe von Botenstoff:** Bei einer reinen Änderung der Freisetzung erwartest du eine gleiche Antwort. Eine größere Antwort deutest du richtig als zusätzliche Änderung auf der empfangenden Seite.\n\nFür das ganze Lernziel fehlt noch ein Teil. Bisher ging es nur um eine Veränderung an einem vorhandenen Kontakt. Das Lernziel umfasst auch neue Synapsen und die Frage, was ein größeres EPSP allein verrät. Dazu eine zweite, kurze Aufgabe:\n\nBei einer Gruppe, die ein Tastmuster geübt hat, steigt ein Impuls an einer Zielzelle später von 4 mV auf 6 mV. Dabei gibt es zwei mögliche Erklärungen:\n\n- **A:** Am Axon ist ein weiterer Zweig gewachsen, der eine dritte Synapse mit je +2 mV bildet.\n- **B:** Die Zahl der Kontakte ist gleich geblieben, aber an einem Kontakt wird mehr Botenstoff freigesetzt.\n\n1. Erkläre, wie A und B jeweils zum größeren EPSP führen. Rechne dabei für A mit den Beiträgen der einzelnen Synapsen.\n2. Kann man allein aus „4 mV → 6 mV\" schließen, ob A oder B zutrifft? Begründe das.\n3. Was würde sich bei der Verbindung ändern, wenn das Endknöpfchen nach längerer Zeit weniger Botenstoff abgibt?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wie A und B zum größeren EPSP führen**\n\nAnnahme: Vorher gibt es zwei Synapsen mit je +2 mV. Ihre EPSPs addieren sich (Summation) zu 4 mV.\n\n**A (neuer Zweig):** Die dritte Synapse kommt neu dazu. Rechnung: 2 mV + 2 mV + 2 mV = 6 mV. Am Axon gibt es also mehr Kontaktstellen. Pro Impuls wird an mehr Orten Botenstoff freigesetzt und mehr Rezeptoren werden besetzt. Die Beiträge summieren sich an der Zielzelle.\n\n**B (gleiche Zahl von Kontakten):** Es bleiben zwei Synapsen. An einer werden pro Impuls mehr Bläschen freigesetzt, also mehr Botenstoff. Es werden mehr Rezeptoren besetzt und mehr Kanäle öffnen sich. Dieser Kontakt liefert dann z. B. 4 mV statt 2 mV. Rechnung: 4 mV + 2 mV = 6 mV.\n\nKontrolle: Beide Wege ergeben 6 mV, und das sind +2 mV, also +50 % gegenüber 4 mV.\n\n**2. Kann man allein aus 4 mV → 6 mV auf A oder B schließen?**\n\nNein. Das gemessene EPSP an der Zielzelle ist nur die Summe aller Beiträge. Beide Erklärungen führen zu genau 6 mV, die Zahl passt also zu beiden. Um sie zu unterscheiden, bräuchte man zusätzliche Information:\n- Man müsste die einzelnen Kontakte getrennt messen oder zählen, ob es eine Synapse mehr gibt, zum Beispiel im Mikroskop.\n- Man könnte auch prüfen, ob an einem bestehenden Kontakt mehr Botenstoff freigesetzt wird.\n\nAußerdem können beide Veränderungen gleichzeitig auftreten.\n\n**3. Weniger Botenstoff nach längerer Zeit**\n\nGibt das Endknöpfchen weniger Botenstoff ab, werden weniger Rezeptoren besetzt und weniger Kanäle öffnen sich. Es strömt weniger positive Ladung ein, das EPSP wird kleiner. Die Verbindung wird also schwächer, die Synapse wird abgeschwächt. Der Reiz wirkt dann weniger stark auf die nachgeschaltete Zelle, und die Schwelle für ein Aktionspotenzial wird seltener erreicht. Das ist das Gegenstück zur Verstärkung. Der Kontakt bleibt dabei bestehen, nur seine Wirkung ändert sich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Antworten haben beide Teile des Lernziels gezeigt, deshalb ist es nach meiner Einschätzung gemeistert und gespeichert: **Zelluläre Lernprozesse**.\n\n- **Veränderung an einem vorhandenen Kontakt:** Du hast die Änderung des EPSP bei beiden Gruppen nachgerechnet (+0,6 mV, also +50 %, und 0 mV). Du hast den Weg von mehr verschmelzenden Bläschen bis zum größeren EPSP erklärt. Die Kontrollgruppe hast du richtig eingeordnet.\n- **Direkte Gabe von Botenstoff:** Du hast vorhergesagt, dass die Antwort bei einer reinen Änderung der Freisetzung gleich bleibt. Eine größere Antwort hast du als Änderung auf der empfangenden Seite gedeutet.\n- **Neue Synapse und Abschwächung:** Du hast beide Erklärungen für 4 mV → 6 mV nachgerechnet. Du hast begründet, dass der Wert allein nicht verrät, welche zutrifft. Auch die Abschwächung durch weniger Botenstoff hast du richtig erklärt.\n\nDas nächste Lernziel wäre **Plastische Verbindungsänderungen an gegebenen Netzmodellen erklären**. Dabei geht es darum, wie eine veränderte Verbindung dieselben Eingangssignale anders verarbeiten lässt. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum bisherigen Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. „Zelluläre Lernprozesse\" ist gespeichert. Beim nächsten Mal kannst du direkt mit dem nächsten Lernziel weitermachen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Plastische Verbindungsänderungen an gegebenen Netzmodellen erklären\n\nWeiter geht es mit diesem Ziel. Ich weiß nicht, was du dazu schon in einer früheren Sitzung gelöst hast. Was hast du davon schon bearbeitet? Die Aufgabe unten ist auf jeden Fall neu und verbindet alle Teile.\n\n**Kurz zur Idee:** Eine Staffelläuferin ruft „Jetzt!“. Nach vielen Proben streckt ihre Partnerin bei diesem Ruf die Hand aus. Im Netzmodell kommen vor und nach dem Üben dieselben Impulse an. Die Verbindung für den Ruf ist aber stärker geworden. Dadurch ändert sich die Summe der Beiträge an der Zielzelle. Erst wenn sie am Axonanfang die Schwelle von 15 mV erreicht, feuert die Zielzelle.\n\n**Aufgabe: „Ein Licht am Rand der Bühne“**\n\nEine Tänzerin übt, nach einem Lichtsignal den Blick geradeaus zu richten. Im erfundenen Netzmodell treffen vor dem Üben und Tage später dieselben Impulse ein. Ein Weg erregt die Zielzelle direkt. Über einen zweiten Weg feuert eine hemmende Zelle vor und nach dem Üben gleich. Die beiden Beiträge am Axonanfang ändern sich im gleichen Verhältnis und sind gleichzeitig am stärksten. Die Tabelle gibt ihre Spitzenwerte an. Ab einem Anstieg um 15 mV löst die Zielzelle eine Blickwendung aus.\n\n| Eingang an der Zielzelle | vorher | später |\n| --- | --- | --- |\n| direkter Weg | +18 mV | +18 mV |\n| hemmende Zelle | −2 mV | −9 mV |\n\n1. Erkläre die Reaktion in beiden Durchgängen. Warum bleibt die Blickwendung trotz der stärkeren Verbindung aus?\n2. Ein weiteres Licht erregt die Zielzelle über einen eigenen Eingang. Wie viel muss es später mindestens gleichzeitig beitragen, damit sich der Blick doch wendet?\n3. Belege mit zwei verschiedenen möglichen Beiträgen, dass eine solche Blickwendung die Stärke dieses Eingangs nicht eindeutig verrät.\n\nSchreib deine Lösung gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich dir den fehlenden Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "afde0001-d7d7-5ed3-8a60-383e8da5620e"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erklärung der beiden Durchgänge**\n\nIch addiere die Beiträge am Axonanfang, weil sie gleichzeitig am stärksten sind.\n- Vorher: +18 mV + (−2 mV) = +16 mV. Das sind mindestens 15 mV, also wird die Schwelle erreicht und die Blickwendung wird ausgelöst.\n- Später: +18 mV + (−9 mV) = +9 mV. Das sind weniger als 15 mV, also wird die Schwelle nicht erreicht und die Blickwendung bleibt aus.\n\nDie Verbindung zur hemmenden Zelle ist durch das Üben stärker geworden, denn ihr Beitrag ist von −2 mV auf −9 mV gewachsen. Die Impulse sind dieselben geblieben, und der direkte erregende Weg ist unverändert bei +18 mV. Die stärkere Hemmung zieht aber 7 mV mehr von der Summe ab. Dadurch rutscht die Summe unter die Schwelle. Eine stärkere Verbindung führt also nicht automatisch zu mehr Reaktion, denn es kommt darauf an, ob sie erregt oder hemmt.\n\n**2. Mindestbeitrag des weiteren Lichts**\n\nEs muss gelten: 9 mV + x ≥ 15 mV, also x ≥ 6 mV.\nProbe: 9 + 6 = 15 mV, das ist genau die Schwelle. Das zweite Licht muss später also mindestens +6 mV gleichzeitig beitragen.\n\n**3. Beleg, dass die Blickwendung die Stärke des Eingangs nicht eindeutig verrät**\n\n- Beitrag +6 mV: 9 + 6 = 15 mV, die Zielzelle feuert und der Blick wendet sich.\n- Beitrag +10 mV: 9 + 10 = 19 mV, die Zelle feuert ebenfalls und der Blick wendet sich.\n\nDie Blickwendung sieht in beiden Fällen gleich aus, obwohl der Eingang einmal 6 mV und einmal 10 mV beiträgt. Man sieht nur, dass die Schwelle erreicht wurde. Aus der Reaktion lässt sich daher nur schließen, dass der Beitrag mindestens 6 mV beträgt, nicht aber, wie stark er genau ist.",
+   "coach": [
+    "Das hast du sauber gelöst, und ich habe das Ziel „Plastische Verbindungsänderungen an gegebenen Netzmodellen erklären“ als gemeistert gespeichert.\n\n- **Teil 1:** Du hast die Summen bei gleichen Eingangssignalen mit der Schwelle verglichen. Vorher ergeben sich +16 mV und damit die Blickwendung, später nur +9 mV und damit keine. Außerdem hast du richtig erkannt, dass die Verbindung zur hemmenden Zelle stärker wurde. Das erklärt, warum eine stärkere Verbindung hier die Reaktion verringert.\n- **Teil 2:** Du hast den Mindestbeitrag richtig bestimmt: x ≥ 6 mV. Die Probe mit genau 15 mV hast du selbst gemacht.\n- **Teil 3:** Mit +6 mV und +10 mV hast du gezeigt, dass dieselbe Reaktion zu verschiedenen Eingangsstärken passt. Aus der Blickwendung folgt also nur eine Untergrenze.\n\nAls Nächstes steht eine Prüfung an: „Ein Duft an der Weggabelung“. Sie verbindet genau diese Ideen mit neuen Aufgaben. Möchtest du direkt dort weitermachen, oder hast du erst noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a46cafde-7359-5249-8754-19aaa3174ba4",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 11
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Duft an der Weggabelung\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst die Lösung am Ende einmal vollständig ab. Vorher kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Du kannst höchstens 12 Punkte erreichen.\n\n**Aufgabe**\n\nIn einem erfundenen Lernversuch übt ein Tier, an einer Weggabelung je nach Duft abzubiegen oder geradeaus zu laufen. Im Modell löst ein Impuls der Zelle Z das Abbiegen aus. Sonst läuft das Tier geradeaus.\n\nDie Duftstoffe heißen im Modell wie ihre Eingangszellen P, Q und R. Jeder Stoff löst genau einen Impuls in seiner Zelle aus. Jeder Duftstoff trägt bei gleicher Verbindungsstärke allein genauso viel bei wie im Gemisch. Im Gemisch wirken die Beiträge zur selben Zeit. Das gilt vor dem Training und beim Test eine Woche später. Addiere die Beiträge am Axonanfang von Z. Ab einem Anstieg um 11,5 mV feuert Z. Andere Eingänge gibt es nicht. In einem Vergleich ohne Training bleiben alle Beiträge gleich.\n\n| Verbindung zu Z | vor dem Training | beim Test |\n| --- | --- | --- |\n| von P | +4,5 mV | +4,5 mV |\n| von Q | +8,5 mV | +3,5 mV |\n| von R | +5,5 mV | unbekannt |\n\n**A · Die Spur im Netz**\n\nAm Kontakt von Q setzt ein Impuls noch genauso viel Botenstoff frei wie vor dem Training. In der Membran gegenüber sitzen jetzt weniger Rezeptoren. Jeder dieser Rezeptoren öffnet bei Bindung des Botenstoffs einen Kanal für positive Ionen. In beiden Fällen bindet der Botenstoff an denselben Anteil der vorhandenen Rezeptoren. Alles andere an diesem Kontakt bleibt gleich.\n\n- Erkläre auf Zellebene, warum der Impuls von Q beim Test weniger bewirkt. Auf welcher Seite der Synapse liegt die Änderung?\n- Welchen Weg nimmt das Tier beim Gemisch aus P und Q vor dem Training, welchen danach? Erkläre mit den Summen und der Schwelle, warum sich die Reaktion trotz gleicher Eingangsimpulse ändert. Wie weit bleibt der kleinere Anstieg unter der Schwelle?\n- Beim Gemisch aus P und R biegt das Tier erst nach dem Training ab. R allein löst auch dann kein Abbiegen aus. Welche Werte kommen beim Test für den Beitrag von R infrage? Begründe die Grenzen und gib an, ob die Randwerte dazugehören. Prüfe auch das Ergebnis vor dem Training für dieses Gemisch.\n\n**B · Ein ungetestetes Gemisch**\n\n„Q trägt beim Test immer noch zur Erregung bei. Also wird das Tier mit Q und R zusammen genauso sicher abbiegen wie mit P und R.“\n\nPrüfe beide Sätze aus dem erfundenen Versuchsbericht. Zeige mit passenden Zahlen für R, welche Wege beim neuen Gemisch mit allen Angaben vereinbar sind.\n\nGib deine Lösung ab, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe (alle Teilaufgaben)**\n\n**A · Die Spur im Netz**\n\n*Teil 1: Zellebene*\nDie Präsynapse von Q setzt pro Impuls gleich viel Botenstoff frei. Der Botenstoff bindet an denselben Anteil der Rezeptoren. Da beim Test weniger Rezeptoren in der Membran sitzen, binden weniger Moleküle und es öffnen sich weniger Kanäle für positive Ionen. Es strömen weniger positive Ionen ein, die Depolarisation an der postsynaptischen Membran fällt kleiner aus (+8,5 mV → +3,5 mV). Die Änderung liegt also auf der postsynaptischen Seite, bei den Rezeptoren von Z. Die Freisetzung ist unverändert.\n\n*Teil 2: Gemisch P + Q*\n- Vor dem Training: 4,5 + 8,5 = 13,0 mV. Das sind mindestens 11,5 mV, also feuert Z und das Tier biegt ab.\n- Beim Test: 4,5 + 3,5 = 8,0 mV. Das sind weniger als 11,5 mV, also feuert Z nicht und das Tier läuft geradeaus.\n\nDie Eingangsimpulse sind gleich, aber der Beitrag von Q ist kleiner geworden, daher sinkt die Summe unter die Schwelle. Der Anstieg bleibt 11,5 − 8,0 = 3,5 mV unter der Schwelle.\n\n*Teil 3: Gemisch P + R*\nVor dem Training: 4,5 + 5,5 = 10,0 mV. Das sind weniger als 11,5 mV, also kein Abbiegen. Das passt zum Bericht.\n\nBeim Test sei der Beitrag von R gleich x.\n- Mit P zusammen muss Z feuern: 4,5 + x ≥ 11,5, also x ≥ 7,0 mV.\n- R allein löst kein Abbiegen aus: x < 11,5 mV.\n\nAlso gilt 7,0 mV ≤ x < 11,5 mV.\n- Die untere Grenze 7,0 gehört dazu. Dann ist die Summe genau 11,5 mV und die Schwelle ist erreicht.\n- Die obere Grenze 11,5 gehört nicht dazu. Bei x = 11,5 würde R allein die Schwelle erreichen und Z feuern lassen.\n\n**B · Ein ungetestetes Gemisch**\n\n*Satz 1:* „Q trägt beim Test immer noch zur Erregung bei.“ Das stimmt, denn Q liefert noch +3,5 mV.\n\n*Satz 2:* „Also biegt das Tier mit Q und R genauso sicher ab wie mit P und R.“ Das folgt nicht. Q + R ergibt 3,5 + x, und das muss mindestens 11,5 mV sein, also x ≥ 8,0 mV. Bekannt ist aber nur 7,0 ≤ x < 11,5.\n\nBeispiele:\n- x = 7,0 mV: Q + R = 10,5 mV, das ist unter der Schwelle, also geradeaus. P + R = 11,5 mV, also Abbiegen.\n- x = 8,0 mV: Q + R = 11,5 mV, genau an der Schwelle, also Abbiegen.\n- x = 10,0 mV: Q + R = 13,5 mV, also Abbiegen.\n\nMit allen Angaben sind also beide Wege möglich: Für 7,0 ≤ x < 8,0 läuft das Tier geradeaus, für 8,0 ≤ x < 11,5 biegt es ab. Bei P + R biegt das Tier dagegen für jedes x im erlaubten Bereich ab. Satz 1 ist richtig, Satz 2 ist nicht belegt und kann falsch sein, weil Q allein 4,5 mV weniger beiträgt als P und das Gemisch deshalb schwächer ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Duft an der Weggabelung“ bestanden, mit **11,5 von 12 Punkten**. Die Bestehensgrenze lag bei 10 Punkten. Das Ergebnis ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1, Zellebene (3/3):** Du hast richtig erklärt, dass weniger Rezeptoren zu weniger geöffneten Kanälen und weniger Einstrom positiver Ionen führen. Das EPSP ist dadurch kleiner. Die Änderung liegt postsynaptisch an Z, die Freisetzung bleibt gleich.\n- **A2, Gemisch P + Q (3/3):** Vor dem Training ergeben sich 13,0 mV und das Tier biegt ab. Beim Test sind es 8,0 mV und das Tier läuft geradeaus. Du hast den Abstand von 3,5 mV zur Schwelle angegeben und die Änderung mit dem kleineren Beitrag von Q bei gleichen Impulsen begründet.\n- **A3, Wertebereich für R (3/3):** Du hast 7,0 mV ≤ x < 11,5 mV hergeleitet. Die Untergrenze gehört dazu, die Obergrenze nicht. Auch die Prüfung vor dem Training (10,0 mV, kein Abbiegen) war richtig.\n- **B, Ungetestetes Gemisch (2,5/3):** Satz 1 stimmt und Satz 2 folgt nicht. Dafür hast du mit x = 7,0 mV und mit x = 8,0 oder 10,0 mV beide möglichen Wege gezeigt. Außerdem hast du die Grenze von 8,0 mV für Q + R korrekt berechnet. Einen halben Punkt gab es Abzug für einen Rechenfehler in deiner Begründung. Q liefert nicht 4,5 mV weniger als P, sondern nur 1,0 mV weniger (3,5 statt 4,5 mV). Dein Ergebnis wird dadurch nicht falsch, aber die Begründung war so ungenau.\n\nDie Musterlösung deckt sich mit deinem Vorgehen. Sie wählt nur andere Beispielwerte für R (7,5 mV und 9,5 mV).\n\nAls Nächstes steht das Ziel „Neurophysiologische Verfahren“ an. Dabei geht es um ein bildgebendes Verfahren der Hirnforschung, die fMRT. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb",
+      "expectedStateVersion": 29,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1d0e802e-5bfa-5361-89f4-77ffbe4b2ddb",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 14.8
+   }
+  }
+ ]
+}

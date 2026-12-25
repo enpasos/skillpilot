@@ -1,0 +1,1329 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6794b54a-10f3-5723-b21f-702361052e8e",
+ "label": "success-rates-at-fertility-clinics",
+ "title": "Erfolgszahlen von Kinderwunschkliniken",
+ "taskId": "5938f838-e8ff-5699-b6f1-ff893e8bf328",
+ "contentSha256": "sha256:7ba12ad53e73b36eac15d0f4cd2652e3e2492ce0406094492ea176bae32ccc9b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 51: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:107e29c5ef13362ade1a311494247573631777062b6ed1f8abacd8cab2f15490"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 5,
+  "sequence": [
+   "chromosomes-during-cell-division",
+   "counting-chromosomes-and-interpreting-results",
+   "how-does-a-child-s-development-begin",
+   "success-rates-at-fertility-clinics",
+   "presenting-success-rates-clearly"
+  ],
+  "leftOpen": [
+   "Keimende Bohnen zwischen Atmung und Temperatur"
+  ],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e2/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:535ee75e39d9ff5ddef67a5bee46178837bf36040f6fc522dcf84e12094fb9d3",
+   "sha256": "sha256:a0832c9b43f9a550fd6a3110308f392c518ea915b58b06f741245ef2cd1eb54f",
+   "bytes": 270525,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 44,
+   "firstGoalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 43
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+     "completed": true,
+     "turn": 45,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+     "completed": true,
+     "turn": 48,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+     "completed": true,
+     "turn": 53,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+     "completed": true,
+     "turn": 56,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 50,
+   "conversation": 7,
+   "stoppedAtGoalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 51,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5938f838-e8ff-5699-b6f1-ff893e8bf328",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ecfd3e0137dd2e5e3196e9357b1ae1aebc210c3acaceef184736e5f378e70125",
+    "rubricRevision": "sha256:52d3949523c04d18d2fe49341afd8e99e33f8b087427a189deb4e6a8f76d3123",
+    "fingerprint": "sha256:2e475f0c9de9d6d4ef47796955b95731c176bda0ad3eb21cba11cc7e67cae452",
+    "passedAt": "2026-12-25T09:48:18.773843Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 57,
+   "taskCoverage": 1,
+   "handedInTurn": 58,
+   "evaluatedInTurn": 58,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 58,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 58,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ecfd3e0137dd2e5e3196e9357b1ae1aebc210c3acaceef184736e5f378e70125",
+    "rubricRevision": "sha256:52d3949523c04d18d2fe49341afd8e99e33f8b087427a189deb4e6a8f76d3123",
+    "fingerprint": "sha256:2e475f0c9de9d6d4ef47796955b95731c176bda0ad3eb21cba11cc7e67cae452",
+    "passedAt": "2026-12-25T09:48:18.773843Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+   "toTitle": "Informationen strukturieren und Darstellungen wechseln",
+   "to": {
+    "block": "presenting-success-rates-clearly",
+    "unitId": "7ad1091a-f1da-5583-a4f8-beecde0c63a5"
+   },
+   "turn": 59,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 43,
+   "goalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 46,
+   "goalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "5938f838-e8ff-5699-b6f1-ff893e8bf328",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:44:44.826Z",
+   "endedAt": "2026-12-25T09:46:03.951Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:46:04.592Z",
+   "endedAt": "2026-12-25T09:48:45.014Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "38c0259a-cba2-5305-a352-20023afc2dfc": "Zu biologischen Fragestellungen zielgerichtet recherchieren",
+  "38e1cc26-513e-5e71-9f7e-de2ce35ce19b": "Quellenqualität und Autorintention prüfen",
+  "e4899fc6-5f0b-587d-af7d-5534dc772c63": "Quellen nach Interessenlagen beurteilen",
+  "cb218858-a468-5d3f-83e0-b60f83368af7": "Urheberschaft und Quellen korrekt kennzeichnen",
+  "5938f838-e8ff-5699-b6f1-ff893e8bf328": "Die Anzeige im Programmheft",
+  "12511dc3-b214-5f55-8d05-70cd2db784b9": "Informationen strukturieren und Darstellungen wechseln",
+  "a3b69e34-57f2-577c-b320-1b547b9df9d2": "Keimende Bohnen zwischen Atmung und Temperatur"
+ },
+ "cost": {
+  "coachUsd": 1.1634,
+  "learnerUsd": 0.4073,
+  "totalUsd": 1.5707
+ },
+ "startedAt": "2026-12-25T09:44:44.826Z",
+ "finishedAt": "2026-12-25T09:48:45.014Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Zu biologischen Fragestellungen zielgerichtet recherchieren**\n\n**Worum geht es?** Zwei Quellen nennen für dieselbe Klinik im selben Jahr verschiedene „Erfolgsquoten“: 40 % und 24 %. Beides kann stimmen. Entscheidend ist, was gezählt wird (Schwangerschaften oder Lebendgeburten) und worauf es sich bezieht (Transfers oder alle begonnenen Behandlungen). Um das zu klären, machst du aus „Erfolg“ eine genaue Frage, suchst gezielt in passenden Quellen und liest die Tabellen samt Überschrift und Anmerkungen genau.\n\nHast du schon eine eigene Idee, wie man so eine Recherche angeht? Wenn du magst, erkläre ich es dir vorher an einem Beispiel. Sonst starte direkt mit der Aufgabe:\n\n**Aufgabe: Wie oft kommt es überhaupt zum Transfer?**\n\nFür ein Schullexikon suchst du eine Erklärung für „Embryotransfer“. Außerdem brauchst du für die erfundene Klinik J den Anteil der im Frühjahr begonnenen Behandlungen, die ohne Transfer endeten.\n\nSchlage den Begriff in einem gedruckten Biologiebuch nach. Wenn du keines zur Hand hast, nutze das folgende Mini-Lexikon auf Papier. Du kannst es ausdrucken oder auf Karteikarten abschreiben. Suche dann im digitalen Archiv unten mit der Textsuche oder durch gezieltes Lesen nach den Zahlen. Notiere für beide Suchen Stichwort und Fundstelle. Welche Quelle hilft wobei?\n\n*Mini-Lexikon (erfunden):* Im Register steht „Befruchtung, Blatt A. Embryotransfer, siehe Übertragung. Übertragung, Blatt C.“ Auf Blatt A steht „Bei der Befruchtung verschmelzen Ei- und Samenzelle.“ Auf Blatt C steht „Beim Embryotransfer wird ein Embryo in die Gebärmutter übertragen.“\n\n*Digitales Archiv der Klinik J (Beispieldaten):* Die Seite „Nach dem Transfer“ nennt 21 Schwangerschaften im Frühjahr. Der Bericht „Behandlungsbeginn“ ordnet jeden Versuch nach dem Beginn der Behandlung ein. Alle Versuche sind abgeschlossen.\n\n| Beginn | begonnene Behandlungen | davon mit Transfer |\n| --- | --- | --- |\n| Frühjahr | 120 | 96 |\n| Herbst | 160 | 128 |\n\nSchreibe den Lexikoneintrag mit Erklärung und berechnetem Anteil. Warum reicht die Seite „Nach dem Transfer“ für die Rechnung nicht aus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12511dc3-b214-5f55-8d05-70cd2db784b9"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Kein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDein aktives Lernziel: Zu biologischen Fragestellungen zielgerichtet recherchieren\n\nSchön, dass du weiterlernst! Du hast schon 21 von 32 Zielen in dieser Einheit gemeistert. Hier geht es darum, gezielt zu suchen und die passende Quelle zu wählen.\n\n**Worum es geht:** Eine Kinderwunschklinik meldet 40 % Erfolg, eine Beratungsstelle nennt für dieselbe Klinik im selben Jahr 24 %. Beide Zahlen können stimmen, weil sich das gezählte Ergebnis und die Bezugsgruppe unterscheiden. Die Klinik teilt Schwangerschaften durch Transfers (60/150 = 40 %). Die Beratungsstelle teilt Lebendgeburten durch alle begonnenen Behandlungen (48/200 = 24 %). Wer einfach den ersten Treffer zu „Erfolg“ übernimmt, übersieht das.\n\n**Deine Aufgabe: Wie oft kommt es überhaupt zum Transfer?**\n\nFür ein Schullexikon suchst du eine Erklärung für „Embryotransfer“. Außerdem brauchst du für die erfundene Klinik J den Anteil der im Frühjahr begonnenen Behandlungen, die **ohne Transfer** endeten.\n\nSchlage den Begriff in einem gedruckten Biologiebuch nach. Wenn du keines zur Hand hast, nutze das folgende Mini-Lexikon auf Papier. Suche dann im digitalen Archiv nach den Zahlen. Notiere für beide Suchen Stichwort und Fundstelle.\n\n**Mini-Lexikon (erfunden):**\n- Register: „Befruchtung, Blatt A. Embryotransfer, siehe Übertragung. Übertragung, Blatt C.“\n- Blatt A: „Bei der Befruchtung verschmelzen Ei- und Samenzelle.“\n- Blatt C: „Beim Embryotransfer wird ein Embryo in die Gebärmutter übertragen.“\n\n**Digitales Archiv der Klinik J (Beispieldaten):**\nDie Seite „Nach dem Transfer“ nennt 21 Schwangerschaften im Frühjahr. Der Bericht „Behandlungsbeginn“ ordnet jeden Versuch nach dem Beginn der Behandlung ein. Alle Versuche sind abgeschlossen.\n\n| Beginn | begonnene Behandlungen | davon mit Transfer |\n| --- | --- | --- |\n| Frühjahr | 120 | 96 |\n| Herbst | 160 | 128 |\n\n**Schreibe:**\n1. den Lexikoneintrag mit Erklärung und dem berechneten Anteil\n2. Stichwort und Fundstelle für beide Suchen (gedruckt und digital)\n3. Warum reicht die Seite „Nach dem Transfer“ für die Rechnung nicht aus?\n\nWenn du magst, beginne mit deiner ersten Idee. Wo würdest du zuerst nachschauen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12511dc3-b214-5f55-8d05-70cd2db784b9"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich schaue zuerst im Register des Mini-Lexikons nach „Embryotransfer“ und im Archiv im Bericht „Behandlungsbeginn“, weil dort alle Versuche nach dem Beginn eingeordnet sind.\n\n**1. Lexikoneintrag**\nEmbryotransfer: Beim Embryotransfer wird ein Embryo in die Gebärmutter übertragen. Das geschieht nach der Befruchtung, bei der Ei- und Samenzelle verschmelzen.\n\nAnteil ohne Transfer bei Klinik J im Frühjahr:\n- begonnen: 120, davon mit Transfer: 96\n- ohne Transfer: 120 − 96 = 24\n- Anteil: 24/120 = 0,2 = **20 %**\n- Kontrolle: 96/120 = 80 %, und 80 % + 20 % = 100 %.\n\n**2. Stichwort und Fundstelle**\n- Gedruckt (Mini-Lexikon): Stichwort „Embryotransfer“. Im Register steht „siehe Übertragung“, also weiter zu „Übertragung, Blatt C“. Dort steht die Erklärung. Blatt A (Befruchtung) war der falsche Treffer, denn dort steht nichts zum Transfer.\n- Digital (Archiv Klinik J): Stichwort „Behandlungsbeginn“, Bericht „Behandlungsbeginn“, Tabelle, Zeile „Frühjahr“ (120 begonnen, 96 mit Transfer).\n\n**3. Warum reicht „Nach dem Transfer“ nicht?**\nDie Seite nennt nur 21 Schwangerschaften im Frühjahr. Sie zählt nur Fälle, bei denen es schon einen Transfer gab. Behandlungen ohne Transfer kommen dort nicht vor, und die Zahl der begonnenen Behandlungen fehlt. Man weiß also weder, wie viele begonnen wurden, noch wie viele ohne Transfer endeten. Die 21 Schwangerschaften sind außerdem ein anderes Ergebnis (Schwangerschaft statt Transfer) mit einer anderen Bezugsgruppe.",
+   "coach": [
+    "Das ist sauber gelöst, und das Lernziel „Zu biologischen Fragestellungen zielgerichtet recherchieren“ ist damit gemeistert und gespeichert.\n\n- **Suchwege:** Du hast im gedruckten Mini-Lexikon den Verweis von „Embryotransfer“ über „Übertragung“ zu Blatt C verfolgt. Blatt A hast du als falschen Treffer erkannt. Im digitalen Archiv hast du den Bericht „Behandlungsbeginn“ und die Zeile „Frühjahr“ gewählt. Für beide Suchen hast du Stichwort und Fundstelle genannt.\n- **Rechnung:** 120 − 96 = 24 Behandlungen ohne Transfer, und 24/120 = 20 %. Die Kontrolle mit 80 % + 20 % passt.\n- **Quellenwahl:** Du hast richtig begründet, dass die Seite „Nach dem Transfer“ nicht reicht. Sie zählt ein anderes Ergebnis, nämlich Schwangerschaften. Die Bezugsgruppe ist eine andere, nämlich nur Behandlungen mit Transfer. Und die Zahl der begonnenen Behandlungen fehlt dort.\n\nAls Nächstes schlägt SkillPilot **„Quellenqualität und Autorintention prüfen“** vor. Dabei geht es um Herkunft und Vertrauenswürdigkeit von Quellen und um den Abgleich ihrer Aussagen. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "38e1cc26-513e-5e71-9f7e-de2ce35ce19b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quellenqualität und Autorintention prüfen\n\nHier geht es darum, Quellen kritisch zu lesen. Du fragst, wer sie veröffentlicht, mit welcher Absicht und ob die Aussage zu den Daten passt.\n\n**Ein Beispiel:** Eine erfundene Klinik wirbt mit „Jetzt doppelt so erfolgreich!“. Der neue Balken ist tatsächlich doppelt so hoch wie der alte. Im Jahresvergleich der Klinik stehen aber 64 Schwangerschaften bei 200 Transfers im früheren Jahr (32 %) und 68 bei 200 im späteren Jahr (34 %). Das sind nur 2 Prozentpunkte mehr. Der Trick liegt in der Skala, denn sie beginnt bei 30 %. Die Klinik will neue Kundschaft gewinnen, das ist ein Grund, genauer hinzusehen. Der Jahresvergleich ist für die Frage verlässlicher als die Schlagzeile, weil er die Ausgangszahlen nennt. Ob die Behandlung wirklich besser wurde, bleibt trotzdem offen, zum Beispiel wegen des Alters bei der Eizellentnahme.\n\nFehlt dir bei einer Grafik die Bezugszahl, kannst du rückwärts rechnen. 18 Schwangerschaften entsprechen 30 %, also 18 / 0,30 = 60 Fälle.\n\n**Deine Aufgabe: Der Balken für den Sommer**\n\nDie Pressestelle einer erfundenen Klinik will zeigen, dass sich die Ergebnisse verbessert haben. Ihr Diagramm trägt die Überschrift „Immer bessere Chancen“. Die Balken beginnen bei null und zeigen die Zahl der Schwangerschaften: im Winter 42, im Sommer 54. Unter der Grafik steht „Sommerquote genau 27 % je Transfer“.\n\nIm Laborbericht stehen für den Winter 140 Transfers. In der Sommerzeile ist die Zahl der Transfers unleserlich. Die Zahlen der Schwangerschaften stimmen mit der Grafik überein. Beide Quellen zählen in beiden Zeiträumen nach denselben Regeln.\n\n1. Ermittle die fehlende Zahl der Transfers im Sommer.\n2. Prüfe die Überschrift mit den Anteilen beider Zeiträume.\n3. Warum passt die Wahl der Balken zum Ziel der Pressestelle?\n4. Schlage eine Beschriftung vor, die zu den gezeigten Balken passt.\n\nWas fällt dir an der Grafik zuerst auf?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cb218858-a468-5d3f-83e0-b60f83368af7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+      "expectedStateVersion": 45
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mir fällt zuerst auf, dass die Balken bei null beginnen und der Sommerbalken (54) deutlich höher aussieht als der Winterbalken (42). Es sind aber Schwangerschaften in absoluten Zahlen. Ich weiß noch nicht, ob die Anteile je Transfer auch besser geworden sind.",
+   "coach": [
+    "Das ist genau der richtige Ansatz. Die Balken zeigen absolute Zahlen, und du willst vor einem Urteil erst den Anteil je Transfer wissen.\n\nDie Frage ist, was dir fehlt, um die Anteile zu vergleichen. Im Winter hast du Schwangerschaften und Transfers. Im Sommer kennst du die Schwangerschaften (54) und die Angabe „genau 27 % je Transfer“, aber nicht die Zahl der Transfers.\n\nDazu zwei Hinweise:\n- Du kannst rückwärts rechnen. Wenn 27 % der Transfers 54 Schwangerschaften sind, wie viele Transfers sind das dann?\n- Berechne für den Winter ebenfalls den Anteil, damit du beide Zeiträume vergleichen kannst.\n\nVersuch bitte die Aufgaben 1 bis 4 mit diesen Hinweisen. Bei der Überschrift „Immer bessere Chancen“ kommt es darauf an, was sie behauptet und was die Balken zeigen. Schreib gern auch dazu, wer die Grafik veröffentlicht und was die Pressestelle damit erreichen möchte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Fehlende Zahl der Transfers im Sommer**\nRückwärts gerechnet: 54 Schwangerschaften sind 27 % der Transfers.\n54 / 0,27 = 200 Transfers.\nKontrolle: 0,27 · 200 = 54. ✔\n\n**2. Überschrift prüfen**\n- Winter: 42 / 140 = 0,30 = 30 %\n- Sommer: 54 / 200 = 0,27 = 27 %\n\nDer Anteil je Transfer ist im Sommer also kleiner, nämlich 3 Prozentpunkte weniger. Die Überschrift „Immer bessere Chancen“ stimmt für den Anteil nicht. Die Chancen je Transfer sind schlechter geworden. Es gab nur mehr Transfers (200 statt 140), deshalb gibt es mehr Schwangerschaften (54 statt 42).\n\n**3. Warum passen die Balken zum Ziel der Pressestelle?**\nDie Balken zeigen absolute Zahlen und beginnen bei null. Der Sommerbalken ist dadurch höher und sieht nach Verbesserung aus. Die Pressestelle der Klinik will gute Ergebnisse zeigen und Kundschaft gewinnen. Die höhere Zahl entsteht aber nur durch mehr Transfers. Die Bezugszahl fehlt in der Grafik. Die Grafik ist hier nicht falsch gezeichnet, aber sie führt in die Irre, weil sie die Bezugsgruppe weglässt. Der Laborbericht ist für die Frage verlässlicher, weil er die Transfers nennt.\n\n**4. Beschriftung, die zu den Balken passt**\n„Schwangerschaften pro Jahreszeit (Anzahl): Winter 42 bei 140 Transfers, Sommer 54 bei 200 Transfers.“\nBesser noch mit dem Zusatz: „Anteil je Transfer: Winter 30 %, Sommer 27 %.“\n\nOb die Behandlung wirklich schlechter wurde, weiß ich nicht sicher. Dafür müsste man zum Beispiel das Alter bei der Eizellentnahme kennen.",
+   "coach": [
+    "Auch dieses Lernziel, „Quellenqualität und Autorintention prüfen“, ist gemeistert und gespeichert. Das war eine starke Lösung.\n\n- **Rückwärtsrechnung:** 54 / 0,27 = 200 Transfers im Sommer, und deine Kontrolle passt.\n- **Überschrift geprüft:** Der Anteil lag im Winter bei 30 % (42/140) und im Sommer bei 27 % (54/200). „Immer bessere Chancen“ stimmt für den Anteil also nicht. Die höhere Schwangerschaftszahl kommt nur von mehr Transfers.\n- **Absicht erkannt:** Du hast erklärt, warum die Pressestelle absolute Zahlen zeigt. Die Bezugsgruppe fehlt, und der Laborbericht ist für die Frage verlässlicher.\n- **Beschriftung:** Deine Beschriftung nennt die Transfers und die Anteile und passt damit zu den Balken.\n- **Vorsicht bei der Deutung:** Du hast außerdem betont, dass die Ursache offen bleibt, etwa das Alter bei der Eizellentnahme.\n\nAls Nächstes schlägt SkillPilot **„Quellen nach Interessenlagen beurteilen“** vor. Dabei beurteilst du Quellen nach ihrer Herkunft und nach den Interessen dahinter. Ist das für dich in Ordnung, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "38e1cc26-513e-5e71-9f7e-de2ce35ce19b",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e4899fc6-5f0b-587d-af7d-5534dc772c63"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quellen nach Interessenlagen beurteilen\n\nJetzt geht es darum, wer eine Quelle erstellt hat, was diese Stelle erreichen möchte und wie das die Auswahl der Informationen prägt.\n\n**Ein Beispiel (alles erfunden):** Eine Zeitschrift stellt eine Kamera vor, mit der ein Kinderwunschlabor die ersten Zellteilungen aufnimmt. Der Hersteller lässt im Artikel Menschen erzählen, bei denen die Behandlung zu einer Geburt führte. Ein Heft einer Selbsthilfegruppe zeigt dagegen Berichte von Enttäuschten. Wem glaubst du?\n\nFrag zuerst, wer die Berichte ausgewählt hat und was diese Stelle erreichen möchte. Der Hersteller verkauft die Kamera, und Geburtsberichte können den Verkauf fördern. Die Selbsthilfegruppe will Menschen nach erfolgloser Behandlung erreichen, dazu passen Berichte über Enttäuschungen. Beide Erlebnisse können stimmen. Beiden Sammlungen fehlt aber dasselbe: die Zahl aller begonnenen Behandlungen und der Vergleich mit einer ähnlichen Gruppe ohne Kamera. „Wer daran verdient, hat unrecht“ wäre trotzdem ein vorschnelles Urteil. Legt ein Hersteller vollständige Zahlen und vergleichbare Gruppen vor, prüfst du, wie die Gruppen zustande kamen und wer die Zahlen kontrolliert hat.\n\n**Deine Aufgabe: Wer hat auf die Umfrage geantwortet?**\n\nEin Verein wirbt für mehr finanzielle Unterstützung nach erfolglosen Kinderwunschbehandlungen. Er befragt die Gäste seiner Treffen für Menschen, deren Behandlung ohne Geburt endete. Die meisten Befragten berichten von mehreren Versuchen. Eine Klinik veröffentlicht zu ihrem Jubiläum eine Umfrage unter Gästen ihres jährlichen Babytreffens. Dort berichten die meisten von einer Geburt nach dem ersten Versuch.\n\n1. Beurteile beide Quellen für die Frage, wie häufig Menschen nach dem ersten Versuch einen weiteren beginnen.\n2. Wie passen Auswahl und Ergebnis jeweils zum Anliegen der Veranstalter?\n3. Welche Angaben würdest du für eine verlässlichere Antwort suchen?\n\nWo würdest du zuerst ansetzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cb218858-a468-5d3f-83e0-b60f83368af7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+      "expectedStateVersion": 47
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Für Weiterlernen startest du auf skillpilot.com einfach eine neue Lernsitzung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Quellen nach Interessenlagen beurteilen\n\nDu hast die Grundlage schon: Quellenqualität und Autorintention zu prüfen. Heute geht es einen Schritt weiter. Du fragst, wer eine Quelle ausgewählt hat und was diese Stelle erreichen möchte. Dann prüfst du, ob die Quelle deine Frage überhaupt beantworten kann.\n\n**Ausgangsfall (erfunden):** Eine Zeitschrift stellt eine neue Kamera für Kinderwunschlabore vor. Der Hersteller lässt im Artikel Menschen erzählen, bei denen die Behandlung mit der Kamera zu einer Geburt führte. Ein Heft einer Selbsthilfegruppe berichtet dagegen von Enttäuschungen nach einer solchen Behandlung. Wem würdest du glauben?\n\n**Aufgabe:** Ein Verein wirbt für mehr finanzielle Unterstützung nach erfolglosen Kinderwunschbehandlungen. Er befragt die Gäste seiner Treffen für Menschen, deren Behandlung ohne Geburt endete. Die meisten Befragten berichten von mehreren Versuchen. Eine Klinik veröffentlicht zu ihrem Jubiläum eine Umfrage unter Gästen ihres jährlichen Babytreffens. Dort berichten die meisten von einer Geburt nach dem ersten Versuch. Beide Umfragen sind erfunden.\n\nBeurteile beide Quellen für die Frage, wie häufig Menschen nach dem ersten Versuch einen weiteren beginnen.\n1. Wie passen Auswahl und Ergebnis jeweils zum Anliegen der Veranstalter?\n2. Welche Angaben würdest du für eine verlässlichere Antwort suchen?\n\nSchreib mir gern, was dir als Erstes auffällt. Wenn du magst, erkläre ich dir vorher noch etwas."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cb218858-a468-5d3f-83e0-b60f83368af7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+      "expectedStateVersion": "47"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+      "expectedStateVersion": 47
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Als Erstes fällt mir auf, dass beide Umfragen nur Leute erreichen, die zum Anliegen der Veranstalter passen. Das verzerrt das Ergebnis.\n\n**1. Auswahl und Ergebnis**\n- Verein: Er befragt Menschen, deren Behandlung ohne Geburt endete. Diese Menschen haben oft schon mehrere Versuche gemacht, denn wer es nur einmal versucht hat und Erfolg hatte, kommt gar nicht zu den Treffen. Das Ergebnis \"mehrere Versuche\" passt dazu, dass der Verein mehr Geld fordert. Der Verein will zeigen, dass viele Menschen lange und teuer weitermachen.\n- Klinik: Sie befragt Gäste des Babytreffens. Dort sind nur Menschen, bei denen es geklappt hat. Wer es nach dem ersten Versuch geschafft hat, hat auch keinen zweiten gebraucht. Das Ergebnis \"Geburt nach dem ersten Versuch\" passt dazu, dass die Klinik sich gut darstellen will. Menschen mit Misserfolg fehlen ganz.\n- Beide Umfragen sagen also eher etwas über ihre Gruppe aus als über alle Menschen nach einem ersten Versuch. Für die Frage, wie häufig jemand nach dem ersten Versuch einen weiteren beginnt, sind beide kaum brauchbar. Sie zeigen sogar gegensätzliche Bilder, weil jeweils die andere Gruppe fehlt.\n\n**2. Angaben für eine verlässlichere Antwort**\n- Eine Gruppe, die alle umfasst, die einen ersten Versuch begonnen haben, egal ob mit oder ohne Erfolg. Zum Beispiel Daten von vielen Kliniken oder ein Register.\n- Wie viele Menschen insgesamt gefragt wurden und wie viele geantwortet haben.\n- Wie viele nach dem ersten Versuch aufgehört haben, wie viele weitergemacht haben und wie viele Erfolg hatten.\n- Wer die Daten erhoben hat und ob er davon etwas hat, also eine unabhängige Stelle.\n- Alter der Menschen, Art der Behandlung und Zeitraum, damit man Gruppen vergleichen kann.\n\nStimmt das so, oder habe ich bei der Auswahl etwas übersehen?",
+   "coach": [
+    "Ja, das stimmt, und du hast nichts Wichtiges übersehen. Du verbindest die Auswahl beider Veranstalter mit ihrem Interesse. Du erkennst, dass in beiden Gruppen jeweils die andere Seite fehlt. Und du nennst eine Vergleichsgrundlage, die alle umfasst, dazu die Frage, wer die Daten erhoben hat.\n\nEine Seite fehlt noch. Du hast gezeigt, dass Interesse und Auswahl eine Quelle verzerren können. Das Interesse allein macht eine Quelle aber noch nicht falsch. Dafür ein neuer Fall (erfunden):\n\nEin Hersteller einer Kamera für Kinderwunschlabore legt eine Untersuchung vor. Sie umfasst alle Behandlungen, die in 12 Kliniken innerhalb von zwei Jahren begonnen wurden. Die Hälfte der Behandlungen lief mit Kamera, die andere Hälfte ohne. Jede Klinik hat die Behandlungen im selben Register erfasst. Die Anteile der Geburten hat eine unabhängige Universität berechnet. Mit Kamera kam es etwas häufiger zu einer Geburt.\n\n1. Darf man die Untersuchung allein deshalb ablehnen, weil der Hersteller daran verdient? Begründe deine Antwort.\n2. Welche Wege der Daten würdest du verfolgen, bevor du ihr vertraust? Frag zum Beispiel, wer was erfasst, wer die Vergleichsgruppe ausgewählt und wer gerechnet hat. Nenne mindestens zwei Punkte, an denen die Untersuchung trotz der guten Eckdaten noch schwach sein könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Darf man die Untersuchung allein wegen des Interesses ablehnen?**\nNein. Dass der Hersteller daran verdient, ist ein Grund, genauer hinzuschauen. Es ist aber kein Beweis, dass die Ergebnisse falsch sind. Hier spricht einiges für die Qualität:\n- Es sind alle begonnenen Behandlungen in 12 Kliniken erfasst, nicht nur Erfolge oder Misserfolge. Dadurch fehlt keine Seite wie bei den beiden Umfragen.\n- Alle Kliniken nutzen dasselbe Register, die Daten sind also gleich erfasst.\n- Eine unabhängige Universität hat gerechnet, nicht der Hersteller.\n- Das Ergebnis ist vorsichtig (\"etwas häufiger\"), nicht übertrieben.\n\nMan prüft also die Methode und nicht nur, wer bezahlt. Wer allein wegen des Geldgebers ablehnt, ignoriert möglicherweise gute Daten.\n\n**2. Welchen Wegen der Daten ich folgen würde**\n- Wer hat die Kliniken ausgewählt? Hat der Hersteller Kliniken genommen, die ihm gut gesinnt sind oder die die Kamera schon haben? Sind es 12 von vielen, und wie wurden sie bestimmt?\n- Wer hat entschieden, welche Behandlung mit Kamera lief? Das ist wohl meine größte Schwäche. Wurde zufällig verteilt, oder hat die Klinik es entschieden? Wenn Kliniken die Kamera eher bei jüngeren Patientinnen oder bei leichteren Fällen einsetzen, hat die Kamera-Gruppe bessere Chancen, auch ohne dass die Kamera etwas bewirkt.\n- Gleichen sich die Gruppen? Alter, Ursache der Kinderlosigkeit, Art der Behandlung und Klinik müssten vergleichbar sein oder in der Rechnung berücksichtigt werden.\n- Wer hat die Daten ins Register eingetragen? Wenn die Kliniken selbst eintragen, könnten Fehler oder Lücken entstehen. Auch wenn die Universität unabhängig rechnet, hat sie nur die Daten, die sie bekommen hat. Hat sie alle Behandlungen bekommen oder eine Auswahl vom Hersteller?\n- Wie groß ist der Unterschied? \"Etwas häufiger\" kann auch Zufall sein. Ich würde nach der Zahl der Behandlungen und nach der Unsicherheit des Ergebnisses suchen.\n- Wer hat die Untersuchung bezahlt und durfte der Hersteller bestimmen, was veröffentlicht wird? Gab es weitere Untersuchungen, die nicht vorgelegt wurden?\n\nSchwach könnte die Untersuchung also vor allem bei der Zuteilung zur Kamera-Gruppe, bei der Auswahl der Kliniken und bei der Frage sein, ob der Unterschied größer als der Zufall ist.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt so. Das Ziel „Quellen nach Interessenlagen beurteilen“ ist damit erreicht und gespeichert.\n\n- **Interesse und Auswahl:** In der ersten Aufgabe hast du die Auswahl von Verein und Klinik mit deren Anliegen verbunden. Du hast auch erkannt, dass jeweils die andere Seite fehlt.\n- **Kein Vorurteil:** Du lehnst die Herstellerstudie nicht pauschal ab, nur weil der Hersteller verdient. Du prüfst die Methode: Erfassung im selben Register, Rechnung durch eine unabhängige Stelle, vorsichtige Aussage.\n- **Weg der Daten:** Du fragst, wer die Kliniken ausgewählt hat, wer entschieden hat, welche Behandlung mit Kamera lief, und ob die Gruppen vergleichbar sind. Außerdem fragst du, ob die Universität alle Daten bekommen hat und ob der Unterschied größer als der Zufall ist. Die Zuteilung zur Kamera-Gruppe hast du zu Recht als größte Schwachstelle benannt.\n\nAls Nächstes schlage ich „Urheberschaft und Quellen korrekt kennzeichnen“ vor. Dabei prüfst du Urheberschaft, belegst Quellen und kennzeichnest Zitate korrekt. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+      "expectedStateVersion": 47
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e4899fc6-5f0b-587d-af7d-5534dc772c63",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cb218858-a468-5d3f-83e0-b60f83368af7"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Urheberschaft und Quellen korrekt kennzeichnen\n\nBei einem Zitat musst du drei Dinge klären:\n- **Urheberschaft:** Wer ist für die Worte verantwortlich? Das steht oft auf dem Titelblatt oder unter einer Tabelle, nicht auf dem Umschlag.\n- **Wörtliches Zitat:** Du übernimmst den Wortlaut unverändert, setzt ihn in Anführungszeichen und gibst direkt danach die Fundstelle an, damit jemand nachschlagen kann. Bei einer öffentlichen Webseite gehören auch der Link und der Tag, an dem du sie gelesen hast, dazu.\n- **Sinngemäße Wiedergabe:** Du gibst den Inhalt in eigenen Worten wieder, ohne Anführungszeichen, aber mit Beleg. Ein häufiger Fehler ist, die eigene Erklärung als Zitat auszugeben. Lies am Ende Wort für Wort nach und prüfe, ob die Aussage im Zusammenhang stimmt.\n\n**Aufgabe: Ein Satz im Interview** (alles erfunden)\n\nIm Schulmagazin „Nachgefragt“, Sommerausgabe, steht auf Seite 8 ein Interview mit der Leiterin des Labors K. Unter dem Titel „Was fehlt noch?“ steht „Gesprächsführung von Redaktion R“. Die Laborleiterin antwortet auf eine Frage der Redaktion: „Bei einigen Schwangerschaften kennen wir den Ausgang noch nicht.“\n\nAuf einem Plakatentwurf steht: „Redaktion R schreibt, dass einige Schwangerschaften ohne Geburt endeten.“\n\n1. Prüfe, wer die Auskunft gegeben hat und was am Plakatsatz falsch wiedergegeben wurde.\n2. Schreibe für das Plakat ein wörtliches Zitat und eine Fassung in eigenen Worten.\n3. Belege beide so, dass jemand sie nachschlagen kann.\n\nVersuch es gern zuerst allein. Wenn du vorher eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+      "expectedStateVersion": 48
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12511dc3-b214-5f55-8d05-70cd2db784b9"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12511dc3-b214-5f55-8d05-70cd2db784b9"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+      "expectedStateVersion": 49
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wer hat die Auskunft gegeben, und was ist am Plakatsatz falsch?**\n- Die Auskunft hat die Leiterin des Labors K gegeben. Die Redaktion R hat nur die Frage gestellt und das Gespräch geführt („Gesprächsführung von Redaktion R\"). Der Plakatsatz schreibt die Aussage also der falschen Urheberin zu.\n- Der Inhalt ist auch verändert. Die Leiterin sagt: „Bei einigen Schwangerschaften kennen wir den Ausgang noch nicht.\" Das heißt, der Ausgang ist offen. Der Plakatsatz behauptet, dass einige Schwangerschaften ohne Geburt endeten. Das steht dort nicht. Aus „noch unbekannt\" wurde „ohne Geburt beendet\".\n- Außerdem fehlt jeder Beleg mit Fundstelle.\n\n**2. Wörtliches Zitat und Fassung in eigenen Worten**\n- Wörtliches Zitat: Die Leiterin des Labors K sagt: „Bei einigen Schwangerschaften kennen wir den Ausgang noch nicht.\" (Nachgefragt, Sommerausgabe, S. 8)\n- In eigenen Worten: Die Leiterin des Labors K erklärt, dass bei manchen Schwangerschaften noch nicht bekannt ist, wie sie ausgehen. (vgl. Nachgefragt, Sommerausgabe, S. 8)\n\n**3. Beleg**\nBeleg für beide: Interview „Was fehlt noch?\", Gesprächsführung von Redaktion R, mit der Leiterin des Labors K, in: Schulmagazin „Nachgefragt\", Sommerausgabe, S. 8.\n- Beim wörtlichen Zitat steht der Beleg direkt hinter dem Zitat, und der Wortlaut bleibt unverändert in Anführungszeichen.\n- Bei der Fassung in eigenen Worten steht kein Anführungszeichen, aber derselbe Beleg mit „vgl.\".\n- Das Jahr der Sommerausgabe steht in der Aufgabe nicht. Ich habe es nicht erfunden und würde es im Heft nachsehen und ergänzen. Eine Webadresse und ein Lesedatum brauche ich nicht, weil es ein gedrucktes Heft ist.\n\nStimmt das so?",
+   "coach": [
+    "Fast alles stimmt, und die Aufgabe ist sauber gelöst:\n- Du ordnest die Auskunft der Laborleiterin zu, nicht der Redaktion.\n- Du erkennst, dass aus „Ausgang noch unbekannt“ fälschlich „ohne Geburt beendet“ wurde.\n- Das wörtliche Zitat steht unverändert in Anführungszeichen mit Fundstelle.\n- Die Fassung in eigenen Worten hat keine Anführungszeichen, aber denselben Beleg.\n- Das fehlende Jahr hast du nicht erfunden, und das ist richtig so.\n\nEine Quellenart hast du bisher nur erwähnt und noch nicht selbst angewendet: die Webseite. Dafür ein neuer Fall (erfunden):\n\nAuf der Seite einer Beratungsstelle (Adresse: beratung-beispiel.example/berichte/herbst) steht der Bericht „Behandlungen im Überblick“, Herbstfassung. Unter der Tabelle „Verlauf“ steht „Tabelle und Anmerkung von Team M“. Die Anmerkung lautet: „Abgebrochene Behandlungen sind in dieser Tabelle nicht enthalten.“ Du hast die Seite heute gelesen. Das ist der 25.12.2026.\n\n1. Schreibe ein wörtliches Zitat dieser Anmerkung mit vollständigem Beleg.\n2. Gib den Inhalt in eigenen Worten wieder, ebenfalls mit Beleg.\n3. Welche Schlussfolgerung für eine Erfolgszahl wäre aus dieser Tabelle allein voreilig? Begründe das kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wörtliches Zitat mit vollständigem Beleg**\nTeam M merkt unter der Tabelle „Verlauf“ an: „Abgebrochene Behandlungen sind in dieser Tabelle nicht enthalten.“ (Team M: Tabelle und Anmerkung zu „Verlauf“, in: „Behandlungen im Überblick“, Herbstfassung, Beratungsstelle, beratung-beispiel.example/berichte/herbst, gelesen am 25.12.2026)\n\n**2. In eigenen Worten**\nTeam M weist darauf hin, dass die Tabelle nur Behandlungen zeigt, die nicht abgebrochen wurden. Wer eine Behandlung abgebrochen hat, kommt in den Zahlen nicht vor. (vgl. Team M: Tabelle und Anmerkung zu „Verlauf“, in: „Behandlungen im Überblick“, Herbstfassung, Beratungsstelle, beratung-beispiel.example/berichte/herbst, gelesen am 25.12.2026)\n\nZum Beleg: Ein Erscheinungsdatum der Herbstfassung steht in der Aufgabe nicht. Ich habe keines erfunden und würde es auf der Seite nachsehen und ergänzen. Das Lesedatum und die Adresse gehören hier dazu, weil es eine öffentliche Webseite ist, die sich ändern kann.\n\n**3. Voreilige Schlussfolgerung für eine Erfolgszahl**\nVoreilig wäre, aus der Tabelle allein einen Anteil an Erfolgen für alle begonnenen Behandlungen zu berechnen oder zu sagen: „Die Behandlung ist in X Prozent der Fälle erfolgreich.“ Begründung: Die Abbrüche fehlen. Wenn viele Menschen abbrechen, weil es nicht klappt, fehlen gerade diese Misserfolge im Nenner. Die Erfolgszahl wirkt dann zu hoch. Es kann aber auch sein, dass Menschen abbrechen, weil sie keine Behandlung mehr brauchen, etwa nach einer Schwangerschaft auf anderem Weg. Das wissen wir nicht. Die Tabelle zeigt also nur den Verlauf der nicht abgebrochenen Behandlungen. Für eine verlässliche Zahl bräuchte man alle begonnenen Behandlungen und die Zahl der Abbrüche.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt. Aus meiner Sicht ist „Urheberschaft und Quellen korrekt kennzeichnen“ damit erreicht, und ich habe es gespeichert.\n\nBei der Webseite hast du alles Nötige belegt: Urheber (Team M), Tabelle und Anmerkung, Titel, Fassung, Adresse und Lesedatum. Das wörtliche Zitat steht in Anführungszeichen. Die Fassung in eigenen Worten hat denselben Beleg mit „vgl.“. Außerdem hast du erkannt, dass die fehlenden Abbrüche eine Erfolgszahl nach oben verzerren können. Du hast aber auch gesehen, dass sich ohne weitere Daten nicht sagen lässt, in welche Richtung.\n\nAls Nächstes schlage ich die Prüfungsaufgabe „Die Anzeige im Programmheft“ vor. Sie ist eine Prüfung: Du recherchierst einen Anteil, prüfst eine Anzeige am Originalbericht, belegst ein Zitat und beurteilst ein Vermittlungsportal als Quelle. Das passt direkt zu dem, was du gerade geübt hast. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+      "expectedStateVersion": 49
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cb218858-a468-5d3f-83e0-b60f83368af7",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5938f838-e8ff-5699-b6f1-ff893e8bf328"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Anzeige im Programmheft\n\nDas ist eine Prüfung. Sie läuft wie eine Klausur: Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich keine Teile prüfen oder kommentieren und gebe keine Hinweise. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nEine Ausstellung berichtet über die Behandlungsreihe Grün der Klinik F. Du recherchierst für diese Reihe, welcher Anteil der begonnenen Behandlungen zu einer Lebendgeburt führte. Alle Quellen und Daten in diesem Archiv sind erfunden.\n\n**Papierarchiv.** Das Stichwortverzeichnis führt unter „Grün“ zum Programmheft und zum Begleitheft, unter „Blau“ zum Vorjahresbericht.\n- Im Programmheft wirbt Klinik F neben einem Babyfoto in großer Schrift mit „36 % mit Lebendgeburt“. Im Kleingedruckten steht „Reihe Grün, Bericht F, jetzt Erstgespräch buchen“.\n- Das Begleitheft „Wie wir zählen“, Ausgabe Grün, trägt das Logo der Klinik. Innen steht „Herausgegeben von Klinik F. Text und Auswertung von Gruppe D.“ Im Abschnitt „Wiederholungen“ steht „Nach einem erfolglosen Versuch konnten dieselben Personen erneut beginnen.“ Der Abschnitt „Ergebnisse“ verweist auf „Bericht F, Grün, Endbericht“.\n\n**Digitales Archiv.** „Bericht F“ liefert die Treffer „Grün, Zwischenstand“ und „Grün, Endbericht“. Beim Zwischenstand liefen noch einige Schwangerschaften. Im Endbericht von Gruppe D liegen die Ausgänge aller Versuche vor. Jede behandelte Person wird in der Personenspalte einmal gezählt. Nach einem Versuch mit Lebendgeburt endet die Teilnahme an der Reihe. Je Versuch gab es höchstens einen Transfer.\n\n| Reihe | behandelte Personen | begonnene Versuche | Transfers | Versuche mit Lebendgeburt |\n| --- | --- | --- | --- | --- |\n| Blau | 210 | 260 | 195 | 52 |\n| Grün | 175 | 225 | 180 | 63 |\n\n**A · Die Ausstellungstafel**\n- Recherchiere in beiden Teilen des Archivs. Halte den Weg vom Stichwort bis zur passenden Tabellenzeile mit einem Grund für die Wahl des Berichts fest. Berechne den gesuchten Anteil.\n- Die Klinik hat für die Anzeige die Zahl der Versuche mit Lebendgeburt durch eine der anderen Zahlen aus derselben Zeile geteilt. Das Ergebnis ist nicht gerundet. Auf welche Gruppe bezieht sich die Anzeige? Zeige den Rückweg von der Prozentangabe zur Bezugszahl.\n- Beurteile im Vergleich mit dem Bericht, wie verlässlich die Anzeige für die Ausstellungsfrage ist. Berücksichtige dabei, wie die Klinik die Zahl für ihre Werbung einsetzt. Welche Rolle spielt das Babyfoto?\n- Übernimm den Satz über weitere Versuche wörtlich auf die Tafel. Gib an, woran du die Urheberschaft erkennst und wer das Heft herausgegeben hat. Belege das Zitat mit Urheber, Hefttitel, Ausgabe und Abschnitt.\n\n**B · Eine zweite Stimme**\n\nEin Portal zur Vermittlung von Erstgesprächen zeigt dieselbe Anzeige mit demselben Prozentwert. Unter „Daten“ steht „Unverändert von Klinik F übernommen“. Die Klinik zahlt dem Portal für jeden vermittelten Termin. Ein Redaktionsmitglied meint: „Der Wert steht im Programmheft und auf der Internetseite. Das Portal bestätigt die Klinik also unabhängig.“\n- Prüfe diese Aussage anhand der Herkunft der Zahl und der Bezahlung.\n- Nenne einen Beleg, der eine unabhängige Prüfung ermöglichen würde.\n\n---\n\nGib deine Lösung gesammelt ab, schriftlich oder gesprochen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5938f838-e8ff-5699-b6f1-ff893e8bf328",
+      "expectedStateVersion": 50
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5938f838-e8ff-5699-b6f1-ff893e8bf328",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "12511dc3-b214-5f55-8d05-70cd2db784b9"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5938f838-e8ff-5699-b6f1-ff893e8bf328",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Ausstellungstafel**\n\n**Weg vom Stichwort zur Zeile**\n- Stichwort „Grün“ führt zum Programmheft und zum Begleitheft. Im Kleingedruckten des Programmhefts steht „Reihe Grün, Bericht F“, und das Begleitheft verweist bei den Ergebnissen auf „Bericht F, Grün, Endbericht“.\n- Im digitalen Archiv liefert „Bericht F“ zwei Treffer. Ich nehme „Grün, Endbericht“. Beim Zwischenstand liefen noch einige Schwangerschaften, also war nicht jeder Ausgang bekannt. Im Endbericht liegen die Ausgänge aller Versuche vor. „Blau“ ist eine andere Reihe und gehört nicht zur Frage.\n- Passende Tabellenzeile: Grün mit 175 Personen, 225 Versuchen, 180 Transfers und 63 Versuchen mit Lebendgeburt.\n\n**Gesuchter Anteil**\nGefragt ist der Anteil der begonnenen Behandlungen, die zu einer Lebendgeburt führten. Das sind die begonnenen Versuche.\n63 : 225 = 0,28, also **28 %**.\nProbe: 225 · 0,28 = 63. ✔\n\n**Auf welche Gruppe bezieht sich die Anzeige?**\nIch teste die anderen Zahlen der Zeile:\n- 63 : 225 = 28 %\n- 63 : 180 = 35 %\n- 63 : 175 = 36 %\n\nNur 175 ergibt genau 36 %. Rückweg: 63 : 0,36 = 175. Die Anzeige bezieht sich also auf die **behandelten Personen**.\nDas ist rechnerisch richtig. Nach einer Lebendgeburt endet die Teilnahme, also hat jede Person höchstens eine Geburt. 63 von 175 Personen hatten mindestens eine Geburt, und das sind 36 %.\n\n**Verlässlichkeit für die Ausstellungsfrage**\n- Die Zahl ist nicht erfunden. Sie beantwortet aber eine andere Frage, nämlich wie viele Personen nach einem oder mehreren Versuchen eine Geburt hatten. Sie ist nicht der Anteil der begonnenen Behandlungen.\n- Für die Ausstellungsfrage wäre 36 % zu hoch, denn der Bericht zeigt 28 %. Der Unterschied entsteht, weil manche Personen mehrere Versuche brauchten und im Nenner nur einmal zählen.\n- Die Anzeige sagt nicht, dass es um Personen geht. Dort steht nur „36 % mit Lebendgeburt“. Man liest das leicht als Chance pro Behandlung. Die Klinik hat ein Verkaufsinteresse, denn sie schreibt „jetzt Erstgespräch buchen“. Sie wählt die günstigste der möglichen Bezugsgrößen.\n- Das Babyfoto spricht Gefühle an. Es zeigt nur den Erfolg, nicht die Misserfolge, und stützt die Aussage nicht mit Daten. Es macht den Wert eindrucksvoller, ohne ihn zu belegen.\n- Fazit: Für die Tafel nehme ich den Endbericht mit 28 % pro begonnenem Versuch. Die Anzeige erwähne ich höchstens mit dem Hinweis, dass 36 % die Personen meint.\n\n**Wörtliches Zitat für die Tafel**\n„Nach einem erfolglosen Versuch konnten dieselben Personen erneut beginnen.“\n(Gruppe D: Text und Auswertung, im Abschnitt „Wiederholungen“, in: „Wie wir zählen“, Ausgabe Grün, herausgegeben von Klinik F)\n\n**Urheberschaft:** Das steht innen im Heft: „Herausgegeben von Klinik F. Text und Auswertung von Gruppe D.“ Das Logo auf dem Umschlag zeigt nur die Klinik. Verantwortlich für die Worte ist **Gruppe D**. Herausgegeben hat das Heft **Klinik F**. Ein Erscheinungsjahr steht nicht im Archiv. Ich habe keines erfunden und würde es im Heft nachsehen.\n\n**B · Eine zweite Stimme**\n\n**Prüfung der Aussage**\nDie Aussage stimmt nicht.\n- Unter „Daten“ steht „Unverändert von Klinik F übernommen“. Das Portal hat die Zahl also nicht selbst erhoben oder geprüft. Programmheft, Internetseite und Portal gehen auf **dieselbe Quelle** zurück. Dreimal derselbe Wert ist keine dreifache Bestätigung.\n- Die Klinik zahlt dem Portal für jeden vermittelten Termin. Das Portal verdient also, wenn die Anzeige überzeugt, und hat daher kein unabhängiges Interesse.\n- Das Portal zeigt höchstens, dass die Zahl weit verbreitet ist. Es zeigt nicht, dass sie stimmt oder für welche Gruppe sie gilt.\n\n**Beleg für eine unabhängige Prüfung**\nDer Endbericht „Grün, Endbericht“ von Gruppe D mit der Tabelle der Rohzahlen würde eine Prüfung ermöglichen, denn dann rechnet man selbst nach. Noch unabhängiger wäre eine Prüfung durch eine Stelle ohne Verkaufsinteresse, etwa ein Register, in das mehrere Kliniken melden.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Anzeige im Programmheft“ mit **20 von 20 Punkten** bestanden (Bestehensgrenze 17). In meiner Bewertung ist das Ziel damit erreicht, und ich habe es gespeichert.\n\n**Bewertung nach Aufgabenteil**\n\n- **A1 (4/4):** Du hast den Weg vom Stichwort „Grün“ über das Begleitheft zum Endbericht und zur Tabellenzeile belegt. Die Wahl des Endberichts hast du begründet, weil beim Zwischenstand noch nicht alle Ausgänge bekannt waren. Dein Ergebnis 63 : 225 = 28 % stimmt.\n- **A2 (4/4):** Du hast die Bezugsgruppe der Anzeige gefunden. Dafür hast du alle Zahlen der Zeile getestet und den Rückweg 63 : 0,36 = 175 gezeigt. Die Anzeige bezieht sich also auf die behandelten Personen. Dass jede Person höchstens eine Geburt haben kann, hast du richtig erkannt.\n- **A3 (4/4):** Du hast beurteilt, wie verlässlich die Anzeige für die Ausstellungsfrage ist. Die Zahl ist rechnerisch richtig und passt trotzdem nicht zur Frage nach den begonnenen Versuchen. Das Verkaufsinteresse („jetzt Erstgespräch buchen“) und die günstigere Bezugsgröße hast du benannt. Das Babyfoto weckt Gefühle, ohne etwas zu belegen.\n- **A4 (4/4):** Das Zitat steht wörtlich in Anführungszeichen mit Hefttitel, Ausgabe und Abschnitt. Du hast die Urheberschaft Gruppe D zugeschrieben („Text und Auswertung“) und die Klinik als Herausgeberin genannt. Dass das Logo nichts über die Urheberschaft sagt, hast du richtig erkannt.\n- **B (4/4):** Du hast klar begründet, warum die Aussage des Redaktionsmitglieds nicht stimmt. Das Portal übernimmt die Zahl unverändert, es gibt also nur eine Herkunft. Die Zahlung pro Termin ist ein eigenes Interesse. Als unabhängigen Beleg hast du die Rohzahlen des Endberichts und ein Register genannt.\n\n**Vergleich mit der Musterlösung:** Sie stimmt mit deiner in Weg, Ergebnis und Begründung überein. Ein Detail ist feiner: Die Bezahlung allein beweist noch keinen Fehler. Sie ist ein Grund, die Herkunft der Zahl zu prüfen. Das kommt in deiner Antwort der Sache nach auch vor, weil du die Prüfung an der Herkunft der Zahl festmachst.\n\nAls Nächstes schlage ich „Informationen strukturieren und Darstellungen wechseln“ vor. Bei diesem Ziel ordnest du Informationen, wechselst zwischen Darstellungsformen und ziehst Schlüsse. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5938f838-e8ff-5699-b6f1-ff893e8bf328"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5938f838-e8ff-5699-b6f1-ff893e8bf328",
+      "expectedStateVersion": 51,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5938f838-e8ff-5699-b6f1-ff893e8bf328",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "12511dc3-b214-5f55-8d05-70cd2db784b9"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Informationen strukturieren und Darstellungen wechseln\n\nBei diesem Ziel gehst du von Rohdaten zu einer passenden Darstellung und liest daraus die richtige Schlussfolgerung ab. Zwei Beispiele zeigen, worauf es ankommt.\n\n- **Tabelle und Kurve:** Eine Klasse zählt jeden Morgen die sichtbaren Keimlinge im selben Kasten: 2, 4, 6. Die Keimlinge bleiben im Kasten. Deshalb wurden bis zum dritten Tag insgesamt 6 verschiedene gesehen und nicht 2+4+6=12. Die Werte der Tabelle sind Bestände, keine Zugänge, und man darf sie nicht einfach addieren. Als Kurve trägst du die Tage unten und die Zahl links ein, setzt je einen Punkt und verbindest sie der Reihe nach.\n- **Flussdiagramm:** 100 Versuche begonnen → 80 mit Transfer → 28 mit Schwangerschaft → 22 mit Geburt. Jeder Pfeil heißt „davon“. Die 22 stecken schon in den 28, also darfst du die Stufen nicht addieren. Die Differenz 28−22=6 sind Schwangerschaften ohne Geburt. Für die Frage „Wie viele begonnene Behandlungen führen zu einer Geburt?“ liest du Anfang und Ende zusammen: 22 von 100. Wie ein einzelner neuer Versuch ausgeht, sagt das nicht.\n\n**Aufgabe: Was steht auf den Zetteln im Schmetterlingshaus?**\n\nEine Klasse verfolgt die Entwicklung einer Gruppe von Eiern. Aus einem Ei kann eine Raupe schlüpfen. Die Raupe kann sich in eine Puppe verwandeln, aus der später der Schmetterling schlüpft. Die Beobachtung ist abgeschlossen. Auf den Zetteln stehen diese Beispieldaten:\n\n- Aus 88 Puppen schlüpften 79 Schmetterlinge.\n- Aus 110 Eiern schlüpften 99 Raupen.\n- Alle Puppen stammen von diesen Raupen.\n\n1. Ordne die Angaben in einem Flussdiagramm vom Ei bis zum Schmetterling. Eine beschriftete Pfeilfolge genügt.\n2. Wie viele Eier blieben ohne Raupe, wie viele Raupen ohne Puppe und wie viele Puppen ohne Schmetterling?\n3. An welchen Übergängen ist der Rückgang in der Anzahl gleich groß? Prüfe, ob dort auch der gleiche Anteil der jeweiligen Ausgangsgruppe die nächste Stufe verfehlte.\n\nSchreib mir deine Lösung, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+      "expectedStateVersion": 52
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a3b69e34-57f2-577c-b320-1b547b9df9d2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+      "expectedStateVersion": 53
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

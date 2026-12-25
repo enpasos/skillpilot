@@ -1,0 +1,956 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "e9e41ffd-8f30-52e3-9844-790b27a99289",
+ "label": "onion-skin-under-the-microscope",
+ "title": "Zwiebelhaut unter dem Mikroskop",
+ "taskId": "4c518241-04f6-5dae-9ab8-30fd3185e32c",
+ "contentSha256": "sha256:227fdf8141a9bf52c9d5850b70dbbf37a2048d2b302662601a7f640e7063b875",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback onion-skin-under-the-microscope: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:dc309c56016bc6b330283130f477d6e8f00a86fc4024ac4ba0c3cd7265ae1354",
+   "sha256": "sha256:0b2321877e1d54be3c813e299243480f32c3abee21c7918d49a0d80230173036",
+   "bytes": 392749,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4c518241-04f6-5dae-9ab8-30fd3185e32c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9dea36a245a8b28c112a75006edd4f2a7079a6133ef95b6390ce11ca6a931fc2",
+    "rubricRevision": "sha256:723b3b9edf339e17987615d27d99066c97df66d030ae6e4a673a18966ab0c8ab",
+    "fingerprint": "sha256:050ff8e695ddd9e1c7c9fa299a962cffe05cb1559d725ac0231c6706531f5cdd",
+    "passedAt": "2026-12-25T09:09:10.686946Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.983,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9dea36a245a8b28c112a75006edd4f2a7079a6133ef95b6390ce11ca6a931fc2",
+    "rubricRevision": "sha256:723b3b9edf339e17987615d27d99066c97df66d030ae6e4a673a18966ab0c8ab",
+    "fingerprint": "sha256:050ff8e695ddd9e1c7c9fa299a962cffe05cb1559d725ac0231c6706531f5cdd",
+    "passedAt": "2026-12-25T09:09:10.686946Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+   "toTitle": "Bau der Pflanzenzelle beschreiben",
+   "to": {
+    "block": "comparing-plant-and-animal-cells",
+    "unitId": "8ea3d622-5310-5fa4-943b-52b9fb28d414"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "4c518241-04f6-5dae-9ab8-30fd3185e32c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:06:46.678Z",
+   "endedAt": "2026-12-25T09:07:55.758Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:07:56.500Z",
+   "endedAt": "2026-12-25T09:09:31.993Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "91df35c7-e384-50d6-bb3a-37e74a6086f1": "Mikroskop sachgerecht nutzen",
+  "1c3470ae-83f8-52e9-98ae-b0a712755b66": "Pflanzenzellen im Gewebe",
+  "4c518241-04f6-5dae-9ab8-30fd3185e32c": "Die Kerbe im Moosblatt",
+  "e0d04e58-1591-5230-bfa6-5c685b56d25b": "Bau der Pflanzenzelle beschreiben",
+  "e6f128c8-b38e-5167-9367-77e079a994c3": "Stärkeproduktion und Sauerstoffentwicklung nachweisen"
+ },
+ "cost": {
+  "coachUsd": 0.7285,
+  "learnerUsd": 0.1622,
+  "totalUsd": 0.8907
+ },
+ "startedAt": "2026-12-25T09:06:46.678Z",
+ "finishedAt": "2026-12-25T09:09:31.993Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Mikroskop sachgerecht nutzen\n\nWillkommen zurück! Wir beginnen mit dem Mikroskopieren, am Beispiel der Zwiebelhaut. Die Zwiebelhaut ist so dünn, dass Licht hindurchgehen kann. Genau deshalb sieht man darin unter dem Mikroskop etwas.\n\n**Aufgabe: Wo kreuzen sich die Fäden?**\n\nIm Fachraum liegen ein kurzer blauer und ein kurzer roter Faden bereit. Beide sind sehr dünn und sollen sich auf einem Objektträger kreuzen.\n\n1. **Plan:** Wie bereitest du das Präparat vor? Wie stellst du die Kreuzung zuerst bei kleiner und dann bei stärkerer Vergrößerung scharf? Beschreib die Schritte in der richtigen Reihenfolge.\n2. **Vorhersage:** Bei kleiner Vergrößerung liegt die Kreuzung in der Mitte, und die Fadenenden liegen nahe am Bildrand. Würdest du die Enden bei stärkerer Vergrößerung noch sehen? Begründe deine Antwort.\n3. **Beobachtung:** Bei stärkerer Vergrößerung ist erst der rote Faden scharf. Nach leichtem Drehen am feinen Rad ist der blaue scharf. Was sagt dir dieser Wechsel über die Lage der Fäden?\n\nSchreib einfach, was du dir überlegst. Wenn du bei einem Teil unsicher bist, sag es mir. Dann erkläre ich dir diesen Schritt zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91df35c7-e384-50d6-bb3a-37e74a6086f1"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0d04e58-1591-5230-bfa6-5c685b56d25b"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Plan**\n1. Ich lege einen sauberen Objektträger hin, gebe einen Tropfen Wasser darauf und lege die beiden Fäden so hinein, dass sie sich kreuzen.\n2. Ich setze das Deckglas schräg an und lasse es langsam sinken, damit keine Luftblasen entstehen. Überschüssiges Wasser sauge ich mit einem Tuch ab.\n3. Ich stelle am Revolver das kleinste Objektiv ein und fahre Objektiv und Tisch mit dem Grobtrieb so weit auseinander, dass das Objektiv nicht auf das Präparat stößt.\n4. Ich lege den Objektträger ein und schiebe die Kreuzung genau über die Öffnung im Tisch.\n5. Ich schaue durch das Okular und vergrößere den Abstand langsam mit dem Grobtrieb, bis ich etwas erkenne. Danach stelle ich mit dem Feintrieb scharf.\n6. Ich schiebe die Kreuzung in die Bildmitte.\n7. Ich drehe den Revolver auf das nächststärkere Objektiv. Jetzt benutze ich nur noch den Feintrieb zum Scharfstellen.\n\n**2. Vorhersage**\nNein, die Enden sehe ich bei stärkerer Vergrößerung nicht mehr. Das Sehfeld wird kleiner, ich sehe nur einen Ausschnitt aus der Mitte. Was nahe am Rand lag, liegt dann außerhalb des Bildes.\n\n**3. Beobachtung**\nDie beiden Fäden liegen nicht in derselben Ebene, sondern einer liegt über dem anderen. Bei starker Vergrößerung ist nur eine sehr dünne Schicht scharf. Deshalb sehe ich immer nur einen der beiden Fäden scharf. Welcher Faden oben liegt, kann ich nur sagen, wenn ich weiß, in welche Richtung am feinen Rad gedreht wurde. Wurde der Abstand zwischen Objektiv und Präparat größer, dann liegt der Faden, der danach scharf wurde, weiter unten. Wurde er kleiner, liegt er weiter oben. Ist die Richtung so richtig gedacht?",
+   "coach": [
+    "Dein Plan und deine Vorhersage sind gut. Bei der Richtung in Teil 3 ist dir aber ein Fehler unterlaufen.\n\n**Plan:** Die Reihenfolge stimmt: Luftblasen vermeiden, kleinstes Objektiv, Abstand zuerst groß, Kreuzung zentrieren, dann nur noch am Feintrieb nachstellen. Zwei Dinge fehlen noch:\n- Du schaltest das Licht ein und klemmst den Objektträger fest.\n- Beim Annähern von Objektiv und Präparat schaust du von der Seite hin. Das hattest du nur indirekt erwähnt, durch den Abstand, den du lässt.\n\n**Vorhersage:** Richtig. Das Sehfeld wird kleiner, und die Enden am Rand liegen dann außerhalb des Bildes.\n\n**Beobachtung:** Deine Grundidee stimmt: Beide Fäden liegen in verschiedenen Ebenen, und bei starker Vergrößerung ist nur eine dünne Schicht scharf. Die Richtung hast du aber umgekehrt. Überleg es so: Du hast zuerst die Oberseite scharf gestellt. Um etwas zu sehen, das tiefer im Präparat liegt, muss das Objektiv näher heran. Der Abstand wird also **kleiner**, wenn die Schärfeebene nach unten wandert. Wird der Abstand **größer**, wandert die Schärfeebene nach oben.\n\n**Neue Aufgabe:** Du drehst am Feintrieb und vergrößerst dabei den Abstand zwischen Objektiv und Präparat. Zuerst ist der blaue Faden scharf, danach der rote.\n- Welcher Faden liegt oben und welcher unten? Begründe es mit deinen eigenen Worten.\n- Wie müsstest du drehen, damit wieder der blaue Faden scharf wird? Wird der Abstand dann größer oder kleiner?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich stelle mir das so vor: Wenn ich den Abstand zwischen Objektiv und Präparat vergrößere, wandert die scharfe Ebene nach oben. Das ist umgekehrt zu dem, was ich vorher gedacht hatte.\n\n**Welcher Faden liegt wo?**\nZuerst war der blaue Faden scharf, nach dem Vergrößern des Abstands der rote. Die Schärfeebene ist also nach oben gewandert. Das heißt: Der blaue Faden liegt weiter unten und der rote weiter oben.\n\n**Wie drehe ich zurück?**\nDamit wieder der blaue Faden scharf wird, muss die Schärfeebene wieder nach unten wandern. Dafür drehe ich am Feintrieb in die Gegenrichtung. Der Abstand zwischen Objektiv und Präparat wird dann **kleiner**.\n\nBei der ersten Beobachtung war erst der rote Faden scharf und dann der blaue. Dann musste der Abstand kleiner geworden sein, weil die Schärfeebene nach unten gewandert ist. Passt das zusammen?",
+   "coach": [
+    "Ja, das passt zusammen. In der ersten Beobachtung war erst Rot und dann Blau scharf. Dabei wurde der Abstand kleiner, die Schärfeebene wanderte nach unten, also liegt Rot oben und Blau unten. Das stimmt mit deinem Ergebnis aus der neuen Aufgabe überein.\n\nDu hast die Richtung selbst korrigiert und dann konsequent angewendet. Deshalb ist das Lernziel **„Mikroskop sachgerecht nutzen“** aus meiner Einschätzung gemeistert und gespeichert. Das stützt sich auf diese Punkte:\n- Du hast einen vollständigen Plan für das Präparat und für das Scharfstellen bei beiden Vergrößerungen aufgestellt.\n- Du hast vorhergesagt, dass das Sehfeld bei stärkerer Vergrößerung kleiner wird und die Fadenenden verschwinden.\n- Du hast den Wechsel der Schärfe mit der Lage der Fäden erklärt.\n\nMerk dir für den Fachraum noch: Licht an, Objektträger festklemmen und beim Annähern von der Seite schauen. Das Präparat selbst herzustellen und das Mikroskop zu bedienen, übst du am Gerät.\n\nAls Nächstes schlägt das System **„Pflanzenzellen im Gewebe“** vor. Dort beobachtest und beschreibst du Pflanzenzellen im Gewebeverband. Passt das, oder möchtest du vorher noch etwas zum Mikroskopieren fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1c3470ae-83f8-52e9-98ae-b0a712755b66"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pflanzenzellen im Gewebe\n\nDas Mikroskopieren kennst du jetzt. Als Nächstes geht es darum, was du im Bild siehst. Das Häutchen zwischen zwei Zwiebelschuppen lässt sich in einem Stück abziehen. Ist es unter dem Mikroskop auch eine einzige glatte Fläche? Was denkst du, bevor du weiterliest?\n\nKurz erklärt: An einer flachen Stelle siehst du feine Linien. Folgst du einer Linie rund um ein helles Feld, hast du den Umriss einer **Zelle** vor dir. Das ist ein winziger Baustein der Pflanze. Die feste Hülle darum heißt **Zellwand**. Zwischen benachbarten Zellen liegen die Wände dicht aneinander. Viele solche Zellen bilden zusammen eine Schicht mit gemeinsamer Aufgabe, ein **Gewebe**. Die Zellen sind nicht alle gleich: Sie sind unterschiedlich lang, und ihre Reihen sind versetzt wie die Steine einer Mauer.\n\n**Aufgabe: Grüne Körnchen im Blatt**\n\nIm Fachraum liegt ein Blatt der Kanadischen Wasserpest, einer Wasserpflanze, unter dem Mikroskop. Du willst wissen, ob die grünen Körnchen im Blatt in einzelnen Zellen liegen.\n\n1. **Plan und Vorhersage:** Wie gehst du vor? Woran würdest du erkennen, dass die Körnchen in den Zellen liegen? Begründe deine Vorhersage.\n2. **Beispielbeobachtung:** Ein eckiges Feld ist länger als breit. Grüne Körnchen liegen dicht am Rand, die helle Mitte ist frei. Am kurzen Ende schließt sich ein zweites längliches, eckiges Feld an. Auf beiden Seiten der Grenze liegen Körnchen, die Grenzlinie selbst bleibt frei. Halte diesen Ausschnitt in Worten oder in einer beschrifteten Zeichnung fest. Du kannst die Zeichnung auch als Foto schicken.\n3. **Vergleich:** Wie gut passt der Ausschnitt zu deiner Vorhersage? Wie könntest du prüfen, ob das Muster im Blatt öfter vorkommt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0d04e58-1591-5230-bfa6-5c685b56d25b"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Mitarbeit heute! „Mikroskop sachgerecht nutzen“ hast du geschafft. Wenn du wieder einsteigst, machen wir bei „Pflanzenzellen im Gewebe“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Pflanzenzellen im Gewebe\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDu hast das Mikroskop schon sicher im Griff. Jetzt schauen wir, was du unter dem Mikroskop in einem Gewebe erkennst.\n\n**Einstieg:** Das Häutchen zwischen zwei Zwiebelschuppen lässt sich in einem Stück abziehen. Ist es unter dem Mikroskop auch eine einzige glatte Fläche? Was erwartest du zu sehen, und warum?\n\nSchreib mir deine erste Idee. Wenn dir das Thema neu ist, sag es einfach. Dann erkläre ich es dir an einem Beispiel.\n\n**Aufgabe „Grüne Körnchen im Blatt“:** Im Fachraum liegt ein Blatt der Kanadischen Wasserpest unter dem Mikroskop. Du möchtest wissen, ob die grünen Körnchen im Blatt in einzelnen Zellen liegen.\n\n1. Wie gehst du vor? Woran würdest du erkennen, dass die Körnchen in den Zellen liegen? Begründe deine Vorhersage.\n2. Hier sind Beispieldaten: Ein eckiges Feld ist länger als breit. Im Feld liegen grüne Körnchen dicht am Rand. Die helle Mitte ist frei. Am kurzen Ende schließt sich ein zweites längliches, eckiges Feld an. Auf beiden Seiten der Grenze liegen Körnchen. Die Grenzlinie selbst bleibt frei. Halte den Ausschnitt in einer beschrifteten Zeichnung oder in Worten fest.\n3. Wie gut passt der Ausschnitt zu deiner Vorhersage? Wie kannst du prüfen, ob das Muster im Blatt häufiger vorkommt?\n\nFang gern mit der Einstiegsfrage an. Die Aufgabe kannst du auch gleich ganz bearbeiten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0d04e58-1591-5230-bfa6-5c685b56d25b"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich erwarte keine glatte Fläche, sondern viele kleine eckige Kästchen, die dicht aneinanderliegen wie Backsteine in einer Mauer. Das Häutchen besteht ja aus vielen einzelnen Zellen, und die Linien dazwischen sind wahrscheinlich die Zellwände.",
+   "coach": [
+    "Genau, deine Erwartung stimmt.\n\n- Du siehst viele einzelne Zellen. Die feinen Linien dazwischen sind die Zellwände. Sie liegen an den Grenzen benachbarter Zellen dicht aneinander.\n- Der Vergleich mit der Mauer passt gut. Die Reihen sind versetzt, weil mitten an einer langen Seite eine kurze Wand enden kann.\n- Zellen mit gemeinsamer Aufgabe, die so einen Verband bilden, heißen **Gewebe**. Hier bedeckt das Gewebe die Zwiebelschuppe.\n\nEine Warnung noch: Die Zellen sind nicht alle gleich. Sie sind nicht lauter gleiche Kästchen. Vergleiche die Längen der Nachbarn und zeichne nur ein, was du wirklich siehst.\n\n**Jetzt bist du dran, mit der Aufgabe „Grüne Körnchen im Blatt“.** Ein Blatt der Kanadischen Wasserpest liegt unter dem Mikroskop. Du willst wissen, ob die grünen Körnchen in einzelnen Zellen liegen.\n\n1. Wie gehst du vor? Woran würdest du erkennen, dass die Körnchen in den Zellen liegen? Begründe deine Vorhersage.\n2. Beispieldaten: Ein eckiges Feld ist länger als breit. Im Feld liegen grüne Körnchen dicht am Rand. Die helle Mitte ist frei. Am kurzen Ende schließt sich ein zweites längliches, eckiges Feld an. Auf beiden Seiten der Grenze liegen Körnchen. Die Grenzlinie selbst bleibt frei. Halte den Ausschnitt in einer beschrifteten Zeichnung oder in Worten fest.\n3. Wie gut passt der Ausschnitt zu deiner Vorhersage? Wie kannst du prüfen, ob das Muster im Blatt häufiger vorkommt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorgehen und Vorhersage:**\nIch lege das Blatt der Wasserpest auf einen Objektträger, gebe einen Tropfen Wasser darauf und lege ein Deckglas auf. Zuerst schaue ich bei kleiner Vergrößerung, dann bei größerer, und stelle scharf. Ich erwarte viele eckige, längliche Felder, die wie Backsteine aneinanderliegen, getrennt durch dünne Linien, die Zellwände. Die grünen Körnchen müssten innerhalb dieser Felder liegen und nicht auf den Linien. Dann gehören sie jeweils zu einer Zelle. Begründung: Das Blatt ist ein Gewebe aus vielen Zellen, und jede Zelle ist von einer Zellwand umgeben. Die Körnchen sind wahrscheinlich Chloroplasten, die in der Zelle liegen.\n\n**2. Beschreibung des Ausschnitts:**\n- Zelle 1: eckiges Feld, länger als breit. Grüne Körnchen liegen dicht am Rand, die Mitte ist hell und frei.\n- Zelle 2: schließt sich am kurzen Ende von Zelle 1 an, ebenfalls länglich und eckig, mit Körnchen auf ihrer Seite.\n- Zwischen beiden liegt die Grenzlinie (Zellwand). Sie ist frei von Körnchen.\n\nSkizze in Worten:\n[Zelle 1: Körnchen am Rand, Mitte hell] | Zellwand | [Zelle 2: Körnchen am Rand, Mitte hell]\n\n**3. Vergleich und Prüfung:**\nDer Ausschnitt passt gut zu meiner Vorhersage: Die Körnchen liegen innerhalb der eckigen Felder, und die Zellwand dazwischen ist frei. Auf beiden Seiten der Grenze liegen Körnchen, also gehören sie zu zwei verschiedenen Zellen. Die helle Mitte ist wahrscheinlich die große Vakuole, die die Körnchen an den Rand drückt. Das weiß ich aber nicht sicher, das habe ich nur vermutet.\n\nUm zu prüfen, ob das Muster häufiger vorkommt, schaue ich an mehreren anderen Stellen im selben Blatt und in weiteren Blättern nach. Ich zähle zum Beispiel an 5 Stellen je 10 Zellen und notiere, in wie vielen die Körnchen innerhalb des Feldes liegen und die Grenzlinie frei bleibt. Wenn das fast überall so ist, ist das Muster häufig. Wenn ich eine Ausnahme finde, zeichne ich sie extra ein.",
+   "coach": [
+    "Alle drei Kriterien sind erfüllt, deshalb speichere ich jetzt.",
+    "Das hast du gut gemacht. Nach meiner Einschätzung ist **„Pflanzenzellen im Gewebe“ damit gemeistert, und ich habe es gespeichert.**\n\nDas hast du allein gezeigt:\n- **Beobachtung planen:** Du hast Präparat, Vergrößerung und das erwartete Muster beschrieben. Die Körnchen liegen in den Feldern und nicht auf den Zellwänden. Deine Begründung war, dass ein Gewebe aus Zellen mit je einer Zellwand besteht.\n- **Befund festhalten:** Deine Beschreibung von Zelle 1, Zelle 2 und der freien Grenzlinie war genau. Die Skizze in Worten war klar.\n- **Prüfen:** Du hast den Befund mit deiner Vorhersage verglichen und die helle Mitte als Vermutung gekennzeichnet, nicht als Tatsache. Dein Vorschlag, an 5 Stellen je 10 Zellen auszuwerten und Ausnahmen extra einzuzeichnen, ist ein sauberer Weg.\n\nAls Nächstes schlägt das System **„Die Kerbe im Moosblatt“** vor. Dort planst du ein Präparat, erschließt einen Bedienfehler am Mikroskop und beschreibst den Zusammenhang der Zellen am Blattrand. Das ist eine Prüfungsaufgabe. Alternativ kannst du zum Beispiel mit **„Bau der Pflanzenzelle beschreiben“** weitermachen.\n\nIst es für dich in Ordnung, weiterzugehen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1c3470ae-83f8-52e9-98ae-b0a712755b66",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4c518241-04f6-5dae-9ab8-30fd3185e32c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Kerbe im Moosblatt\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher prüfe ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Du kannst die Antworten schreiben oder sprechen.\n\n**Aufgabe**\n\nIm Fachraum liegen kleine, dünne Moosblätter bereit. Eines hat eine Kerbe am Rand. Das andere Blatt hat einen glatten Rand. Die Klasse will die Ränder vergleichen. Du arbeitest mit Beispieldaten.\n\n**A · Die Kerbe suchen.**\n\nWie bereitest du beide Blätter unter demselben Deckglas vor? Plane die Schritte so, dass beide Ränder frei zu sehen sind. Wozu setzt du das Glas schräg an?\n\nBei kleiner Vergrößerung siehst du die Kerbe am linken Bildrand. Du wechselst zur stärkeren Vergrößerung, ohne das Präparat zu verschieben. Im scharfen Bild sind jetzt nur grüne Felder zu sehen. Sobald du das Präparat etwas verschiebst, taucht die Kerbe wieder auf, ohne dass du neu scharf stellen musst. Welcher Schritt hat vor dem Wechsel gefehlt? Begründe das mit beiden Beobachtungen. Beschreibe, wie du beim nächsten Wechsel die Kerbe bei stärkerer Vergrößerung scharf ins Bild bekommst.\n\nNeben der Kerbe siehst du dieses Muster. Links ist der Blattrand. Kästchen mit demselben Buchstaben bilden zusammen ein Feld.\n\n```\nB D\nA D\nA E\nC E\n```\n\nBeschreibe, was die Felder und ihre Grenzen sind. Welche Nachbarn hat A und wo liegen sie? Wo hat A keinen Nachbarn? Erkläre, warum du hier ein Gewebe siehst.\n\n**B · Der Weg am glatten Rand.**\n\nEin Schüler verfolgt dort eine Reihe vom Anfang der ersten bis zum Ende der letzten Zelle. Er zählt fünf Grenzen zwischen benachbarten Zellen. Er meint, jede dieser Grenzen trennt zwei Zellen, also hat er zehn verschiedene Zellen erfasst. Was stimmt an seinem Gedanken? Zeige ihm am Weg durch die Reihe, wie viele verschiedene Zellen es sind und warum.\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4c518241-04f6-5dae-9ab8-30fd3185e32c",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c518241-04f6-5dae-9ab8-30fd3185e32c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0d04e58-1591-5230-bfa6-5c685b56d25b"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c518241-04f6-5dae-9ab8-30fd3185e32c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Kerbe suchen**\n\n*Vorbereitung:* Ich lege beide Blätter nebeneinander in einen Tropfen Wasser auf einen Objektträger. Die Ränder sollen frei liegen und sich nicht überlappen oder umklappen. Dann setze ich das Deckglas schräg an: Eine Kante berührt zuerst den Tropfen, und ich lasse das Glas langsam absinken, zum Beispiel mit einer Präpariernadel. So kann die Luft seitlich entweichen, und es bleiben keine Luftblasen eingeschlossen. Außerdem werden die dünnen Blätter nicht zerdrückt oder verschoben. Luftblasen würden die Ränder verdecken.\n\n*Fehlender Schritt:* Vor dem Wechsel habe ich die Kerbe nicht in die Bildmitte geschoben. Begründung mit beiden Beobachtungen:\n- Bei stärkerer Vergrößerung ist der sichtbare Ausschnitt viel kleiner. Die Kerbe am linken Bildrand lag deshalb außerhalb des neuen Ausschnitts, und ich sah nur grüne Felder.\n- Als ich das Präparat verschob, kam die Kerbe ohne neues Scharfstellen wieder ins Bild. Das heißt, das Bild war schon scharf, und die Kerbe war nur nicht im Ausschnitt.\n\n*Nächster Wechsel:* Ich stelle bei kleiner Vergrößerung scharf und schiebe die Kerbe genau in die Bildmitte. Dann drehe ich den Revolver auf die stärkere Vergrößerung. Danach korrigiere ich nur ein wenig mit dem Feintrieb, bis das Bild scharf ist. Das Objektiv darf dabei nicht das Deckglas berühren.\n\n*Muster:*\n```\nB D\nA D\nA E\nC E\n```\nJedes Kästchen ist ein Stück einer Zelle. Kästchen mit gleichem Buchstaben gehören zu einer Zelle (ein Feld). Die Grenzen zwischen verschiedenen Buchstaben sind die Zellwände zwischen benachbarten Zellen.\n\nNachbarn von A: A liegt in der zweiten und dritten Zeile links. Darüber liegt B, darunter C. Rechts liegen D (neben der zweiten Zeile) und E (neben der dritten Zeile). Also hat A die Nachbarn B, C, D und E. Auf der linken Seite hat A keinen Nachbarn, denn dort ist der Blattrand. Dort grenzt A an die Außenseite des Blattes.\n\nDas ist ein Gewebe, weil viele Zellen ohne Lücken aneinanderliegen und einen Verband bilden. Die Zellen sind unterschiedlich groß und liegen versetzt, wie Backsteine in einer Mauer.\n\n**B · Der Weg am glatten Rand**\n\nRichtig ist am Gedanken des Schülers: Jede Grenze trennt wirklich zwei benachbarte Zellen. Falsch ist, dass er daraus zehn Zellen macht. Die Grenzen werden dabei doppelt gezählt, denn jede Zelle in der Mitte hat zwei Grenzen (links und rechts) und gehört zu zwei Grenzen.\n\nAm Weg: Zelle 1 | Zelle 2 | Zelle 3 | Zelle 4 | Zelle 5 | Zelle 6. Der Weg beginnt am Anfang von Zelle 1 und endet am Ende von Zelle 6. Dazwischen liegen fünf Grenzen. Das sind 6 verschiedene Zellen, also Grenzen + 1. Die erste Zelle hat vorn keine Grenze in der Reihe und wird deshalb nicht mitgezählt, wenn man nur Grenzen zählt. Zehn wäre nur richtig, wenn jede Grenze zwei eigene, neue Zellen hätte. Das ist aber nicht der Fall, weil sich benachbarte Grenzen dieselbe Zelle teilen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Die Kerbe im Moosblatt“ mit 11,5 von 12 Punkten bestanden.** Die Bestehensgrenze lag bei 10 Punkten. Nach meiner Einschätzung ist das Lernziel gemeistert, und ich habe es gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A · Präparat planen (3 von 3):** Deine Schritte waren richtig: Blätter flach im Wassertropfen, Ränder frei, Deckglas schräg angesetzt und langsam abgesenkt. Du hast auch begründet, warum: Die Luft kann entweichen, und Blasen würden die Ränder verdecken.\n- **A · Fehlender Schritt (3 von 3):** Du hast beide Beobachtungen genutzt. Bei stärkerer Vergrößerung ist der Ausschnitt kleiner, und die Kerbe tauchte ohne neues Scharfstellen wieder auf. Daraus hast du richtig geschlossen, dass die Kerbe vorher in die Mitte gehört hätte. Dein Vorgehen mit Revolver und Feintrieb stimmte auch.\n- **A · Muster (2,5 von 3):** Du hast Felder als Zellen und die Grenzen als Zellwände beschrieben. Die Nachbarn von A (B oben, C unten, D und E rechts) und der freie Blattrand links waren richtig. Für das Gewebe hast du den dichten Verband angeführt. Die **gemeinsame Aufgabe** der Zellen hast du dabei nicht genannt. Dafür gab es einen halben Punkt Abzug.\n- **B · Zellen zählen (3 von 3):** Du hast die sechs Zellen als Anfangszelle plus eine neue pro Grenze begründet. Du hast auch bestätigt, dass jede Grenze wirklich zwei Nachbarn trennt.\n\nDein Satz zu den Grenzen war etwas umständlich. Kürzer geht es so: Ich stehe schon in einer Zelle, und jede Grenze führt mich in genau eine neue.\n\nAls Nächstes schlägt das System **„Bau der Pflanzenzelle beschreiben“** vor. Dabei benennst du Bestandteile einer Pflanzenzelle und erläuterst ihre Funktionen. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4c518241-04f6-5dae-9ab8-30fd3185e32c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c518241-04f6-5dae-9ab8-30fd3185e32c",
+      "expectedStateVersion": 13,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c518241-04f6-5dae-9ab8-30fd3185e32c",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e0d04e58-1591-5230-bfa6-5c685b56d25b"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 11
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bau der Pflanzenzelle beschreiben\n\n**Einstieg:** Ein Salatblatt hängt schlaff über den Schüsselrand. Nach einer Weile im Wasser fühlt es sich wieder knackig an. Was hat sich im Blatt verändert? Hat das Blatt seine Zellwände verloren? Schreib mir deine erste Idee. Wenn dir das neu ist, erkläre ich es dir an einem Beispiel.\n\n**Aufgabe „Wo sitzt das Rot?“**\n\nIn einer roten Rosenblüte untersuchst du eine Zelle aus einem Blütenblatt. Der rote Farbstoff ist in der Flüssigkeit der Vakuole gelöst. Diese Flüssigkeit heißt Zellsaft. Zwischen dem großen roten Raum und der dünnen Haut am Rand des Zellinhalts liegt eine schmale Schicht aus Zellplasma, einer zähflüssigen Masse. Darin baut die Zelle viele Stoffe auf und ab.\n\n1. Ordne Zellwand, Zellmembran, Zellplasma und Vakuole von außen nach innen. Welche Aufgabe hat jeder dieser Teile?\n2. In einem Modell verliert die Zelle Wasser. Die Menge an rotem Farbstoff bleibt gleich. Was ändert sich an der Größe des roten Raums und an der Farbe des Zellsafts? Begründe, warum der äußere Umriss dabei fast gleich bleiben kann.\n\nDu kannst mit der Einstiegsfrage beginnen oder gleich die Aufgabe bearbeiten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e6f128c8-b38e-5167-9367-77e079a994c3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

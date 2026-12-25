@@ -1,0 +1,974 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "ab90deb9-422e-5586-90db-eeb12592db3e",
+ "label": "similar-animals-different-species",
+ "title": "Ähnliche Tiere, verschiedene Arten",
+ "taskId": "3be803bf-8723-522a-939e-f075ae9a5f8e",
+ "contentSha256": "sha256:e288a091b094e6b73926e3531870c82f1f27adb9550193616de1e7c92a911522",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 83: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb8aea64b974a16cfe84a6bac350d04c55bf73b68c86f13e987265c9a52a2f24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 10,
+  "sequence": [
+   "how-new-cells-receive-their-genetic-material",
+   "how-gametes-generate-diversity",
+   "inheritance-in-family-pedigrees",
+   "what-a-karyogram-can-reveal",
+   "where-genetic-changes-occur",
+   "comparing-genetic-and-environmental-effects",
+   "how-inherited-traits-become-more-common",
+   "similar-animals-different-species",
+   "tracing-humans-through-geological-time",
+   "what-people-learn-from-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-10/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:3f95e41e261bc544760cda66ba7192ede51a4f14353d3814a595963164753d19",
+   "sha256": "sha256:54b2d0b9460c0aacc3876dbed6bf5706a3cf0d5e157caebf840d8efc4f8e02c4",
+   "bytes": 427779,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 83,
+   "firstGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 82
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+     "completed": true,
+     "turn": 84,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+     "completed": true,
+     "turn": 88,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 86,
+   "conversation": 15,
+   "stoppedAtGoalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 87,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3be803bf-8723-522a-939e-f075ae9a5f8e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d9e37083573a38e5b553b6455b008d150f31e7db93223bdb3114fdb583cad5fd",
+    "rubricRevision": "sha256:f91ccd02bd5fb8ad4328551e760101ddaf34f636904fa9df0c0171ed22e70c51",
+    "fingerprint": "sha256:19cc3c74abdd5da9a096270ec49e9ea4370cf315668af1fca34dab3ac25a1653",
+    "passedAt": "2026-12-25T09:52:03.221132Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 89,
+   "taskCoverage": 1,
+   "handedInTurn": 90,
+   "evaluatedInTurn": 90,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 90,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 90,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d9e37083573a38e5b553b6455b008d150f31e7db93223bdb3114fdb583cad5fd",
+    "rubricRevision": "sha256:f91ccd02bd5fb8ad4328551e760101ddaf34f636904fa9df0c0171ed22e70c51",
+    "fingerprint": "sha256:19cc3c74abdd5da9a096270ec49e9ea4370cf315668af1fca34dab3ac25a1653",
+    "passedAt": "2026-12-25T09:52:03.221132Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+   "toTitle": "Modernen Menschen erdgeschichtlich einordnen",
+   "to": {
+    "block": "tracing-humans-through-geological-time",
+    "unitId": "78e40a01-ac1f-56a1-ad41-5bbe6635201b"
+   },
+   "turn": 91,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 82,
+   "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 85,
+   "goalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 89,
+   "goalId": "3be803bf-8723-522a-939e-f075ae9a5f8e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 91,
+   "goalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:50:08.243Z",
+   "endedAt": "2026-12-25T09:50:54.769Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:50:55.370Z",
+   "endedAt": "2026-12-25T09:52:27.321Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2ae2da43-73d5-578f-84f4-be0585a7d8f9": "Arten anhand körperlicher Merkmale hierarchisch einordnen",
+  "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb": "Arten als Fortpflanzungsgemeinschaft unterscheiden",
+  "3be803bf-8723-522a-939e-f075ae9a5f8e": "Die Lücke im Fundbuch",
+  "632b6042-0c0e-5bb6-a879-f03ad4be6eee": "Modernen Menschen erdgeschichtlich einordnen",
+  "5c7f0085-7ca8-5a67-bc87-57319acec749": "Homo sapiens systematisch einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.7444,
+  "learnerUsd": 0.1507,
+  "totalUsd": 0.8951
+ },
+ "startedAt": "2026-12-25T09:50:08.243Z",
+ "finishedAt": "2026-12-25T09:52:27.321Z",
+ "transcript": [
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arten anhand körperlicher Merkmale hierarchisch einordnen\n\n**Einstieg:** Eine getigerte Hauskatze sitzt neben einem Hund mit langer Schnauze. Beide sind viel kleiner als ein Tiger. Gehört die Hauskatze deshalb in dieselbe engere Gruppe wie der Hund? Was meinst du, und woran würdest du das festmachen?\n\nSchreib mir gern deine erste Idee. Wenn dir das Thema neu ist, erkläre ich es dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Falscher Toolname; ich nutze den registrierten.",
+    "Dein aktives Lernziel: Arten anhand körperlicher Merkmale hierarchisch einordnen\n\nDu machst in Biologie weiter, im Abschnitt „Ähnliche Tiere, verschiedene Arten“. Die Vorbereitung dafür hast du schon geschafft: Lebewesen nach vorgegebenen Kriterien ordnen.\n\n**Einstiegsfrage:** Eine getigerte Hauskatze sitzt neben einem Hund mit langer Schnauze. Beide sind viel kleiner als ein Tiger. Gehört die Hauskatze deshalb in dieselbe engere Gruppe wie der Hund? Was meinst du, und woran würdest du es festmachen?\n\nWenn dir das Thema noch neu ist, sag Bescheid. Dann erkläre ich es dir kurz an einem Beispiel.\n\n**Aufgabe „Flügel unter der Lupe“:** Du vergleichst ausgewachsene Insekten. Die erfundenen Arten haben für diese Aufgabe die Namen von Bäumen bekommen.\n\n- Alle haben durchsichtige Flügel.\n- Eine dicke Ader stützt jeden Vorderflügel. Bei Birke, Buche und Erle gabelt sie sich an der Spitze. Bei Weide bleibt die Ader gerade.\n- Unter diesen Arten haben nur Birke und Erle im Kopf eine zusätzliche Drüse. Das ist ein kleines Organ, das eine Flüssigkeit bildet.\n\n1. Ordne die Arten nach den genannten Merkmalen in Gruppen, die ineinanderliegen. Nenne auf jeder Stufe die Arten und das Merkmal, das du jeweils hinzunimmst.\n2. Nun kommt Ulme hinzu. Auch bei dieser Art gabelt sich die Ader. Über den Bau im Kopf ist noch nichts bekannt. Wie weit kannst du Ulme sicher einordnen, wenn auch sie durchsichtige Flügel hat? Was würde sich mit dem Nachweis der Drüse ändern?\n\nSchreib mir gern zuerst deine Idee zur Katze und zum Hund. Danach kannst du die Insektenaufgabe lösen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+      "expectedStateVersion": "64"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+      "expectedStateVersion": 64
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zur Katze und zum Hund:** Ich glaube nicht, dass sie in dieselbe engere Gruppe gehören. Die Größe sagt wenig. Ich würde es an Körperbau-Merkmalen festmachen, etwa Schnauze, Krallen und Gebiss. Die Katze ähnelt in diesen Merkmalen eher dem Tiger als dem Hund.\n\n**Flügel unter der Lupe:**\n\n1. Die Gruppen liegen ineinander:\n   - Stufe 1: Birke, Buche, Erle, Weide. Gemeinsames Merkmal: durchsichtige Flügel.\n   - Stufe 2: Birke, Buche, Erle. Hinzu kommt die Ader am Vorderflügel, die sich an der Spitze gabelt. Weide fällt heraus, weil ihre Ader gerade bleibt.\n   - Stufe 3: Birke und Erle. Hinzu kommt die zusätzliche Drüse im Kopf. Buche fällt heraus, weil sie keine Drüse hat.\n\n2. Ulme hat durchsichtige Flügel und eine gegabelte Ader. Damit gehört sie sicher in Stufe 1 und Stufe 2, also zu Birke, Buche und Erle. Ob sie in Stufe 3 gehört, weiß ich nicht, weil der Bau im Kopf unbekannt ist. Mit dem Nachweis der Drüse käme Ulme in die engste Gruppe zu Birke und Erle. Fehlt die Drüse, bliebe sie in Stufe 2 und stünde bei Buche.\n\nPrüfung: Weide hat keine gegabelte Ader, deshalb passt sie nicht zu Ulme. Bei Ulme sind nur die Merkmale sicher, die genannt wurden.",
+   "coach": [
+    "Starke Arbeit! Nach meiner Einschätzung ist dieses Lernziel damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- Bei Katze, Hund und Tiger hast du die Größe als Kriterium verworfen. Du hast die Einordnung stattdessen an Körperbau-Merkmalen wie Schnauze, Krallen und Gebiss begründet.\n- Bei den Insekten hast du saubere, ineinanderliegende Gruppen gebildet. Auf jeder Stufe hast du das Merkmal genannt, das hinzukommt, und wer dadurch herausfällt (Weide, dann Buche).\n- Bei Ulme hast du genau getrennt, was sicher ist (Stufe 1 und 2) und was offen bleibt (die Drüse). Dazu hast du beide Ausgänge erklärt: Mit Drüse gehört Ulme zu Birke und Erle, ohne Drüse bleibt sie bei Buche.\n\nAls nächstes schlage ich **„Arten als Fortpflanzungsgemeinschaft unterscheiden“** vor. Dort geht es darum, wie Informationen zur Fortpflanzung und zur Fruchtbarkeit der Nachkommen helfen, Arten abzugrenzen.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+      "expectedStateVersion": 64
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arten als Fortpflanzungsgemeinschaft unterscheiden\n\n**Einstieg:** Am Teich schwimmen ein Stockentenmännchen mit grün glänzendem Kopf und ein braun gesprenkeltes Weibchen. Sie sehen verschieden aus und gehören trotzdem zur selben Art. Pferd und Esel sehen sich dagegen in vielem ähnlich und gelten als verschiedene Arten. Wie passt das zusammen? Was ist deine erste Idee?\n\nWenn dir das neu ist, sag es mir. Dann erkläre ich es dir an einem Beispiel.\n\n**Aufgabe „Was aus den Eiern schlüpft“:** In einem erfundenen Beispiel leben Falter mit glattem und mit gewelltem Flügelrand auf derselben Wiese. Man findet dort regelmäßig gemischte Paare und Paare mit gleichem Flügelrand. Bei beiden Paargruppen schlüpfen Raupen aus den Eiern. Diese wachsen heran und werden zu Faltern. Hier enden die ersten Aufzeichnungen.\n\n1. Reicht das für die Zuordnung zu einer gemeinsamen Art? Begründe, welche Beobachtung noch fehlt.\n2. Spätere Aufzeichnungen aus vielen Jahren zeigen: Die Falter aus gemischten Paaren paaren sich zwar, sind aber unfruchtbar. Die Nachkommen der übrigen Paare haben regelmäßig selbst Junge. Welche Einordnung liegt jetzt nahe?\n3. Wie würde sich dein Urteil ändern, wenn die Falter aus gemischten Paaren mit beiden Formen regelmäßig fruchtbare Nachkommen hätten?\n\nSchreib gern zuerst deine Idee zu Ente, Pferd und Esel. Danach kannst du die Falteraufgabe lösen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+      "expectedStateVersion": 65
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "632b6042-0c0e-5bb6-a879-f03ad4be6eee"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+      "expectedStateVersion": 66
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Heute hast du ein Lernziel abgeschlossen: „Arten anhand körperlicher Merkmale hierarchisch einordnen“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Arten als Fortpflanzungsgemeinschaft unterscheiden\n\nAm Teich schwimmen ein Stockentenmännchen mit grün glänzendem Kopf und ein braun gesprenkeltes Weibchen. Sie sehen verschieden aus und gehören doch zur selben Art. Pferd und Esel sehen sich ähnlich und gelten trotzdem als verschiedene Arten. Wie passt das zusammen?\n\nEin einfacher Artbegriff hilft dabei. Man fragt, welche Tiere in der Natur eine **Fortpflanzungsgemeinschaft** bilden. Sie können sich untereinander fortpflanzen und bekommen in der Regel **fruchtbare** Nachkommen. Fruchtbar heißt, dass die Nachkommen später selbst Nachwuchs haben können.\n\nStockenten bilden regelmäßig Paare, und ihre Küken haben später selbst Nachwuchs. Das spricht für eine gemeinsame Art. Eine Pferdestute und ein Eselhengst können zwar ein Maultier bekommen. Maultiere sind aber meist unfruchtbar. Pferde untereinander und Esel untereinander haben dagegen fruchtbare Nachkommen. Deshalb gelten sie als getrennte Arten.\n\n**Deine Aufgabe: Was aus den Eiern schlüpft**\n\nIn einem erfundenen Beispiel leben Falter mit glattem und mit gewelltem Flügelrand auf derselben Wiese. Man findet dort regelmäßig gemischte Paare und Paare mit gleichem Flügelrand. Bei beiden Paargruppen schlüpfen Raupen aus den Eiern. Diese wachsen heran und werden zu Faltern. Hier enden die ersten Aufzeichnungen.\n\n1. Reicht das, um die Falter einer gemeinsamen Art zuzuordnen? Begründe, welche Beobachtung noch fehlt.\n2. Spätere Aufzeichnungen aus vielen Jahren zeigen: Die Falter aus gemischten Paaren paaren sich zwar, sind aber unfruchtbar. Die Nachkommen der übrigen Paare haben regelmäßig selbst Junge. Welche Einordnung liegt jetzt nahe?\n3. Wie würde sich dein Urteil ändern, wenn die Falter aus gemischten Paaren mit beiden Formen regelmäßig fruchtbare Nachkommen hätten?\n\nSchreib mir gern deine Gedanken. Wenn dir etwas unklar ist, erkläre ich es dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "632b6042-0c0e-5bb6-a879-f03ad4be6eee"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nein, das reicht noch nicht. Dass aus den Eiern Raupen schlüpfen und zu Faltern werden, zeigt nur, dass es überhaupt Nachkommen gibt. Es fehlt die Beobachtung, ob diese Nachkommen später selbst Junge bekommen, also ob sie fruchtbar sind. Erst dann kann man sagen, ob es eine Fortpflanzungsgemeinschaft ist.\n\n2. Jetzt liegt nahe, dass es zwei getrennte Arten sind. Die Falter mit glattem Rand und die mit gewelltem Rand paaren sich zwar, aber ihre Nachkommen sind unfruchtbar. Das ist ähnlich wie bei Pferd und Esel mit dem Maultier. Die Paare mit gleichem Flügelrand haben dagegen fruchtbare Nachkommen, also bilden sie jeweils eine eigene Fortpflanzungsgemeinschaft.\n\n3. Dann würde ich sie als eine gemeinsame Art einordnen. Wenn gemischte Paare fruchtbare Nachkommen haben, die sich auch mit beiden Formen weiter fortpflanzen, dann sind glatter und welliger Flügelrand nur verschiedene Erscheinungsformen innerhalb einer Art. Das ist so wie bei den Stockenten, wo Männchen und Weibchen unterschiedlich aussehen und trotzdem zusammengehören.\n\nHabe ich das richtig verstanden?",
+   "coach": [
+    "Ja, das hast du richtig verstanden, und zwar in allen drei Teilen.\n\n- **Teil 1:** Du hast sauber getrennt, dass bloße Nachkommen noch nichts beweisen. Die Fruchtbarkeit dieser Nachkommen fehlte noch.\n- **Teil 2:** Du hast aus der Unfruchtbarkeit der Nachkommen gemischter Paare auf getrennte Arten geschlossen. Dabei hast du den Vergleich mit Pferd, Esel und Maultier genutzt. Die übrigen Paare bilden jeweils eine eigene Fortpflanzungsgemeinschaft.\n- **Teil 3:** Mit fruchtbaren Nachkommen und fortgesetzter Fortpflanzung über beide Formen wären es nur Erscheinungsformen einer Art. Das ist wie bei den Stockenten.\n\nNach meiner Einschätzung hast du das Lernziel „Arten als Fortpflanzungsgemeinschaft unterscheiden“ damit gemeistert, und es ist gespeichert.\n\nAls Nächstes schlage ich die Aufgabe „Die Lücke im Fundbuch“ vor. Dabei ordnest du Küstentiere nach ihrem Körperbau in Gruppen ein. Außerdem prüfst du anhand von Paarungen und Nachkommen, welche Formen zu einer Art gehören. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2164195d-2987-54d6-8f9a-cbb1c3a3b6cb",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3be803bf-8723-522a-939e-f075ae9a5f8e"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Fundbuch\n\nDas ist eine Prüfung, wie eine schriftliche Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher kann ich keine Teile prüfen und keine Hinweise geben. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nIn den flachen Becken einer Felsküste leben Tiere mit einer harten Rückenplatte. Das erfundene Fundbuch unterscheidet mehrere Formen. Ob jede Form eine eigene Art ist, ist noch offen.\n\n**A · Die Sammlung.** Bei manchen Tieren stützt ein Ring aus Knochen die Rückenplatte von innen. Auf ihrer Außenseite kann ein schmaler Wulst verlaufen, die Leiste.\n\n| Form | Farbe | Knochenring | Leiste |\n| --- | --- | --- | --- |\n| L | grau | ja | ja |\n| M | rot | ja | ja |\n| N | grau | ja | ja |\n| P | rot | unleserlich | unleserlich |\n| Q | rot | nein | nein |\n| R | grau | ja | nein |\n\nLass P zunächst aus. Ordne die übrigen Formen nach der Rückenplatte, dem Knochenring und der Leiste in Gruppen ein, die ineinanderliegen. Begründe jede Stufe mit dem gemeinsamen Merkmal und nenne alle zugehörigen Formen. Stell dir vor, der Eintrag für R fehlte ganz. Was wäre dann an der Unterscheidung der beiden Untergruppen im Fundbuch schwieriger?\n\nZur Einordnung von P nach diesen drei Merkmalen findest du noch den Satz „Die kleinste gemeinsame Gruppe von P und L enthält auch R, aber nicht Q.“ Wie müssen die unleserlichen Einträge lauten? Begründe deine Antwort mit den Gruppen aus der Sammlung. Prüfe an einer anderen Form, ob die Farbe allein den Ring verraten hätte.\n\nL, M und N leben im selben Becken. Über viele Jahre beobachtet man bei L und M regelmäßig sowohl gemischte Paare als auch Paare derselben Form. Die Nachkommen der gemischten Paare haben später regelmäßig Junge mit Tieren beider Formen. Tiere der Form N begegnen den anderen auch zur Paarungszeit, paaren sich aber stets untereinander. Ihre Jungen sind fruchtbar. Wie viele Arten legen die Beobachtungen für L, M und N nahe? Begründe deine Aufteilung. Was würdest du bei L und N übersehen, wenn du nur ihren Bau vergleichst?\n\n**B · Ein Nachtrag zu P und Q.** In einem Aquarium hat ein Paar aus P und Q ein Jungtier bekommen. Dieses hatte später selbst Nachwuchs. Aus der Natur weiß man bisher nur, dass P und Q in denselben Becken leben.\n\nJemand hat dazugeschrieben: „Damit ist die Fruchtbarkeit dieses Jungtiers belegt. Also können wir P und Q sicher unter einem Artnamen führen.“ Prüfe beide Sätze. Erkläre dabei, welche Information über die Fortpflanzung in der Natur noch fehlt. Wie würde sich dein Urteil ändern, wenn dasselbe Paar im Aquarium mehrfach fruchtbare Junge hätte?\n\n---\n\nSchreib deine Antworten zu allen Teilen und schick sie gesammelt ab. Wenn du fertig bist, sag mir einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3be803bf-8723-522a-939e-f075ae9a5f8e",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3be803bf-8723-522a-939e-f075ae9a5f8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "632b6042-0c0e-5bb6-a879-f03ad4be6eee"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3be803bf-8723-522a-939e-f075ae9a5f8e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Gruppen (P lasse ich zuerst aus):**\n- Stufe 1, Rückenplatte: L, M, N, Q und R haben alle eine Rückenplatte. Das ist die größte Gruppe.\n- Stufe 2, Knochenring: L, M, N und R haben einen Knochenring, Q nicht. Diese Gruppe liegt in Stufe 1.\n- Stufe 3, Leiste: L, M und N haben zusätzlich die Leiste, R nicht. Diese Gruppe liegt in Stufe 2.\n\nIneinander liegt das so: Rückenplatte (L, M, N, Q, R) enthält Knochenring (L, M, N, R), und diese Gruppe enthält Leiste (L, M, N).\n\n**Wenn R fehlte:** Dann hätten alle Tiere mit Knochenring (L, M, N) auch die Leiste. Die Gruppen „Knochenring\" und „Leiste\" wären gleich groß. Man könnte dann nicht mehr erkennen, dass die Leiste ein eigenes, zusätzliches Merkmal ist und eine eigene Untergruppe bildet. R zeigt, dass es einen Ring ohne Leiste gibt.\n\n**Die unleserlichen Einträge von P:**\n- Die kleinste gemeinsame Gruppe von P und L enthält R, aber nicht Q. Das ist die Gruppe „Knochenring\" (L, M, N, R). P hat also einen Knochenring: ja.\n- Hätte P auch die Leiste, wäre die kleinste gemeinsame Gruppe mit L die Leiste-Gruppe (L, M, N). Dort ist R aber nicht dabei. Also hat P keine Leiste: nein.\n- Probe: P liegt dann in der Ring-Gruppe, aber nicht in der Leiste-Gruppe, genau wie R. Q ist nicht dabei, weil Q keinen Ring hat.\n\n**Farbe allein reicht nicht:** P und Q sind beide rot, aber P hat einen Ring und Q nicht. M ist ebenfalls rot und hat einen Ring. Rot verrät den Ring also nicht.\n\n**Arten bei L, M und N:**\n- L und M bilden eine Fortpflanzungsgemeinschaft. Sie paaren sich gemischt und untereinander, und die Nachkommen der gemischten Paare sind fruchtbar und haben Junge mit beiden Formen. Das ist eine Art.\n- N paart sich trotz Begegnung stets nur mit N. Das spricht für eine eigene Fortpflanzungsgemeinschaft, also eine zweite Art.\n- Ergebnis: zwei Arten, nämlich {L, M} und {N}.\n\n**Beim reinen Bauvergleich übersehen:** L und N sind im Bau gleich (grau, Ring, Leiste). Man würde sie für eine Art halten, obwohl sie sich nicht miteinander fortpflanzen. L und M unterscheiden sich in der Farbe, gehören aber zur selben Art.\n\n**Teil B**\n\n**Satz 1** („Damit ist die Fruchtbarkeit dieses Jungtiers belegt\"): Das stimmt. Das Jungtier hatte selbst Nachwuchs, und das wurde beobachtet.\n\n**Satz 2** („Also können wir P und Q sicher unter einem Artnamen führen\"): Das stimmt nicht. Es fehlt die Information, ob sich P und Q in der Natur überhaupt untereinander paaren und dort fruchtbare Nachkommen haben. Im Aquarium sind die Tiere zusammengesetzt, in der Natur leben sie nur in denselben Becken. Das sagt noch nichts über eine Fortpflanzungsgemeinschaft. Außerdem ist es nur ein einzelner Fall.\n\n**Wenn das Paar mehrfach fruchtbare Junge hätte:** Dann wäre es kein Zufall oder Einzelfall mehr. Es wäre ein stärkerer Hinweis, dass P und Q fruchtbare Nachkommen haben können, und eine gemeinsame Art würde wahrscheinlicher. Ganz sicher wäre es trotzdem nicht, solange man nicht weiß, ob sie sich auch in der Natur paaren. Ich würde sie also vorläufig als wahrscheinlich eine Art einordnen und das Urteil mit Beobachtungen aus der Natur absichern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Die Lücke im Fundbuch“ bestanden. Nach meiner Einschätzung ist sie damit gemeistert und gespeichert.\n\n**Teil A, Gruppen (3/3):** Du hast die Formen richtig ineinandergelegt: Rückenplatte (L, M, N, Q, R), darin Knochenring (L, M, N, R), darin Leiste (L, M, N). Du hast auch erkannt, dass ohne R beide Untergruppen dieselben Formen enthielten. Erst R zeigt, dass es einen Ring ohne Leiste gibt.\n\n**Teil A, Einträge von P (3/3):** Du hast aus „enthält R, aber nicht Q“ richtig geschlossen, dass P den Ring hat (ja) und keine Leiste (nein). Deine Probe über die Gruppen war überzeugend. Als Gegenbeispiel zur Farbe passen M und Q: Beide sind rot, aber nur M hat einen Ring.\n\n**Teil A, Arten (3/3):** Du hast L und M zu einer Fortpflanzungsgemeinschaft zusammengefasst und N als eigene Art abgegrenzt. Du hast bemerkt, dass L und N im Bau gleich sind und man sie allein nach dem Aussehen fälschlich zusammenwerfen würde.\n\n**Teil B (3/3):** Du hast zwischen den beiden Sätzen sauber unterschieden. Die Fruchtbarkeit des Jungtiers ist belegt. „Sicher eine Art“ geht zu weit, weil Beobachtungen aus der Natur fehlen. Mehrfach fruchtbare Junge wären ein stärkerer Beleg für dieses Paar, die Einordnung in der Natur bliebe aber offen. Das entspricht der Musterlösung.\n\nAls Nächstes schlage ich „Modernen Menschen erdgeschichtlich einordnen“ vor. Dabei skizzierst du den Verlauf der Geschichte des Lebens und zeigst, dass der moderne Mensch erdgeschichtlich eine junge Art ist. Passt das für dich, oder möchtest du noch bei der Prüfung bleiben und Fragen zur Aufgabe oder zur Lösung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3be803bf-8723-522a-939e-f075ae9a5f8e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3be803bf-8723-522a-939e-f075ae9a5f8e",
+      "expectedStateVersion": 68,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3be803bf-8723-522a-939e-f075ae9a5f8e",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "632b6042-0c0e-5bb6-a879-f03ad4be6eee"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modernen Menschen erdgeschichtlich einordnen\n\nIn einem Steinbruch kommen Knochen eines riesigen Langhalsdinosauriers zum Vorschein. Könnten Menschen ihn noch lebend gesehen haben?\n\nReste und Spuren von Lebewesen aus früheren Zeiten heißen **Fossilien**. Kennst du ihr Alter, kannst du sie auf einem Zeitstrahl ordnen. Du zählst die Jahre von heute aus zurück. Das Ereignis mit der größten Zahl ist das älteste. Das kleine a steht für ein Jahr.\n\n- Vor etwa 3 500 000 000 a gab es winzige Lebewesen aus einer einzigen Zelle.\n- Vor etwa 500 000 000 a schwammen im Meer schon frühe Fische.\n- Vor etwa 66 000 000 a starben alle Dinosaurier außer den Vögeln aus.\n- Etwa 300 000 a alt sind die ältesten Knochen unserer Art, des modernen Menschen (*Homo sapiens*) aus Afrika. Sie belegen, dass es unsere Art damals schon gab. Wann genau sie entstand, verraten sie nicht.\n\nZwischen dem Aussterben der letzten Langhalsdinosaurier und diesen Menschen liegen 66 000 000 a − 300 000 a = 65 700 000 a. Kein Mensch hat also einen lebenden Langhalsdinosaurier gesehen.\n\nGleichmäßig verteilte Zeilen in einer Liste können täuschen. Seit den frühen Lebensspuren verging etwa siebenmal so viel Zeit wie seit den frühen Fischfunden. Viel kürzer ist die Zeit seit den ältesten Knochen unserer Art.\n\n**Deine Aufgabe: Ein Streifen Papier für die Geschichte des Lebens**\n\nAuf einem Papierstreifen liegt die Gegenwart ganz rechts. Für je 1 000 000 a gehst du 1 mm nach links. Verwende diese gerundeten Angaben:\n\n| Ereignis | Zeit vor heute |\n| --- | --- |\n| Ein früher Vogel lebt im heutigen Bayern. | 150 000 000 a |\n| Ein Mensch unserer Art lebt im heutigen China. | 40 000 a |\n| Pflanzen wachsen bereits an Land. | 440 000 000 a |\n\n1. Skizziere die Geschichte auf dem Streifen in Worten oder als Tabelle. Wo liegen die drei Marken?\n2. Zeige mit dem ungefähren Alter der ältesten Knochen unserer Art aus der Lektion, wie viel Platz ihre ganze bekannte Geschichte auf dem Streifen einnimmt.\n3. Ein Stift zieht Striche von 1 mm Breite. Wie kannst du den Fund aus China und den Beginn der bekannten Geschichte unserer Art deutlich getrennt zeigen, ohne die Zeitabstände auf dem Streifen zu verfälschen?\n\nSchreib mir gern deine Überlegungen. Wenn du eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "632b6042-0c0e-5bb6-a879-f03ad4be6eee",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.9
+   }
+  }
+ ]
+}

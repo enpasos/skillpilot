@@ -1,0 +1,857 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "af9bad2d-d935-5be6-a273-d5ae445bb5b6",
+ "label": "fermentation-in-yeast-and-muscle-cells",
+ "title": "Gärung in Hefezellen und Muskeln",
+ "taskId": "edbd8303-f5d7-5904-acb1-4afe0d3dd850",
+ "contentSha256": "sha256:aa55adf67c9533a9276a07865188db1315f77c7b5e619a5b21cc3e5385fae8bf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e9aa873f2fc1b5f4a822f49e0692ce5e9afe3a22c5b02abc1fa240a7e00136a9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "two-photosystems-and-the-path-of-electrons",
+   "the-path-of-carbon-in-maize-and-wheat",
+   "energy-levels-in-the-respiratory-chain",
+   "fermentation-in-yeast-and-muscle-cells",
+   "from-population-counts-to-growth-curves",
+   "nitrogen-in-air-soil-and-plants",
+   "hormonal-signals-in-rivers",
+   "the-land-and-water-area-our-consumption-needs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 60,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-lk/autopilot/walk-autopilot-transcript-60.json",
+   "finalSha256": "sha256:f0fec8e15c4ba2765ef11f8b7347027601bc76824127ac3361baa506e1e094ba",
+   "sha256": "sha256:81a8dd0c722d50c7188e69122c57e4e32abb95c14e8e79fa44fe386f21622a87",
+   "bytes": 251204,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+   "chosenBy": "backend",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+     "completed": true,
+     "turn": 23,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+     "completed": true,
+     "turn": 27,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "280bab15-94e8-59fb-9359-c1c0f8384b2a",
+     "completed": true,
+     "turn": 29,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 7,
+   "stoppedAtGoalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "edbd8303-f5d7-5904-acb1-4afe0d3dd850",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:7e66d4c2eb50577992e6b941d1440caff872233479bde847ae95409dac3cd7e2",
+    "rubricRevision": "sha256:afb0fd7d2a5e6e9aeae433301c2ac726439788cc4a55a8512905fe46754b6e06",
+    "fingerprint": "sha256:a670a03cadcf0dbf46bcf67597342f1d202a9a9d9fb2c65b8555f9029cbec939",
+    "passedAt": "2026-12-25T10:03:08.855631Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 30,
+   "taskCoverage": 0.97,
+   "handedInTurn": 31,
+   "evaluatedInTurn": 31,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 31,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 31,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:7e66d4c2eb50577992e6b941d1440caff872233479bde847ae95409dac3cd7e2",
+    "rubricRevision": "sha256:afb0fd7d2a5e6e9aeae433301c2ac726439788cc4a55a8512905fe46754b6e06",
+    "fingerprint": "sha256:a670a03cadcf0dbf46bcf67597342f1d202a9a9d9fb2c65b8555f9029cbec939",
+    "passedAt": "2026-12-25T10:03:08.855631Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+   "toTitle": "Arten auf Probeflächen quantitativ erfassen",
+   "to": {
+    "block": "from-population-counts-to-growth-curves",
+    "unitId": "e2cee083-7ce5-5290-a0c3-9f6b3caf0fcd"
+   },
+   "turn": 31,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "280bab15-94e8-59fb-9359-c1c0f8384b2a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "edbd8303-f5d7-5904-acb1-4afe0d3dd850",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:59:32.458Z",
+   "endedAt": "2026-12-25T10:00:18.966Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:00:19.852Z",
+   "endedAt": "2026-12-25T10:03:16.179Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8e2244e1-8616-5f24-859f-8e10df1c887b": "Gärungswege untersuchen",
+  "db9f83a4-90b0-5601-a734-46b40a1cf0e4": "Aeroben und anaeroben Glucoseabbau bilanzieren",
+  "280bab15-94e8-59fb-9359-c1c0f8384b2a": "Fachpraktische Stoffwechselarbeit",
+  "edbd8303-f5d7-5904-acb1-4afe0d3dd850": "Wenn das Wasser auf dem Acker steht",
+  "bd0ba375-a1f6-5156-baac-cd55a4ab48fc": "Arten auf Probeflächen quantitativ erfassen",
+  "cd17260e-df2a-535a-ba21-2971855e6bbc": "Ein verstellbarer Elektronenträger"
+ },
+ "cost": {
+  "coachUsd": 0.8348,
+  "learnerUsd": 0.3609,
+  "totalUsd": 1.1957
+ },
+ "startedAt": "2026-12-25T09:59:32.458Z",
+ "finishedAt": "2026-12-25T10:03:16.179Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\n**A · Stufenmodell (Transportrichtung: Protonen aus der Matrix nach außen, in den Intermembranraum)**\n\nDie Stufen ergeben sich aus der Tabelle (Höhe vorher minus Höhe nachher):\n\n| Übergang | Komplex | frei werdende Energie | übliche Protonenzahl |\n| --- | --- | --- | --- |\n| NADH (254) → Q (162) | I | 254 − 162 = 92 | 4 H⁺ |\n| Q (162) → Cytochrom c (94) | III | 162 − 94 = 68 | 4 H⁺ |\n| Cytochrom c (94) → Wasser (22) | IV | 94 − 22 = 72 | 2 H⁺ |\n\nKontrolle: 92 + 68 + 72 = 232 = 254 − 22. Das passt.\n\n**Prüfung bei 19 Einheiten pro Proton**\n\nJede Stufe muss mehr Energie liefern, als der Transport ihrer Protonen kostet.\n- Komplex I: Bedarf 4 · 19 = 76. Es gilt 92 > 76, er läuft.\n- Komplex III: Bedarf 4 · 19 = 76. Es gilt 68 < 76, er läuft nicht.\n- Komplex IV: Bedarf 2 · 19 = 38. Es gilt 72 > 38, er läuft.\n\nGesamtrechnung: Es werden 10 Protonen transportiert, das kostet 10 · 19 = 190. Der ganze Weg liefert 232, also 232 > 190. Insgesamt wäre genug Energie da.\n\nTrotzdem fließen die Elektronen nicht dauerhaft zum Sauerstoff. Die Stufen arbeiten einzeln, und Komplex III ist mit 68 < 76 blockiert. Die Gesamtrechnung täuscht, weil der Überschuss von I und IV nicht auf III übertragen werden kann. Die Kette staut sich an III.\n\n**Bereich für Q (Höhe x)**\n\n- Komplex I: 254 − x > 76, also x < 178.\n- Komplex III: x − 94 > 76, also x > 170.\n- Komplex IV hängt nicht von x ab (72 > 38).\n\nDie Höhe von Q muss also zwischen 170 und 178 liegen: **170 < x < 178**. Die Grenzen selbst gehören nicht dazu, weil „mehr“ verlangt ist.\n\nProbe mit x = 174:\n- I: 254 − 174 = 80 > 76. ✓\n- III: 174 − 94 = 80 > 76. ✓\n- IV: 72 > 38. ✓\n\nAlle drei Komplexe laufen, die Kette läuft also durch.\n\n**B · Seitenweg**\n\nDer Seitenweg überträgt die Elektronen von Q direkt auf Sauerstoff. Komplex III und IV werden dabei nicht benutzt und pumpen nichts. Der Sauerstoffverbrauch kann also weitergehen, und Q wird dabei ständig wieder oxidiert. Die Energie von Q bis zum Wasser geht als Wärme verloren. Der erste Teil des Kommentars stimmt.\n\n- **NADH aus der Matrix:** Die Elektronen gehen über Komplex I auf Q und pumpen dabei 4 H⁺ nach außen. Das passiert vor dem Seitenweg. Ohne Gefälle läuft Komplex I mit 92 Energieeinheiten ohne Probleme. Er kann das Gefälle aufbauen und die durch die ATP-Synthase zurückströmenden Protonen ersetzen. Er läuft, solange ein Proton weniger als 92 / 4 = 23 Einheiten kostet. Das Gefälle reicht also für ATP-Bildung auf Dauer, **wenn auch mit wenig Ausbeute** (4 statt 10 H⁺ pro Elektronenpaar). Der zweite Teil des Kommentars ist für NADH **falsch**.\n- **FADH₂ aus dem Citratzyklus:** Die Elektronen gehen über Komplex II auf Q. Komplex II pumpt keine Protonen. Danach geht es über den Seitenweg ohne Protonentransport weiter. Auf diesem Weg wird also kein Protonengefälle aufgebaut, und ohne Gefälle gibt es auf Dauer keine ATP-Bildung über die ATP-Synthase. Für FADH₂ stimmt der Kommentar.\n\nDer Kommentar ist insgesamt teilweise richtig: Der Sauerstoffverbrauch geht weiter, und FADH₂ kann kein Gefälle aufbauen, NADH aber schon.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 11,5 von 12 Punkten** (Bestehensgrenze: 10). Ich habe das Lernziel „Ein verstellbarer Elektronenträger\" als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 – Stufenmodell (3/3):** Du hast die Stufen richtig berechnet (92, 68 und 72) und die Kontrolle 232 gemacht. Komplex I, III und IV haben 4, 4 und 2 H⁺. Die Richtung Matrix → Intermembranraum stimmt.\n- **A2 – Stillstand (3/3):** Du hast die Stufen einzeln geprüft. Komplex III liefert 68 und braucht 76, also läuft er nicht. Die Gesamtbilanz (232 gegenüber 190) hast du als irreführend erkannt, weil der Überschuss nicht auf III übertragen wird.\n- **A3 – Bereich für Q (3/3):** Die Grenzen 170 < x < 178 sind richtig hergeleitet, beide Grenzen sind ausgeschlossen, und die Probe mit x = 174 stimmt.\n- **B – Seitenweg (2,5/3):**\n  - **Gezeigt:** Du hast beide Einstiege einzeln aus dem verbleibenden Protonentransport abgeleitet. Mit NADH läuft Komplex I, der Einstieg baut also ein Gefälle auf und ermöglicht dauerhaft ATP-Bildung. Mit FADH₂ läuft Komplex II, der keine Protonen pumpt. Dann entsteht kein Gefälle, und ATP-Bildung ist nicht möglich. Dass der Kommentar nur teilweise stimmt, hast du richtig erkannt.\n  - **Fehlt:** Beim weiteren Sauerstoffverbrauch hast du die Wasserbildung am Ende des Seitenwegs nicht genannt. Du hast nur gesagt, dass Q ständig wieder oxidiert wird. Deshalb fehlt ein halber Punkt.\n\nDein Ergebnis ist zusammen mit der Musterlösung stimmig. Besonders gut finde ich, dass du die 23 Energieeinheiten pro Proton für Komplex I ohne Gefälle ausgerechnet hast. Das geht über die Musterlösung hinaus.\n\nAls Nächstes gibt es das Lernziel **„Gärungswege untersuchen\"**. Dabei geht es um alkoholische und Milchsäuregärung und um die Frage, wie Hefe und Muskel ohne Sauerstoff an ATP kommen. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+      "expectedStateVersion": 15,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 19.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gärungswege untersuchen\n\nHefezellen lassen Teig aufgehen. Muskelzellen bilden beim Sprint ebenfalls ein Gärprodukt, aber ohne Gasblasen. Wie kommen beide Zelltypen ohne Sauerstoff an ATP? Und woher stammt das Gas im Teig?\n\n**Aufgabe: Was verraten die Gläser?**\n\nEine Bäckerei möchte wissen, ob sich mit Zuckerzusatz mehr Gas beobachten lässt.\n\n**Teil 1: Gasversuch.** Nimm zwei gleiche offene Gläser mit je 60 mL handwarmem Wasser aus demselben Krug. Löse nur in einem Glas einen gestrichenen Teelöffel Haushaltszucker. Gib in beide Gläser je einen gestrichenen Teelöffel Trockenbackhefe und rühre beide gleich lang. Lass sie nebeneinander stehen.\n- Notiere die Beobachtungen direkt nach dem Rühren, nach 10 min und nach 20 min. Vergleiche mit der Kontrolle.\n- Koste nichts, vermeide Hefestaub und spüle danach alles aus.\n- Bei Hefeallergie arbeitet eine andere Person mit der Hefe, und du protokollierst.\n- Falls du den Versuch nicht machst, nimm diese Beispieldaten. Anfangs gibt es wenige Blasen in beiden Gläsern. Mit Zucker steigen dann viele Blasen auf, und zuletzt bildet sich eine Schaumdecke. Ohne Zucker bleibt es bei einzelnen Blasen.\n\n**Teil 2: Nachweise planen.** Im Fachraum setzt du beide Gläser erneut an. Dort stehen auch Proben vom Beginn und Ende der Joghurtherstellung bereit. Eine Portion derselben Milch stand gleich lange bei gleicher Temperatur ohne Joghurtbakterien. Backhefe kann Haushaltszucker spalten und baut auch ohne Zuckerzusatz eigene Vorräte ab. Die Joghurtbakterien verwerten Milchzucker. Es gibt geeignete Tests auf Lactat und Ethanol.\n- Plane, welches Produkt du in welchen Proben und zu welchen Zeiten nachweist.\n- Sage die Ergebnisse mit Begründung voraus.\n- Führe die Tests nur mit Schutzbrille und nach Anleitung der Lehrkraft durch.\n\n**Teil 3: Auswertung.** Hier sind Beispieldaten.\n- Der Ethanoltest zeigt mit Zucker einen deutlichen Anstieg und ohne Zucker einen schwachen.\n- In der Milch mit Bakterien steigt der Lactatwert deutlich. In der Kontrolle bleibt er gleich.\n\nErkläre beide Befunde ab Pyruvat. Was leisten diese Tests über die Beobachtung von Blasen hinaus?\n\nSchreib mir gern zuerst deine Beobachtungen und deinen Plan. Wenn du bei einem Teil unsicher bist, erkläre ich dir den Ablauf der Gärung auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bd0ba375-a1f6-5156-baac-cd55a4ab48fc"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Gasversuch (mein Protokoll)**\n\nAufbau: 2 gleiche Gläser, je 60 mL handwarmes Wasser aus demselben Krug. Glas A hat 1 gestrichenen TL Zucker, Glas B (Kontrolle) hat keinen. In beide kam je 1 gestrichener TL Trockenhefe, beide wurden gleich lang gerührt. Ich habe nichts gekostet und alles danach ausgespült.\n\n| Zeit | Glas A (mit Zucker) | Glas B (ohne Zucker) |\n|---|---|---|\n| direkt nach dem Rühren | wenige Blasen | wenige Blasen |\n| 10 min | viele aufsteigende Blasen | einzelne Blasen |\n| 20 min | Schaumdecke | weiter nur einzelne Blasen |\n\nDie Blasen am Anfang kommen wahrscheinlich vom Rühren und von eingeschlossener Luft, denn sie treten in beiden Gläsern auf.\n\nFehlerquellen: Hefeklumpen, Gläser vielleicht nicht exakt gleich warm, und die Schaumhöhe habe ich nur geschätzt.\n\nSchluss: Zucker steigert die Gasbildung deutlich. Ich vermute CO₂, aber das beweisen Blasen allein nicht.\n\n**Teil 2: Nachweise planen**\n\nPlan:\n- Ethanol teste ich in Glas A und Glas B bei 0 min und bei 20 min.\n- Lactat teste ich in der Joghurtmilch am Anfang und am Ende sowie in der Kontrollmilch ohne Bakterien am Ende (und am Anfang als Ausgangswert).\n- Als Gegenprobe teste ich einmal Lactat in der Hefe und Ethanol im Joghurt.\n- Ich arbeite mit Schutzbrille und nach Anleitung der Lehrkraft.\n\nVorhersage mit Begründung:\n- Hefe mit Zucker: Bei 0 min ist kaum Ethanol da, bei 20 min ein deutlicher Anstieg. Hefe vergärt Zucker über Pyruvat zu Ethanol und CO₂.\n- Hefe ohne Zucker: Der Anstieg ist nur schwach, weil die Hefe eigene Vorräte (z. B. Glykogen, Trehalose) abbaut.\n- Hefe, Lactat: Es ist keins oder kaum eins nachweisbar, weil Hefe Pyruvat nicht zu Lactat umsetzt.\n- Joghurt: Am Anfang ist wenig Lactat da, am Ende deutlich mehr, weil die Bakterien Milchzucker vergären.\n- Kontrollmilch: Der Lactatwert bleibt gleich, also kommt das Lactat von den Bakterien und nicht von der Wärme oder der Standzeit.\n- Ethanol im Joghurt: nicht nachweisbar.\n\n**Teil 3: Auswertung ab Pyruvat**\n\nVoraussetzung: Die Glykolyse macht aus Glucose 2 Pyruvat. Dabei entstehen netto 2 ATP und 2 NADH. Ohne Sauerstoff wird NADH nicht in der Atmungskette oxidiert. Das NAD⁺ würde knapp, und die Glykolyse käme zum Stillstand. Die Gärung regeneriert NAD⁺ und hält so die ATP-Bildung am Laufen.\n\nEthanolbefund (Hefe):\n- Pyruvat → Acetaldehyd + CO₂ (Decarboxylierung).\n- Acetaldehyd + NADH → Ethanol + NAD⁺.\n- Mit Zucker läuft das viel stärker als ohne, daher der deutliche Ethanolanstieg.\n- Das CO₂ erklärt Blasen und Schaum.\n\nLactatbefund (Joghurtbakterien):\n- Pyruvat + NADH → Lactat + NAD⁺.\n- Der Milchzucker wird dafür erst gespalten.\n- Es entsteht kein Gas.\n- Die Kontrolle ohne Bakterien zeigt, dass das Lactat von den Bakterien stammt.\n- Muskelzellen machen beim Sprint dasselbe, deshalb bilden sie Lactat ohne Gasblasen.\n\nBeide Wege liefern ATP nur über die Glykolyse (2 ATP pro Glucose).\n\nWas die Tests mehr leisten als Blasen:\n- Blasen zeigen nur, dass irgendein Gas entsteht, aber nicht welches Gas und nicht welches Produkt.\n- Luft vom Rühren kann Blasen vortäuschen.\n- Lactatgärung bildet gar keine Blasen und bliebe bei reiner Beobachtung unsichtbar.\n- Die Tests weisen ein bestimmtes Produkt nach und zeigen den Verlauf über die Zeit.\n- Mit Kontrollen lässt sich das Produkt einem Stoffwechselweg zuordnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Gärungswege untersuchen“ ist nach meiner Einschätzung geschafft und gespeichert. Dein Protokoll und deine Auswertung decken alle drei Teile ab:\n\n- **Gasversuch:** Du hast mit Kontrolle und Zeitpunkten sauber protokolliert. Dass die Anfangsblasen von Luft und vom Rühren stammen, weil sie in beiden Gläsern auftreten, ist gut erkannt. Dein Schluss, dass Blasen allein CO₂ nicht beweisen, stimmt.\n- **Nachweise planen:** Dein Plan hat Anfangswerte, Kontrollmilch ohne Bakterien und Gegenproben (Lactat in der Hefe, Ethanol im Joghurt). Die Vorhersagen begründest du schlüssig, auch das schwache Signal ohne Zucker durch eigene Vorräte der Hefe.\n- **Auswertung ab Pyruvat:** Du erklärst beide Wege richtig. Bei der Hefe ist es Decarboxylierung und dann die Reduktion von Acetaldehyd zu Ethanol, beim Lactat die direkte Reduktion von Pyruvat. Du nennst jeweils die Rückbildung von NAD⁺. Du hältst fest, dass das ATP nur aus der Glykolyse kommt, und ordnest die Aussagekraft der Blasen gut ein.\n\nAls Nächstes steht „Aeroben und anaeroben Glucoseabbau bilanzieren“ an. Dabei vergleichst du Stoff- und Energiebilanzen von Zellatmung und Gärung. Ist das für dich in Ordnung, oder möchtest du vorher noch etwas zur Gärung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 22.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt bei „Gärungswege untersuchen“ ist gespeichert. Das nächste Thema ist „Aeroben und anaeroben Glucoseabbau bilanzieren“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aeroben und anaeroben Glucoseabbau bilanzieren\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nWillkommen zurück! Du hast schon „Gärungswege untersuchen“ gemeistert. Darauf bauen wir jetzt auf.\n\n**Einstiegsfrage:** Beim gemütlichen Radfahren reicht die Zellatmung der Muskeln. Am steilen Schlussanstieg bilden die Muskeln dagegen viel Lactat, obwohl dieser Weg nur 2 ATP pro Glucose liefert. Was ist deine erste Idee, warum die Zellen das tun? Wenn du unsicher bist, sag es einfach. Dann erkläre ich es dir an einem Beispiel.\n\n**Aufgabe: „Sauerstoff im Überfluss“**\n\nReife rote Blutzellen des Menschen haben keine Mitochondrien. Daneben untersucht ein Labor Hautzellen mit funktionsfähigen Mitochondrien. Beide Proben erhalten reichlich Glucose und Sauerstoff.\n\nIm Modell bauen die roten Blutzellen in einer Minute ausschließlich durch Milchsäuregärung 48 µmol Glucose ab. Die Hautzellen bauen in derselben Zeit 7 µmol Glucose vollständig aerob ab. Rechne mit 30 ATP je vollständig abgebauter Glucose. Rechne alle Mengen in µmol.\n\n1. Vergleiche Sauerstoffverbrauch, Kohlenstoffprodukte und ATP-Gewinn beider Proben in dieser Minute.\n2. Weshalb hilft den roten Blutzellen auch mehr Sauerstoff nicht beim vollständigen Abbau?\n3. Wie viel Glucose müssten die roten Blutzellen in dieser Zeit für denselben ATP-Gewinn wie die Hautzellen umsetzen?\n4. Erkläre, was bei einem Ausfall der Sauerstoffversorgung den Hautzellen vorübergehend weiter ATP liefern könnte.\n\nSchreib mir deine Überlegungen und Rechnungen, so wie du sie lösen würdest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "280bab15-94e8-59fb-9359-c1c0f8384b2a"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zur Einstiegsfrage:** Ich vermute, am steilen Anstieg brauchen die Muskeln sehr schnell viel ATP und der Sauerstoff aus dem Blut reicht dafür nicht aus. Die Gärung ist zwar ineffizient, liefert aber sofort ATP.\n\n**Zu 1: Vergleich beider Proben in einer Minute**\n\nRote Blutzellen (Milchsäuregärung):\n- Glucose → 2 Lactat + 2 ATP, also 48 µmol · 2 = 96 µmol ATP\n- Lactat: 48 · 2 = 96 µmol\n- O₂-Verbrauch: 0 µmol\n- CO₂: 0 µmol\n\nHautzellen (aerob, C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O):\n- O₂-Verbrauch: 7 · 6 = 42 µmol\n- CO₂: 7 · 6 = 42 µmol\n- Lactat: 0 µmol\n- ATP: 7 · 30 = 210 µmol\n\nDie Hautzellen gewinnen also mehr als doppelt so viel ATP (210 gegenüber 96 µmol, etwa das 2,2-Fache), obwohl sie nur 7 von 48 µmol Glucose einsetzen (etwa 15 %). Die Ausbeute liegt bei 30 ATP pro Glucose gegenüber 2 ATP. Die roten Blutzellen scheiden Lactat als Endprodukt aus und verbrauchen keinen Sauerstoff. Die Hautzellen bilden CO₂ und Wasser und verbrauchen Sauerstoff.\n\n**Zu 2: Warum hilft mehr Sauerstoff den roten Blutzellen nicht?**\n\nIhnen fehlen die Mitochondrien. Dort laufen oxidative Decarboxylierung, Citratzyklus und Atmungskette ab, und der Sauerstoff wird in der Atmungskette als letzter Elektronenakzeptor gebraucht. Im Cytoplasma läuft nur die Glykolyse. Das dabei gebildete Pyruvat kann nicht weiter oxidiert werden. Die Zelle muss es zu Lactat umsetzen, um NAD⁺ zurückzugewinnen, sonst käme die Glykolyse zum Erliegen. Mehr O₂ ändert daran nichts, denn die dafür nötige Ausstattung fehlt.\n\n**Zu 3: Glucosebedarf für 210 µmol ATP**\n\nRechnung: 210 µmol ATP : 2 ATP je Glucose = 105 µmol Glucose.\nKontrolle: 105 · 2 = 210. Das ist das 15-Fache der 7 µmol (30 : 2 = 15). Gegenüber den 48 µmol wären es 57 µmol mehr. Dabei entstünden 210 µmol Lactat.\n\n**Zu 4: Was liefert bei Sauerstoffausfall weiter ATP?**\n\nDie Hautzellen können auf Milchsäuregärung umschalten. Die Glykolyse im Cytoplasma braucht keinen Sauerstoff. Das Pyruvat wird zu Lactat reduziert, dabei wird NAD⁺ regeneriert, und die Glykolyse läuft weiter. Das liefert 2 ATP pro Glucose. Das gilt nur vorübergehend, weil die Ausbeute gering ist (statt 30 nur 2 ATP) und sich Lactat anhäuft. Die Zelle müsste außerdem viel mehr Glucose verbrauchen, um den ATP-Bedarf zu decken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine saubere Abgabe, und die Aufgabe ist damit gelöst.\n\n**Was du gezeigt hast**\n- **Bilanz:** O₂ 42 µmol, CO₂ 42 µmol und 210 µmol ATP bei den Hautzellen. Bei den roten Blutzellen 96 µmol Lactat und 96 µmol ATP.\n- **Vergleich:** Du hast die Ausbeute pro Glucose von 30 gegenüber 2 ATP richtig eingeordnet.\n- **Glucosebedarf:** Für gleichen ATP-Gewinn brauchen die roten Blutzellen 105 µmol Glucose.\n- **Mitochondrien:** Du hast korrekt begründet, warum zusätzlicher Sauerstoff ohne Mitochondrien nichts bringt. Der NAD⁺-Rückgewinn war dabei genau richtig.\n- **Sauerstoffausfall:** Du hast erklärt, dass die Hautzellen dann auf Milchsäuregärung umschalten können.\n\nFür dieses Lernziel fehlen noch zwei Aspekte. Dazu stelle ich dir eine zweite, kürzere Aufgabe.\n\n1. **Alkoholische Gärung:** Du hast nur den Milchsäureweg gezeigt. Wohin gelangt der Kohlenstoff einer Glucose bei der alkoholischen Gärung?\n2. **Bedingungen:** In deiner Anfangsidee ging es um fehlenden Sauerstoff als Grund für Lactat. Das ist nur ein Teil der Antwort.\n\n**Aufgabe: Backhefe**\n\nBackhefe wächst in einer Nährlösung mit sehr viel Glucose. Die Lösung wird belüftet, es ist also reichlich Sauerstoff vorhanden. Trotzdem findet ein Labor im Ansatz Ethanol. Die Hefezellen setzen in einer Minute 12 µmol Glucose um, davon 4 µmol vollständig aerob (30 ATP je Glucose) und den Rest durch alkoholische Gärung.\n\na) Wie viel O₂ wird verbraucht? Wie viel CO₂ entsteht insgesamt, aus beiden Wegen zusammen? Wie viel Ethanol entsteht? Und wie hoch ist der gesamte ATP-Gewinn?\nb) Erkläre, warum hier Gärung stattfinden kann, obwohl Sauerstoff vorhanden ist. Und warum folgt aus einem Lactat- oder Ethanolnachweis allein noch nicht, dass Sauerstoff fehlt?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 16.3
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Rechnung**\n\nGlucose gesamt: 12 µmol, davon aerob 4 µmol und alkoholisch vergoren 12 − 4 = 8 µmol.\n\n- O₂-Verbrauch: Nur der aerobe Weg verbraucht O₂ (C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O). Das sind 4 · 6 = **24 µmol O₂**.\n- CO₂ aerob: 4 · 6 = 24 µmol.\n- CO₂ alkoholische Gärung (Glucose → 2 Ethanol + 2 CO₂ + 2 ATP): 8 · 2 = 16 µmol.\n- CO₂ insgesamt: 24 + 16 = **40 µmol CO₂**.\n- Ethanol: 8 · 2 = **16 µmol**.\n- ATP aerob: 4 · 30 = 120 µmol.\n- ATP Gärung: 8 · 2 = 16 µmol.\n- ATP gesamt: 120 + 16 = **136 µmol ATP**.\n\nKontrolle: 4 + 8 = 12 Glucose. Die C-Bilanz stimmt: 12 · 6 = 72 C-Atome. Das passt zu 40 CO₂ + 16 Ethanol · 2 C = 40 + 32 = 72.\n\nBei der alkoholischen Gärung gelangt der Kohlenstoff einer Glucose also in 2 Ethanol (je 2 C) und 2 CO₂ (je 1 C).\n\n**b) Erklärung**\n\nHefe kann Gärung und Atmung gleichzeitig nutzen. Bei sehr viel Glucose läuft die Glykolyse so schnell, dass mehr Pyruvat entsteht, als die Mitochondrien mit Citratzyklus und Atmungskette verarbeiten können. Das überschüssige Pyruvat wird zu Acetaldehyd decarboxyliert und zu Ethanol reduziert. Dabei wird NAD⁺ regeneriert, sodass die Glykolyse weiterläuft. Die Hefe gewinnt so schnell ATP, auch wenn O₂ vorhanden ist. Wahrscheinlich ist das auch eine Steuerung über die Glucosekonzentration. Ich bin mir bei den genauen Regelmechanismen aber nicht sicher.\n\nEin Lactat- oder Ethanolnachweis allein beweist deshalb keinen Sauerstoffmangel:\n- Der Weg kann durch Glucoseüberschuss und begrenzte Atmungskapazität ausgelöst werden, wie hier bei der Hefe.\n- Zellen ohne Mitochondrien, wie rote Blutzellen, bilden immer Lactat, auch bei viel O₂.\n- Im Muskel kann O₂ lokal trotzdem zu langsam ankommen, obwohl das Blut insgesamt genug enthält. Dann ist der Transport der Engpass und nicht das Vorhandensein von O₂.\n\nMan müsste also zusätzlich O₂-Gehalt, Zelltyp und Glucoseangebot kennen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle Aspekte sind gezeigt. Ich speichere das jetzt.",
+    "Nach meiner Einschätzung ist das Lernziel „Aeroben und anaeroben Glucoseabbau bilanzieren“ gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Bilanzen:** Bei der Hefe stimmen alle Werte: 24 µmol O₂, 40 µmol CO₂, 16 µmol Ethanol und 136 µmol ATP. Deine Kohlenstoffkontrolle mit 72 C-Atomen war genau richtig.\n- **Beide Gärwege:** Du hast sowohl Lactat als auch Ethanol sicher bilanziert und mit dem aeroben Weg verglichen.\n- **Bedingungen:** Du hast erklärt, dass aerober Abbau und Gärung gleichzeitig laufen können. Glucoseüberschuss und die Kapazität der Mitochondrien spielen dabei eine Rolle. Ein Lactat- oder Ethanolnachweis allein beweist deshalb keinen Sauerstoffmangel. Dazu passt auch dein Hinweis auf Zelltyp und Sauerstofftransport im Muskel.\n\nDein Vorbehalt bei den genauen Regelmechanismen war angemessen. Für dieses Ziel reicht das Prinzip aus.\n\nAls Nächstes ist „Fachpraktische Stoffwechselarbeit“ dran. Dabei planst und wertest du Experimente zu Gärbedingungen aus, zum Beispiel die Temperaturabhängigkeit der Hefegärung. Passt das für dich, oder möchtest du noch beim Glucoseabbau bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "db9f83a4-90b0-5601-a734-46b40a1cf0e4",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "280bab15-94e8-59fb-9359-c1c0f8384b2a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "280bab15-94e8-59fb-9359-c1c0f8384b2a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fachpraktische Stoffwechselarbeit\n\nHier geht es um die Frage, wie du Gärversuche so planst und auswertest, dass die Ergebnisse etwas aussagen. Ein Teig geht auf der Fensterbank schneller auf als im Kühlschrank. Gärt Hefe deshalb immer schneller, je wärmer es wird? Gasblasen können dich dabei täuschen, denn Gas dehnt sich beim Erwärmen aus. In warmem Wasser bleibt außerdem weniger CO₂ gelöst. Deshalb misst man besser, wie viel Ethanol in gleicher Zeit neu entsteht.\n\n**Beispiel aus dem Fachraum**\n- **Ansatz:** gleiche Hefemenge und dieselbe Zuckerlösung bei 20, 30 und 40 °C. Nur die Temperatur unterscheidet sich.\n- **Kontrollen:** sauerstoffarme Lösung mit Messsonde, ein Gärröhrchen statt gasdichtem Verschluss und eine Probe ohne Hefe je Temperatur.\n- **Messung:** Ethanoltest zu Beginn und nach 25 min, mit frischen Wiederholungen.\n- **Rate:** (Endwert − Anfangswert) : Zeit. Bei 30 °C sind das 125 µmol : 25 min = 5 µmol/min. Bei 20 °C und 40 °C sind es 2 und 3 µmol/min.\n\nDas Optimum kennst du damit noch nicht. Zwischen den Messpunkten könnte die Rate höher liegen. Man müsste dort in kleineren Abständen messen und die Streuung der Wiederholungen prüfen.\n\n**Aufgabe: „Mehr Salz im Teig“**\n\nEine Gruppe vermutet, dass viel Kochsalz die alkoholische Gärung bremst. Bei hoher Salzkonzentration außen können Zellen durch Osmose Wasser verlieren. Plane einen Test mit Backhefe in Zuckerlösung im Fachraum und begründe deine Vorhersage. Wie trennst du den Einfluss des Salzes auf die Gärung von einem möglichen Einfluss auf den Ethanoltest? Eine fertige Vergleichsprobe mit bekanntem Ethanolgehalt steht bereit.\n\nBeispieldaten für die Zunahme von Ethanol in 16 min bei drei Wiederholungen, jeweils in µmol:\n\n| Kochsalz je Liter Lösung | Versuch I | Versuch II | Versuch III |\n| --- | --- | --- | --- |\n| 0 g | 64 | 72 | 56 |\n| 8 g | 60 | 68 | 64 |\n| 45 g | 27 | 32 | 37 |\n\nDer Test zeigt in den Vergleichsproben stets den richtigen Wert an.\n\n1. Plane den Versuch mit begründeter Vorhersage und kontrollierten Bedingungen.\n2. Beschreibe eine Kontrolle für den Einfluss des Salzes auf die Messung.\n3. Berechne die mittleren Raten. Wie weit stützen die Daten die Vermutung, auch unter Berücksichtigung der Streuung? Belegen sie auch den vermuteten Mechanismus?\n\nSchreib mir deine Überlegungen und Rechnungen auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "280bab15-94e8-59fb-9359-c1c0f8384b2a",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "280bab15-94e8-59fb-9359-c1c0f8384b2a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Versuchsplanung mit Vorhersage**\n\nVorhersage: Je mehr NaCl in der Lösung ist, desto niedriger ist die Ethanolbildungsrate. Bei hoher Salzkonzentration ist außen das Wasserpotenzial niedriger, die Hefezellen verlieren Wasser (Osmose) und schrumpfen. Das Cytoplasma wird konzentrierter, Enzyme der Glykolyse arbeiten schlechter, und die Zelle hat weniger Energie. Bei wenig Salz erwarte ich fast keinen Unterschied zur Probe ohne Salz.\n\nAnsatz:\n- Unabhängige Variable: NaCl-Konzentration (0, 8 und 45 g/L, bei Bedarf mehr Stufen).\n- Konstant gehalten: gleiche Hefemenge und Hefesorte, gleiche Zuckerlösung und gleiches Volumen, gleiche Temperatur (z. B. 30 °C im Wasserbad), gleiche Zeit (16 min), gleicher Verschluss (Gärröhrchen) und gleicher Sauerstoffgehalt.\n- Messgröße: Ethanolzunahme (Endwert − Anfangswert) pro Zeit, nicht die Gasblasen.\n- Je Stufe mindestens 3 Wiederholungen, die Reihenfolge der Ansätze mische ich.\n- Der Anfangswert wird zu Beginn gemessen, damit vorhandenes Ethanol nicht mitgezählt wird.\n\n**Zu 2: Kontrolle für den Einfluss des Salzes auf die Messung**\n\nIch messe die Vergleichsprobe mit bekanntem Ethanolgehalt in drei Varianten: ohne Salz, mit 8 g/L und mit 45 g/L NaCl, jeweils ohne Hefe. Zeigt der Test in allen drei Varianten den bekannten Wert, stört das Salz die Messung nicht. Zusätzlich messe ich einen Ansatz mit Salz und Zucker ohne Hefe, um zu sehen, ob der Test allein durch das Salz etwas anzeigt (Nullwert). In den Daten zeigt der Test in den Vergleichsproben stets den richtigen Wert. Der Rückgang bei 45 g liegt also nicht an der Messung, sondern an der Gärung.\n\n**Zu 3: Auswertung**\n\nMittelwerte in 16 min:\n- 0 g: (64 + 72 + 56) : 3 = 192 : 3 = 64 µmol. Rate: 64 : 16 = 4 µmol/min.\n- 8 g: (60 + 68 + 64) : 3 = 192 : 3 = 64 µmol. Rate: 4 µmol/min.\n- 45 g: (27 + 32 + 37) : 3 = 96 : 3 = 32 µmol. Rate: 32 : 16 = 2 µmol/min.\n\nKontrolle: 45 g liegt bei 32 : 64 = 50 % der Rate ohne Salz.\n\nStreuung (Spannweiten): 0 g 56–72, 8 g 60–68, 45 g 27–37. Die Bereiche von 0 g und 8 g überlappen stark und haben denselben Mittelwert. 8 g bremst die Gärung also nicht erkennbar. Bei 45 g liegt der höchste Wert (37) deutlich unter dem niedrigsten Wert der anderen Proben (56). Die Spannweiten überlappen nicht. Die Hemmung ist daher trotz der geringen Zahl an Wiederholungen plausibel. Mit nur 3 Wiederholungen ist das aber keine statistisch gesicherte Aussage. Für mehr Sicherheit bräuchte man mehr Wiederholungen und einen Test auf Unterschiede.\n\nDie Vermutung „viel Salz bremst die Gärung“ wird also gestützt, und zwar ab einer hohen Konzentration, nicht schon bei 8 g. Zwischen 8 und 45 g könnte die Rate schon früher sinken. Mit nur drei Stufen kenne ich den Verlauf nicht.\n\nDer Mechanismus (Wasserverlust durch Osmose) ist damit nicht belegt. Ich habe nur Ethanol gemessen, nicht den Wasserhaushalt der Zellen. Andere Erklärungen passen genauso zu den Daten: Die Ionen Na⁺ und Cl⁻ könnten Enzyme direkt hemmen oder giftig wirken, oder Zucker wird schlechter aufgenommen. Um den Mechanismus zu prüfen, würde ich:\n- die Zellen unter dem Mikroskop betrachten und Größe bzw. Schrumpfung (Plasmolyse) vergleichen,\n- eine Probe mit einem anderen gelösten Stoff (z. B. Sorbit oder mehr Zucker) in gleicher osmotischer Konzentration, aber ohne Na⁺ und Cl⁻, ansetzen. Hemmt dieser Ansatz gleich stark, spricht das für Osmose. Hemmt er weniger, sind die Ionen selbst wichtig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Nach meiner Einschätzung ist das Lernziel „Fachpraktische Stoffwechselarbeit“ gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Versuchsplanung:** Du hattest eine begründete Vorhersage. Du hast eine unabhängige Variable gewählt und alle anderen Bedingungen konstant gehalten. Als Messgröße hast du die Ethanolrate genommen und nicht die Gasblasen. Dazu kamen Wiederholungen und eine gemischte Reihenfolge.\n- **Kontrolle der Messung:** Du hast die Vergleichsprobe mit bekanntem Ethanolgehalt bei jeder Salzstufe vorgesehen. Dazu kam ein Ansatz ohne Hefe. So trennst du den Einfluss auf die Gärung von dem auf den Test.\n- **Auswertung:** Die mittleren Raten stimmen: 4, 4 und 2 µmol/min. Du hast auch die Streuung genutzt. 8 g zeigen keinen erkennbaren Effekt, bei 45 g überlappen die Bereiche nicht. Dass drei Wiederholungen keine statistische Sicherheit geben, hast du ausdrücklich benannt.\n- **Grenzen der Aussage:** Du hast erkannt, dass die Daten den Mechanismus der Osmose nicht belegen. Mit dem Sorbit-Ansatz hast du einen guten Test vorgeschlagen, der Osmose von Ioneneffekten trennt.\n\nAls Nächstes steht die Prüfung „Wenn das Wasser auf dem Acker steht“ an. Sie wird wie eine schriftliche Klausur bearbeitet. Du bekommst alle Teile auf einmal, bearbeitest sie allein und gibst einmal ab. Vorher gibt es weder Hinweise noch Rückmeldungen zu einzelnen Teilen. Sie enthält Versuchsplanung, Stoff- und ATP-Bilanzen, Ratenberechnung und ein Rohprotokoll zum Ansäuern von Buttermilch.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch Fragen klären oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "280bab15-94e8-59fb-9359-c1c0f8384b2a",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "280bab15-94e8-59fb-9359-c1c0f8384b2a",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "edbd8303-f5d7-5904-acb1-4afe0d3dd850",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edbd8303-f5d7-5904-acb1-4afe0d3dd850",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wenn das Wasser auf dem Acker steht\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du kannst maximal **20 Punkte** erreichen. Bearbeite alle Teile allein und gib einmal ab. Vorher gebe ich keine Hinweise und prüfe oder bespreche keinen Teil. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen.\n\n---\n\nNach einem Wolkenbruch steht Wasser zwischen den Maispflanzen. An die Wurzeln gelangt kaum noch Sauerstoff. Maiswurzeln können aus Glucose sowohl Ethanol als auch Lactat bilden. Ein Labor untersucht, was sich in den Wurzeln ändert. Alle Daten sind erfundene Modellwerte. Die Mengen stehen in Mikromol (µmol). Für sie gelten dieselben Zahlenverhältnisse wie für Moleküle.\n\n**A · Die Wurzeln im Wasser**\n\nPlane für den Fachraum einen Versuch mit intakten Maiskeimlingen. Wie prüfst du, ob bei Sauerstoffmangel im Wasser um die Wurzeln die Summe aus Ethanol und Lactat stärker zunimmt? Du kannst den Sauerstoffgehalt des Wassers einstellen und messen. Für beide Produkte gibt es getrennte Tests im Wasser. Begründe deine Vorhersage mit der Atmungskette. Gib an, welche Mengen für eine Bilanz der gesamten Bildung fehlen.\n\nZwei gleich große Wurzelproben haben jeweils 17 µmol Glucose abgebaut. In P entstanden 102 µmol Kohlenstoffdioxid, in Q nur 23 µmol. In einer Probe lief bei reichlich Sauerstoff nur Zellatmung ab. Der anderen stand kein Sauerstoff zur Verfügung. Im Modell gibt es nur die drei bekannten Wege. Bei vollständigem Abbau rechnen wir hier mit einem Nettogewinn von 28 ATP je Glucose.\n\nOrdne die Stoff- und ATP-Bilanzen von P und Q den beiden Sauerstoffbedingungen zu. Nutze dazu die Kohlenstoffdioxidmenge und die Rolle von Sauerstoff beim vollständigen Abbau. Bilanziere für beide Proben Sauerstoff, Kohlenstoffdioxid, Ethanol, Lactat und ATP. Wie viel Wasser entsteht nach der vereinfachten Gleichung in der Probe mit Zellatmung?\n\nIn einer weiteren Probe ohne Sauerstoff entsteht anfangs fast nur Lactat, später fast nur Ethanol. In beiden Abschnitten läuft die Glykolyse gleich schnell. Wie kann die ATP-Bildung dabei gleich schnell bleiben? Verfolge die Elektronen von NADH in beiden Abschnitten und nenne den Schritt, der ATP liefert. Wo in der Zelle laufen diese Gärreaktionen ab?\n\n**B · Die späte Messung**\n\nZwei weitere Ansätze ohne Sauerstoff unterscheiden sich nur im Glucoseangebot. Die Tabelle zeigt die Summe der bis dahin gebildeten Mengen an Ethanol und Lactat.\n\n| Glucoseangebot | nach 12 min | nach 36 min |\n| --- | --- | --- |\n| knapp | 19 µmol | 43 µmol |\n| reichlich | 39 µmol | 57 µmol |\n\nEin Schüler schreibt ins Protokoll, mit reichlich Glucose hätten sich bis zum Schluss mehr Gärprodukte angesammelt. Er folgert daraus, dass die Gärung dort auch zwischen den Messungen im Mittel schneller lief. Prüfe beide Aussagen rechnerisch. Gib die mittleren Raten mit Einheit an.\n\n**C · Sauer im Kühlschrank?**\n\nPrüfe, wie sich die Temperatur auf das Ansäuern durch Buttermilchkulturen auswirkt. Mische in zwei sauberen Gläsern je 35 mL frisch geöffnete pasteurisierte Milch mit einem Teelöffel frischer Buttermilch mit lebenden Kulturen. Miss den pH-Wert beider Ansätze mit Teststreifen. Decke die Gläser locker ab. Lass eines 18 h bei Zimmertemperatur stehen und stell das andere für dieselbe Zeit in den Kühlschrank. Bring kleine Proben aus beiden Gläsern vor dem zweiten Test auf Zimmertemperatur. Koste nichts. Gieße alles aus und spüle die Gläser. Bei Milchallergie lässt du nach deiner Anleitung eine andere Person mit der Milch arbeiten und protokollierst selbst.\n\nLege dein Rohprotokoll mit Ansätzen, Kontrolle, Messzeiten und pH-Werten vor. Auch gleiche Messwerte zählen. Erkläre anhand der pH-Änderungen, was deine Daten über die Ansäuerung zeigen. Die folgenden Werte dienen nur zum Vergleich. Sie ersetzen deine eigenen Messwerte nicht. In einer Beispielmessung zeigen beide Ansätze anfangs pH 6,5. Am Ende liest du im warmen Ansatz pH 4,5 und im gekühlten pH 6,5 ab.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edbd8303-f5d7-5904-acb1-4afe0d3dd850",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Wurzeln im Wasser**\n\n**Versuchsplanung**\n- Hypothese: Bei Sauerstoffmangel im Wasser steigt die Summe aus Ethanol und Lactat stärker als bei reichlich Sauerstoff.\n- Unabhängige Variable: der O₂-Gehalt des Wassers. Ich stelle z. B. 8 mg/L (gesättigt) und etwa 1 mg/L (sauerstoffarm) ein und kontrolliere ihn mit der Sonde.\n- Konstant gehalten werden Anzahl und Alter der Keimlinge, Wurzelfrischmasse, Wasservolumen, Glucoseangebot, Temperatur (z. B. 22 °C), Licht und Versuchsdauer.\n- Pro Stufe mache ich mindestens 3 Wiederholungen mit gemischter Reihenfolge. Außerdem gibt es einen Ansatz ohne Keimlinge als Nullwert.\n- Messgröße: Ethanol und Lactat getrennt mit den beiden Tests, zu Beginn und nach festen Zeiten (z. B. 30, 60, 120 min). Ich berechne die Zunahme (Endwert − Anfangswert) und addiere beide Produkte.\n\n**Vorhersage:** Ohne O₂ fehlt in der Atmungskette der letzte Elektronenakzeptor. Die Kette staut sich zurück, NADH wird in den Mitochondrien nicht mehr zu NAD⁺ oxidiert, und Citratzyklus und oxidative Decarboxylierung kommen zum Erliegen. Die Zelle gewinnt ATP dann nur noch über die Glykolyse. Dafür muss sie NAD⁺ durch Gärung regenerieren. Die Summe aus Ethanol und Lactat sollte also im sauerstoffarmen Ansatz deutlich stärker zunehmen. Bei reichlich O₂ erwarte ich fast keine Zunahme.\n\n**Fehlende Mengen für die Gesamtbilanz:** Die Tests messen nur das Wasser. Ethanol und Lactat können aber auch im Wurzelgewebe bleiben. Also fehlen:\n- die Gehalte in den Wurzeln selbst (Extrakt aus homogenisiertem Gewebe, zu Beginn und am Ende),\n- die Anfangswerte in Wasser und Gewebe,\n- die Menge an abgebauter Glucose, um die Bildung auf den Glucoseumsatz zu beziehen,\n- mögliche Verluste durch Verdunstung von Ethanol.\n\nDie gesamte Bildung ist die Zunahme in Wasser plus die Zunahme im Gewebe.\n\n**Zuordnung von P und Q**\n\nZellatmung: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O. Bei 17 µmol Glucose entstehen 17 · 6 = 102 µmol CO₂. Das ist Probe P, also die Probe mit reichlich Sauerstoff. Probe Q (23 µmol CO₂) ist die Probe ohne Sauerstoff. Ohne O₂ ist die Zellatmung nicht möglich, weil O₂ in der Atmungskette der letzte Elektronenakzeptor ist. Bei vollständigem Abbau wären es 102 µmol CO₂ gewesen.\n\n**Probe P (Zellatmung, 17 µmol Glucose)**\n- O₂: 17 · 6 = 102 µmol\n- CO₂: 102 µmol\n- Ethanol: 0 µmol\n- Lactat: 0 µmol\n- ATP: 17 · 28 = 476 µmol\n- Wasser: 17 · 6 = 102 µmol\n\n**Probe Q (ohne O₂)**\n\nEs gibt nur Lactat- und Ethanolgärung. Nur die Ethanolgärung setzt CO₂ frei, und zwar 2 je Glucose. Sei x die Glucose, die zu Ethanol vergoren wird. Dann gilt 2x = 23, also x = 11,5 µmol. Der Rest, 17 − 11,5 = 5,5 µmol, geht in die Lactatgärung.\n- O₂: 0 µmol\n- CO₂: 23 µmol\n- Ethanol: 11,5 · 2 = 23 µmol\n- Lactat: 5,5 · 2 = 11 µmol\n- ATP: 17 · 2 = 34 µmol\n\nKontrolle der C-Bilanz: 17 · 6 = 102 C-Atome. In den Produkten sind es 23 (CO₂) + 23 · 2 (Ethanol) + 11 · 3 (Lactat) = 23 + 46 + 33 = 102. Das passt. ATP-Verhältnis: 476 : 34 = 14, das entspricht 28 : 2.\n\n**Lactat zuerst, später Ethanol: gleiche ATP-Bildung**\n\nIn der Glykolyse (Cytoplasma) entstehen je Glucose netto 2 ATP durch Substratkettenphosphorylierung, nämlich bei 1,3-Bisphosphoglycerat → 3-Phosphoglycerat und bei Phosphoenolpyruvat → Pyruvat. Gleichzeitig entstehen 2 NADH.\n\n- **Lactatgärung:** Die Elektronen von NADH gehen direkt auf Pyruvat. Es entsteht Lactat, und NAD⁺ wird frei.\n- **Ethanolgärung:** Pyruvat wird zu Acetaldehyd decarboxyliert (CO₂ entsteht). Die Elektronen von NADH gehen auf Acetaldehyd. Es entsteht Ethanol, und NAD⁺ wird frei.\n\nIn beiden Wegen liefert nur die Glykolyse ATP. Die Gärschritte selbst bilden kein ATP, sie regenerieren nur NAD⁺. Läuft die Glykolyse gleich schnell, bleibt die ATP-Bildung gleich. Alle Gärreaktionen laufen im Cytoplasma ab, nicht in den Mitochondrien.\n\n**Teil B · Die späte Messung**\n\nMittlere Raten (Summe aus Ethanol und Lactat):\n\n| Glucoseangebot | 0–12 min | 12–36 min | 0–36 min |\n| --- | --- | --- | --- |\n| knapp | 19 : 12 ≈ 1,58 µmol/min | (43 − 19) : 24 = 1,0 µmol/min | 43 : 36 ≈ 1,19 µmol/min |\n| reichlich | 39 : 12 = 3,25 µmol/min | (57 − 39) : 24 = 0,75 µmol/min | 57 : 36 ≈ 1,58 µmol/min |\n\n**Aussage 1:** „Mit reichlich Glucose hat sich bis zum Schluss mehr angesammelt.“ Das stimmt: 57 gegenüber 43 µmol, also 14 µmol mehr.\n\n**Aussage 2:** „Die Gärung lief dort auch zwischen den Messungen im Mittel schneller.“ Das stimmt nicht. Zwischen 12 und 36 min liegt die Rate bei reichlich Glucose mit 0,75 µmol/min unter der bei knapper Glucose mit 1,0 µmol/min. Es entstanden in dieser Zeit nur 18 gegenüber 24 µmol. Der Vorsprung stammt komplett aus den ersten 12 min (3,25 gegenüber 1,58 µmol/min). Die Menge am Ende sagt nichts über die Rate in einem späteren Abschnitt aus. Ursachen für die Verlangsamung wären möglich (z. B. Hemmung durch Produkte oder sinkender pH-Wert), aber die Daten belegen sie nicht.\n\n**Teil C · Sauer im Kühlschrank?**\n\nIch habe den Versuch zu Hause gemacht.\n\n**Ansätze**\n- Glas 1 (warm): 35 mL pasteurisierte Milch (frisch geöffnet) + 1 TL Buttermilch mit lebenden Kulturen, bei Zimmertemperatur.\n- Glas 2 (kalt): derselbe Ansatz im Kühlschrank.\n- Kontrolle, Glas 3: 35 mL Milch ohne Buttermilch, bei Zimmertemperatur.\n- Alle Gläser waren sauber, gleich groß und locker abgedeckt. Der Löffel war für alle derselbe. Die Milch kam aus derselben Packung.\n- Temperaturen mit Küchenthermometer: Zimmer ca. 21 °C, Kühlschrank ca. 6 °C.\n- Messung mit Teststreifen (Farbskala in 0,5-Schritten). Ich habe nichts gekostet, alles ausgegossen und die Gläser gespült.\n\n**Rohprotokoll**\n\n| Ansatz | Start (t = 0 h) | Ende (t = 18 h) | Temperatur |\n| --- | --- | --- | --- |\n| Glas 1 warm | pH 6,5 | pH 5,0 | ca. 21 °C |\n| Glas 2 kalt | pH 6,5 | pH 6,5 | ca. 6 °C |\n| Glas 3 Kontrolle (ohne Kultur) | pH 6,5 | pH 6,5 | ca. 21 °C |\n\nDie Probe aus dem Kühlschrank brachte ich vor dem Test auf Zimmertemperatur.\n\n**Was schiefging:** Die Farbstufen der Streifen waren schwer zu unterscheiden, weil 5,0 und 5,5 ähnlich aussahen. Ich habe bei Tageslicht am Fenster abgelesen. Ich habe jeden Ansatz nur einmal gemacht, also ohne Wiederholungen. Die Kühlschranktemperatur schwankte beim Öffnen. Außerdem habe ich nur Anfang und Ende gemessen, keine Zwischenwerte.\n\n**Auswertung**\n- Im warmen Ansatz sank der pH-Wert um 1,5 Einheiten (6,5 → 5,0). Der pH-Wert ist logarithmisch, also stieg die H⁺-Konzentration auf etwa das 30-Fache. Die mittlere Rate beträgt rund 1,5 : 18 ≈ 0,08 pH-Einheiten pro Stunde. Es wurde also eine Säure gebildet. Das passt zur Milchsäuregärung der Kulturen, die Lactose bzw. Glucose zu Lactat abbauen.\n- Die Kontrolle ohne Kultur blieb bei pH 6,5. Die Ansäuerung kommt also von den Kulturen und nicht von der Milch allein oder vom Stehen.\n- Im Kühlschrank blieb der pH-Wert bei 6,5. Das spricht für eine stark verlangsamte Gärung bei 6 °C (Enzyme arbeiten bei niedriger Temperatur langsamer). Ob sie ganz stehen blieb, zeigen meine Daten nicht, weil die Streifen nur grobe Stufen zeigen. Eine kleine Änderung unter 0,5 Einheiten könnte ich nicht sehen.\n- Grenzen: Ich habe nur zwei Temperaturen und je einen Ansatz, daher kenne ich weder das Optimum noch die Streuung. Der pH-Wert beweist nicht, dass es Lactat ist, dafür bräuchte man einen Lactattest. Mit einem pH-Meter und mehreren Wiederholungen wäre die Aussage sicherer.\n- Zum Vergleich mit den Beispielwerten (6,5 → 4,5 warm, 6,5 → 6,5 kalt): Mein warmer Ansatz hat sich weniger stark angesäuert (5,0 statt 4,5). Das kann an der Kulturmenge, der Temperatur oder dem Ablesefehler liegen. Die Tendenz ist gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist das Lernziel „Wenn das Wasser auf dem Acker steht“ gemeistert und gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 Versuchsplanung | 4 / 4 | Du hast einen kontrollierten Vergleich mit gemessenem O₂-Gehalt, Wiederholungen und einem Ansatz ohne Keimlinge geplant. Die Vorhersage mit der Atmungskette stimmt. Die Grenze der Wasserprobe hast du benannt: Ethanol und Lactat im Gewebe, Anfangswerte und Verdunstung fehlen. |\n| A2 Bilanzen | 4 / 4 | P ist mit 17 · 6 = 102 µmol CO₂ die Probe mit Sauerstoff. Q ist die Probe ohne Sauerstoff. Deine Werte für Q stimmen mit der Musterlösung überein: 23 µmol Ethanol, 11 µmol Lactat und 34 µmol ATP. Bei P sind es 102 µmol O₂, 476 µmol ATP und 102 µmol Wasser. |\n| A3 NAD⁺ und ATP | 4 / 4 | Du hast richtig erklärt, dass nur die Glykolyse ATP liefert. Die Gärung regeneriert NAD⁺, weil die Elektronen auf Pyruvat oder Ethanal übertragen werden. Auch das Cytosol hast du genannt. |\n| B Späte Messung | 4 / 4 | Die erste Aussage stimmt (57 gegenüber 43 µmol), die zweite nicht. Zwischen 12 und 36 min liegt die Rate bei 0,75 gegenüber 1,0 µmol/min. Beide Raten hast du mit Einheit angegeben. |\n| C Eigene Durchführung | 4 / 4 | Dein Protokoll enthielt Ansätze, eine Kontrolle ohne Kultur und Messzeiten mit pH-Werten. Die Auswertung der pH-Änderung war schlüssig, und du hast die Grenzen deines Versuchs ehrlich benannt. |\n\nBesonders gut war, dass du in Teil B die Endmenge von der Rate im Intervall getrennt hast. Ebenso stark war die Kohlenstoffkontrolle bei Probe Q.\n\nDie Prüfung ist abgeschlossen. Als Nächstes folgt das Lernziel „Arten auf Probeflächen quantitativ erfassen“. Dabei geht es um Zählung und Deckungsschätzung auf Probeflächen und darum, was ein Vergleich über das ganze Areal aussagt. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "edbd8303-f5d7-5904-acb1-4afe0d3dd850"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "edbd8303-f5d7-5904-acb1-4afe0d3dd850",
+      "expectedStateVersion": 19,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "edbd8303-f5d7-5904-acb1-4afe0d3dd850",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 39.4
+   }
+  }
+ ]
+}

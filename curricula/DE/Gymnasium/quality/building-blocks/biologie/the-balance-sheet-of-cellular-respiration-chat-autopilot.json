@@ -1,0 +1,785 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "ee993719-b63e-50eb-9685-529596f784ac",
+ "label": "the-balance-sheet-of-cellular-respiration",
+ "title": "Die Bilanz der Zellatmung",
+ "taskId": "6f12aaae-1097-58f4-b3fe-b8f032549965",
+ "contentSha256": "sha256:f6a034b37292ac41fee67be025b37917a9e05cdfb73148d85232dbcaf6fee2c1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 30: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:80c6e1ad16daaa26a7749a83d0f8538d46258748c53b401bfa83e3f289f6e233",
+   "sha256": "sha256:381f7347fdb748a1327d150a2e26f9ecca6617b1fbcaf360c88807013161461c",
+   "bytes": 496405,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 30,
+   "firstGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+   "chosenBy": "backend",
+   "startedInTurn": 29
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+     "completed": true,
+     "turn": 32,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+     "completed": true,
+     "turn": 36,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 33,
+   "conversation": 9,
+   "stoppedAtGoalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 34,
+   "newLearningSession": true,
+   "resumedAtGoalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6f12aaae-1097-58f4-b3fe-b8f032549965",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1ba87b599d495e0f785c7967be1d345027b5d3f97281d88ab6f268c8bab0156c",
+    "rubricRevision": "sha256:483553866175dc811ed21a5687a5917c1424b0bcdcecf48dbd0637e28bc52253",
+    "fingerprint": "sha256:3ac123ad424142e847a4defd451de9a49fd49f3cf3482aa77fc10391d7a65536",
+    "passedAt": "2026-12-25T08:34:03.006575Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 37,
+   "taskCoverage": 1,
+   "handedInTurn": 38,
+   "evaluatedInTurn": 38,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 38,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 38,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1ba87b599d495e0f785c7967be1d345027b5d3f97281d88ab6f268c8bab0156c",
+    "rubricRevision": "sha256:483553866175dc811ed21a5687a5917c1424b0bcdcecf48dbd0637e28bc52253",
+    "fingerprint": "sha256:3ac123ad424142e847a4defd451de9a49fd49f3cf3482aa77fc10391d7a65536",
+    "passedAt": "2026-12-25T08:34:03.006575Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+   "toTitle": "Enzyme als Stoffwechselregulatoren erklären",
+   "to": {
+    "block": "how-cells-regulate-glucose-breakdown",
+    "unitId": "b1aff56b-58da-5645-be50-b663c627f666"
+   },
+   "turn": 38,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 29,
+   "goalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 32,
+   "goalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 36,
+   "goalId": "6f12aaae-1097-58f4-b3fe-b8f032549965",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 38,
+   "goalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:31:52.222Z",
+   "endedAt": "2026-12-25T08:32:37.785Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:32:38.547Z",
+   "endedAt": "2026-12-25T08:34:09.697Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "135447a0-5d55-564a-afc3-3e3fbed77819": "Grundlagen der Zellatmung",
+  "160b3f07-7eca-5583-b83f-2f925d3af208": "Die vier Schritte der Zellatmung bilanzieren",
+  "6f12aaae-1097-58f4-b3fe-b8f032549965": "Die Zähler im Zellspiel",
+  "cdd2247b-0ac6-5457-a5b9-26c6d0139906": "Enzyme als Stoffwechselregulatoren erklären",
+  "9539cd9e-88db-5bf1-addb-65cacce4ddbb": "Ein Schattennetz auf dem Schuldach"
+ },
+ "cost": {
+  "coachUsd": 0.6528,
+  "learnerUsd": 0.2007,
+  "totalUsd": 0.8535
+ },
+ "startedAt": "2026-12-25T08:31:52.222Z",
+ "finishedAt": "2026-12-25T08:34:09.697Z",
+ "transcript": [
+  {
+   "index": 29,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Rinne und Wasserverlust**\nIn der Rinne bleibt die Luft ruhig. Das Wasser, das aus den Poren verdunstet, sammelt sich dort, und die Luft am Porengrund wird feuchter. Dadurch ist das Gefälle der Wasserdampfkonzentration zwischen Blattinnerem und Luft kleiner, und es verdunstet weniger Wasser. Ein flaches Blatt hat im Wind ständig trockene Luft an den Poren, also ein steileres Gefälle und mehr Wasserverlust.\nDer Nachteil der ruhigen Luft ist, dass auch das CO₂ langsamer zu den Poren gelangt. Die ruhige Schicht verlängert den Diffusionsweg. Bei gleich weit geöffneten Poren kommt dann weniger CO₂ ins Blatt, und die Fotosynthese kann dadurch begrenzt werden.\n\n**2. Begrenzung in der hellen Kammer mit normaler Luft**\n- Mehr Licht (hell → sehr hell, normale Luft): 14 → 14. Das bringt nichts.\n- Mehr CO₂ (normale Luft → zusätzliches CO₂, hell): 14 → 19. Das bringt etwas.\n\nAlso begrenzt hier das CO₂ den Zuckeraufbau. Die Poren sind eng, und das Licht reicht schon aus. Die Atmung ist in allen Kammern gleich, deshalb sind die Unterschiede in der Nettoaufnahme auch Unterschiede der Fotosynthese.\nDie Nettoaufnahme steigt um 19 − 14 = **5 Einheiten**.\n\n**3. Unterschiedliche Wirkung von hell → sehr hell**\n- Normale Luft: Der Calvin-Zyklus ist durch das wenige CO₂ begrenzt, vor allem die Fixierung durch Rubisco. Die Lichtreaktion liefert schon genug ATP und NADPH, mehr als der Zyklus verbrauchen kann. Mehr Licht ändert daher nichts (14 → 14).\n- Zusätzliches CO₂: Der Calvin-Zyklus kann schneller laufen und braucht mehr ATP und NADPH. Bei „hell“ begrenzt dann das Licht, weil die Lichtreaktion nicht genug liefert. Bei „sehr hell“ liefert sie mehr, und die Nettoaufnahme steigt (19 → 24, also +5).\n\nAus dem Zyklus erhält die Lichtreaktion zurück: NADP⁺ (außerdem ADP + Pi). Sie braucht diese Stoffe, um wieder NADPH und ATP zu bilden.\n\n**Teil B**\n\n**4. Mira**\nDie Nettoaufnahme ist schon Aufnahme minus Abgabe durch Atmung. Sie ist also der Kohlenstoffzuwachs der Blattfläche.\n- Zuwachs in der Sonne: 14\n- Zuwachs unter dem Netz: 18\n- Unterschied: 18 − 14 = **4 Einheiten** mehr unter dem Netz.\n\nMiras erste Aussage stimmt also: Die Blattfläche gewinnt unter dem Netz mehr Kohlenstoff hinzu.\nOb die Fotosynthese dort mehr Zucker aufgebaut hat, prüfe ich über die Bruttofotosynthese = Netto + Atmung:\n- Sonne: 14 + 9 = 23\n- Netz: 18 + 5 = 23\n\nDie Fotosynthese baut in beiden Fällen gleich viel auf (23). Miras zweite Aussage ist falsch. Der größere Zuwachs unter dem Netz kommt nur davon, dass das kühlere Blatt weniger Kohlenstoff durch Atmung verliert (5 statt 9, also 4 weniger). Das entspricht genau dem Unterschied von 4 beim Zuwachs.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast die Prüfung mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert und gespeichert.\n\n**Bewertung nach Teilaufgaben**\n\n- **A1 (3/3): Rinne und Wasserverlust.**\n  - Du hast richtig erklärt, dass die Luft in der Rinne feucht bleibt. Dadurch ist das Gefälle zwischen Blattinnerem und Luft kleiner, und es verdunstet weniger Wasser. Beim flachen Blatt trägt der Wind die feuchte Luft weg.\n  - Du hast auch den Nachteil genannt: Das CO₂ gelangt in der ruhigen Luft langsamer zu den Poren.\n- **A2 (3/3): Begrenzung durch CO₂.**\n  - Mehr Licht ändert nichts (14 → 14), mehr CO₂ schon (14 → 19). Deshalb begrenzt das CO₂.\n  - Der Anstieg beträgt 5 Einheiten.\n- **A3 (3/3): Lichtreaktion und Calvin-Zyklus.**\n  - Bei normaler Luft fehlt dem Zyklus CO₂, und mehr ATP und NADPH nützen ihm nichts.\n  - Mit zusätzlichem CO₂ kann der Zyklus die Produkte der Lichtreaktion nutzen, und die Aufnahme steigt (19 → 24).\n  - Du hast NADP⁺ sowie ADP und Pᵢ als Stoffe genannt, die zur Lichtreaktion zurückgehen.\n- **B (3/3): Miras Schluss.**\n  - Du hast gezeigt, dass der Zuwachs unter dem Netz um 4 Einheiten größer ist (18 − 14). Damit stimmt Miras erste Aussage.\n  - Dann hast du Netto und Atmung addiert und in beiden Fällen 23 erhalten. Die Fotosynthese ist also gleich, und der Unterschied kommt nur von der geringeren Atmung.\n\nDie Musterlösung deckt sich mit deinem Vorgehen. Ein zweiter, gleichwertiger Weg wäre bei B der Vergleich der Differenzen: Die Netto-Differenz von 4 wird durch die Atmungs-Differenz von 4 genau ausgeglichen.\n\nAls Nächstes schlägt das System **„Grundlagen der Zellatmung“** vor. Dabei skizzierst du Glykolyse, Citratzyklus und Atmungskette. Das passt gut zu dem, was du gerade über Atmung und Fotosynthese gezeigt hast.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen dazu besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundlagen der Zellatmung\n\nBeim gleichmäßigen Laufen atmest du pro Minute mehr CO₂ aus als im Sitzen. Deine Muskeln brauchen mehr ATP. Entsteht das Gas also dort, wo die Zelle das meiste ATP bildet? Das klären wir heute, indem wir zwei Spuren verfolgen: den Kohlenstoff der Glucose und die Elektronen.\n\nDu kennst schon die Zellatmung als Energieumwandlung. Jetzt geht es darum, den Weg genauer zu skizzieren: Glykolyse, Citratzyklus und Atmungskette.\n\n**Wie möchtest du starten?** Schreib mir gern zuerst deine Idee: Was passiert nach deinem Stand mit einem Glucosemolekül in der Zelle, und wo entsteht das CO₂? Wenn dir das noch unklar ist, erkläre ich dir den Weg Schritt für Schritt an einem Beispiel.\n\nDanach bekommst du diese Aufgabe:\n\n**Die Spur des Sauerstoffs.** In einem Gedankenversuch erhält eine Wurzelzelle Glucose und Sauerstoff. Die Sauerstoffatome im zugeführten Gas tragen eine Markierung, mit der sich verfolgen lässt, in welche Moleküle sie gelangen. Die Markierung ändert die Reaktionen nicht. Pyruvat und die Stoffe im Citratzyklus enthalten bereits Sauerstoffatome.\n\n1. Skizziere die Zellatmung der Wurzelzelle als Pfeilschema oder in Worten. Zeige, wohin der Kohlenstoff der Glucose gelangt und wie die Elektronen zum Sauerstoff kommen. Kennzeichne, wo ATP entsteht.\n2. In welchem Produkt der Atmungskette findest du die Markierung zuerst?\n3. Erkläre, weshalb die Bildung von CO₂ keinen direkten Einbau des zugeführten Gases erfordert, obwohl auch dieses Produkt Sauerstoffatome enthält."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cdd2247b-0ac6-5457-a5b9-26c6d0139906"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+      "expectedStateVersion": "19"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, die Glucose wird in der Glykolyse im Zellplasma zu Pyruvat gespalten, und dabei entsteht schon etwas ATP. Das CO₂ entsteht danach beim Abbau des Pyruvats, also vermutlich im Mitochondrium (Pyruvat-Oxidation und Citratzyklus), und der Sauerstoff wird erst ganz am Ende der Atmungskette gebraucht.",
+   "coach": [
+    "Das ist ein guter Start, und alles stimmt.\n\n- **Glykolyse:** Sie läuft im Cytosol. Aus Glucose (6 C) entstehen zwei Pyruvat (je 3 C). Dabei gewinnt die Zelle etwas ATP.\n- **CO₂:** Es entsteht tatsächlich im Mitochondrium, in der Matrix. Zuerst geht beim Umbau von Pyruvat zu Acetyl-CoA je Pyruvat ein C-Atom als CO₂ ab. Dann werden im Citratzyklus pro Runde zwei CO₂ frei. Für eine Glucose ergibt das 2 + 2·2 = 6 CO₂.\n- **Sauerstoff:** Er wird erst am Ende der Atmungskette gebraucht. Er nimmt dort die Elektronen auf und bildet mit Protonen Wasser.\n\nDamit ist deine Eingangsfrage beantwortet: CO₂ entsteht nicht dort, wo das meiste ATP gebildet wird. Das meiste ATP entsteht an der Atmungskette, und zwar über das Protonengefälle.\n\nIn deiner Skizze fehlt noch das Verbindungsstück: die **Elektronen**. Sie sind das, was Abbau und ATP-Bildung verbindet.\n\n**Als Nächstes zur Aufgabe „Die Spur des Sauerstoffs“.** Bearbeite sie bitte selbstständig, in Worten oder als Pfeilschema:\n\n1. Skizziere die Zellatmung der Wurzelzelle. Zeige, wohin der Kohlenstoff der Glucose gelangt und wie die Elektronen zum Sauerstoff kommen. Kennzeichne, wo ATP entsteht. Unterscheide dabei den direkten ATP-Gewinn vom Gewinn über das Protonengefälle.\n2. In welchem Produkt der Atmungskette findest du die Markierung zuerst?\n3. Erkläre, weshalb die Bildung von CO₂ keinen direkten Einbau des zugeführten Gases erfordert, obwohl auch dieses Produkt Sauerstoffatome enthält.\n\nIch gebe dir bewusst keine Lösung vor. Schreib einfach, was du heraus hast, und ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Schema**\n\nGlucose (C₆) → *Cytosol:* Glykolyse → 2 Pyruvat (C₃) + 2 NADH + **2 ATP netto direkt** (Substratkettenphosphorylierung)\n\n2 Pyruvat → *Mitochondrienmatrix:* Pyruvat-Oxidation → 2 Acetyl-CoA (C₂) + **2 CO₂** + 2 NADH\n\n2 Acetyl-CoA → Citratzyklus (2 Runden) → **4 CO₂** + 6 NADH + 2 FADH₂ + **2 ATP direkt**\n\nKohlenstoffbilanz: 6 C aus der Glucose → 2 + 4 = 6 CO₂. Das passt.\n\nElektronen: NADH und FADH₂ geben ihre Elektronen an die Atmungskette (innere Mitochondrienmembran) ab. Die Elektronen laufen über die Komplexe zum Sauerstoff. Dabei werden Protonen in den Intermembranraum gepumpt. Am Ende gilt: O₂ + 4 e⁻ + 4 H⁺ → 2 H₂O.\n\nATP über das Protonengefälle: Die Protonen fließen durch die ATP-Synthase zurück in die Matrix, und das liefert den Hauptteil des ATP (grob 26–28 ATP). Direkt entstehen nur 4 ATP (2 in der Glykolyse, 2 im Citratzyklus). Insgesamt sind es etwa 30–32 ATP pro Glucose.\n\n**Teil 2:** Die Markierung finde ich zuerst im **Wasser**. Der markierte Sauerstoff wird erst am Ende der Atmungskette als Elektronenakzeptor aufgenommen und bildet H₂O.\n\n**Teil 3:** Das CO₂ entsteht durch Decarboxylierung. Dabei wird eine Carboxylgruppe (–COOH) von Pyruvat oder von Zwischenprodukten des Citratzyklus abgespalten. Der Sauerstoff im CO₂ stammt also aus Molekülen, die ihn schon enthalten (Glucose, Pyruvat, Citratzyklus-Stoffe). Das zugeführte O₂ wird dafür nicht gebraucht. Es kommt erst über die Atmungskette ins Spiel und landet im Wasser. Das O₂ ist also nur der Endakzeptor der Elektronen und wird nicht in die CO₂-Bildung eingebaut. Die Markierung könnte höchstens später und indirekt über das markierte Wasser in andere Moleküle gelangen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr starke Abgabe. Meiner Einschätzung nach hast du das Lernziel „Grundlagen der Zellatmung“ gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Kohlenstoffweg:** Du hast ihn vollständig verfolgt, von der Glykolyse über Pyruvat und Acetyl-CoA bis in den Citratzyklus. Beide Stellen der CO₂-Abgabe stimmen, und deine Bilanz 6 C → 2 + 4 = 6 CO₂ geht auf.\n- **Elektronen und ATP:** Du hast NADH und FADH₂ mit der Atmungskette verbunden. Den direkten ATP-Gewinn (Substratkettenphosphorylierung) hast du sauber vom Gewinn über das Protonengefälle und die ATP-Synthase getrennt.\n- **Markierung im Wasser:** Du hast sie mit dem O₂ als Endakzeptor der Elektronen begründet.\n- **Sauerstoff im CO₂:** Du hast ihn über die Decarboxylierung aus den Zwischenprodukten erklärt, ohne dass zugeführtes O₂ eingebaut wird. Dein Hinweis auf die spätere, indirekte Markierung über Wasser war ein schöner Zusatz.\n\nAls Nächstes käme das Lernziel **„Die vier Schritte der Zellatmung bilanzieren“**. Dort ordnest du alle vier Schritte ihren Orten zu und rechnest die Gesamtbilanz je Glucose aus. Außerdem erklärst du, warum Wärme frei wird (Energieentwertung).\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch beim aktuellen Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die vier Schritte der Zellatmung bilanzieren\n\nEin Haufen keimender Erbsen kann sich spürbar erwärmen. Die Keimlinge bauen Glucose ab, um ATP zu gewinnen. Woher kommt dann die Wärme? Das klären wir mit einer Bilanz je Glucosemolekül.\n\n**Kurz zur Orientierung**\n\n| Schritt | Ort | CO₂ | direktes ATP | NADH | FADH₂ |\n| --- | --- | --- | --- | --- | --- |\n| Glykolyse | Cytosol | 0 | 2 (netto) | 2 | 0 |\n| Oxidative Decarboxylierung | Matrix | 2 | 0 | 2 | 0 |\n| Citratzyklus | Matrix | 4 | 2 | 6 | 2 |\n| Atmungskette | innere Membran | – | – | – | – |\n\n- Die Atmungskette übernimmt 10 NADH und 2 FADH₂, das sind 12 Elektronenpaare. Ein O₂ nimmt zwei Paare auf, also werden 6 O₂ verbraucht.\n- Im Modell bringt NADH 2,5 ATP und FADH₂ 1,5 ATP. Das ergibt 10·2,5 + 2·1,5 = 28 ATP. Mit den 4 direkt gebildeten sind es 32 ATP.\n- Die Ausbeute schwankt. NADH aus dem Cytosol kommt nicht selbst durch die innere Membran, und manche Protonen fließen an der ATP-Synthase vorbei. Der Rest der freigesetzten Energie geht als Wärme ab. Dadurch wird Energie entwertet.\n\n**Deine Aufgabe: „Zwei Wege aus dem Cytosol“**\n\nEine Flugmuskelzelle kann die Elektronen aus der Glykolyse auf zwei Wegen in die Atmungskette bringen:\n- Auf Weg P bringt jedes Elektronenpaar im Mittel 2,5 ATP.\n- Auf Weg Q bringt es nur 1,5 ATP.\n- NADH aus der Matrix liefert immer 2,5 ATP und FADH₂ immer 1,5 ATP.\n- Alle Elektronen erreichen Sauerstoff.\n\n1. Stelle für **Weg Q** die Bilanz je Glucose nach Schritten und Orten auf. Wie viel ATP entsteht direkt und wie viel über die ATP-Synthase? Gib auch die Bilanz der Elektronenträger an. Wie viel CO₂ entsteht und wie viel O₂ wird verbraucht?\n2. Bei einer anderen Einstellung ergibt sich ein Mittel von **31 ATP** je Glucose. Welcher Anteil der Elektronenpaare aus der Glykolyse nahm Weg P, wenn nur P und Q möglich sind?\n3. Vergleiche P und Q für gleich viel Glucose. Die Energie je ATP ist gleich, der übrige Teil der frei werdenden Energie geht als Wärme ab. Bei welchem Weg wird mehr Energie entwertet, und warum?\n\nSchreib mir gern deinen Rechenweg. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich den Schritt. Ich habe außerdem gesehen, dass du schon an diesem Ziel gearbeitet haben könntest. Was hast du davon schon alleine gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cdd2247b-0ac6-5457-a5b9-26c6d0139906"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Alleine gelöst habe ich dazu noch nichts, ich habe die Aufgabe jetzt zum ersten Mal bearbeitet.\n\n**1. Weg Q, Bilanz je Glucose**\n\n- Glykolyse (Cytosol): 2 ATP netto direkt, 2 NADH (cytosolisch), 0 CO₂.\n- Oxidative Decarboxylierung (Matrix): 2 NADH, 2 CO₂.\n- Citratzyklus (Matrix): 2 ATP direkt, 6 NADH, 2 FADH₂, 4 CO₂.\n- Direktes ATP: 2 + 2 = 4.\n- Elektronenträger: 2 + 2 + 6 = 10 NADH (2 cytosolisch, 8 aus der Matrix) und 2 FADH₂. Das sind 12 Elektronenpaare.\n- ATP über die ATP-Synthase:\n  - cytosolische 2 NADH auf Weg Q: 2 · 1,5 = 3\n  - Matrix-NADH: 8 · 2,5 = 20\n  - FADH₂: 2 · 1,5 = 3\n  - Summe: 26\n- Gesamt: 4 + 26 = 30 ATP.\n- CO₂: 2 + 4 = 6.\n- O₂: 12 Elektronenpaare, ein O₂ nimmt 2 Paare auf, also 12 : 2 = 6 O₂.\n\nKontrolle: Bei Weg P wären es 2 · 2,5 = 5 statt 3, also 32 ATP. Das passt zur Tabelle.\n\n**2. Mittel von 31 ATP**\n\nSei x der Anteil der 2 Glykolyse-Elektronenpaare, die Weg P nehmen. Dann gilt:\n\n- ATP aus diesen 2 Paaren: 2 · (x · 2,5 + (1 − x) · 1,5) = 3 + 2x\n- Rest: 4 direkt + 20 + 3 = 27\n- Gesamt: 27 + 3 + 2x = 30 + 2x\n- 30 + 2x = 31, also x = 0,5\n\nEs nahm also die Hälfte der Elektronenpaare Weg P. Kontrolle: 1 Paar mit 2,5 und 1 Paar mit 1,5 ergibt 4, und 4 + 27 = 31. ✓\n\n**3. Vergleich P und Q**\n\nBei Q wird mehr Energie entwertet. In beiden Fällen kommen alle Elektronen bei O₂ an, es werden also gleich viel O₂ verbraucht und gleich viel Energie frei. Bei P bleiben davon 32 ATP als nutzbare Energie, bei Q nur 30 ATP. Bei Q fehlen je Glucose 2 ATP, und diese Energie geht zusätzlich als Wärme ab. Das ist ein Unterschied von etwa 6 % des ATP.\n\nBei den keimenden Erbsen heißt das: Je mehr Energie so verloren geht, desto stärker erwärmt sich der Haufen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sauber gerechnet. Du hast Q mit 30 ATP, 6 CO₂ und 6 O₂ richtig bilanziert. Auch x = 0,5 stimmt, und der Vergleich über 32 gegen 30 ATP ist richtig. Zwei Dinge fehlen noch, bevor ich das Ziel als gemeistert speichern kann.\n\n**Kurze Abschlussaufgabe**\n\n1. Du hast Glykolyse, oxidative Decarboxylierung und Citratzyklus ihren Orten zugeordnet. Wo läuft die **Atmungskette** ab? Wo sitzt das Protein mit gebundenem FADH₂, und was geschieht dort mit den Elektronenpaaren und mit NAD⁺ und FAD?\n2. Du hast gesagt, dass bei Q mehr Energie als Wärme abgeht. Erkläre in zwei bis drei Sätzen, warum diese Wärme **entwertet** ist. Warum kann sie, wenn Keimlinge und Umgebung dieselbe Temperatur haben, keine Arbeit mehr antreiben, obwohl die Energie erhalten bleibt?\n\nSchreib mir deine Antworten, dann schließe ich das Ziel ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abschlussaufgabe**\n\n**1. Atmungskette**\n\nDie Atmungskette läuft an der inneren Mitochondrienmembran ab, also in den Einstülpungen (Cristae). Dort sitzen die Proteinkomplexe. Das FADH₂ ist an einem Protein der Membran gebunden, nämlich am Succinat-Dehydrogenase-Komplex (Komplex II), der auch zum Citratzyklus gehört. Dort geben NADH und FADH₂ ihre Elektronenpaare an die Elektronentransportkette ab. Dadurch werden sie zu NAD⁺ und FAD oxidiert und stehen für Glykolyse, oxidative Decarboxylierung und Citratzyklus wieder zur Verfügung. Die Elektronen wandern über die Komplexe weiter bis zum Sauerstoff. Dabei werden Protonen aus der Matrix in den Intermembranraum gepumpt. Der Protonengradient treibt die ATP-Synthase an. Am Ende bildet O₂ mit den Elektronen und Protonen Wasser.\n\n**2. Warum die Wärme entwertet ist**\n\nWärme ist ungeordnete Bewegung vieler Teilchen. Sie verteilt sich in der Umgebung und lässt sich nicht wieder einsammeln. Arbeit kann nur ein Temperaturunterschied oder ein Konzentrations- bzw. Protonengefälle antreiben. Haben Keimlinge und Umgebung dieselbe Temperatur, gibt es kein solches Gefälle, deshalb kann die Wärme keine Arbeit mehr leisten. Die Energie bleibt erhalten, aber sie ist nicht mehr nutzbar. ATP dagegen kann die Zelle für Arbeit einsetzen, etwa für Synthesen oder Transport.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Ziel „Die vier Schritte der Zellatmung bilanzieren“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Bilanz:** Du hast Weg Q je Glucose komplett bilanziert, nach Schritten und Orten. Das Ergebnis waren 4 direkte ATP und 26 ATP aus der ATP-Synthase, zusammen 30 ATP. Dazu kamen 6 CO₂ und 6 O₂ und 10 NADH plus 2 FADH₂, also 12 Elektronenpaare.\n- **Mittelwert:** Aus 31 ATP hast du sauber hergeleitet, dass die Hälfte der Elektronenpaare Weg P nahm.\n- **Atmungskette:** Du hast sie an der inneren Membran verortet. Du hast den Komplex II mit FADH₂ richtig genannt und den Protonengradienten mit der ATP-Synthase verbunden. Du hast auch erkannt, dass NAD⁺ und FAD dabei wieder frei werden.\n- **Energieentwertung:** Du hast erklärt, dass die Energie als Wärme erhalten bleibt, aber ohne Temperatur- oder Gradientengefälle keine Arbeit mehr antreiben kann. Das war genau der Kern.\n\nMit diesem Schritt sind es 67 von 268 Zielen.\n\nAls Nächstes steht bei dir eine Prüfung an: „Die Zähler im Zellspiel“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bearbeitest alle Teile allein und gibst sie einmal ab. Während der Bearbeitung gebe ich keine Hinweise.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du zuerst noch Fragen zur Zellatmung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f12aaae-1097-58f4-b3fe-b8f032549965",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f12aaae-1097-58f4-b3fe-b8f032549965",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Zähler im Zellspiel\n\nDas ist eine Prüfung. Du bearbeitest alle Teile allein und gibst sie einmal vollständig ab. Vorher kann ich nichts prüfen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\nIn einem erfundenen Lernspiel baust du eine Zelle mit Mitochondrien nach. Du kannst Glucose einsetzen oder mit fertigem Pyruvat einsteigen. Das Spiel baut beides vollständig ab. Die Zähler erfassen, was beim Abbau verbraucht und gebildet wird. Bei der Glykolyse zählt nur der ATP-Gewinn nach Abzug des eingesetzten ATP.\n\n**A · Der Spielplan.**\n\nSkizziere für den Start mit Glucose den Weg durch die vier Schritte an ihren Orten in der Zelle. Du kannst die Skizze auch in Worten geben. Wo müssen die Zähler für die Bildung von CO₂ und den Verbrauch von O₂ sitzen? Markiere auch die Richtung des Protonenstroms durch die ATP-Synthase.\n\nIm Spiel bringen die Elektronen aus je 5 NADH im Mittel 11 ATP, die aus je 5 FADH₂ bringen 7 ATP. Das gilt auch für Elektronen aus dem Cytosol. Ein Transport durch die äußere Biomembran der Zelle kostet im Spiel 29 ATP. Reicht dafür im Mittel der Abbau eines Glucosemoleküls?\n\n- Stelle die Gesamtbilanz aus den vier Teilbilanzen auf.\n- Zeige, wie NADH, FADH₂ und direkt gewonnenes ATP in die Rechnung eingehen.\n- Gib auch die Stoffgleichung für den Glucoseabbau an. Lass dabei die ATP-Bildung weg.\n\nNach einer Partie mit beiden Startstoffen zeigen die Zähler 126 abgegebene CO₂ und 68 direkt gewonnene ATP an. Das ATP aus der ATP-Synthase zählt hier nicht mit. Wie viele Glucosemoleküle und wie viele fertige Pyruvatmoleküle wurden eingesetzt? Leite die Mengen her und prüfe sie am Zähler für direkt gewonnenes ATP.\n\n**B · Eine neue Spielregel.**\n\nBeide Spielversionen setzen durch den vollständigen Abbau derselben Menge Glucose gleich viel Energie frei. In der zweiten Version überträgt die Zelle weniger davon auf ATP. Der Rest geht jeweils als Wärme an die Umgebung. Die Zelle und ihre Umgebung haben danach überall die gleiche Temperatur.\n\nEin Spieler meint: „Die Energie ist noch da. Also kann ich der Zelle die abgegebene Wärme für den nächsten Zug vollständig als ATP gutschreiben.“\n\nPrüfe beide Sätze. Gib auch an, welche Energie der Zelle in der zweiten Version für den nächsten Zug zur Verfügung steht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f12aaae-1097-58f4-b3fe-b8f032549965",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung „Die Zähler im Zellspiel“**\n\n**A · Der Spielplan**\n\n*Weg bei Start mit Glucose (in Worten):*\n1. Glykolyse im Cytosol: Glucose wird zu 2 Pyruvat abgebaut. Es entstehen netto 2 ATP und 2 NADH.\n2. Oxidative Decarboxylierung in der Matrix: Pyruvat wird zu Acetyl-CoA. Es entstehen 2 CO₂ und 2 NADH.\n3. Citratzyklus in der Matrix: Es entstehen 4 CO₂, 2 ATP, 6 NADH und 2 FADH₂.\n4. Atmungskette an der inneren Mitochondrienmembran: NADH und FADH₂ geben ihre Elektronen ab, und Protonen werden aus der Matrix in den Intermembranraum gepumpt. Am Ende nimmt O₂ die Elektronen auf und bildet mit Protonen Wasser.\n\n*Zähler:*\n- Der CO₂-Zähler sitzt in der Matrix, und zwar an der oxidativen Decarboxylierung und am Citratzyklus. Die Glykolyse bildet kein CO₂.\n- Der O₂-Zähler sitzt an der inneren Membran, am Ende der Atmungskette (Komplex IV).\n- Der Protonenstrom durch die ATP-Synthase fließt vom Intermembranraum zurück in die Matrix. Dabei wird ATP gebildet.\n\n*Gesamtbilanz je Glucose aus den vier Teilbilanzen:*\n\n| Schritt | CO₂ | direktes ATP | NADH | FADH₂ |\n| --- | --- | --- | --- | --- |\n| Glykolyse | 0 | 2 | 2 | 0 |\n| Ox. Decarboxylierung | 2 | 0 | 2 | 0 |\n| Citratzyklus | 4 | 2 | 6 | 2 |\n| Atmungskette | – | – | – | – |\n| Summe | 6 | 4 | 10 | 2 |\n\nIn der Atmungskette kommen 10 NADH und 2 FADH₂ an, das sind 12 Elektronenpaare. Ein O₂ nimmt 2 Paare auf, also werden 6 O₂ verbraucht.\n\n*ATP-Rechnung mit den Spielwerten:*\n- 5 NADH bringen 11 ATP, also bringt 1 NADH 2,2 ATP. Das gilt auch für das NADH aus dem Cytosol. 10 · 2,2 = 22 ATP.\n- 5 FADH₂ bringen 7 ATP, also bringt 1 FADH₂ 1,4 ATP. 2 · 1,4 = 2,8 ATP.\n- Über die ATP-Synthase kommen also 22 + 2,8 = 24,8 ATP.\n- Dazu kommen 4 direkt gebildete ATP. Gesamt sind das 28,8 ATP je Glucose.\n- Der Transport kostet 29 ATP. Wegen 28,8 < 29 reicht der Abbau eines Glucosemoleküls im Mittel nicht. Es fehlen 0,2 ATP.\n\n*Stoffgleichung ohne ATP:*\nC₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O\n\n*Partie mit beiden Startstoffen:*\nSei g die Zahl der Glucosemoleküle und p die Zahl der Pyruvatmoleküle.\n- CO₂: Glucose liefert 6 CO₂ und Pyruvat 3 CO₂. Also gilt 6g + 3p = 126, das heißt 2g + p = 42.\n- Direktes ATP: Glucose liefert 4 ATP (2 aus der Glykolyse, 2 aus dem Citratzyklus). Pyruvat liefert 1 ATP aus dem Citratzyklus. Also gilt 4g + p = 68.\n- Subtraktion der beiden Gleichungen: 2g = 26, also g = 13. Dann ist p = 42 − 26 = 16.\n- Es wurden 13 Glucose und 16 Pyruvat eingesetzt.\n- Probe am ATP-Zähler: 4 · 13 + 16 = 52 + 16 = 68 ✓. Probe am CO₂-Zähler: 6 · 13 + 3 · 16 = 78 + 48 = 126 ✓.\n\n**B · Eine neue Spielregel**\n\n- *„Die Energie ist noch da.“* Dieser Satz ist richtig. Nach dem Energieerhaltungssatz geht keine Energie verloren. Sie steckt als Wärme in der Zelle und in der Umgebung.\n- *„Also kann ich der Zelle die abgegebene Wärme vollständig als ATP gutschreiben.“* Dieser Satz ist falsch. Die Wärme hat sich gleichmäßig verteilt, und Zelle und Umgebung haben dieselbe Temperatur. Es gibt also kein Gefälle mehr, das Arbeit antreiben könnte, und die Zelle kann die Wärme nicht zurück in ATP verwandeln. Die Energie ist dadurch entwertet.\n- Für den nächsten Zug steht der Zelle in der zweiten Version nur die Energie zur Verfügung, die tatsächlich im ATP gebunden wurde. Das ist weniger als in der ersten Version. Aus der Wärme gewinnt sie nichts. Die Wärme hat bei gleicher Temperatur den Nutzwert 0.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Zähler im Zellspiel“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist sie gemeistert und gespeichert.\n\n**Auswertung**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 · Spielplan | 3 von 3 | Die vier Schritte stehen an den richtigen Orten. Die CO₂-Zähler sitzen in der Matrix und der O₂-Zähler an der inneren Membran. Der Protonenstrom läuft vom Intermembranraum in die Matrix. |\n| A2 · Gesamtbilanz | 3 von 3 | Du hast alle zwölf Elektronenpaare einschließlich der cytosolischen verrechnet. Die Rechnung 22 + 2,8 + 4 = 28,8 ATP stimmt. Die Träger hast du nicht doppelt gezählt. Du hast richtig erkannt, dass 0,2 ATP für den Transport fehlen. Die Stoffgleichung ist ausgeglichen. |\n| A3 · Rückwärtsfrage | 3 von 3 | Dein Gleichungssystem ergibt 13 Glucose und 16 Pyruvat. Die Probe am ATP-Zähler hast du mitgeliefert. |\n| B · Neue Spielregel | 3 von 3 | Der erste Satz ist richtig, weil die Energie erhalten bleibt. Der zweite Satz ist falsch, weil die Wärme bei einheitlicher Temperatur keine Arbeit mehr leisten kann. Für den nächsten Zug steht nur die in ATP gespeicherte Energie zur Verfügung. |\n\nDie Musterlösung führt A3 etwas anders: Aus 126 CO₂ folgen 42 Pyruvat in der Matrix, dann 68 − 42 = 26 ATP aus der Glykolyse und damit 13 Glucose. Dein Weg über zwei Gleichungen ist gleichwertig und genauso sauber.\n\nDamit stehen bei dir 68 von 268 Zielen und 5 von 68 Pflichtprüfungen.\n\nAls Nächstes steht „Enzyme als Stoffwechselregulatoren erklären“ an. Dort geht es darum, wie die vorhandenen Enzyme bei Bedarf schneller oder langsamer arbeiten, zum Beispiel ATP und AMP bei der Phosphofructokinase. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du zuerst noch Fragen zur Prüfung oder zur Zellatmung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6f12aaae-1097-58f4-b3fe-b8f032549965",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6f12aaae-1097-58f4-b3fe-b8f032549965",
+      "expectedStateVersion": 21,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6f12aaae-1097-58f4-b3fe-b8f032549965",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 18.6
+   }
+  }
+ ]
+}

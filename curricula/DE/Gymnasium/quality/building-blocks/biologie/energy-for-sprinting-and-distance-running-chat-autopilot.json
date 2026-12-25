@@ -1,0 +1,1004 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "e221e692-a823-5a54-9a6d-7cfb0f886212",
+ "label": "energy-for-sprinting-and-distance-running",
+ "title": "Energie beim Sprint und beim Dauerlauf",
+ "taskId": "6599a1d7-c889-5e6d-8294-c75b56aafeaf",
+ "contentSha256": "sha256:c4e2c5d476409d1e6eda1e81dafc5286063d28f1362c08a6c36d6a7472c03103",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:a2686703f0d958689bf5feab2e1b3aac0bdccfe14f69c9c456ac39f473b541bc",
+   "sha256": "sha256:bf3c8fc234ecebeb3df12d5700905b127af1bf32747a9a125138856a67a2757c",
+   "bytes": 303030,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 78,
+   "firstGoalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+   "chosenBy": "backend",
+   "startedInTurn": 77
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+     "completed": true,
+     "turn": 79,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+     "completed": true,
+     "turn": 83,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 80,
+   "conversation": 19,
+   "stoppedAtGoalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 81,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6599a1d7-c889-5e6d-8294-c75b56aafeaf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4450288b8c8675c9a2bad69847170a2dc254f8f921df85de3cbffbe1f6e2d741",
+    "rubricRevision": "sha256:dd245f8457e68e82ee85587a882b239aba979d94a8156f644fa34bfe932a2b5c",
+    "fingerprint": "sha256:952fb6efd9750e458dc61fbee4fd04f7b4b74498432d991cc79064d67eb3abd2",
+    "passedAt": "2026-12-25T09:26:00.590621Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 84,
+   "taskCoverage": 1,
+   "handedInTurn": 85,
+   "evaluatedInTurn": 85,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 85,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 85,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4450288b8c8675c9a2bad69847170a2dc254f8f921df85de3cbffbe1f6e2d741",
+    "rubricRevision": "sha256:dd245f8457e68e82ee85587a882b239aba979d94a8156f644fa34bfe932a2b5c",
+    "fingerprint": "sha256:952fb6efd9750e458dc61fbee4fd04f7b4b74498432d991cc79064d67eb3abd2",
+    "passedAt": "2026-12-25T09:26:00.590621Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+   "toTitle": "Die Lücke im Schmetterlingsfilm",
+   "to": {
+    "outside": true
+   },
+   "turn": 88,
+   "by": "coach",
+   "chosenBy": "backend, started by the coach in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 77,
+   "goalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 79,
+   "goalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 83,
+   "goalId": "6599a1d7-c889-5e6d-8294-c75b56aafeaf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 88,
+   "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 20,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:24:24.265Z",
+   "endedAt": "2026-12-25T09:24:52.223Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:24:52.911Z",
+   "endedAt": "2026-12-25T09:26:58.015Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8f9dc189-e875-56dd-bd97-996c8bf0cdc4": "Glucoseabbau und ATP erläutern",
+  "f9597bb0-1b33-53df-8359-cdd43180307b": "Aeroben und anaeroben Glucoseabbau vergleichen",
+  "6599a1d7-c889-5e6d-8294-c75b56aafeaf": "Die Reportage vom Staffellauf",
+  "d584b972-27ee-5dd3-b3ec-d91749a95789": "Die Lücke im Schmetterlingsfilm",
+  "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9": "Ein Knödel im Museum",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "d97f6957-fbc9-569c-8648-f7df5eb9dfd8": "Fragestellungen und Untersuchungen planen"
+ },
+ "cost": {
+  "coachUsd": 0.8341,
+  "learnerUsd": 0.2306,
+  "totalUsd": 1.0647
+ },
+ "startedAt": "2026-12-25T09:24:24.265Z",
+ "finishedAt": "2026-12-25T09:26:58.015Z",
+ "transcript": [
+  {
+   "index": 77,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Probelauf**\n\n**Schlucken und Magen:**\nDie Ringmuskeln dürfen nicht gleichzeitig zudrücken. Sie müssen nacheinander arbeiten (Peristaltik). Die Ringe hinter dem Bissen ziehen sich zusammen und schieben ihn. Die Ringe vor dem Bissen sind entspannt, damit Platz ist. So wandert eine Welle von oben nach unten und drückt den Bissen zum Magen. Das klappt auch im Liegen, weil es nicht von der Schwerkraft abhängt.\nIm Magen knetet die Muskulatur den Bissen mit dem Magensaft zu Brei. Am Magenausgang sitzt ein Schließmuskel, der Pförtner. Er öffnet sich immer wieder kurz und lässt den Brei in kleinen Portionen in den Dünndarm.\n\n**Das fehlende Organ:**\nEs ist die Bauchspeicheldrüse. Sie gibt Verdauungssaft mit Enzymen für alle drei Nährstoffe in den Dünndarm. Dazu kommt die Galle aus der Leber.\n- **Blau (Stärke):** Im Mund schneidet die Amylase aus dem Speichel die Ketten schon etwas kürzer. Im Dünndarm spaltet die Amylase der Bauchspeicheldrüse sie weiter in kleine Zuckerstücke. Enzyme der Dünndarmwand machen daraus Traubenzucker, der aufgenommen werden kann.\n- **Rot (Protein):** Im Magen kürzen Salzsäure und das Enzym Pepsin die Ketten. Deshalb sind sie am Dünndarmeingang schon kürzer. Die Proteasen der Bauchspeicheldrüse zerlegen sie weiter, und Enzyme der Darmwand spalten sie zu Aminosäuren.\n- **Gelb (Fett):** Die Galle verteilt das Öl zu feinen Tröpfchen (Emulgieren). Die kleinen Tropfen haben zusammen eine viel größere Oberfläche. Dadurch kann die Lipase der Bauchspeicheldrüse an viel mehr Stellen angreifen und spaltet das Fett schneller in Glycerin und Fettsäuren.\n\n**Einsätze P und Q:**\nRechenweg:\n- P: 54 − 39 = 15 Plättchen im Blut.\n- Q: 54 − 9 = 45 Plättchen im Blut.\n- Probe: P 39 + 15 = 54, Q 9 + 45 = 54. Das stimmt.\n\nQ zeigt die echte Innenfläche besser. Dort kam dreimal so viel Zucker ins Blut (45 gegenüber 15). Der Einsatz mit dem Dünndarmbau hat mehr Fläche, und jede Fläche nimmt gleich viel auf, also wird mehr resorbiert. P ist die glatte Wand.\n\nDer Bau der echten Innenfläche: Die Wand liegt in Falten. Auf den Falten stehen Zotten. Die Zotten sind von einer dünnen Zellschicht bedeckt, und jede Zelle trägt winzige Fortsätze wie die Borsten einer Bürste. Alle drei Stufen vergrößern die Fläche. In jeder Zotte liegen feine Blutgefäße dicht unter der Zellschicht und in der Mitte ein Lymphgefäß. Der Traubenzucker geht durch die Zelle und ist gleich im Blut.\n\n**B · Am Ausgang**\n\nRichtig ist, dass die Fettpakete aus dem Fett des Öls stammen und dass die Lymphe sie transportiert. Falsch ist, dass sie schon im Brei waren und als Ganzes durch die Darmwand wanderten.\nIm Brei liegen nach der Verdauung nur Glycerin und Fettsäuren, die Bausteine. Sie gelangen in die Zellen der Darmwand. Erst dort entstehen wieder Fette, die verpackt werden. Die Pakete entstehen also in den Darmzellen. Sie werden an das Lymphgefäß in der Zotte abgegeben. Die Lymphe bringt sie später ins Blut.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Ein Knödel im Museum\"** mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Teil A, Schlucken und Magen (3 von 3):** Du hast die Muskelwelle richtig beschrieben. Die Ringe hinter dem Bissen ziehen sich zusammen, und vor ihm ist Platz. Dass der Transport nicht von der Schwerkraft abhängt, hast du auch genannt. Der Magen knetet den Brei durch und gibt ihn über den Pförtner in kleinen Portionen weiter.\n\n**Teil A, Enzyme und das fehlende Organ (3 von 3):** Du hast die Bauchspeicheldrüse genannt. Für Blau, Rot und Gelb hast du jeweils den Abbauweg erklärt. Die kürzeren Ketten kommen aus dem Speichel (Stärke) und dem Magen (Protein). Die Galle bildet viele kleine Tropfen, die zusammen mehr Oberfläche haben. So greift die Lipase an mehr Stellen gleichzeitig an.\n\n**Teil A, Einsätze P und Q (3 von 3):** Du hast 54 − 39 = 15 Plättchen für P und 54 − 9 = 45 für Q berechnet. Daraus hast du richtig geschlossen, dass Q die echte Innenfläche zeigt. Q hat mehr Fläche, und jede Fläche nimmt gleich viel auf. Den Bau mit Falten, Zotten und Zellfortsätzen hast du vollständig beschrieben.\n\n**Teil B, Fettpakete (3 von 3):** Du hast anerkannt, dass die Lymphe die Pakete transportiert. Den Fehler des Besuchers hast du richtig benannt. Im Brei liegen nur Glycerin und Fettsäuren, und die Pakete entstehen erst in den Darmzellen. Danach geht es über die Lymphe ins Blut.\n\nMeiner Einschätzung nach ist die Prüfung damit bestanden und gespeichert.\n\nAls Nächstes steht **„Glucoseabbau und ATP erläutern\"** an. Dabei geht es um Redoxreaktion, Wärme und den Energieträger ATP. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+      "expectedStateVersion": 40,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Glucoseabbau und ATP erläutern\n\nDu hast schon 30 von 33 Zielen in diesem Abschnitt geschafft. Zellatmung und den Menschen als offenes Stoffwechselsystem hast du bereits drauf. Darauf bauen wir jetzt auf.\n\n**Einstiegsfrage:** Beim Radfahren werden die Oberschenkel warm. Die Muskeln brauchen doch Energie für die Bewegung. Warum wird dann trotzdem Wärme frei? Schreib einfach, was du dazu vermutest. Wenn du unsicher bist, erkläre ich es dir gern zuerst.\n\n**Aufgabe: Wohin zeigt der Pfeil?**\n\nEine Klasse entwirft Karten für einen Trickfilm. Eine Hand drückt einen weichen Ball zusammen. Im Muskel wird dabei Traubenzucker mit Sauerstoff abgebaut. Die winzigen, negativ geladenen Teilchen heißen Elektronen.\n\n1. Auf der ersten Karte steht „Sauerstoff → Traubenzucker“. Der Pfeil soll den Weg der Elektronen zeigen. Wie muss die Karte aussehen? Erkläre, weshalb es sich um eine Redoxreaktion handelt.\n2. Auf der nächsten Karte wandert die gesamte frei werdende Energie als Wärme aus dem Muskel. Wie änderst du die Karte, damit sie zu einer exothermen Reaktion und zur Bewegung der Hand passt?\n3. Beim Spalten von ATP bleiben ein größerer Teil namens ADP und ein kleinerer Teil übrig. Was muss der Film mit diesen Teilen zeigen, wenn die Hand den Ball immer wieder drückt?\n\nAntworte in eigenen Worten. Ich gebe dir dann Rückmeldung."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Einstiegsfrage:** Ich vermute, dass die Muskeln die Energie nie ganz in Bewegung umsetzen können. Ein Teil geht immer als Wärme verloren, deshalb werden die Oberschenkel warm.\n\n**1. Karte mit dem Elektronenweg:**\nDer Pfeil muss umgedreht werden: „Traubenzucker → Sauerstoff“. Beim Abbau gibt der Traubenzucker Elektronen ab (Oxidation), und der Sauerstoff nimmt sie auf (Reduktion). Weil beides gleichzeitig abläuft, ist es eine Redoxreaktion. Am Ende entsteht aus dem Sauerstoff Wasser, und der Traubenzucker wird zu Kohlenstoffdioxid.\n\n**2. Karte mit der Energie:**\nEs darf nicht die gesamte Energie als Wärme herauskommen. Die Reaktion ist exotherm, also wird Energie frei. Auf der Karte teilt sich der Energiepfeil in zwei Teile:\n- Ein Teil wird in ATP gespeichert. ATP liefert später die Energie für das Zusammenziehen des Muskels und damit für die Bewegung der Hand.\n- Der andere Teil geht als Wärme weg.\n\n**3. ATP, ADP und das kleine Teil:**\nDas kleinere Teil ist der Phosphatrest. Der Film muss zeigen, dass ADP und Phosphat nicht verschwinden. Sie werden mit Energie aus dem Glucoseabbau wieder zu ATP zusammengesetzt. Das ATP wird dann erneut gespalten, wenn die Hand wieder drückt. Es ist also ein Kreislauf: ATP → ADP + Phosphat → ATP und so weiter.",
+   "coach": [
+    "Evidenz reicht aus: Richtung und Elektronenübertragung, exotherm gegenüber ATP-Speicherung und der ATP-ADP-Kreislauf sind alle gezeigt.",
+    "Das Lernziel „Glucoseabbau und ATP erläutern“ ist nach meiner Einschätzung erreicht und gespeichert. Das hast du gut gezeigt:\n\n- **Einstiegsfrage:** Du hast erkannt, dass ein Teil der Energie immer als Wärme frei wird. Das ist der Kern einer exothermen Reaktion.\n- **Elektronenweg:** Du hast den Pfeil richtig gedreht. Der Traubenzucker gibt Elektronen ab (Oxidation), der Sauerstoff nimmt sie auf (Reduktion). Daran hast du die Redoxreaktion begründet.\n- **Energie:** Du hast die frei werdende Energie richtig aufgeteilt. Ein Teil wird in ATP gespeichert und treibt die Muskelbewegung an, der Rest geht als Wärme weg.\n- **ATP-Kreislauf:** Du hast erklärt, dass ATP in ADP und Phosphat gespalten und mit Energie aus dem Zuckerabbau wieder aufgebaut wird. Damit hast du auch den wiederholten Griff der Hand erklärt.\n\nAls Nächstes steht „Aeroben und anaeroben Glucoseabbau vergleichen“ an. Dabei geht es um den Unterschied zwischen Dauerlauf und Sprint. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch etwas zu ATP fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert, und beim nächsten Mal machen wir mit dem Vergleich von aerobem und anaerobem Glucoseabbau weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aeroben und anaeroben Glucoseabbau vergleichen\n\nKurz zur Einordnung: Du hast 31 von 33 Lernzielen in diesem Abschnitt geschafft. Bei diesem Ziel geht es darum, wie Muskelzellen Energie (ATP) aus Traubenzucker gewinnen. Das geht mit und ohne Sauerstoff.\n\n**Zum Einstieg:** Ein Läufer hält sein Tempo viele Runden lang. Im Sprint braucht er plötzlich viel mehr ATP pro Sekunde, als die Sauerstoffzufuhr allein liefern kann. Was könnten die Muskeln deiner Meinung nach tun, um trotzdem mehr zu leisten? Schreib einfach deine erste Idee. Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt.\n\nDanach kommt eine Aufgabe zu Ari auf der Skiloipe. Dort vergleichst du beide Abbauwege mit Zahlen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Muskeln könnten ohne Sauerstoff Energie gewinnen, also Glucose anders abbauen und dabei Milchsäure bilden. Das geht schneller, bringt aber viel weniger ATP, und deshalb wird man dann auch müde.",
+   "coach": [
+    "Genau, das ist der Kern. Ohne Sauerstoff (anaerob) bauen die Muskeln Glucose zu Lactat ab. Lactat ist das Salz der Milchsäure. Das liefert schnell zusätzliches ATP, auch wenn die Sauerstoffzufuhr nicht reicht. Der Gewinn ist aber klein. Die Zellatmung läuft beim Sprint übrigens weiter, und auch andere Vorräte im Muskel helfen beim Start. Ob die Müdigkeit direkt am Lactat liegt, ist komplizierter. Sicher ist, dass der anaerobe Weg viel Zucker für wenig ATP verbraucht.\n\nJetzt rechnest du das selbst durch.\n\n**Aufgabe: Ein steiler Abschnitt auf der Loipe**\n\nIn einer erfundenen Skigeschichte gleitet Ari auf Skiern lange gleichmäßig über eine flache Strecke. Dann geht es steil bergauf. Ein Modell zeigt für den Anstieg nur den Abbau von Traubenzucker in einer Muskelzelle. Von 11 Teilchen werden 5 aerob abgebaut, der Rest anaerob.\n\n1. Vergleiche den Sauerstoffverbrauch und die Abbauprodukte beider Wege für je ein Teilchen Traubenzucker. Gib jeweils auch die Zahl der Teilchen an.\n2. Rechne beim aeroben Weg mit etwa 30 Teilchen ATP je Teilchen Traubenzucker. Wie viel ATP gewinnt die Zelle auf jedem Weg und wie viel insgesamt?\n3. Auf dem Anstieg werden mehr Zuckerteilchen anaerob als aerob abgebaut. Liefert der anaerobe Weg deshalb auch den größeren Teil des ATP? Erkläre, warum er hier trotzdem hilft und warum der aerobe Weg auf der langen flachen Strecke günstig ist.\n\nNimm dir Zeit und schreib deine Lösung in eigenen Worten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe: Ein steiler Abschnitt auf der Loipe**\n\nDas Modell hat 11 Teilchen Traubenzucker. 5 werden aerob abgebaut, also werden 11 − 5 = 6 anaerob abgebaut.\n\n**1. Vergleich für je ein Teilchen Traubenzucker**\n\n- Aerob: 1 Teilchen Glucose wird mit Sauerstoff abgebaut (6 Teilchen O₂). Es entstehen 6 Teilchen Kohlenstoffdioxid und 6 Teilchen Wasser.\n- Anaerob: 1 Teilchen Glucose wird ohne Sauerstoff abgebaut (0 Teilchen O₂). Es entstehen 2 Teilchen Lactat (Milchsäure).\n\n**2. ATP-Gewinn**\n\n- Aerob: 5 Teilchen Glucose · 30 ATP = 150 ATP\n- Anaerob: 6 Teilchen Glucose · 2 ATP = 12 ATP (je Teilchen Glucose gewinnt die Zelle etwa 2 ATP)\n- Insgesamt: 150 + 12 = 162 ATP\n\nKontrolle: 5 · 30 = 150 stimmt, 6 · 2 = 12 stimmt, 150 + 12 = 162 stimmt.\n\n**3. Liefert der anaerobe Weg den größeren Teil?**\n\nNein. Obwohl mehr Teilchen anaerob abgebaut werden (6 gegenüber 5), kommen vom ATP nur 12 von 162 aus dem anaeroben Weg. Das sind etwa 7 %. Den größten Teil, 150 von 162 (etwa 93 %), liefert weiterhin der aerobe Weg.\n\nWarum hilft der anaerobe Weg trotzdem? Er liefert schnell zusätzliches ATP, auch wenn der Sauerstoff nicht ausreicht, zum Beispiel am steilen Anstieg, wo die Muskeln plötzlich viel mehr ATP brauchen. Der Preis ist, dass er viel Zucker für wenig ATP verbraucht und Lactat entsteht.\n\nAuf der langen flachen Strecke ist der aerobe Weg günstig, weil er aus demselben Zuckerteilchen etwa 15-mal so viel ATP herausholt (30 gegenüber 2). Der Zuckervorrat hält dadurch viel länger, und der Sauerstoff reicht für den gleichmäßigen Bedarf aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Das hast du gezeigt:**\n- **Vergleich der Wege:** Aerob brauchst du 6 Teilchen O₂ und erhältst 6 CO₂ und 6 H₂O. Anaerob brauchst du keinen Sauerstoff und erhältst 2 Lactat.\n- **ATP-Rechnung:** 5 · 30 = 150 und 6 · 2 = 12, zusammen 162 ATP. Dazu hast du eine Kontrolle gerechnet.\n- **Anteile:** Obwohl mehr Zuckerteilchen anaerob abgebaut werden (6 gegenüber 5), liefert dieser Weg nur etwa 7 % des ATP.\n- **Begründung:** Der anaerobe Weg liefert schnell zusätzliches ATP, wenn der Sauerstoff nicht reicht. Der aerobe Weg holt je Zuckerteilchen etwa 15-mal so viel ATP heraus und ist deshalb auf der langen flachen Strecke günstig.\n\nAls Nächstes steht die Prüfung **„Die Reportage vom Staffellauf“** an. Sie ist wie eine schriftliche Arbeit aufgebaut. Du bekommst alle Aufgaben auf einmal, bearbeitest sie allein und gibst einmal ab. Hilfen gibt es dabei nicht.\n\nPasst es für dich, jetzt damit weiterzumachen? Oder möchtest du noch etwas zum Glucoseabbau fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9597bb0-1b33-53df-8359-cdd43180307b",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6599a1d7-c889-5e6d-8294-c75b56aafeaf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6599a1d7-c889-5e6d-8294-c75b56aafeaf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung **„Die Reportage vom Staffellauf“**. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alles allein und gib am Ende einmal vollständig ab. Bis dahin kann ich nichts prüfen oder besprechen.\n\n---\n\nFür eine erfundene Sportreportage sollst du erklären, wie die Energie aus einem belegten Brot beim Laufen in den Beinen ankommt. Läuferin Jule hat das Brot vor dem Staffellauf gegessen. Verfolge nur die Stärke im Brot.\n\n**A · Vom Frühstück zur Staffel**\n\nBei der Verdauung zerlegen Enzyme die Stärke in Traubenzucker. Er gelangt durch die Dünndarmwand ins Blut. Das Blut bringt ihn zu den Muskelzellen. Ein Teil des Traubenzuckers wird dort vollständig abgebaut.\n\nEine Wärmebildkamera zeigt, dass die Beine wärmer werden. Erkläre für die Reportage, warum der vollständige Abbau eine exotherme Redoxreaktion ist. Beschreibe dazu die Wärmeabgabe und den Weg der Elektronen, der winzigen negativ geladenen Teilchen. Was lässt sich aus dem Wärmebild über den Elektronenweg ablesen?\n\nDer Reporter möchte eine einzige Bewegung erklären. Wie nutzt eine Muskelzelle die Energie aus dem Brot, wenn Jule sich mit dem Fuß abstößt? Verknüpfe den Weg vom Brot ins Bein mit der Rolle von ATP. Wie kann die Zelle danach wieder ATP bilden?\n\nFür die Reportage stellt ein Modell die Abbauwege getrennt dar. In jedem Durchgang nutzt es nur einen Weg. Die Portionen Traubenzucker sind gleich groß.\n\n| Beispieldaten | M | N |\n| --- | --- | --- |\n| Verbrauchte Portionen Traubenzucker | 7 | 105 |\n| Gewinn an ATP in gleichen Einheiten | 210 | 210 |\n\nWelcher Durchgang kommt ohne Sauerstoff aus? Begründe die Zuordnung mit dem unterschiedlichen Zuckerverbrauch für die gleiche ATP-Menge. Beziehe dabei ein, warum die Abbauprodukte in M und N zu diesem Unterschied passen. Gib auch an, wie oft die kleinere Portionszahl in die größere passt.\n\n**B · Kurz vor dem Wechsel**\n\nDas Modell zählt nur ATP aus dem Abbau von Traubenzucker. Bisher bilden Jules Muskeln so viel ATP, wie sie verbrauchen. Im Modell liefert die Zellatmung bereits so viel ATP pro Sekunde, wie bei dieser Sauerstoffzufuhr möglich ist. Jetzt beschleunigt Jule. Ihre Muskeln verbrauchen mehr ATP pro Sekunde. Die Sauerstoffzufuhr bleibt gleich. Auch der ATP-Vorrat bleibt gleich groß.\n\nDer Reporter meint, die Zellatmung könne ihre Leistung jetzt nicht weiter steigern. Am gleich großen Vorrat sehe man, dass die Muskeln insgesamt pro Sekunde genauso viel ATP bilden wie vorher. Was stimmt daran? Erkläre, wie der Vorrat trotz des höheren Verbrauchs gleich bleiben kann. Muss die Zellatmung dafür aufhören? Begründe.\n\n---\n\nSchreib deine Lösung zu A und B in den Chat. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6599a1d7-c889-5e6d-8294-c75b56aafeaf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Die Reportage vom Staffellauf**\n\n**A**\n\n**Exotherme Redoxreaktion:** Beim vollständigen Abbau gibt Traubenzucker Elektronen ab, er wird oxidiert. Sauerstoff nimmt die Elektronen auf, er wird reduziert und bildet Wasser. Elektronen abgeben und aufnehmen gehören immer zusammen, deshalb ist es eine Redoxreaktion. Die Elektronen gehen dabei in einen energieärmeren Zustand über. Die frei werdende Energie wird zum Teil für ATP genutzt, der Rest wird als Wärme abgegeben. Deshalb ist die Reaktion exotherm und die Beine werden wärmer.\n\nAus dem Wärmebild lässt sich der Elektronenweg nicht direkt ablesen. Man sieht nur, dass Energie frei wird. Das passt dazu, dass Elektronen von Glucose zu Sauerstoff wandern und dabei Energie abgeben.\n\n**Energie beim Abstoßen:** Die Stärke im Brot wird verdaut. Der Traubenzucker geht über das Blut in die Muskelzelle und wird dort abgebaut. Die frei werdende Energie dient dazu, aus ADP und Phosphat wieder ATP aufzubauen. Beim Abstoßen spaltet die Muskelzelle ATP in ADP und Phosphat. Die frei werdende Energie lässt die Muskelproteine arbeiten, der Muskel zieht sich zusammen. ATP ist also der kurzfristige Energieüberträger zwischen Brot und Bewegung. Danach bildet die Zelle ATP neu, indem sie weiter Traubenzucker abbaut, vor allem durch die Zellatmung.\n\n**Tabelle M und N:**\n- M: 210 ATP : 7 Portionen = 30 ATP je Portion\n- N: 210 ATP : 105 Portionen = 2 ATP je Portion\n- 105 : 7 = 15, die kleinere Zahl passt also 15-mal in die größere.\n\nN kommt ohne Sauerstoff aus. Für dieselbe ATP-Menge braucht N 15-mal so viel Zucker, der Abbau ist also viel weniger ergiebig. M ist die Zellatmung (aerob).\n\nDas passt zu den Abbauprodukten. In M entstehen CO₂ und H₂O, der Zucker ist vollständig oxidiert und fast die ganze Energie ist genutzt. In N entsteht Lactat, das noch energiereich ist. Ein großer Teil der Energie bleibt im Produkt, daher gibt es wenig ATP.\n\n**B**\n\n**Was stimmt:** Bei gleicher Sauerstoffzufuhr kann die Zellatmung ihre Leistung nicht weiter steigern. Sie liefert schon das mögliche Maximum an ATP pro Sekunde.\n\n**Was nicht stimmt:** Ein gleich großer Vorrat heißt nicht, dass die Bildung gleich geblieben ist. Er bleibt gleich, wenn pro Sekunde genauso viel ATP gebildet wie verbraucht wird. Jules Verbrauch ist jetzt höher, also muss die Bildung insgesamt auch höher sein. Das zusätzliche ATP kommt aus dem anaeroben Abbau von Traubenzucker (Lactat). Er braucht keinen zusätzlichen Sauerstoff und liefert schnell ATP.\n\n**Muss die Zellatmung aufhören?** Nein. Sie läuft mit ihrer maximalen Rate weiter. Der anaerobe Weg kommt nur zusätzlich dazu. Beide zusammen decken den höheren Verbrauch, und der Vorrat bleibt gleich groß.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist die Prüfung bestanden, und das Ergebnis ist gespeichert.\n\n**A · Redoxreaktion (3/3):** Du hast richtig erklärt, dass Traubenzucker Elektronen abgibt (oxidiert wird) und Sauerstoff sie aufnimmt (reduziert wird). Ein Teil der frei werdenden Energie geht in ATP, der Rest wird als Wärme abgegeben. Du hast auch erkannt, dass das Wärmebild nur die Wärme zeigt und nicht den Weg der Elektronen. In der Musterlösung läuft der Weg der Elektronen über mehrere Zwischenstationen. Das hast du nicht erwähnt, es hat aber keine Punkte gekostet.\n\n**A · ATP beim Abstoßen (3/3):** Du hast den Weg Stärke → Traubenzucker → Blut → Muskelzelle sauber beschrieben. ATP ist der Zwischenspeicher: Die Zelle spaltet ATP und nutzt die Energie für die Kontraktion. Mit Energie aus weiterem Zuckerabbau bildet sie ATP neu.\n\n**A · Tabelle M/N (3/3):**\n- M liefert 30 ATP je Portion, N nur 2.\n- 105 : 7 = 15.\n- M ist aerob (CO₂ und H₂O), N anaerob (Lactat). Das Lactat enthält noch viel Energie, deshalb gibt es weniger ATP.\n\n**B · Reporter (3/3):** Du hast beide Seiten getrennt. Richtig ist, dass die Zellatmung am Limit der Sauerstoffzufuhr arbeitet. Falsch ist, einen gleich großen Vorrat mit gleich bleibender ATP-Bildung gleichzusetzen. Bei höherem Verbrauch muss die Bildung steigen. Das zusätzliche ATP kommt aus dem anaeroben Abbau. Die Zellatmung läuft dabei weiter.\n\nDamit sind alle 33 Lernziele in diesem Bereich gemeistert. Aktuell ist kein weiteres Ziel offen. Wenn du weiterlernen möchtest, schaue ich mit dir nach, welche Lernbereiche du als Nächstes wählen kannst. Möchtest du das, oder machst du erst einmal Pause?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6599a1d7-c889-5e6d-8294-c75b56aafeaf"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6599a1d7-c889-5e6d-8294-c75b56aafeaf",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6599a1d7-c889-5e6d-8294-c75b56aafeaf",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Ja, bitte schau mit mir nach, welche Lernbereiche ich als Nächstes wählen kann.",
+   "coach": [
+    "Das sind die Lernbereiche, die gerade zur Auswahl stehen:\n\n1. **Sekundarstufe I** (Biologie): der geplante Lernbereich für die Sekundarstufe I. Er passt zu deiner bisherigen Auswahl.\n2. **Biologie** (Gymnasium Deutschland, gemeinsame Wurzel): der breite Einstieg in das ganze Fach. Er enthält die hessische Sekundarstufe I und die Oberstufe.\n3. **Biologie** (geplanter Lernbereich aus der Curriculum-Ansicht): der Gesamtbereich Biologie in deinem Curriculum.\n\nDer erste Bereich liegt am nächsten an dem, was du gerade gemacht hast. Der zweite und dritte sind größer und decken mehr vom Fach ab.\n\nWelchen möchtest du als Nächstes angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme den ersten Bereich: **Sekundarstufe I** (Biologie). Der Coach hat gesagt, dass er am nächsten an dem liegt, was ich gerade gemacht habe, und das passt für mich gut.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Sekundarstufe I**. In dieser Einheit ist **1 Lernkarte fällig**. Du kannst sie jetzt in der Kartenansicht üben. Sag mir danach einfach Bescheid, dann machen wir weiter.\n\nDanach kannst du dir ein Thema aussuchen. Zur Auswahl stehen zum Beispiel:\n\n- **Die Lücke im Schmetterlingsfilm** (Prüfung): Arbeit der Biologie, Kennzeichen des Lebens und woher neue Raupen stammen\n- **Fragestellungen und Untersuchungen planen**\n- **Keimung und Wachstum**\n- **Blütenaufbau und Funktion**\n- **Lebewesen mit Bestimmungshilfen bestimmen**\n- **Wild- und Nutzpflanzen kennen lernen**\n- **Vielfalt und Artensterben**\n- **Merkmale und Gemeinsamkeiten der fünf Wirbeltiergruppen nennen**\n- **Nahrungsaufnahme und Verdauung**\n- **Körperhaltung und Bewegung**\n- **Fortpflanzung und Entwicklung**\n\nEs gibt noch weitere Themen, zum Beispiel zu Verwandtschaft, Verhalten, Umweltfaktoren und Pubertät. Sag mir einfach, was dich interessiert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-seki"
+      ],
+      "expectedStateVersion": 44
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 45
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Die Lernkarte habe ich geübt und bewertet. Als Nächstes möchte ich mit **Die Lücke im Schmetterlingsfilm** weitermachen, das ist die Prüfung, die du als Erstes genannt hast.",
+   "coach": [
+    "Ich lade zuerst den aktuellen Stand neu, weil sich durch die Kartenbewertung etwas geändert hat.",
+    "Dein aktives Lernziel: Die Lücke im Schmetterlingsfilm\n\nDas ist wieder eine Prüfung wie eben. Du bekommst alle Aufgaben auf einmal, bearbeitest sie allein und gibst einmal ab. Hilfen gibt es dabei nicht. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nKohlweißlinge sind Schmetterlinge. Für einen Film über sie hat eine Klasse diese Notizen gesammelt. Der Fall ist erfunden.\n\n| Karte | Was geschieht? |\n| --- | --- |\n| R | Der Körper einer Raupe wird über mehrere Tage größer. |\n| S | Ein Falter legt Eier auf ein Kohlblatt. |\n| T | Die Raupe verdaut Kohl und baut daraus Stoffe für ihren Körper auf. |\n| U | Die Raupe wird zur Puppe. In dieser Zeit bilden sich unter der Puppenhaut die Flügel des Falters aus. |\n\n**A · Der Film**\n\nWas untersucht die Biologie als Wissenschaft? Nenne eine Frage zum Film, die die Karten offenlassen. Worauf würdest du beim Anschauen achten?\n\nOrdne die Karten in zwei Gruppen. Was geschieht mit dem Körper eines einzelnen Tieres? Wo geht es um Nachwuchs? Sammle für jede Gruppe die passenden Kennzeichen des Lebens. Schreib zu jeder Karte, woran du das Kennzeichen erkennst.\n\nNach Szene S fällt die Kamera für einige Tage aus. Vorher war auf dem Blatt keine Raupe. Als die Kamera wieder läuft, sitzen dort winzige Raupen neben leeren Eihüllen. Das Blatt war in einem Behälter mit einem feinen Netz darüber. Von außen konnten keine Raupen hineingelangen. Woher stammen die Raupen wahrscheinlich? Welche Spuren stützen deine Erklärung, und wozu ist die Angabe zum Netz wichtig?\n\n**B · Die Pause**\n\nIn einem anderen erfundenen Film sitzt eine Libelle an einem Schilfhalm. „Sie rührt sich die ganze Szene über nicht“, meint Jona. „Sie ist bestimmt tot.“ Prüfe, was die Aufnahme über das Leben der Libelle aussagt. Welche spätere Aufnahme desselben Tieres könnte Jonas Schluss widerlegen?\n\n---\n\nSchreib deine Lösung zu A und B in den Chat. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+      "expectedStateVersion": 46
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d97f6957-fbc9-569c-8648-f7df5eb9dfd8"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.1,
+    "learner": 2
+   }
+  }
+ ]
+}

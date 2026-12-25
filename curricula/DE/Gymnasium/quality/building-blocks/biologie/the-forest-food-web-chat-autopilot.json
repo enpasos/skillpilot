@@ -1,0 +1,1077 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "4a87c0ab-7676-5b7d-a063-ce77b551bc11",
+ "label": "the-forest-food-web",
+ "title": "Das Nahrungsnetz des Waldes",
+ "taskId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+ "contentSha256": "sha256:756c66be85a466995302cd4195a889a0abff4d8b9e443820f827cf413f6bc6a7",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 113 the backend offered 19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d with AutoPilot on but named no choice (6 unit cards due, card step offered); the coach started it at the learner's request",
+  "turn 113: working note before get_skillpilot_coach_context: \"Ratings changed state; reload context first.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 114,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/autopilot/walk-autopilot-transcript-114.json",
+   "finalSha256": "sha256:a3077ac1a8bc760e07505dcecffd23ce5b9282d219f44267bf81c598a8cd44da",
+   "sha256": "sha256:ca56f459e7c059a258a3378c1691414e3dd86bb3711fadb5442db1ecdb2a2de3",
+   "bytes": 395064,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 101,
+   "firstGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+   "chosenBy": "backend",
+   "startedInTurn": 100
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+     "completed": true,
+     "turn": 102,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+     "completed": true,
+     "turn": 106,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+     "completed": true,
+     "turn": 108,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 103,
+   "conversation": 19,
+   "stoppedAtGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 104,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1da62be219726c91181d567478040e286a6f0f9d1293020b008b8409a755e475",
+    "rubricRevision": "sha256:8a43fa956ba399ff19de79a90ce75accfbbd812506d6e5db3d82e0da6ae55b64",
+    "fingerprint": "sha256:ac90eec395028e5a49e23b98c656079a749ee4c102d408b052fdab1f3cd4c27d",
+    "passedAt": "2026-12-25T09:44:32.649970Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 109,
+   "taskCoverage": 0.94,
+   "handedInTurn": 110,
+   "evaluatedInTurn": 110,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 110,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 110,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1da62be219726c91181d567478040e286a6f0f9d1293020b008b8409a755e475",
+    "rubricRevision": "sha256:8a43fa956ba399ff19de79a90ce75accfbbd812506d6e5db3d82e0da6ae55b64",
+    "fingerprint": "sha256:ac90eec395028e5a49e23b98c656079a749ee4c102d408b052fdab1f3cd4c27d",
+    "passedAt": "2026-12-25T09:44:32.649970Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+   "toTitle": "Keimung und Wachstum",
+   "to": {
+    "outside": true
+   },
+   "turn": 113,
+   "by": "coach",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 100,
+   "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 102,
+   "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 106,
+   "goalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 108,
+   "goalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 113,
+   "goalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 6
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 113,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Ratings changed state; reload context first."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:42:35.161Z",
+   "endedAt": "2026-12-25T09:42:59.983Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:43:00.661Z",
+   "endedAt": "2026-12-25T09:45:24.740Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d137e36c-bcdd-5e81-98fa-59af778f1439": "Individuum und Population unterscheiden",
+  "a8af382c-0410-5aef-8908-b72b2fb8a476": "Beziehungen im Ökosystem",
+  "b6b82292-471b-577e-bff9-9e7951b0a642": "Biodiversität und Biotopschutz",
+  "2bebe2be-bfbf-5ff5-b220-5b3354d2f919": "Ein Wald unter der Wasseroberfläche",
+  "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d": "Keimung und Wachstum",
+  "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9": "Die Aufnahme vom Steg",
+  "d584b972-27ee-5dd3-b3ec-d91749a95789": "Die Lücke im Schmetterlingsfilm",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.8804,
+  "learnerUsd": 0.3408,
+  "totalUsd": 1.2212
+ },
+ "startedAt": "2026-12-25T09:42:35.161Z",
+ "finishedAt": "2026-12-25T09:45:24.740Z",
+ "transcript": [
+  {
+   "index": 100,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Aufnahme vom Steg**\n\n**A · Vom Steg aus**\n\n*Gewässertyp:* Auf der ganzen Strecke fließt Wasser talabwärts, von der Quelle bis zur Mündung. Das ist ein Fließgewässer (Bach bzw. kleiner Fluss).\n\n*Teilbereiche am Steg (für die Karte):*\n- **Mitte:** Hier treiben die Schaumflocken rasch vorbei. Das ist ein Bereich mit starker Strömung. Auf der Karte zeichne ich lange Pfeile in Fließrichtung.\n- **Seitliche Bucht:** Hier drehen sich die Flocken langsam im Kreis. Das ist ein strömungsberuhigter Bereich (Kehrwasser, fast Stillwasser). Auf der Karte zeichne ich dort einen kleinen Kreis oder Wirbel.\n\n*Baum:* Schwarzerle. Die Fruchtstände sind klein, holzig und sehen wie Zapfen aus. Die Blätter sind rundlich mit eingekerbter Spitze. Die Silberweide ist ausgeschlossen, weil sie lange, schmale Blätter hat. Rundliche Blätter passen nicht dazu.\n\n*Vogel:* Wasseramsel. Der Körper ist kurz und kräftig, die Brust weiß, und der Vogel knickst. Die Gebirgsstelze ist ausgeschlossen, weil sie einen langen Schwanz, einen schlanken Körper und Gelb unter dem Schwanz hat. Der Vogel auf der Aufnahme ist kurz und kräftig und hat einen weißen Brustfleck.\n\n*Film mit den Wasserlinsen:* Der Film entstand vermutlich in der seitlichen Bucht. Dort dreht sich das Wasser langsam im Bogen, deshalb treiben die Wasserlinsen fast zum Ausgangspunkt zurück. Es gibt keine gerichtete Strömung, die sie wegträgt. Ihre Wurzeln hängen frei im Wasser, sie haben also keinen Halt. So sammeln sie sich in der Bucht an. In der Mitte würden sie von der starken Strömung rasch flussabwärts mitgenommen und kaum an einer Stelle bleiben.\n\n**B · Am Ufer**\n\n*Gedanke 1 („Ich darf Abstand halten“):* Das stimmt nur teilweise. Der Auslöser ist der Geruch. Abstand kann ihn etwas mindern, aber Jo muss die Tiere noch sehen und zählen können. Wenn Jo nur weitergeht, fehlt die Schlammfläche in der Zählung.\n\n*Gedanke 2 („Ich zähle die trockene Fläche doppelt“):* Das ist falsch. Die Zahl der Flächen stimmt dann zwar, aber die Daten nicht. Schlamm und trockene Stelle haben andere Bedingungen und vermutlich andere Tiere. Die Schlammfläche fehlt, und die trockene Fläche zählt doppelt. Das verfälscht das Ergebnis.\n\n*Mein Vorschlag:* Jo zählt die Schlammflächen selbst und mindert den Geruch, zum Beispiel mit einem Tuch oder einer Maske vor der Nase, mit Handschuhen und kurzen Pausen an der frischen Luft. Wenn das nicht reicht, zählt eine Partnerin oder ein Partner diese Flächen. Dann tauschen sie die Aufgaben, und im Protokoll steht, wer welche Fläche gezählt hat. Jede Fläche wird genau einmal gezählt, und die Schlammflächen bleiben im Ergebnis. Der Auslöser wird gemindert oder entfällt, ohne dass Daten erfunden werden.\n\n**C · Strömung in der Schüssel**\n\n*Durchführung:* Ich habe das zu Hause in der Küche gemacht. Dabei habe ich eine runde Schüssel mit etwa 24 cm Durchmesser halb voll mit kaltem Leitungswasser verwendet. Start und Ziel waren mit Klebeband gegenüber markiert, dazu kamen ein Flaschendeckel, ein Löffel und die Handy-Stoppuhr.\n\n*Rohprotokoll:*\n\n| Durchgang | Bedingung | Gemessene Zeit | Bemerkung |\n| --- | --- | --- | --- |\n| 1 | ohne Rühren | Ziel nicht erreicht (Abbruch nach 15 s) | Deckel blieb nahe am Start, trieb nur wenig |\n| 2 | ohne Rühren | Ziel nicht erreicht (Abbruch nach 15 s) | wie bei 1 |\n| 3 | mit Rühren | 4,6 s | gültig |\n| 4 | mit Rühren | 5,4 s | gültig |\n\n*Was schiefging:* Beim ersten Versuch mit Rühren habe ich nicht lange genug gewartet. Der Deckel wurde auf unruhiges Wasser gesetzt und stieß an den Rand. Ich habe den Versuch als ungültig verworfen und nach einer Wartezeit wiederholt. Er steht nicht in der Tabelle. Außerdem kann ich nicht garantieren, dass ich beide Male gleich stark und gleich oft gerührt habe. Der Unterschied von 0,8 s könnte daran liegen, aber auch an meiner Reaktionszeit.\n\n*Vergleich:* Ohne Rühren erreichte der Deckel in 15 s das Ziel nicht. Mit Rühren brauchte er im Mittel (4,6 s + 5,4 s) : 2 = 5,0 s. Die Bogenstrecke habe ich auf etwa 30 cm geschätzt. Dann ist die Geschwindigkeit etwa 30 cm : 5 s = 6 cm/s. Das ist nur eine grobe Schätzung. Ohne Rühren war der Deckel in mehr als 15 s kaum vom Fleck gekommen. In bewegtem Wasser wurde er in rund 5 s fast eine halbe Runde getragen.\n\n*Bedeutung für Wasserlinsen:* In ruhigem Wasser bleiben frei schwimmende Wasserlinsen ungefähr dort, wo sie sind, und können sich ansammeln. In strömendem Wasser werden sie, wie mein Deckel, in kurzer Zeit weit mitgenommen. Sie haben mit ihren frei hängenden Wurzeln keinen Halt und treiben ab. Deshalb findet man sie eher in ruhigen Buchten als in der schnellen Bachmitte.\n\n*Grenze des Modells:* Die Schüssel hat eine Wand, und die Strömung ist eine Kreisbewegung, die nach dem Rühren schnell nachlässt. Ein Bach hat dagegen Gefälle, Steine, Wirbel und eine dauernde Strömung in eine Richtung. Der Deckel ist außerdem größer und schwerer als eine Wasserlinse und hat keine Wurzeln. Dazu kommt, dass ich nur je zwei Durchgänge gemacht habe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Die Prüfung „Die Aufnahme vom Steg“ ist bestanden und gespeichert.** Zum Bestehen waren 17 Punkte nötig.\n\n**A · Vom Steg aus (12 von 12)**\n- **Gewässertyp (4/4):** Du hast ein Fließgewässer erkannt und den Hauptstrom von der Bucht mit Kreisströmung unterschieden. Beide Bereiche hast du mit den Schaumflocken belegt. Das stimmt mit der Musterlösung überein.\n- **Baum und Vogel (4/4):** Schwarzerle und Wasseramsel sind richtig. Für beide hast du ein Merkmal genannt, das die Alternative ausschließt.\n- **Wasserlinsen (4/4):** Du hast die Bucht als Aufnahmeort erkannt und mit der Kreisströmung und den fehlenden Halt der Wurzeln begründet. Auch die Vorhersage für die Bachmitte war richtig.\n\n**B · Am Ufer (4 von 4)**\nDu hast Jos Wunsch nach Abstand anerkannt und das doppelte Zählen der trockenen Fläche als verfälschend abgelehnt. Dein Vorschlag war gut: Jo zählt selbst mit Geruchsschutz, oder eine andere Person zählt, und im Protokoll steht, wer welche Fläche gezählt hat. So geht jede Fläche genau einmal ein. Die Musterlösung gibt die Aufgabe ebenfalls an eine andere Person weiter.\n\n**C · Strömung in der Schüssel (4 von 4)**\nDu hast ein eigenes Rohprotokoll mit Bedingung, Zeit und Abbruchvermerk abgegeben und den Fehlversuch offen benannt. Du hast die Zeiten verglichen und auf frei schwimmende Wasserlinsen bezogen. Außerdem hast du Grenzen des Modells genannt, etwa die Wand, die nachlassende Kreisströmung, den größeren Deckel und die geringe Zahl an Durchgängen.\n\nBeim Gespräch über die Musterlösung musst du nichts mehr korrigieren. Sie deckt sich in allen Punkten mit deiner Abgabe.\n\nAls Nächstes folgt das Ziel „Individuum und Population unterscheiden“. Dabei geht es um die Frage, ob eine Aussage ein einzelnes Lebewesen oder eine ganze Gruppe betrifft.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+      "expectedStateVersion": 48,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 30.7
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Individuum und Population unterscheiden\n\nDu hast schon viel geschafft: 38 von 42 Zielen in diesem Abschnitt sind gemeistert. Jetzt geht es um einen Unterschied, der in der Biologie ständig vorkommt. Er heißt: Geht es um **ein einzelnes Lebewesen** oder um **alle Tiere einer Art in einem Gebiet**?\n\n**Kurzes Beispiel:** Ein Goldfisch mit hellem Fleck schwimmt in einer Stunde fünfmal zur Oberfläche. Das ist eine Aussage über ein **Individuum**. „Im Teich leben sieben Goldfische“ ist dagegen eine Aussage über die **Population**. Zu einer Population gehören alle Individuen einer Art, die zur selben Zeit im selben Gebiet leben. Jungtiere zählen dazu. Ein Frosch im selben Teich gehört nicht dazu, und ein Goldfisch aus einem weit entfernten Teich auch nicht.\n\n**Deine Aufgabe: Wer war an der Wildkamera?**\nIn einem erfundenen Beispiel macht eine Wildkamera in einer Frühlingsnacht zwölf Fotos. Auf jedem Bild ist genau ein Reh zu sehen. Die Tiere lassen sich auf den Bildern nicht voneinander unterscheiden. Für das ganze Waldgebiet schätzt ein Team den Bestand in diesem Frühjahr auf etwa 80 Rehe.\n\n1. Welche Ebene zeigt ein einzelnes Foto, und auf welche Ebene bezieht sich die Schätzung? Begründe beides.\n2. Wie viele verschiedene Rehe sind auf den Fotos mindestens und höchstens zu sehen? Begründe.\n3. Was müsste auf den Bildern erkennbar sein, damit du sicher mehr als ein Reh nachweisen könntest?\n\nSchreib mir gern deine Antwort in eigenen Worten. Wenn du an einer Stelle unsicher bist, sag Bescheid. Dann erkläre ich das genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a8af382c-0410-5aef-8908-b72b2fb8a476"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ein einzelnes Foto zeigt die Ebene des Individuums, weil auf jedem Bild genau ein Reh zu sehen ist. Die Schätzung von etwa 80 Rehen bezieht sich auf die Population, weil sie alle Rehe der Art im ganzen Waldgebiet in diesem Frühjahr meint.\n\n2. Mindestens ist es ein Reh, denn es könnte immer dasselbe Tier gewesen sein, das zwölfmal vorbeikam. Höchstens sind es zwölf verschiedene Rehe, wenn auf jedem Foto ein anderes Tier war. Mehr als zwölf geht nicht, weil jedes Foto nur ein Reh zeigt. Man kann die Tiere nicht unterscheiden, deshalb lässt sich nichts Genaueres sagen.\n\n3. Man müsste Unterschiede zwischen den Tieren erkennen, zum Beispiel unterschiedliche Fellzeichnung, Größe oder eine Markierung wie eine Ohrmarke. Noch sicherer wäre es, wenn zwei Rehe zur selben Zeit auf einem Bild zu sehen wären. Dann wären es sicher mindestens zwei Individuen.\n\nIst das so richtig?",
+   "coach": [
+    "Ja, das ist richtig. Dein Lernziel „Individuum und Population unterscheiden“ ist damit gemeistert und gespeichert.\n\n- **Ebenen:** Ein Foto zeigt ein einzelnes Reh, also ein Individuum. Die Schätzung von etwa 80 Rehen gilt für die Population, nämlich für alle Rehe einer Art in einem Gebiet und in einem Zeitraum. Du hast Art, Gebiet und Frühjahr genannt.\n- **Mindestens und höchstens:** Du hast es richtig begründet. Es kann immer dasselbe Reh gewesen sein, also mindestens eins. Es können auch zwölf verschiedene Rehe gewesen sein, also höchstens zwölf. Mehr geht nicht, weil jedes Foto nur ein Reh zeigt.\n- **Sicherer Nachweis:** Fellzeichnung, Größe oder eine Ohrmarke sind gute Unterscheidungsmerkmale. Auch zwei Rehe auf einem Bild würden sicher zeigen, dass es mindestens zwei Tiere sind.\n\nAls Nächstes steht „Beziehungen im Ökosystem“ an. Dabei geht es um Nahrungsketten und Nahrungsnetze und darum, wie Lebewesen über ihre Nahrung voneinander abhängen. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zum Thema Individuum und Population fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Mitarbeit heute. Dein Fortschritt ist gespeichert. Beim nächsten Mal machen wir mit „Beziehungen im Ökosystem“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen im Ökosystem\n\nWillkommen zurück! Du hast schon 39 von 42 Zielen in dieser Einheit geschafft. Jetzt geht es um das Nahrungsnetz des Waldes.\n\n**Worum geht es?** Eine Meise bringt eine Raupe zum Nest. Was hat das mit der Eiche nebenan zu tun? Die Raupe hat dort Blätter gefressen. Wenn du den Weg der Nahrung verfolgst, entsteht eine Nahrungskette. Jeder Pfeil zeigt dabei von der Nahrung zum Lebewesen, das sie frisst:\n\nEichenblatt → Raupe → Meise → Waldkauz\n\nDer Waldkauz frisst auch Waldmäuse, und die fressen Eicheln. Dadurch kommt eine zweite Kette dazu: Eichel → Waldmaus → Waldkauz. Beide Ketten beginnen bei der Eiche und treffen sich beim Waldkauz. Verbundene Ketten bilden ein **Nahrungsnetz**.\n\nDie Eiche stellt mit Licht selbst Zucker her. Sie ist ein **Produzent**. Raupe, Meise, Waldmaus und Waldkauz fressen andere Lebewesen. Sie sind **Konsumenten**. Pilze und Bakterien bauen tote Reste wie Laub ab. Sie sind **Zersetzer**.\n\n**Eine Frage zum Einstieg:** Was könnte mit den jungen Meisen passieren, wenn es im Frühjahr kaum Raupen gibt? Ist das für jedes Nest sicher vorhersagbar?\n\nSchreib gern deine erste Idee dazu. Wenn dir etwas unklar ist, erkläre ich es dir noch einmal mit einem Beispiel. Danach üben wir mit einer Aufgabe zu zwei Jägern auf einer Wiese."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b6b82292-471b-577e-bff9-9e7951b0a642"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+      "expectedStateVersion": 50
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, dass dann viele junge Meisen zu wenig Futter bekommen und manche vielleicht verhungern. Sicher vorhersagbar ist das nicht für jedes Nest, weil die Meisen vielleicht auch andere Insekten oder Spinnen finden können.",
+   "coach": [
+    "Genau, das passt. Wenn es kaum Raupen gibt, bekommen junge Meisen womöglich zu wenig Futter. Sie wachsen dann langsamer oder sterben, bevor sie ausfliegen. Wenn viele Meiseneltern im selben Wald zu wenig Beute finden, sinkt der Bruterfolg der ganzen Population. Du hast auch richtig gesehen, dass man das nicht für jedes Nest vorhersagen kann. Spinnen oder andere passende Beute können einen Teil der fehlenden Raupen ersetzen.\n\nJetzt kommt eine Aufgabe, die du allein löst.\n\n**Zwei Jäger über der Wiese**\n\nAuf einer Wiese fressen Erdmäuse die Blätter von Gräsern. Turmfalken und Schleiereulen erbeuten Erdmäuse.\n\n1. Stell diese Beziehungen als Nahrungsnetz dar. Schreib dafür alle Ketten mit Pfeilen auf. Die Pfeile zeigen von der Nahrung zum Fresser.\n2. Wenn beide Vogelarten im selben Gebiet zu wenig Beute finden, kann zwischen ihnen Konkurrenz entstehen. Das bedeutet, dass die eine Art der anderen etwas streitig macht. Erkläre das an einer Maus, auch wenn der Falke am Tag und die Eule nachts jagt.\n3. Eine Kamera zeigt, dass eine Schleiereule neuerdings seltener Erdmäuse zum Nest bringt. Kannst du daraus schließen, dass der Turmfalke mehr Mäuse fängt als früher? Begründe das und nenne eine weitere mögliche Erklärung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nahrungsnetz**\n\nKette 1: Gras → Erdmaus → Turmfalke\nKette 2: Gras → Erdmaus → Schleiereule\n\nBeide Ketten beginnen beim Gras und treffen sich bei der Erdmaus. Dann gehen sie auseinander. Das Gras ist der Produzent, Erdmaus, Turmfalke und Schleiereule sind Konsumenten.\n\n**2. Konkurrenz an einer Maus**\n\nWenn es nur wenige Erdmäuse gibt, hängen beide Vogelarten von derselben Beute ab. Fängt der Turmfalke tagsüber eine Maus, ist sie für die Schleiereule in der Nacht nicht mehr da. Sie müssen die Maus nicht gleichzeitig jagen. Es reicht, dass die Beute begrenzt ist und jede Art die Menge für die andere verkleinert. Das ist Konkurrenz um dieselbe Nahrung.\n\n**3. Kamerabeobachtung**\n\nNein, das kann man daraus nicht sicher schließen. Die Kamera zeigt nur, dass die eine Eule weniger Mäuse bringt. Sie zeigt nicht, wie viele Mäuse der Turmfalke fängt. Es kann sein, dass der Falke mehr fängt, aber das müsste man bei ihm selbst messen.\n\nEine weitere mögliche Erklärung: Es gibt insgesamt weniger Erdmäuse, zum Beispiel nach einem kalten Winter oder wegen einer Krankheit. Dann finden beide Vögel weniger. Oder die Eule füttert gerade keine so kleinen Jungen mehr und bringt deshalb weniger Beute zum Nest.",
+   "coach": [
+    "Sehr gut gelöst. Ich habe das Lernziel „Beziehungen im Ökosystem“ als gemeistert gespeichert.\n\n- **Nahrungsnetz:** Beide Ketten haben die richtige Pfeilrichtung (Gras → Erdmaus → Turmfalke und Gras → Erdmaus → Schleiereule). Du hast auch erkannt, dass sie sich bei der Erdmaus verbinden. Produzent und Konsumenten hast du richtig benannt.\n- **Konkurrenz:** Dein Argument stimmt. Die beiden Vögel müssen nicht gleichzeitig jagen. Die gemeinsame Beute ist begrenzt, und jede Art verkleinert damit, was für die andere übrig bleibt.\n- **Kamerabeobachtung:** Du hast keinen voreiligen Schluss gezogen. Die Kamera zeigt nichts über den Falken. Als andere Erklärungen hast du weniger Mäuse insgesamt und die Fütterungsphase der Eule genannt.\n\nAls Nächstes kommt „Biodiversität und Biotopschutz“. Dabei geht es um die Frage, warum es wichtig ist, Artenvielfalt zu erhalten und Lebensräume zu schützen.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen zum Nahrungsnetz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+      "expectedStateVersion": 50
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biodiversität und Biotopschutz\n\n**Ein Streifen, der stehen bleibt.** Am Waldrand ist die Wiese frisch gemäht. Nur an der Hecke steht noch ein Streifen mit hohem Gras und bunten Blüten. Warum lässt man ausgerechnet dort etwas stehen?\n\nSchau zuerst auf die Hummeln. Auf dem Streifen blühen im Mai die ersten Pflanzen. Im Juni sind sie verblüht, und die Blüten einer anderen Art öffnen sich. Die Hummeln finden also auch im Juni noch Nektar. Gäbe es nur Pflanzen der ersten Art, hätten sie nach dem Mai an dieser Stelle eine Lücke.\n\nWenn du Artenvielfalt vergleichst, kannst du die Arten zählen. Die Zahl allein zeigt aber keine Lücken im Nahrungsangebot. Eine Wiese mit sehr vielen Blüten kann trotzdem arm an Pflanzenarten sein. Für die Hummeln zählt, welche Arten wann blühen und ob sie deren Nektar erreichen.\n\nEinen Lebensraum, den du von seiner Umgebung abgrenzen kannst, nennt man **Biotop**. Beim **Biotopschutz** erhält man die Bedingungen, unter denen die Arten dort leben können. Der stehen gebliebene Streifen gibt Insekten Nahrung und im hohen Gras einen Rückzugsraum. Zwischen den Zweigen der Hecke finden Vögel Deckung. Ein Seil um den Streifen würde wenig helfen, wenn man trotzdem alle Blüten darauf mähen würde.\n\n**Deine Aufgabe: Was bleibt vom alten Stamm?**\n\nIn einem erfundenen Waldstück fern von Wegen stehen alte, abgestorbene Bäume. Pilze bauen ihr Holz ab, und das Holz wird dabei weicher. Ein Specht hackt seine Bruthöhle hinein. In verlassenen Spechthöhlen schlafen tagsüber Fledermäuse.\n\n1. Begründe an diesem Beispiel, welchen Vorteil es für die Fledermäuse hat, dass hier auch andere Arten leben.\n2. Wie würdest du diesen Lebensraum schützen?\n3. Prüfe den Vorschlag, alle Stämme zu zersägen und das gesamte Holz als kleine Stücke am Boden liegen zu lassen. Welchen Nutzen behält das Holz dann noch, und welche Funktion geht verloren?\n\nSchreib gern, was dir dazu einfällt. Wenn du vorher etwas erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorteil für die Fledermäuse**\n\nDie Fledermäuse brauchen die Höhle zum Schlafen, können sie aber nicht selbst bauen. Der Specht hackt sie, und das geht nur, weil Pilze das Holz vorher weich gemacht haben. Ohne Pilze und Specht gäbe es keine Höhle. Je mehr Arten hier leben, desto mehr Möglichkeiten gibt es also für andere Arten, einen Schlafplatz zu finden.\n\n**2. Schutz des Lebensraums**\n\nIch würde die alten, abgestorbenen Bäume stehen lassen und kein Holz entnehmen. Der Wald sollte hier möglichst ungestört bleiben, also keine neuen Wege und keine Forstarbeiten, vor allem nicht in der Brutzeit. Außerdem würde ich darauf achten, dass immer wieder neue alte Bäume nachkommen, damit es auch in Zukunft Höhlen gibt.\n\n**3. Vorschlag: alle Stämme zersägen und am Boden liegen lassen**\n\nNutzen, der bleibt: Das Holz wird weiter von Pilzen und Bakterien zersetzt. Dabei werden die Nährstoffe wieder frei und gelangen in den Boden. Kleine Holzstücke bieten auch Käfern und anderen Kleintieren am Boden ein Versteck und Nahrung.\n\nFunktion, die verloren geht: Der Specht kann keine Höhle mehr hacken, weil dafür ein stehender, dicker Stamm nötig ist. Dann haben die Fledermäuse keinen Schlafplatz mehr. Die Kette vom Pilz über den Specht zur Fledermaus ist unterbrochen, und die Artenvielfalt würde sinken.",
+   "coach": [
+    "Auch dieses Ziel ist gemeistert und gespeichert: „Biodiversität und Biotopschutz“.\n\n- **Vorteil für die Fledermäuse:** Du hast die Abfolge richtig beschrieben. Pilze machen das Holz weich, der Specht hackt die Höhle, und die Fledermäuse nutzen sie später als Schlafplatz. Daraus hast du sinnvoll gefolgert, dass mehr Arten mehr Möglichkeiten für andere Arten schaffen.\n- **Schutzmaßnahme:** Du würdest die alten, abgestorbenen Stämme stehen lassen und den Wald möglichst ungestört lassen. Dazu kommt, dass immer wieder neue alte Bäume nachwachsen. Das ist gut begründet.\n- **Zersägter Vorschlag:** Du hast beides unterschieden. Das Holz behält seinen Nutzen für Nährstoffe und als Versteck für Kleintiere. Verloren geht der stehende, dicke Stamm, in den der Specht seine Höhle hacken kann. Damit bricht die Kette bis zu den Fledermäusen ab.\n\nAls Nächstes kommt eine **Prüfung** mit dem Titel „Ein Wald unter der Wasseroberfläche“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bekommst alle Aufgabenteile auf einmal und arbeitest allein. Du gibst sie einmal ab, und währenddessen gibt es keine Hilfen und keine Rückmeldungen. Eine nicht bestandene Prüfung kannst du später wiederholen.\n\nMöchtest du jetzt mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Wald unter der Wasseroberfläche\n\nDas ist eine Prüfung mit insgesamt **12 Punkten**. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst auch ohne Wertung abbrechen.\n\n---\n\nIn einer Bucht vor der kalifornischen Pazifikküste wächst Riesentang, eine große Braunalge. Seine langen Wedel bilden unter Wasser einen Wald. Die Bucht und ihre Beobachtungsdaten sind erfunden.\n\n**A · Die Notizen der Tauchgruppe**\n\nRote Seeohren sind Meeresschnecken. Anfang Juli war die Schale eines markierten Roten Seeohrs 82 mm lang, Anfang Dezember 91 mm. Im selben Zeitraum sank die Zahl aller Roten Seeohren in der Bucht von 460 auf 390.\n\n1. Auf welche Ebene bezieht sich die Messung, auf welche die Zählung? Gib für jede Ebene in einem Satz an, was sich um wie viel verändert hat.\n\nSeeigel fressen am Riesentang. Rote Seeohren fressen abgerissene Stücke davon. Seeotter erbeuten hier beide Tiere. Der Sonnenblumen-Seestern frisst hier Seeigel.\n\n2. Stelle alle beschriebenen Nahrungsbeziehungen als Netz aus vollständigen Ketten dar. Du kannst die Ketten mit Pfeilen auflisten oder in Worten angeben, wer jeweils wen oder was frisst. Erkläre für ein Paar, in welche Richtung der Pfeil zeigt.\n\nFür ein vereinfachtes Modell gelten nur diese Beziehungen. Anfangs fangen beide Jägerarten jede für sie genannte Beuteart. Dann hört eine der beiden Jägerarten ganz auf zu jagen. Die andere erbeutet weiterhin von jeder ihrer Beutearten genauso viele Tiere wie zuvor. Nun werden in gleich langer Zeit weniger Seeigel, aber gleich viele Rote Seeohren erbeutet.\n\n3. Welche Jägerart hat aufgehört? Begründe, welche Beobachtung den Ausschlag gibt. Warum wäre die Zahl der erbeuteten Seeigel allein zu wenig?\n\n**B · Sand über den Felsen**\n\nDer Riesentang hält sich mit einem dichten Geflecht am Fels fest. Darin leben kleine Tiere, die Schlangensterne. Auf losem Sand findet der Tang hier keinen Halt. In der Bucht sollen die Felsen dauerhaft unter Sand verschwinden.\n\n„Wenn wir die Jäger schützen, können sie verhindern, dass zu viel Tang abgefressen wird“, sagt Mira. „Damit ist der ganze Wald geschützt.“\n\n4. Beurteile, ob Miras Vorschlag unter diesen Bedingungen die Artenvielfalt im Tangwald erhalten kann. Erkläre dabei:\n   - was verschiedene Jägerarten für den Tang leisten können,\n   - was mit dem Tang und den Schlangensternen passiert, wenn die Felsen unter Sand liegen.\n5. Nenne auch einen Grund, warum das Nahrungsnetz allein nicht verrät, ob der Tang bei freien Felsen erhalten bleibt.\n\n---\n\nSchreib deine Antworten in den Chat, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Notizen der Tauchgruppe**\n\n**1. Ebenen**\n- Die Messung am markierten Seeohr bezieht sich auf ein einzelnes Tier, also die Ebene des Individuums. Rechnung: 91 mm − 82 mm = 9 mm. Die Schale ist von Juli bis Dezember um 9 mm länger geworden, das sind etwa 11 %.\n- Die Zählung bezieht sich auf alle Roten Seeohren in der Bucht, also die Ebene der Population. Rechnung: 460 − 390 = 70. Die Population ist um 70 Tiere kleiner geworden, das sind etwa 15 %.\n- Beides widerspricht sich nicht: Ein einzelnes Tier kann wachsen, obwohl die Population schrumpft.\n\n**2. Nahrungsnetz**\n- Riesentang → Seeigel → Seeotter\n- Riesentang → Seeigel → Sonnenblumen-Seestern\n- Riesentang → Rotes Seeohr → Seeotter\n\nDie Ketten verbinden sich beim Riesentang, beim Seeigel und beim Seeotter. Der Riesentang ist der Produzent, die anderen sind Konsumenten.\n\nRichtung des Pfeils: Beim Paar Riesentang → Seeigel zeigt der Pfeil vom Tang zum Seeigel, weil der Seeigel den Tang frisst. Der Pfeil zeigt von der Nahrung zum Fresser.\n\n**3. Welche Jägerart hat aufgehört?**\n- Zwei Jägerarten kommen infrage: der Seeotter, der Seeigel und Rote Seeohren erbeutet, und der Seestern, der nur Seeigel frisst.\n- Angenommen, der Seestern hört auf. Dann werden weniger Seeigel erbeutet, weil der Seestern fehlt. Die Seeohren bleiben gleich, weil der Seestern sie nie gefressen hat. Das passt zur Beobachtung.\n- Angenommen, der Seeotter hört auf. Dann würden auch keine Seeohren mehr erbeutet, denn der Seestern frisst sie nicht. Das passt nicht zur Beobachtung.\n- Also hat der **Sonnenblumen-Seestern** aufgehört. Den Ausschlag gibt, dass gleich viele Rote Seeohren erbeutet werden.\n- Die Zahl der erbeuteten Seeigel allein reicht nicht. Sie würde sinken, egal welche der beiden Arten aufhört, denn beide fressen Seeigel. Damit kann man die Arten nicht unterscheiden.\n\n**B · Sand über den Felsen**\n\n**4. Miras Vorschlag**\n- Was verschiedene Jägerarten leisten können: Seeotter und Seestern fressen beide Seeigel und halten deren Zahl niedrig. Dann wird nicht zu viel Tang abgefressen. Gibt es mehrere Jägerarten, kann bei Ausfall einer Art die andere die Seeigel weiter begrenzen.\n- Was bei Sand über den Felsen passiert: Der Tang findet auf losem Sand keinen Halt und verschwindet. Die Schlangensterne leben im Haftgeflecht des Tangs und verlieren ihren Lebensraum und ihren Schutz. Auch die Tiere, die vom Tang abhängen, verlieren Nahrung und Unterschlupf.\n- Beurteilung: Mira hat nur zum Teil recht. Jäger zu schützen hilft gegen Überweidung, aber nicht gegen den Verlust des Untergrunds. Unter diesen Bedingungen bleibt die Artenvielfalt im Tangwald nicht erhalten. Man müsste das Biotop selbst schützen, also die Felsen frei halten.\n\n**5. Grenze des Nahrungsnetzes**\nDas Nahrungsnetz zeigt nur, wer wen frisst, aber nicht wie viele Tiere gefressen werden. Auch bei freien Felsen kann der Tang verschwinden, wenn die Jäger zu wenige Seeigel fressen und der Tang schneller abgefressen wird, als er nachwächst. Auch Wassertemperatur, Licht oder Krankheiten wirken auf den Tang, und das steht nicht im Netz.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Ich habe sie als gemeistert gespeichert.\n\n**Auswertung**\n\n- **A1, Individuum und Population (3/3):** Du hast die Messung am markierten Seeohr dem Individuum zugeordnet. Die Schale ist um 9 mm gewachsen. Die Zählung gehört zur Population, die um 70 Tiere kleiner geworden ist. Dazu hast du richtig angemerkt, dass sich beides nicht widerspricht.\n- **A2, Nahrungsnetz (3/3):** Alle drei Ketten sind vollständig, und die Pfeile zeigen von der Nahrung zum Fresser. Das Netz stimmt mit der Musterlösung überein.\n- **A3, Welche Jägerart hat aufgehört? (3/3):** Es war der Sonnenblumen-Seestern. Den Ausschlag geben die gleich gebliebenen Roten Seeohren, denn nur der Seeotter erbeutet sie. Du hast auch erklärt, dass die Seeigelzahl allein nicht reicht, weil beide Jäger Seeigel fressen.\n- **B, Miras Vorschlag (3/3):** Du hast beurteilt, dass der Schutz der Jäger nur gegen Überweidung hilft. Mehrere Jägerarten können sich gegenseitig ersetzen. Liegen die Felsen unter Sand, verliert der Tang seinen Halt und die Schlangensterne ihren Unterschlupf. Deshalb braucht es auch freie Felsen. Als Grenze des Netzes hast du genannt, dass es nicht zeigt, wie viele Tiere gefressen werden. Auch Temperatur, Licht oder Krankheiten wirken auf den Tang.\n\nDamit sind alle 42 Ziele dieser Einheit gemeistert. Im aktuellen Lernbereich ist kein Ziel mehr offen.\n\nAls Nächstes können wir einen neuen Lernbereich wählen. Möchtest du damit weitermachen, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+      "expectedStateVersion": 52,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 17.9
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Auswertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Ich würde gern einen neuen Lernbereich anfangen.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Sekundarstufe I**: der geplante Lernbereich für die Sekundarstufe I in Biologie.\n2. **Biologie**: die gemeinsame Wurzel für Biologie am Gymnasium in Deutschland. Sie umfasst die Unterstufe und die Oberstufe.\n3. **Biologie** (geplanter Lernbereich): eine zweite Ansicht des Fachs Biologie aus deiner Curriculum-Ansicht.\n\nDu hast in Klasse 8 schon viel geschafft. Die Sekundarstufe I knüpft direkt daran an. Die breiteren Biologie-Bereiche geben dem System mehr Spielraum, ein nächstes Ziel zu wählen.\n\nWelchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle den Lernbereich **Sekundarstufe I**, weil du ihn als direkten Anschluss an das empfiehlst, was ich schon geschafft habe.",
+   "coach": [
+    "Der Lernbereich Sekundarstufe I ist jetzt aktiv. In dieser Einheit sind 7 Lernkarten fällig. Du kannst sie jetzt in der Karten-Ansicht üben. Sag mir danach Bescheid, dann machen wir mit einem neuen Ziel weiter.\n\nDiese Ziele stehen zur Auswahl. Ich habe sie nach Themen sortiert:\n\n**Pflanzen**\n- Keimung und Wachstum\n- Bau von Wurzel, Spross und Blatt\n- Wild- und Nutzpflanzen kennen lernen\n- Heimische Laubbäume kennen und erkennen\n\n**Vielfalt, Verwandtschaft und Modelle**\n- Vielfalt und Artensterben\n- Familienähnlichkeiten als Indiz für Verwandtschaft deuten\n- Modelle für Wechselwirkungen nutzen und begrenzen\n\n**Tiere**\n- Nahrungsaufnahme und Verdauung\n- Artgerechte Haltung\n- Leichtbau und Feder (Vögel)\n- Stromlinienform und Kiemen (Fische)\n- Entwicklung und Vergleich (Reptilien und Vögel)\n- Körpertemperatur regulieren (wechselwarme Tiere)\n- Verbreitung und Umweltfaktoren\n- Wärmesinnesorgan (zum Beispiel bei der Klapperschlange)\n- Brutpflege und Fortpflanzung (Amphibien)\n- Wirbeltiergruppen: Merkmale merken (Lernkarten)\n\n**Mensch**\n- Veränderungen in der Pubertät\n\n**Prüfungen**\n- Die Lücke im Schmetterlingsfilm\n- Die Aufzeichnungen aus dem Aquarium\n\nWelches Ziel möchtest du als Nächstes angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-seki"
+      ],
+      "expectedStateVersion": 53
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 54
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 54,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe im Lernkarten-Fenster eine Karte geübt und bewertet. Jetzt möchte ich mit einem neuen Ziel weitermachen. Du hast keines empfohlen, deshalb wähle ich das zuerst genannte: **Keimung und Wachstum**.",
+   "coach": [
+    "Ratings changed state; reload context first.",
+    "Dein aktives Lernziel: Keimung und Wachstum\n\n**Worum es geht.** Unter der Spüle liegt eine Bohne auf einem feuchten Lappen. Eine Wurzel schaut heraus. Wie geht das ohne Erde und im Dunkeln?\n\nDie kleine Pflanze, die im Samen weiterwächst, heißt **Keimling**. So entwickelt sie sich:\n\n1. Die Bohne nimmt Wasser auf und **quillt**, sie wird also dicker.\n2. Die **Wurzel** bricht zuerst durch die Schale. Sie wird länger und kann sich verzweigen.\n3. Dann erscheint der **Spross**. Der Stängel hebt die dicken Keimblätter an. Sie stecken schon im Samen und enthalten Vorräte für den Start.\n4. Zuletzt entfalten sich die ersten grünen Blätter. Mit Licht bilden sie später Zucker.\n\n**Was die Bohne zum Keimen braucht:** Wasser, eine passende Temperatur und Sauerstoff. Sauerstoff ist ein Gas in der Luft. Der Keimling setzt damit Energie aus seinen Vorräten frei. Auch im Wasser ist Sauerstoff gelöst, kommt dort in stillem Wasser aber viel langsamer nach als in Luft.\n\n**Ein Gedankenversuch.** Du vergleichst Bohnen auf einem trockenen und auf einem feuchten Tuch, beide am selben warmen Platz. Auf dem feuchten Tuch erscheinen Wurzeln, auf dem trockenen bleiben die Bohnen unverändert. Also können Bohnen ohne Erde keimen. Bloßes Quellen wäre allerdings noch kein sicherer Beleg dafür. Auch feuchte, lockere Watte genügt, weil sie Luft an die Bohnen lässt.\n\n**Deine Aufgabe: Die Bohne am Rand**\n\nDu hast Notizen zu einer Bohne am Rand der Watte. Hier sind die Beobachtungen in gemischter Reihenfolge:\n- Die Keimblätter heben sich.\n- Die Bohne wird dicker.\n- Zwischen den Keimblättern entfalten sich grüne Blätter.\n- Eine Wurzel wächst aus der Schale.\n\n1. Beschreibe die Schritte in der richtigen Reihenfolge. Was zeigt dir zuerst sicher, dass die Bohne keimt?\n2. Welche Bedingungen fand die Bohne in der offenen Schale mit feuchter Watte im warmen Zimmer?\n3. Erkläre, weshalb die Keimblätter später schrumpfen können, während die Pflanze größer wird.\n\nSchreib gern deine Antworten. Wenn dir vorher etwas unklar ist, erkläre ich es dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+      "expectedStateVersion": 55
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+      "expectedStateVersion": 56
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 2.2
+   }
+  }
+ ]
+}

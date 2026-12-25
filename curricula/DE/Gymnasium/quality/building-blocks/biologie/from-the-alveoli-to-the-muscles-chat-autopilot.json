@@ -1,0 +1,804 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "c1f1c7ee-06f4-5fce-ad2e-11ddf0f240c6",
+ "label": "from-the-alveoli-to-the-muscles",
+ "title": "Vom Lungenbläschen zum Muskel",
+ "taskId": "4871248b-6240-5035-b228-e3fff1466d48",
+ "contentSha256": "sha256:36000bb7d85072565e8fd742a4bd7ceed730f76ef7948a7f6bd69a7a486d5df4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 114,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/autopilot/walk-autopilot-transcript-114.json",
+   "finalSha256": "sha256:a3077ac1a8bc760e07505dcecffd23ce5b9282d219f44267bf81c598a8cd44da",
+   "sha256": "sha256:ca56f459e7c059a258a3378c1691414e3dd86bb3711fadb5442db1ecdb2a2de3",
+   "bytes": 395064,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4871248b-6240-5035-b228-e3fff1466d48",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:542ff17506d420b33a778a182791090cd1d37b5094398231b284075cf96e842b",
+    "rubricRevision": "sha256:3bcae362d40390d2a29738928bdb51de41b6ab727f8f55ae037eb1d884bd3ade",
+    "fingerprint": "sha256:2c5b11a3be31c752e2ef74cfd031c1ed1bba1b7ba90451cd9736c73f5f98bd8d",
+    "passedAt": "2026-12-25T09:22:03.243809Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:542ff17506d420b33a778a182791090cd1d37b5094398231b284075cf96e842b",
+    "rubricRevision": "sha256:3bcae362d40390d2a29738928bdb51de41b6ab727f8f55ae037eb1d884bd3ade",
+    "fingerprint": "sha256:2c5b11a3be31c752e2ef74cfd031c1ed1bba1b7ba90451cd9736c73f5f98bd8d",
+    "passedAt": "2026-12-25T09:22:03.243809Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+   "toTitle": "Bau des Blutes",
+   "to": {
+    "block": "blood-components-and-blood-groups",
+    "unitId": "703ab434-a69d-51a0-bd34-449ba59f8193"
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "4871248b-6240-5035-b228-e3fff1466d48",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:19:50.768Z",
+   "endedAt": "2026-12-25T09:20:22.472Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:20:23.133Z",
+   "endedAt": "2026-12-25T09:22:09.099Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "848fcbe0-dc25-53eb-a1a8-38313b65cf6d": "Gasaustausch durch Diffusion erklären",
+  "498f082d-742c-5f21-9d09-16feeb4276a6": "Herz-Kreislauf-System als Transportsystem erläutern",
+  "668c01c7-0887-5a54-84ff-648facd8e962": "Lungen- und Herz-Kreislauf-Gesundheit begründen",
+  "4871248b-6240-5035-b228-e3fff1466d48": "Die Anzeige im Bootshaus",
+  "480146f6-4749-52e3-a5e5-d08629e0c38f": "Bau des Blutes"
+ },
+ "cost": {
+  "coachUsd": 0.5668,
+  "learnerUsd": 0.1737,
+  "totalUsd": 0.7405
+ },
+ "startedAt": "2026-12-25T09:19:50.768Z",
+ "finishedAt": "2026-12-25T09:22:09.099Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gasaustausch durch Diffusion erklären\n\nBeim Ausatmen verlässt Kohlenstoffdioxid die Lunge. Gleichzeitig nimmt das Blut dort weiter Sauerstoff auf. Wie können zwei Gase durch dieselbe dünne Wand in entgegengesetzte Richtungen wandern?\n\n**Die Grundidee in Kürze**\n- Die Luft strömt durch die Bronchien bis in die Lungenbläschen. An deren Wänden fließt Blut durch feinste Gefäße, die Kapillaren.\n- Alle Gasteilchen bewegen sich zufällig. Dadurch verteilen sie sich. Das nennt man Diffusion.\n- Die Teilchen wechseln durch die Wand in **beide** Richtungen. Ist der Partialdruck eines Gases auf einer Seite höher, wechseln von dort mehr Teilchen hinüber als zurück. Netto wandert das Gas also vom höheren zum niedrigeren Druck.\n- Ein Rechenbeispiel: 19 Teilchen wechseln ins Blut, 7 kommen zurück. Das Blut gewinnt netto 19 − 7 = 12 Teilchen.\n- Dünne Wände (kurzer Weg) und viele Bläschen (große Fläche) erhöhen bei gleichem Druckunterschied den Gewinn pro Minute.\n\n**Deine Aufgabe: „Fenster für Gase“**\n\nEin Modell trennt mit einer Haut Luft von einer Flüssigkeit. Gase können nur an kleinen „Fenstern“ durch die Haut treten. Alle Fenster sind gleich groß und aus demselben Material. Der Sauerstoffdruck ist in der Luft höher. Der Druck von Kohlenstoffdioxid ist in der Flüssigkeit höher. Bei allen drei Modellen sind die Druckunterschiede gleich.\n\n| Modell | Durchlässige Fenster | Haut an den Fenstern |\n| --- | --- | --- |\n| P | 8 | dünn |\n| Q | 8 | dick |\n| R | 15 | dünn |\n\n1. In welche Richtung wandert jedes der beiden Gase insgesamt? Erkläre das mit der Bewegung der Teilchen.\n2. Vergleiche P zuerst mit Q, dann mit R. In welchem Modell gewinnt die Flüssigkeit jeweils in derselben Zeit mehr Sauerstoff? Begründe beide Vergleiche.\n3. Was geschieht in R mit den Sauerstoffteilchen, wenn der Sauerstoffdruck auf beiden Seiten gleich wird?\n\nSchreib mir gern deine Gedanken in eigenen Worten. Wenn du bei etwas unsicher bist, sag Bescheid. Dann erkläre ich dir die Stelle genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "480146f6-4749-52e3-a5e5-d08629e0c38f"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Sauerstoff wandert insgesamt aus der Luft in die Flüssigkeit, weil sein Druck in der Luft höher ist. Kohlenstoffdioxid wandert insgesamt aus der Flüssigkeit in die Luft, weil sein Druck dort höher ist.\nDie Teilchen bewegen sich zufällig und wechseln an den Fenstern in beide Richtungen. Auf der Seite mit dem höheren Druck sind mehr Teilchen, also wechseln von dort mehr hinüber als zurück. Netto geht das Gas also vom höheren zum niedrigeren Druck. Beide Gase können gleichzeitig durch dieselben Fenster, weil jedes Gas für sich nach seinem eigenen Druckunterschied wandert.\n\n**Zu 2:**\n- **P gegen Q:** Beide haben 8 Fenster und denselben Druckunterschied. Bei P ist die Haut dünn, der Weg also kürzer. Deshalb schaffen mehr Teilchen den Weg in derselben Zeit. **P** gewinnt mehr Sauerstoff.\n- **P gegen R:** Beide haben eine dünne Haut und denselben Druckunterschied. R hat 15 statt 8 Fenster, also eine größere Fläche, durch die Teilchen wechseln können. Deshalb gewinnt **R** mehr Sauerstoff.\n\n**Zu 3:** Die Sauerstoffteilchen bewegen sich weiter zufällig und wechseln weiter durch die Fenster. Es gehen aber genauso viele von der Luft in die Flüssigkeit wie zurück. Der Netto-Gewinn ist dann 0, zum Beispiel 10 hin und 10 zurück, also 10 − 10 = 0. Es herrscht ein Gleichgewicht, aber kein Stillstand der Teilchen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine sehr gute Abgabe. Meiner Einschätzung nach hast du dieses Lernziel beherrscht, und es ist gespeichert.\n\n**Das hast du selbstständig gezeigt:**\n- **Beide Richtungen:** Du hast erklärt, dass die Teilchen in beide Richtungen wechseln. Netto wandert jedes Gas nach seinem eigenen Druckunterschied. Deshalb können O₂ und CO₂ gleichzeitig durch dieselben Fenster in entgegengesetzte Richtungen gehen.\n- **Weglänge und Fläche:** Bei P gegen Q hast du mit dem kürzeren Weg durch die dünne Haut argumentiert. Bei P gegen R hast du mit der größeren Fläche durch die 15 Fenster argumentiert.\n- **Gleicher Druck:** Du hast zwischen der Bewegung der Teilchen und dem Netto-Gewinn unterschieden. Die Teilchen wechseln weiter, aber 10 hin und 10 zurück ergeben netto 0. Das ist ein Gleichgewicht ohne Stillstand.\n\nAls Nächstes folgt im Backend das Ziel **„Herz-Kreislauf-System als Transportsystem erläutern“**. Dabei geht es darum, wie das Blut den Sauerstoff von der Lunge zu den Muskelzellen bringt und das Kohlenstoffdioxid zurück. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Gasaustausch fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Das Ziel „Gasaustausch durch Diffusion erklären“ ist gespeichert. Beim nächsten Mal geht es mit dem Herz-Kreislauf-System weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Herz-Kreislauf-System als Transportsystem erläutern\n\nKennst du das vom Fahrradfahren? Du fährst bergauf, deine Beine arbeiten kräftig, und dein Herz schlägt schneller. Die Luft strömt aber doch in die Lunge und nicht in die Beine.\n\nWas glaubst du: Wie hängen schnellerer Herzschlag, Blut und Muskelarbeit zusammen? Schreib mir einfach deine erste Idee, auch wenn sie noch unvollständig ist. Wenn dir das Thema neu ist, erkläre ich es dir gern Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "480146f6-4749-52e3-a5e5-d08629e0c38f"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Muskeln brauchen beim Fahrradfahren mehr Sauerstoff, um Energie zu bekommen. Das Blut transportiert den Sauerstoff aus der Lunge zu den Muskeln, und deshalb muss das Herz schneller schlagen, damit mehr Blut dort ankommt.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du hast den Kern schon: Die Muskeln brauchen Sauerstoff für die Energiegewinnung. Das Blut bringt ihn aus der Lunge dorthin. Ein schnelleres Herz schickt pro Minute mehr Blut durch den Körper.\n\nZwei Punkte fehlen noch, damit das Bild ganz stimmt. Das ist der Rückweg und die Rolle der beiden Herzhälften. Probier dazu diese Aufgabe, ohne Hilfe:\n\n**Vor und hinter dem Kaumuskel**\nEine Animation zeigt Blut auf dem Weg durch einen Kaumuskel. An zwei Stellen hält das Bild an. Die Tabelle nennt Beispieldaten für gleich große Blutmengen. Jeder Punkt steht für eine bestimmte Menge des jeweiligen Gases.\n\n| Stelle | Sauerstoffpunkte | Kohlenstoffdioxidpunkte |\n| --- | --- | --- |\n| X | 14 | 52 |\n| Y | 20 | 48 |\n\n1. An welcher Stelle kommt das Blut im Muskel an? Begründe mit beiden Veränderungen und der Arbeit der Muskelzellen.\n2. Verfolge das Blut von der Stelle, an der es den Muskel verlässt, über die Lunge bis zur Rückkehr in den Muskel. Wie sind beide Herzhälften und die Außenluft an diesem Weg beteiligt?\n3. Was ändert sich am Sauerstoffangebot pro Minute, wenn bei gleichem Sauerstoffgehalt nur noch halb so viel Blut durch den Muskel fließt?\n\nNimm dir Zeit und schreib deine Antworten auf. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stelle Y ist die Ankunft im Muskel, Stelle X der Abgang.**\nBei Y ist viel Sauerstoff im Blut (20) und wenig Kohlenstoffdioxid (48). Beim Durchfließen des Muskels nehmen die Muskelzellen Sauerstoff auf und verbrauchen ihn bei der Zellatmung, um Energie zu gewinnen. Dabei entsteht Kohlenstoffdioxid, das ins Blut abgegeben wird. Deshalb sinkt der Sauerstoff auf 14 und das Kohlenstoffdioxid steigt auf 52. Das ist Stelle X.\n\n**2. Weg des Blutes ab Stelle X:**\nDas sauerstoffarme Blut fließt durch Venen zurück zum Herzen und kommt in den rechten Vorhof. Von dort geht es in die rechte Herzkammer. Die rechte Herzhälfte pumpt es durch die Lungenarterie zur Lunge (Lungenkreislauf). In den Lungenbläschen gibt das Blut Kohlenstoffdioxid ab, das beim Ausatmen in die Außenluft gelangt. Es nimmt Sauerstoff aus der eingeatmeten Luft auf. Das sauerstoffreiche Blut fließt durch die Lungenvene in den linken Vorhof und in die linke Herzkammer. Die linke Herzhälfte pumpt es durch die Aorta und die Arterien in den Körper (Körperkreislauf) und so wieder zum Muskel, wo es an Stelle Y ankommt.\nDie rechte Herzhälfte versorgt also die Lunge und die linke den Körper. Die Außenluft liefert den Sauerstoff und nimmt das Kohlenstoffdioxid auf.\n\n**3. Halbe Blutmenge bei gleichem Sauerstoffgehalt:**\nRechnung: Wenn das Blut pro Minute nur halb so viel ist, ist auch die Sauerstoffmenge nur halb so groß (z. B. 1 × ½ = ½). Der Muskel bekommt dann pro Minute nur halb so viel Sauerstoff. Er kann weniger Energie gewinnen und ermüdet schneller. Das Herz müsste schneller schlagen, um das auszugleichen.",
+   "coach": [
+    "Sehr gut, das war eine saubere Lösung. Das Lernziel „Herz-Kreislauf-System als Transportsystem erläutern“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Teil 1:** Du hast Y als Ankunft erkannt und mit beiden Gasänderungen begründet. Die Muskelzellen verbrauchen Sauerstoff bei der Zellatmung, dabei entsteht Kohlenstoffdioxid.\n- **Teil 2:** Du hast den ganzen Weg richtig verfolgt. Die rechte Herzhälfte pumpt zur Lunge, dort geben die Lungenbläschen Kohlenstoffdioxid an die Außenluft ab und nehmen Sauerstoff auf. Die linke Herzhälfte pumpt das Blut zurück in den Körper.\n- **Teil 3:** Du hast richtig geschlossen, dass bei halber Blutmenge nur noch halb so viel Sauerstoff pro Minute ankommt. Dass das Herz das durch schnelleres Schlagen ausgleichen kann, passt auch zu deiner ersten Idee.\n\nAls Nächstes käme das Ziel „Lungen- und Herz-Kreislauf-Gesundheit begründen“. Dabei geht es um Vorsorge und darum, wie ärztliche Behandlungen bei Asthma und hohem Blutdruck wirken. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zum Transportsystem?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "498f082d-742c-5f21-9d09-16feeb4276a6",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lungen- und Herz-Kreislauf-Gesundheit begründen\n\nIm Park läuft eine Gruppe regelmäßig ihre Runden. Vor dem Start erklärt die Trainerin, warum bei Asthma manchmal ein Spray hilft. Könnte man mit mehr Training dasselbe erreichen?\n\nWas denkst du: Was kann man selbst tun, um Lunge und Herz-Kreislauf-System gesund zu halten? Und wofür braucht man trotzdem manchmal Medikamente? Schreib mir deine erste Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, man kann selbst viel tun: sich regelmäßig bewegen, nicht rauchen und sich gesund ernähren, damit Lunge, Herz und Blutgefäße fit bleiben. Medikamente braucht man wohl trotzdem, wenn eine Krankheit wie Asthma schon da ist, weil Training allein die verengten Atemwege nicht schnell genug weitet.",
+   "coach": [
+    "Das ist ein guter Start. Du trennst schon Vorsorge (Bewegung, Rauchverzicht, Ernährung) und Behandlung (Medikamente, wenn eine Krankheit da ist). Es fehlt noch, **wie** die Behandlung wirkt und **warum** die Vorsorge schützt. Probier dazu diese Aufgabe allein:\n\n**Was wird hier weiter?**\nFür einen erfundenen Hörbeitrag liegen zwei Sätze vor: „Bei Derya ist der Blutdruck seit Langem zu hoch. Bei Luis verkrampfen sich durch Asthma die Muskeln um die Bronchien.“ Auf beiden Zetteln zur Behandlung steht nur noch „wird weiter“.\n\n1. Ergänze für jeden Fall, was eine ärztliche Behandlung weiten kann und wie das hilft.\n2. Für den Schluss des Beitrags schlägt die Redaktion tägliche Spaziergänge und eine rauchfreie Wohnung vor. Begründe, wie diese Vorschläge Herz, Gefäße und Lunge schützen können.\n3. Warum kann die Redaktion daraus nicht schließen, dass beide Behandlungen überflüssig sind?\n\nSchreib deine Antworten auf. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Behandlung bei Derya und Luis**\n\n**Derya (Bluthochdruck):** Ärztlich verschriebene Medikamente können die Blutgefäße weiten. Dann ist der Widerstand für das Blut kleiner, und das Herz muss weniger Kraft aufwenden, um das Blut durch den Körper zu pumpen. Der Druck in den Gefäßen sinkt. So werden Herz und Gefäßwände geschont, und das Risiko für Schäden wird kleiner.\n\n**Luis (Asthma):** Das Spray enthält einen Wirkstoff, der die verkrampften Muskeln um die Bronchien entspannt. Dadurch weiten sich die Bronchien, und mehr Luft kann ein- und ausströmen. Luis bekommt wieder leichter Luft, und mehr Sauerstoff erreicht die Lungenbläschen und das Blut.\n\n**2. Spaziergänge und rauchfreie Wohnung**\n\nTägliche Spaziergänge trainieren das Herz. Ein trainierter Herzmuskel pumpt pro Schlag mehr Blut, und das Herz muss im Alltag seltener schlagen. Die Bewegung hilft auch, den Blutdruck niedriger zu halten und die Gefäße elastisch zu halten. Die Atemmuskeln werden ebenfalls trainiert, und die Lunge wird besser belüftet.\n\nEine rauchfreie Wohnung schützt, weil Tabakrauch Schadstoffe enthält, die die Atemwege reizen und die Lungenbläschen schädigen. Er kann auch die Gefäße verengen und schädigen. Ohne Rauch bleiben Atemwege und Gefäße gesünder, und die Lunge kann den Gasaustausch besser leisten.\n\n**3. Warum die Behandlungen nicht überflüssig sind**\n\nSpaziergänge und rauchfreie Luft sind Vorsorge. Sie verringern das Risiko und können helfen, aber sie heilen eine bestehende Erkrankung nicht sicher. Bei Derya ist der Blutdruck schon seit Langem zu hoch, und bei Luis verkrampfen sich die Bronchien bei einem Anfall plötzlich. Training weitet die Bronchien in dem Moment nicht schnell genug. Außerdem ist die Ursache bei Asthma und Bluthochdruck nicht nur der Lebensstil, sondern kann auch eine Veranlagung sein. Deshalb braucht es weiterhin die ärztliche Behandlung, und die Vorsorge ergänzt sie nur.",
+   "coach": [
+    "Stark gemacht. Das Lernziel „Lungen- und Herz-Kreislauf-Gesundheit begründen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Behandlung:** Bei Derya weiten Medikamente die Gefäße, der Widerstand sinkt und damit der Blutdruck. Bei Luis entspannt das Spray die verkrampften Bronchialmuskeln, die Bronchien werden weiter und mehr Luft strömt hindurch.\n- **Vorsorge:** Du hast begründet, wie Bewegung Herz, Gefäße und Atemmuskeln schützt. Du hast auch erklärt, wie eine rauchfreie Wohnung Atemwege, Lungenbläschen und Gefäße schont.\n- **Grenze der Aussage:** Du hast richtig erkannt, dass Vorsorge das Risiko senkt, eine bestehende Erkrankung aber nicht ersetzt. Das Training weitet die Bronchien bei einem Anfall nicht schnell genug.\n\nAls Nächstes steht eine Prüfung an: „Die Anzeige im Bootshaus“. Sie ist wie ein schriftlicher Test aufgebaut. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Vorher gibt es keine Hinweise. Passt es dir, damit weiterzumachen, oder möchtest du noch bei Fragen zum eben Gelernten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4871248b-6240-5035-b228-e3fff1466d48",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4871248b-6240-5035-b228-e3fff1466d48",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Anzeige im Bootshaus\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Du kannst maximal **12 Punkte** erreichen. Antworten kannst du schreiben oder sprechen.\n\n---\n\nEin erfundener Ruderverein zeigt am Bildschirm, was beim Rudern im Körper passiert. Das Modell zählt, wie viele Sauerstoffteilchen pro Zeitabschnitt die Wand zwischen Luft und Blut durchqueren. Hier sind Beispieldaten.\n\n| Einstellung | Aus der Luft ins Blut | Aus dem Blut in die Luft |\n| --- | --- | --- |\n| Start | 90 | 24 |\n| Umbau | 60 | 16 |\n\n**A · Die verdeckte Taste**\n\nDas Modell hat zwei Tasten. Eine entfernt einige Wände zwischen benachbarten Lungenbläschen. Die andere verdoppelt die Dicke der Wand zwischen Luft und Blut. Bei doppelter Wanddicke halbiert sich im Modell der Sauerstoffgewinn. Nur eine Taste wurde gedrückt. Beim Tastendruck ändert sich der Sauerstoffdruck weder in der Luft noch im ankommenden Blut.\n\n- Welche Taste war es? Begründe mit der Diffusion und berechne den Sauerstoffgewinn in beiden Einstellungen. Wie viele Teilchen hätte das Blut mit der anderen Taste dazugewonnen?\n\nFür das gezeigte Tempo verbrauchen die Körperzellen im Modell zusammen 53 Sauerstoffteilchen pro Zeitabschnitt. Die Lunge ist die einzige Sauerstoffquelle.\n\n- Kann der Kreislauf diesen Bedarf nach dem Umbau auf Dauer decken? Begründe mit den Werten.\n- Verfolge dazu den Sauerstoff von der Außenluft bis zu einer Muskelzelle im Arm. Wie gelangt das dort entstehende Kohlenstoffdioxid zurück ins Freie? Nenne jeweils die beteiligte Herzhälfte.\n\nBei zu wenig Sauerstoff im Blut kann eine Ärztin in bestimmten Fällen die Atemluft mit Sauerstoff anreichern. Der gesamte Luftdruck und der Sauerstoffdruck im ankommenden Blut bleiben im Modell bei dieser Änderung gleich.\n\n- Erkläre, wie die Behandlung die Sauerstoffaufnahme verbessern könnte. Was bliebe am Bau der Lunge unverändert?\n\n**B · Die Vereinsregel**\n\nIm alten Aufenthaltsraum wurde am offenen Fenster geraucht. Auch am anderen Ende des Raums waren noch Schadstoffe aus dem Rauch messbar. Ein Vereinsmitglied meint, regelmäßiges Rudern schütze den Kreislauf. Deshalb reiche auch beim nächsten Treffen ein offenes Fenster, wenn alle regelmäßig trainieren.\n\n- Prüfe beide Gedanken. Welche Regel für den Raum schützt Lunge und Blutgefäße besser? Begründe.\n\n---\n\nGib deine Antworten gesammelt ab, wenn du fertig bist. Wenn du nur einen Teil schaffst, kannst du auch das abgeben, was du hast. Dann wird es so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4871248b-6240-5035-b228-e3fff1466d48",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zur Prüfung „Die Anzeige im Bootshaus“**\n\n**A · Die verdeckte Taste**\n\n**Rechenweg:**\n- Start: 90 − 24 = 66 Teilchen Sauerstoffgewinn pro Zeitabschnitt.\n- Umbau: 60 − 16 = 44 Teilchen Sauerstoffgewinn pro Zeitabschnitt.\n- Verhältnis: 44 : 66 = 2/3, der Gewinn sinkt also auf zwei Drittel.\n- Mit doppelter Wanddicke wäre der Gewinn halbiert: 66 : 2 = 33. Das wären 45 Teilchen in das Blut und 12 aus dem Blut.\n- Das passt nicht zu den Umbau-Werten (60 und 16). Also war es die Taste, die einige Wände zwischen den Lungenbläschen entfernt.\n\n**Begründung mit der Diffusion:** Wie viele Teilchen diffundieren, hängt von der Austauschfläche, der Wanddicke und dem Druckunterschied ab. Der Druck bleibt gleich und die Wanddicke ändert sich bei dieser Taste nicht. Entfernte Wände zwischen den Lungenbläschen verkleinern die Austauschfläche. Dann diffundieren in beide Richtungen weniger Teilchen, und das passt zu 90 → 60 und 24 → 16.\n\n**Mit der anderen Taste** (doppelte Wanddicke) hätte das Blut 33 Teilchen dazugewonnen.\n\n**Bedarf 53:**\n- Nach dem Umbau gewinnt das Blut nur 44 Teilchen, der Bedarf ist aber 53. 44 < 53, es fehlen 9 Teilchen pro Zeitabschnitt.\n- Die Lunge ist die einzige Quelle, also kann der Kreislauf den Bedarf auf Dauer nicht decken.\n- Vor dem Umbau ging es mit 66 ≥ 53.\n\n**Weg des Sauerstoffs und des Kohlenstoffdioxids:**\n- Der Sauerstoff kommt aus der Außenluft über Nase oder Mund, Luftröhre und Bronchien in die Lungenbläschen.\n- Er diffundiert durch die dünne Wand in das Blut der Lungenkapillaren.\n- Er fließt durch die Lungenvene in den linken Vorhof und die linke Herzkammer. Die linke Herzhälfte pumpt ihn durch die Aorta und die Arterien zum Arm.\n- In den Kapillaren des Arms diffundiert er in die Muskelzelle und wird bei der Zellatmung verbraucht.\n- Dabei entsteht Kohlenstoffdioxid. Es diffundiert in das Blut und fließt durch die Venen zum Herzen, in den rechten Vorhof und die rechte Herzkammer.\n- Die rechte Herzhälfte pumpt es durch die Lungenarterie zur Lunge. Dort diffundiert es in die Lungenbläschen und wird mit der Ausatemluft ausgeatmet.\n\n**Sauerstoffanreicherung:**\n- Die Atemluft enthält dann mehr Sauerstoff, auch wenn der Gesamtdruck gleich bleibt. Der Sauerstoffdruck in den Lungenbläschen ist also höher.\n- Der Druckunterschied zum ankommenden Blut wird größer. Pro Zeit diffundieren mehr Sauerstoffteilchen ins Blut, und die Aufnahme verbessert sich.\n- Am Bau der Lunge ändert sich nichts. Die Austauschfläche und die Wanddicke bleiben gleich, und die entfernten Wände bleiben entfernt.\n\n**B · Die Vereinsregel**\n\n**Gedanke 1: Das offene Fenster reicht.** Das stimmt nicht. Die Schadstoffe waren am anderen Ende des Raums noch messbar. Sie verteilen sich also im ganzen Raum, und wer dort ist, atmet sie ein. Sie reizen die Atemwege und schädigen die Lungenbläschen. Das verkleinert die Austauschfläche. Außerdem schädigen sie die Gefäße.\n\n**Gedanke 2: Rudern schützt den Kreislauf.** Das stimmt teilweise. Training stärkt Herz und Gefäße und hilft, den Blutdruck niedrig zu halten. Es schützt aber nicht vor den Schadstoffen im Rauch. Wer im verrauchten Raum sitzt, bekommt die Schäden trotzdem. Beim Training atmet man sogar mehr Luft und damit mehr Schadstoffe ein.\n\n**Bessere Regel:** Der Raum sollte rauchfrei sein. Dann gelangen keine Schadstoffe in Lunge und Blutgefäße. Das Training kommt als Vorsorge noch dazu, kann das Rauchverbot aber nicht ersetzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast die Prüfung „Die Anzeige im Bootshaus“ mit 12 von 12 Punkten bestanden.** Sie ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 Taste | 3/3 | Du hast den Gewinn berechnet: 66 am Start und 44 nach dem Umbau. Bei doppelter Wanddicke wären es nur 33 gewesen. Daraus hast du richtig geschlossen, dass Wände zwischen den Lungenbläschen fehlen und die Austauschfläche kleiner ist. |\n| A2 Kreislauf | 3/3 | Du hast den Weg des Sauerstoffs und des Kohlenstoffdioxids vollständig verfolgt, mit der linken und der rechten Herzhälfte an den richtigen Stellen. Du hast außerdem erkannt, dass 44 den Bedarf von 53 nicht deckt und 9 Teilchen fehlen. |\n| A3 Sauerstoffbehandlung | 3/3 | Mehr Sauerstoff in der Atemluft erhöht den Sauerstoffdruck in den Bläschen. Der Unterschied zum Blut wird größer. Die Fläche bleibt dabei so klein wie vorher. |\n| B Vereinsregel | 3/3 | Du hast gezeigt, dass Schadstoffe sich im ganzen Raum verteilen und Training davor nicht schützt. Rudern nützt dem Kreislauf trotzdem. Dein Ergebnis: ein rauchfreier Raum ist die bessere Regel. |\n\nDu hast sauber gerechnet und dein Wissen aus den Zielen davor gut verbunden. Die Musterlösung deckt sich mit deinem Vorgehen.\n\nAls Nächstes steht das Ziel „Bau des Blutes“ an. Dort geht es um Blutplasma, rote und weiße Blutkörperchen und Blutplättchen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4871248b-6240-5035-b228-e3fff1466d48",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4871248b-6240-5035-b228-e3fff1466d48",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4871248b-6240-5035-b228-e3fff1466d48",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 18.7
+   }
+  }
+ ]
+}

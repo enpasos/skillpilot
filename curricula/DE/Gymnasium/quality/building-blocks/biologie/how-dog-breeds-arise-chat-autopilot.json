@@ -1,0 +1,942 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "8946223d-02d1-54a5-a008-d2ed1bcc245e",
+ "label": "how-dog-breeds-arise",
+ "title": "Wie Hunderassen entstehen",
+ "taskId": "62d05af8-fad9-5717-9d13-654632af18a1",
+ "contentSha256": "sha256:0dfb969160478f38e16bdaff364ef70cca530cb0bce6d8a46a7db9ddc419600e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 90: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 90: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. Here is the call again with the registered one.\"",
+  "turn 92: working note in English before set_skillpilot_mastery: \"Evidence is sufficient: selection of heritable traits, repetition over generations, and separating environmental from heritable traits, shown in two independent\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "from-a-bean-plant-to-new-seeds",
+   "what-a-bean-needs-to-germinate",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:972713254fc1e3da0cf389bd7beb173d0355ec52d6f920ce09330df7381cc3d4",
+   "sha256": "sha256:0d1ff4fe741b4292f91827f498a458e7b47b82c5c1afdb612c102b2642dffe8d",
+   "bytes": 391690,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 86,
+   "firstGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+   "chosenBy": "backend",
+   "startedInTurn": 85
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+     "completed": true,
+     "turn": 88,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+     "completed": true,
+     "turn": 92,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bac3e333-d044-559e-8d8e-b8eff4af2b56",
+     "completed": true,
+     "turn": 95,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 89,
+   "conversation": 15,
+   "stoppedAtGoalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 90,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "62d05af8-fad9-5717-9d13-654632af18a1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:479e911cee06cafd0e4a5fc242ad727f1ce1b23f7d9c6397dde9e673b3c38ffe",
+    "rubricRevision": "sha256:e628c7fc1ae046752006202beeb50f0883b7ce297beecbe407e686b00d3d94dc",
+    "fingerprint": "sha256:5f7b5a5642ed103932317696687e988c11e8f4a712f3899bc7a1770e19c4f150",
+    "passedAt": "2026-12-25T09:12:19.179253Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 96,
+   "taskCoverage": 1,
+   "handedInTurn": 97,
+   "evaluatedInTurn": 97,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 97,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 97,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:479e911cee06cafd0e4a5fc242ad727f1ce1b23f7d9c6397dde9e673b3c38ffe",
+    "rubricRevision": "sha256:e628c7fc1ae046752006202beeb50f0883b7ce297beecbe407e686b00d3d94dc",
+    "fingerprint": "sha256:5f7b5a5642ed103932317696687e988c11e8f4a712f3899bc7a1770e19c4f150",
+    "passedAt": "2026-12-25T09:12:19.179253Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+   "toTitle": "Ethogramm erstellen",
+   "to": {
+    "block": "what-a-dog-needs-every-day",
+    "unitId": "bffec295-19af-55a6-886c-052cea5334d7"
+   },
+   "turn": 97,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 85,
+   "goalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 88,
+   "goalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 92,
+   "goalId": "bac3e333-d044-559e-8d8e-b8eff4af2b56",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 95,
+   "goalId": "62d05af8-fad9-5717-9d13-654632af18a1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 97,
+   "goalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 90,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. Here is the call again with the registered one."
+  },
+  {
+   "turn": 92,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "Evidence is sufficient: selection of heritable traits, repetition over generations, and separating environmental from heritable traits, shown in two independent"
+  }
+ ],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:10:18.898Z",
+   "endedAt": "2026-12-25T09:10:52.443Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:10:53.082Z",
+   "endedAt": "2026-12-25T09:12:24.430Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "359e6313-cd86-54d1-bee5-8e680101dc32": "Innerartliche Variation über Generationen erklären",
+  "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3": "Züchtung durch Auswahl geeigneter Varianten erläutern",
+  "bac3e333-d044-559e-8d8e-b8eff4af2b56": "Evolution und Domestikation",
+  "62d05af8-fad9-5717-9d13-654632af18a1": "Die fehlende Seite im Hofbuch",
+  "9263ee6c-bf62-531c-bb09-78a4a51b8ed7": "Ethogramm erstellen",
+  "207b7b4e-701b-54f6-90ab-d7283206aae8": "Durcheinander beim Schlüpfen"
+ },
+ "cost": {
+  "coachUsd": 0.6441,
+  "learnerUsd": 0.1633,
+  "totalUsd": 0.8074
+ },
+ "startedAt": "2026-12-25T09:10:18.898Z",
+ "finishedAt": "2026-12-25T09:12:24.430Z",
+ "transcript": [
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Spur im Fotoalbum**\n\nDas Küken hat dunkle Federn und einen hellen Brustfleck. Lotte hat genau das: dunkle Federn und einen hellen Brustfleck. Maja hat nur dunkle Federn, aber keinen Fleck. Der Fleck passt also nur zu Lotte. Meine Vermutung ist deshalb Lotte, weil das Küken die Anlage für den Fleck wahrscheinlich von ihr geerbt hat. Sicher ist das aber nicht.\n\nDas Foto vom Küken im trockenen Brutkasten: Das Küken saß neben seiner Eierschale und war noch nie im Wasser. Das entscheidende Bilddetail ist, dass die Haut schon zwischen den ausgebreiteten Zehen zu sehen ist. Die Schwimmhäute entstehen also nicht erst durch das Paddeln, sondern sind schon beim Schlüpfen da.\n\nDie gemeinsamen wilden Vorfahren von Hausenten und Stockenten hatten vermutlich auch schon Füße mit Schwimmhäuten. Diese Vorfahren gaben die Anlagen für den Fußbau an ihre Jungen weiter, und die gaben sie an ihre Jungen weiter. So blieb der Bau über viele Generationen erhalten, bis zu den heutigen Küken beider Gruppen. Die Haut liegt dabei zwischen den vorderen Zehen und spannt sich dort aus.\n\n**B · Ein Name für das Schild**\n\nRichtig ist, dass sich die beiden Küken wirklich ähnlich sehen. Aber das neue Küken ist mit keiner Ente auf diesem Hof nah verwandt und hat trotzdem den hellen Fleck. Also kann der Fleck auch bei Küken vorkommen, die nicht von derselben Mutter abstammen. Ähnlichkeit allein beweist keine Verwandtschaft. Deshalb kann ich die Mutter nicht sicher aufs Schild schreiben. Ich kann nur sagen, dass Lotte wahrscheinlicher ist als Maja.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Damit hast du die Prüfung „Durcheinander beim Schlüpfen“ bestanden, und ich habe sie gespeichert. Aus meiner Sicht ist das Lernziel damit gemeistert.\n\n**Bewertung der Teile**\n- **A · Brustfleck (3/3):** Du hast Lotte vermutet, weil sie wie das Küken dunkle Federn und einen hellen Brustfleck hat. Majas einheitlich dunkles Gefieder hast du zum Vergleich genannt. Dass die Zuordnung nicht sicher ist, hast du richtig dazugesagt.\n- **A · Foto im Brutkasten (3/3):** Das entscheidende Bilddetail ist die Haut zwischen den ausgebreiteten Zehen. Das Küken war noch nie im Wasser. Die Schwimmhäute entstehen also nicht erst durch das Paddeln.\n- **A · Gemeinsame Vorfahren (3/3):** Die Vorfahren hatten vermutlich schon Schwimmhäute und gaben die Anlagen dafür über viele Generationen weiter. Auch die Lage der Haut zwischen den vorderen Zehen hast du genannt.\n- **B · Schild (3/3):** Du hast bestätigt, dass die Flecken wirklich ähnlich aussehen. Dann hast du den Schluss mit dem nicht verwandten Küken widerlegt: Ähnlichkeit allein beweist keine Verwandtschaft. Mehr als „Lotte ist wahrscheinlicher“ kannst du nicht aufs Schild schreiben.\n\nDie Musterlösung sagt dasselbe: Lotte ist die wahrscheinlichere Mutter, die Schwimmhäute sind schon vor dem Wasser da, und der Fleck reicht nicht für einen sicheren Namen.\n\nAls Nächstes käme „Innerartliche Variation über Generationen erklären“. Es geht darum, warum Nachkommen derselben Art verschieden aussehen. Passt das für dich, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+      "expectedStateVersion": 55,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Innerartliche Variation über Generationen erklären\n\nStell dir ein Beet mit jungen Bohnenpflanzen vor. Sie sind gleich alt und stammen von denselben Elternpflanzen ab. Eine reicht dir bis ans Knie, eine andere kaum bis zum Knöchel. Werden die Nachkommen von Generation zu Generation automatisch größer?\n\nDazu gibt es eine Übungsaufgabe, die „Flecken im Wurf“ heißt:\n\nEine Hündin hat auf ihrem weißen Rücken wenige braune Flecken. Der Vater des Wurfs hat dort viele. Bei den Welpen siehst du einen ganz weißen Rücken, einen mit wenigen Flecken und einen mit vielen.\n\n1. Vergleiche die Rücken der Eltern und der Jungen.\n2. Eine Besitzerin wünscht sich für den nächsten Wurf nur noch weiße Rücken. Warum kann sie aus diesem Wurf nicht schließen, dass ihr Wunsch in Erfüllung geht?\n\nSchreib einfach auf, wie du es siehst. Wenn dir der Einstieg schwerfällt, erkläre ich dir gern zuerst die Idee dahinter, zum Beispiel am Bohnenbeet."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9263ee6c-bf62-531c-bb09-78a4a51b8ed7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Mutter hat wenige Flecken, der Vater viele. Die Welpen sind nicht einfach wie die Eltern, sondern unterschiedlich: einer hat gar keine Flecken, einer wenige und einer viele. Sie liegen also teils zwischen den Eltern und teils sogar außerhalb (ganz weiß).\n\n2. Aus diesem Wurf kann sie nicht sicher schließen, dass der nächste Wurf nur weiße Rücken hat. Schon in einem Wurf mit denselben Eltern sind die Welpen verschieden, also gibt es Variation. Der nächste Wurf kann wieder ganz unterschiedlich aussehen, auch mit vielen Flecken. Ein weißer Welpe heißt nicht, dass seine Nachkommen auch weiß sind. Sie müsste erst schauen, ob die Weißrücken wirklich weiße Welpen bekommen.\n\nHabe ich das so richtig gesehen?",
+   "coach": [
+    "Ja, deine Beobachtungen stimmen. Eine Sache fehlt noch, bevor ich diese Aufgabe als gelöst werten kann.\n\n**Das hast du gut gezeigt:**\n- Du hast die Eltern richtig verglichen: Die Mutter hat wenige Flecken, der Vater viele.\n- Du hast gesehen, dass die Welpen verschieden sind. Einer hat keine Flecken, einer wenige und einer viele. Der ganz weiße Rücken liegt sogar außerhalb dessen, was die Eltern zeigen.\n- Du hast erkannt, dass die Besitzerin aus einem Wurf nichts Sicheres über den nächsten schließen kann, weil es Variation gibt.\n\n**Das fehlt noch:** Du sagst, dass die Welpen verschieden sind. Du erklärst aber nicht, *warum* das so ist. Dazu fehlt die Frage, was die Welpen von ihren Eltern bekommen und warum das bei jedem Welpen anders ausfällt.\n\n**Aufgabe:** Erkläre in zwei bis drei Sätzen, wie es kommt, dass Welpen derselben Eltern so verschieden aussehen. Nimm dafür ein anderes Beispiel, zum Beispiel die Bohnenpflanzen aus dem Beet. Erkläre auch, warum der Wunsch der Gärtnerin nach besonders hohen Pflanzen nicht bestimmt, wie groß die nächste Generation wird."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Bohnenpflanzen eines Beets haben dieselben Elternpflanzen, aber jede Pflanze bekommt von den Eltern eine etwas andere Mischung an Erbanlagen. Dazu kommt, dass die Umgebung mitwirkt: Eine Pflanze steht vielleicht sonniger oder hat mehr Wasser und Nährstoffe als die Nachbarin. Deshalb sind manche Pflanzen größer und manche kleiner, auch wenn sie gleich alt sind.\n\nWenn die Gärtnerin nur die hohen Pflanzen sät, entscheidet das nicht, wie hoch die nächste Generation wird. Die Nachkommen bekommen wieder eine neue Mischung der Erbanlagen und wachsen unter anderen Bedingungen. Es gibt also wieder hohe und niedrige Pflanzen. Ein Teil der Größe kommt nur von der Umgebung und wird gar nicht vererbt. Die Nachkommen werden also nicht automatisch größer.\n\nHabe ich das so richtig erklärt?",
+   "coach": [
+    "Ja, das hast du richtig erklärt. Nach meiner Einschätzung hast du das Lernziel „Innerartliche Variation über Generationen erklären“ damit gemeistert, und es ist gespeichert.\n\n**Das hast du gezeigt:**\n- Geschwisterpflanzen oder Welpen bekommen jeweils eine andere Mischung der Erbanlagen.\n- Die Umgebung wirkt zusätzlich mit, zum Beispiel Licht, Wasser und Nährstoffe.\n- Der Wunsch der Gärtnerin bestimmt nicht, welche Anlagen die Nachkommen erben. Es gibt deshalb auch in der nächsten Generation wieder hohe und niedrige Pflanzen.\n- Ein Teil der Größe kommt nur von der Umgebung und wird nicht vererbt.\n\nDie Variation hat also keine feste Richtung. Die Nachkommen werden nicht automatisch größer.\n\nAls Nächstes steht ein Ziel an, bei dem es um gezielte Züchtung geht. Dort wählen Menschen Eltern mit gewünschten erblichen Merkmalen aus. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für das Lernen heute! Das Ziel „Innerartliche Variation über Generationen erklären“ ist gespeichert. Beim nächsten Mal machen wir mit der Züchtung weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. Here is the call again with the registered one.",
+    "Dein aktives Lernziel: Züchtung durch Auswahl geeigneter Varianten erläutern\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Einstieg:** Im Garten wachsen niedrige und hohe Sonnenblumen derselben Art. Die Gärtnerin möchte, dass unter den Nachkommen öfter hohe Pflanzen wachsen.\n\nWas würdest du an ihrer Stelle tun? Schreib einfach deine erste Idee auf. Wenn du dir unsicher bist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9263ee6c-bf62-531c-bb09-78a4a51b8ed7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+      "expectedStateVersion": "57"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+      "expectedStateVersion": 57
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die hohen Sonnenblumen auswählen und nur von denen die Samen im nächsten Jahr wieder aussäen. Die niedrigen würde ich nicht zur Fortpflanzung nehmen. Wenn ich das mehrere Jahre mache, werden vermutlich immer mehr Nachkommen hoch.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du wählst gezielt hohe Pflanzen als Eltern aus und wiederholst das über mehrere Generationen. Genau so funktioniert Züchtung.\n\nEine Sache fehlt noch: Eine Pflanze kann auch hoch sein, weil sie einfach den besten Platz hatte, also viel Licht und Wasser. Das wäre dann kein vererbbares Merkmal. Ob du das auch auf andere Fälle anwenden kannst, zeigt die nächste Aufgabe.\n\n**Aufgabe: Locken nach dem Baden**\nIn einer erfundenen Hundegruppe haben einige Hunde von Natur aus lockiges Fell. Bei anderen ist es glatt. Nach dem Baden und Trocknen sehen manche glatten Haare kurz wellig aus. Natürliche Locken können Hunde vererben.\n\n1. Welche gesunden Hunde kämen als Eltern infrage, wenn mehr Nachkommen Locken haben sollen?\n2. Wie müsste die Auswahl weitergehen?\n3. Erkläre, warum ein Foto gleich nach dem Bad für die Auswahl wenig taugt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Als Eltern kämen die gesunden Hunde infrage, die von Natur aus lockiges Fell haben. Die glatthaarigen mit kurz welligem Fell nach dem Baden würde ich nicht nehmen, weil das nur an der Nässe liegt und nicht vererbt wird.\n\n2. Ich würde die lockigen Hunde miteinander verpaaren und aus den Welpen wieder die Hunde mit Locken als Eltern auswählen, die trocken und von Natur aus lockig sind. Das wiederhole ich über mehrere Generationen. Dann haben immer mehr Nachkommen Locken.\n\n3. Ein Foto gleich nach dem Bad zeigt nur das Aussehen durch das Wasser. Nasses Fell kann bei glatten Hunden wellig aussehen, obwohl sie keine Locken geerbt haben. Man kann dann nicht erkennen, welche Hunde wirklich die vererbbare Eigenschaft haben. Besser sind Fotos oder Beobachtungen, wenn das Fell trocken ist und ohne Baden, am besten bei mehreren Gelegenheiten.",
+   "coach": [
+    "Evidence is sufficient: selection of heritable traits, repetition over generations, and separating environmental from heritable traits, shown in two independent tasks. I'm saving the goal now.",
+    "Das hast du gut gemacht. Dieses Lernziel ist nach meiner Einschätzung geschafft und gespeichert.\n\n- **Auswahl der Eltern:** Du hast gezielt Hunde mit erblichen Locken als Eltern gewählt. Das gilt auch für die hohen Sonnenblumen.\n- **Wiederholung:** Du hast die Auswahl über mehrere Generationen weitergeführt. Dadurch werden die Anlagen häufiger.\n- **Erblich oder nicht:** Du hast erkannt, dass Wellen nach dem Bad nicht vererbt werden. Du hast auch begründet, warum trockenes Fell bei mehreren Gelegenheiten die bessere Grundlage für die Auswahl ist.\n\nAls Nächstes käme das Lernziel „Evolution und Domestikation“. Dort geht es darum, wie sich erbliche Merkmale bei Haustieren wie dem Hund über viele Generationen verändern. Passt es für dich, damit weiterzumachen? Oder möchtest du zuerst noch etwas zum Thema Züchtung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+      "expectedStateVersion": 57
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7f1ce33-002e-5da6-9a74-bcfb28ea06d3",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bac3e333-d044-559e-8d8e-b8eff4af2b56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bac3e333-d044-559e-8d8e-b8eff4af2b56",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Evolution und Domestikation\n\nEin Dackelwelpe trinkt Milch bei seiner Mutter. Neben ihm wirkt eine ausgewachsene Dogge riesig. Wird der Dackel auch so groß?\n\nZum Einstieg: Hunde und heutige Wölfe haben gemeinsame Vorfahren. Wie könnte aus Wölfen über viele Generationen der Haushund entstanden sein? Und warum gibt es heute so unterschiedliche Rassen wie Dackel und Dogge?\n\nSchreib einfach deine erste Idee auf. Wenn dir etwas unklar ist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bac3e333-d044-559e-8d8e-b8eff4af2b56",
+      "expectedStateVersion": 58
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bac3e333-d044-559e-8d8e-b8eff4af2b56",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, dass Menschen vor langer Zeit Wölfe, die zahmer und weniger scheu waren, in der Nähe behalten haben, zum Beispiel an Lagerfeuern. Nur diese haben sich dann weiter fortgepflanzt, und über viele Generationen wurden die Nachkommen immer zahmer. Später haben Menschen gezielt Hunde mit bestimmten Eigenschaften verpaart, zum Beispiel kleine für die Jagd im Bau (Dackel) und große, kräftige als Wächter (Dogge). Der Dackel wird wohl nicht so groß wie die Dogge, weil die Körpergröße vererbt wird.",
+   "coach": [
+    "Das ist schon eine sehr gute Erklärung. Du hast beschrieben, wie weniger scheue Wölfe sich häufiger fortpflanzten. Du hast auch erklärt, wie Menschen später gezielt Eltern für Dackel und Dogge ausgewählt haben. Außerdem hast du die Größe richtig als erblich begründet.\n\nZwei Dinge sind noch offen. Dafür kommt eine zweite Aufgabe.\n\n**Aufgabe: Geschichten aus dem Kaninchenstall**\nIn einem erfundenen Stall trinkt ein junges Hauskaninchen zuerst Milch. Später knabbert es Heu und gewöhnt sich an die Stimme der Pflegerin. Hauskaninchen stammen von Wildkaninchen ab. Manche Wildkaninchen waren weniger scheu als andere.\n\n1. Was hat sich im Leben dieses Jungtiers verändert?\n2. Wie könnte aus Wildkaninchen über lange Zeit eine Gruppe von Hauskaninchen entstanden sein, die Menschen eher an sich heranlässt?\n3. Erbt das nächste Junge die Erinnerung an die Stimme? Begründe.\n\nBeantworte außerdem noch eine Frage: Was passiert mit erblichen Merkmalen, die Menschen bei der Auswahl der Eltern nie bevorzugen? Und wird ein einzelner zahmer Wolf dadurch zum Hund?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bac3e333-d044-559e-8d8e-b8eff4af2b56",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das Jungtier hat gelernt und sich an etwas gewöhnt: Es hat von Milch auf Heu umgestellt (es wächst und entwickelt sich), und es kennt jetzt die Stimme der Pflegerin. Das sind Veränderungen in seinem eigenen Leben, nicht in seinen Erbanlagen.\n\n2. Unter den Wildkaninchen waren manche weniger scheu als andere, und diese Unterschiede waren erblich. Menschen haben die weniger scheuen Tiere gehalten und nur mit ihnen weitergezüchtet. Die ängstlichen Tiere haben sich nicht fortgepflanzt. Wenn das über viele Generationen wiederholt wird, tragen immer mehr Tiere die Anlage für Zahmheit, und es entsteht eine Gruppe von Hauskaninchen, die Menschen eher an sich heranlässt.\n\n3. Nein, die Erinnerung an die Stimme erbt das nächste Junge nicht. Sie wurde im Leben erlernt, und Erlerntes wird nicht in die Erbanlagen übernommen. Das Junge muss sich selbst an die Stimme gewöhnen. Vererbt wird nur die Anlage, ob ein Tier eher scheu oder zahm ist.\n\nZusatzfrage: Erbliche Merkmale, die Menschen bei der Auswahl nie bevorzugen, werden nicht gezielt gefördert. Sie werden in der Zucht seltener, wenn die Tiere damit nicht als Eltern genommen werden, und können ganz verschwinden. Ein einzelner zahmer Wolf wird dadurch nicht zum Hund. Er bleibt ein Wolf, der nur an Menschen gewöhnt ist. Erst wenn über viele Generationen immer wieder zahme Tiere als Eltern ausgewählt werden und sich die erblichen Anlagen in der Gruppe verändern, entsteht eine Haustierform.",
+   "coach": [
+    "Alle Aspekte sind gezeigt. Ich speichere das Lernziel.",
+    "Auch dieses Lernziel ist nach meiner Einschätzung geschafft und gespeichert.\n\n- **Veränderung im eigenen Leben:** Du hast klar getrennt. Milch, Heu und die Stimme der Pflegerin sind Veränderungen im Leben des Tiers. Sie sind keine Veränderungen der Erbanlagen.\n- **Domestikation:** Du hast erklärt, wie die Auswahl weniger scheuer Eltern über viele Generationen eine Hauskaninchen-Gruppe entstehen lässt.\n- **Nicht vererbt:** Du hast begründet, dass Erlerntes nicht vererbt wird. Ein einzelner zahmer Wolf wird dadurch auch noch kein Hund.\n- **Seltener werdende Merkmale:** Du hast erkannt, dass erbliche Merkmale seltener werden, wenn Tiere mit ihnen nicht als Eltern ausgewählt werden.\n\nAls Nächstes steht eine Prüfung an: „Die fehlende Seite im Hofbuch“. Sie funktioniert wie eine schriftliche Klassenarbeit. Du bekommst alle Teilaufgaben auf einmal, bearbeitest sie allein und gibst einmal ab. Bis dahin gibt es keine Hinweise oder Zwischenkontrollen.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du zuerst noch etwas zur Domestikation fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bac3e333-d044-559e-8d8e-b8eff4af2b56",
+      "expectedStateVersion": 58
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bac3e333-d044-559e-8d8e-b8eff4af2b56",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62d05af8-fad9-5717-9d13-654632af18a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62d05af8-fad9-5717-9d13-654632af18a1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Prüfung: Die fehlende Seite im Hofbuch** (maximal 12 Punkte)\n\nDu bearbeitest alles allein und gibst einmal ab. Vor der Abgabe gibt es keine Hinweise und keine Zwischenkontrolle. Du kannst schriftlich oder gesprochen antworten.\n\nIn einem alten Hofbuch fehlt die Seite mit dem Zuchtplan. Die Schafe auf dem Hof gehören alle zur selben Art. Wie fein ihre Wollhaare sind, ist zum Teil erblich. Hier stehen Beispieldaten für gleich alte Schafe aus zwei Generationen. Dazwischen liegen viele weitere Generationen.\n\n| Gruppe | feine Wolle | gröbere Wolle |\n| --- | --- | --- |\n| früher | 5 | 7 |\n| später | 11 | 1 |\n\n**A · Was stand im Hofbuch?**\nBeschreibe mit Zahlen, wie sich die Schafe innerhalb jeder Gruppe unterscheiden. Sag auch, welche Wolle später häufiger vorkommt. Wie können auch in der späteren Gruppe Unterschiede auftreten, die niemand geplant hat?\n\nDie Menschen haben die Eltern immer wieder nach demselben Merkmal ausgewählt. Welcher Zuchtplan könnte die Veränderung erklären? Schreibe auf, welche Tiere jeweils Eltern wurden und weshalb sich die Verteilung dadurch ändern konnte. Nenne auch einen Grund, warum die Tabelle allein den Plan nicht beweist.\n\nAm Rand steht noch: Die wilden Vorfahren der Schafe warfen ihr Winterfell jedes Jahr von selbst ab. Viele Hausschafe tun das nicht und müssen geschoren werden. Ob ein Schaf seine Wolle abwirft, hängt zum Teil von seinen erblichen Anlagen ab. Erkläre, wie das Abwerfen der Wolle in den Herden der Menschen über viele Generationen seltener werden konnte. Vererbt sich das Scheren? Begründe.\n\n**B · Besuch beim Wildschaf**\nHausschafe stammen von Wildschafen ab. Im Wildpark kommt eine ganze Herde Wildschafe zur Fütterung an den Zaun. Auch junge Wildschafe kommen mit der Zeit dazu. Anfangs halten sie Abstand. Ein Kind sagt: „Die Schafe lernen, an den Zaun zu kommen. Wenn das sogar die Jungen machen, sind das jetzt Hausschafe.“ Was ist an dem Gedanken plausibel? Erkläre, was bei der Entstehung der Hausschafe anders ablief.\n\nGib deine Antworten gesammelt ab, sobald du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62d05af8-fad9-5717-9d13-654632af18a1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Unterschiede innerhalb der Gruppen:**\n- Früher: 12 Schafe, davon 5 mit feiner Wolle (5 von 12, also etwa 42 %) und 7 mit gröberer Wolle (7 von 12, etwa 58 %). Gröbere Wolle war etwas häufiger.\n- Später: 12 Schafe, davon 11 mit feiner Wolle (etwa 92 %) und 1 mit gröberer Wolle (etwa 8 %).\n- Später kommt also die feine Wolle häufiger vor. Sie ist von 5 auf 11 von 12 gestiegen.\n\n**Unterschiede, die niemand geplant hat:**\nDie Wollfeinheit ist nur zum Teil erblich. Auch Umwelt wie Futter, Gesundheit oder Weideplatz beeinflusst sie. Außerdem können durch die Neukombination der Erbanlagen bei der Fortpflanzung immer wieder Nachkommen mit anderen Anlagen entstehen, auch wenn beide Eltern feine Wolle hatten. Deshalb bleibt ab und zu ein Schaf mit gröberer Wolle übrig, obwohl es niemand geplant hat.\n\n**Zuchtplan:**\nDie Menschen haben immer wieder nur Schafe mit besonders feiner Wolle als Eltern genommen. Schafe mit gröberer Wolle wurden nicht zur Zucht verwendet, also bekamen sie keine Nachkommen, oder deutlich weniger. Von den Eltern mit feiner Wolle erben die Lämmer die Anlagen für feine Wolle, daher gibt es in der nächsten Generation mehr feine Tiere. Das wird über viele Generationen wiederholt. Dadurch werden die Anlagen für feine Wolle in der Herde immer häufiger und die für gröbere Wolle seltener. So ändert sich die Verteilung von 5 : 7 zu 11 : 1.\n\n**Warum die Tabelle den Plan nicht beweist:**\nDie Tabelle zeigt nur zwei Zeitpunkte mit je 12 Tieren. Das sind wenige Tiere, und was dazwischen passiert ist, sieht man nicht. Die Veränderung könnte auch durch etwas anderes entstanden sein, zum Beispiel besseres Futter, anderes Klima oder Zufall. Ob Menschen wirklich ausgewählt haben, steht nicht in der Tabelle.\n\n**Abwerfen der Wolle:**\nDie Wildvorfahren warfen ihr Winterfell von selbst ab. Weil das zum Teil erblich ist, gab es in den Herden Schafe, die es stärker taten, und solche, die es weniger taten. Menschen wollten viel Wolle, die am Tier bleibt, und haben deshalb vor allem Schafe als Eltern genommen, die ihre Wolle nicht abwarfen. Schafe, die abwarfen, wurden seltener zur Zucht verwendet und hatten dadurch weniger Nachkommen. Über viele Generationen wurde die Anlage zum Abwerfen in der Herde seltener, und die Anlage für Wolle, die bleibt, häufiger. Deshalb müssen viele Hausschafe heute geschoren werden.\n\n**Vererbt sich das Scheren?**\nNein. Das Scheren macht der Mensch, es ist eine Einwirkung von außen und keine Erbanlage. Es verändert die Erbanlagen der Schafe nicht, deshalb wird es nicht vererbt. Lämmer werden nicht mit kürzerer Wolle geboren, nur weil die Eltern geschoren wurden.\n\n**Teil B**\n\n**Was am Gedanken plausibel ist:**\nDie jungen Wildschafe verlieren mit der Zeit ihre Scheu und gewöhnen sich an Menschen und Futter. Das ist wirklich ein Lernen und eine Gewöhnung. Es zeigt auch, dass Tiere, die weniger scheu sind, leichter in der Nähe von Menschen leben können. Das war bei der Entstehung der Hausschafe wahrscheinlich ein wichtiger Anfang.\n\n**Was bei den Hausschafen anders ablief:**\nDas Kind verwechselt Gewöhnung mit Veränderung der Erbanlagen. Die Wildschafe im Park haben sich im eigenen Leben gewöhnt. Das wird nicht an die Lämmer vererbt, und die Lämmer müssen sich selbst wieder gewöhnen. Sie sind deshalb noch keine Hausschafe, sondern gewöhnte Wildschafe. Bei den Hausschafen haben Menschen über viele Generationen gezielt Eltern ausgewählt, die weniger scheu waren und die gewünschten Eigenschaften hatten, und nur mit ihnen weitergezüchtet. Dadurch änderten sich die erblichen Anlagen in der ganzen Gruppe. Erst diese Veränderung über viele Generationen macht aus Wildschafen eine Haustierform. Eine einzelne Herde, die sich an den Zaun gewöhnt, reicht dafür nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist dieses Lernziel geschafft und gespeichert.\n\n**A1 (3/3):** Du hast die Zahlen beider Gruppen korrekt angegeben: früher 5 zu 7, später 11 zu 1. Du hast gesagt, dass feine Wolle später häufiger ist. Ungeplante Unterschiede hast du mit Umwelteinflüssen und der Neukombination der Erbanlagen erklärt.\n\n**A2 (3/3):** Du hast einen schlüssigen Zuchtplan beschrieben. Eltern mit feiner Wolle wurden über viele Generationen bevorzugt und gaben ihre Anlagen weiter. Als Grenze der Tabelle hast du genannt, dass nur zwei Zeitpunkte mit wenigen Tieren vorliegen. Außerdem fehlt die Angabe, welche Tiere Eltern wurden. Das passt zur Musterlösung.\n\n**A3 (3/3):** Du hast erklärt, dass Schafe, die ihre Wolle behielten, bevorzugt Eltern wurden. Dadurch wurde das Abwerfen seltener. Du hast auch begründet, dass sich das Scheren nicht vererbt, weil es die Erbanlagen nicht verändert.\n\n**B (3/3):** Du hast erkannt, dass die Gewöhnung an den Zaun Lernen im eigenen Leben ist. Sie macht aus Wildschafen keine Hausschafe. Du hast die Entstehung der Hausschafe als Veränderung erblicher Anlagen über viele Generationen bei Menschen beschrieben.\n\nDie Musterlösung ist nur eine Referenz, und dein Lösungsweg war gleichwertig. Bei A1 hast du die Unterschiede sogar noch genauer mit Prozentwerten dargestellt.\n\nAls Nächstes käme das Lernziel „Ethogramm erstellen“. Dabei beobachtest du ein Tier, hältst sein Verhalten in einer Tabelle fest und deutest es vorsichtig. Passt es für dich, damit weiterzumachen? Oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "62d05af8-fad9-5717-9d13-654632af18a1"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "62d05af8-fad9-5717-9d13-654632af18a1",
+      "expectedStateVersion": 59,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "62d05af8-fad9-5717-9d13-654632af18a1",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 13
+   }
+  }
+ ]
+}

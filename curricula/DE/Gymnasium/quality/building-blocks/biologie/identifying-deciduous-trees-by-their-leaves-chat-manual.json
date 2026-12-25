@@ -1,0 +1,1330 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "8b17234f-21b9-5617-860c-a9999ee19ef1",
+ "label": "identifying-deciduous-trees-by-their-leaves",
+ "title": "Laubbäume an Blättern erkennen",
+ "taskId": "ed23afd3-9f09-5501-b464-75e8fe5dbb7e",
+ "contentSha256": "sha256:d7e5ac89857793710f6b0c07bf2cf75c3f0d7e942eb91099b39915bbf1c98d3c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 35: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 44: working note in English before set_skillpilot_mastery: \"All criteria met. Save mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "what-a-bean-needs-to-germinate",
+   "from-a-bean-plant-to-new-seeds",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [
+   "Heimische Laubbäume: Namen und Merkmale merken"
+  ],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:0bf30dbd693ec90b21c5a98476d9ddcbb2b4d4e110d8b4d16c6bf46d71b05eb9",
+   "sha256": "sha256:01a3e636600ca92a96251da708adba8a5ea80ddf3e795f5168ee509d995f434f",
+   "bytes": 436280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 35,
+   "firstGoalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 34
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+     "completed": true,
+     "turn": 36,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0380f992-723a-513d-8c3f-8ca7f8e0394f",
+     "completed": true,
+     "turn": 38,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+     "completed": true,
+     "turn": 42,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "87ce1746-9904-56ad-9705-ffabbd918c5b",
+     "completed": true,
+     "turn": 44,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 40,
+   "conversation": 7,
+   "stoppedAtGoalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 41,
+   "newLearningSession": true,
+   "resumedAtGoalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ed23afd3-9f09-5501-b464-75e8fe5dbb7e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d9d291bc9ad56c44bdfe37c956860feea28388642e3ddb51fe174c787ae8a50a",
+    "rubricRevision": "sha256:9046cf24f62885ddd6aa2c39fda6944729c533779477cfb4ce948075be30b02b",
+    "fingerprint": "sha256:42b43ca4b698e3dc7bf0d3488bd32f18fd4a58fcc68d5f5ddb240e03c820f899",
+    "passedAt": "2026-12-25T09:02:41.235956Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 46,
+   "taskCoverage": 0.965,
+   "handedInTurn": 47,
+   "evaluatedInTurn": 47,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 47,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 47,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d9d291bc9ad56c44bdfe37c956860feea28388642e3ddb51fe174c787ae8a50a",
+    "rubricRevision": "sha256:9046cf24f62885ddd6aa2c39fda6944729c533779477cfb4ce948075be30b02b",
+    "fingerprint": "sha256:42b43ca4b698e3dc7bf0d3488bd32f18fd4a58fcc68d5f5ddb240e03c820f899",
+    "passedAt": "2026-12-25T09:02:41.235956Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+   "toTitle": "Vielfalt und Artensterben",
+   "to": {
+    "block": "vertebrate-diversity",
+    "unitId": "0a8b0fe4-1032-59c5-ab29-9aa84ee5bdc1"
+   },
+   "turn": 48,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 34,
+   "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "0380f992-723a-513d-8c3f-8ca7f8e0394f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "87ce1746-9904-56ad-9705-ffabbd918c5b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 46,
+   "goalId": "ed23afd3-9f09-5501-b464-75e8fe5dbb7e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 44,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria met. Save mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:59:28.130Z",
+   "endedAt": "2026-12-25T09:00:48.211Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:00:48.875Z",
+   "endedAt": "2026-12-25T09:03:04.617Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0f1549f6-8341-53b0-8161-5eaeb2b37809": "Beobachtungen dokumentieren und auswerten",
+  "0380f992-723a-513d-8c3f-8ca7f8e0394f": "Lebewesen mit Bestimmungshilfen bestimmen",
+  "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd": "Wild- und Nutzpflanzen kennen lernen",
+  "87ce1746-9904-56ad-9705-ffabbd918c5b": "Heimische Laubbäume kennen und erkennen",
+  "ed23afd3-9f09-5501-b464-75e8fe5dbb7e": "Das Heft für den Waldweg",
+  "5f39afac-897c-5ed3-95b5-89ccf66b2532": "Vielfalt und Artensterben",
+  "1a7d8063-5b3b-55fd-b8ea-8701d876888e": "Heimische Laubbäume: Namen und Merkmale merken"
+ },
+ "cost": {
+  "coachUsd": 1.1349,
+  "learnerUsd": 0.2721,
+  "totalUsd": 1.407
+ },
+ "startedAt": "2026-12-25T08:59:28.130Z",
+ "finishedAt": "2026-12-25T09:03:04.617Z",
+ "transcript": [
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beobachtungen dokumentieren und auswerten\n\nHier geht es darum, genau hinzuschauen und das **Gesehene** vom **Vermuteten** zu trennen. An einem Strauch hat ein Blatt Löcher, das nächste sieht ganz heil aus. Hat da eine Raupe gefressen? Das weißt du noch nicht. Die Löcher könnten auch von einem Käfer stammen.\n\nAls Beispiel steht hier ein Rohprotokoll vom Wiesenrand im Sommer:\n\n| Blatt | Rand | Löcher |\n| --- | --- | --- |\n| links | kleine Zähne | keine |\n| rechts | kleine Zähne | mehrere |\n\nDie Ränder gleichen sich. Bei den Löchern kann man zwei Gruppen bilden: ohne Löcher (links), mit Löchern (rechts). Wenn du „Raupe“ in die letzte Spalte schreibst, geht die Beobachtung verloren.\n\n**Deine Aufgabe: Was wächst am Rand des Wegs?**\n\nSchau dir etwa 4 Minuten lang von einem sicheren Weg aus verschiedene niedrige Pflanzen an. Lass sie unberührt.\n\n- Achte darauf, wie weit die Blüten sind: geschlossene Knospen, offene Blüten und verblühte Reste.\n- Wähle selbst noch ein Merkmal, zum Beispiel die Blattform.\n- Schreib dein Rohprotokoll gleich als Tabelle mit Ort, Jahreszeit und einer Zeile pro Pflanze.\n- Unterscheide „keine Blüten“ von „nicht erkennbar“.\n\nDanach beantwortest du diese Fragen:\n\n1. Zeige in Gruppen, bei welchen Pflanzen du Knospen, offene Blüten oder verblühte Reste siehst. Eine Pflanze kann in mehreren Gruppen stehen.\n2. Was haben die Pflanzen bei deinem eigenen Merkmal gemeinsam, und was ist verschieden?\n3. Kannst du entscheiden, welche Pflanze zuerst geblüht hat? Begründe.\n\nFalls du gerade keine Blüten siehst, vergleiche diese Beispieldaten von einem Wiesenweg im Sommer. Links sind Blüten offen, die Blätter schmal. Rechts siehst du nur geschlossene Knospen und schmale Blätter. Halte auch dann deine eigene Beobachtung im Rohprotokoll fest.\n\nDu kannst deine Tabelle und die Antworten hier einfügen. Wenn du vorher etwas erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0380f992-723a-513d-8c3f-8ca7f8e0394f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+      "expectedStateVersion": 35
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beobachtungen dokumentieren und auswerten\n\nDu hast schon einiges geschafft: 11 von 40 Zielen in diesem Bereich sind gemeistert. Dazu gehört auch das Ordnen von Lebewesen nach Kriterien, und darauf baut dieses Ziel auf.\n\n**Worum es geht:** Du schaust genau hin und hältst fest, was du *siehst*. Was du nur *vermutest*, kommt nicht ins Protokoll.\n\nStell dir einen Strauch vor. Ein Blatt hat Löcher, das nächste sieht ganz heil aus. Hat da eine Raupe gefressen? Das weißt du nicht, es könnte auch ein Käfer gewesen sein. Du schreibst deshalb „Löcher: mehrere“ in die Tabelle und nicht „Raupe“.\n\n**Ein Beispiel für ein Rohprotokoll:**\n\nOrt: Wiesenrand. Jahreszeit: Sommer.\n\n| Blatt | Rand | Löcher |\n| --- | --- | --- |\n| links | kleine Zähne | keine |\n| rechts | kleine Zähne | mehrere |\n\nDie Ränder gleichen sich. Bei den Löchern kannst du zwei Gruppen bilden: ohne Löcher (links) und mit Löchern (rechts).\n\n**Deine Aufgabe: Was wächst am Rand des Wegs?**\n\n1. Schau dir etwa 4 Minuten lang von einem sicheren Weg aus verschiedene niedrige Pflanzen an. Lass sie unberührt.\n2. Achte auf geschlossene Blütenknospen, offene Blüten und verblühte Reste. Wähle selbst noch ein weiteres Merkmal, zum Beispiel die Blattform.\n3. Schreib dein Rohprotokoll als Tabelle mit Ort, Jahreszeit und einer Zeile pro Pflanze. Unterscheide „keine Blüten“ von „nicht erkennbar“.\n4. Zeige in Gruppen, bei welchen Pflanzen du Knospen, offene Blüten oder verblühte Reste siehst. Eine Pflanze kann in mehreren Gruppen stehen.\n5. Was haben die Pflanzen bei deinem eigenen Merkmal gemeinsam, und was ist verschieden?\n6. Kannst du entscheiden, welche Pflanze zuerst geblüht hat? Begründe deine Antwort.\n\n*Falls du gerade keine Blüten sehen kannst:* Nimm diese Beispieldaten von einem Wiesenweg im Sommer. Links sind die Blüten offen und die Blätter schmal. Rechts siehst du nur geschlossene Knospen und schmale Blätter. Halte trotzdem auch deine eigene Beobachtung im Rohprotokoll fest.\n\nSchick mir deine Tabelle und deine Antworten, wenn du so weit bist. Ich schaue sie mir dann mit dir an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0380f992-723a-513d-8c3f-8ca7f8e0394f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+      "expectedStateVersion": "35"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+      "expectedStateVersion": 35
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rohprotokoll**\n\nOrt: Parkweg, Rand zur Wiese. Jahreszeit: Winter, etwa 4 Minuten, ich habe nichts angefasst.\n\n| Pflanze | Knospen | offene Blüten | verblühte Reste | Blattform |\n| --- | --- | --- | --- | --- |\n| A (Gänseblümchen) | 1 geschlossene | 2 offene | nicht erkennbar | rundlich bis löffelförmig |\n| B (Löwenzahn) | keine | keine | nicht erkennbar | lang, tief gezackt |\n| C (Spitzwegerich) | keine | keine | ja, braune Ährenreste | lang und schmal |\n| D (Klee) | keine | keine | nicht erkennbar | dreiteilig |\n\nBei B und D habe ich „keine“ bei Knospen und offenen Blüten geschrieben, weil ich da wirklich nichts gesehen habe. Bei den verblühten Resten steht „nicht erkennbar“, weil sie am Boden unter Laub oder vertrocknet versteckt sein könnten.\n\n**4. Gruppen**\n- Knospen: A\n- Offene Blüten: A\n- Verblühte Reste: C\n- Keine der drei Sachen erkennbar: B, D\n\nA steht in zwei Gruppen, weil sie Knospe und offene Blüten gleichzeitig hat.\n\n**5. Mein Merkmal: Blattform**\n- Gemeinsam: Alle Blätter sind ziemlich flach und wachsen nah am Boden.\n- Verschieden: A ist rundlich, B tief gezackt, C lang und schmal, D dreiteilig. Ich kann also Gruppen bilden wie „schmal“ (C), „gezackt“ (B) und „rundlich oder geteilt“ (A, D).\n\n**6. Welche Pflanze hat zuerst geblüht?**\nNein, das kann ich nicht entscheiden. C hat verblühte Reste, also war die Blüte schon vorbei. Aber ich sehe nicht, wann sie geblüht hat. A blüht gerade, vielleicht hat sie aber auch schon früher geblüht. Ich habe nur einen Zeitpunkt beobachtet. Dafür müsste ich die Pflanzen mehrmals über Wochen anschauen und aufschreiben, wann welche Knospen oder Blüten da sind.\n\nPasst das so für ein Rohprotokoll?",
+   "coach": [
+    "Ja, das passt als Rohprotokoll, und es ist richtig gut geworden. Das Ziel „Beobachtungen dokumentieren und auswerten\" ist damit gemeistert und gespeichert.\n\n**Was du richtig gemacht hast:**\n- **Sehen und Vermuten getrennt:** Du hast nur eingetragen, was du gesehen hast. Besonders gut finde ich die Unterscheidung zwischen „keine\" und „nicht erkennbar\". Die verblühten Reste konntest du unter Laub und vertrockneten Teilen nicht sicher beurteilen, und das hast du auch so geschrieben.\n- **Tabelle mit Rahmen:** Ort, Jahreszeit, Dauer und eine Zeile pro Pflanze sind vollständig.\n- **Gruppen:** Du hast A in zwei Gruppen eingeordnet, weil sie Knospe und offene Blüte gleichzeitig hat. Das ist genau richtig.\n- **Eigenes Merkmal:** Mit der Blattform hast du Gemeinsames (flach, bodennah) und Unterschiede (rundlich, gezackt, schmal, dreiteilig) sauber verglichen.\n- **Grenze der Momentaufnahme:** Du hast gemerkt, dass ein einziger Beobachtungszeitpunkt nicht zeigt, welche Pflanze zuerst geblüht hat. Außerdem hast du gesagt, wie man das klären könnte: mehrere Beobachtungen über Wochen.\n\nWie geht es weiter? Als nächstes Thema schlage ich **„Lebewesen mit Bestimmungshilfen bestimmen\"** vor. Passt das für dich, oder möchtest du noch bei diesem Ziel bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+      "expectedStateVersion": 35
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f1549f6-8341-53b0-8161-5eaeb2b37809",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0380f992-723a-513d-8c3f-8ca7f8e0394f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lebewesen mit Bestimmungshilfen bestimmen\n\nAuf einer Distel sitzt ein Schmetterling. Ist es ein Distelfalter? Auch andere Falter besuchen Disteln. Eine **Bestimmungshilfe** führt dich mit Fragen Schritt für Schritt zu einem Namen. Es gibt sie als Buch und als App.\n\n**Beispiel mit drei Faltern** (Flügel offen, Blick von oben):\n- Sind die Flügel überwiegend weiß? → **Kohlweißling**\n- Sonst: Hat jeder Flügel einen großen Augenfleck? → **Tagpfauenauge**\n- Viel Orange mit schwarzen Flecken und weiß gefleckten schwarzen Vorderflügelspitzen? → **Distelfalter**\n\nUnser Falter hat viel Orange, also fällt der Weißling weg. Große Augenflecken fehlen, und die schwarzen Spitzen sind weiß gefleckt. In dieser Auswahl ist es der Distelfalter.\n\nKlappt der Falter die Flügel zu, ist die Oberseite „nicht zu sehen\". Das heißt aber nicht, dass ein Merkmal fehlt. Dann wartest du, bis du wieder prüfen kannst.\n\n**Deine Aufgabe: Ein Vogel am Futterhaus**\n\nHier ist die Hilfe für erwachsene Vögel am Futterhaus:\n- Gelber Bauch: Schau auf den Scheitel, also den obersten Teil des Kopfes. Ist er **blau**, ist es die Blaumeise. Ist er **schwarz**, ist es die Kohlmeise.\n- Orangefarbene Brust und heller Bauch: In dieser Auswahl ist es ein **Rotkehlchen**.\n\n1. Ein Vogel mit gelbem Bauch und schwarzem Scheitel sitzt auf dem Dach. Wie heißt er? Beschreibe deinen Weg durch die Hilfe.\n2. Bei einem anderen Vogel siehst du nur den gelben Bauch, der Kopf ist verdeckt. Welche Namen bleiben möglich?\n3. Welche Frage der Hilfe müsstest du mit Ja beantworten, um auf eine Blaumeise zu kommen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0380f992-723a-513d-8c3f-8ca7f8e0394f",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0380f992-723a-513d-8c3f-8ca7f8e0394f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0380f992-723a-513d-8c3f-8ca7f8e0394f",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0380f992-723a-513d-8c3f-8ca7f8e0394f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich starte beim gelben Bauch. Dann schaue ich auf den Scheitel. Er ist schwarz, also ist es die **Kohlmeise**. Die Blaumeise fällt weg, weil ihr Scheitel blau wäre. Das Rotkehlchen fällt auch weg, weil es einen hellen Bauch hat.\n\n**2.** Wenn ich nur den gelben Bauch sehe, bleiben **Blaumeise** und **Kohlmeise** möglich. Das Rotkehlchen fällt weg, weil es keinen gelben, sondern einen hellen Bauch hat. Ich kann nicht entscheiden, welche der beiden es ist, weil der Scheitel nicht zu sehen ist. Das heißt nicht, dass er fehlt. Ich müsste warten, bis der Vogel den Kopf zeigt.\n\n**3.** Ich müsste zwei Fragen mit Ja beantworten: Hat der Vogel einen gelben Bauch? Und ist der Scheitel blau? Dann ist es die Blaumeise.",
+   "coach": [
+    "Das Ziel „Lebewesen mit Bestimmungshilfen bestimmen\" ist gemeistert und gespeichert. Alle drei Teile waren richtig:\n\n- **Kohlmeise bestimmt:** Du bist vom gelben Bauch zum schwarzen Scheitel gegangen. Die Blaumeise und das Rotkehlchen hast du mit Begründung ausgeschlossen.\n- **Verdeckter Kopf:** Du hast beide Namen genannt, Blaumeise und Kohlmeise. Du hast auch erkannt, dass ein nicht sichtbarer Scheitel nicht heißt, dass er fehlt. In so einem Fall wartest du ab.\n- **Blaumeise:** Du hast die richtige Frageabfolge gefunden, erst gelber Bauch, dann blauer Scheitel.\n\nAls nächstes schlage ich **„Wild- und Nutzpflanzen kennen lernen\"** vor. Dabei nutzt du einfache Merkmale, um häufige Pflanzen zu erkennen und zu unterscheiden. Passt das für dich, oder möchtest du noch bei diesem Ziel bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0380f992-723a-513d-8c3f-8ca7f8e0394f",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0380f992-723a-513d-8c3f-8ca7f8e0394f",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wild- und Nutzpflanzen kennen lernen\n\nAn einem Gartenzaun blüht es auf beiden Seiten weiß. Woran erkennst du, welche Pflanze zum Gemüsebeet gehört?\n\n**Beispiel: Wiesen-Margerite und Gartenbohne**\n- **Margerite:** Sie hat eine gelbe Mitte mit weißem Kranz. Was wie eine Blüte aussieht, besteht aus vielen kleinen Blüten. Sie hat sich auf der Wiese von selbst ausgesät, ist also eine **Wildpflanze**.\n- **Bohne:** Sie klettert an einer Stange hoch. Ihre Früchte sind lange grüne **Hülsen**, in denen die Samen liegen. Jemand hat sie für die Ernte gesät und nutzt sie als Nahrung, also ist sie eine **Nutzpflanze**.\n\nEntscheidend ist, *wie* die Pflanze dorthin kam und wofür sie genutzt wird. Die Lage am Zaun beweist nichts. Zwischen Bohnen kann auch von selbst eine Margerite aufgehen. Und wer eine wilde Pflanze nutzt, etwa ihre Blüten sammelt, hat sie noch nicht angebaut. Lass unbekannte Pflanzen stehen und koste nichts.\n\n**Deine Aufgabe: Zwischen den Maispflanzen**\n\nIn einem Beispielfeld wachsen Mais und Klatschmohn.\n- **Mais:** lange, breite Blätter wie Gras, trägt Kolben mit Körnern.\n- **Klatschmohn:** tief eingeschnittene Blätter, oft leuchtend rote Blüten.\n\nEin Bauer hat die Pflanzen mit Kolben für Tierfutter gesät. Dazwischen sind von selbst Pflanzen mit roten Blüten und tief eingeschnittenen Blättern aufgegangen.\n\n1. Welche Pflanze ist welche?\n2. Begründe, welche hier wild wächst und welche der Bauer als Nutzpflanze anbaut.\n3. Später sind die roten Blütenblätter abgefallen. Woran kannst du die Pflanzen noch unterscheiden?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "87ce1746-9904-56ad-9705-ffabbd918c5b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute zwei Ziele gemeistert und gespeichert: „Beobachtungen dokumentieren und auswerten\" und „Lebewesen mit Bestimmungshilfen bestimmen\". Die Aufgabe zu „Wild- und Nutzpflanzen kennen lernen\" ist noch offen. Dort machst du beim nächsten Mal weiter.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wild- und Nutzpflanzen kennen lernen\n\nStell dir einen Gartenzaun vor, an dem es auf beiden Seiten weiß blüht. Auf der einen Seite wächst eine Wiesen-Margerite, auf der anderen eine Gartenbohne. Woran erkennst du, welche Pflanze zum Gemüsebeet gehört?\n\n- **Die Margerite:** Sie hat eine gelbe Mitte mit weißem Kranz. Was wie eine einzelne Blüte aussieht, besteht aus vielen kleinen Blüten. Sie hat sich auf der Wiese von selbst ausgesät und ist eine **Wildpflanze**.\n- **Die Bohne:** Sie klettert an einer Stange hoch und trägt lange, grüne Hülsen mit Samen. Jemand hat sie für die Ernte gesät, also ist sie eine **Nutzpflanze**.\n\nDie Lage am Zaun beweist dabei nichts. Zwischen den Bohnen kann von selbst eine Margerite aufgehen. Und wer wilde Pflanzen nutzt, etwa ihre Blüten sammelt, hat sie damit nicht angebaut. Entscheidend ist, wie die Pflanze dorthin kam und wofür sie genutzt wird. Lass unbekannte Pflanzen immer stehen und koste nichts.\n\n**Deine Aufgabe: Zwischen den Maispflanzen**\n\nIn einem Feld wachsen Mais und Klatschmohn.\n- Mais hat lange, breite Blätter wie Gras und trägt Kolben mit Körnern.\n- Klatschmohn hat tief eingeschnittene Blätter und oft leuchtend rote Blüten.\n\nEin Bauer hat die Pflanzen mit Kolben für Tierfutter gesät. Dazwischen sind von selbst Pflanzen mit roten Blüten und tief eingeschnittenen Blättern aufgegangen.\n\n1. Welche Pflanze ist welche? Nenne die passenden Merkmale.\n2. Welche wächst hier wild, welche baut der Bauer als Nutzpflanze an? Begründe das.\n3. Später sind die roten Blütenblätter abgefallen. Woran kannst du die Pflanzen dann noch unterscheiden?\n\nSchreib einfach deine Gedanken auf. Wenn du unsicher bist, sag Bescheid, dann erkläre ich dir gern mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "87ce1746-9904-56ad-9705-ffabbd918c5b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Mais ist die Pflanze mit den langen, breiten Blättern wie Gras, die Kolben mit Körnern trägt. Der Klatschmohn hat die tief eingeschnittenen Blätter und die leuchtend roten Blüten.\n\n2. Der Mais ist die Nutzpflanze, weil der Bauer ihn gesät hat, um die Kolben als Tierfutter zu nutzen. Der Klatschmohn wächst wild, weil er von selbst zwischen dem Mais aufgegangen ist und niemand ihn angebaut hat. Dass er im Feld steht, ändert daran nichts.\n\n3. Ohne die roten Blüten erkenne ich sie noch an den Blättern: Mais hat lange, breite, grasartige Blätter, Mohn hat tief eingeschnittene Blätter. Außerdem trägt der Mais die Kolben mit Körnern. Beim Mohn bleibt, glaube ich, eine Kapsel mit Samen übrig, aber da bin ich nicht ganz sicher.",
+   "coach": [
+    "Das war eine sehr gute Antwort. Nach meiner Einschätzung hast du das Lernziel „Wild- und Nutzpflanzen kennen lernen“ gemeistert, und ich habe es gespeichert.\n\n- **Merkmale:** Du hast Mais (lange, grasartige Blätter, Kolben mit Körnern) und Klatschmohn (tief eingeschnittene Blätter, rote Blüten) richtig zugeordnet.\n- **Wild oder Nutzpflanze:** Du hast sauber begründet, dass der Mais angebaut wird, weil der Bauer ihn gesät hat. Der Mohn ist wild, weil er von selbst aufgegangen ist. Dass er im Feld steht, ändert daran nichts. Genau das war der Kernpunkt.\n- **Nach der Blüte:** Du hast Blätter und Kolben als Merkmale genannt. Mit der Kapsel beim Mohn lagst du richtig. Nach dem Verblühen bleibt eine Samenkapsel stehen.\n\nAls Nächstes schlage ich „Heimische Laubbäume kennen und erkennen“ vor. Dort lernst du Rotbuche, Stieleiche, Hängebirke und Bergahorn an ihren Merkmalen zu unterscheiden. Passt das für dich, oder möchtest du noch bei den Pflanzen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "350c8fab-5f95-5cf0-b8a9-dbc5f425b6fd",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "87ce1746-9904-56ad-9705-ffabbd918c5b"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 4
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Heimische Laubbäume kennen und erkennen\n\nStell dir vor, du stehst am Wegrand vor einem Baum und siehst keine Früchte. Woran erkennst du dann, ob es eine Buche oder eine Eiche ist? Am besten vergleichst du mehrere ganze Blätter am Zweig. Das sind die Merkmale der vier Bäume:\n\n- **Stieleiche:** Die Blätter sind länglich. Tiefe Einschnitte teilen den Rand in breite, runde Vorsprünge, die **Lappen**. Der Blattstiel ist sehr kurz. Die Blätter sitzen einzeln und auf verschiedener Höhe am Zweig.\n- **Rotbuche:** Die Blätter sind meist oval und haben einen leicht welligen Rand. Dazu kommen glatte graue Rinde und lange, spitze Knospen.\n- **Bergahorn:** Auch er hat Lappen. Meist sind es fünf, die wie die Finger einer Hand auseinanderlaufen, und ihre Ränder haben grobe Zähne. Die Blätter sitzen sich paarweise am Zweig gegenüber.\n- **Hängebirke:** Das Blatt erinnert an ein Dreieck oder eine Raute. Auf den großen Sägezähnen am Rand sitzen kleine. Am Stamm fällt oft weiße Rinde auf, die sich in Streifen löst.\n\nEin gezackter Rand allein reicht nicht. Sonst verwechselst du leicht die feinen Zähne der Birke mit den groben des Ahorns. Prüfe immer auch die ganze Blattform.\n\n**Deine Aufgabe: Blätter für ein Ratespiel**\n\nAuf den Spielkarten kommen Rotbuche, Stieleiche, Hängebirke und Bergahorn jeweils einmal vor:\n\n| Karte | Blatt |\n| --- | --- |\n| K | dreieckig, kleine Zähne auf großen |\n| L | oval, Rand leicht gewellt |\n| M | länglich, Lappen rund, Stiel sehr kurz |\n| N | Lappen wie Finger einer Hand, grobe Zähne |\n\n1. Welcher Baumname gehört zu welcher Karte? Begründe mit den Blättern.\n2. Auf einer Ersatzkarte steht nur „mit Lappen“. Welche Karten könnte sie ersetzen?\n3. Ergänze einen Hinweis zur Stellung der Blätter am Zweig, der genau auf N passt.\n\nSchreib deine Antwort einfach auf. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "87ce1746-9904-56ad-9705-ffabbd918c5b",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "87ce1746-9904-56ad-9705-ffabbd918c5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f39afac-897c-5ed3-95b5-89ccf66b2532"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "87ce1746-9904-56ad-9705-ffabbd918c5b",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87ce1746-9904-56ad-9705-ffabbd918c5b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. K ist die Hängebirke: Das Blatt ist dreieckig und hat kleine Zähne auf den großen Sägezähnen.\nL ist die Rotbuche: Das Blatt ist oval und der Rand ist leicht gewellt.\nM ist die Stieleiche: Das Blatt ist länglich, die Lappen sind rund und der Blattstiel ist sehr kurz.\nN ist der Bergahorn: Die Lappen laufen wie Finger einer Hand auseinander und der Rand hat grobe Zähne.\n\n2. Die Ersatzkarte \"mit Lappen\" könnte M (Stieleiche) oder N (Bergahorn) ersetzen, weil beide Bäume Lappen haben. Man müsste also noch etwas dazuschreiben, zum Beispiel ob die Lappen rund sind oder wie Finger auseinanderlaufen.\n\n3. Beim Bergahorn sitzen die Blätter paarweise am Zweig gegenüber. Der Hinweis für N wäre: \"Die Blätter sitzen sich paarweise gegenüber.\" Bei der Eiche sitzen die Blätter dagegen einzeln und auf verschiedener Höhe, so kann man die beiden gut unterscheiden.",
+   "coach": [
+    "All criteria met. Save mastery.",
+    "Super, das war komplett richtig. Nach meiner Einschätzung hast du das Lernziel „Heimische Laubbäume kennen und erkennen“ gemeistert, und ich habe es gespeichert.\n\n- **Zuordnung:** K ist die Hängebirke, L die Rotbuche, M die Stieleiche und N der Bergahorn. Du hast jede Zuordnung mit den passenden Blattmerkmalen begründet.\n- **Ersatzkarte:** „Mit Lappen“ passt auf M und N, also auf Eiche und Ahorn. Du hast erkannt, dass ein weiteres Merkmal nötig ist.\n- **Stellung am Zweig:** Beim Bergahorn sitzen die Blätter paarweise gegenüber, bei der Eiche einzeln und auf verschiedener Höhe. Damit lässt sich die Mehrdeutigkeit auflösen.\n\nFür diese Einheit sind jetzt 4 Lernkarten fällig. Ich würde sie als Nächstes anbieten. Danach käme die Prüfung „Das Heft für den Waldweg“. Sollen wir mit den Lernkarten weitermachen, oder möchtest du noch beim Thema Laubbäume bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "87ce1746-9904-56ad-9705-ffabbd918c5b",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "87ce1746-9904-56ad-9705-ffabbd918c5b",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 4 fälligen Lernkarten sind jetzt bereit. Du kannst sie in der Kartenansicht durchgehen. Ich zeige und bewerte sie hier im Chat nicht.\n\nSag mir Bescheid, wenn du fertig bist. Dann geht es weiter mit der Prüfung „Das Heft für den Waldweg“, oder du wählst etwas anderes."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+      "practiceScopeId": "biology-j5",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Heft für den Waldweg\n\nDas ist eine Prüfung, wie eine schriftliche Arbeit. Du bearbeitest alles allein und gibst es einmal ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Es gibt höchstens **20 Punkte**.\n\n**A · Eine Seite zum Mitmachen**\n\nAm Waldweg sollen Kinder sehen, wo neue Blätter wachsen. Nimm dir etwa 6 Minuten für eine Pflanze, die du vom Weg aus sehen kannst. Drinnen geht auch eine Topfpflanze. Schau nur hin und lass alles an der Pflanze.\n\n1. Schau an verschiedenen Stellen nach Knospen und Blättern. Schreib gleich eine Tabelle mit Ort und Jahreszeit, eine Zeile pro Stelle. Notiere, wo du schaust, wie weit die Blätter offen sind und was dir an einem selbst gewählten Merkmal auffällt. Wenn du keine Knospen oder Blätter siehst, halte auch das fest.\n2. Zeige anhand deiner Einträge in Gruppen, wo du etwa geschlossene Knospen, sich öffnende oder ganz offene Blätter siehst. Wie weit sind die Stellen im Vergleich? Was bleibt nach einem Besuch offen?\n   Falls du wenig erkennst, nutze zum Gruppieren und Vergleichen diese Beispieldaten vom Wegrand im Frühling: An der Spitze eines Zweigs falten sich hellgrüne Blätter auf. Weiter unten sitzen noch geschlossene braune Knospen. Das eigene Protokoll brauchst du trotzdem.\n3. Auf der Rätselseite des erfundenen Hefts findest du diese Hilfe zu den vier Baumarten aus der Lektion:\n\n| Bei tiefen Einschnitten | Ohne tiefe Einschnitte |\n| --- | --- |\n| Sehr kurzer Blattstiel: Baum 1 | Lange, spitze Knospen: Baum 3 |\n| Blätter paarweise gegenüber: Baum 2 | Weiße Rinde, die sich ablöst: Baum 4 |\n\n   - An Tor und Steg haben die Blätter tiefe Einschnitte.\n   - Am Tor entspringen die Blätter links und rechts am Zweig auf gleicher Höhe.\n   - Am Steg beginnt die Blattfläche fast direkt am Zweig.\n   - Bei Bank und Brunnen fehlen tiefe Einschnitte.\n   - An der Bank lösen sich weiße Streifen vom Stamm.\n   - Am Brunnen sind die Knospen lang und spitz und der Blattrand ist nur leicht gewellt.\n\n   Die Namen fehlen in der Hilfe. Gib zu jedem Ort deinen Weg durch die Tabelle an und benenne die Baumart aus dem Gedächtnis.\n4. Auf der Rückseite fehlt die Frage zu den **Blatträndern**. Beim Tor und bei der Bank steht „ja“, beim Steg und beim Brunnen „nein“. Welche Frage passt zu diesen typischen Blättern? Denk an die Ränder der soeben bestimmten Baumarten. Erkläre das Ja an beiden Orten. Warum passt die Frage nach tiefen Einschnitten nicht? Nenne einen Gegenbeleg.\n\n**B · Am Zaun**\n\nIm Heft steht auch, dass am Zaun nur Haselsträucher und Himbeeren wachsen. Bei der Hasel sitzt an jedem Blattstiel eine zusammenhängende Blattfläche. An den Himbeertrieben im Heft besteht jedes Blatt aus mehreren Teilblättern. Das sind einzelne Blattflächen an einem gemeinsamen Stiel.\n\nAuf beiden Seiten des Zauns hat jedes Blatt eine zusammenhängende Fläche. Links kamen die Sträucher von selbst auf. Rechts hat eine Gärtnerei sie zur Nussernte gepflanzt. Ein Kind meint, an den Blättern erkenne es auf beiden Seiten Hasel. Dann müssten auch beide Seiten für die Ernte angepflanzt sein.\n\nPrüfe die Aussage des Kindes. Belege mit den Blattflächen und der Herkunft, wo Hasel wild wächst und wo Hasel zur Ernte angebaut wird. Warum würde das Pflücken von Nüssen auf der linken Seite daran nichts ändern?\n\nGib deine Antworten am Stück ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ed23afd3-9f09-5501-b464-75e8fe5dbb7e",
+      "expectedStateVersion": 46
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ed23afd3-9f09-5501-b464-75e8fe5dbb7e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ed23afd3-9f09-5501-b464-75e8fe5dbb7e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Eine Seite zum Mitmachen**\n\n**1. Mein Protokoll**\nIch habe mir am 25. Dezember (Winter) 6 Minuten Zeit genommen. Ich habe die Pflanze am Fenster nur angeschaut und nichts abgepflückt. Es war eine Zimmerpflanze im Topf (Gummibaum) und der Strauch vor dem Haus. Das Licht war schlecht, weil es grau und bewölkt war.\n\n| Stelle | Ort | Jahreszeit | Wie weit offen? | Selbst gewähltes Merkmal (Farbe) |\n|---|---|---|---|---|\n| 1 | Spitze des Gummibaums | Winter (drinnen) | Neues Blatt rollt sich gerade auf | rötlich-braune Hülle, Blatt hellgrün |\n| 2 | Mitte des Stamms | Winter (drinnen) | Blätter ganz offen | dunkelgrün, glänzend |\n| 3 | Strauch draußen, Zweigspitze | Winter (draußen) | Knospen geschlossen | braun |\n| 4 | Strauch draußen, weiter unten | Winter (draußen) | Keine Blätter, nur ein paar Knospen | braun, kleiner |\n\nWas schiefging: Stelle 4 konnte ich vom Fenster aus schlecht erkennen. Ich habe dort nur sicher gesehen, dass keine Blätter da sind. Wegen der kurzen Zeit habe ich auch nichts nachgemessen.\n\n**2. Gruppen und Vergleich**\n- Geschlossene Knospen: Stelle 3 und 4 (Strauch draußen).\n- Sich öffnendes Blatt: Stelle 1 (Spitze des Gummibaums).\n- Ganz offene Blätter: Stelle 2.\n\nVergleich: Die Spitze ist am weitesten im Wachstum, denn dort entsteht das neue Blatt. Weiter unten sind die Blätter schon ganz offen. Beim Strauch draußen ist alles noch geschlossen. Das passt zu den Beispieldaten vom Wegrand: Oben falten sich hellgrüne Blätter auf, unten sitzen noch braune geschlossene Knospen.\n\nOffen bleibt nach einem Besuch, wie schnell sich die Knospen öffnen. Ich weiß auch nicht, ob die Knospen draußen im Frühling überall gleichzeitig aufgehen. Dafür müsste ich die Stellen mehrmals über einige Wochen anschauen.\n\n**3. Wege durch die Tabelle**\n- Tor: tiefe Einschnitte → Blätter paarweise gegenüber → Baum 2 = Bergahorn.\n- Steg: tiefe Einschnitte → sehr kurzer Blattstiel → Baum 1 = Stieleiche.\n- Bank: ohne tiefe Einschnitte → weiße Rinde, die sich ablöst → Baum 4 = Hängebirke.\n- Brunnen: ohne tiefe Einschnitte → lange, spitze Knospen → Baum 3 = Rotbuche.\n\n**4. Frage zu den Blatträndern**\nDie Frage lautet: „Ist der Blattrand gezähnt (gesägt)?“\n- Tor (Bergahorn): ja, der Rand hat grobe Zähne.\n- Bank (Hängebirke): ja, große Sägezähne mit kleinen Zähnen darauf.\n- Steg (Stieleiche): nein, der Rand hat runde Lappen ohne Zähne.\n- Brunnen (Rotbuche): nein, der Rand ist nur leicht gewellt.\n\nDie Frage nach tiefen Einschnitten passt nicht, weil sie nicht zu „ja, ja, nein, nein“ passt. Die Eiche am Steg hat tiefe Einschnitte, aber bei ihr steht „nein“. Die Birke an der Bank hat keine tiefen Einschnitte, aber bei ihr steht „ja“. Das ist der Gegenbeleg.\n\n**B · Am Zaun**\n\nDas Kind hat zur Hälfte recht.\n- Blattflächen: Die Hasel hat an jedem Blattstiel eine zusammenhängende Fläche. Himbeeren haben mehrere Teilblätter. Auf beiden Seiten ist jede Blattfläche zusammenhängend. Da nur Hasel und Himbeere dort wachsen, sind es auf beiden Seiten Haseln.\n- Herkunft: Links sind die Sträucher von selbst aufgegangen, also wächst dort **wilde** Hasel. Rechts hat die Gärtnerei sie zur Nussernte gepflanzt, also ist das **angebaute** Hasel als Nutzpflanze.\n- Der Schluss des Kindes ist falsch. Die Blätter zeigen nur die Art. Sie zeigen nicht, ob die Pflanze wild wächst oder angebaut wurde. Beide Seiten sind Hasel, aber nur die rechte ist angepflanzt.\n- Nüsse auf der linken Seite zu pflücken ändert nichts. Wer eine wilde Pflanze nutzt, hat sie damit nicht angebaut. Entscheidend ist, wie die Pflanze dorthin kam.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Das Heft für den Waldweg“ mit **20 von 20 Punkten** bestanden. Die Prüfung ist als bestanden gespeichert.\n\n**Bewertung der Teile**\n\n- **A1, Protokoll (4/4):** Du hast eigene Beobachtungen an mehreren Stellen in einer Tabelle festgehalten, mit Ort, Jahreszeit, Öffnungsgrad und einem selbst gewählten Merkmal (Farbe). Dass Stelle 4 schlecht zu erkennen war, hast du ehrlich dazugeschrieben.\n- **A2, Gruppieren und Vergleichen (4/4):** Deine Gruppen waren sinnvoll: geschlossene Knospen, sich öffnendes Blatt, ganz offene Blätter. Du hast die Stellen verglichen und die Grenze eines einmaligen Besuchs genannt. Du weißt nicht, wie schnell sich die Knospen öffnen, und dafür bräuchtest du mehrere Besuche.\n- **A3, Bäume bestimmen (4/4):** Tor ist Bergahorn, Steg ist Stieleiche, Bank ist Hängebirke und Brunnen ist Rotbuche. Du hast zu jedem Ort den Weg durch die Tabelle angegeben.\n- **A4, Frage zu den Blatträndern (4/4):** „Ist der Blattrand gezähnt?“ passt. Du hast beide Ja-Fälle belegt, Ahorn mit groben Zähnen und Birke mit Zähnen auf Zähnen. Als Gegenbeleg hast du die Eiche genannt: Sie hat tiefe Einschnitte, aber hier steht „nein“. Die Birke hat keine tiefen Einschnitte, aber hier steht „ja“.\n- **B, Aussage des Kindes (4/4):** Die Blätter zeigen nur die Art, nicht die Herkunft. Links wächst die Hasel wild, rechts wird sie angebaut. Nüsse links zu pflücken ist Nutzung ohne Anbau.\n\nDie Musterlösung kommt zum gleichen Ergebnis. Dein Vorgehen mit einer eigenen Beobachtung und einer ehrlichen Grenze deckt sich mit dem, was die Aufgabe verlangt hat.\n\nAls Nächstes schlage ich „Vielfalt und Artensterben“ vor. Dort geht es darum, warum das Aussterben einer Art die Artenvielfalt verringert, die Entdeckung einer neuen Art aber nur unser Wissen erweitert. Passt das für dich, oder möchtest du erst noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ed23afd3-9f09-5501-b464-75e8fe5dbb7e"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ed23afd3-9f09-5501-b464-75e8fe5dbb7e",
+      "expectedStateVersion": 47,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ed23afd3-9f09-5501-b464-75e8fe5dbb7e",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 21.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vielfalt und Artensterben\n\nÜber einer Wiese fliegen lauter Honigbienen. Am Bach daneben siehst du nur eine Honigbiene, einen Igel und einen Frosch. Wo hast du mehr verschiedene Tierarten entdeckt?\n\n- **Artenvielfalt zählen:** Jede Honigbiene ist ein eigenes Tier, aber alle gehören zur selben Art. Für den Vergleich zählst du die verschiedenen Arten. Auf der Wiese ist es eine Art, am Bach sind es drei. Versteckte Tiere fehlen in deinem Vergleich.\n- **Neu entdeckte Art:** Wenn du einen Käfer zum ersten Mal siehst, ist er nicht automatisch neu. Vielleicht steht er längst im Bestimmungsbuch. Forschende vergleichen viele Merkmale mit denen bekannter Arten. Manchmal finden sie so eine Art, die der Wissenschaft bisher unbekannt war. Sie kann aber schon lange dort leben.\n- **Ausgestorbene Art:** Den Dodo auf Mauritius kennt man aus alten Berichten und von Knochen. Auf der ganzen Welt lebt kein Dodo mehr, deshalb ist die Art ausgestorben. Dass du kein Tier siehst, reicht als Beweis dafür nicht.\n- **Der Unterschied:** Seit der Dodo ausgestorben ist, lebt auf der Erde eine Art weniger, die Artenvielfalt ist kleiner geworden. Eine neu entdeckte Art war dagegen schon vorher da. Es kommt keine Art hinzu, wir wissen nur mehr über die Vielfalt.\n\n**Deine Aufgabe: Stimmen aus dem Schilf**\n\nIn einem erfundenen Bericht stehen diese Beobachtungen:\n- Am Seeufer ruft ein ganzer Schwarm Stare.\n- Im Schilf rufen eine Amsel, ein Star und eine weitere Amsel.\n\n1. Wo sind mehr Vogelarten zu hören? Nenne sie.\n2. Eine Forscherin hört später einen fremden Ruf. Ein Vergleich zeigt, dass er zu einer schon bekannten Art gehört, die hier bisher niemand gemeldet hat. Was ist neu? Wann wäre die Art neu für die Wissenschaft?\n3. Im folgenden Sommer hört niemand mehr diesen Ruf am See. Anderswo gibt es noch lebende Tiere dieser Art. Ist sie ausgestorben? Begründe.\n\nSchreib deine Antworten einfach auf. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "expectedStateVersion": 48
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "expectedStateVersion": 49
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

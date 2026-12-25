@@ -1,0 +1,985 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "f9e1b682-9bfc-5e23-98cf-1706ae02db34",
+ "label": "persistent-pollutants-in-food-chains",
+ "title": "Langlebige Schadstoffe in der Nahrungskette",
+ "taskId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+ "contentSha256": "sha256:27849706c2346754d6e428b36dfc0db3023a80c0887857c5d8aeb7dc8643003d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 301: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1fdd54d0e25fa16d1bca2def2313686f8c7e03a48ffd792d8dd60209d08e8780"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 32,
+  "sequence": [
+   "temperature-and-enzyme-inhibition",
+   "when-rubisco-binds-oxygen",
+   "fat-reserves-during-hibernation",
+   "the-fruit-fly-as-a-model-for-development",
+   "how-leaves-form-at-the-shoot-tip",
+   "predicting-inheritance-in-peas",
+   "hardy-weinberg-and-inherited-risks",
+   "genes-environment-and-family-patterns",
+   "dna-in-bacterial-binary-fission",
+   "protein-synthesis-in-bacteria-and-viruses",
+   "coordinated-control-of-several-genes",
+   "how-rna-determines-protein-variants",
+   "feedback-in-gene-regulation",
+   "checking-variants-in-sequence-data",
+   "genetic-testing-before-and-during-pregnancy",
+   "stem-cells-in-research-and-medicine",
+   "public-decisions-on-genetic-engineering",
+   "where-is-the-boundary-between-species",
+   "species-boundaries-and-hybridisation",
+   "the-age-of-evolutionary-lineages",
+   "selection-pressure-from-offspring-counts",
+   "limits-on-the-evolution-of-body-shapes",
+   "how-humans-change-selection",
+   "misuse-of-evolutionary-theory",
+   "from-the-eye-and-ear-to-the-cerebral-cortex",
+   "how-the-body-modulates-pain",
+   "learning-in-models-and-experiments",
+   "predators-and-prey-in-a-computer-model",
+   "amphibians-in-pond-networks",
+   "persistent-pollutants-in-food-chains",
+   "when-a-kelp-forest-recovers",
+   "use-or-rewet-a-peatland"
+  ],
+  "leftOpen": [
+   "Operonsteuerung zwischen Nährlösung und Enzymaktivität"
+  ],
+  "status": "complete",
+  "turns": 329,
+  "conversations": 64,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-frei/manual/walk-manual-transcript-329.json",
+   "finalSha256": "sha256:39e601b4aaa68c4d2879f358ad6a57fd1a4796916030f54a5d56d8a15cc6d22a",
+   "sha256": "sha256:e96cfaa6f1874e8203102ed8d8874ce79956189f83ccec007158ba52cd170363",
+   "bytes": 1484578,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 123,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 294,
+   "firstGoalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 293
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+     "completed": true,
+     "turn": 296,
+     "conversation": 59,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+     "completed": true,
+     "turn": 300,
+     "conversation": 60,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 298,
+   "conversation": 59,
+   "stoppedAtGoalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 60,
+   "turn": 299,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f51ef0b6a59db5be910fd77165913db25ce0d6a45f2c312775b8ac13d9d5823",
+    "rubricRevision": "sha256:f250a7c5d3de2a10345ee4c09ae3490a4335d74a375199e300524c2fa658dba1",
+    "fingerprint": "sha256:19c66f4982f2e52e6c92377598c0c3bcd1f1a058aee578d44ba22e30c0442c07",
+    "passedAt": "2026-12-25T09:46:54.952541Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 301,
+   "taskCoverage": 1,
+   "handedInTurn": 302,
+   "evaluatedInTurn": 302,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 302,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 302,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f51ef0b6a59db5be910fd77165913db25ce0d6a45f2c312775b8ac13d9d5823",
+    "rubricRevision": "sha256:f250a7c5d3de2a10345ee4c09ae3490a4335d74a375199e300524c2fa658dba1",
+    "fingerprint": "sha256:19c66f4982f2e52e6c92377598c0c3bcd1f1a058aee578d44ba22e30c0442c07",
+    "passedAt": "2026-12-25T09:46:54.952541Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "02cabf54-0b70-572c-b85a-7409e686a48e",
+   "toTitle": "Artenvielfalt und Sukzession",
+   "to": {
+    "block": "when-a-kelp-forest-recovers",
+    "unitId": "9ada09e3-32b2-5e6c-8a73-7529af0bb6de"
+   },
+   "turn": 303,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 293,
+   "goalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 297,
+   "goalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 301,
+   "goalId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 303,
+   "goalId": "02cabf54-0b70-572c-b85a-7409e686a48e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 59,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:44:41.251Z",
+   "endedAt": "2026-12-25T09:45:39.931Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 60,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:45:40.777Z",
+   "endedAt": "2026-12-25T09:47:14.975Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "de1c19a2-2f8a-57bf-bd58-ecc460f47987": "Ökotoxikologie einordnen",
+  "b6b1a9ab-3930-5165-8b4e-92b3d87ea014": "Umwelttoxikologie vertiefen",
+  "e1197d31-dcb9-58a8-ae1b-f307be513546": "Die Käferlarven der Wiese",
+  "02cabf54-0b70-572c-b85a-7409e686a48e": "Artenvielfalt und Sukzession",
+  "f36a52b8-acd7-5a3d-83e2-0af74acc9c96": "Ökologische Kipppunkte"
+ },
+ "cost": {
+  "coachUsd": 0.7933,
+  "learnerUsd": 0.1959,
+  "totalUsd": 0.9892
+ },
+ "startedAt": "2026-12-25T09:44:41.251Z",
+ "finishedAt": "2026-12-25T09:47:14.975Z",
+ "transcript": [
+  {
+   "index": 293,
+   "conversation": 58,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ökotoxikologie einordnen\n\nEin Fisch im See enthält heute mehr Schadstoff als vor einem Monat. Außerdem enthält er je Kilogramm mehr davon als die Kleinkrebse, die er frisst. Sagen diese beiden Befunde dasselbe aus? Nein, sie zeigen zwei verschiedene Dinge.\n\n**Bioakkumulation (Veränderung über die Zeit in einem Tier)**\nEin Fisch wiegt durchgehend 0,5 kg und enthält anfangs 10 µg/kg. Das sind 0,5 kg · 10 µg/kg = 5 µg im ganzen Tier. Im Monat nimmt er 16 µg aus der Nahrung auf und verliert 11 µg durch Abbau und Ausscheidung. Am Ende hat er 5 + 16 − 11 = 10 µg. Die neue Konzentration ist 10 µg : 0,5 kg = 20 µg/kg. Der Stoff hat sich im Fisch angereichert.\n\n**Biomagnifikation (Anstieg der Konzentration von Stufe zu Stufe)**\n\n| Nahrungskette | Konzentration am Monatsende |\n| --- | --- |\n| Alge | 2 µg/kg |\n| Kleinkrebs | 10 µg/kg |\n| Fisch | 20 µg/kg |\n\nDer Stoff stammt hier nur aus der Nahrung. Steigt die Konzentration über die Nahrung von einer Stufe zur nächsten, heißt das Biomagnifikation. Ein großer Fisch enthält oft schon wegen seiner Größe mehr Schadstoff als ein kleiner Krebs. Darum vergleichst du Mengen **je Kilogramm**. Frisst ein Tier verschiedene Beutetiere, brauchst du den Durchschnitt für sein Futter. Zwei gleich schwere Portionen mit 12 µg/kg und eine mit 33 µg/kg ergeben (12 + 12 + 33) : 3 = 19 µg/kg.\n\n**Deine Aufgabe: „Die schwerere Maus“**\n\nIn einem Rechenmodell nehmen zwei Mäuse einen Schadstoff nur mit ihrem Körnerfutter auf. Darin stecken 24 µg/kg. Die Tabelle gibt Beispieldaten für die ganzen Tiere an. Für Futter und Tiere gilt die frische Masse.\n\n| Maus | Masse | Schadstoffmenge |\n| --- | --- | --- |\n| M | 0,02 kg | 0,6 µg |\n| N | 0,04 kg | 0,8 µg |\n\n1. Welche Maus enthält insgesamt mehr Schadstoff, bei welcher ist die Konzentration höher? Rechne nach.\n2. Bei welcher Maus spricht der Vergleich mit dem Futter für Biomagnifikation? Begründe, welche der beiden Größen aus der ersten Frage du dafür brauchst.\n3. Eine Woche zuvor enthielt N bei gleicher Körpermasse erst 0,5 µg. Was erfährst du damit über die Bioakkumulation bei N, und was bleibt für M offen?\n\nSchreib mir gern deine Lösung. Wenn du magst, beginn mit deiner ersten Idee. Bei Fragen erkläre ich dir auch gern einzelne Schritte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+      "expectedStateVersion": 190
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 191
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 191,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02cabf54-0b70-572c-b85a-7409e686a48e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+      "expectedStateVersion": 191
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 294,
+   "conversation": 59,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ökotoxikologie einordnen\n\nHier ist die Ausgangsfrage. In einem See enthält ein Fisch heute mehr Schadstoff als vor einem Monat. Außerdem enthält er pro Kilogramm mehr davon als die Kleinkrebse, die er frisst. Sagen diese beiden Befunde dasselbe aus?\n\nVielleicht hast du schon eine Idee. Wenn nicht, erkläre ich es dir gern an einem Rechenbeispiel.\n\nDu kannst auch gleich mit einer Aufgabe starten, der „schwereren Maus“:\n\nZwei Mäuse nehmen einen Schadstoff in einem Rechenmodell nur über ihr Körnerfutter auf. Das Futter enthält 24 µg/kg. Alle Angaben gelten für frische Masse.\n\n| Maus | Masse | Schadstoffmenge |\n| --- | --- | --- |\n| M | 0,02 kg | 0,6 µg |\n| N | 0,04 kg | 0,8 µg |\n\n1. Welche Maus enthält insgesamt mehr Schadstoff, und bei welcher ist die Konzentration höher? Rechne nach.\n2. Bei welcher Maus spricht der Vergleich mit dem Futter für Biomagnifikation? Begründe, welche der beiden Größen aus Frage 1 du dafür brauchst.\n3. Eine Woche zuvor enthielt N bei gleicher Körpermasse erst 0,5 µg. Was erfährst du damit über die Bioakkumulation bei N? Was bleibt für M offen?\n\nWie möchtest du anfangen: mit deiner eigenen Idee zur Ausgangsfrage, mit einer kurzen Erklärung von mir oder direkt mit der Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 191,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02cabf54-0b70-572c-b85a-7409e686a48e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+      "expectedStateVersion": 191,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 295,
+   "conversation": 59,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich starte direkt mit der Aufgabe.\n\n**1.** Konzentration = Menge : Masse.\n- M: 0,6 µg : 0,02 kg = 30 µg/kg\n- N: 0,8 µg : 0,04 kg = 20 µg/kg\n\nInsgesamt enthält N mehr Schadstoff (0,8 µg gegenüber 0,6 µg). Die Konzentration ist aber bei M höher (30 gegenüber 20 µg/kg).\nKurzer Check: 30 · 0,02 = 0,6 und 20 · 0,04 = 0,8, das passt.\n\n**2.** Für Biomagnifikation brauche ich die Konzentration, nicht die Gesamtmenge. Ich muss sie mit der Konzentration im Futter vergleichen (24 µg/kg), und die Gesamtmenge hängt nur von der Körpermasse ab.\n- M: 30 > 24, das spricht für Biomagnifikation.\n- N: 20 < 24, das spricht nicht dafür.\n\n**3.** Bei N waren es vor einer Woche 0,5 µg bei 0,04 kg, also 0,5 : 0,04 = 12,5 µg/kg. Jetzt sind es 20 µg/kg. Bei gleicher Masse hat sich also mehr Schadstoff im Körper angesammelt. Das ist Bioakkumulation, denn die Menge im Organismus steigt über die Zeit. Dass N unter der Futterkonzentration bleibt, ändert daran nichts.\nFür M bleibt offen, ob sich dort etwas angereichert hat, weil ich keinen früheren Wert habe. Der Vergleich mit dem Futter zeigt nur, dass M mehr pro kg enthält als das Futter, nicht, wie sich der Wert über die Zeit verändert hat.\n\nHabe ich das richtig auseinandergehalten?",
+   "coach": [
+    "Ja, das stimmt. Du hast alles sauber getrennt.\n\n- **Gesamtmenge und Konzentration:** Du hast sie richtig berechnet, M mit 30 µg/kg und N mit 20 µg/kg, und dein Rückcheck passt.\n- **Biomagnifikation:** Du vergleichst die Konzentrationen mit dem Futter, nicht die Gesamtmengen. Deshalb gilt der Befund nur für M.\n- **Bioakkumulation:** Bei N belegst du sie über den Zeitvergleich, von 12,5 auf 20 µg/kg. Für M benennst du die fehlende Vergleichsmessung.\n\nEine Sache fehlt noch. Dort war das Futter einheitlich. Oft frisst ein Tier aber verschiedene Beute, und dann brauchst du die Durchschnittskonzentration des gesamten Futters. Das übst du jetzt, zusammen mit dem Rest.\n\n**Neue Aufgabe: die Eidechse**\n\nEine Eidechse hat eine durchgehende Masse von 0,1 kg. Ihr Futter besteht in diesem Rechenmodell aus drei gleich schweren Portionen:\n- zwei Portionen Käfer mit je 15 µg/kg\n- eine Portion Grille mit 36 µg/kg\n\nAm Monatsende enthält die Eidechse 2,5 µg Schadstoff. Zu Monatsbeginn waren es 1,5 µg.\n\n1. Berechne die durchschnittliche Konzentration im gesamten Futter und die Konzentration in der Eidechse am Monatsende.\n2. Spricht der Vergleich für Biomagnifikation? Begründe.\n3. Was sagt der Zeitvergleich über die Bioakkumulation? Berechne dazu auch die Konzentration zu Beginn.\n4. Angenommen, die Portionen wären nicht gleich schwer: Eine Portion Käfer wiegt 3 g, die Grillenportion wiegt 1 g. Wie ändert sich die Futterkonzentration, und warum darf man dann nicht einfach den Mittelwert der Einzelwerte nehmen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 296,
+   "conversation": 59,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Durchschnittskonzentration im Futter und Konzentration in der Eidechse**\n\nFutter, drei gleich schwere Portionen: (15 + 15 + 36) : 3 = 66 : 3 = 22 µg/kg.\nEidechse am Monatsende: 2,5 µg : 0,1 kg = 25 µg/kg.\nCheck: 22 · 3 = 66 und 25 · 0,1 = 2,5, das passt.\n\n**2. Biomagnifikation?**\n\n25 µg/kg in der Eidechse sind mehr als 22 µg/kg im Futter. Das spricht für Biomagnifikation. Ich vergleiche dabei die Konzentrationen, nicht die Gesamtmenge von 2,5 µg.\n\n**3. Bioakkumulation**\n\nKonzentration zu Beginn: 1,5 µg : 0,1 kg = 15 µg/kg. Am Ende sind es 25 µg/kg. Die Masse blieb gleich, also kann es nicht an Wachstum liegen. Die Menge im Körper ist von 1,5 auf 2,5 µg gestiegen, also um 1,0 µg. Das belegt Bioakkumulation.\nCheck: 15 · 0,1 = 1,5, das passt.\n\n**4. Ungleich schwere Portionen**\n\nDie Käferportion wiegt 3 g und die Grillenportion 1 g. Die Angabe \"zwei Portionen Käfer\" lese ich so: zwei Käferportionen mit je 3 g, also 6 g Käfer, plus 1 g Grille, zusammen 7 g.\n- Käfer: 15 µg/kg · 0,006 kg = 0,09 µg\n- Grille: 36 µg/kg · 0,001 kg = 0,036 µg\n- Summe: 0,126 µg in 0,007 kg, also 0,126 : 0,007 = 18 µg/kg\n\nDie Futterkonzentration sinkt von 22 auf 18 µg/kg, weil die belastungsärmeren Käfer jetzt mehr Gewicht haben. Check: 18 · 0,007 = 0,126, das passt.\n\nDen einfachen Mittelwert darf man nicht nehmen, weil die Einzelwerte verschieden stark zählen. Man braucht den gewichteten Mittelwert: Gesamtmenge Schadstoff geteilt durch Gesamtmasse des Futters. Mit 18 µg/kg wäre der Abstand zur Eidechse (25 µg/kg) größer, der Befund für Biomagnifikation bliebe also bestehen.\n\nIst das so richtig?",
+   "coach": [
+    "Ja, alles richtig, und das Lernziel „Ökotoxikologie einordnen“ ist damit gemeistert und gespeichert.\n\n- **Gewichteter Mittelwert:** Bei Aufgabe 4 hast du die Gesamtmenge durch die Gesamtmasse geteilt und kamst auf 18 µg/kg. Du hast auch erklärt, warum der einfache Mittelwert hier nicht passt.\n- **Mischfutter:** Bei gleich schweren Portionen hast du den Durchschnitt (22 µg/kg) richtig bestimmt.\n- **Biomagnifikation:** Du hast sie über die Konzentrationen begründet (25 gegenüber 22 µg/kg), nicht über die Gesamtmenge.\n- **Bioakkumulation:** Du hast sie über den Zeitvergleich belegt (15 auf 25 µg/kg bei gleicher Masse). Dass die Masse gleich blieb, hast du ausdrücklich genutzt.\n- **Rückchecks:** Du hast jedes Ergebnis durch Rückrechnen kontrolliert.\n\nAls Nächstes schlägt das System „Umwelttoxikologie vertiefen“ vor. Dort bewertest du Umweltrisiken durch Schadstoffe und berücksichtigst dabei endokrine Wirkungen und die Persistenz in Nahrungsketten. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+      "expectedStateVersion": 191,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "de1c19a2-2f8a-57bf-bd58-ecc460f47987",
+      "savedMastery": 1,
+      "stateVersion": 192,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b6b1a9ab-3930-5165-8b4e-92b3d87ea014"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 297,
+   "conversation": 59,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Umwelttoxikologie vertiefen\n\nHier geht es um die Frage, wie du Umweltrisiken durch Schadstoffe bewertest. Dabei spielen zwei Dinge eine Rolle: wie beständig ein Stoff ist (Persistenz) und ob er das Hormonsystem stört.\n\nAls Einstieg eine Frage: In einem See lässt sich ein hormonell wirksamer Stoff im Wasser kaum noch nachweisen. Warum kann er für einen Fischadler trotzdem gefährlich sein? Denk dabei an das, was du eben zur Nahrungskette gelernt hast.\n\nDu kannst mir eine erste Idee schreiben. Wenn du magst, erkläre ich dir Persistenz und endokrine Wirkung zuerst an einem Beispiel. Du kannst auch direkt mit dieser Aufgabe starten:\n\n**Späte Verwandlung im Tümpel**\n\nEin Hormon der Schilddrüse steuert bei Kaulquappen die Verwandlung zum Frosch mit. In diesem erfundenen Fall weiden Kaulquappen den Belag auf Steinen ab und nehmen dabei den Stoff S auf.\n\nIn einem offenen Tümpel bleibt die Konzentration von S über Wochen gleich. In einer verschlossenen Wasserprobe aus dem Tümpel sinkt die Menge im selben Zeitraum allein durch Abbau von 80 µg auf 20 µg.\n\n1. Wie viel wurde abgebaut? Erkläre, warum der gleichbleibende Wert im Tümpel kein Beleg dafür ist, dass S dort gar nicht zerfällt.\n2. Im Zelltest fällt die Antwort auf das Hormon mit S schwächer aus als ohne S. Im Labor bekommen gleich alte Kaulquappen unter sonst gleichen Bedingungen Futter mit und ohne S. Bis zum Stichtag schließen mit S 50 % die Verwandlung ab, ohne S dagegen 90 %. Um diese Zeit trocknet der Tümpel meist aus. Wie gut ist damit belegt, dass S über das Hormonsystem schadet? Prüfe auch eine andere mögliche Erklärung.\n3. Im Protokoll steht, dass die Tiere mit S weniger fraßen. Wie könntest du mit einer weiteren Vergleichsgruppe prüfen, ob schon die geringere Futtermenge die Verzögerung erklärt? Gib ein mögliches Ergebnis und seine Bedeutung an.\n\nWie möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+      "expectedStateVersion": 192,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 193
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 193,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02cabf54-0b70-572c-b85a-7409e686a48e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 298,
+   "conversation": 59,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, du hast heute viel geschafft. „Ökotoxikologie einordnen“ ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 299,
+   "conversation": 60,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Umwelttoxikologie vertiefen\n\nWir machen dort weiter, wo du stehst. Ich weiß nicht, was du in früheren Sitzungen schon gelöst hast. Was hast du zu diesem Ziel schon allein bearbeitet?\n\nHier ist eine Aufgabe, die alles zusammenbringt. Sie heißt **Späte Verwandlung im Tümpel**.\n\nEin Hormon der Schilddrüse steuert bei Kaulquappen die Verwandlung zum Frosch mit. Im folgenden erfundenen Fall weiden Kaulquappen den Belag auf Steinen ab. Dabei nehmen sie den Stoff S auf.\n\n**a)** In einem offenen Tümpel bleibt die Konzentration von S über Wochen gleich. In einer verschlossenen Wasserprobe aus dem Tümpel sinkt die Menge im selben Zeitraum allein durch Abbau von 80 µg auf 20 µg. Wie viel wurde abgebaut? Erkläre, warum der gleichbleibende Wert im Tümpel kein Beleg dafür ist, dass S dort gar nicht zerfällt.\n\n**b)** Im Zelltest fällt die Antwort auf das Hormon mit S schwächer aus als ohne S. Im Labor bekommen gleich alte Kaulquappen unter sonst gleichen Bedingungen Futter mit und ohne S. Bis zum Stichtag schließen mit S 50 % die Verwandlung ab, ohne S dagegen 90 %. Um diese Zeit trocknet der Tümpel meist aus. Wie gut ist damit belegt, dass S über das Hormonsystem schadet? Prüfe auch eine andere mögliche Erklärung.\n\n**c)** Im Protokoll steht, dass die Tiere mit S weniger fraßen. Wie könntest du mit einer weiteren Vergleichsgruppe prüfen, ob schon die geringere Futtermenge die Verzögerung erklärt? Gib ein mögliches Ergebnis und seine Bedeutung an.\n\nBearbeite die Aufgabe allein und in eigenen Worten. Wenn du zuerst eine Erklärung zu Persistenz, Bioakkumulation oder endokrinen Disruptoren möchtest, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 193,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02cabf54-0b70-572c-b85a-7409e686a48e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 300,
+   "conversation": 60,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Abgebaut wurden 80 µg − 20 µg = 60 µg, also 60/80 = 75 % in dem Zeitraum.\nDass die Konzentration im Tümpel gleich bleibt, heißt nicht, dass nichts zerfällt. Im offenen Tümpel kann S gleichzeitig nachgeliefert werden, zum Beispiel durch Zufluss, Regen oder Auswaschen aus dem Boden, oder es wird wieder aus dem Sediment freigesetzt. Dann halten sich Abbau und Nachschub die Waage (Fließgleichgewicht), und die Konzentration bleibt konstant. In der verschlossenen Probe gibt es keinen Nachschub, deshalb sieht man dort den Abbau allein.\n\n**b)** Der Befund: mit S schließen 50 % die Verwandlung ab, ohne S 90 %, also 40 Prozentpunkte weniger. Das passt zum Zelltest, in dem die Hormonantwort schwächer war, und stützt die Vermutung, dass S über das Hormonsystem wirkt. Es ist aber kein sicherer Beleg, weil:\n- Der Zelltest zeigt nur, dass S die Hormonantwort in Zellen dämpft, nicht dass das im Tier die Ursache der Verzögerung ist.\n- Eine andere Erklärung: S wirkt allgemein giftig oder senkt den Appetit, die Tiere wachsen dann schlechter und verwandeln sich später, ohne dass das Hormonsystem betroffen ist. Laut Protokoll fraßen die Tiere mit S weniger.\n- Außerdem ist der Stichtag nur ein Zeitpunkt. Vielleicht ist die Verwandlung nur verzögert und nicht verhindert. Im Tümpel wäre die Verzögerung trotzdem gefährlich, weil er austrocknet.\nFazit: Der Zusammenhang ist plausibel, aber der Mechanismus ist nur teilweise belegt.\n\n**c)** Ich würde eine dritte Gruppe ohne S bilden, die nur so viel Futter bekommt, wie die S-Gruppe tatsächlich gefressen hat (Pair-Feeding). Alle anderen Bedingungen bleiben gleich (Alter, Temperatur, Wassermenge, Besatzdichte), und es gibt mehrere Tiere pro Gruppe.\n- Mögliches Ergebnis 1: Die Gruppe mit eingeschränktem Futter ohne S verwandelt sich zu etwa 85–90 %, also fast wie die Kontrolle. Dann erklärt die geringere Futtermenge die Verzögerung nicht, und S selbst wirkt, was die Hormonhypothese stützt.\n- Mögliches Ergebnis 2: Die Gruppe verwandelt sich nur zu etwa 50 %, wie die S-Gruppe. Dann reicht der geringere Fraß schon als Erklärung, und ein Effekt über das Hormonsystem ist nicht belegt.\n- Liegt der Wert dazwischen, erklärt die Futtermenge nur einen Teil.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Umwelttoxikologie vertiefen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du in deiner Abgabe gezeigt:\n- **Persistenz:** Du hast den Abbau richtig berechnet (60 µg, also 75 %). Du hast auch erklärt, warum die gleichbleibende Konzentration im offenen Tümpel keinen fehlenden Abbau belegt. Dort halten sich Nachschub, etwa aus dem Sediment, und Abbau die Waage.\n- **Hinweise auf hormonelle Schädigung abwägen:** Du hast Zelltest und Laborversuch als plausible Hinweise eingeordnet und dabei die weniger fressenden Tiere als andere mögliche Erklärung geprüft. Dein Fazit, dass der Mechanismus nur teilweise belegt ist, war genau richtig.\n- **Versuchsplanung:** Mit der Pair-Feeding-Gruppe hast du eine passende Vergleichsgruppe entworfen und die möglichen Ergebnisse jeweils richtig gedeutet.\n\nAls Nächstes schlägt das System die Prüfung **„Die Käferlarven der Wiese“** vor. Darin geht es um Schadstoffaufnahme, Anreicherung, Abbau und Hinweise auf hormonbedingte Schädigung. Das ist dieselbe Mischung wie in deiner Aufgabe. Passt das für dich, oder möchtest du noch bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+      "expectedStateVersion": 193,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b6b1a9ab-3930-5165-8b4e-92b3d87ea014",
+      "savedMastery": 1,
+      "stateVersion": 194,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e1197d31-dcb9-58a8-ae1b-f307be513546"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 301,
+   "conversation": 60,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Käferlarven der Wiese\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich nichts bestätigen, korrigieren oder andeuten. Die Höchstpunktzahl ist 12.\n\n---\n\nIn einem erfundenen Modell einer Wiese jagen Käferlarven Blattläuse und kleine Raupen. Beide Beutetiere nehmen den Stoff X aus Pflanzen auf. Die Käferlarven nehmen X nur mit der Nahrung auf. Die letzte Messung an der Wiesenlarve liegt kurz vor einer Häutung. Alle Konzentrationen beziehen sich auf die frische Masse des ganzen Tieres. Bei den Tieren steht ng für Nanogramm.\n\n**A · Der Weg durch die Wiese.**\nEine Larve wächst während der Beobachtung von 0,12 g auf 0,24 g. Anfangs enthält sie 15 ng/g X, am Ende 25 ng/g. Durch Abbau und Ausscheidung verliert sie in dieser Zeit zusammen 2,8 ng X.\n\nWie viel X muss aus dem Darm in den Körper der Larve gelangt sein? Zeige bei der Rechnung anhand der Masse von X im Körper zu Beginn und am Ende, ob sich X angereichert hat.\n\nVon je vier gleich schweren Portionen Beute entfallen drei auf Blattläuse mit 9 ng/g X und eine auf Raupen mit 41 ng/g X. Dieses Verhältnis bleibt gleich. Prüfe mit der Konzentration in der gesamten Nahrung, ob der Endwert der Larve für Biomagnifikation spricht. Warum kann der Vergleich mit den Raupen allein in die Irre führen?\n\nDas Team vergleicht den Abbau von X und einem zweiten Stoff Y im selben Boden. Es setzt unter gleichen Bedingungen getrennte, verschlossene Proben an. Die Mengen ändern sich nur durch Abbau.\n\n| Stoff | zu Beginn | nach sieben Wochen |\n| --- | --- | --- |\n| X | 110 µg | 44 µg |\n| Y | 360 µg | 54 µg |\n\nDas Team will den Stoff weiterverfolgen, der unter diesen Bedingungen dem Abbau besser widersteht. Begründe deine Wahl mit den Anteilen, die übrig bleiben. Welchen Stoff würde das Team nach der größten verbliebenen Menge wählen?\n\n**B · Die nächste Häutung.**\nZum Wachsen streifen die Larven ihre alte Körperhülle ab. Zum passenden Zeitpunkt bindet ein Hormon an seinen Rezeptor und löst ein Signal für die Häutung aus. Im Zelltest aktiviert X denselben Rezeptor schon ohne das Hormon. Ohne beide Stoffe bleibt das Signal aus.\n\nIn wiederholten Laborversuchen bekommen vergleichbare Larvengruppen gleiches Futter mit und ohne X. Die Gruppe mit X zeigt das Signal zu früh. In dieser Gruppe scheitert die Häutung bei 32 % der Tiere, in der Kontrolle bei 8 %. In einer dritten Gruppe mit X verhindert das Team gezielt nur das verfrühte Signal. Dort scheitert die Häutung bei 9 %. Wie viel X die Larven im Labor enthalten, ist unbekannt.\n\n„X kann das Hormon nachahmen“, schreibt Nils. „Also werden auch auf der Wiese 32 % der Larven an der Häutung scheitern.“\n\nBeurteile anhand der Versuche, wie gut der Verdacht auf einen endokrinen Disruptor begründet ist und wie weit Nils mit seiner Vorhersage gehen darf. Welche Messung fehlt für den Vergleich der Konzentration in Laborlarven und Wiesenlarven?\n\n---\n\nSchreib deine Antworten zu allen Teilen und schick sie gesammelt ab. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {
+      "goalId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+      "expectedStateVersion": "194",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+      "expectedStateVersion": 194,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 195
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 195,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "02cabf54-0b70-572c-b85a-7409e686a48e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 302,
+   "conversation": 60,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Weg durch die Wiese**\n\n*Aufnahme aus dem Darm:*\n- Masse X zu Beginn: 0,12 g × 15 ng/g = 1,8 ng\n- Masse X am Ende: 0,24 g × 25 ng/g = 6,0 ng\n- Zunahme im Körper: 6,0 − 1,8 = 4,2 ng\n- Der Körper hat 2,8 ng durch Abbau und Ausscheidung verloren. Aufgenommen wurden also 4,2 + 2,8 = **7,0 ng**.\n- Kontrolle: 1,8 + 7,0 − 2,8 = 6,0 ng. Das passt.\n- Ja, X hat sich angereichert. Die Masse stieg von 1,8 auf 6,0 ng, und die Konzentration stieg von 15 auf 25 ng/g, obwohl das Wachstum sie verdünnt.\n\n*Biomagnifikation:*\n- Konzentration in der Nahrung: ¾ · 9 + ¼ · 41 = 6,75 + 10,25 = **17 ng/g**\n- Die Larve hat 25 ng/g, das ist etwa das 1,5-Fache (25/17 ≈ 1,47) der Nahrung. Das spricht für Biomagnifikation.\n- Mit den Raupen allein (41 ng/g) wäre die Larve niedriger als ihre Beute, und man würde fälschlich auf keine Anreicherung schließen. Die Larve frisst aber hauptsächlich Blattläuse, also zählt die Mischung.\n- Einschränkung: Es ist nur eine Momentaufnahme kurz vor der Häutung, und es sind nur ein Modell und eine Messung.\n\n*Abbau von X und Y:*\n- X: 44/110 = 0,40, also 40 % bleiben übrig.\n- Y: 54/360 = 0,15, also 15 % bleiben übrig.\n- X widersteht dem Abbau besser, weil sein Anteil größer ist. Das Team sollte **X** weiterverfolgen.\n- Nach der größten verbliebenen Menge würde das Team **Y** wählen (54 µg gegen 44 µg). Das wäre aber irreführend, weil Y mit viel mehr Menge gestartet ist. Für die Persistenz zählt der Anteil, nicht die absolute Menge.\n\n**B · Die nächste Häutung**\n\n*Verdacht auf einen endokrinen Disruptor:*\n- Der Zelltest zeigt, dass X den Rezeptor ohne Hormon aktiviert. Das ist ein möglicher Mechanismus.\n- Im Labor ist die Häutung mit X bei 32 % gescheitert, in der Kontrolle bei 8 %. Das sind 24 Prozentpunkte mehr.\n- Wenn nur das verfrühte Signal verhindert wird, scheitern 9 %, also fast wie in der Kontrolle. Damit geht fast der ganze Zusatzeffekt über dieses Signal. Der Verdacht ist gut begründet, Zelltest und Tierversuch passen zusammen und die Blockade zeigt die Ursache.\n- Es bleibt ein Rest von 1 Prozentpunkt, der durch Zufall oder einen kleinen anderen Effekt entstehen kann.\n\n*Nils' Vorhersage:*\n- Nils darf sagen, dass X auf der Wiese die Häutung stören kann, weil der Mechanismus belegt ist.\n- Die Zahl 32 % darf er nicht übertragen. Wie viel X die Larven im Labor enthielten, ist unbekannt, und die Wirkung hängt von der Dosis ab. Die Bedingungen auf der Wiese sind außerdem anders (Mischnahrung, Abbau, Wetter, andere Tiere).\n- Ob die Wiesenlarven so viel X enthalten wie die Laborlarven, ist noch offen.\n\n*Fehlende Messung:*\n- Es fehlt die Konzentration von X (ng/g frische Masse, ganzes Tier) in den Laborlarven. Sie muss mit der gleichen Methode und im gleichen Entwicklungsstadium gemessen werden (kurz vor der Häutung), damit man sie mit den 25 ng/g der Wiesenlarven vergleichen kann.\n- Liegen die Laborlarven ähnlich oder niedriger, ist ein Effekt auf der Wiese plausibel. Liegen sie viel höher, sind 32 % auf der Wiese eher zu hoch geschätzt.\n- Hilfreich wären außerdem mehrere Konzentrationsstufen im Labor, um den Zusammenhang zwischen Dosis und Wirkung zu sehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist „Die Käferlarven der Wiese“ damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 · Aufnahme aus dem Darm | 3/3 | Du hast die Massen im Körper berechnet (1,8 ng zu Beginn, 6,0 ng am Ende). Daraus ergab sich die Aufnahme von 7,0 ng, und deine Gegenprobe stimmte. Außerdem hast du erkannt, dass sich X trotz des Wachstums angereichert hat. |\n| A2 · Biomagnifikation | 3/3 | Du hast die Nahrungskonzentration nach Masse gewichtet (17 ng/g) und mit den 25 ng/g der Larve verglichen. Du hast auch erklärt, warum der Vergleich mit den Raupen allein irreführt. |\n| A3 · Persistenz | 3/3 | Du hast 40 % und 15 % verglichen und X gewählt. Außerdem hast du gesehen, dass nach der Restmenge Y vorn läge und dass das irreführend wäre. |\n| B · Endokriner Disruptor | 3/3 | Du hast Zelltest, Laborversuch und die Gruppe mit blockiertem Signal (9 % statt 32 %) zusammen gewertet. Du hast die Laborquote nicht auf die Wiese übertragen. Als fehlende Messung hast du die X-Konzentration bei gleich weit entwickelten Laborlarven genannt. |\n\nZur Musterlösung: Dein Weg stimmt mit ihr überein. Dein Hinweis auf mehrere Konzentrationsstufen im Labor geht sogar noch darüber hinaus.\n\nAls Nächstes schlägt das System **„Artenvielfalt und Sukzession“** vor. Passt das für dich, oder möchtest du noch bleiben und etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+      "expectedStateVersion": 195,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e1197d31-dcb9-58a8-ae1b-f307be513546",
+      "savedMastery": 1,
+      "stateVersion": 196,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "02cabf54-0b70-572c-b85a-7409e686a48e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 18.1
+   }
+  },
+  {
+   "index": 303,
+   "conversation": 60,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Artenvielfalt und Sukzession\n\nStell dir einen Acker am Waldrand vor, auf dem nicht mehr gepflügt wird. Zuerst blühen dort Kräuter. Jahre später fehlen einige davon, dafür hängen rote Früchte an Sträuchern. Der Acker ist inzwischen viel dichter bewachsen als vorher. Wie kann es sein, dass trotzdem Arten verschwinden?\n\nSchreib mir deine erste Idee dazu. Sie muss nicht vollständig sein. Wenn dir das Thema neu ist, erkläre ich dir gern zuerst, wie Sukzession abläuft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "02cabf54-0b70-572c-b85a-7409e686a48e",
+      "expectedStateVersion": 196,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 197
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 197,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02cabf54-0b70-572c-b85a-7409e686a48e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f36a52b8-acd7-5a3d-83e2-0af74acc9c96"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "02cabf54-0b70-572c-b85a-7409e686a48e",
+      "expectedStateVersion": 197,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02cabf54-0b70-572c-b85a-7409e686a48e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 2.1
+   }
+  }
+ ]
+}

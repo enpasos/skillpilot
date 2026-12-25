@@ -1,0 +1,933 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6a51f2f6-6935-5605-9767-804903c17cdd",
+ "label": "identifying-alleles-from-band-patterns",
+ "title": "Genvarianten im Bandenmuster erkennen",
+ "taskId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+ "contentSha256": "sha256:aaa862d51839cc81e33953c62da3cef4a01027087b62c47c6329cbb7d813918a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f69eb1fb082595a639a821261721d897d5b94d4a200502379c374c39bda2b6f0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "histones-and-rna-interference",
+   "cancer-and-personalised-treatment",
+   "from-dna-replication-in-cells-to-pcr",
+   "identifying-alleles-from-band-patterns",
+   "insulin-from-modified-bacteria",
+   "adding-or-editing-genes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 74,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-lk/manual/walk-manual-transcript-74.json",
+   "finalSha256": "sha256:b92f5ffb7ac676447ae09754f77e77663bb354c2a0bc80bd582e0994872a7ed6",
+   "sha256": "sha256:c0c450a40dc34392b37c5ea2452bf0f86a93f52cd7eefa78b4bef5446bb7c619",
+   "bytes": 314454,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 34,
+   "firstGoalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 33
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+     "completed": true,
+     "turn": 35,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+     "completed": true,
+     "turn": 39,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 7,
+   "stoppedAtGoalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e4e2ca546d0c3eae2c1f1856166c52db5369055c7ee2b26e5bc6641130c5c1f4",
+    "rubricRevision": "sha256:2a80d4cdd10fcf9057072030fa880e98d02f239223d24d0c37ae90a947ff7879",
+    "fingerprint": "sha256:135016a6bc41b94f7c9b0212948b6b751cf8c64a3f44ba980c6aa4fc662f00f1",
+    "passedAt": "2026-12-25T10:03:37.468064Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 0.989,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e4e2ca546d0c3eae2c1f1856166c52db5369055c7ee2b26e5bc6641130c5c1f4",
+    "rubricRevision": "sha256:2a80d4cdd10fcf9057072030fa880e98d02f239223d24d0c37ae90a947ff7879",
+    "fingerprint": "sha256:135016a6bc41b94f7c9b0212948b6b751cf8c64a3f44ba980c6aa4fc662f00f1",
+    "passedAt": "2026-12-25T10:03:37.468064Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+   "toTitle": "DNA gezielt verändern",
+   "to": {
+    "block": "insulin-from-modified-bacteria",
+    "unitId": "6ed084e5-6df0-5287-be2e-c05179e72247"
+   },
+   "turn": 42,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 33,
+   "goalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 40,
+   "goalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 42,
+   "goalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:01:21.030Z",
+   "endedAt": "2026-12-25T10:02:12.152Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:02:12.943Z",
+   "endedAt": "2026-12-25T10:04:00.558Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "73a3419c-09a9-5415-a3c6-d56a3cdf5a29": "Sequenzspezifische DNA-Spaltung erklären",
+  "8eb86a82-122d-5cae-8f80-bb2850b29c2f": "Gelelektrophorese auswerten",
+  "4b407d23-5cc9-5351-ba96-5c35bbb05ed3": "Verblasste Schilder im Obstgarten",
+  "528a3cd3-4a4d-550d-939a-8dc8656446e4": "DNA gezielt verändern",
+  "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b": "CRISPR/Cas erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.812,
+  "learnerUsd": 0.1934,
+  "totalUsd": 1.0054
+ },
+ "startedAt": "2026-12-25T10:01:21.030Z",
+ "finishedAt": "2026-12-25T10:04:00.558Z",
+ "transcript": [
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sequenzspezifische DNA-Spaltung erklären\n\nZwei Tulpen sehen gleich aus. In einem Gen unterscheiden sie sich vielleicht nur an einem Basenpaar. Wie kann dieser winzige Unterschied dazu führen, dass ein DNA-Stück bei der einen Tulpe ganz bleibt und bei der anderen zerfällt?\n\nEin Restriktionsenzym erkennt eine kurze Basenfolge in doppelsträngiger DNA, die Erkennungssequenz, und schneidet an einer dadurch festgelegten Stelle. Es trennt dabei in jedem Strang eine Bindung im Zucker-Phosphat-Rückgrat. So entstehen getrennte Fragmente. Bei einem linearen Stück gilt: Ein Schnitt durch beide Stränge ergibt zwei Fragmente.\n\nEin Beispiel dazu: Das Enzym erkennt 5′-CCC GGG-3′ und schneidet in der Mitte. Das Stück ist 720 bp lang, und die einzige Schnittstelle liegt 170 bp vom linken Ende entfernt. Es entstehen 170 bp und 550 bp. Steht im anderen Allel dort 5′-CCC AGG-3′, wird die Folge nicht erkannt, und das Stück bleibt ganz.\n\nDie Aufgabe heißt **„Ein Schnitt mehr?“**. Ein lineares DNA-Modell besteht aus 30 bp. Du siehst einen der beiden Stränge. Die Abstände erleichtern nur das Lesen.\n\n5′-TAC AGT ACT GCA AGT ATT GTC AGT ACT TAG-3′\n\nEin Restriktionsenzym erkennt 5′-AGT ACT-3′ und schneidet beide Stränge in der Mitte dieser Folge. Es schneidet an allen passenden Stellen.\n\n1. Erkläre, welche Bindungen das Enzym dort trennt. Bestimme die Schnittpositionen vom linken Ende aus und die Längen der Fragmente in ihrer Reihenfolge.\n2. In einer Variante wurde das sechste Triplett, also die sechste Gruppe von drei Basen, von 5′-ATT-3′ zu 5′-ACT-3′ geändert. Der Gegenstrang passt dazu. Wie ändert sich die Folge der Fragmentlängen?\n3. Prüfe beide Ergebnisse mit der Gesamtlänge.\n\nSchreib gern deine Ideen auf, auch wenn du bei einem Teil unsicher bist. Wenn du eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8eb86a82-122d-5cae-8f80-bb2850b29c2f"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sequenzspezifische DNA-Spaltung erklären\n\nZwei Tulpen sehen gleich aus. Im Gen unterscheiden sie sich vielleicht nur in einem Basenpaar. Bei der einen Tulpe bleibt ein DNA-Stück ganz, bei der anderen zerfällt es. Wie kann das passieren?\n\nEin Restriktionsenzym erkennt eine kurze Basenfolge, die Erkennungssequenz, in doppelsträngiger DNA. Es schneidet an dieser Stelle in beiden Strängen das Zucker-Phosphat-Rückgrat durch. Dabei lösen sich nicht einfach die Basen voneinander.\n\n**Beispiel:** Das Enzym erkennt 5'-CCC GGG-3' und schneidet genau in der Mitte. Ein lineares Stück ist 720 bp lang, und die einzige Schnittstelle liegt 170 bp vom linken Ende entfernt. Dann entstehen zwei Fragmente: 170 bp und 550 bp. Im anderen Allel steht dort 5'-CCC AGG-3'. Das Enzym erkennt diese Folge nicht, und das Stück bleibt bei 720 bp ganz.\n\nEin Schnitt ist also nicht dasselbe wie ein Fragment. Bei einem linearen Stück ergeben n Schnitte n+1 Fragmente.\n\n**Deine Aufgabe: „Ein Schnitt mehr?“**\n\nEin lineares DNA-Modell ist 30 bp lang. Du siehst einen der beiden Stränge. Die Abstände erleichtern nur das Lesen.\n\n5'-TAC AGT ACT GCA AGT ATT GTC AGT ACT TAG-3'\n\nEin Restriktionsenzym erkennt 5'-AGT ACT-3' und schneidet beide Stränge in der Mitte dieser Folge. Es schneidet an allen passenden Stellen.\n\n1. Erkläre, welche Bindungen das Enzym dort trennt.\n2. Bestimme die Schnittpositionen vom linken Ende aus und die Längen der Fragmente in ihrer Reihenfolge.\n3. In einer Variante wurde das sechste Triplett von 5'-ATT-3' zu 5'-ACT-3' geändert. Der Gegenstrang passt dazu. Wie ändert sich die Folge der Fragmentlängen?\n4. Prüfe beide Ergebnisse mit der Gesamtlänge.\n\nVersuch es zuerst allein. Wenn du irgendwo unsicher bist, sag mir, wo es hakt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8eb86a82-122d-5cae-8f80-bb2850b29c2f"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe alles allein gerechnet, an Teil 3 war ich mir kurz unsicher, habe ihn aber geprüft.\n\n**1. Bindungen**\nDas Enzym trennt in beiden Strängen die Phosphodiesterbindungen im Zucker-Phosphat-Rückgrat, und zwar zwischen den beiden Nukleotiden in der Mitte der Erkennungssequenz (AGT|ACT). AGTACT ist palindromisch: Der Gegenstrang liest sich 5'→3' ebenfalls AGTACT. Deshalb schneidet das Enzym im Gegenstrang an genau gegenüberliegender Stelle, und es entstehen glatte Enden. Die Wasserstoffbrücken zwischen den Basen werden nicht vom Enzym gespalten. Die Stränge lösen sich nur, weil die Fragmente dann getrennt sind.\n\n**2. Schnittpositionen und Fragmente**\nIch nummeriere die Tripletts: 1 TAC (bp 1–3), 2 AGT (4–6), 3 ACT (7–9), 4 GCA (10–12), 5 AGT (13–15), 6 ATT (16–18), 7 GTC (19–21), 8 AGT (22–24), 9 ACT (25–27), 10 TAG (28–30).\n\nAGTACT steht an bp 4–9 (Tripletts 2+3) und an bp 22–27 (Tripletts 8+9). Bei Triplett 5+6 steht AGT ATT, das passt nicht.\n\nSchnitte: nach bp 6 und nach bp 24.\nFragmente: 6 bp, 18 bp, 6 bp (24 − 6 = 18, 30 − 24 = 6).\n\n**3. Variante**\nTriplett 6 wird ACT, also steht an bp 13–18 jetzt AGT ACT. Das ist eine neue Schnittstelle, der Schnitt liegt nach bp 15.\nSchnitte: nach bp 6, 15 und 24.\nFragmente: 6 bp, 9 bp, 9 bp, 6 bp. Das mittlere Fragment mit 18 bp zerfällt also in 9 + 9.\n\n**4. Kontrolle**\nOriginal: 2 Schnitte → 3 Fragmente, 6 + 18 + 6 = 30 bp ✓\nVariante: 3 Schnitte → 4 Fragmente, 6 + 9 + 9 + 6 = 30 bp ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist vollständig richtig. Aus meiner Sicht hast du das Lernziel „Sequenzspezifische DNA-Spaltung erklären“ gemeistert, und es ist gespeichert.\n\n- **Bindungen:** Du hast die Phosphodiesterbindungen im Zucker-Phosphat-Rückgrat beider Stränge genannt. Du hast auch begründet, warum der Gegenstrang an der gegenüberliegenden Stelle geschnitten wird: AGTACT ist palindromisch, deshalb entstehen glatte Enden. Dass die Wasserstoffbrücken nicht vom Enzym gespalten werden, hast du ebenfalls richtig abgegrenzt.\n- **Schnitte und Fragmente:** Die Erkennungsstellen bei bp 4–9 und bp 22–27 hast du richtig gefunden. Auch dass AGT ATT bei bp 13–18 nicht passt, stimmt. Die Schnitte nach bp 6 und 24 und die Fragmente 6, 18 und 6 bp sind korrekt.\n- **Variante:** Die neue Stelle bei bp 13–18 und der zusätzliche Schnitt nach bp 15 stimmen. Der 18-bp-Abschnitt zerfällt in 9 + 9, also ergibt sich 6, 9, 9, 6 bp.\n- **Kontrolle:** Beide Summen ergeben 30 bp, und die Beziehung n Schnitte → n+1 Fragmente passt.\n\nAls Nächstes schlage ich **„Gelelektrophorese auswerten“** vor. Dort geht es darum, wie solche Fragmente im Gel getrennt werden und wie du Bandenmuster mit einem Größenmarker liest. Passt das, oder möchtest du erst noch Fragen zur DNA-Spaltung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8eb86a82-122d-5cae-8f80-bb2850b29c2f"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gelelektrophorese auswerten\n\nDu wertest die DNA-Daten einer erfundenen Person aus. Sie trägt zwei Kopien eines Gens. Woran erkennst du im Gel, ob eine oder beide Kopien zu einer Variante gehören?\n\n**Das Prinzip:** DNA-Stücke wandern in einem elektrischen Feld durch ein Gel. Sie starten in Taschen nahe dem Minuspol. Die Phosphatgruppen im Rückgrat sind negativ geladen, deshalb wandert die DNA zum Pluspol. Das Gel hat feine Poren. Kurze lineare Stücke kommen leichter hindurch und wandern in derselben Zeit weiter als lange. Gleich lange Stücke bilden in ihrer Spur eine Bande. Der Größenmarker läuft in einer eigenen Spur mit und enthält Stücke bekannter Länge in bp. Du liest die Länge einer Probenbande am Marker ab. Liegt eine Bande zwischen der 800-bp- und der 400-bp-Markerbande, ist das Stück länger als 400 bp und kürzer als 800 bp. Den Mittelwert darfst du nicht aus der Strecke schließen.\n\n**Beispielmodell:** Allel L liefert ein 400-bp-Stück, Allel K liefert 200 bp. Zwei Banden bei 400 und 200 bp bedeuten LK. Nur eine Bande bei 200 bp bedeutet KK. Eine Bande heißt also nicht „eine Genkopie“. Du zählst unterscheidbare Längen.\n\n**Deine Aufgabe: „DNA-Spuren von Fischen“**\n\nBei einer Fischart gibt es im Modell zwei Allele eines Gens. Jeder Fisch trägt zwei Genkopien. Von demselben linearen Abschnitt jeder Genkopie liegen viele Exemplare vor. Bei vollständiger Spaltung entstehen aus jedem Exemplar von M zwei Fragmente von 500 bp und 180 bp. Bei N sind es zwei Fragmente von 320 bp und 180 bp. Alle Längen sind sichtbar.\n\nHier sind Beispieldaten aus demselben Gel. Die Zeilen beginnen mit der Bande, die dem Start am nächsten liegt.\n\n| Größenmarker | Fisch X | Fisch Y |\n| --- | --- | --- |\n| 500 bp | Bande | keine |\n| 320 bp | Bande | Bande |\n| 180 bp | Bande | Bande |\n\n1. Erkläre die Wanderrichtung und die unterschiedlichen Wege der DNA-Stücke.\n2. Welche Genotypen haben X und Y? Begründe mit den Höhen der Banden. Warum hat X trotz der Fragmente aus beiden Genkopien nur drei Banden?\n3. Ein dritter Fisch hat den Genotyp MM. Wie sähe seine Spur aus, wenn man den vollständigen Abschnitt ohne Spaltung im selben Gel trennen würde?\n\nVersuch es zuerst allein. Sag mir, wenn du irgendwo unsicher bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "528a3cd3-4a4d-550d-939a-8dc8656446e4"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Dein Fortschritt ist gespeichert: „Sequenzspezifische DNA-Spaltung erklären“ ist gemeistert. „Gelelektrophorese auswerten“ bleibt als aktives Lernziel offen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gelelektrophorese auswerten\n\nDu hast schon einiges geschafft (13 von 24 Zielen in dieser Einheit). Jetzt geht es darum, ein Gel zu lesen. Das ist eine typische Aufgabe im Biologie-LK.\n\n**Worum es geht:** Du wertest die DNA-Daten einer erfundenen Person aus. Sie trägt zwei Kopien eines Gens. Woran erkennst du an den Banden, ob eine oder beide Kopien zu einer bestimmten Variante gehören?\n\n**Zum Einstieg:** Was weißt du schon über die Gelelektrophorese? Erkläre in eigenen Worten, in welche Richtung die DNA im Gel wandert und warum kurze Stücke weiter kommen als lange. Wenn dir das noch unklar ist, sag es einfach. Dann erkläre ich es dir an einem Beispiel.\n\n**Übungsaufgabe: DNA-Spuren von Fischen**\n\nBei einer Fischart gibt es im Modell zwei Allele eines Gens. Jeder Fisch trägt zwei Genkopien. Vom selben linearen Abschnitt jeder Genkopie liegen viele Exemplare vor.\n- Bei vollständiger Spaltung entstehen aus jedem Exemplar von **M** zwei Fragmente mit 500 bp und 180 bp.\n- Bei **N** entstehen zwei Fragmente mit 320 bp und 180 bp.\n- Alle Längen sind sichtbar.\n\nHier sind Beispieldaten aus demselben Gel. Die Zeilen beginnen mit der Bande, die dem Start am nächsten liegt.\n\n| Größenmarker | Fisch X | Fisch Y |\n| --- | --- | --- |\n| 500 bp | Bande | keine |\n| 320 bp | Bande | Bande |\n| 180 bp | Bande | Bande |\n\n1. Erkläre die Wanderrichtung und die unterschiedlichen Wege der DNA-Stücke.\n2. Welche Genotypen haben X und Y? Begründe mit den Höhen der Banden. Warum hat X trotz der Fragmente aus beiden Genkopien nur drei Banden?\n3. Ein dritter Fisch hat den Genotyp MM. Wie sähe seine Spur aus, wenn man den vollständigen Abschnitt ohne Spaltung im selben Gel trennen würde?\n\nNimm dir Zeit und schreib mir deine Antworten. Du kannst auch zuerst mit der Erklärung starten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "528a3cd3-4a4d-550d-939a-8dc8656446e4"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Einstieg:** Die DNA ist wegen der Phosphatgruppen negativ geladen. Im elektrischen Feld wandert sie deshalb zum Pluspol (Anode), also vom Start weg durch das Gel. Das Gel ist ein Netz mit Poren. Kurze Stücke kommen leichter durch und wandern weiter, lange Stücke werden stärker gebremst und bleiben näher am Start.\n\n**1. Wanderrichtung und Wege**\nAlle Fragmente wandern vom Minuspol (Start) zum Pluspol. Die 500-bp-Bande liegt am nächsten am Start, weil dieses Stück am stärksten gebremst wird. Die 180-bp-Bande liegt am weitesten unten. Gleich lange Fragmente wandern gleich weit und bilden eine gemeinsame Bande.\n\n**2. Genotypen**\n- **Fisch Y:** Er hat nur 320 bp und 180 bp. Das sind die Fragmente von N. Die 500-bp-Bande von M fehlt. Also ist Y homozygot **NN**. Beide Banden müssten etwa gleich hoch (gleich stark) sein, weil jede Genkopie je ein 320-bp- und ein 180-bp-Stück liefert.\n- **Fisch X:** Er hat 500, 320 und 180 bp. Die 500 bp stammen von M, die 320 bp von N. X trägt also beide Allele und ist heterozygot **MN**. Die Banden bei 500 und 320 bp sind etwa gleich stark, weil sie je nur von einer Genkopie kommen.\n- **Warum nur drei Banden?** X hat vier Fragmente: 500 und 180 aus M, 320 und 180 aus N. Die beiden 180-bp-Stücke sind gleich lang und wandern gleich weit. Sie liegen deshalb in derselben Bande, und diese müsste etwa doppelt so stark sein. Es gibt vier Fragmente, aber nur drei verschiedene Längen.\n\n**3. Fisch MM ohne Spaltung**\nMit nur einer Schnittstelle ist der ganze Abschnitt so lang wie die Summe der Fragmente: 500 bp + 180 bp = 680 bp. Beide Genkopien sind gleich lang, also gibt es nur **eine Bande bei etwa 680 bp**. Sie liegt oberhalb der 500-bp-Markerbande, näher am Start. Die Banden bei 500 und 180 bp gäbe es dann nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war sehr sauber gelöst. Das Ziel **Gelelektrophorese auswerten** ist aus meiner Sicht gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Wanderung und Trennung:** Du hast die negativen Phosphatgruppen als Ursache genannt, die Wanderung zum Pluspol und die Trennung nach Länge durch die Gelporen. Gleich lange Stücke bilden eine gemeinsame Bande.\n- **Genotypen:** Y ist NN, weil die 500-bp-Bande fehlt. X ist MN, weil die 500 bp von M und die 320 bp von N stammen.\n- **Drei Banden bei vier Fragmenten:** Die beiden 180-bp-Stücke aus M und N laufen auf gleicher Höhe. Du hast richtig ergänzt, dass diese Bande etwa doppelt so stark ist. Du hast also unterscheidbare Längen gezählt und keine Genkopien.\n- **Transfer:** Für MM ohne Spaltung hast du eine einzelne Bande bei 680 bp vorhergesagt. Sie liegt oberhalb der 500-bp-Markerbande, näher am Start.\n\nWichtig für die Praxis: Die Anzahl der Banden sagt nichts über die Anzahl der Genkopien. Entscheidend sind die unterscheidbaren Längen und ihre Lage zum Größenmarker.\n\nAls Nächstes schlägt das System die Aufgabe **„Verblasste Schilder im Obstgarten“** vor. Dort leitest du Fragmentlängen aus Erkennungsstellen ab, erklärst die Trennung im Gel und prüfst, welche Allelkombinationen zu den Banden passen. Alternativ könntest du **„DNA gezielt verändern“** oder **„CRISPR/Cas erläutern“** wählen.\n\nMöchtest du mit dem Vorschlag weitermachen, oder hast du erst noch Fragen zur Gelelektrophorese?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8eb86a82-122d-5cae-8f80-bb2850b29c2f",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4b407d23-5cc9-5351-ba96-5c35bbb05ed3"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verblasste Schilder im Obstgarten\n\nDas ist eine **Prüfung** mit maximal **12 Punkten**. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vor der Abgabe prüfe oder bespreche ich keine Teilaufgabe und gebe keine Hinweise. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt.\n\n---\n\nIn einem Obstgarten sind die Schilder an den Bäumen verblasst. Ein Labor prüft die Einträge im alten Verzeichnis. Im erfundenen Beispiel trägt jeder Baum zwei Kopien eines Gens. Es gibt nur die Allele R, S und T. Von beiden Genkopien liegen viele Exemplare desselben linearen Abschnitts mit je 960 bp vor.\n\n**A · Die Bäume P und Q**\n\nEnzym E erkennt 5'-GAT ATC-3' und schneidet beide Stränge genau in der Mitte dieser Folge. Alle Erkennungsstellen liegen an den Positionen in der Tabelle. Für jedes Allel steht dort die Basenfolge eines Strangs. Die Spaltenüberschrift gibt den Abstand vom linken Ende zur Mitte der Folge an. In allen Exemplaren schneidet E an jeder Erkennungsstelle.\n\n| Allel | 210 bp | 450 bp | 510 bp | 750 bp |\n| --- | --- | --- | --- | --- |\n| R | 5'-GAT ATC-3' | 5'-GAC ATC-3' | 5'-GAT ATC-3' | 5'-GAC ATC-3' |\n| S | 5'-GAC ATC-3' | 5'-GAT ATC-3' | 5'-GAC ATC-3' | 5'-GAT ATC-3' |\n| T | 5'-GAT ATC-3' | 5'-GAC ATC-3' | 5'-GAC ATC-3' | 5'-GAT ATC-3' |\n\n1. Erkläre am Unterschied der beiden Basenfolgen, wo E schneidet und welche Bindungen es dabei trennt.\n2. Leite für jedes Allel die Längen der Fragmente von links nach rechts ab. Prüfe deine Rechnung für ein Allel mit der Gesamtlänge.\n\nIm Gel liegen die Starttaschen am Minuspol. Die Zeilen der Tabelle folgen den Banden von dort aus in Laufrichtung. Ein Punkt bedeutet, dass auf dieser Höhe eine Bande liegt. Alle vorkommenden Längen sind sichtbar und voneinander zu unterscheiden. Die Helligkeit wurde nicht erfasst.\n\n| Größenmarker | P | Q |\n| --- | --- | --- |\n| 540 bp | • | • |\n| 450 bp | | • |\n| 300 bp | | • |\n| 210 bp | • | • |\n\n3. Erkläre, wie die Reihenfolge der Markerbanden zustande kommt. Nenne dabei die Ursache für die Ladung der DNA.\n4. Welche Genotypen sind für P und Q jeweils möglich? Begründe deine Auswahl mit dem Marker und den Fragmenten. Erkläre auch, was die am weitesten gewanderte Bande allein über die beiden Bäume verrät.\n\n**B · Ein weiterer Eintrag**\n\nFür Baum U gibt es nur Daten zu einem anderen Enzym F. In R gibt es genau eine Erkennungsstelle für F. Wenn F dort schneidet, liegt der Schnitt nach 360 bp. In S und T gibt es keine Erkennungsstelle. Bei U sieht man Banden auf Höhe der Marker für 960 bp, 600 bp und 360 bp. Ob F jedes Exemplar mit passender Stelle geschnitten hat, ist unbekannt.\n\n5. Im Verzeichnis steht: „U trägt R. Die Bande für das längste Stück beweist, dass U dieses Allel nur einmal trägt.“ Prüfe beide Sätze. Belege dein Urteil mit den Banden und gib alle Genotypen an, die der Befund zulässt.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "528a3cd3-4a4d-550d-939a-8dc8656446e4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Schnittstelle und Bindungen**\nE erkennt GAT ATC. Die Folge ist palindromisch: Der Gegenstrang lautet ebenfalls 5'-GATATC-3'. E schneidet in der Mitte zwischen T und A (GAT↓ATC), in beiden Strängen an derselben Stelle, also glatt.\n\nGetrennt werden die Phosphodiesterbindungen im Zucker-Phosphat-Rückgrat, und zwar je eine pro Strang. Die Wasserstoffbrücken zwischen den Basen lösen sich danach von selbst. Die Variante GAC ATC unterscheidet sich an der dritten Base (C statt T). Diese Folge wird nicht erkannt, und E schneidet dort nicht.\n\n**2. Fragmentlängen (von links nach rechts)**\nGeschnitten wird nur bei GAT ATC.\n- **R:** Schnitte bei 210 und 510. Fragmente: 210, 300 (510−210), 450 (960−510).\n- **S:** Schnitte bei 450 und 750. Fragmente: 450, 300 (750−450), 210 (960−750).\n- **T:** Schnitte bei 210 und 750. Fragmente: 210, 540 (750−210), 210 (960−750).\n\nProbe für T: 210 + 540 + 210 = 960. Das passt zur Gesamtlänge. Für R gilt 210 + 300 + 450 = 960, für S ebenso.\n\n**3. Reihenfolge der Markerbanden**\nDie DNA ist negativ geladen, weil jedes Nukleotid im Rückgrat eine Phosphatgruppe trägt. Im elektrischen Feld wandert sie vom Minuspol (Start) zum Pluspol. Im Gel bremsen die Poren lange Stücke stärker als kurze. Deshalb liegt 540 bp am nächsten am Start, danach folgen 450, 300 und zuletzt 210 bp, das am weitesten gewanderte Stück.\n\n**4. Mögliche Genotypen**\n- **P** hat nur 540 und 210 bp.\n  - 540 bp liefert nur T.\n  - R und S würden 450 und 300 bp liefern, diese Banden fehlen.\n  - Also ist P nur **TT**. T liefert 210, 540 und 210, das ergibt die beiden Banden.\n- **Q** hat 540, 450, 300 und 210 bp.\n  - 540 bp verlangt T.\n  - 450 und 300 bp verlangen R oder S.\n  - Möglich sind also **RT** und **ST**.\n  - RS scheidet aus, weil dann 540 fehlt. TT scheidet aus, weil dann 450 und 300 fehlen.\n  - R und S liefern dieselben Fragmente (210, 300, 450), deshalb kann ich sie im Gel nicht unterscheiden.\n- **Bande bei 210 bp:** Alle drei Allele liefern 210 bp. Die Bande sagt nur, dass beide Bäume mindestens ein Allel haben, das geschnitten wurde. Sie unterscheidet die Genotypen nicht und verrät nichts darüber, welche Allele vorliegen. Die Helligkeit wurde nicht erfasst, also kann ich auch keine Mengen vergleichen.\n\n**Teil B**\n\n**5. Prüfung der Verzeichnis-Einträge**\nMit F ergibt R zwei Fragmente: 360 und 600 bp (960−360). S und T bleiben ungeschnitten und liefern 960 bp. U zeigt Banden bei 960, 600 und 360 bp.\n\n- **Satz 1 („U trägt R“): richtig.** 600 und 360 bp können nur aus dem Schnitt von R stammen, denn S und T haben keine F-Stelle.\n- **Satz 2 („Die 960-bp-Bande beweist, dass U R nur einmal trägt“): nicht belegt, also falsch.** Die 960-bp-Bande kann auf zwei Wegen entstehen:\n  - von S oder T, die ungeschnitten bleiben,\n  - von einer R-Kopie, die F nicht geschnitten hat, weil es unbekannt ist, ob F jedes Exemplar geschnitten hat.\n\nZulässige Genotypen sind daher:\n- **RR**, wenn ein Teil der R-Exemplare ungeschnitten blieb,\n- **RS**,\n- **RT**.\n\nAusgeschlossen sind SS, TT und ST, weil dann 600 und 360 bp fehlen würden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Die Prüfung „Verblasste Schilder im Obstgarten“ ist gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n**Bewertung nach Kriterien**\n\n- **A1: Fragmentlängen (3/3).**\n  - Du hast richtig erkannt, dass E nur bei GAT↓ATC schneidet. GAC ATC wird nicht erkannt.\n  - Du hast die Phosphodiesterbindungen im Zucker-Phosphat-Rückgrat beider Stränge genannt.\n  - Die Längen stimmen: R 210/300/450, S 450/300/210, T 210/540/210.\n  - Deine Summenprobe 210 + 540 + 210 = 960 bp passt.\n- **A2: Reihenfolge der Banden (3/3).** Du hast die negative Ladung auf die Phosphatgruppen zurückgeführt, die Wanderung zum Pluspol erklärt und die Bremswirkung der Gelporen auf lange Stücke genannt. Die Reihenfolge 540, 450, 300, 210 ist korrekt.\n- **A3: Genotypen (3/3).**\n  - P ist nur TT, weil 450 und 300 bp fehlen.\n  - Q ist RT oder ST. Du hast RS und TT sauber ausgeschlossen und gesehen, dass R und S im Gel nicht zu unterscheiden sind.\n  - Die 210-bp-Bande kommt bei allen Allelen vor und trennt deshalb keine Genotypen. Dass die Helligkeit nicht erfasst wurde, hast du ebenfalls beachtet.\n- **B: Verzeichniseintrag (3/3).**\n  - Satz 1 stimmt, weil 600 und 360 bp nur von R stammen können.\n  - Satz 2 ist nicht belegt, weil die 960-bp-Bande von S oder T kommen kann oder von ungeschnittenem R.\n  - Die zulässigen Genotypen RR, RS und RT hast du vollständig angegeben.\n\nDie Musterlösung stimmt mit deiner Argumentation überein. Besonders gut war, dass du in Teil B die offene Frage der unvollständigen Spaltung nicht übergangen hast. Bei einer Genotypbestimmung ist das oft der entscheidende Punkt.\n\nAls Nächstes schlägt das System **„DNA gezielt verändern“** vor. Dort geht es darum, wie Fremd-DNA mit Plasmiden oder Viren in Wirtszellen gelangt und wie Klone entstehen. Alternativ gibt es **„CRISPR/Cas erläutern“**.\n\nMöchtest du mit dem Vorschlag weitermachen, oder bleibst du noch bei der Prüfung und möchtest etwas besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+      "expectedStateVersion": 38,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "528a3cd3-4a4d-550d-939a-8dc8656446e4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 21.7
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: DNA gezielt verändern\n\nIn einem Fläschchen aus der Apotheke steckt Insulin. Manche Hersteller gewinnen es mithilfe von Bakterien. Zwei Fragen leiten uns durch dieses Ziel:\n- Wie kommt ein Bakterium an ein Stück menschlicher Erbinformation?\n- Woher haben später so viele seiner Nachkommen dasselbe Stück?\n\n**Zum Einstieg:** Was weißt du schon darüber, wie fremde DNA in eine Zelle gelangt und dort weitergegeben wird? Schreib mir deine Idee in eigenen Worten. Wenn das für dich neu ist, sag es einfach. Dann erkläre ich es dir an einem Beispiel.\n\n**Übungsaufgabe: Zwei Familien von Hefezellen**\n\nIn einem erfundenen Modell nimmt eine Hefezelle ein Plasmid mit einem fremden Gen auf. Das Gen enthält die Bauanleitung für ein Protein, das an der Bildung eines Farbstoffs mitwirkt. Bei der ersten Teilung erhält nur die Tochterzelle P Plasmide. Die andere Tochterzelle Q erhält keines. Die Ringe bleiben eigenständig. Danach bekommt jede Tochter einer Zelle mit Plasmiden Kopien der Ringe. Von außen kommt keine DNA hinzu.\n\n1. Wie kam das Gen in die erste Zelle, und wie wird es danach in einer der beiden Familien kloniert?\n2. Begründe, warum eine Untersuchung allein der Chromosomen beider Familien den Unterschied hier nicht zeigt.\n\nSchreib mir deine Gedanken. Du kannst auch zuerst mit dem Einstieg beginnen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

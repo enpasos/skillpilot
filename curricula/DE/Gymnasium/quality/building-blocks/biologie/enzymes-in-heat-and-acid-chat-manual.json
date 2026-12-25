@@ -1,0 +1,985 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "66ef3544-de4a-5b01-8bd5-47a18810adb5",
+ "label": "enzymes-in-heat-and-acid",
+ "title": "Enzyme bei Hitze und Säure",
+ "taskId": "e909f658-57d1-5470-adf8-4079e2764f7a",
+ "contentSha256": "sha256:97994c6498b0f0be5a9a396b007b6fa6989afbb37578422b3a305770c5f6d969",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 88: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 11,
+  "sequence": [
+   "what-a-single-cell-can-do",
+   "traces-of-bacteria-inside-cells",
+   "models-of-the-cell-membrane",
+   "water-and-salts-entering-a-root",
+   "onion-cells-in-salt-water",
+   "road-salt-in-soil-after-winter",
+   "how-an-enzyme-splits-lactose",
+   "enzymes-in-heat-and-acid",
+   "when-an-enzyme-slows-down",
+   "planning-a-starch-digestion-experiment",
+   "checking-starch-digestion-data"
+  ],
+  "leftOpen": [
+   "Enzymaktivität bei Substrat- und pH-Änderung"
+  ],
+  "status": "complete",
+  "turns": 131,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/manual/walk-manual-transcript-131.json",
+   "finalSha256": "sha256:1f09613e0cc10af7855f129fea5dfc9c423ea5fbdfc61a60b1a07bae262a39de",
+   "sha256": "sha256:4a23f6efd3642e4622ad5c7f3c392cd1c3e947f0074a204d54eb5b42bb17dbb9",
+   "bytes": 534934,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 88,
+   "firstGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 87
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+     "completed": true,
+     "turn": 90,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+     "completed": true,
+     "turn": 94,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 92,
+   "conversation": 15,
+   "stoppedAtGoalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 93,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e909f658-57d1-5470-adf8-4079e2764f7a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da4ab9ebde317a25091d61900f6a245e809bba2fb6efc260709d8e4ed5fd380f",
+    "rubricRevision": "sha256:da7aad2518d9f686a8043ac031ec7fd289d971c027b521699ca844379940eb95",
+    "fingerprint": "sha256:29dd8173df5943b11ef87da1537b50183ee32e74a0d39e6d59a4f9acc8aee194",
+    "passedAt": "2026-12-25T09:15:24.138845Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 95,
+   "taskCoverage": 1,
+   "handedInTurn": 96,
+   "evaluatedInTurn": 96,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 96,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 96,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da4ab9ebde317a25091d61900f6a245e809bba2fb6efc260709d8e4ed5fd380f",
+    "rubricRevision": "sha256:da7aad2518d9f686a8043ac031ec7fd289d971c027b521699ca844379940eb95",
+    "fingerprint": "sha256:29dd8173df5943b11ef87da1537b50183ee32e74a0d39e6d59a4f9acc8aee194",
+    "passedAt": "2026-12-25T09:15:24.138845Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+   "toTitle": "Substratabhängigkeit der Enzymaktivität deuten",
+   "to": {
+    "block": "when-an-enzyme-slows-down",
+    "unitId": "ecf08525-cffd-5cf4-aea2-62123263937c"
+   },
+   "turn": 97,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 87,
+   "goalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 91,
+   "goalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 95,
+   "goalId": "e909f658-57d1-5470-adf8-4079e2764f7a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 97,
+   "goalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:13:04.757Z",
+   "endedAt": "2026-12-25T09:14:02.288Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:14:02.976Z",
+   "endedAt": "2026-12-25T09:15:50.626Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad": "Temperaturabhängigkeit der Enzymaktivität deuten",
+  "d06adc48-b845-54af-b17c-06b5cb910b11": "pH-Abhängigkeit der Enzymaktivität deuten",
+  "e909f658-57d1-5470-adf8-4079e2764f7a": "Wie gehen die Etiketten ab?",
+  "1984fd66-c117-5c29-87b3-1c1626e4ba81": "Substratabhängigkeit der Enzymaktivität deuten",
+  "d5548c48-7c0a-562e-b09b-b101c6ed732b": "Fragestellungen aus Phänomenen entwickeln"
+ },
+ "cost": {
+  "coachUsd": 0.83,
+  "learnerUsd": 0.2036,
+  "totalUsd": 1.0336
+ },
+ "startedAt": "2026-12-25T09:13:04.757Z",
+ "finishedAt": "2026-12-25T09:15:50.626Z",
+ "transcript": [
+  {
+   "index": 87,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Temperaturabhängigkeit der Enzymaktivität deuten\n\nEin Apfelstück wird an der Luft braun, im Kühlschrank dauert das länger. Ist das Enzym, das die Bräunung auslöst, durch die Kälte schon beschädigt?\n\nHier sind Beispieldaten für das Apfelenzym. Jede Probe enthält gleich viel Enzym und Substrat im gleichen Volumen, der Säuregrad ist gleich, und Sauerstoff ist reichlich vorhanden.\n\n| Temperatur | Produkt in der 1. Minute |\n| --- | --- |\n| 8 °C | 5 mg |\n| 33 °C | 23 mg |\n| 80 °C | 2 mg |\n\nOhne Enzym entsteht bei keiner Temperatur messbares Produkt.\n\n**Deine erste Überlegung:** Was liest du aus diesen Daten ab? Warum steigt die Aktivität zunächst an und fällt bei 80 °C wieder ab? Kannst du allein aus der Tabelle sagen, ob das Enzym bei 8 °C oder bei 80 °C beschädigt ist?\n\nSchreib einfach, was du dir dazu denkst. Wenn dir etwas unklar ist, erkläre ich es dir gern. Danach bekommst du eine Aufgabe, die alles verbindet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d06adc48-b845-54af-b17c-06b5cb910b11"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Temperaturabhängigkeit der Enzymaktivität deuten\n\nEin Stück Apfel wird an der Luft braun, im Kühlschrank dauert das länger. Hat die Kälte das Enzym dabei schon beschädigt? Genau das lernst du heute aus Messdaten zu beurteilen.\n\nDer Anfang ist offen: Wie würdest du dir erklären, dass die Enzymaktivität mit der Temperatur zuerst steigt und bei starker Hitze wieder abfällt? Schreib mir ruhig deine erste Idee. Wenn dir das noch neu ist, erkläre ich es dir gern mit einem Beispiel.\n\nDanach kommt eine Aufgabe mit Daten zu einem Enzym, das Gelatine spaltet:\n\nIn einem Laborbeispiel spaltet ein Enzym die Proteinketten in Gelatine. Das Labor misst die Zeit, bis jeweils 18 mg Gelatine gespalten sind. Alle Proben starten mit gleich viel Gelatine und gleich viel frischem Enzym bei gleichem Säuregrad und Volumen. Die Gelatine bleibt bei allen Temperaturen gelöst. In Kontrollen ohne Enzym ist während der Messzeit keine Spaltung messbar.\n\n| Temperatur | 14 °C | 36 °C | 54 °C | 68 °C |\n| --- | --- | --- | --- | --- |\n| Zeit in Sekunden | 84 | 24 | 32 | 144 |\n\n1. Ordne die Proben von der höchsten zur niedrigsten mittleren Aktivität. Um welchen Faktor ist die mittlere Aktivität bei 36 °C höher als bei 14 °C? Erkläre den Verlauf.\n2. In einem zweiten Versuch hält das Labor frische Enzymproben ohne Gelatine gleich lange bei den vier Temperaturen. Dann prüft es alle bei 36 °C mit frischer Gelatine. In der Reihenfolge der Tabelle dauern die Tests nun 24 s, 24 s, 24 s und 84 s. Bei welcher Temperatur gibt es einen Hinweis auf eine anhaltende Schädigung? Erkläre auch, was du über die Probe bei 54 °C sagen kannst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d06adc48-b845-54af-b17c-06b5cb910b11"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+      "expectedStateVersion": "58"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+      "expectedStateVersion": 58
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei höherer Temperatur bewegen sich die Teilchen schneller und stoßen öfter zusammen, deshalb läuft die Reaktion schneller. Bei zu großer Hitze verändert sich wohl die Form des Enzyms, sodass das Substrat nicht mehr ins aktive Zentrum passt, und dann sinkt die Aktivität wieder.",
+   "coach": [
+    "Das ist eine gute erste Idee, und sie trägt schon die wichtigsten Gedanken:\n\n- **Anstieg:** Bei höherer Temperatur bewegen sich die Teilchen schneller und treffen häufiger zusammen. Dazu kommt, dass mehr Teilchen genug Energie haben, um die Energiehürde der Reaktion zu überwinden.\n- **Abfall:** Das Enzym ist ein Protein. Bei starker Hitze lösen sich viele der schwachen Anziehungen, die seine Form halten. Es denaturiert, das aktive Zentrum verformt sich, und das Substrat passt schlechter.\n\nEin niedriger Messwert allein beweist aber noch keine Denaturierung. Er kann auch von der Temperatur selbst kommen. Deshalb gibt es den zweiten Versuch: Die Enzymproben werden erst ohne Substrat bei den Temperaturen gehalten und dann alle bei derselben Temperatur getestet.\n\nJetzt bist du dran. Löse die Aufgabe bitte selbst. Rechne und begründe jeweils:\n\n1. Ordne die vier Proben von der höchsten zur niedrigsten mittleren Aktivität. Um welchen Faktor ist die Aktivität bei 36 °C höher als bei 14 °C? Erkläre den Verlauf.\n2. Bei welcher Temperatur gibt es im zweiten Versuch einen Hinweis auf eine anhaltende Schädigung? Was kannst du über die Probe bei 54 °C sagen, und was nicht?\n\nTipp: Gleiche Gelatinemenge heißt, dass eine kürzere Zeit eine höhere mittlere Aktivität bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nRechenweg: Bei gleicher Gelatinemenge (18 mg) ist die mittlere Aktivität = 18 mg : Zeit.\n- 14 °C: 18 : 84 ≈ 0,21 mg/s\n- 36 °C: 18 : 24 = 0,75 mg/s\n- 54 °C: 18 : 32 ≈ 0,56 mg/s\n- 68 °C: 18 : 144 = 0,125 mg/s\n\nReihenfolge von hoch nach niedrig: 36 °C > 54 °C > 14 °C > 68 °C.\n\nFaktor 36 °C zu 14 °C: 84 s : 24 s = 3,5. Die Aktivität ist bei 36 °C 3,5-mal so hoch. Kontrolle: 0,75 : 0,214 ≈ 3,5, das passt.\n\nErklärung des Verlaufs: Bei 14 °C bewegen sich die Teilchen langsam, es gibt wenige Zusammenstöße und wenige Teilchen mit genug Energie. Bei 36 °C ist beides deutlich höher, deshalb ist die Aktivität am größten. Bei 54 °C sinkt sie schon wieder, und bei 68 °C ist sie sehr niedrig. Das passt zur Denaturierung, denn die Form des Enzyms und sein aktives Zentrum verändern sich. Allein aus dem ersten Versuch ist das aber nur eine Vermutung.\n\n**Aufgabe 2**\n\nNach dem Halten bei 14, 36 und 54 °C dauert der Test bei 36 °C jeweils 24 s, also so lang wie bei frischem Enzym. Nur bei 68 °C dauert er 84 s statt 24 s. Dort ist die Aktivität auf 24 : 84 ≈ 29 % gesunken, es sind also etwa 71 % verloren. Das ist der Hinweis auf eine anhaltende Schädigung bei 68 °C.\n\nZu den anderen Proben: Bei 14 °C hat die Kälte das Enzym nicht geschädigt. Es war nur langsam, und die Wirkung ist umkehrbar.\n\nZur Probe bei 54 °C: Nach dem Halten bei 54 °C ist das Enzym bei 36 °C wieder voll aktiv (24 s). Es gibt also keinen Hinweis auf eine bleibende Schädigung. Die geringere Aktivität im ersten Versuch (32 s) kommt demnach nicht von einer dauerhaften Denaturierung in der Vorbehandlung.\n\nWas ich nicht sagen kann: Ich weiß nicht, ob das Enzym bei 54 °C während der Messung selbst schon kurz oder teilweise verändert war. Ich weiß auch nicht, ob es bei längerem Halten bei 54 °C doch geschädigt würde, denn dazu müsste man die Haltezeit verändern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Temperaturabhängigkeit der Enzymaktivität deuten“ ist in meiner Einschätzung gemeistert und gespeichert. Das hast du allein gezeigt:\n\n- **Aktivitäten ordnen und rechnen:** Du hast aus den Zeiten bei gleicher Gelatinemenge die mittleren Aktivitäten berechnet und richtig geordnet (36 °C > 54 °C > 14 °C > 68 °C). Den Faktor 3,5 hast du zusätzlich durch eine zweite Rechnung kontrolliert.\n- **Verlauf erklären:** Den Anstieg hast du mit Teilchenbewegung und Energie begründet. Den Abfall hast du mit der Denaturierung und dem veränderten aktiven Zentrum erklärt. Dabei hast du richtig gesagt, dass der erste Versuch allein das nur nahelegt.\n- **Kontrollversuch deuten:** Nur bei 68 °C bleibt die Aktivität nach dem Abkühlen auf etwa 29 % verringert, das ist der Hinweis auf eine anhaltende Schädigung. Bei 14 °C hat die Kälte nur gebremst.\n- **Aussage begrenzen:** Bei 54 °C hast du sauber getrennt, was die Daten zeigen (keine bleibende Schädigung) und was offen bleibt (Verhalten während der Messung, längere Haltezeit).\n\nAls Nächstes schlägt das System „pH-Abhängigkeit der Enzymaktivität deuten“ vor. Ist das für dich in Ordnung, oder möchtest du noch bei der Temperatur bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+      "expectedStateVersion": 58
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d06adc48-b845-54af-b17c-06b5cb910b11"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: pH-Abhängigkeit der Enzymaktivität deuten\n\nBeim Kauen von Brot beginnt im Mund der Stärkeabbau durch die Speichelamylase. Im Magen ist es etwa genauso warm, und trotzdem verliert das Enzym dort seine Wirkung. Warum? Heute lernst du, das aus Messdaten zu deuten.\n\nErst deine Idee: Was könnte der Unterschied zwischen Mund und Magen sein, wenn die Temperatur nicht der Grund ist? Und wie könnte sich so etwas auf ein Enzym auswirken? Wenn du unsicher bist, erkläre ich es dir gern mit einem Beispiel.\n\nDanach kommt diese Aufgabe:\n\nBei der Herstellung eines Sirups wird ein Zucker gespalten. Auch ohne Enzym kann die Säure im Sirup einen Teil davon spalten. Das Labor misst, wie viel Produkt direkt nach dem Start in derselben kurzen Zeit entsteht. In dieser Zeit ändert sich die verfügbare Zuckermenge kaum. Für jeden pH-Wert gibt es eine Kontrolle ohne Enzym. Alle Proben enthalten zu Beginn gleich viel Zucker im gleichen Volumen bei gleicher Temperatur. Die Enzymmenge ist in allen Proben mit Enzym gleich. Die Tabelle zeigt Beispieldaten in Milligramm.\n\n| pH-Wert | 3,2 | 4,2 | 5,2 | 6,2 |\n| --- | --- | --- | --- | --- |\n| mit Enzym | 38 | 41 | 36 | 15 |\n| ohne Enzym | 25 | 14 | 3 | 2 |\n\n1. Bei welchem pH-Wert entsteht insgesamt am meisten Produkt?\n2. Bestimme für jeden pH-Wert, wie viel zusätzliches Produkt mit Enzym entsteht. Wo liegt nach diesem Vergleich das gemessene Aktivitätsoptimum?\n3. Wie erklärst du die geringere Wirkung des Enzyms zu beiden Seiten dieses Werts?\n4. Schlage zwei weitere pH-Werte vor, mit denen du das Optimum genauer suchen würdest, und begründe deine Wahl."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+      "expectedStateVersion": 59
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1984fd66-c117-5c29-87b3-1c1626e4ba81"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+      "expectedStateVersion": 60
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Das Ziel „Temperaturabhängigkeit der Enzymaktivität deuten“ ist gespeichert. Beim nächsten Mal machen wir mit der pH-Abhängigkeit weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: pH-Abhängigkeit der Enzymaktivität deuten\n\nBeim Kauen von Brot beginnt schon im Mund der Abbau von Stärke. Die Speichelamylase spaltet dabei lange Stärkeketten. Im Magen ist es etwa genauso warm, und doch verliert das Enzym dort seine Wirkung. Das liegt am pH-Wert, denn der Magensaft ist sauer.\n\n**Beispieldaten (Speichelamylase, 37 °C, in der ersten Minute):**\n\n| pH-Wert | 3 | 5 | 7 | 9 |\n| --- | --- | --- | --- | --- |\n| abgebaute Stärke (mg) | 2 | 17 | 36 | 13 |\n\nDie Aktivität steigt von pH 3 bis pH 7 und liegt bei pH 9 wieder niedriger. Bei pH 7 wird am meisten Stärke gespalten. Das ist das *gemessene* pH-Optimum, also der günstigste der geprüften Werte. Das genaue Optimum kennen wir nicht, denn bei pH 6,8 könnte die Amylase noch etwas aktiver sein. Dazu fehlt eine Messung.\n\nDer Grund liegt in den Ladungen am Enzym. Bei sinkendem pH nehmen Gruppen am Enzym positiv geladene Wasserstoffionen auf. Eine negativ geladene Gruppe kann dadurch neutral werden. Dann fällt die Anziehung zu einem positiv geladenen Nachbarn weg. Bei steigendem pH kann die Gruppe das Ion wieder abgeben. So kann sich die Form des aktiven Zentrums ändern. Auch bei gleicher Form kann eine Gruppe mit veränderter Ladung die Spaltung schlechter unterstützen.\n\n**Jetzt bist du dran:**\n\nBei der Herstellung eines Sirups wird ein Zucker gespalten. Auch ohne Enzym kann die Säure im Sirup einen Teil davon spalten. Das Labor misst, wie viel Produkt direkt nach dem Start in derselben kurzen Zeit entsteht. In dieser Zeit ändert sich die verfügbare Zuckermenge kaum. Für jeden pH-Wert gibt es eine Kontrolle ohne Enzym. Alle Proben enthalten zu Beginn gleich viel Zucker im gleichen Volumen bei gleicher Temperatur. Die Enzymmenge ist in allen Proben mit Enzym gleich. Die Tabelle zeigt Beispieldaten in Milligramm.\n\n| pH-Wert | 3,2 | 4,2 | 5,2 | 6,2 |\n| --- | --- | --- | --- | --- |\n| mit Enzym | 38 | 41 | 36 | 15 |\n| ohne Enzym | 25 | 14 | 3 | 2 |\n\n1. Bei welchem pH-Wert entsteht insgesamt am meisten Produkt?\n2. Bestimme für jeden pH-Wert, wie viel zusätzliches Produkt mit Enzym entsteht. Wo liegt nach diesem Vergleich das gemessene Aktivitätsoptimum?\n3. Wie erklärst du die geringere Wirkung des Enzyms zu beiden Seiten dieses Werts?\n4. Schlage zwei weitere pH-Werte vor, mit denen du das Optimum genauer suchen würdest. Begründe deine Wahl.\n\nWenn du bei einem Teil unsicher bist, sag es gern. Dann erkläre ich dir den fehlenden Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1984fd66-c117-5c29-87b3-1c1626e4ba81"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Insgesamt am meisten Produkt entsteht bei pH 4,2 mit 41 mg.\n\n**2.** Zusätzliches Produkt = mit Enzym minus ohne Enzym:\n- pH 3,2: 38 − 25 = 13 mg\n- pH 4,2: 41 − 14 = 27 mg\n- pH 5,2: 36 − 3 = 33 mg\n- pH 6,2: 15 − 2 = 13 mg\n\nProbe: Die Differenzen stimmen mit den Tabellenwerten überein. Das gemessene Aktivitätsoptimum liegt bei pH 5,2 (33 mg), nicht bei pH 4,2. Bei pH 4,2 sieht es nur wegen der Säurespaltung ohne Enzym höher aus.\n\n**3.** Zu beiden Seiten von pH 5,2 ändert sich die Ladung von Gruppen am Enzym. Bei niedrigerem pH nehmen Gruppen mehr H⁺-Ionen auf, bei höherem pH geben sie welche ab. Dadurch fallen Anziehungen zwischen geladenen Gruppen weg oder es entstehen neue, und die Form des aktiven Zentrums kann sich verändern. Auch bei gleicher Form kann eine veränderte Ladung die Spaltung schlechter unterstützen. Deshalb sinkt die Aktivität sowohl bei pH 3,2 und 4,2 als auch bei pH 6,2.\n\n**4.** Ich würde pH 4,7 und pH 5,7 messen. Das Optimum liegt nach den Daten zwischen 4,2 und 6,2, und der höchste Wert ist bei 5,2. Mit 4,7 und 5,7 sieht man, ob die Aktivität links oder rechts von 5,2 noch höher liegt. Auch hier müsste ich wieder die Kontrolle ohne Enzym mitmessen, damit ich die Differenz bilden kann.",
+   "coach": [
+    "Das war eine starke Lösung. Du hast alle vier Teile selbstständig und richtig bearbeitet:\n\n- **Gesamtmenge:** Du hast pH 4,2 mit 41 mg als höchste Gesamtmenge genannt.\n- **Vergleich mit der Kontrolle:** Du hast den Ertrag durch das Enzym für jeden pH-Wert berechnet (13, 27, 33 und 13 mg). Daraus hast du das gemessene Optimum bei pH 5,2 abgeleitet. Du hast auch erkannt, dass pH 4,2 nur wegen der Säurespaltung ohne Enzym höher aussah.\n- **Deutung:** Du hast den Verlauf mit der Aufnahme und Abgabe von H⁺-Ionen erklärt. Dabei ändern sich die Ladungen am Enzym, und die Form oder Funktion des aktiven Zentrums leidet.\n- **Weitere Messpunkte:** Du hast pH 4,7 und pH 5,7 vorgeschlagen und gut begründet. Dass du die Kontrolle ohne Enzym wieder mitmessen willst, war ein guter Gedanke.\n\nAus meiner Sicht hast du das Lernziel „pH-Abhängigkeit der Enzymaktivität deuten“ gemeistert. Ich habe es gespeichert.\n\nAls Nächstes schlägt das System die Prüfung „Wie gehen die Etiketten ab?“ vor. Darin geht es um die Aktivität eines Enzyms beim Klebstoffabbau, einen unbekannten pH-Wert und die Prüfung einer Empfehlung. Alternativ kannst du ein anderes Ziel wählen, zum Beispiel „Substratabhängigkeit der Enzymaktivität deuten“.\n\nPasst es für dich, mit der vorgeschlagenen Prüfung weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben oder ein anderes Ziel wählen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d06adc48-b845-54af-b17c-06b5cb910b11",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e909f658-57d1-5470-adf8-4079e2764f7a"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie gehen die Etiketten ab?\n\nDas ist eine Prüfung, die wie eine Klausur funktioniert. Du arbeitest alleine und gibst am Ende alles auf einmal ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Es sind maximal **12 Punkte** erreichbar. Du kannst schriftlich antworten.\n\n---\n\n**Aufgabe**\n\nEin erfundener Betrieb will Etiketten von Gläsern lösen. Ein Enzym spaltet den Klebstoff in wasserlösliche Stücke. Das Labor prüft zunächst den reinen Klebstoff. Alle folgenden Werte sind Beispieldaten.\n\nJeder Test beginnt mit 120 mg ungespaltenem Klebstoff. Die Tabelle zeigt, wie viele Milligramm davon nach 50 s noch ungespalten sind. Das Labor nimmt jedes Mal gleich viel frisches Enzym. In der Reihe ändern sich nur Temperatur und pH-Wert. Während eines einzelnen Tests bleiben auch Temperatur und pH-Wert konstant. Ohne Enzym bleiben bei allen Bedingungen 120 mg übrig.\n\n| pH-Wert | 26 °C | 42 °C | 58 °C | 74 °C |\n| --- | --- | --- | --- | --- |\n| 4,4 | 108 | 88 | 103 | 119 |\n| 5,4 | 99 | 62 | 81 | 116 |\n| 6,4 | 101 | 69 | 48 | 110 |\n| 7,4 | 108 | 94 | 82 | 114 |\n\n**A · Die erste Runde**\n\n1. Wie hängt die Aktivität bei pH 5,4 von der Temperatur ab? Berechne für jede Temperatur die gespaltene Menge. Erkläre den Verlauf auf Teilchenebene und schätze ein, was die Werte über eine mögliche Denaturierung aussagen.\n2. Wie verschiebt sich das gemessene pH-Optimum zwischen 42 °C und 58 °C? Belege den Verlauf auf beiden Seiten der Optima mit Messwerten aus beiden Spalten. Erkläre, warum bei anderen pH-Werten das aktive Zentrum weniger gut arbeiten kann. Was lässt sich über die Lage der genauen Optima aus der Tabelle schließen?\n3. Das Labor wiederholt den Test mit einer Lösung, deren pH-Wert auf dem Etikett fehlt. Er entspricht einem der Tabellenwerte. Bei 26 °C bleiben 108 mg übrig. In einem neuen Test mit einer frischen Probe derselben Lösung bleiben bei 58 °C weniger als 90 mg übrig. Bei Wiederholungen weichen die Messwerte um höchstens 1 mg von den Tabellenwerten ab. Welcher pH-Wert passt zu beiden Befunden? Zeige, warum der erste Test allein nicht reicht.\n\n**B · Ein längerer Einsatz**\n\nDer Betrieb vergleicht bei pH 6,4 zwei Temperaturen. Er startet mit gleich großen Enzymportionen. Jede Portion durchläuft zwölf Runden nach dem Muster des Labortests. Vor jeder neuen Runde entfernt er alle Reste und Produkte und gibt frischen Klebstoff hinzu. Das Enzym bleibt vollständig im Gefäß. Die erste Runde entspricht der Tabelle. Insgesamt werden bei 42 °C genau 576 mg gespalten, bei 58 °C nur 297 mg.\n\nNora meint: „Für möglichst viel gespaltenen Klebstoff in zwölf Runden wähle ich von diesen Temperaturen die niedrigere. Dort arbeitet das Enzym also schon in der ersten Runde im Mittel schneller.\"\n\nPrüfe beide Sätze rechnerisch. Vergleiche dazu auch die durchschnittlich gespaltenen Mengen pro Runde nach der ersten Runde. Wie könnte der Wechsel in der Reihenfolge zustande kommen?\n\n---\n\nSchick mir deine vollständige Bearbeitung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e909f658-57d1-5470-adf8-4079e2764f7a",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e909f658-57d1-5470-adf8-4079e2764f7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1984fd66-c117-5c29-87b3-1c1626e4ba81"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e909f658-57d1-5470-adf8-4079e2764f7a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.2
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. pH 5,4, gespaltene Menge = 120 − Rest**\n- 26 °C: 120 − 99 = 21 mg\n- 42 °C: 120 − 62 = 58 mg\n- 58 °C: 120 − 81 = 39 mg\n- 74 °C: 120 − 116 = 4 mg\n\nProbe: 21 + 99 = 120, 58 + 62 = 120, 39 + 81 = 120, 4 + 116 = 120. Das stimmt.\n\nDie Aktivität steigt von 26 °C bis 42 °C, dann sinkt sie. Bei 74 °C ist sie fast null.\n\nAuf Teilchenebene bewegen sich die Teilchen bei höherer Temperatur schneller. Enzym und Klebstoff stoßen häufiger und mit mehr Energie zusammen, also bilden sich mehr Enzym-Substrat-Komplexe. Das erklärt den Anstieg. Bei zu hoher Temperatur schwingen die Atome so stark, dass die Bindungen, die die Raumstruktur halten, aufbrechen. Das Enzym verändert seine Form, das aktive Zentrum passt nicht mehr zum Substrat, und die Aktivität sinkt.\n\nDer Abfall bei 58 °C und 74 °C passt zu einer Denaturierung. Allein aus der Tabelle kann ich aber nicht sicher sagen, ob sie dauerhaft ist oder nur teilweise. Ich sehe auch nicht, ob sie schon während der 50 s eintritt. Dafür bräuchte ich weitere Messungen, etwa eine Wiederholung nach Abkühlen.\n\n**2. Verschiebung des pH-Optimums**\n\nGespaltene Menge bei 42 °C:\n- pH 4,4: 32 mg\n- pH 5,4: 58 mg\n- pH 6,4: 51 mg\n- pH 7,4: 26 mg\n\nGespaltene Menge bei 58 °C:\n- pH 4,4: 17 mg\n- pH 5,4: 39 mg\n- pH 6,4: 72 mg\n- pH 7,4: 38 mg\n\nDas gemessene Optimum liegt bei 42 °C bei pH 5,4 und bei 58 °C bei pH 6,4. Es verschiebt sich also um eine Messstufe nach oben.\n\nBelege auf beiden Seiten:\n- 42 °C: links 32 mg (pH 4,4) und rechts 51 mg (pH 6,4), beide kleiner als 58 mg.\n- 58 °C: links 39 mg (pH 5,4) und rechts 38 mg (pH 7,4), beide kleiner als 72 mg.\n\nBei anderen pH-Werten nehmen Gruppen am Enzym mehr H⁺ auf oder geben welche ab. Ihre Ladung ändert sich. Dadurch fallen Anziehungen zwischen geladenen Gruppen weg oder entstehen neu, und die Form des aktiven Zentrums kann sich verändern. Auch bei gleicher Form kann eine veränderte Ladung die Bindung oder Spaltung des Klebstoffs schlechter unterstützen.\n\nÜber die genauen Optima sagt die Tabelle wenig. Es sind nur vier pH-Werte gemessen. Das wahre Optimum liegt bei 42 °C irgendwo zwischen 4,4 und 6,4 und bei 58 °C zwischen 5,4 und 7,4. Die echte Verschiebung kann daher kleiner oder größer als eine Stufe sein. Bei 58 °C ist außerdem schon ein Teil des Enzyms geschädigt, das kann die Werte mit beeinflussen.\n\n**3. Unbekannter pH-Wert**\n\nBei 26 °C bleiben 108 mg übrig. Das passt zu pH 4,4 (108) und zu pH 7,4 (108). Bei pH 5,4 (99) und pH 6,4 (101) liegen die Werte weiter weg, als die Messabweichung von 1 mg erlaubt. Der erste Test lässt also zwei pH-Werte übrig und reicht allein nicht.\n\nZweiter Test bei 58 °C, Bedingung: weniger als 90 mg übrig.\n- pH 4,4: 103 mg, also nicht weniger als 90, passt nicht.\n- pH 7,4: 82 mg, also weniger als 90, passt.\n\nEs passt **pH 7,4**.\n\n**Teil B (pH 6,4)**\n\nErste Runde:\n- 42 °C: 120 − 69 = 51 mg, das sind 51 / 50 s ≈ 1,0 mg/s.\n- 58 °C: 120 − 48 = 72 mg, das sind 72 / 50 s ≈ 1,4 mg/s.\n\nSatz 1 („niedrigere Temperatur, mehr gespalten in zwölf Runden\"): Er stimmt. 576 mg bei 42 °C sind mehr als 297 mg bei 58 °C.\n\nSatz 2 („in der ersten Runde im Mittel schneller\"): Er stimmt nicht. In der ersten Runde ist 58 °C schneller (72 mg gegenüber 51 mg).\n\nDurchschnitt pro Runde nach der ersten, jeweils elf Runden:\n- 42 °C: (576 − 51) / 11 = 525 / 11 ≈ 47,7 mg\n- 58 °C: (297 − 72) / 11 = 225 / 11 ≈ 20,5 mg\n\nProbe: 51 + 11 · 47,7 ≈ 576 und 72 + 11 · 20,5 ≈ 297. Das stimmt.\n\nBei 42 °C fällt die Leistung nur leicht, von 51 auf etwa 48 mg, also um etwa 6 %. Bei 58 °C fällt sie stark, von 72 auf etwa 20 mg, also auf etwa 28 %.\n\nSo könnte der Wechsel zustande kommen: Bei 58 °C arbeitet das Enzym anfangs schneller, aber es denaturiert nach und nach, und der Anteil aktiver Enzymmoleküle sinkt von Runde zu Runde. Das Enzym bleibt im Gefäß und wird nie ersetzt. Der Klebstoff wird jede Runde frisch zugegeben und kann nicht der Grund sein. Bei 42 °C bleibt das Enzym dagegen länger intakt. Die höhere Anfangsgeschwindigkeit bei 58 °C wird so durch den Aktivitätsverlust mehr als ausgeglichen. Nora kommt also zum richtigen Ergebnis, aber ihre Begründung stimmt nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Wie gehen die Etiketten ab?“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**A1 · Temperaturabhängigkeit (3 von 3 Punkten):** Du hast die vier gespaltenen Mengen richtig berechnet (21, 58, 39 und 4 mg). Du hast den Anstieg mit schnelleren Teilchen und häufigeren Stößen erklärt. Den Abfall hast du mit einer möglichen Denaturierung gedeutet. Dass die Tabelle weder eine dauerhafte Schädigung noch den Zeitpunkt belegt, hast du richtig als offen benannt.\n\n**A2 · pH-Abhängigkeit (3 von 3 Punkten):** Du hast beide gemessenen Optima richtig bestimmt, pH 5,4 bei 42 °C und pH 6,4 bei 58 °C. Du hast den Abfall auf beiden Seiten mit Messwerten belegt und die Ladungsänderung am aktiven Zentrum erklärt. Du hast die Aussage über die genaue Lage der Optima auf die geprüften Werte begrenzt, wie es die Musterlösung verlangt.\n\n**A3 · Unbekannter pH-Wert (3 von 3 Punkten):** Du hast gezeigt, dass 108 mg bei 26 °C zu pH 4,4 und zu pH 7,4 passen. Der Test bei 58 °C schließt pH 4,4 mit 103 mg aus. Übrig bleibt pH 7,4 mit 82 mg.\n\n**B · Noras Aussage (3 von 3 Punkten):** Du hast beide Sätze getrennt geprüft. Der Gesamtertrag ist bei 42 °C höher (576 mg gegenüber 297 mg). Der Schluss auf einen schnelleren Start stimmt nicht, denn in der ersten Runde wird bei 58 °C mehr gespalten (72 mg gegenüber 51 mg). Die Mittelwerte der Folgerunden (etwa 47,7 mg und 20,5 mg) hast du richtig berechnet. Als Mechanismus hast du die fortschreitende Denaturierung des Enzyms genannt, das im Gefäß bleibt. Das passt zur Musterlösung. Die Musterlösung betont zusätzlich, dass die Summen den genauen Verlauf von Runde zu Runde nicht zeigen. Das hast du mit „könnte“ ebenfalls vorsichtig formuliert.\n\nAus meiner Sicht ist dieses Lernziel damit gemeistert und gespeichert.\n\nAls Nächstes schlägt das System „Substratabhängigkeit der Enzymaktivität deuten“ vor. Dabei erklärst du aus Daten bei konstanter Enzymmenge, warum die Aktivität mit steigender Substratkonzentration ein Plateau erreicht. Passt es für dich, damit weiterzumachen? Oder möchtest du noch Fragen zur Prüfung klären oder ein anderes Ziel wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e909f658-57d1-5470-adf8-4079e2764f7a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e909f658-57d1-5470-adf8-4079e2764f7a",
+      "expectedStateVersion": 62,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e909f658-57d1-5470-adf8-4079e2764f7a",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1984fd66-c117-5c29-87b3-1c1626e4ba81"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 26.2
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Substratabhängigkeit der Enzymaktivität deuten\n\nEine Molkerei gibt Laktase in die Milch. Das Enzym spaltet Milchzucker in Glucose und Galactose. Wenn in jedem Liter doppelt so viel Milchzucker steckt, entsteht Glucose dann zu Beginn auch doppelt so schnell?\n\nDas schauen wir uns an Beispieldaten an. Die Proben sind gleich groß und enthalten gleich viel Laktase. Temperatur und Säuregrad sind gleich. Nur die Konzentration des Milchzuckers ändert sich. Gemessen wird gleich zu Beginn, solange sich die Konzentration kaum geändert hat. Die Werte stehen in relativen Einheiten.\n\n| Milchzuckerkonzentration | 2 | 4 | 32 | 64 |\n| --- | --- | --- | --- | --- |\n| Aktivität zu Beginn | 30 | 45 | 80 | 85 |\n\n- Von 2 auf 4 verdoppelt sich die Konzentration. Die Aktivität steigt um 45 − 30 = 15.\n- Von 32 auf 64 verdoppelt sie sich wieder. Diesmal kommen nur 85 − 80 = 5 hinzu.\n\nDie Aktivität verdoppelt sich also in keinem der beiden Fälle.\n\n**Woran liegt das?** Stell dir drei Enzymmoleküle vor. Bei wenig Substrat ist in einem Augenblick vielleicht nur ein aktives Zentrum besetzt. Die anderen beiden können sofort Milchzucker binden. Je mehr Milchzuckermoleküle unterwegs sind, desto kürzer bleiben die Zentren im Schnitt frei. Bei viel Substrat sind fast ständig alle drei besetzt. Das Spalten und die Freigabe der Produkte brauchen Zeit, und noch mehr Milchzucker verkürzt diese Zeit im Modell nicht. Das Enzym ist fast gesättigt, und die Aktivität nähert sich einem Höchstwert. Trägst du die Aktivität gegen die Konzentration auf, wird die Kurve oben fast waagerecht. Diesen Abschnitt nennt man Plateau.\n\nEin häufiger Fehler lautet: „Die Kurve wird flach, also entsteht keine Glucose mehr.“ Hier vergleichst du aber verschiedene Proben und keine Zeitpunkte. Bei 64 entsteht sogar am meisten Glucose pro Minute.\n\n**Jetzt bist du dran:**\n\nFür eine Pralinenfüllung spaltet das Enzym Invertase Haushaltszucker. Ein Labor vergleicht gleich große Proben mit gleich viel Enzym bei gleicher Temperatur und gleichem Säuregrad. Die gerundeten Beispieldaten stehen in relativen Einheiten.\n\n| Zuckerkonzentration | 5 | 10 | 40 | 80 | 160 |\n| --- | --- | --- | --- | --- | --- |\n| Anfangsaktivität | 24 | 36 | 58 | 64 | 68 |\n\n1. Vergleiche den Gewinn an Aktivität bei der ersten und der letzten Verdopplung der Konzentration. Wie kommt der Unterschied zustande?\n2. Für eine weitere Probe bei Konzentration 160 steht die doppelte Menge Invertase bereit. Was erwartest du im einfachen Modell für die Anfangsaktivität, wenn alles andere gleich bleibt? Erkläre, warum das dem Plateau der ersten Reihe nicht widerspricht.\n\nWenn du irgendwo unsicher bist, sag es gern. Dann erkläre ich dir den fehlenden Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d5548c48-7c0a-562e-b09b-b101c6ed732b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,772 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "019fa54f-ed78-5452-bb88-e302df5f61ad",
+ "label": "onion-cells-in-salt-water",
+ "title": "Zwiebelzellen im Salzwasser",
+ "taskId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+ "contentSha256": "sha256:2cf4d4b21bd8c27ed83c308d51bb2ce436c7da97acae0f6bdeb958351697bb9a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:40ace17eb07c5632c1dcf500437ea8fa90bfa3bdcb1306db02516ade9b9f3fbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-90a5b9a5",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "onion-cells-in-salt-water",
+   "how-an-enzyme-splits-lactose"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 21,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-90a5b9a5/manual/walk-manual-transcript-21.json",
+   "finalSha256": "sha256:5ec10141bff144490e141fcfbe5ce0a28d82b2dd2bc027f884425f1b24ac04bf",
+   "sha256": "sha256:7a9deb540b7ac15ac709b607c4e8545da0e45cdc8d12c0de4163cd3be2c3d2db",
+   "bytes": 82558,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e052c714ad6f4c6ec90a13e9b50eda2da6bcb2dbb45d96143d5a6e3e81135bae",
+    "rubricRevision": "sha256:2b40f95a2c6a99a293e0ac07b989bc3955260ba86f91663bd996fba47eba40bc",
+    "fingerprint": "sha256:44288aded87cb2c32240a02887ebf98fb6273b42aa95c7c96a8ce33930df723e",
+    "passedAt": "2026-12-25T10:18:17.967973Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e052c714ad6f4c6ec90a13e9b50eda2da6bcb2dbb45d96143d5a6e3e81135bae",
+    "rubricRevision": "sha256:2b40f95a2c6a99a293e0ac07b989bc3955260ba86f91663bd996fba47eba40bc",
+    "fingerprint": "sha256:44288aded87cb2c32240a02887ebf98fb6273b42aa95c7c96a8ce33930df723e",
+    "passedAt": "2026-12-25T10:18:17.967973Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+   "toTitle": "Proteinaufbau modellieren",
+   "to": {
+    "block": "how-an-enzyme-splits-lactose",
+    "unitId": "b4e7d108-ce61-586c-9bd9-54c8cc6f7b26"
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:15:42.598Z",
+   "endedAt": "2026-12-25T10:16:10.066Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:16:10.793Z",
+   "endedAt": "2026-12-25T10:18:43.149Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "861fbc18-06a1-56e3-8619-fd47534d7a5d": "Transportprozesse experimentell untersuchen",
+  "469e000c-774e-52a1-a9d4-05fb193c81b6": "Ein Blatt in zwei Bädern",
+  "28850d2e-062d-5341-ac66-bd787a8fc84f": "Proteinaufbau modellieren",
+  "0dbe758c-73c8-530b-bbbd-fb55540f942f": "Enzymkatalyse beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.6471,
+  "learnerUsd": 0.2158,
+  "totalUsd": 0.8629
+ },
+ "startedAt": "2026-12-25T10:15:42.598Z",
+ "finishedAt": "2026-12-25T10:18:43.149Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Transportprozesse experimentell untersuchen\n\nWir machen mit Diffusion, Osmose und Plasmolyse weiter. Du kennst die Grundlagen schon (Diffusion und Osmose, Untersuchungen protokollieren). Jetzt geht es darum, sie in Experimenten anzuwenden.\n\n**Ein Einstieg:** Du legst ein Häutchen einer roten Zwiebel in konzentriertes Salzwasser. Unter dem Mikroskop zieht sich das Rot in vielen Zellen zusammen, aber die Umrisse der Zellen bleiben gleich.\n\n**Was ist hier kleiner geworden, und warum?** Schreib mir deine Idee in ein, zwei Sätzen. Wenn du unsicher bist, ist das kein Problem. Dann erkläre ich es dir Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "861fbc18-06a1-56e3-8619-fd47534d7a5d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der Protoplast (der rote Zellinhalt mit der Vakuole) ist kleiner geworden. Das Salzwasser außen ist konzentrierter als der Zellsaft, also strömt Wasser per Osmose aus der Zelle heraus, und die Zellwand hält die Umrisse stabil.",
+   "coach": [
+    "Genau, das stimmt. Der Protoplast mit der roten Vakuole ist kleiner geworden. Du hast die Richtung der Osmose richtig begründet: Außen sind mehr Teilchen gelöst, also verlässt Wasser die Zelle. Die starre Zellwand behält den Umriss. Den Rückzug des Zellinhalts von der Wand nennt man **Plasmolyse**.\n\nDas war die Erklärung. Jetzt kommt das Experimentieren. Ich gebe dir die Aufgabe „Zwei Farben auf dem Labortisch“. Du kannst sie im Fachraum durchführen. Wenn dir das fehlt, arbeitest du mit den Beispieldaten unten.\n\n**Aufbau:** Zwei gleiche Würfel aus farblosem Agargel (etwa 1 cm Kantenlänge) liegen in zwei Gläsern. Ein Glas enthält blaue Lebensmittelfarbe in Wasser, das andere nur Wasser. Beide Flüssigkeiten haben dieselbe Temperatur. Außerdem hast du zwei dünne Stücke violetter Blatthaut vom selben Rotkohlblatt, Wasser und eine Zuckerlösung (30 g Zucker auf 70 g Wasser). Die Zuckerlösung enthält deutlich mehr gelöste Teilchen pro Volumen als der Zellsaft, und der Zucker dringt kaum in die Zellen ein. Trag eine Schutzbrille und koste nichts.\n\n**Teil 1: Gelwürfel.** Nach 20 min werden die Würfel abgetupft und von einem Erwachsenen halbiert. Dann misst man auf der Schnittfläche die Breite des gefärbten Randes.\n*Beispieldaten:* Im Farbbad bleibt der Kern farblos, und der blaue Rand ist etwa 1 mm breit. Im Wasser ist der ganze Würfel farblos.\n→ Wie deutest du den Vergleich? Warum ist hier Diffusion der Grund und nicht Strömung?\n\n**Teil 2: Ist die Plasmolyse umkehrbar?** Du beobachtest dieselben Zellen je Präparat vor dem Versuch, nach 4 min in der Zuckerlösung und nach 8 min nach dem Flüssigkeitswechsel.\n→ Plane den Versuch: Was spülst du bei welchem Präparat mit Wasser? Welche Kontrolle wählst du, und was sagst du vorher voraus (mit Begründung)?\n*Beispieldaten:* In der Zuckerlösung wird der violette Bereich dunkler und kleiner, und zwischen Zellinhalt und Wand öffnen sich helle Spalten. Nach dem Spülen mit Wasser verschwinden sie, bei frischer Zuckerlösung bleiben sie.\n\n**Teil 3:** Erkläre die Veränderungen. Welche Richtungen der Wasserbewegung kommen vor? Jemand hat nur die Stärke der violetten Farbe notiert. Reicht das als Beleg für Plasmolyse?\n\nAntworte gern in eigenen Worten und Stichpunkten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Mitarbeit. Dein erster Gedanke zur Plasmolyse war schon sehr treffend. Beim nächsten Mal kannst du bei der Aufgabe „Zwei Farben auf dem Labortisch“ weitermachen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Transportprozesse experimentell untersuchen\n\nDu kannst Diffusion, Osmose und Plasmolyse schon erklären. Jetzt untersuchst du sie selbst im Experiment und deutest die Ergebnisse.\n\n**Einstieg:** Ein Zwiebelhäutchen liegt in konzentriertem Salzwasser. Unter dem Mikroskop zieht sich das Rot zusammen, und die Umrisse der Zellen bleiben gleich. Was ist hier kleiner geworden, und warum?\n\n**Aufgabe: „Zwei Farben auf dem Labortisch\"**\n\nIm Fachraum stehen zwei gleiche Würfel aus farblosem Agargel (etwa 1 cm Kantenlänge). Ein Glas enthält blaue Lebensmittelfarbe in Wasser, das andere nur Wasser. Beide Flüssigkeiten haben dieselbe Temperatur und bedecken die Würfel ganz. Dazu hast du zwei dünne Stücke violetter Blatthaut vom selben Rotkohlblatt, Wasser und eine Zuckerlösung aus 30 g Haushaltszucker und 70 g Wasser. Die Zuckerlösung enthält deutlich mehr gelöste Teilchen pro Volumen als der Zellsaft. Der Zucker dringt während des Versuchs kaum in die Zellen ein. Trage eine Schutzbrille und koste nichts.\n\n**Teil 1: Wie weit kommt das Blau ins Gel?**\n- Lege je einen Würfel in jedes Glas.\n- Tupfe sie nach 20 min ab.\n- Lass einen Erwachsenen die Würfel mit einer sauberen Klinge halbieren.\n- Miss auf der Schnittfläche mit einem Lineal von der Mitte einer Außenkante senkrecht nach innen. Ist der Rand zu schmal zum Messen, notiere das.\n- Notiere für beide Würfel sofort Zeit, Farbe und Breite des gefärbten Randes.\n- Wie deutest du den Vergleich?\n\n**Teil 2: Kann man die Wirkung der Zuckerlösung rückgängig machen?**\n- Plane während der Wartezeit einen Versuch mit der Blatthaut.\n- Wie prüfst du, ob sich die Wirkung der Zuckerlösung durch Spülen rückgängig machen lässt?\n- Begründe deine Vorhersage.\n- Wähle eine Kontrolle, die zeigt, was ohne Verdünnen passiert.\n- Wechsle die Flüssigkeiten in beiden Präparaten auf dieselbe Weise und halte sie gleich warm.\n- Beobachte in jedem Präparat dieselben Zellen: vor dem Versuch, nach 4 min in der Zuckerlösung und 8 min nach dem Flüssigkeitswechsel.\n- Zeichne zu allen Zeitpunkten dieselbe Zelle mit Beschriftung oder beschreibe ihre sichtbaren Grenzen in Worten.\n- Notiere die Vergrößerung und die Flüssigkeiten im Rohprotokoll.\n\n**Teil 3: Erklären und bewerten**\n- Erkläre die Veränderungen.\n- Jemand hat nur die Stärke der violetten Farbe notiert. Reicht das als Beleg für Plasmolyse?\n\nHast du keinen Fachraum oder misslingt etwas, sag Bescheid. Dann gebe ich dir Beispieldaten, mit denen du arbeiten kannst.\n\nFang gern mit deiner Idee zur Einstiegsfrage an, oder schreib mir direkt dein Protokoll und deine Deutung zu Teil 1."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Kleiner geworden ist der Protoplast, also vor allem die große Vakuole mit dem roten Zellsaft. Das konzentrierte Salzwasser hat mehr gelöste Teilchen als der Zellsaft, deshalb strömt Wasser durch die Membran nach außen (Osmose). Die Zellwand ist starr, darum bleiben die Umrisse gleich und die Membran löst sich von ihr ab (Plasmolyse).",
+   "coach": [
+    "Das stimmt. Der Protoplast ist kleiner geworden, vor allem die rote Vakuole. Der Grund ist, dass Wasser über die Membranen nach außen strömt (Osmose). Die starre Wand erklärt, warum die Umrisse gleich bleiben und sich der Zellinhalt ablöst (Plasmolyse). Das reicht für den Einstieg, aber noch nicht für das ganze Ziel. Bisher hast du die Salzwasser-Situation erklärt. Es fehlen noch die beiden Experimente aus der Aufgabe.\n\n**Teil 1: Gelwürfel (Diffusion)**\n- Beschreibe, was du im Farbbad und im Wasser erwartest oder gemessen hast. Wenn du keinen Fachraum hast, nimm die Beispieldaten: Im Farbbad bleibt der Kern farblos und der blaue Rand ist etwa 1 mm breit. Im Wasser ist der ganze Würfel farblos.\n- Welche Messnotizen würdest du aufschreiben?\n- Warum zeigt der blaue Rand im Gel Diffusion und nicht Osmose oder eine Strömung?\n\n**Teil 2: Umkehr der Plasmolyse bei der Rotkohl-Blatthaut**\n- Welche Vorhersage machst du, wenn du die Zuckerlösung durch Wasser ersetzt?\n- Welche Kontrolle wählst du, um zu sehen, was ohne Verdünnen passiert? Begründe die Wahl.\n- Wie hältst du den Verlauf an denselben Zellen fest?\n\n**Teil 3: Beleg**\n- Beschreibe beide Richtungen der Wasserbewegung: erst in der Zuckerlösung, dann nach dem Spülen.\n- Reicht es als Beleg für Plasmolyse, nur die Stärke der violetten Farbe zu notieren? Wenn nicht, was musst du zusätzlich sehen?\n\nDu kannst alle Teile zusammen beantworten oder einzeln."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Gelwürfel (Diffusion)**\n\nIch habe hier keinen Fachraum und nehme deshalb deine Beispieldaten.\n\n*Messnotizen:*\n- Zeit: 20 min, beide Flüssigkeiten gleich warm, Würfel etwa 1 cm Kantenlänge, abgetupft und halbiert (durch einen Erwachsenen).\n- Gemessen wird mit dem Lineal auf der Schnittfläche, von der Mitte einer Außenkante senkrecht nach innen.\n- Farbbad: blauer Rand etwa 1 mm breit, Kern farblos.\n- Wasser: ganzer Würfel farblos, Randbreite 0 mm.\n- Ist der Rand zu schmal zum Messen, notiere ich das.\n\n*Deutung:*\n- Außen ist die Farbstoffkonzentration hoch und im Gel niedrig. Die Farbstoffteilchen bewegen sich ungerichtet und wandern dadurch nach innen, also entlang des Konzentrationsgefälles. Das ist Diffusion.\n- Der Kern ist nach 20 min noch farblos, weil Diffusion langsam ist und die Strecke noch nicht überwunden wurde.\n- Der Wasserwürfel ist die Kontrolle. Er zeigt, dass die Blaufärbung vom Farbstoff kommt und nicht vom Gel oder vom Schneiden.\n- Es ist keine Osmose, weil keine selektiv durchlässige Membran im Spiel ist. Der gelöste Stoff selbst wandert, nicht das Wasser, und der Würfel wird nicht größer oder kleiner.\n- Es ist keine Strömung, weil das Gel fest ist und die Flüssigkeit ruht. Die Farbe nimmt von außen nach innen ab.\n\n**Teil 2: Umkehr der Plasmolyse (Planung und Vorhersage)**\n\n*Vorhersage:* In Zuckerlösung geht Wasser aus der Vakuole nach außen. Die Vakuole schrumpft, die Membran löst sich von der Wand und die Farbe wird dichter. Ersetze ich die Zuckerlösung durch Wasser, hat der Zellsaft mehr gelöste Teilchen als die Umgebung. Wasser strömt dann wieder ein, die Vakuole wird größer und der Protoplast legt sich wieder an die Zellwand (Deplasmolyse).\n\n*Kontrolle:* Ich nehme ein zweites Präparat und tausche dort die Flüssigkeit auf dieselbe Weise (gleiche Tropfenzahl, Filterpapier an der Gegenseite). Ich gebe aber wieder Zuckerlösung statt Wasser dazu. Damit sehe ich, was ohne Verdünnen passiert. So kann die Rückkehr nicht durch Zeit, Wärme des Lichts oder das Absaugen selbst erklärt werden.\n\n*Ablauf:*\n1. Beide Präparate zuerst in Wasser. Ich suche je eine gut erkennbare Zelle, notiere ihre Lage anhand der Nachbarzellen und zeichne sie (Zellwand, Protoplast, Vakuole).\n2. Zuckerlösung zugeben. Nach 4 min dieselbe Zelle zeichnen.\n3. Präparat A mit Wasser spülen, Präparat B (Kontrolle) wieder mit Zuckerlösung. Nach 8 min dieselbe Zelle zeichnen.\n4. Im Rohprotokoll notiere ich Vergrößerung (z. B. 400-fach), Flüssigkeiten, Zeitpunkte und Temperatur.\n\nErwartung: A hat vorher eine gefüllte Zelle, nach 4 min plasmolysiert, nach 8 min wieder gefüllt. B bleibt nach 8 min plasmolysiert.\n\n**Teil 3: Erklären und bewerten**\n\n*Zuckerlösung:* Sie hat mehr gelöste Teilchen pro Volumen als der Zellsaft, und der Zucker dringt kaum ein. Wasser strömt osmotisch aus der Vakuole durch Membran und Zellplasma nach außen. Der Protoplast schrumpft, die starre Wand behält ihre Form, und es entsteht eine Lücke (Plasmolyse).\n\n*Nach dem Spülen:* Der Zellsaft ist jetzt konzentrierter als das Wasser. Wasser strömt in die Zelle, die Vakuole wächst, der Protoplast drückt wieder gegen die Wand.\n\n*Reicht nur die Farbstärke?* Nein. Eine dunklere Farbe kann auch durch andere Dicke, Beleuchtung, eine andere Zelle oder geschädigte Zellen entstehen. Als Beleg muss ich zusätzlich sehen:\n- dass der Zellumriss (Wand) gleich bleibt,\n- dass sich der Protoplast von der Wand abgelöst hat und eine Lücke entsteht,\n- dass die Vakuole kleiner geworden ist,\n- und dass sich das nach dem Wasserwechsel zurückbildet, während die Kontrolle plasmolysiert bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Transportprozesse experimentell untersuchen\" ist aus meiner Sicht gemeistert, und ich habe es gespeichert.\n\nDeine Abgabe hat alle drei Nachweise erfüllt:\n- **Gelwürfel:** Du hast saubere Messnotizen geführt und das Vordringen der Farbe als Diffusion erklärt. Das Wasserbad hast du als Kontrolle genutzt und Osmose und Strömung klar ausgeschlossen.\n- **Umkehr der Plasmolyse:** Deine Vorhersage war begründet. Die Kontrolle mit erneuter Zuckerlösung war gut gewählt, und du hast den Verlauf an denselben Zellen festgehalten.\n- **Beleg und Wasserbewegung:** Du hast beide Richtungen der Wasserbewegung erklärt. Außerdem hast du begründet, warum die Farbstärke allein nicht reicht. Dazu brauchst du die Ablösung des Protoplasten von der Wand, die kleinere Vakuole und die Rückbildung im Vergleich zur Kontrolle.\n\nAls Nächstes schlägt das System die Prüfung „Ein Blatt in zwei Bädern\" vor. Alternativ kannst du „Proteinaufbau modellieren\" oder „Enzymkatalyse beschreiben\" wählen.\n\nSoll es mit dem Vorschlag weitergehen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "469e000c-774e-52a1-a9d4-05fb193c81b6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 25.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Blatt in zwei Bädern\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alles allein und gibst es einmal vollständig ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Es gibt maximal **20 Punkte**.\n\n---\n\n**Beginne mit C. Während du wartest, kannst du A und B bearbeiten.**\n\n**A · Was geschieht nach dem ersten Kontakt?**\n\nIm Fachraum liegen dünne Blätter der Wasserpest bereit. In ihren Zellen kannst du den Rand des Zellinhalts an den grünen Chloroplasten verfolgen. In Wasser liegt der Inhalt an der Wand an. Die Lösungen P und Q enthalten anfangs jeweils viel mehr gelöste Teilchen pro Volumen als der Zellsaft. Wasser passiert die Biomembranen viel schneller als beide gelösten Stoffe.\n\nPlane einen Vergleich mit Kontrolle für den Fachraum.\n- Wie prüfst du unter dem Mikroskop, ob beide Lösungen zunächst Plasmolyse auslösen?\n- Welchen Einfluss des Flüssigkeitswechsels kannst du mit der Wasserkontrolle erkennen?\n\nBeispieldaten für dieselben Zellen je Präparat. Die Außenlösungen bleiben unverändert. Von den beiden Stoffen kann nur einer während der Beobachtung in die Zellen diffundieren. Anfangs fehlt er innen. Die eigenen gelösten Stoffe bleiben in der Zelle. Andere Transporte spielen hier keine Rolle.\n\n| Bad | nach 3 min | nach 18 min |\n| --- | --- | --- |\n| P | heller Spalt an den Ecken | Inhalt liegt wieder an |\n| Q | heller Spalt an den Ecken | Spalt bleibt |\n| Wasser | kein Spalt | kein Spalt |\n\n- Welcher Stoff konnte eindringen?\n- Erkläre den späteren Verlauf in beiden Bädern mit der Bewegung der Teilchen und des Wassers.\n\nIn einem Modell trennt eine durchlässige Folie zwei gleich große Kammern. Auf beiden Seiten ist derselbe Stoff gleich stark konzentriert. Nur links tragen alle seine Teilchen eine nachweisbare Markierung. Sie verändert ihr Verhalten nicht. Die Flüssigkeit ruht. Später findet man die Markierung auch rechts. Mit einer undurchlässigen Folie bleibt sie links.\n- Wie erklärt Diffusion diesen Befund bei gleichbleibender Gesamtkonzentration auf jeder Seite?\n- Wozu dient der zweite Aufbau?\n\n**B · Die Ecke im Blick**\n\nBei einer weiteren Zelle bleibt der Abstand zwischen gegenüberliegenden Zellwänden gleich. Am Rand erscheinen helle Spalten. Die Abstände zwischen den Chloroplasten nehmen ab. Lina meint: „Die grünen Körnchen liegen jetzt dichter zusammen. Also ist die ganze Zelle samt Wand kleiner geworden.\"\n\nPrüfe beide Sätze. Erkläre dabei, wo jetzt die äußere Biomembran der Zelle liegt.\n\n**C · Wie fest bleibt ein Streifen?**\n\nLass einen Erwachsenen aus einer rohen Kartoffel sechs gleichartige Streifen schneiden, etwa 6 cm lang, 7 mm breit und 2 mm dick.\n- Verteile sie abwechselnd auf zwei Schalen mit je 150 mL Wasser gleicher Temperatur.\n- Löse vorher in einer davon 9 g Kochsalz.\n- Koste nichts.\n- Prüfe jeden Streifen vor dem Einlegen und nach 25 min, indem du ihn beide Male gleich vorsichtig biegst. Brich ihn nicht.\n- Gieß danach beide Flüssigkeiten in den Ausguss und gib die Streifen in den Biomüll.\n- Gib dein eigenes Rohprotokoll mit Ansätzen, Zeiten und Einzelbeobachtungen ab.\n- Wie passt der Vergleich zum Druck des Zellinhalts auf die Wand?\n\nBeispieldaten nur für die Deutung, falls der Unterschied ausbleibt: Anfangs sind alle Streifen fest. Im Wasser bleiben alle fest, im Salzwasser lassen sich alle leichter biegen.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Du kannst sie auch in einer einzigen Nachricht zusammenstellen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Blatt in zwei Bädern**\n\n**A · Was geschieht nach dem ersten Kontakt?**\n\n*Plan im Fachraum:*\n- Ich mache drei Präparate mit je einem Wasserpest-Blättchen: Bad P, Bad Q und Wasser als Kontrolle. Alle haben gleiche Temperatur, gleiche Beleuchtung und gleiche Vergrößerung (z. B. 400-fach).\n- Zuerst liegen alle in Wasser. Ich suche pro Präparat eine gut erkennbare Zelle und halte ihre Lage über die Nachbarzellen fest. Ich zeichne Wand, Rand des Zellinhalts und Chloroplasten.\n- Dann ziehe ich die Lösung mit Filterpapier durch (gleiche Tropfenzahl, gleiche Seite). Im Kontrollpräparat ziehe ich dafür wieder Wasser durch. Ich beobachte dieselben Zellen nach 3 min und nach 18 min.\n- Plasmolyse liegt vor, wenn die Wand ihren Umriss behält, ein heller Spalt zwischen Wand und Zellinhalt entsteht und die Chloroplasten von der Wand wegrücken. Das muss in P und Q so sein.\n- Die Wasserkontrolle zeigt, ob schon das Absaugen, das Durchziehen, die Wärme des Lichts oder die Zeit einen Spalt verursachen. Bleibt der Spalt im Wasser aus, geht die Plasmolyse auf die Lösungen zurück und nicht auf den Wechsel.\n\n*Auswertung der Beispieldaten:*\n- Nach 3 min haben P und Q einen Spalt, das Wasser nicht. Beide Lösungen lösen also zunächst Plasmolyse aus, und der Wechsel allein bewirkt nichts.\n- **Stoff P konnte eindringen.** Nur bei P liegt der Inhalt nach 18 min wieder an.\n- *Bad P:* Außen sind anfangs viel mehr gelöste Teilchen, deshalb strömt Wasser aus der Vakuole nach außen und der Inhalt schrumpft. P-Teilchen fehlen innen und sind außen häufig. Sie diffundieren entlang des Konzentrationsgefälles in die Zelle. Innen steigt die Teilchenzahl. Zusammen mit den Stoffen des Zellsafts ist sie dann höher als außen. Wasser strömt wieder ein, die Vakuole wächst und der Inhalt legt sich an die Wand (Deplasmolyse).\n- *Bad Q:* Q dringt nicht ein. Außen bleibt die Konzentration höher als innen, es gibt keinen Wassereinstrom, und die Plasmolyse bleibt.\n\n*Modell mit der Folie:*\n- Alle Teilchen bewegen sich ungerichtet, in beide Richtungen. Links sind markierte Teilchen, rechts keine. Durch die durchlässige Folie wandern daher netto mehr markierte Teilchen nach rechts. Gleichzeitig wandern unmarkierte Teilchen nach links.\n- Die Gesamtkonzentration jeder Seite bleibt gleich, weil gleich viele Teilchen in beide Richtungen wechseln. Es gibt keinen Nettotransport des Stoffes, nur eine Durchmischung (Austausch).\n- Der Aufbau mit der undurchlässigen Folie ist die Kontrolle. Er zeigt, dass die Markierung nur durch die durchlässige Folie wandert und nicht durch Strömung, ein Leck oder Verschleppen.\n\n**B · Die Ecke im Blick**\n\n- Lina hat im ersten Satz recht. Die Chloroplasten liegen dichter, weil der Protoplast schrumpft.\n- Der zweite Satz ist falsch. Der Abstand der gegenüberliegenden Wände bleibt gleich, also ist die Zelle mit Wand nicht kleiner geworden. Die starre Wand behält ihre Form.\n- Die äußere Biomembran (Plasmamembran) liegt am Rand des geschrumpften Protoplasten. Sie hat sich von der Wand gelöst und begrenzt den hellen Spalt von innen. Der Spalt ist mit Außenlösung gefüllt, denn die Wand ist durchlässig.\n\n**C · Wie fest bleibt ein Streifen?**\n\n*Rohprotokoll (Zimmertemperatur etwa 21 °C, Erwachsener schnitt die Streifen):*\n- Ich habe sechs Streifen aus einer Kartoffel geschnitten (etwa 6 cm × 7 mm × 2 mm) und nummeriert.\n- Schale 1 enthielt 150 mL Leitungswasser. Schale 2 enthielt 150 mL Wasser mit 9 g Kochsalz. Das Salz habe ich vorher gelöst und gerührt, bis nichts mehr am Boden lag.\n- Die Streifen 1, 3 und 5 kamen in Wasser, die Streifen 2, 4 und 6 in Salzwasser.\n- Start 16:00 Uhr, Ende 16:25 Uhr.\n- Test: Ich habe jeden Streifen waagerecht an einem Ende gehalten und den Durchhang der Spitze mit dem Lineal gemessen. Zusätzlich habe ich ihn vorsichtig mit zwei Fingern gebogen, ohne zu brechen.\n\n| Streifen | Bad | vorher (Durchhang) | nach 25 min (Durchhang) | Biegen nachher |\n| --- | --- | --- | --- | --- |\n| 1 | Wasser | ca. 1,0 cm | ca. 1,0 cm | fest |\n| 3 | Wasser | ca. 1,5 cm | ca. 1,0 cm | fest |\n| 5 | Wasser | ca. 1,0 cm | ca. 1,0 cm | fest |\n| 2 | Salz | ca. 1,0 cm | ca. 4,0 cm | gut biegbar |\n| 4 | Salz | ca. 1,5 cm | ca. 5,0 cm | sehr weich, kurz vor dem Knicken |\n| 6 | Salz | ca. 1,0 cm | ca. 3,5 cm | gut biegbar |\n\n- Anfangs waren alle Streifen fest.\n- Was schiefging: Streifen 4 war etwas dicker und schwamm zuerst oben, ich habe ihn untergetaucht. Das Biegen ist nur grob vergleichbar, weil ich es von Hand gemacht habe. Der Durchhang war schwer exakt abzulesen (±0,5 cm). Streifen 3 war schon vorher etwas weicher.\n- Der Unterschied blieb nicht aus, ich brauche die Beispieldaten also nicht.\n\n*Deutung:*\n- *Im Wasser:* Der Zellsaft hat mehr gelöste Teilchen als das Wasser. Wasser strömt osmotisch in die Zellen, die Vakuole wird größer und drückt den Protoplasten gegen die Wand. Die Wand wird gespannt und die Zelle ist prall (Turgor). Der Streifen bleibt deshalb fest.\n- *Im Salzwasser:* Außen sind mehr gelöste Teilchen, deshalb strömt Wasser aus den Zellen. Der Druck des Zellinhalts auf die Wand sinkt. Bei starkem Wasserverlust löst sich der Protoplast sogar von der Wand (Plasmolyse). Die Wand ist nicht mehr gespannt, und der Streifen wird weich.\n- Die Festigkeit zeigt also den Turgor, den Druck des Zellinhalts auf die Wand.\n- Der Wasseransatz ist die Kontrolle. Der Befund ist aber nur ein Hinweis, denn ich habe keine Zellen mikroskopiert, und mit je drei Streifen ist die Aussage unsicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Blatt in zwei Bädern\" mit **20 von 20 Punkten** bestanden. Die Bestehensgrenze lag bei 17 Punkten. Das Ziel ist gemeistert und gespeichert.\n\n**Bewertung nach Teilen**\n- **A1 (4/4):** Dein Plan war ein kontrollierter Vergleich mit gleichartigem Wasserwechsel, gleicher Temperatur und gleicher Vergrößerung an denselben Zellen. Die Wasserkontrolle hast du richtig begründet: Sie zeigt, ob schon das Durchziehen oder die Zeit einen Spalt verursacht.\n- **A2 (4/4):** Du hast richtig geschlossen, dass Stoff P eindringt. Die Reihenfolge stimmte: erst Diffusion, dann steigt die Teilchenzahl innen, dann strömt Wasser osmotisch ein. Der bleibende Spalt in Q passt dazu, dass Q draußen bleibt.\n- **A3 (4/4):** Du hast den Austausch gleich vieler Teilchen in beide Richtungen erklärt. Dass die Gesamtkonzentration pro Seite dabei gleich bleibt, hast du ebenfalls erklärt. Die dichte Folie hast du als Kontrolle gegen Strömung, Leck und Verschleppung eingeordnet.\n- **B (4/4):** Du hast Linas ersten Satz als richtig anerkannt, den zweiten mit dem gleichbleibenden Wandabstand widerlegt und die Lage der Plasmamembran korrekt beschrieben.\n- **C (4/4):** Dein Rohprotokoll hatte Zeiten, Einzelwerte je Streifen und Hinweise zu Fehlerquellen. Die Deutung über den Turgor war richtig. Dass du die Grenzen der Aussage ohne Mikroskopie und mit nur drei Streifen je Ansatz genannt hast, war ein gutes Zeichen für sauberes Arbeiten.\n\nAls Nächstes schlägt das System „Proteinaufbau modellieren\" vor. Alternativ gibt es „Enzymkatalyse beschreiben\".\n\nSoll es mit dem Vorschlag weitergehen, oder möchtest du noch bei dieser Prüfung bleiben und Fragen zur Lösung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "469e000c-774e-52a1-a9d4-05fb193c81b6"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+      "expectedStateVersion": 12,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 36.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proteinaufbau modellieren\n\n**Einstieg:** Ein Haar ist hauchdünn, und trotzdem hält es kräftigem Ziehen stand. Der Grund sind Fasern aus dem Protein Keratin. Wie wird aus kleinen Molekülen eine lange Faser? Das baust du jetzt als Modell nach.\n\n**Das Modell**\n- Jede Aminosäure ist eine Karte mit zwei Enden. Links steht die Aminogruppe, rechts die Carboxylgruppe. In der Mitte steht der Name, und seitlich steht eine Seitenkette ab. Sie unterscheidet die Aminosäuren voneinander.\n- Legst du Glycin, Alanin und Serin hintereinander, verbindest du die Carboxylgruppe von Glycin mit der Aminogruppe von Alanin. Dabei entsteht eine feste Bindung zwischen einem Kohlenstoff- und einem Stickstoffatom, die **Peptidbindung**. Dasselbe machst du zwischen Alanin und Serin. Gelesen wird vom freien Aminoende aus: Gly-Ala-Ser. Drei Bausteine ergeben zwei Bindungen.\n\n**Die vier Ebenen**\n- **Primärstruktur:** die genaue Reihenfolge der Aminosäuren.\n- **Sekundärstruktur:** örtliche Formen wie die Alpha-Helix (Schraube) oder das Beta-Faltblatt (gefaltete Fläche). Wasserstoffbrücken halten sie in Form.\n- **Tertiärstruktur:** wie alle Abschnitte einer Kette im Raum zueinander liegen. Auch die Seitenketten tragen dazu bei, etwa durch Anziehung entgegengesetzt geladener Stellen.\n- **Quartärstruktur:** wie mehrere Ketten zusammenliegen. Ein häufiger Irrtum ist, jede weitere Windung schon dazuzuzählen. Folge dem Weg der Peptidbindungen: Ein Protein aus nur einer Kette hat keine Quartärstruktur, egal wie oft sich die Kette windet.\n\n**Aufgabe: „Ein Schnitt durch eine Schleife\"**\n\nEin Modellprotein besteht aus einer einzigen Kette. In einer Schleife liegen vom Aminoende her die Aminosäuren Leucin (Leu), Glycin (Gly), Serin (Ser), Valin (Val) und Alanin (Ala) direkt hintereinander.\n\n1. Stelle diesen Abschnitt in Worten oder als Skizze dar und kennzeichne alle Peptidbindungen. Welche Atomgruppen verbindest du dabei zwischen Serin und Valin?\n2. Vor der Schleife liegt eine Helix, dahinter ein Faltblatt. Das Protein ist so gefaltet, dass die Helix auf dem Faltblatt liegt. Erläutere an diesem Modell die Strukturebenen, die du vor dem Schnitt unterscheiden kannst.\n3. Nun wird die Peptidbindung zwischen Serin und Valin getrennt. Die Stücke bleiben als funktionsfähiges Paar fest aneinander haften. An der räumlichen Lage von Helix und Faltblatt ändert sich nichts. Wie beschreibst du jetzt die Lage der Helix auf dem Faltblatt? Begründe mit dem Verlauf der Kette.\n\nAntworte gern in Worten oder mit einer Skizze. Du kannst alle Teile zusammen oder nacheinander beantworten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0dbe758c-73c8-530b-bbbd-fb55540f942f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2
+   }
+  }
+ ]
+}

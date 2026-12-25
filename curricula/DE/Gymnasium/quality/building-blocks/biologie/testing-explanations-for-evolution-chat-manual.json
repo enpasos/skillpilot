@@ -1,0 +1,1008 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "fe284c2b-ae1f-5e26-9e4e-8f47771886f0",
+ "label": "testing-explanations-for-evolution",
+ "title": "Erklärungen für Evolution prüfen",
+ "taskId": "68cb831f-51ac-562b-bcb3-a077ea5422d7",
+ "contentSha256": "sha256:2bcf80e17da3627c510a5fa310282497ab791df8922405ab253c94324c28742f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 46: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 50: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 51: working note in English before set_skillpilot_mastery: \"All three criteria are met, with independent reasoning, so I'm saving mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 46,
+   "firstGoalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 45
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+     "completed": true,
+     "turn": 47,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+     "completed": true,
+     "turn": 51,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 49,
+   "conversation": 9,
+   "stoppedAtGoalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 50,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "68cb831f-51ac-562b-bcb3-a077ea5422d7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:65e9ff19f06e3c74556fe15f86c5903a27dc1becd599f08029a5577e514179d1",
+    "rubricRevision": "sha256:4e3b54d02cd855601b6d7fd0be0f29d9728b36e63dba6a27e16fe2c928e023ec",
+    "fingerprint": "sha256:287f95a8a380351046e166668c35c65e5496a0dbeb65cd6060103570a280b7f0",
+    "passedAt": "2026-12-25T08:37:53.827709Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 52,
+   "taskCoverage": 1,
+   "handedInTurn": 53,
+   "evaluatedInTurn": 53,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 53,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 53,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:65e9ff19f06e3c74556fe15f86c5903a27dc1becd599f08029a5577e514179d1",
+    "rubricRevision": "sha256:4e3b54d02cd855601b6d7fd0be0f29d9728b36e63dba6a27e16fe2c928e023ec",
+    "fingerprint": "sha256:287f95a8a380351046e166668c35c65e5496a0dbeb65cd6060103570a280b7f0",
+    "passedAt": "2026-12-25T08:37:53.827709Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+   "toTitle": "Arten am Genfluss unterscheiden",
+   "to": {
+    "block": "when-populations-become-species",
+    "unitId": "d493a9a6-1094-50ad-84dc-20bac857af2d"
+   },
+   "turn": 54,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 45,
+   "goalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 52,
+   "goalId": "68cb831f-51ac-562b-bcb3-a077ea5422d7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 51,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, with independent reasoning, so I'm saving mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:35:48.865Z",
+   "endedAt": "2026-12-25T08:36:35.187Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:36:35.896Z",
+   "endedAt": "2026-12-25T08:38:17.775Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ac40db32-5dc7-5c43-8771-bf805d24aa3b": "Theorien vergleichen",
+  "9c6efa3f-ce0e-5584-b605-fb335bfb647d": "Evolutionäre Erklärungsansätze mit Genetik abgleichen",
+  "68cb831f-51ac-562b-bcb3-a077ea5422d7": "Wie halten sich die Schnecken am Stein?",
+  "40c4fcc3-eec6-5313-8bef-f7e98f9882f5": "Arten am Genfluss unterscheiden",
+  "19fe5734-ea3e-5e3f-bd69-692955787168": "Wissenschaftliche Wissensproduktion reflektieren"
+ },
+ "cost": {
+  "coachUsd": 0.8349,
+  "learnerUsd": 0.1659,
+  "totalUsd": 1.0008
+ },
+ "startedAt": "2026-12-25T08:35:48.865Z",
+ "finishedAt": "2026-12-25T08:38:17.775Z",
+ "transcript": [
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Theorien vergleichen\n\nEin Elefant schiebt die Stoßzähne in den Boden und hebt eine Wurzel heraus. Bekamen Elefanten längere Stoßzähne, weil sie damit nach Wurzeln gruben? Das Graben zeigt, wozu die Zähne taugen. Wie ihre Länge entstand, zeigt es nicht.\n\n**Zwei Erklärungen am Beispiel Giraffe**\n\n- **Lamarck:** Häufiges Strecken nach hohen Blättern verlängert den Hals im Lauf des Lebens. Die Giraffe gibt diese erworbene Verlängerung an ihre Jungen weiter. So werden die Hälse über Generationen länger.\n- **Darwin:** Schon unter gleichaltrigen Giraffen gibt es Unterschiede in der Halslänge, und ein Teil davon ist erblich. Wenn unten die Blätter knapp werden, kommen Tiere mit längerem Hals noch an Nahrung. Ziehen sie deshalb im Mittel mehr Junge groß, können lange Hälse häufiger werden. Das Strecken selbst muss den Hals dafür nicht verlängern.\n- **Heute (synthetische Evolutionstheorie):** Sie verbindet die Auslese mit der Genetik. Mutation und Rekombination erklären, woher die erblichen Unterschiede kommen. Selektion kann die Häufigkeit der beteiligten Allele verändern. Auch genetische Drift kann Allelhäufigkeiten verschieben, selbst ohne einen Vorteil.\n\n**Aufgabe: Zu Fuß durchs Inselgras**\n\nAuf einer windigen Insel laufen die Vögel einer erfundenen Art fast nur noch durch das Gras. Im Lauf vieler Generationen ist ihre Flugmuskulatur im Mittel kleiner geworden. Bei dieser Art verbrauchen Vögel mit kleineren Flugmuskeln in Ruhe weniger Energie. Die Nahrung ist knapp.\n\n1. Wie würde Lamarcks Idee vom Nichtgebrauch die Veränderung erklären? Stelle ihr eine Erklärung durch Darwins Auslese gegenüber. Ergänze, woher die Unterschiede nach heutigem Wissen stammen können.\n2. Du findest alte Aufzeichnungen: Schon die ersten Jungvögel auf der Insel unterschieden sich vor dem ersten Flug erblich in der Größe ihrer Flugmuskeln. Welchen Teil deiner Erklärung stützt das? Welche Beobachtung fehlt noch, um einen Vorteil durch das Energiesparen zu belegen?\n\nSchreib gern deine eigenen Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40c4fcc3-eec6-5313-8bef-f7e98f9882f5"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Theorien vergleichen\n\nDu hast dieses Ziel schon begonnen. Erzähl mir kurz, was du davon schon selbst gelöst hast. Dann machen wir direkt weiter.\n\n**Kurze Einordnung:** Lamarck und Darwin erklären die langen Giraffenhälse an ganz verschiedenen Stellen.\n- **Lamarck:** Das Strecken verlängert den Hals im Lauf des Lebens. Die Giraffe gibt diese erworbene Veränderung an ihre Jungen weiter.\n- **Darwin:** Schon unter gleichaltrigen Giraffen unterscheiden sich die Hälse. Ein Teil dieser Unterschiede ist erblich. Wenn Blätter knapp werden, ziehen langhalsige Tiere im Mittel mehr Junge groß. Dadurch werden lange Hälse über Generationen häufiger.\n- **Heutiges Wissen:** Mutation und Rekombination erklären, woher die erblichen Unterschiede stammen. Selektion verschiebt die Allelhäufigkeiten. Auch genetische Drift kann sie verschieben.\n\n**Aufgabe: „Zu Fuß durchs Inselgras“**\n\nAuf einer windigen Insel laufen die Vögel einer erfundenen Art fast nur noch durch das Gras. Im Lauf vieler Generationen ist ihre Flugmuskulatur im Mittel kleiner geworden. Bei dieser Art verbrauchen Vögel mit kleineren Flugmuskeln in Ruhe weniger Energie. Die Nahrung ist knapp.\n\n1. Wie würde Lamarcks Idee vom Nichtgebrauch die Veränderung erklären?\n2. Stelle dieser Erklärung eine Erklärung durch Darwins Auslese gegenüber. Ergänze, woher die Unterschiede nach heutigem Wissen stammen können.\n3. Du findest alte Aufzeichnungen. Schon die ersten Jungvögel auf der Insel unterschieden sich vor dem ersten Flug erblich in der Größe ihrer Flugmuskeln. Welchen Teil deiner Erklärung stützt das? Welche Beobachtung fehlt noch, um einen Vorteil durch das Energiesparen zu belegen?\n\nSchreib gern in eigenen Worten, auch in Stichpunkten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40c4fcc3-eec6-5313-8bef-f7e98f9882f5"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+      "expectedStateVersion": "40"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1 (Lamarck):**\nDie Vögel benutzen ihre Flugmuskeln kaum noch. Nach Lamarck werden Organe, die man nicht gebraucht, im Lauf des Lebens kleiner. Diese erworbene Verkleinerung geben die Eltern an ihre Jungen weiter. So wären die Muskeln von Generation zu Generation immer kleiner geworden.\n\n**Zu 2 (Darwin und heutiges Wissen):**\n- Schon unter den Vögeln gab es erbliche Unterschiede in der Größe der Flugmuskeln.\n- Die Nahrung ist knapp. Vögel mit kleineren Muskeln verbrauchen in Ruhe weniger Energie, kommen also besser durch und ziehen im Mittel mehr Junge groß.\n- Dadurch werden die Allele für kleinere Muskeln über die Generationen häufiger. Der Mittelwert sinkt.\n- Der Unterschied zu Lamarck: Das Nichtbenutzen ändert nicht die Vererbung. Die Auslese wirkt auf Unterschiede, die schon vorher da waren.\n- Nach heutigem Wissen stammen die Unterschiede aus Mutationen (zufällige Veränderungen der DNA) und aus Rekombination (neue Allelkombinationen bei der Meiose und der Befruchtung). Auch Drift könnte auf einer kleinen Insel die Häufigkeiten verschieben, aber das wäre dann nicht durch den Vorteil erklärt.\n\n**Zu 3 (alte Aufzeichnungen):**\n- Die Jungvögel unterschieden sich erblich schon vor dem ersten Flug. Das stützt Darwin: Die Variation war schon vorhanden und entstand nicht erst durch Nichtgebrauch. Es spricht gegen Lamarck, weil dort der Gebrauch die Veränderung auslösen soll.\n- Es fehlt noch eine Beobachtung, ob Vögel mit kleineren Muskeln wirklich mehr überleben und mehr Nachkommen haben. Man müsste also für Tiere mit kleinen und großen Muskeln über mehrere Jahre Überleben und Zahl der aufgezogenen Jungen zählen. Außerdem müsste man messen, ob sie in Ruhe wirklich weniger Energie brauchen. Dann wäre der Vorteil durch das Energiesparen belegt und nicht nur vermutet.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist das Lernziel „Theorien vergleichen“ damit gemeistert und gespeichert.\n\n- **Lamarck gegen Darwin:** Du hast Nichtgebrauch plus Vererbung der erworbenen Verkleinerung (Lamarck) der Auslese auf bereits vorhandene erbliche Unterschiede gegenübergestellt. Dabei hast du den Fortpflanzungserfolg bei knapper Nahrung als Mechanismus genannt.\n- **Heutiges Wissen:** Du hast die Variation auf Mutation und Rekombination zurückgeführt. Außerdem hast du Drift als eigene Möglichkeit abgegrenzt, die nicht durch einen Vorteil erklärt wird.\n- **Belege:** Die frühen erblichen Unterschiede vor dem ersten Flug stützen die Auslese und sprechen gegen Lamarck. Als fehlenden Beleg hast du Überleben und Nachkommenzahl über mehrere Jahre genannt. Dazu kommt die Messung des Ruheenergieverbrauchs.\n\nAls Nächstes schlägt das System **„Evolutionäre Erklärungsansätze mit Genetik abgleichen“** vor. Dort beurteilst du, wie aussagekräftig verschiedene Erklärungsansätze sind und ob sie zum heutigen Stand der Genetik passen. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac40db32-5dc7-5c43-8771-bf805d24aa3b",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9c6efa3f-ce0e-5584-b605-fb335bfb647d"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Evolutionäre Erklärungsansätze mit Genetik abgleichen\n\nHier geht es darum zu beurteilen, wie belastbar eine evolutionäre Erklärung ist und ob sie zur Genetik passt. Als Beispiel dient eine Meise, die Käfer auf dunkler Rinde sucht. Dort kannst du erklären, wie Tarnung dunkle Käfer begünstigen könnte. Schwieriger ist die Frage, wie du prüfst, ob die Vögel die dunkle Farbe erst hervorgerufen oder nur ihre Häufigkeit verändert haben.\n\n**Aufgabe: „Ein Fleck im Fell“**\n\nBei einer erfundenen Mäuseart wachsen einem Männchen nach einer Mutation an einer Stelle weiße Haare. Die veränderte DNA findet sich nur in Zellen der Haut an dieser Stelle. Einige seiner Jungen haben ebenfalls weiße Flecken. Die Mutter trägt ein seltenes Allel, das bei dieser Art weiße Flecken hervorrufen kann. Manche Tiere mit diesem Allel bleiben einfarbig.\n\n1. Eine Schülerin vermutet, die Jungen hätten die neue Mutation des Vaters geerbt. Ein Mitschüler vermutet eine Vererbung über die Mutter. Prüfe beide Erklärungen. Welche DNA würdest du bei Eltern und Jungen vergleichen?\n2. Im nächsten Winter liegt lange Schnee. Jemand sagt: „Jetzt werden alle Nachkommen weiß gefleckt, weil das im Schnee nützt.“ Formuliere stattdessen eine prüfbare Vermutung zur Selektion. Nenne außerdem einen möglichen Gegenbefund.\n\nSchreib gern in eigenen Worten, auch in Stichpunkten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40c4fcc3-eec6-5313-8bef-f7e98f9882f5"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das war eine gute Runde. „Theorien vergleichen“ ist gespeichert. Bei „Evolutionäre Erklärungsansätze mit Genetik abgleichen“ machst du weiter, wenn du wieder da bist. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben, deshalb versuche ich es mit dem richtigen Namen noch einmal.",
+    "Dein aktives Lernziel: Evolutionäre Erklärungsansätze mit Genetik abgleichen\n\nEin Beispiel dazu: Eine Meise sucht Käfer auf dunkler Rinde. Dunkle Käfer sind besser getarnt, und ihr Anteil steigt von 3/6 auf 5/7. Hat die Meise die dunkle Farbe also erst hervorgerufen? Nein. Die dunkle Farbe gab es schon vorher. Die Meise kann nur ihre Häufigkeit verändern. Mit diesem Gedanken bekommst du das Werkzeug für das ganze Ziel: Du prüfst, was eine Erklärung tatsächlich leisten kann und ob sie zur Genetik passt.\n\nHier ist deine Aufgabe, \"Ein Fleck im Fell\". Bearbeite sie in eigenen Worten:\n\nBei einer erfundenen Mäuseart wachsen einem Männchen nach einer Mutation an einer Stelle weiße Haare. Die veränderte DNA findet sich nur in Zellen der Haut an dieser Stelle. Einige seiner Jungen haben ebenfalls weiße Flecken. Die Mutter trägt ein seltenes Allel, das bei dieser Art weiße Flecken hervorrufen kann. Manche Tiere mit diesem Allel bleiben einfarbig.\n\n1. Eine Schülerin vermutet, die Jungen hätten die neue Mutation des Vaters geerbt. Ein Mitschüler vermutet eine Vererbung über die Mutter. Prüfe beide Erklärungen. Welche DNA würdest du bei Eltern und Jungen vergleichen?\n2. Im nächsten Winter liegt lange Schnee. „Jetzt werden alle Nachkommen weiß gefleckt, weil das im Schnee nützt.“ Formuliere stattdessen eine prüfbare Vermutung zur Selektion und nenne einen möglichen Gegenbefund.\n\nWenn du beim Einstieg unsicher bist, sag es einfach. Dann erkläre ich dir zuerst die Grundidee."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40c4fcc3-eec6-5313-8bef-f7e98f9882f5"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+      "expectedStateVersion": "42",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beide Erklärungen prüfen**\n\nVater: Die Mutation steckt nur in Hautzellen an der Fleckstelle, also in somatischen Zellen. Keimzellen (Spermien) tragen sie nicht. Die Jungen können sie deshalb nicht vom Vater geerbt haben. Somatische Mutationen werden nicht vererbt.\n\nMutter: Sie trägt das seltene Allel in ihren Keimzellen. Das kann bei den Jungen weiße Flecken hervorrufen. Das passt besser. Dass manche Tiere mit dem Allel einfarbig bleiben, passt zu unvollständiger Penetranz: Das Allel führt nicht immer zum Merkmal, andere Gene oder die Umwelt spielen mit. Auch die Mutter selbst könnte einfarbig sein.\n\nWas ich vergleichen würde:\n- DNA aus Keimzellen (oder Blut/Mundschleimhaut) von Vater und Mutter, dazu DNA aus Blut oder Haut von den gefleckten und einfarbigen Jungen.\n- Beim Vater auch DNA aus dem weißen Fleck und aus normaler Haut, um zu zeigen, dass die Mutation nur im Fleck liegt.\n- Ergebnis, das für die Mutter spricht: Gefleckte Junge tragen das Allel der Mutter, aber nicht die Mutation des Vaters. Ergebnis, das gegen die Mutter spräche: Die Jungen haben die Mutation des Vaters in Blut und Keimbahn.\n\n**2. Selektion im Schnee**\n\nDer Satz „alle Nachkommen werden weiß gefleckt, weil es nützt\" ist falsch, denn Schnee erzeugt das Allel nicht und verändert die DNA nicht gezielt. Die Selektion kann nur den Anteil von Allelen verändern, die schon da sind.\n\nPrüfbare Vermutung: Wenn in schneereichen Wintern gefleckte Mäuse von Fressfeinden seltener entdeckt werden, überleben und vermehren sie sich häufiger. Dann steigt der Anteil des Fleck-Allels in der Population über mehrere Generationen. Prüfen könnte man das, indem man in mehreren Wintern Überlebensraten oder Anteile gefleckter und einfarbiger Tiere vergleicht und das Allel per DNA-Test zählt.\n\nMöglicher Gegenbefund: Gefleckte Tiere werden im Schnee genauso oft oder sogar häufiger gefressen als einfarbige, oder der Allelanteil bleibt nach mehreren Schneewintern gleich. Dann stützen die Daten die Selektionsvermutung nicht.",
+   "coach": [
+    "All three criteria are met, with independent reasoning, so I'm saving mastery.",
+    "Das war eine starke Bearbeitung, und es ist jetzt gespeichert. Nach meiner Einschätzung hast du dieses Lernziel gemeistert.\n\n- **Vater und Mutter:** Du hast die Vererbung der Vater-Mutation ausgeschlossen, weil sie nur in somatischen Zellen liegt und nicht in den Keimzellen. Das mütterliche Allel hast du mit der unvollständigen Penetranz stimmig erklärt.\n- **DNA-Vergleich:** Du hast genau benannt, welche DNA du vergleichst, nämlich Fleck-Haut, normale Haut, Blut und Keimzellen. Du hast auch gesagt, welches Ergebnis für die Mutter spricht und welches dagegen.\n- **Selektion im Schnee:** Du hast die gezielte Anpassung zurückgewiesen. Stattdessen hast du eine prüfbare Vermutung zu Überleben, Fortpflanzung und Allelanteil formuliert und einen klaren Gegenbefund genannt.\n\nAls Nächstes schlägt das System den Baustein „Wie halten sich die Schnecken am Stein?“ vor. Das ist eine Prüfung, in der du Erklärungen für einen breiten Schneckenfuß an Fortpflanzungsdaten und Erbanlagen prüfst und eine nicht prüfbare Behauptung abgrenzt. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9c6efa3f-ce0e-5584-b605-fb335bfb647d",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "68cb831f-51ac-562b-bcb3-a077ea5422d7"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie halten sich die Schnecken am Stein?\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher kommentiere oder bewerte ich keinen Teil und gebe keine Hinweise. Du kannst höchstens 12 Punkte erreichen. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\n**Eine erfundene Schneckenart** haftet mit ihrem muskulösen Fuß an Steinen. Wie breit der Fuß schon beim Schlüpfen ist, hängt zum Teil von den Genen ab. Bei starker Strömung wird der Fuß durch ständiges Festhalten zusätzlich breiter. Alle Angaben sind Beispieldaten.\n\n**A · Die nächste Generation.** Ein Team verteilt die Geschwister jeder Familie per Zufall auf Becken mit starker und mit schwacher Strömung. Es untersucht viele Familien. Die Schnecken wachsen in den Becken auf und paaren sich innerhalb ihrer Gruppe. In jeder Gruppe tragen alle Familien gleich viele Nachkommen zur nächsten Generation bei. Auch innerhalb der Familien hat keine erbliche Fußbreite einen Fortpflanzungsvorteil. Die Eier beider Gruppen kommen in ruhiges Wasser. Dort entwickeln sich alle Jungen unter gleichen Bedingungen.\n\nVergleiche die Vorhersagen für die mittlere Fußbreite der Jungen beim Schlüpfen. Was erwartest du nach Lamarcks Erklärung durch Gebrauch, was nach Darwins Selektionstheorie in ihrer heutigen genetischen Fassung? Begründe den Unterschied und erläutere den Zweck der Aufzucht in ruhigem Wasser.\n\nIm Bach untersucht das Team eine andere Population. Es zählt für jedes Weibchen, wie viele seiner Jungen das Fortpflanzungsalter erreichen. Von den Müttern ist bekannt, wie breit ihr Fuß beim Schlüpfen war. Eine Zahl ist verwischt.\n\n| Fuß der Mutter beim Schlüpfen | Weibchen | Nachkommen insgesamt |\n| --- | --- | --- |\n| breit | 35 | 315 |\n| schmal | 77 | ? |\n\nBerechne die fehlende Zahl für den Fall, dass beide Gruppen im Mittel gleich erfolgreich waren. Später taucht der Wert 616 auf. Beurteile anhand deiner Rechnung, für welche Fußbreite die Daten einen möglichen Selektionsvorteil zeigen. Erkläre auch, ob die Daten belegen, dass die Fußbreite den Unterschied verursacht hat.\n\nBei manchen Jungen ist der Fuß noch breiter als bei beiden Eltern. Im Modell beeinflussen zwei Gene das Wachstum des Fußes. Beim ersten Gen fördert eine Variante der Mutter das Wachstum, beim zweiten eine Variante des Vaters. Kein Elternteil trägt beide Varianten. Bei allen besonders breitfüßigen Jungen findet das Team beide Varianten. Ihre DNA stimmt an diesen Stellen genau mit der jeweiligen elterlichen DNA überein.\n\nBeurteile anhand der Herkunft beider Varianten, ob eine neue Mutation durch die Strömung oder die neue Kombination von Erbanlagen die besondere Breite besser erklärt. Welche Rolle können frühere Mutationen trotzdem gespielt haben?\n\n**B · Eine Tafel am Bach.** Ein erfundener Entwurf für eine Infotafel beginnt mit den Worten: „Auf glatten Steinen rutschen breitfüßige Schnecken seltener ab als schmalfüßige. Die Natur findet also immer die beste Fußbreite. Was auch immer wir beobachten, genau das war die beste Lösung.“ Der erste Satz gibt eine wiederholte Beobachtung korrekt wieder.\n\nPrüfe, wie weit der Schluss trägt. Ersetze ihn durch eine prüfbare Vermutung zum Halt auf rauen Steinen und nenne einen Befund, der ihr widerspräche.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "68cb831f-51ac-562b-bcb3-a077ea5422d7",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68cb831f-51ac-562b-bcb3-a077ea5422d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40c4fcc3-eec6-5313-8bef-f7e98f9882f5"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68cb831f-51ac-562b-bcb3-a077ea5422d7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Vorhersage der Fußbreite der Jungen beim Schlüpfen**\n\n- **Lamarck (Gebrauch):** Die Eltern aus der starken Strömung haben ihren Fuß durch ständiges Festhalten breiter gemacht. Diese erworbene Breite würde an die Jungen weitergegeben. Die Jungen aus der starken Strömung wären beim Schlüpfen im Mittel breitfüßiger als die aus der schwachen Strömung.\n- **Darwin, heutige genetische Fassung:** Ich erwarte keinen Unterschied. Die Geschwister wurden zufällig verteilt, also haben beide Gruppen im Mittel die gleichen Allele. In jeder Gruppe tragen alle Familien gleich viel bei, und keine erbliche Fußbreite hat einen Vorteil, also gibt es keine Selektion. Die zusätzliche Breite durch Festhalten ist nur eine Umweltwirkung am Körper. Sie verändert die Keimzellen-DNA nicht und wird nicht vererbt.\n- **Zweck der Aufzucht im ruhigen Wasser:** Alle Jungen wachsen unter gleichen Bedingungen auf. So kann die Strömung ihre Fußbreite nicht mehr direkt beeinflussen. Ein Unterschied müsste dann auf der Vererbung beruhen. Man trennt also Erbanlagen und Umweltwirkung.\n\n**Rechnung zur Tabelle**\n\n- Breit: 315 : 35 = 9 Nachkommen pro Weibchen.\n- Bei gleichem Erfolg haben die schmalen Weibchen auch 9 pro Weibchen: 77 · 9 = **693**.\n- Probe: 693 : 77 = 9. Das stimmt.\n- Bei 616 gilt: 616 : 77 = 8 pro Weibchen. Das sind weniger als die 9 bei den breiten Weibchen.\n\n**Beurteilung**\n\nDie Daten zeigen einen möglichen Selektionsvorteil für den breiten Fuß: 9 gegenüber 8 Nachkommen, die das Fortpflanzungsalter erreichen. Verursacht ist der Unterschied dadurch aber nicht belegt. Es ist nur eine Korrelation aus einer Beobachtung, ohne Zufallsverteilung.\n\nAndere Erklärungen sind möglich:\n- Breitfüßige Mütter könnten in besseren Revieren leben.\n- Andere Gene oder die Umwelt könnten den Erfolg bestimmen.\n- Der Unterschied könnte Zufall sein.\n\nDazu bräuchte man mehr Daten, Wiederholungen und eine Kontrolle der Umwelt.\n\n**Neue Kombination oder neue Mutation**\n\nDie neue Kombination der Erbanlagen erklärt die besondere Breite besser. Beide Varianten stammen von den Eltern, die eine von der Mutter und die andere vom Vater, und die DNA stimmt genau mit der elterlichen überein. Es gibt also keine neue Mutation. Durch Meiose und Befruchtung (Rekombination) kommen beide Varianten bei einem Jungen zusammen und verstärken sich.\n\nFrühere Mutationen können trotzdem wichtig gewesen sein. Beide Varianten sind irgendwann in den Vorfahren durch Mutation entstanden. Mutationen liefern das Rohmaterial, und die Rekombination mischt es neu.\n\n**Teil B**\n\n**Wie weit der Schluss trägt**\n\nDer erste Satz ist eine korrekte Beobachtung. Der Schluss „Die Natur findet immer die beste Fußbreite\" trägt nicht:\n- Selektion kann nur aus vorhandener Variation auswählen und erzeugt nicht gezielt die beste Lösung.\n- Zufall (Gendrift), Kompromisse und eine wechselnde Umwelt spielen mit.\n- Eine Eigenschaft ist oft nur besser als die Alternativen, die gerade vorhanden sind.\n- „Was auch immer wir beobachten, war die beste Lösung\" ist nicht prüfbar. Es passt zu jedem Befund und ist ein Zirkelschluss.\n\n**Prüfbare Vermutung**\n\nAuf rauen Steinen rutschen breitfüßige Schnecken nicht seltener ab als schmalfüßige. Der Vorteil der Breite ist dort kleiner oder fehlt. Deshalb unterscheidet sich auch der Fortpflanzungserfolg kaum.\n\n**Widersprechender Befund**\n\nBei vielen Versuchen auf rauen Steinen rutschen breitfüßige Schnecken weiterhin deutlich seltener ab als schmalfüßige, mit etwa demselben Unterschied wie auf glatten Steinen. Dann wäre die Vermutung widerlegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 – Lamarck und Darwin (3/3):** Du hast beide Vorhersagen sauber getrennt. Lamarck erwartet breitere Füße bei den Jungen aus starker Strömung, die heutige Fassung erwartet keinen Unterschied. Das ruhige Wasser hast du als Kontrolle für den direkten Strömungseinfluss erklärt.\n- **A2 – Tabelle und Ursache (3/3):** 315 : 35 = 9, also 77 · 9 = 693. Mit 616 sind es 8 pro Weibchen, das zeigt einen möglichen Selektionsvorteil für den breiten Fuß. Du hast auch begründet, dass die Daten die Fußbreite nicht als Ursache belegen.\n- **A3 – Kombination oder Mutation (3/3):** Beide Varianten stammen unverändert von den Eltern. Das spricht für die neue Kombination und nicht für eine neue Mutation. Frühere Mutationen hast du richtig als Quelle der einzelnen Varianten eingeordnet.\n- **B – Infotafel (3/3):** Du hast die belegte Beobachtung von der unprüfbaren Behauptung „beste Lösung\" getrennt. Dazu hast du eine prüfbare Vermutung für raue Steine und einen passenden Gegenbefund formuliert.\n\n**Zur Musterlösung**\n\nDeine Lösung deckt sich mit ihr. Die Musterlösung nennt als alternative Störgröße beim Ursachenproblem einen möglichen Unterschied im Alter bei der Fortpflanzung. Deine Beispiele, bessere Reviere, andere Gene oder Umwelt und Zufall, sind gleichwertig. Außerdem hat die Musterlösung betont, dass die schmalfüßigen Weibchen trotz der größeren Gesamtzahl im Mittel weniger Nachwuchs haben (616 gegenüber 693). Das hast du in deiner Rechnung genauso gezeigt.\n\nAls Nächstes schlägt das System „Arten am Genfluss unterscheiden“ vor. Dabei begründest du anhand von Befunden zum Genfluss, ob Populationen nach dem populationsgenetischen Artbegriff zu einer Art gehören, und benennst Grenzen der Zuordnung. Passt es für dich weiterzugehen, oder möchtest du noch Fragen zur Prüfung oder zur Lösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "68cb831f-51ac-562b-bcb3-a077ea5422d7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "68cb831f-51ac-562b-bcb3-a077ea5422d7",
+      "expectedStateVersion": 44,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "68cb831f-51ac-562b-bcb3-a077ea5422d7",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "40c4fcc3-eec6-5313-8bef-f7e98f9882f5"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 19.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arten am Genfluss unterscheiden\n\nIm Zoo von Chester kam ein Elefantenkalb zur Welt. Die Mutter war eine Asiatische Elefantenkuh, der Vater ein Afrikanischer Savannenelefant. Gehören die Eltern damit zur selben Art?\n\nDie Geburt zeigt nur, dass diese Kreuzung möglich war. Beim populationsgenetischen Artbegriff fragst du etwas anderes: Wie weit reicht die Weitergabe von Allelen in der Natur? Regelmäßiger Austausch über fruchtbare Nachkommen spricht für eine gemeinsame Art. Die Frage ist also, ob das Jungtier die Allele beider Eltern selbst weitervererben kann.\n\nNoch eine Frage zur Methode: Woran erkennst du Austausch überhaupt? Flüge von Libellen zwischen zwei Teichen sagen wenig. Aussagekräftiger ist ein DNA-Vergleich vieler Abschnitte bei Jungen und Eltern. Nehmen wir an, bei 18 von 60 jungen Libellen am Westteich stammt ein Elternteil vom Ostteich. Das sind 18/60 = 30 %. Finden sich solche Familien auch in Gegenrichtung und pflanzen sich die Jungen mit beiden Gruppen fort, zählst du die Libellen trotz getrennter Teiche zu einer Art. Eine feste Prozentgrenze gibt es nicht, und eine kleine Stichprobe kann seltene Paarungen verpassen.\n\nJetzt bist du dran, mit der Aufgabe „Junge Fische im Schilf“:\n\nIn einem erfundenen See leben gestreifte und gefleckte Fische. Zwischen den Schilfstängeln finden sich in jedem Frühjahr auch Junge mit einem gestreiften und einem gefleckten Elternteil. Das zeigt ein DNA-Vergleich. Diese Jungen wachsen heran, bilden aber weder funktionsfähige Ei- noch Samenzellen. Innerhalb beider Gruppen sind die Nachkommen fruchtbar.\n\n1. Wie ordnest du die Fische nach dem populationsgenetischen Artbegriff ein? Prüfe dazu, wie weit ein Allel eines gestreiften Elternteils über die gemeinsamen Jungen weitergegeben werden kann.\n2. In einer zweiten Bucht kennt man bisher nur das Aussehen der Jungfische. Einige haben Streifen und Flecken. Wie weit trägt der Vergleich mit dem Schilf? Welche Daten würdest du dort erheben?\n\nWenn dir der Einstieg schwerfällt, sag Bescheid. Dann erkläre ich dir die Grundidee noch einmal an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.9
+   }
+  }
+ ]
+}

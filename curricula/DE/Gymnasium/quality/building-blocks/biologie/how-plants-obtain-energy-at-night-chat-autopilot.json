@@ -1,0 +1,843 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "bf5697ed-1ab0-5e50-ab82-26406d9ff11c",
+ "label": "how-plants-obtain-energy-at-night",
+ "title": "Wie Pflanzen nachts Energie gewinnen",
+ "taskId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+ "contentSha256": "sha256:b42905de936e8f3e8e1e590541514e6b273a8b2ca6b0ac1427271ef8fa43ead6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:a2686703f0d958689bf5feab2e1b3aac0bdccfe14f69c9c456ac39f473b541bc",
+   "sha256": "sha256:bf3c8fc234ecebeb3df12d5700905b127af1bf32747a9a125138856a67a2757c",
+   "bytes": 303030,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+   "chosenBy": "backend",
+   "startedInTurn": 32
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+     "completed": true,
+     "turn": 35,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+     "completed": true,
+     "turn": 38,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6ae33a8e-874c-53ee-858f-c64f1848cfbc",
+     "completed": true,
+     "turn": 40,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 36,
+   "conversation": 9,
+   "stoppedAtGoalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 37,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3eb18504ccba9da4b186f31a5e3695ead969a8affc3e25d4912c5159097004e8",
+    "rubricRevision": "sha256:e4ffc1ed567524f7b8cfdec6fd7ea8271bf7dbae5b0d29310e843f1400bebbb6",
+    "fingerprint": "sha256:a5e0ea90a548af7db191d494421a5c89beceb3076fc1b6465731e202be1d74ff",
+    "passedAt": "2026-12-25T09:16:51.211311Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 0.986,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3eb18504ccba9da4b186f31a5e3695ead969a8affc3e25d4912c5159097004e8",
+    "rubricRevision": "sha256:e4ffc1ed567524f7b8cfdec6fd7ea8271bf7dbae5b0d29310e843f1400bebbb6",
+    "fingerprint": "sha256:a5e0ea90a548af7db191d494421a5c89beceb3076fc1b6465731e202be1d74ff",
+    "passedAt": "2026-12-25T09:16:51.211311Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+   "toTitle": "Biotechnologische Nutzbarkeit von Mikroorganismen erklären",
+   "to": {
+    "block": "microorganisms-in-milk-and-yoghurt",
+    "unitId": "35ee8f67-a21a-57c0-af15-a4e31ee3d744"
+   },
+   "turn": 42,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 32,
+   "goalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 38,
+   "goalId": "6ae33a8e-874c-53ee-858f-c64f1848cfbc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 40,
+   "goalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:14:58.314Z",
+   "endedAt": "2026-12-25T09:15:26.299Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:15:26.953Z",
+   "endedAt": "2026-12-25T09:16:57.640Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38": "Zellatmung als Energieumwandlung erklären",
+  "8678d0b5-8b74-5b01-8143-91bfea1e4482": "Bedeutung von Fotosynthese und Zellatmung erklären",
+  "6ae33a8e-874c-53ee-858f-c64f1848cfbc": "Naturwissenschaftlichen Erkenntnisweg einordnen",
+  "edcb5e92-7d3e-5252-b82c-a2fad244a623": "Ein Kürbis nach Sonnenuntergang",
+  "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf": "Biotechnologische Nutzbarkeit von Mikroorganismen erklären",
+  "b2af076e-d885-5675-be16-fc94881c14e6": "Das Ahornblatt im Mitmachmuseum"
+ },
+ "cost": {
+  "coachUsd": 0.641,
+  "learnerUsd": 0.1696,
+  "totalUsd": 0.8106
+ },
+ "startedAt": "2026-12-25T09:14:58.314Z",
+ "finishedAt": "2026-12-25T09:16:57.640Z",
+ "transcript": [
+  {
+   "index": 32,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nWortgleichung auf der Tafel:\nKohlenstoffdioxid + Wasser → (Licht, Chlorophyll) → Traubenzucker + Sauerstoff\n\nDas Licht schreibe ich über den Reaktionspfeil. Es ist kein Stoff, sondern die Energie, die die Reaktion antreibt.\n\n*Reiner Sauerstoff statt Luft:* Sauerstoff steht in der Gleichung rechts, er ist also ein Produkt und kein Ausgangsstoff. Die Werkbank braucht Kohlenstoffdioxid, und das steckt nur in der Luft. Ist die Luft verdrängt, fehlt das Kohlenstoffdioxid. Die Zuckerbildung hört dann auf, obwohl Licht und Wasser da sind. Mehr Sauerstoff hilft nicht, er wird beim Zuckerbau sogar abgegeben.\n\n*Der Fehler:* Der Fehler liegt bei der Werkbank. Sie nimmt keine geladenen Karten an. Beim Start sind alle Karten leer und kurz darauf alle geladen. Die Ladestation arbeitet also und wandelt Lichtenergie in chemische Energie um, die in den Karten steckt. Die Karten kommen aber nicht weiter. Die Werkbank entlädt sie nicht, deshalb gibt es keinen Zucker und keine leeren Karten, die zurückgehen.\n\n*Der andere Fehler:* Wenn die Station keine Karten lädt, bleiben alle Karten leer. Vor der Werkbank lägen keine geladenen Karten, und ihr fehlt die Energie für den Zucker.\n\n**Teil B**\n\nEs gibt 14 Karten. Vor der Runde sind 7 geladen, die Werkbank entlädt diese 7 und stellt dabei Zucker her. Die Ladestation lädt in der Zeit die 7 leeren Karten neu auf. Danach liegen wieder 7 geladene Karten bereit.\n\nDie Werkbank hat also 7 Karten genutzt. Tonis erste Aussage stimmt: Am Ende sind genauso viele Karten geladen wie am Anfang (7). Seine Schlussfolgerung ist falsch. Die Werkbank hat nicht geruht. Es wurde genauso viel geladen wie entladen, deshalb bleibt der Vorrat gleich. Das ist wie bei der Badewanne mit gleich viel Zu- und Abfluss.\n\nDie lichtunabhängigen Schritte laufen im hellen Blatt so ab: Das Licht lädt ständig die Karten nach. Die Werkbank bekommt dadurch immer wieder geladene Karten und kann Zucker bauen. Sie braucht das Licht nicht direkt, aber ihre Energie kommt über die Karten indirekt vom Licht.\n\n**Teil C**\n\nDas Licht geht aus, und es sind noch 7 geladene Karten da. Die Werkbank kann diese 7 noch entladen und kurz Zucker bauen. Dann sind alle Karten leer, und die Ladestation lädt ohne Licht keine neuen. Die Zuckerbildung hört bald auf, sie läuft nicht die ganze Nacht. Toni irrt sich, weil „lichtunabhängig\" nur heißt, dass die Werkbank kein Licht direkt braucht. Sie braucht trotzdem geladene Karten, und die gibt es nur, solange Licht da ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist „Das Ahornblatt im Mitmachmuseum“ gemeistert und gespeichert.\n\n**Bewertung der Teile**\n- **A, Wortgleichung (4/4):** Du hattest alle vier Stoffe in der richtigen Richtung. Das Licht stand am Pfeil, und du hast es richtig als Energiequelle und nicht als Stoff eingeordnet.\n- **A, reiner Sauerstoff (4/4):** Du hast richtig erkannt, dass ohne Kohlenstoffdioxid kein Zucker entsteht. Sauerstoff ist ein Produkt, das beim Zuckerbau abgegeben wird.\n- **A, Fehlersuche (4/4):** Die Station hat gearbeitet, denn die Karten waren geladen. Der Fehler liegt also bei der Werkbank. Beim anderen Fehler wären alle Karten leer geblieben.\n- **B (4/4):** Du hast 7 genutzte Karten genannt und bestätigt, dass der Bestand gleich bleibt. Du hast auch begründet, warum Tonis Schluss falsch ist. Das Licht lädt laufend nach, während die Werkbank entlädt. Die Musterlösung formuliert es so: Es kamen sieben Karten dazu, und ohne Verbrauch wären es vierzehn.\n- **C (4/4):** Der Vorrat reicht noch kurz. Danach lädt die Station ohne Licht nicht mehr, und die Zuckerbildung stoppt. „Lichtunabhängig“ heißt nur, dass die Werkbank kein Licht direkt braucht.\n\nDu hast keinen Punkt verloren.\n\nAls Nächstes schlägt das System **„Zellatmung als Energieumwandlung erklären“** vor. Dort geht es darum, wie die Zellen den Zucker wieder abbauen, um Energie zu nutzen. Passt es für dich, damit weiterzumachen, oder möchtest du noch bleiben und Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b2af076e-d885-5675-be16-fc94881c14e6"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b2af076e-d885-5675-be16-fc94881c14e6",
+      "expectedStateVersion": 23,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b2af076e-d885-5675-be16-fc94881c14e6",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zellatmung als Energieumwandlung erklären\n\nSchön, dass du weitermachst! Wir starten mit einer Frage.\n\nIn einem dunklen Küchenschrank treibt eine Kartoffel aus. Woher nimmt der helle Trieb die Energie zum Wachsen? Ein Licht gibt es dort ja nicht.\n\nSchreib mir gern kurz auf, was du dazu schon weißt, oder sag mir, wenn du eine Erklärung möchtest. Ich baue dann auf deiner Idee auf."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8678d0b5-8b74-5b01-8143-91bfea1e4482"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die kommt aus der Kartoffel selbst. Sie hat Stärke gespeichert, und die wird irgendwie abgebaut, damit der Trieb wachsen kann. Wie das genau geht, weiß ich nicht mehr so genau.",
+   "coach": [
+    "Genau, die Energie kommt aus dem Vorrat in der Kartoffel. Die Pflanze hat Stärke gespeichert. Daraus gewinnt sie wieder Traubenzucker (Glucose), und der wird in den Zellen des Triebs abgebaut.\n\n**So läuft der Abbau ab (Zellatmung):**\n- Die Zellen bauen den Traubenzucker **mit Sauerstoff** ab. Der Sauerstoff kommt aus der Luft.\n- Dabei entstehen **Kohlenstoffdioxid und Wasser**.\n- Als Wortgleichung sieht das so aus:\n\n  Traubenzucker + Sauerstoff → Kohlenstoffdioxid + Wasser\n\n- Im Traubenzucker steckt chemische Energie. Beim Abbau wird ein Teil davon für die Zellen **nutzbar**. Der Trieb nutzt sie zum Beispiel, um neue Zellteile aufzubauen. Ein anderer Teil wird als **Wärme** abgegeben.\n- Der Sauerstoff **bringt keine Energie mit**. Er wird zum Abbau gebraucht. Die Energie stammt aus dem Zucker.\n- Der Trieb hat keine Lunge. Trotzdem läuft Zellatmung in jeder seiner Zellen ab, im Dunkeln und bei Licht.\n\n**Jetzt bist du dran.** Das Beispiel ist die Apfelblüte:\n\nIn einer Apfelblüte bilden Zellen einen süßen Saft, den Nektar. Es kostet sie Energie, Zucker in den Nektar zu befördern. Einen Teil des Traubenzuckers bauen sie dafür selbst ab.\n\n1. Schreib die Wortgleichung dieses Abbaus.\n2. Erkläre, wofür die Zellen den Zucker hier auf zwei verschiedene Arten nutzen.\n3. Ein Hefteintrag lautet: „Der Sauerstoff bringt die Energie mit. Am Ende ist die ganze Energie im Nektar.“ Wie verbesserst du ihn?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Wortgleichung:\nTraubenzucker + Sauerstoff → Kohlenstoffdioxid + Wasser\n\n2. Die Zellen nutzen den Zucker auf zwei Arten:\n- Einen Teil bauen sie in der Zellatmung ab. Dabei wird die chemische Energie des Zuckers für die Zellen nutzbar. Diese Energie brauchen sie, um den Zucker in den Nektar zu befördern.\n- Der andere Teil des Zuckers wird nicht abgebaut, sondern kommt als Stoff in den Nektar und macht ihn süß.\n\n(Ein Teil der Energie geht außerdem als Wärme verloren.)\n\n3. Verbesserter Hefteintrag:\n„Der Sauerstoff bringt keine Energie mit, er wird nur für den Abbau gebraucht. Die Energie stammt aus dem Traubenzucker. Beim Abbau wird ein Teil davon für die Zellen nutzbar, ein Teil wird als Wärme abgegeben. Im Nektar ist nicht die ganze Energie, sondern dort steckt nur der Zucker, der nicht abgebaut wurde.\"",
+   "coach": [
+    "Das war stark, und das Lernziel „Zellatmung als Energieumwandlung erklären“ ist damit gemeistert und gespeichert.\n\n**Was du richtig gemacht hast:**\n- Deine Wortgleichung stimmt, mit allen vier Stoffen.\n- Du hast die zwei Verwendungen des Zuckers sauber getrennt. Ein Teil wird in der Zellatmung abgebaut und liefert nutzbare Energie. Der andere Teil kommt als Stoff in den Nektar und macht ihn süß.\n- Du hast den Hefteintrag richtig verbessert. Der Sauerstoff bringt keine Energie mit, er wird für den Abbau gebraucht. Die Energie stammt aus dem Zucker. Ein Teil davon wird als Wärme abgegeben. Im Nektar steckt nur der Zucker, der nicht abgebaut wurde.\n\nDas nächste Thema ist „Bedeutung von Fotosynthese und Zellatmung erklären“. Dort geht es um Fotosynthese und Zellatmung zusammen, mit einem kleinen Rechenbeispiel zum Sauerstoff.\n\nPasst es für dich, dass wir damit weitermachen? Oder möchtest du vorher noch etwas zur Zellatmung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Dein Fortschritt bei der Zellatmung ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bedeutung von Fotosynthese und Zellatmung erklären\n\nStell dir ein Kaninchen vor, das an einem Kleeblatt knabbert. Das Blatt wächst, und das Kaninchen wird satt. Beides hängt mit der Fotosynthese zusammen. Dazu kommt die Zellatmung, die in Klee und Kaninchen läuft. Du kennst die Wortgleichung der Fotosynthese schon. Jetzt setzen wir sie mit der Zellatmung in Beziehung.\n\n**Aufgabe: Eine Schnecke im Teich**\n\nEine Wasserschnecke weidet grüne Algen ab. Beide nehmen für die Zellatmung Sauerstoff aus dem Wasser auf. Im Modell bilden die Algen am hellen Vormittag in einer Stunde 12 ml Sauerstoff. Algen und Schnecke verbrauchen in dieser Zeit zusammen 8 ml. Andere Einflüsse bleiben im Modell außen vor.\n\n1. Wie hilft die Fotosynthese den Algen beim Wachsen und der Schnecke bei der Ernährung?\n2. Wie ändert sich die Sauerstoffmenge im Wasser in dieser Stunde? Rechne.\n3. Eine Wolke zieht auf. In der nächsten Stunde bilden die Algen nur noch halb so viel Sauerstoff. Der Verbrauch bleibt gleich. Rechne wieder und erkläre, warum die Schnecke nun trotz Fotosynthese weniger Sauerstoff im Wasser vorfindet als zu Beginn der zweiten Stunde.\n\nSchreib einfach deine Ideen auf. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Zusammenhang."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6ae33a8e-874c-53ee-858f-c64f1848cfbc"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Bei der Fotosynthese bauen die Algen mit Lichtenergie aus Kohlenstoffdioxid und Wasser Traubenzucker auf. Dabei entsteht auch Sauerstoff. Aus dem Traubenzucker machen die Algen Baustoffe wie Stärke und Zellulose, damit können sie wachsen. Die Schnecke frisst die Algen und nimmt so diese energiereichen Stoffe auf. In ihren Zellen wird der Traubenzucker bei der Zellatmung mit Sauerstoff abgebaut: Traubenzucker + Sauerstoff → Kohlenstoffdioxid + Wasser + Energie. Mit dieser Energie lebt die Schnecke. Die Algen veratmen ebenfalls einen Teil ihres Zuckers.\n\n**2.** Rechnung: 12 ml gebildet − 8 ml verbraucht = +4 ml. Die Sauerstoffmenge im Wasser steigt in dieser Stunde um 4 ml. Probe: 8 + 4 = 12, das stimmt.\n\n**3.** Die Algen bilden nur noch halb so viel Sauerstoff, also 12 : 2 = 6 ml. Der Verbrauch bleibt bei 8 ml. Rechnung: 6 ml − 8 ml = −2 ml. Die Sauerstoffmenge sinkt in dieser Stunde um 2 ml. Probe: 6 + (−2) = 4, aber es wurden 8 verbraucht, also fehlen 2 ml. Das passt.\n\nErklärung: Die Fotosynthese läuft zwar weiter, aber wegen der Wolke fehlt Licht. Deshalb bilden die Algen weniger Sauerstoff, als Algen und Schnecke bei der Zellatmung verbrauchen. Die Zellatmung läuft unabhängig vom Licht weiter. Die Schnecke findet darum am Ende der Stunde 2 ml weniger Sauerstoff vor als am Anfang.",
+   "coach": [
+    "Sehr gut gemacht! Deine Antworten haben alle Teile des Ziels abgedeckt:\n\n- **Fotosynthese und Ernährung:** Du hast erklärt, dass die Algen aus Kohlenstoffdioxid und Wasser Traubenzucker bilden. Daraus entstehen Baustoffe wie Stärke und Zellulose, mit denen sie wachsen. Die Schnecke nimmt diese energiereichen Stoffe mit der Nahrung auf.\n- **Zellatmung:** Du hast die Wortgleichung richtig angegeben. Außerdem hast du erkannt, dass auch die Algen einen Teil ihres Zuckers veratmen.\n- **Rechnung mit Probe:** In der hellen Stunde steigt der Sauerstoff um 4 ml (12 − 8). Unter der Wolke sinkt er um 2 ml (6 − 8).\n- **Erklärung:** Die Zellatmung läuft licht-unabhängig weiter. Bei weniger Licht bilden die Algen weniger Sauerstoff, als verbraucht wird.\n\nNach meiner Einschätzung ist dieses Lernziel damit gemeistert, und ich habe es gespeichert.\n\nAls Nächstes steht „Naturwissenschaftlichen Erkenntnisweg einordnen“ an. Dabei geht es um die Frage, welche Fragen sich mit biologischen Methoden beantworten lassen. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8678d0b5-8b74-5b01-8143-91bfea1e4482",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ae33a8e-874c-53ee-858f-c64f1848cfbc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ae33a8e-874c-53ee-858f-c64f1848cfbc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Naturwissenschaftlichen Erkenntnisweg einordnen\n\nNachts steht ein Büschel Kresse im Dunkeln. Verbraucht die Kresse jetzt Sauerstoff? Das kannst du mit einer Messung prüfen. Bei der Frage „Ist Kresse schön?“ geht das nicht. Dieser Unterschied ist der Kern des Ziels.\n\nEin Beispiel für den Weg von der Vermutung zum Schluss:\n\n- **Vermutung:** Die Kresse verbraucht auch im Dunkeln Sauerstoff.\n- **Vorhersage:** In einem geschlossenen Gefäß mit Kresse müsste die Sauerstoffmenge sinken. Im Dunkeln bildet die Fotosynthese keinen neuen Sauerstoff.\n- **Messung:** Ein Gerät erfasst die Sauerstoffmenge am Anfang und nach einer Stunde. Ein zweites Gefäß hat gleich feuchtes Papier, aber keine Kresse. Luftraum und Temperatur sind gleich.\n\n| Gefäß | Anfang | Ende |\n| --- | --- | --- |\n| mit Kresse | 21,0 ml | 20,7 ml |\n| ohne Kresse | 21,0 ml | 21,0 ml |\n\n- **Schluss:** Nur mit Kresse sinkt der Wert. Das ist ein Hinweis, dass die Pflanze nachts Sauerstoff verbraucht. Das Gefäß ohne Kresse zeigt, dass das Papier allein den Rückgang nicht erklärt.\n- **Protokoll:** Wenn du Vorhersage, Messung und Schluss aufschreibst, können andere deinen Schluss prüfen und den Versuch wiederholen.\n\n**Aufgabe: Ein Platz für die Erbsen**\n\nEine Klasse fragt, ob keimende Erbsen im Warmen schneller Sauerstoff verbrauchen als im Kühlen. Eine zweite Frage lautet, welcher Platz im Raum am gemütlichsten ist.\n\n1. Welche Frage kannst du mit einem biologischen Versuch prüfen? Begründe das. Sag außerdem, wie sich die Messwerte unterscheiden müssten, wenn die Vermutung stimmt.\n\nIm Fachraum stehen geschlossene Gläser mit gleich viel Luftraum im Dunkeln. Das Gerät rechnet die Messwerte auf dieselbe Temperatur und denselben Luftdruck um. Hier sind Beispieldaten nach gleich langer Zeit. Zu Beginn waren überall 10,4 ml Sauerstoff vorhanden.\n\n| Ort | mit Erbsen | nur feuchtes Papier |\n| --- | --- | --- |\n| warm | 9,6 ml | 10,4 ml |\n| kühl | 10,0 ml | 10,4 ml |\n\n2. Erst später fällt auf, dass im warmen Glas doppelt so viele gleich große Erbsen waren. Was sagen die Werte jetzt noch aus?\n3. Wie würdest du den Versuch verbessern, und warum lohnt es sich, die Zahl der Erbsen aufzuschreiben?\n\nSchreib deine Gedanken auf. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann helfe ich dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6ae33a8e-874c-53ee-858f-c64f1848cfbc",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ae33a8e-874c-53ee-858f-c64f1848cfbc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Frage mit den Erbsen kann man biologisch prüfen, weil man sie messen kann: Man misst den Sauerstoff in geschlossenen Gläsern am Anfang und nach einer bestimmten Zeit. Die Frage nach dem gemütlichsten Platz ist Geschmackssache, dafür gibt es keine Messung, die für alle gilt.\n\nVermutung: Keimende Erbsen verbrauchen im Warmen schneller Sauerstoff. Wenn das stimmt, müsste im warmen Glas mit Erbsen am Ende weniger Sauerstoff übrig sein als im kühlen Glas mit Erbsen. Die Gläser nur mit Papier müssten ungefähr gleich bleiben.\n\n**2.** Rechnung:\n- warm: 10,4 − 9,6 = 0,8 ml Verbrauch, bei doppelt so vielen Erbsen\n- kühl: 10,4 − 10,0 = 0,4 ml Verbrauch\n- pro gleiche Erbsenmenge im warmen Glas: 0,8 : 2 = 0,4 ml\n\nDas ist genauso viel wie im kühlen Glas. Probe: 0,4 · 2 = 0,8, das stimmt. Die Werte zeigen also nicht, dass Wärme den Verbrauch erhöht. Der größere Verbrauch kann allein an der doppelten Erbsenzahl liegen. Der Versuch beantwortet die Frage so nicht, weil zwei Dinge gleichzeitig verschieden waren (Temperatur und Erbsenzahl). Die Gläser nur mit Papier zeigen immerhin, dass das Papier keinen Sauerstoff verbraucht.\n\n**3.** Verbesserung: In beiden Gläsern gleich viele gleich große Erbsen nehmen, am besten abgewogen oder abgezählt. Nur die Temperatur darf sich unterscheiden. Alles andere bleibt gleich: Luftraum, Dunkelheit, Dauer, feuchtes Papier. Außerdem würde ich den Versuch mit mehreren Gläsern pro Temperatur wiederholen, damit ein Zufallswert auffällt.\n\nDie Zahl der Erbsen lohnt sich aufzuschreiben, weil sie im Protokoll zeigt, was gleich gehalten wurde. Andere können dann den Schluss prüfen, den Versuch genauso wiederholen und Fehler wie den doppelten Erbsenanteil entdecken.",
+   "coach": [
+    "Das war eine starke Antwort. Du hast alle drei Teile selbstständig gelöst:\n\n- **Messbare Frage:** Du hast die Erbsenfrage von der Geschmacksfrage unterschieden und eine passende Vorhersage formuliert. Im warmen Glas müsste am Ende weniger Sauerstoff übrig sein.\n- **Kontrollen und Erbsenzahl:** Du hast richtig gerechnet. Im warmen Glas sind es 0,8 ml bei doppelter Erbsenzahl, also 0,4 ml pro gleicher Menge. Das ist genauso viel wie im kühlen Glas. Damit hast du erkannt, dass der Versuch die Frage so nicht beantwortet. Die Papier-Gläser hast du als Kontrolle genutzt.\n- **Fairer Vergleich und Protokoll:** Du schlägst gleich viele gleich große Erbsen vor, und nur die Temperatur unterscheidet sich. Dazu kommen Wiederholungen. Du hast auch erklärt, dass andere mit dem Protokoll den Schluss prüfen und den Versuch wiederholen können.\n\nNach meiner Einschätzung ist dieses Lernziel damit gemeistert, und ich habe es gespeichert.\n\nAls Nächstes steht eine Prüfung an: „Ein Kürbis nach Sonnenuntergang“. Sie funktioniert wie eine Klassenarbeit. Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst alles zusammen ab. Während der Bearbeitung gebe ich keine Hinweise. Möchtest du damit weitermachen, oder willst du vorher noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ae33a8e-874c-53ee-858f-c64f1848cfbc",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ae33a8e-874c-53ee-858f-c64f1848cfbc",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Kürbis nach Sonnenuntergang\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie am Ende einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder erklären, und es gibt keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst auch ohne Wertung aussteigen.\n\n---\n\nEin junger Kürbis wächst auch nachts. Ins Innere der Frucht dringt kein Licht. Dort im Fruchtfleisch findet keine Fotosynthese statt. Die Zellen dort bekommen Sauerstoff aus der Luft.\n\n**A · Vom Blatt zur Frucht.**\n\n1. Schreib für die Zellen im Fruchtfleisch die Wortgleichung der Zellatmung und erkläre am Pfeil, wie Energie für das Wachstum nutzbar wird. Gib ein Beispiel, wofür die Zellen sie einsetzen.\n\n2. Am Abend steckt ein Teil des tagsüber gebildeten Zuckers noch als Stärke im Blatt. Erkläre am Weg vom Blatt zur Frucht, wie der Stärkevorrat nachts zur Energieversorgung der Pflanze beiträgt. Verfolge auch, wie der Zucker zum Baustoff für die Frucht und über die Frucht zur Nahrung für ein Tier wird.\n\n3. In einer dichten Kammer liegt ein grünes Kürbisblatt im Licht. Im Modell verändern nur Fotosynthese und Zellatmung die gesamte Sauerstoffmenge. Am Ende ist im Blatt selbst genauso viel Sauerstoff wie am Anfang. Beide Beispielwerte gelten für denselben Zeitraum. Durch Fotosynthese entstehen 16 ml Sauerstoff. In der Luft der Kammer kommen aber nur 11 ml dazu. Ohne Blatt ändert sich die Sauerstoffmenge in der Kammer nicht.\n\n   Was muss im Blatt gleichzeitig mit der Fotosynthese passiert sein? Belege es mit einer Rechnung. Wie viel Sauerstoff kann das Blatt in dieser Zeit insgesamt zur Versorgung anderer Lebewesen beitragen?\n\n**B · Was gehört ins Beet?**\n\nEine Klasse hat gleich alte Kürbispflanzen derselben Sorte zufällig auf gleich große Gruppen verteilt. Eine Gruppe bekommt mehr Licht. Wasser, Temperatur und Boden sind gleich. Nach derselben Zeit wiegt die Klasse jede Frucht.\n\nLea meint, so lasse sich prüfen, ob die Früchte bei mehr Licht im Schnitt schwerer werden. Damit sei auch geklärt, ob die Klasse im Schulgarten die schwersten Früchte anstreben sollte.\n\nErkläre, welche von Leas beiden Fragen der Gruppenvergleich klären kann und warum. Nenne ein Beispiel dafür, was der Klasse bei ihrer Entscheidung wichtig sein könnte.\n\n---\n\nDu kannst schriftlich antworten. Schick deine Lösung gern in einer Nachricht ab, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1.** Wortgleichung der Zellatmung in den Zellen des Fruchtfleischs:\nTraubenzucker + Sauerstoff → Kohlenstoffdioxid + Wasser + Energie\n\nAm Pfeil wird der energiereiche Traubenzucker mit Sauerstoff abgebaut. Dabei wird die in ihm gespeicherte Energie frei und für die Zelle nutzbar. Die Zellen setzen sie zum Beispiel für den Bau neuer Zellbestandteile und für das Zellwachstum und die Zellteilung ein.\n\n**A2.** Der Stärkevorrat im Blatt wird nachts wieder zu Zucker abgebaut. Der Zucker wird über die Leitungsbahnen (Siebröhren) vom Blatt zur Frucht transportiert. In den Fruchtzellen gibt es zwei Wege:\n- Ein Teil wird in der Zellatmung mit Sauerstoff abgebaut. Die frei werdende Energie versorgt die Pflanze auch nachts, wenn keine Fotosynthese läuft.\n- Ein anderer Teil wird zu Baustoffen umgebaut, zum Beispiel zu Zellulose für die Zellwände und zu Stärke als Speicher. Damit wächst die Frucht.\n\nFrisst ein Tier die Frucht, nimmt es diese Stoffe auf. Der Zucker und die Stärke werden in seinen Zellen bei der Zellatmung abgebaut, und das Tier erhält so Energie. Der Zucker aus dem Blatt wird so zum Baustoff der Frucht und zur Nahrung des Tieres.\n\n**A3.** Rechnung:\n- Durch Fotosynthese entstehen 16 ml Sauerstoff.\n- In der Kammerluft kommen nur 11 ml dazu.\n- Fehlende Menge: 16 − 11 = 5 ml.\n\nDiese 5 ml müssen im Blatt gleichzeitig durch Zellatmung verbraucht worden sein. Im Blatt ist am Ende genauso viel Sauerstoff wie am Anfang, also ist die Bilanz dort 0: 16 − 5 = 11 ml, die ins Blatt gelangen und wieder nach außen. Probe: 11 + 5 = 16, das stimmt.\n\nDas Blatt kann in dieser Zeit insgesamt 11 ml Sauerstoff an die Umgebung abgeben und damit zur Versorgung anderer Lebewesen beitragen. Die 16 ml sind nur die Bruttomenge.\n\n**B.** Der Gruppenvergleich kann nur die erste Frage klären: ob die Früchte bei mehr Licht im Schnitt schwerer werden. Das geht, weil die Pflanzen gleich alt und von derselben Sorte sind, zufällig auf gleich große Gruppen verteilt wurden und sich nur das Licht unterscheidet. Wasser, Temperatur und Boden sind gleich. Unterschiede im Gewicht kann man deshalb auf das Licht zurückführen. Der Durchschnitt aus vielen Früchten gleicht einzelne Zufallswerte aus.\n\nDie zweite Frage, ob die Klasse die schwersten Früchte anstreben sollte, klärt der Versuch nicht. Das ist eine Frage der Bewertung und Entscheidung. Messwerte zeigen, was passiert, aber nicht, was man wollen soll.\n\nBeispiel, was der Klasse bei der Entscheidung wichtig sein könnte: Schmecken schwere Früchte genauso gut wie leichtere? Oder: Wie viel mehr Aufwand oder Kosten (zum Beispiel Lampen und Strom) braucht mehr Licht? Auch Platz im Schulgarten und Wasserbedarf könnten eine Rolle spielen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Ich habe das Ergebnis gespeichert, und nach meiner Einschätzung ist dieses Lernziel gemeistert.\n\n**Auswertung nach Teilaufgaben**\n\n- **A1 (3/3):** Deine Wortgleichung der Zellatmung stimmt. Du hast richtig erklärt, dass beim Abbau des Traubenzuckers mit Sauerstoff Energie nutzbar wird. Als Einsatz nennst du den Bau neuer Zellbestandteile, Zellwachstum und Zellteilung.\n- **A2 (3/3):** Du hast den Weg vollständig verfolgt. Die Stärke wird nachts wieder zu Zucker. Der Zucker wandert durch die Siebröhren zur Frucht. Dort dient ein Teil der Zellatmung und ein Teil dem Bau von Zellulose und Stärke. Ein Tier nimmt das beim Fressen auf und gewinnt daraus Energie.\n- **A3 (3/3):** Du hast den Schluss richtig gezogen, dass das Blatt gleichzeitig Zellatmung betreibt. Dein Wert von 16 − 11 = 5 ml Verbrauch stimmt, ebenso die 11 ml für die Umgebung. Ein Satz war etwas unglücklich formuliert („11 ml, die ins Blatt gelangen“). Gemeint waren die 11 ml Sauerstoff, die das Blatt nach außen abgibt. Dein Ergebnis war aber eindeutig und richtig.\n- **B (3/3):** Du hast erkannt, dass der Gruppenvergleich nur den Einfluss des Lichts auf das mittlere Fruchtgewicht prüft, weil sich nur das Licht unterscheidet. Ob die Klasse die schwersten Früchte anstreben soll, ist eine Entscheidung und keine Messung. Deine Beispiele (Geschmack, Aufwand, Platz) passen.\n\nDie Musterlösung deckt sich in allen Punkten mit deiner Abgabe.\n\nAls Nächstes steht „Biotechnologische Nutzbarkeit von Mikroorganismen erklären“ an. Dabei geht es um Milchsäurebakterien und Joghurt. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 9.2
+   }
+  }
+ ]
+}

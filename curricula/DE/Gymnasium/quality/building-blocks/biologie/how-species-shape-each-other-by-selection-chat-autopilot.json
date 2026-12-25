@@ -1,0 +1,692 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "01bbc306-e5ab-59ac-98fd-a64e5fedca8e",
+ "label": "how-species-shape-each-other-by-selection",
+ "title": "Wie Arten einander durch Auslese verändern",
+ "taskId": "4e19204c-b3ef-5666-ae9f-87d40a09a398",
+ "contentSha256": "sha256:c7a1db70ee076fa3f21317de1443164b354d3669f7ff0e3ea44416e9c902b158",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:391196110596e16988d45bf1fe4b0c82793447ca2aaf36c524acaf5cafc71af2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b6579672",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "how-species-shape-each-other-by-selection",
+   "costs-and-benefits-of-behaviour",
+   "voltage-across-a-resting-neuron-s-membrane"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 29,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-b6579672/autopilot/walk-autopilot-transcript-29.json",
+   "finalSha256": "sha256:33870b328b24527b08276b2f0e877f4f2c2db811251e0688f882351e51434f8d",
+   "sha256": "sha256:8a83b3e15f57534928a2d62c4946c95e10466ba3b141b44eb7346d78628ed926",
+   "bytes": 109027,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4e19204c-b3ef-5666-ae9f-87d40a09a398",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:41bf1a53ac0e35fcc31abcb2a75fcb6770b9c11c482f1b2c1cc33b3adbd8d39e",
+    "rubricRevision": "sha256:8ffd840457006a11d9903023c99c80721917d90ec7bba39fa522168a464af155",
+    "fingerprint": "sha256:1d74551a34c082195e7085ab1ffa73b707a783d5cdcc6579f5512644f60c7c8f",
+    "passedAt": "2026-12-25T10:21:01.555631Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.99,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:41bf1a53ac0e35fcc31abcb2a75fcb6770b9c11c482f1b2c1cc33b3adbd8d39e",
+    "rubricRevision": "sha256:8ffd840457006a11d9903023c99c80721917d90ec7bba39fa522168a464af155",
+    "fingerprint": "sha256:1d74551a34c082195e7085ab1ffa73b707a783d5cdcc6579f5512644f60c7c8f",
+    "passedAt": "2026-12-25T10:21:01.555631Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+   "toTitle": "Verhaltensweisen über Gesamtfitness erklären",
+   "to": {
+    "block": "costs-and-benefits-of-behaviour",
+    "unitId": "5f07892b-6ca6-5c1e-9f17-4c4262e956f0"
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "4e19204c-b3ef-5666-ae9f-87d40a09a398",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:18:46.841Z",
+   "endedAt": "2026-12-25T10:19:26.105Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:19:26.801Z",
+   "endedAt": "2026-12-25T10:21:09.508Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6bfcb8da-e337-5395-a50a-848f6a3abf4d": "Selektionsmodi vergleichen",
+  "9fb0a26b-abb0-505f-b92a-320b2e6290e9": "Koevolution analysieren",
+  "4e19204c-b3ef-5666-ae9f-87d40a09a398": "Wer frisst wo im See?",
+  "a0166445-9d3a-5ea3-a681-44f350501834": "Verhaltensweisen über Gesamtfitness erklären"
+ },
+ "cost": {
+  "coachUsd": 0.5384,
+  "learnerUsd": 0.1502,
+  "totalUsd": 0.6886
+ },
+ "startedAt": "2026-12-25T10:18:46.841Z",
+ "finishedAt": "2026-12-25T10:21:09.508Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Selektionsmodi vergleichen\n\nAm Rand eines Feldes picken Vögel derselben Art Samen auf. Die meisten haben mittelgroße Schnäbel. Heißt das, dass sie mit dem Futter am besten zurechtkommen?\n\nDie Häufigkeit allein verrät es nicht. Entscheidend ist, wie viele Nachkommen ein Paar im Mittel bis zum Fortpflanzungsalter großzieht. Im folgenden Modell ist die Schnabelgröße erblich. Beide Eltern eines Paares haben gleich große Schnäbel, und ihre Jungen ähneln ihnen darin. Die Zahlen sind erfunden. Es gibt dieselbe Ausgangspopulation, aber drei verschiedene Futterangebote. Die Tabelle zeigt die großgezogenen Jungen je Paar:\n\n| Samen | kleiner Schnabel | mittlerer Schnabel | großer Schnabel |\n| --- | --- | --- | --- |\n| fast nur mittelgroße | 2 | 4 | 2 |\n| viele große, harte | 1 | 2 | 4 |\n| winzige und große, harte | 4 | 1 | 4 |\n\n- **Erste Zeile:** Die Mitte hat den höchsten Erfolg. Das ist **stabilisierende** Selektion. Die Unterschiede in der Schnabelgröße können über Generationen abnehmen.\n- **Zweite Zeile:** Der Erfolg steigt mit der Schnabelgröße. Das ist **gerichtete** Selektion. Die Verteilung kann sich zu größeren Schnäbeln verschieben.\n- **Dritte Zeile:** Beide Ränder sind gegenüber der Mitte im Vorteil. Das ist **disruptive** (aufspaltende) Selektion. Die Mitte kann seltener werden.\n\nAchte auf den Unterschied zwischen „je Paar“ und „insgesamt“. In der dritten Zeile bringen zehn Paare mit mittleren Schnäbeln zusammen 10·1 = 10 Junge groß. Zwei Paare mit kleinen Schnäbeln schaffen schon 2·4 = 8. Zehn Paare haben zusammen mehr Junge als zwei, obwohl sie je Paar weniger haben.\n\n**Deine Aufgabe: „Wann keimen die Samen?“**\n\nBei einer erfundenen Wiesenpflanze ist der Zeitpunkt der Keimung erblich. Die Tabelle zeigt Beispieldaten für gleich große Wiesen mit gleicher Ausgangsverteilung. Die Spalten geben an, wann die Mutterpflanzen keimten. Unter jeder Gruppe steht, wie viele ihrer Nachkommen selbst zur Blüte kamen.\n\n| | früh gekeimt | zur mittleren Zeit gekeimt | spät gekeimt |\n| --- | --- | --- | --- |\n| Mütter je Wiese | 40 | 80 | 40 |\n| Nachkommen auf Wiese F | 160 | 160 | 40 |\n| Nachkommen auf Wiese G | 80 | 320 | 80 |\n| Nachkommen auf Wiese H | 160 | 240 | 160 |\n\n1. Welche Form der Selektion wirkt auf jeder Wiese? Rechne den Erfolg je Mutter aus. Erkläre, welche Keimzeiten dadurch begünstigt werden.\n2. Auf Wiese H stammen die meisten Nachkommen aus der mittleren Gruppe. Berechne den Anteil der mittleren Gruppe in beiden Generationen. Wie kann er trotzdem sinken? Nimm dafür an, dass die Nachkommen jeweils zur gleichen Zeit im Frühjahr keimen wie ihre Mütter.\n\nWenn du magst, erzähl mir zuerst deine erste Idee. Wenn etwas unklar ist, erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9fb0a26b-abb0-505f-b92a-320b2e6290e9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich teile die Nachkommen durch die Mütter, also auf F 4, 2 und 1 (gerichtet, früh begünstigt), auf G 2, 4 und 2 (stabilisierend) und auf H 4, 3 und 4 (disruptiv). Auf H hat die Mitte zwar die meisten Nachkommen insgesamt, aber je Mutter weniger als die Ränder, deshalb könnte ihr Anteil trotzdem sinken.",
+   "coach": [
+    "Deine Erfolgswerte stimmen, und die Zuordnung passt:\n\n- **F:** 4, 2, 1. Der Erfolg sinkt von früh nach spät, also gerichtete Selektion zugunsten früher Keimung.\n- **G:** 2, 4, 2. Die Mitte ist im Vorteil, also stabilisierende Selektion.\n- **H:** 4, 3, 4. Beide Ränder sind im Vorteil, also disruptive Selektion.\n\nDein Gedanke, warum der Anteil der Mitte auf H sinken kann, geht in die richtige Richtung. Ich möchte ihn aber noch mit Zahlen sehen.\n\n**Nächster Schritt:**\n1. Berechne auf Wiese H den Anteil der mittleren Gruppe in der Müttergeneration und in der Nachkommengeneration.\n2. Erkläre mit deinen Zahlen, warum der Anteil sinkt, obwohl die Mitte die meisten Nachkommen stellt. Beachte dabei, wie groß die Gruppen in der Ausgangsgeneration waren."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg Wiese H:**\n\n- Mütter insgesamt: 40 + 80 + 40 = 160. Anteil der Mitte: 80 / 160 = 0,5, also 50 %.\n- Nachkommen insgesamt: 160 + 240 + 160 = 560. Anteil der Mitte: 240 / 560 = 3/7 ≈ 0,43, also etwa 43 %.\n- Die Ränder: früh 40/160 = 25 % → 160/560 ≈ 28,6 %. Spät ebenso. Prüfung: 28,6 + 42,9 + 28,6 ≈ 100 %.\n\n**Erklärung:** Die Mitte stellt mit 240 die meisten Nachkommen. Sie hatte aber auch schon die meisten Mütter, nämlich 80. Entscheidend ist der Erfolg je Mutter im Vergleich zum Durchschnitt aller Mütter. Der Durchschnitt ist 560 / 160 = 3,5 Nachkommen je Mutter. Die Mitte liegt mit 3 darunter, die Ränder liegen mit 4 darüber. Die Mitte wächst also langsamer als die Population insgesamt, und ihr Anteil sinkt von 50 % auf 43 %. Die Ränder wachsen schneller, und ihr Anteil steigt von 25 % auf 28,6 %. Die absolute Zahl der Nachkommen allein sagt also nichts über die Veränderung des Anteils aus. Das ist die disruptive Selektion: Die Mitte wird seltener, obwohl sie noch die größte Gruppe ist.",
+   "coach": [
+    "Das Ziel „Selektionsmodi vergleichen“ ist gemeistert und gespeichert.\n\nDas hast du ohne Hilfe gezeigt:\n- Du hast den Erfolg je Mutter für alle drei Wiesen richtig berechnet (4/2/1, 2/4/2, 4/3/4).\n- Du hast jede Wiese der passenden Selektionsform zugeordnet: gerichtet auf F, stabilisierend auf G, disruptiv auf H.\n- Du hast die Anteile der Mitte auf H berechnet: 50 % bei den Müttern, etwa 43 % bei den Nachkommen.\n- Du hast erklärt, warum der Anteil sinkt, obwohl die Mitte die meisten Nachkommen stellt. Dabei hast du den Erfolg je Mutter mit dem Durchschnitt von 3,5 verglichen.\n\nAls Nächstes steht „Koevolution analysieren“ an. Dabei geht es um Beziehungen wie Räuber und Beute, Wirt und Parasit oder Bestäubung. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch etwas zu den Selektionsmodi fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist in Ordnung. „Selektionsmodi vergleichen“ ist gespeichert. Beim nächsten Mal kannst du bei „Koevolution analysieren“ weitermachen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Koevolution analysieren\n\nWillkommen zurück! Kurz zur Einordnung: Du hast hier schon einiges geschafft und kennst die Grundprinzipien der Evolution. Darauf bauen wir auf.\n\n**Worum es geht:** Von Koevolution spricht man, wenn zwei Arten sich verändern, weil jede die Auslese bei der anderen beeinflusst. Das gilt bei Räuber und Beute, bei Wirt und Parasit und bei der Bestäubung. Ein passender Rüssel und eine passende Blütenröhre sind aber noch kein Beweis. Man muss beide Richtungen prüfen.\n\nFalls du in einer früheren Sitzung schon Aufgaben zu diesem Ziel gelöst hast, kann ich das nicht sehen. Was hast du davon schon bearbeitet?\n\n**Aufgabe: Früchte im Fell**\n\nDie Früchte eines erfundenen Strauchs bleiben mit Haken im Fell einer Mäuseart hängen. Die Mäuse tragen sie vom Strauch weg. Dort finden die Keimlinge oft mehr Licht. Die Hakenlänge der Früchte und die Felldichte der Mäuse sind erblich.\n\nIn einem Modell unterscheiden sich gleich große Flächen nur darin, welche Mäuse dort leben. Wo Mäuse vorkommen, sind sie gleich zahlreich. Die Tabelle zeigt, wie viele neue Sträucher je Mutterpflanze im Mittel selbst Früchte tragen:\n\n| Mäuse | kurze Haken | lange Haken |\n| --- | --- | --- |\n| keine | 3 | 3 |\n| lockeres Fell | 4 | 4 |\n| dichtes Fell | 4 | 8 |\n\n1. Wie beeinflusst die Felldichte die Auslese bei den Sträuchern? Nutze auch die Fläche ohne Mäuse.\n2. Mäuse mit dichtem Fell verbringen bei langen Haken besonders viel Zeit damit, Früchte aus dem Fell zu lösen. Reicht das zusammen mit der Tabelle als Beleg für Koevolution? Begründe.\n3. Entwirf einen Vergleich, der die fehlende Wirkungsrichtung prüft. Welches Ergebnis würde deine Vermutung stützen? Gib auch an, welche Veränderung du dann über Generationen erwartest.\n\nWenn du magst, schreib zuerst deine erste Idee. Wenn du unsicher bist, erkläre ich dir gern zuerst etwas."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0166445-9d3a-5ea3-a681-44f350501834"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu diesem Ziel habe ich noch keine Aufgaben gelöst. Meine erste Idee zu Teil 1: Ohne Mäuse (3 und 3) und bei lockerem Fell (4 und 4) sind lange und kurze Haken gleich erfolgreich, nur bei dichtem Fell haben lange Haken einen Vorteil (8 gegen 4). Dichtes Fell wirkt also als Selektionsfaktor, der lange Haken begünstigt.",
+   "coach": [
+    "Das ist ein guter Anfang für Teil 1. Du hast alle drei Zeilen verglichen und den Vorteil langer Haken auf die Bedingung „dichtes Fell“ eingegrenzt. Ohne Mäuse und bei lockerem Fell gibt es keinen Unterschied (3 zu 3 und 4 zu 4). Nur bei dichtem Fell schneiden lange Haken besser ab (8 zu 4). Dichtes Fell wirkt in diesem Modell also als Selektionsfaktor, der lange Haken begünstigt. Die Fläche ohne Mäuse ist dabei die Kontrolle. Sie zeigt, dass lange Haken nicht schon von sich aus besser sind.\n\nDamit fehlen noch die Teile 2 und 3. Die beiden Teile hängen zusammen, deshalb sind sie unten gemeinsam formuliert.\n\n**Teil 2:** Mäuse mit dichtem Fell verbringen bei langen Haken besonders viel Zeit damit, Früchte aus dem Fell zu lösen. Reicht diese Beobachtung zusammen mit der Tabelle als Beleg für Koevolution? Begründe.\n\n**Teil 3:** Entwirf einen Vergleich, der die fehlende Wirkungsrichtung prüft.\n- Welches Ergebnis würde deine Vermutung stützen?\n- Welche Veränderung erwartest du dann über Generationen?\n\nTipp zum Nachdenken: Koevolution verlangt Auslese in beide Richtungen. In Teil 1 hast du die Richtung von den Mäusen zu den Sträuchern gezeigt. Überlege, was für die Mäuse selbst gelten müsste."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 2:** Nein, das reicht nicht. Die Tabelle zeigt nur die Auslese bei den Sträuchern, also die Richtung von den Mäusen zu den Pflanzen. Dass dichtfellige Mäuse viel Zeit mit dem Lösen der Früchte verbringen, ist nur eine Verhaltensbeobachtung. Sie sagt nicht, ob diese Mäuse dadurch weniger Nachkommen haben. Vielleicht fressen sie trotzdem genug, oder dichtes Fell hat andere Vorteile, zum Beispiel Wärme. Für Koevolution muss die Felldichte auch die Fitness der Mäuse beeinflussen, und zwar abhängig von den Haken. Die Erblichkeit ist in der Aufgabe schon gegeben.\n\n**Teil 3:** Vergleich: Ich nehme gleich große Flächen, die sich nur in den Sträuchern unterscheiden: (a) keine Früchte mit Haken, (b) nur kurze Haken, (c) nur lange Haken. Auf jeder Fläche messe ich, wie viele Nachkommen Mäuse mit dichtem und mit lockerem Fell im Mittel großziehen. Die Mäusezahl halte ich gleich, und ich beobachte kein Tier in einer Weise, die es stört.\n\nErgebnis, das meine Vermutung stützt: Nur auf (c) haben dichtfellige Mäuse weniger Nachkommen als lockerfellige, zum Beispiel 2 gegen 3. Auf (a) und (b) gibt es keinen Unterschied. Dann wirken lange Haken als Selektionsfaktor gegen dichtes Fell. Das wäre die fehlende Richtung von den Sträuchern zu den Mäusen. Gäbe es auf allen Flächen denselben Unterschied, läge es am Fell selbst und nicht an den Haken.\n\nErwartete Veränderung: Über Generationen nimmt auf (c) der Anteil dichtfelliger Mäuse ab, das Fell wird im Mittel lockerer. Dadurch verlieren lange Haken ihren Vorteil, denn bei lockerem Fell ist das Ergebnis 4 zu 4. Die Auslese bei den Sträuchern würde also schwächer. Beide Arten beeinflussen sich gegenseitig, deshalb sind auch Schwankungen über die Zeit möglich.",
+   "coach": [
+    "Dieses Lernziel („Koevolution analysieren“) ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Teil 1:** Du hast alle Zeilen der Tabelle verglichen. Den Vorteil langer Haken hast du auf die Bedingung „dichtes Fell“ eingegrenzt. Die Fläche ohne Mäuse hast du als Kontrolle genutzt.\n- **Teil 2:** Du hast sauber getrennt, was die Tabelle zeigt und was nicht. Sie belegt die Auslese bei den Sträuchern. Der Zeitaufwand der Mäuse ist dagegen noch kein Beleg für Auslese bei den Mäusen. Auch den Alternativerklärungen wie Wärme durch dichtes Fell hast du Raum gegeben.\n- **Teil 3:** Dein Vergleich ist kontrolliert. Er hat drei Flächentypen: keine Haken, nur kurze Haken, nur lange Haken. Du hast ein klares Erwartungsergebnis für die Nachkommenzahl formuliert. Außerdem hast du die Erwartung für die Häufigkeit der Felltypen über Generationen genannt: Das Fell wird lockerer, und der Vorteil langer Haken schwindet.\n\nDas Ergebnis dieser Gegenrichtung ist ein gutes Beispiel dafür, wie sich beide Arten über Generationen gegenseitig beeinflussen können.\n\n**Wie es weitergeht:** Als Nächstes steht eine Prüfung an: „Wer frisst wo im See?“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bekommst alle Aufgabenteile auf einmal, arbeitest allein und gibst alles einmal ab. Währenddessen gibt es keine Hinweise.\n\nPasst es für dich, jetzt damit weiterzumachen? Oder möchtest du vorher noch bei Fragen zur Koevolution bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9fb0a26b-abb0-505f-b92a-320b2e6290e9",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e19204c-b3ef-5666-ae9f-87d40a09a398",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e19204c-b3ef-5666-ae9f-87d40a09a398",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer frisst wo im See?\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Du kannst höchstens **12 Punkte** erreichen. Antworten darfst du schriftlich oder gesprochen.\n\n---\n\n**Aufgabe**\n\nIn einem See weiden kleine Krebse und Fische Algen von Steinen ab. Wo viele Tiere zusammen fressen, wird Nahrung knapp. Beide Arten sind erfunden. Im Modell gilt für beide Arten: Töchter erben von ihrer Mutter die Vorliebe für eine bestimmte Wassertiefe. Alle Varianten kommen schon zu Beginn vor.\n\nIn vielen gleichartigen Becken unterscheidet sich nur die Verteilung der Fische. Wo es Fische gibt, ist ihre Gesamtzahl gleich. Die Beispieldaten zeigen, wie viele Töchter je Krebsweibchen im Mittel selbst das Fortpflanzungsalter erreichen.\n\n| Wo die Fische fressen | Krebse im Flachen | Krebse in mittlerer Tiefe | Krebse in der Tiefe |\n| --- | --- | --- | --- |\n| keine Fische | 27 | 27 | 27 |\n| vorwiegend flach | 12 | 18 | 24 |\n| vorwiegend in der Mitte | 24 | 12 | 24 |\n| flach und tief zu gleichen Teilen | 15 | 24 | 15 |\n\n**A · Die Verteilung im See**\n\n1. Vergleiche die Formen der Selektion bei den Krebsen unter den drei Fischverteilungen. Gehe von gleich häufigen Varianten aus und erkläre anhand der Werte, wie sich ihre Anteile bei den Töchtern jeweils verschieben. Wozu dient der Vergleich mit der ersten Zeile?\n\n2. In einem weiteren Becken fehlt der Eintrag zu den Fischen. Von den Krebsweibchen bevorzugten anfangs 30 das flache Wasser, 20 die mittlere Tiefe und 15 das tiefe Wasser. Unter den Töchtern im Fortpflanzungsalter waren alle Varianten gleich häufig. Welche Tabellenzeile passt dazu, wenn die Mittelwerte genau gelten? Zeige deine Rechnung und schließe die übrigen Zeilen aus.\n\n3. Nun geht es um die Nachkommen der Fische. Die Becken unterscheiden sich nur in der Verteilung der Krebse. Wo es Krebse gibt, ist ihre Gesamtzahl gleich. Diesmal betrachtet man nur Fische mit einer Vorliebe für flaches oder tiefes Wasser. Ohne Krebse erreichen bei beiden Varianten im Mittel 33 Töchter je Weibchen das Fortpflanzungsalter. Bei überwiegend tief fressenden Krebsen sind es für die flache Variante 28 und für die tiefe 14. Bei überwiegend flach fressenden Krebsen sind es 14 und 28.\n\n   In einer Bucht fressen die meisten Fische im Flachen und die meisten Krebse in der Tiefe. Entwickle aus beiden Datenreihen eine Hypothese, wie sich diese Trennung durch Koevolution verstärken könnte. Belege beide Wirkungsrichtungen mit Zahlen. Was zeigt der Vergleich mit den flach fressenden Krebsen?\n\n**B · Ein Tag am Ufer**\n\nIn einer anderen Bucht fressen Fische und markierte Krebse morgens zusammen im Flachen. Noch am selben Tag wechseln viele dieser Krebse zum Fressen ins tiefere Wasser. Die Fische bleiben im Flachen.\n\n„Viele der markierten Krebse fressen jetzt getrennt von den Fischen“, schreibt ein Schüler. „Damit haben wir die Koevolution in dieser Bucht direkt beobachtet.“\n\nPrüfe beide Sätze. Welche Befunde aus dieser Bucht könnten die zweite Aussage stützen?\n\n---\n\nGib deine Lösung vollständig auf einmal ab, sobald du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e19204c-b3ef-5666-ae9f-87d40a09a398",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Verteilung im See**\n\n**1. Formen der Selektion (Anteile bei gleich häufigen Varianten, je 1/3 am Start)**\n\n- **Fische vorwiegend flach:** Die Werte steigen vom Flachen zur Tiefe (12 – 18 – 24). Das ist gerichtete Selektion. Summe 54, also Töchteranteile ca. 22 % flach, 33 % mittel, 44 % tief. Die Krebse verschieben sich zur Tiefe.\n- **Fische vorwiegend in der Mitte:** Die Werte sind 24 – 12 – 24. Das ist disruptive Selektion, die beide Extreme begünstigt. Summe 60, also 40 % flach, 20 % mittel, 40 % tief. Die mittlere Variante nimmt ab, die Extreme nehmen zu.\n- **Fische flach und tief zu gleichen Teilen:** Die Werte sind 15 – 24 – 15. Das ist stabilisierende Selektion, die die Mitte begünstigt. Summe 54, also ca. 28 % flach, 44 % mittel, 28 % tief. Die mittlere Variante nimmt zu, die Extreme nehmen ab.\n- **Erste Zeile (keine Fische):** Sie ist die Kontrolle. Alle Varianten haben 27, es gibt also keine Selektion und die Anteile bleiben bei je 1/3. Die Unterschiede in den anderen Zeilen gehen daher auf die Verteilung der Fische zurück und nicht auf die Tiefe selbst.\n\n**2. Fehlende Zeile**\n\nDie Töchter sind gleich häufig, wenn Weibchen × Mittelwert für alle Varianten gleich ist:\n- keine Fische: 30·27 = 810, 20·27 = 540, 15·27 = 405. Das ist nicht gleich, also ausgeschlossen.\n- vorwiegend flach: 30·12 = 360, 20·18 = 360, 15·24 = 360. Das ist gleich, also passt diese Zeile.\n- vorwiegend Mitte: 30·24 = 720, 20·12 = 240, 15·24 = 360. Das ist nicht gleich, also ausgeschlossen.\n- flach und tief gleich: 30·15 = 450, 20·24 = 480, 15·15 = 225. Das ist nicht gleich, also ausgeschlossen.\n\nEs ist die Zeile **„vorwiegend flach“**.\n\n**3. Koevolutive Trennung in der Bucht**\n\n- **Richtung Fische → Krebse:** Bei vorwiegend flach fressenden Fischen haben tiefe Krebse 24 Töchter, flache nur 12 (Kontrolle: 27). Tiefes Fressen wird also begünstigt.\n- **Richtung Krebse → Fische:** Bei überwiegend tief fressenden Krebsen haben flache Fische 28 Töchter, tiefe nur 14 (Kontrolle: 33). Flaches Fressen wird also begünstigt.\n- **Hypothese:** Jede Art weicht der anderen aus, und die Auslese wirkt in beiden Richtungen. Über Generationen werden die Fische im Mittel flacher und die Krebse tiefer. Die Überlappung und damit die Nahrungskonkurrenz sinken, und die Trennung verstärkt sich gegenseitig.\n- **Flach fressende Krebse:** Hier haben flache Fische nur 14 Töchter, tiefe 28. Flaches Wasser ist für Fische also nicht an sich besser. Entscheidend ist, wo die Konkurrenz sitzt. Die Auslese hängt davon ab, wo die andere Art frisst. Zusammen mit den 33 ohne Krebse zeigt das, dass die Krebse die Ursache sind.\n- **Einschränkung:** Tiefe Krebse haben mit 24 weniger als 27, es bleibt also etwas Konkurrenz. Die Trennung ist zudem nur nachgewiesen, wenn die Vorlieben erblich sind. Das ist im Modell gegeben.\n\n**B · Ein Tag am Ufer**\n\n- **Satz 1:** Er ist als Beobachtung richtig. Viele markierte Krebse fressen nun getrennt von den Fischen. Er gilt aber nur für die markierten Krebse und nur für diesen Tag.\n- **Satz 2:** Er ist nicht belegt. Ein Wechsel am selben Tag ist ein Verhalten einzelner Tiere, also eine Reaktion. Evolution bedeutet eine Änderung der Anteile erblicher Varianten über Generationen. Koevolution braucht außerdem Auslese in beide Richtungen. Die Fische haben sich gar nicht verändert. Der Wechsel könnte auch andere Ursachen haben, etwa Temperatur, Licht, Tageszeit oder Fressfeinde.\n\n**Befunde, die Satz 2 stützen könnten:**\n1. Die Töchter wählen wie ihre Mütter (Mutter-Tochter-Vergleich, Erblichkeit).\n2. Flach fressende Krebse haben bei Fischen im Flachen weniger Töchter im Fortpflanzungsalter als tief fressende (Fitnessunterschied).\n3. Fische, die im Flachen mit Krebsen fressen, haben weniger Töchter als solche ohne Krebse (Gegenrichtung).\n4. Der Wechsel bleibt in einer Kontrollbucht ohne Fische aus.\n5. Über mehrere Generationen verschieben sich die Anteile der Tiefenvorlieben bei beiden Arten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Wer frisst wo im See?“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert und gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A1, Formen der Selektion (3/3):** Du hast alle drei Formen richtig zugeordnet und die Töchteranteile korrekt berechnet.\n  - Die gerichtete Selektion liegt bei den flach fressenden Fischen, die Anteile sind 22, 33 und 44 %.\n  - Die disruptive Selektion liegt bei den Fischen in der Mitte, die Anteile sind 40, 20 und 40 %.\n  - Die stabilisierende Selektion liegt bei den flach und tief verteilten Fischen, die Anteile sind 28, 44 und 28 %.\n  - Die erste Zeile hast du richtig als Kontrolle ohne Erfolgsunterschied gedeutet.\n- **A2, fehlende Zeile (3/3):** Du hast mit Weibchen × Mittelwert gerechnet (30·12 = 20·18 = 15·24 = 360) und die drei anderen Zeilen rechnerisch ausgeschlossen. Die Lösung nennt dieselbe Zeile, „vorwiegend flach“.\n- **A3, wechselseitige Auslese (3/3):** Du hast beide Richtungen mit Zahlen belegt. Bei den Fischen im Flachen haben die Krebse in der Tiefe 24 statt 12 Töchter. Bei den Krebsen in der Tiefe haben die Fische im Flachen 28 statt 14 Töchter. Der Umschlag bei flach fressenden Krebsen (14 zu 28) zeigt, dass der Vorteil von der anderen Art abhängt. Die Kontrollwerte hast du dabei sinnvoll genutzt.\n- **B, Ufer-Beobachtung (3/3):** Du hast Satz 1 als Beobachtung bestätigt und Satz 2 abgelehnt. Ein Ortswechsel einzelner Tiere ist Verhalten und keine Änderung erblicher Anteile über Generationen. Außerdem haben die Fische sich gar nicht verändert. Deine Befunde, die Satz 2 stützen könnten, decken sich mit der Musterlösung. Dazu gehören Erblichkeit, Fitnessunterschiede in beide Richtungen, eine Kontrollbucht und Verschiebungen über Generationen. Mit der Kontrollbucht ohne Fische und dem Vergleich mit den Töchtern gehst du sogar etwas über die Musterlösung hinaus.\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Du hast nur anders gerechnet, etwa mit Prozentanteilen statt mit Verhältnissen.\n\nAls Nächstes steht das Lernziel „Verhaltensweisen über Gesamtfitness erklären“ an. Dabei geht es um Verwandtschaft, direkte und indirekte Fitness, zum Beispiel beim Warnruf der Erdmännchen.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4e19204c-b3ef-5666-ae9f-87d40a09a398",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e19204c-b3ef-5666-ae9f-87d40a09a398",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e19204c-b3ef-5666-ae9f-87d40a09a398",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 28.2
+   }
+  }
+ ]
+}

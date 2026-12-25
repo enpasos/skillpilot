@@ -1,0 +1,978 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "10b3073d-86cf-5614-bef7-d117a8f47bee",
+ "label": "protein-synthesis-in-bacteria-and-viruses",
+ "title": "Proteinbildung bei Bakterien und Viren",
+ "taskId": "47a28a07-71b8-51e5-9a4b-b7049c34ca55",
+ "contentSha256": "sha256:cd8b509523b2289b60f2c8d6b5b168d4b844d152a1d87df50a5ec1b369ef8058",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1fdd54d0e25fa16d1bca2def2313686f8c7e03a48ffd792d8dd60209d08e8780"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 32,
+  "sequence": [
+   "temperature-and-enzyme-inhibition",
+   "when-rubisco-binds-oxygen",
+   "fat-reserves-during-hibernation",
+   "the-fruit-fly-as-a-model-for-development",
+   "how-leaves-form-at-the-shoot-tip",
+   "predicting-inheritance-in-peas",
+   "hardy-weinberg-and-inherited-risks",
+   "genes-environment-and-family-patterns",
+   "dna-in-bacterial-binary-fission",
+   "protein-synthesis-in-bacteria-and-viruses",
+   "coordinated-control-of-several-genes",
+   "how-rna-determines-protein-variants",
+   "feedback-in-gene-regulation",
+   "checking-variants-in-sequence-data",
+   "genetic-testing-before-and-during-pregnancy",
+   "stem-cells-in-research-and-medicine",
+   "public-decisions-on-genetic-engineering",
+   "where-is-the-boundary-between-species",
+   "species-boundaries-and-hybridisation",
+   "the-age-of-evolutionary-lineages",
+   "selection-pressure-from-offspring-counts",
+   "limits-on-the-evolution-of-body-shapes",
+   "how-humans-change-selection",
+   "misuse-of-evolutionary-theory",
+   "from-the-eye-and-ear-to-the-cerebral-cortex",
+   "how-the-body-modulates-pain",
+   "learning-in-models-and-experiments",
+   "predators-and-prey-in-a-computer-model",
+   "amphibians-in-pond-networks",
+   "persistent-pollutants-in-food-chains",
+   "when-a-kelp-forest-recovers",
+   "use-or-rewet-a-peatland"
+  ],
+  "leftOpen": [
+   "Operonsteuerung zwischen Nährlösung und Enzymaktivität"
+  ],
+  "status": "complete",
+  "turns": 329,
+  "conversations": 64,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-frei/manual/walk-manual-transcript-329.json",
+   "finalSha256": "sha256:39e601b4aaa68c4d2879f358ad6a57fd1a4796916030f54a5d56d8a15cc6d22a",
+   "sha256": "sha256:e96cfaa6f1874e8203102ed8d8874ce79956189f83ccec007158ba52cd170363",
+   "bytes": 1484578,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 123,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 93,
+   "firstGoalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 92
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+     "completed": true,
+     "turn": 95,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+     "completed": true,
+     "turn": 99,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 97,
+   "conversation": 19,
+   "stoppedAtGoalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 98,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "47a28a07-71b8-51e5-9a4b-b7049c34ca55",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2fe93f71c62dfe63d03205c6e9f07052cdcb45d67c3b7580acc6d56b6fd6d695",
+    "rubricRevision": "sha256:8c4c666edefe7d2762268df79c3d34a009c090044a5a8bed881df8506fc15f76",
+    "fingerprint": "sha256:25ec9d751568eb29134d62809dcc8d878123fda5466e14aa6b1c35ab4e773866",
+    "passedAt": "2026-12-25T08:50:10.790873Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 100,
+   "taskCoverage": 0.989,
+   "handedInTurn": 101,
+   "evaluatedInTurn": 101,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 101,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 101,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2fe93f71c62dfe63d03205c6e9f07052cdcb45d67c3b7580acc6d56b6fd6d695",
+    "rubricRevision": "sha256:8c4c666edefe7d2762268df79c3d34a009c090044a5a8bed881df8506fc15f76",
+    "fingerprint": "sha256:25ec9d751568eb29134d62809dcc8d878123fda5466e14aa6b1c35ab4e773866",
+    "passedAt": "2026-12-25T08:50:10.790873Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
+   "toTitle": "Genaktivität steuern",
+   "to": {
+    "block": "coordinated-control-of-several-genes",
+    "unitId": "c00aac69-4bed-5854-9f51-af25a9f19f06"
+   },
+   "turn": 102,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 92,
+   "goalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 96,
+   "goalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 100,
+   "goalId": "47a28a07-71b8-51e5-9a4b-b7049c34ca55",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 102,
+   "goalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:48:06.231Z",
+   "endedAt": "2026-12-25T08:48:57.908Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:48:58.734Z",
+   "endedAt": "2026-12-25T08:50:32.148Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "41a52327-75a8-55b4-b924-7968f1bade8d": "Virale Vermehrung und Wirts-Proteinbiosynthese erklären",
+  "a6d94a96-6a36-57dd-81db-f4bfdc4306ee": "Antibiotika-Angriffsorte aus Proteinbiosynthese ableiten",
+  "47a28a07-71b8-51e5-9a4b-b7049c34ca55": "Was bleibt in der Kiemenzelle?",
+  "7975e43b-1187-5ae3-a1ab-282fc3c0548c": "Genaktivität steuern",
+  "0eddd781-90aa-5120-a24f-c7e38327162c": "Alternatives Spleißen für Proteinvielfalt erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8524,
+  "learnerUsd": 0.1612,
+  "totalUsd": 1.0136
+ },
+ "startedAt": "2026-12-25T08:48:06.231Z",
+ "finishedAt": "2026-12-25T08:50:32.148Z",
+ "transcript": [
+  {
+   "index": 92,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Virale Vermehrung und Wirts-Proteinbiosynthese erklären\n\nDu kennst schon die Proteinbiosynthese und den Unterschied zwischen bakteriellen und viralen Infektionen. Darauf bauen wir auf.\n\nNeue HIV-Partikel enthalten Erbinformation und Proteine, aber **kein eigenes Ribosom**. Aus einer menschlichen Abwehrzelle treten trotzdem viele neue Partikel aus. Wer hat dann die Virusproteine hergestellt? Und woher kommt die Anleitung dafür?\n\nSchreib einfach deine erste Idee auf, auch wenn du noch unsicher bist. Wenn du magst, erkläre ich dir den Ablauf auch gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6d94a96-6a36-57dd-81db-f4bfdc4306ee"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Virale Vermehrung und Wirts-Proteinbiosynthese erklären\n\nWillkommen zurück! Du hast die Voraussetzungen schon gesammelt (Proteinbiosynthese, bakterielle und virale Infektionen). Los geht's mit einer Einstiegsfrage:\n\nBei einer HIV-Infektion treten neue Viruspartikel aus einer menschlichen Abwehrzelle aus. Jedes Partikel enthält Erbinformation und Proteine, aber **kein eigenes Ribosom**. Wer hat die Virusproteine hergestellt, und wie kommt die Zelle dazu?\n\nSchreib mir deine erste Idee, auch wenn sie noch unvollständig ist. Wenn du magst, erkläre ich den Ablauf auch zuerst Schritt für Schritt, zum Beispiel am HIV-Zyklus. Sag mir einfach, was dir lieber ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6d94a96-6a36-57dd-81db-f4bfdc4306ee"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+      "expectedStateVersion": 69
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Wirtszelle stellt die Virusproteine selbst her: Das Virus bringt seine Erbinformation (bei HIV RNA) in die Zelle, und die Ribosomen der Zelle lesen sie ab, als wäre es ihre eigene mRNA. Wie genau die Zelle dazu \"überlistet\" wird, weiß ich noch nicht so genau, vor allem nicht, wie aus der HIV-RNA überhaupt etwas wird, das die Zelle ablesen kann.",
+   "coach": [
+    "Genau, die Wirtsribosomen stellen die Virusproteine her. Die Lücke, die du ansprichst, ist die zentrale Stelle bei HIV. Ich erkläre sie dir.\n\n**Von der HIV-RNA zur ablesbaren mRNA**\n\n1. **Andocken und Eintritt:** HIV bindet an passende Moleküle auf der Zelloberfläche. Die Virushülle verschmilzt mit der Zellmembran, und der Inhalt des Virus gelangt in die Zelle.\n2. **Umschreiben:** Das Virus bringt ein eigenes Enzym mit, die **reverse Transkriptase**. Sie schreibt die HIV-RNA in **DNA** um. Die Zelle selbst kann das nicht.\n3. **Integration:** Die Virus-DNA gelangt in den Zellkern und wird in ein Chromosom der Wirtszelle eingebaut.\n4. **Transkription:** Jetzt behandelt die Zelle die Virus-DNA wie ein eigenes Gen und schreibt sie ab. Es entsteht neue virale RNA. Ein Teil davon dient als **mRNA**. Der Rest wird als Erbgut für neue Viren verpackt.\n5. **Translation:** Die Wirtsribosomen lesen die virale mRNA im Zellplasma ab und bauen daraus Virusproteine.\n6. **Zusammenbau und Knospung:** An der Zellmembran lagern sich RNA und Proteine zusammen. Das neue Partikel schnürt sich ab und nimmt dabei ein Stück Membran als Hülle mit.\n7. **Reifung:** Die **Protease**, ein Virusenzym, zerschneidet lange Proteinketten in funktionsfähige Stücke. Erst danach ist das Partikel ansteckend.\n\nEine Protease-Hemmung kann deshalb Teil einer Therapie sein. Die Zelle bildet dann weiter Partikel, aber sie reifen nicht richtig aus.\n\n**Deine Aufgabe (Modell, nicht HIV)**\n\nIn einem erfundenen Modell dockt ein Virus an eine Drüsenzelle eines Insekts an. Nach dem Eintritt wird seine RNA im Zellplasma frei und kann **sofort als mRNA dienen**. Die Zelle stellt unter anderem ein Virusprotein her, das die RNA kopiert. Neue Viruspartikel sammeln sich im Inneren, bis die Zelle platzt. Normalerweise gibt die Zelle einen Verdauungssaft ab.\n\na) Beschreibe, wie aus der eingedrungenen RNA neue Viruspartikel entstehen und freikommen. Welche Folge hat das für die Abgabe von Verdauungssaft durch diese Zelle?\n\nb) Ein Stoff wirkt im Modell nur, indem er am Virus die Stelle zum Andocken verdeckt. Warum könnte das noch gesunde Zellen schützen, aber die Bildung von Virusproteinen in einer bereits befallenen Zelle weiterlaufen lassen?\n\nAntworte in deinen eigenen Worten. Achte dabei darauf, was in diesem Modell anders ist als bei HIV."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Die RNA des Virus ist im Zellplasma frei und dient sofort als mRNA. Anders als bei HIV braucht es also keine reverse Transkriptase, keine DNA und keinen Einbau ins Chromosom. Die Wirtsribosomen lesen die RNA direkt ab und bauen Virusproteine, darunter das Protein, das die RNA kopiert. Damit entstehen viele neue RNA-Kopien. Ein Teil davon wird wieder abgelesen (weitere Proteine), der andere Teil wird mit den Proteinen zu neuen Partikeln zusammengebaut. Die Partikel sammeln sich in der Zelle, bis sie platzt und sie freikommen. Sie knospen also nicht ab wie bei HIV, sondern die Zelle stirbt dabei. Folge für den Verdauungssaft: Die Ribosomen und die Zelle sind mit der Virusproduktion beschäftigt, und nach dem Platzen kann die Zelle keinen Saft mehr abgeben. Schon vorher wird vermutlich weniger Saft hergestellt, weil Ribosomen und Bausteine für Virusproteine gebraucht werden.\n\nb) Wenn der Stoff die Andockstelle am Virus verdeckt, kann das Virus gar nicht erst an gesunde Zellen binden und in sie eindringen. Die Zellen bleiben also unbefallen. In einer Zelle, in die das Virus schon eingedrungen ist, wirkt der Stoff aber nicht mehr, denn das Andocken ist dort schon passiert. Die RNA liegt frei im Zellplasma, wird abgelesen und kopiert, also laufen Translation und Vermehrung weiter. Der Stoff hilft nur vorbeugend bzw. gegen neu freigesetzte Viren, die weitere Zellen befallen wollen, aber er stoppt die Produktion in der befallenen Zelle nicht.",
+   "coach": [
+    "Sehr gut, das ist stark gelöst. Ich habe das Lernziel „Virale Vermehrung und Wirts-Proteinbiosynthese erklären“ als gemeistert gespeichert.\n\n**Was du gezeigt hast**\n- Du hast den Weg von der eingedrungenen RNA bis zur Freisetzung vollständig erklärt. Dazu gehören die Wirtsribosomen, die Virusproteine bilden, das Protein, das die RNA kopiert, und der Zusammenbau von RNA und Proteinen zu Partikeln.\n- Du hast den Ausfall der Drüsenzelle richtig mit ihrem Platzen erklärt. Außerdem hast du die Ribosomen und Bausteine bedacht, die für die Virusproduktion gebraucht werden.\n- Du hast die Blockade der Andockstelle sauber eingeordnet. Sie schützt gesunde Zellen. Eine bereits befallene Zelle erreicht sie nicht mehr.\n- Du hast das Modell klar von HIV abgegrenzt: keine reverse Transkriptase, keine DNA, keine Integration, und das Platzen statt der Knospung.\n\nAls Nächstes wäre das Thema **„Antibiotika-Angriffsorte aus Proteinbiosynthese ableiten“** dran. Dabei geht es um Unterschiede zwischen der Proteinbiosynthese bei Prokaryoten und bei Eukaryoten.\n\nPasst das für dich, oder möchtest du noch bei HIV oder dem Modell bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+      "expectedStateVersion": 69
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "41a52327-75a8-55b4-b924-7968f1bade8d",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a6d94a96-6a36-57dd-81db-f4bfdc4306ee"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Antibiotika-Angriffsorte aus Proteinbiosynthese ableiten\n\nZum Einstieg eine Alltagsfrage: Manche Antibiotika hemmen die Proteinbildung von Bakterien. Gegen Erkältungsviren helfen sie trotzdem nicht. Obwohl auch in Viren-befallenen Zellen Proteine gebildet werden, wirken sie dort nicht. Was könnte der Grund sein? Denk dabei an dein Wissen aus dem letzten Ziel, wer die Virusproteine herstellt.\n\nUnd noch eine Überlegung: Bakterien und Menschen haben beide Ribosomen. Welcher Unterschied zwischen ihnen könnte ein Antibiotikum ausnutzen?\n\nSchreib mir deine ersten Gedanken dazu. Wenn du magst, erkläre ich dir auch zuerst den Unterschied im Ribosomenbau (30S/50S gegenüber 40S/60S) an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+      "expectedStateVersion": 70
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7975e43b-1187-5ae3-a1ab-282fc3c0548c"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+      "expectedStateVersion": 71
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Mitarbeit heute! Dein Fortschritt ist gespeichert. „Virale Vermehrung und Wirts-Proteinbiosynthese erklären“ ist gemeistert. Beim nächsten Mal machen wir mit „Antibiotika-Angriffsorte aus Proteinbiosynthese ableiten“ weiter. Bis bald und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Antibiotika-Angriffsorte aus Proteinbiosynthese ableiten\n\nBei einer Erkältung bilden Zellen der Nasenschleimhaut neue Virusproteine. Manche Antibiotika hemmen die Proteinbildung bei Bakterien. Trotzdem treffen sie die Erkältungsviren nicht. Der Grund liegt im Bau der Ribosomen.\n\n| Ribosom | Kleine Untereinheit | Große Untereinheit | Ganzes Ribosom |\n| --- | --- | --- | --- |\n| Bakterium | 30 S | 50 S | 70 S |\n| Zellplasma des Menschen | 40 S | 60 S | 80 S |\n\nEin Beispiel ist Tetracyclin. Es bindet an die kleine Untereinheit des bakteriellen Ribosoms und behindert dort die Aufnahme der passenden tRNA. Die Kette wächst dann langsamer oder gar nicht weiter. An den menschlichen Ribosomen bindet es schwächer und hemmt viel weniger. Viren nutzen für ihre Proteine die Ribosomen der Wirtszelle. Deshalb fehlt dem Antibiotikum bei ihnen der bakterielle Angriffsort.\n\n**Aufgabe: Wo bleibt die Kette stecken?**\n\nDie wachsende Aminosäurekette läuft durch einen engen Gang in der großen Untereinheit des Ribosoms. In einem Modell vergleicht eine Klasse Bakterien mit Hefezellen. Hefen sind Eukaryoten. Ihre Ribosomen im Zellplasma haben dieselben Svedberg-Werte wie die menschlichen. Der Eingang zum Gang hat im Modell bei beiden Zelltypen die gleiche Form. Weiter innen hat nur das bakterielle Ribosom eine seitliche Vertiefung.\n\n- Eine **Klammer** passt genau auf den Eingang des bakteriellen Gangs und verschließt ihn.\n- Ein **Haken** hält nur in der Vertiefung. Er ragt dann so weit in den Gang, dass die Kette stecken bleibt.\n\n1. Welchen Ort würdest du für ein Antibiotikum wählen, das die Ribosomen im Zellplasma der Hefe schont? Nenne die betroffenen Untereinheiten beider Ribosomentypen. Vergleiche die Wirkung von Klammer und Haken.\n2. In einer Variante sitzt ein kürzerer Haken vollständig in der Vertiefung, und die Kette gleitet an ihm vorbei. Was zeigt das über den Unterschied zwischen Bindung und Hemmung?\n\nSchreib gern deine eigenen Gedanken dazu. Wenn du eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7975e43b-1187-5ae3-a1ab-282fc3c0548c"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+      "expectedStateVersion": 71
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich würde den Haken wählen, also den Ort in der seitlichen Vertiefung im Gang der großen Untereinheit. Bakterien haben die große Untereinheit 50 S (im 70S-Ribosom), die Hefe im Zellplasma 60 S (im 80S-Ribosom). Der Eingang zum Gang hat bei beiden die gleiche Form. Die Klammer würde deshalb vermutlich auch an die Hefe-Ribosomen passen und sie ebenfalls verschließen, sie schont also die Hefe nicht. Der Haken hält nur in der Vertiefung, und die gibt es nur beim bakteriellen Ribosom. Er trifft also selektiv die Bakterien, und die Hefe-Ribosomen bleiben frei.\n\n**2.** Wenn der kürzere Haken vollständig in der Vertiefung sitzt, aber die Kette trotzdem vorbeigleitet, dann ist er gebunden, hemmt aber nicht. Bindung heißt nur, dass der Stoff am Angriffsort sitzt. Hemmung gibt es erst, wenn er dabei auch die Funktion stört, hier also den Weg der Kette blockiert. Für ein Antibiotikum reicht Bindung allein nicht, es muss auch weit genug in den Gang ragen.\n\nHabe ich das so richtig verstanden, dass die Selektivität also vom Unterschied im Bau abhängt und nicht davon, wie stark etwas bindet?",
+   "coach": [
+    "Ja, so hast du es richtig verstanden. Entscheidend ist der Bau der Bindungsstelle. Wie stark etwas bindet, entscheidet nicht über die Selektivität.\n\n**Was du gezeigt hast:**\n- **Zuordnung:** Du hast die richtigen Untereinheiten benannt: 50 S im 70S-Ribosom der Bakterien und 60 S im 80S-Ribosom der Hefe.\n- **Ortswahl:** Die Klammer sitzt am Eingang, und der hat bei beiden Zelltypen die gleiche Form. Sie würde also auch die Hefe-Ribosomen treffen. Der Haken braucht die Vertiefung, die nur das bakterielle Ribosom hat. Dort greift er selektiv an.\n- **Bindung und Hemmung:** Der kürzere Haken sitzt in der Vertiefung, aber die Kette gleitet vorbei. Daran hast du gezeigt, dass Bindung nur bedeutet, dass der Stoff am Ort sitzt. Gehemmt wird die Translation erst, wenn er die Funktion stört, hier also den Gang blockiert.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nAls nächstes schlägt das System die Prüfung „Was bleibt in der Kiemenzelle?“ vor. Dort erklärst du die Wirkung eines Virus auf eine Kiemenzelle, leitest einen Angriffspunkt ab und begründest, warum ein Antibiotikum gezielt die bakterielle Proteinbildung hemmen kann. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6d94a96-6a36-57dd-81db-f4bfdc4306ee",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "47a28a07-71b8-51e5-9a4b-b7049c34ca55"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was bleibt in der Kiemenzelle?\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich keine Teile prüfen oder besprechen und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Modell leben Bakterien auf den Kiemen eines Süßwasserfisches. Unabhängig davon befällt ein Virus einige Kiemenzellen. Diese Zellen nehmen mit einem kurzlebigen Transportprotein Salze aus dem Wasser auf. Sie müssen das Protein ständig ersetzen.\n\n**A · Die Kiemenzelle und ihre Nachbarn.** Das Virus bindet an die Zelle und gelangt hinein. Seine DNA wird im Zellkern frei. Dort entstehen DNA-Kopien und virale mRNA. Die Zelle enthält weiter gleich viel mRNA für das Transportprotein. Doch über längere Zeit lesen weniger Ribosomen diese mRNA ab. Die fehlenden Ribosomen arbeiten jetzt an viraler mRNA. Jedes Ribosom arbeitet so schnell wie zuvor. Die fertigen Viruspartikel verlassen die Zelle einzeln.\n\n**A1.** Erkläre anhand des Vermehrungszyklus, warum die Salzaufnahme sinkt. Verfolge den Weg vom Andocken über die Bildung von Virusproteinen bis zur Freisetzung neuer Partikel. Gib dabei an, in welchen Zellbereichen virale mRNA und Virusproteine entstehen.\n\n**A2.** Im Modell blockiert der Stoff V genau einen Vorgang vollständig. Infrage kommen das Kopieren der Virus-DNA, der Zusammenbau der Partikel und ihre Freisetzung. Jedes vollständige neue Partikel enthält eine neu gebildete DNA-Kopie. Die Tabelle erfasst alle neu gebildeten, vollständigen Partikel nach derselben Zeit. Kein Partikel zerfällt oder gelangt zurück in eine Zelle.\n\n| Beispieldaten für gleich viele befallene Zellen | innen | außen |\n| --- | --- | --- |\n| ohne V | 24 | 96 |\n| mit V | 120 | 0 |\n\nWelchen Vorgang hemmt V? Berechne die Gesamtzahlen und begründe deine Wahl mit den Summen und der Verteilung. Erkläre, wie diese Hemmung weitere Zellen schützen könnte.\n\n**A3.** Auch die Bakterien bilden Proteine. Damit ein Ribosom auf der mRNA weiterrückt, braucht es ein Helferprotein. Die Tabelle beschreibt Stellen an diesem Helfer. Ein passender Stoff bindet im Modell nur an die gewählte Form.\n\n| Stelle | Bakterium | Zellplasma der Kiemenzelle | Folge einer Bindung |\n| --- | --- | --- | --- |\n| R | rund | rund | Helfer fällt aus |\n| S | eckig | flach | Helfer arbeitet weiter |\n| T | gebogen | gerade | Helfer fällt aus |\n\nLeite aus dem Vergleich einen geeigneten Angriffsort für ein Antibiotikum ab. Es soll die bakterielle Translation stoppen und die Translation im Zellplasma der Kiemenzelle schonen. Erkläre, was vom Binden des Stoffs bis zum Stillstand der wachsenden Aminosäurekette geschieht. Weshalb scheiden die übrigen Stellen aus?\n\n**B · Gleicher Code, gleiche Wirkung?** Im Modell ist die Zuordnung von Basentripletts zu Aminosäuren für bakterielle und virale mRNA gleich. Kim meint: „Für beide gilt derselbe genetische Code. Also bremst das ausgewählte Antibiotikum auch die Bildung der Virusproteine.“\n\n**B1.** Prüfe beide Aussagen. Erkläre dazu, wessen Helferprotein bei der Bildung der Virusproteine mitwirkt.\n\n---\n\nSchick mir deine Lösung als vollständige Abgabe, geschrieben oder gesprochen. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "47a28a07-71b8-51e5-9a4b-b7049c34ca55",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47a28a07-71b8-51e5-9a4b-b7049c34ca55",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7975e43b-1187-5ae3-a1ab-282fc3c0548c"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47a28a07-71b8-51e5-9a4b-b7049c34ca55",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1**\n1. Das Virus bindet an die Kiemenzelle und gelangt hinein. Seine DNA wird im Zellkern frei.\n2. Im Zellkern entstehen DNA-Kopien (Replikation) und virale mRNA (Transkription).\n3. Die virale mRNA verlässt den Kern durch die Kernporen ins Zellplasma. Dort lesen die Ribosomen sie ab (Translation), und die Virusproteine entstehen im Zellplasma.\n4. DNA-Kopien und Virusproteine werden zu vollständigen Partikeln zusammengebaut. Diese verlassen die Zelle einzeln und können Nachbarzellen befallen.\n5. Warum die Salzaufnahme sinkt: Die Zahl der Ribosomen ist begrenzt. Viele arbeiten jetzt an viraler mRNA. Die mRNA für das Transportprotein ist gleich viel vorhanden, und jedes Ribosom arbeitet gleich schnell, aber weniger Ribosomen lesen sie ab. Es entsteht also weniger neues Transportprotein pro Zeit. Da das Protein kurzlebig ist, überwiegt der Abbau. Der Bestand an Transportprotein sinkt, und damit sinkt die Salzaufnahme.\n\n**A2**\nRechnung:\n- ohne V: 24 + 96 = 120 Partikel\n- mit V: 120 + 0 = 120 Partikel\n\nDie Gesamtzahl ist gleich. Jedes vollständige Partikel enthält eine neue DNA-Kopie. Das Kopieren der DNA wird also nicht gehemmt, sonst gäbe es weniger Partikel. Der Zusammenbau wird auch nicht gehemmt, denn es entstehen weiter 120 vollständige Partikel. Nur die Verteilung ändert sich: Mit V sind alle 120 innen und 0 außen. V hemmt also die Freisetzung.\n\nSchutz: Die Partikel bleiben in der Zelle und können keine weiteren Zellen befallen. Die Ausbreitung auf die Nachbarzellen wird gebremst.\n\n**A3**\nGeeignet ist die Stelle T.\n- Sie ist beim Bakterium gebogen und in der Kiemenzelle gerade. Ein passender Stoff bindet nur an die gebogene Form, also nur am bakteriellen Helfer.\n- Die Bindung lässt den Helfer ausfallen.\n\nAblauf: Der Stoff bindet an Stelle T des bakteriellen Helferproteins, und der Helfer fällt aus. Das Ribosom rückt nicht mehr auf der mRNA weiter. Es wird keine neue Aminosäure angehängt, und die wachsende Kette bleibt stehen. Die bakterielle Translation steht still. Im Zellplasma der Kiemenzelle bindet der Stoff nicht, dort läuft die Translation weiter.\n\nWarum die übrigen Stellen ausscheiden:\n- R: Die Form ist bei beiden rund, der Stoff würde also auch die Kiemenzelle treffen. Das ist nicht selektiv.\n- S: Die Formen sind verschieden, also selektiv. Aber der Helfer arbeitet nach der Bindung weiter. Das ist Bindung ohne Hemmung, wie beim kürzeren Haken, und die Kette würde nicht stehen bleiben.\n\n**B1**\n- Aussage 1 stimmt: Im Modell ist der genetische Code für bakterielle und virale mRNA gleich.\n- Aussage 2 ist falsch. Virusproteine werden an den Ribosomen der Kiemenzelle gebildet, also mit dem Helferprotein der Kiemenzelle im Zellplasma, nicht mit dem der Bakterien. Der Stoff bindet nur an die gebogene Form des bakteriellen Helfers. In der Kiemenzelle ist die Form gerade, der Stoff bindet dort nicht, und die Virusproteine werden weiter gebildet.\n- Der gleiche Code sagt nichts über den Angriffsort. Entscheidend ist der Bau des beteiligten Helferproteins.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was bleibt in der Kiemenzelle?“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel damit gemeistert und gespeichert.\n\n**Bewertung der Teile**\n\n- **A1 (3/3):** Du hast den ganzen Zyklus beschrieben: Andocken, Eindringen, Kopieren der DNA und Transkription im Zellkern, Translation im Zellplasma, Zusammenbau und Freisetzung. Du hast auch begründet, warum die Salzaufnahme sinkt. Die mRNA für das Transportprotein ist weiter da, aber weniger Ribosomen lesen sie ab. Das Protein ist kurzlebig, also sinkt sein Bestand.\n- **A2 (3/3):** Beide Summen stimmen, 24 + 96 = 120 und 120 + 0 = 120. Daraus hast du richtig geschlossen, dass Kopieren und Zusammenbau laufen und nur die Freisetzung blockiert ist. Die Partikel bleiben in den Zellen und erreichen keine Nachbarzellen.\n- **A3 (3/3):** Du hast Stelle T gewählt. Sie ist nur am bakteriellen Helfer gebogen, und die Bindung legt den Helfer lahm. Das Ribosom rückt dann nicht weiter, und die Kette bleibt stehen. R scheidet aus, weil die Form bei beiden gleich ist. S scheidet aus, weil die Bindung dort nichts hemmt. Die Verbindung zur Aufgabe mit Klammer und Haken war treffend.\n- **B (3/3):** Kims erste Aussage stimmt, denn der Code ist gleich. Die zweite Aussage ist falsch. Die Virusproteine entstehen mit den Ribosomen und dem Helfer der Kiemenzelle, und dort fehlt die gebogene Bindungsstelle.\n\nDie Musterlösung stimmt in allen Punkten mit deiner Argumentation überein.\n\nAls nächstes schlägt das System „Genaktivität steuern“ vor. Dabei geht es um Beispiele für Genregulation, nämlich Operon und epigenetische Mechanismen. Ist das für dich in Ordnung, oder möchtest du noch bei dieser Prüfung bleiben und Fragen zur Lösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "47a28a07-71b8-51e5-9a4b-b7049c34ca55",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "47a28a07-71b8-51e5-9a4b-b7049c34ca55",
+      "expectedStateVersion": 73,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "47a28a07-71b8-51e5-9a4b-b7049c34ca55",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7975e43b-1187-5ae3-a1ab-282fc3c0548c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genaktivität steuern\n\nWie schaltet ein Bakterium die Gene für das Transportprotein und das Enzym des Milchzuckerabbaus gemeinsam ein? Dafür gibt es das **lac-Operon** bei *E. coli*.\n\n- **Gemeinsamer Promotor:** Die drei Gene liegen hintereinander, und die RNA-Polymerase schreibt sie in **eine** mRNA ab. Auf der mRNA hat jede Bauanleitung ihren eigenen Start und ihr eigenes Ende. Ribosomen setzen an jeder Startstelle neu an, auch unterschiedlich oft.\n- **Ohne Milchzucker:** Ein Repressor sitzt am Operator nahe dem Promotor und behindert die Transkription. Die Hemmung ist nicht lückenlos, deshalb entstehen kleine Mengen der Proteine.\n- **Mit Milchzucker:** Aus einem Teil der Lactose entsteht Allolactose. Sie bindet an den Repressor und verändert seine Form. Er bindet dann schwächer an den Operator, und die Polymerase schreibt die drei Gene häufiger gemeinsam ab. Bei wenig Glucose hilft ein förderndes Protein zusätzlich.\n- **Epigenetik im Zellkern:** Auch hier kommt es darauf an, welches Protein die DNA erreicht. An manchen Promotoren binden Proteine an Methylgruppen der DNA und packen das Chromatin dichter. Fördernde Transkriptionsfaktoren erreichen ihre Bindestellen dann seltener, und die Transkription kann abnehmen. Die Basenfolge bleibt dabei gleich.\n\n**Aufgabe: Was hält ein Protein von der DNA fern?**\n\nEin Bodenbakterium und ein Pilz bauen Stoffe aus Falllaub ab. Für beide gelten erfundene Modelle.\n\n**Bakterium:** Die Gene für die Abbauenzyme liegen in einem Operon. In der Kontrolle sitzt ein Repressor am Operator. Bei einer Variante erkennt der Repressor den Operator nicht mehr. Die Basenfolge des Promotors ist unverändert. Sonst sind die Bedingungen gleich.\n\n1. Wie unterscheidet sich die Bildung neuer mRNA von der Kontrolle? Erkläre die Wirkung auf die ganze Gengruppe.\n\n**Pilz:** Ein Transkriptionsfaktor fördert das Ablesen eines Gens im Zellkern. Er kann nur an seine freie, unmethylierte Bindestelle binden. In der Kontrolle bindet der Faktor an die unmarkierte Stelle.\n\n2. Was erwartest du, wenn nur dort Methylgruppen hinzukommen?\n3. Wie ändert sich deine Vorhersage, wenn stattdessen nur ein entfernter DNA-Abschnitt ohne Einfluss auf das Gen markiert wird?\n\nSchreib gern, was du dazu denkst. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0eddd781-90aa-5120-a24f-c7e38327162c"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

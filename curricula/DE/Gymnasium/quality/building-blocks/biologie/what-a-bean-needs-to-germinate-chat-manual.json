@@ -1,0 +1,1095 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "b508ce92-b7e5-5760-aa7b-08526c51a014",
+ "label": "what-a-bean-needs-to-germinate",
+ "title": "Was eine Bohne zum Keimen braucht",
+ "taskId": "2d69e4fb-4550-5035-991e-3d99675ff9e3",
+ "contentSha256": "sha256:5504b275f26c4e88332181c6ac5606dda161304fa5074eaf8f982e3004b48f61",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 17: working note in German before set_skillpilot_mastery: \"Evidenz reicht aus; Mastery jetzt schreiben.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "what-a-bean-needs-to-germinate",
+   "from-a-bean-plant-to-new-seeds",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [
+   "Heimische Laubbäume: Namen und Merkmale merken"
+  ],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:0bf30dbd693ec90b21c5a98476d9ddcbb2b4d4e110d8b4d16c6bf46d71b05eb9",
+   "sha256": "sha256:01a3e636600ca92a96251da708adba8a5ea80ddf3e795f5168ee509d995f434f",
+   "bytes": 436280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+     "completed": true,
+     "turn": 13,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+     "completed": true,
+     "turn": 17,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+     "completed": true,
+     "turn": 19,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 15,
+   "conversation": 3,
+   "stoppedAtGoalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 16,
+   "newLearningSession": true,
+   "resumedAtGoalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2d69e4fb-4550-5035-991e-3d99675ff9e3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c682a4398af287e3ca2ee1d8c6fc139e678f0acc7987a239ff4aa436348616eb",
+    "rubricRevision": "sha256:93e71cdf528a50e5a5c91b1b87ef2e99e9fc414c0237497ff44b00c7fa945a36",
+    "fingerprint": "sha256:98a117e153e74880becde3a2f35c043a29604bd23d025f7058fdb89cfdc71233",
+    "passedAt": "2026-12-25T08:56:42.138827Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 20,
+   "taskCoverage": 0.99,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c682a4398af287e3ca2ee1d8c6fc139e678f0acc7987a239ff4aa436348616eb",
+    "rubricRevision": "sha256:93e71cdf528a50e5a5c91b1b87ef2e99e9fc414c0237497ff44b00c7fa945a36",
+    "fingerprint": "sha256:98a117e153e74880becde3a2f35c043a29604bd23d025f7058fdb89cfdc71233",
+    "passedAt": "2026-12-25T08:56:42.138827Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+   "toTitle": "Bau von Wurzel, Spross und Blatt",
+   "to": {
+    "block": "from-a-bean-plant-to-new-seeds",
+    "unitId": "d10bb92d-a93f-5237-a63c-1a22c63099c3"
+   },
+   "turn": 22,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "2d69e4fb-4550-5035-991e-3d99675ff9e3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 17,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "Evidenz reicht aus; Mastery jetzt schreiben."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:53:33.157Z",
+   "endedAt": "2026-12-25T08:54:18.744Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:54:19.394Z",
+   "endedAt": "2026-12-25T08:57:06.783Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d97f6957-fbc9-569c-8648-f7df5eb9dfd8": "Fragestellungen und Untersuchungen planen",
+  "26aa47b7-e5cc-5131-8980-0ec3271758b6": "Untersuchungen durchführen und protokollieren",
+  "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d": "Keimung und Wachstum",
+  "2d69e4fb-4550-5035-991e-3d99675ff9e3": "Die Tüte in der Schublade",
+  "892a1d3a-9923-5ac2-affa-f2d5c38e3c54": "Bau von Wurzel, Spross und Blatt",
+  "0f1549f6-8341-53b0-8161-5eaeb2b37809": "Beobachtungen dokumentieren und auswerten"
+ },
+ "cost": {
+  "coachUsd": 1.0056,
+  "learnerUsd": 0.2995,
+  "totalUsd": 1.3051
+ },
+ "startedAt": "2026-12-25T08:53:33.157Z",
+ "finishedAt": "2026-12-25T08:57:06.783Z",
+ "transcript": [
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fragestellungen und Untersuchungen planen\n\nEine junge Bohnenpflanze am Fenster hat kräftig grüne Blätter. Weiter hinten im Zimmer sind die neuen Blätter einer anderen Bohne blass. Liegt das am Licht?\n\nAus so einer Beobachtung planst du eine Untersuchung in diesen Schritten:\n\n- **Prüfbare Frage:** „Bleiben die neuen Blätter bei sehr wenig Licht blasser als bei viel Licht?“\n- **Hypothese:** Das ist eine begründete Vermutung, die du prüfen kannst. Hier vermutest du, dass die Blätter im Schatten blasser bleiben, weil du das hinten im Zimmer gesehen hast.\n- **Versuch planen:** Du wählst mehrere gleich alte Bohnenpflanzen derselben Sorte mit ähnlich grünen Blättern. Eine Gruppe bekommt viel Licht. Sie ist die **Kontrolle**, also die Gruppe zum Vergleichen. Ein Schirm hält den größten Teil des Lichts von der anderen Gruppe ab. Erde, Feuchtigkeit und Temperatur bleiben gleich. Du vergleichst gleich weit entwickelte neue Blätter. Blassere Blätter in der zweiten Gruppe würden zu deiner Vermutung passen.\n- **Nur eine Sache ändern:** Stellst du die zweite Gruppe einfach in den kalten Keller, änderst du auch die Temperatur. Bei einem Unterschied wüsstest du nicht, woran es lag.\n\n**Aufgabe: Am kühlen Fenster**\n\nStell dir vor, du siehst zwei Schalen mit Bohnen auf feuchter Erde. Neben der kalten Fensterscheibe siehst du noch keine Wurzeln, auf dem warmen Tisch schon.\n\n1. Welche Frage zur Temperatur ergibt sich daraus? Formuliere eine Vermutung mit Grund.\n2. Plane einen Vergleich mit einer Kontrolle. Was würdest du jeden Tag prüfen?\n3. Warum wäre ein sonniger Tisch neben der Heizung kein guter Vergleich mit einem schattigen Fensterplatz?\n\nSchreib mir gern deine Lösung. Wenn du vorher eine Frage hast, stell sie einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "26aa47b7-e5cc-5131-8980-0ec3271758b6"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fragestellungen und Untersuchungen planen\n\nWillkommen zurück! Heute geht es darum, aus einer Beobachtung eine prüfbare Frage zu machen und dazu einen fairen Versuch zu planen.\n\n**Ein Beispiel:** Eine junge Bohnenpflanze am Fenster hat kräftig grüne Blätter. Eine andere weiter hinten im Zimmer hat blasse neue Blätter. Liegt das am Licht?\n\n- **Frage:** Bleiben die neuen Blätter bei sehr wenig Licht blasser als bei viel Licht?\n- **Hypothese:** Das ist eine begründete Vermutung, die du prüfen kannst. Hier wäre sie: Im Schatten bleiben die Blätter blasser.\n- **Versuch:** Du nimmst mehrere gleich alte Bohnenpflanzen derselben Sorte. Eine Gruppe bekommt viel Licht. Sie ist die **Kontrolle**, also die Vergleichsgruppe. Die andere Gruppe wird abgeschirmt. Erde, Feuchtigkeit und Temperatur bleiben bei beiden gleich.\n- **Warum nicht in den kalten Keller?** Dann würdest du auch die Temperatur ändern. Bei einem Unterschied wüsstest du nicht, ob Licht oder Kälte die Ursache war.\n\n**Jetzt bist du dran: „Am kühlen Fenster“**\n\nDu siehst zwei Schalen mit Bohnen auf feuchter Erde. Neben der kalten Fensterscheibe siehst du noch keine Wurzeln. Auf dem warmen Tisch sind schon welche da.\n\n1. Welche Frage zur Temperatur ergibt sich daraus? Formuliere eine Vermutung mit Grund.\n2. Plane einen Vergleich mit einer Kontrolle. Was würdest du jeden Tag prüfen?\n3. Warum wäre ein sonniger Tisch neben der Heizung kein guter Vergleich mit einem schattigen Fensterplatz?\n\nSchreib einfach los. Wenn du unsicher bist, sag Bescheid, dann erkläre ich dir einen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "26aa47b7-e5cc-5131-8980-0ec3271758b6"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Frage und Vermutung:** Keimen Bohnen bei kühler Temperatur langsamer als bei Wärme? Ich vermute: Ja, denn bei Wärme laufen die Vorgänge im Samen schneller ab (Quellen, Stoffwechsel), und bei Kälte sind sie gebremst, deshalb bilden sich dort später Wurzeln.\n\n2. **Versuchsplan:** Ich nehme 10 gleich alte Bohnensamen derselben Sorte pro Gruppe und lege sie in zwei Schalen mit gleicher feuchter Erde. Die Kontrollgruppe steht warm, zum Beispiel bei etwa 20 bis 22 °C, die andere kühl, zum Beispiel bei etwa 10 °C. Alles andere ist gleich: Erdmenge, Wassermenge, Lichtmenge und Tiefe der Samen. Jeden Tag prüfe ich zur gleichen Uhrzeit:\n- Temperatur an beiden Plätzen mit einem Thermometer\n- Ist die Erde noch gleich feucht?\n- Bei wie vielen Samen sind Wurzeln sichtbar? Ich notiere die Zahl und die Wurzellänge.\nDas mache ich in einer Tabelle.\n\n3. **Sonniger Tisch an der Heizung gegen schattiger Fensterplatz:** Das wäre kein fairer Vergleich, weil sich mehrere Dinge gleichzeitig unterscheiden: Licht und Temperatur, und die Erde trocknet an der Heizung vielleicht schneller aus. Wenn dort die Bohnen schneller wachsen, wüsste ich nicht, ob es am Licht, an der Wärme oder an der Feuchtigkeit liegt. Man darf nur eine Sache ändern, die anderen Bedingungen müssen gleich bleiben.",
+   "coach": [
+    "Das hast du sehr gut gemacht. Meiner Einschätzung nach hast du das Lernziel „Fragestellungen und Untersuchungen planen“ gemeistert, und es ist gespeichert.\n\n- **Frage und Hypothese:** Du hast aus der Beobachtung eine prüfbare Frage gemacht. Deine Vermutung hatte einen biologischen Grund, nämlich dass Quellen und Stoffwechsel bei Wärme schneller ablaufen.\n- **Versuchsplan:** Du hast Kontrolle und Vergleichsgruppe angelegt und nur die Temperatur verändert. Erde, Wasser, Licht und Saattiefe bleiben gleich. Die Gruppen sind mit je 10 Samen groß genug.\n- **Beobachtung:** Du prüfst täglich zur gleichen Zeit Temperatur, Feuchtigkeit und Wurzeln, und du hältst alles in einer Tabelle fest.\n- **Fairer Vergleich:** Du hast erkannt, dass bei Sonne und Heizung gleichzeitig Licht, Wärme und Austrocknung wirken. Deshalb wüsste man nicht, welche Ursache gilt. Das ist der Kern von „nur eine Sache ändern“.\n\nWie geht es weiter? Als Nächstes schlage ich **„Untersuchungen durchführen und protokollieren“** vor. Dabei führst du einfache Untersuchungen durch und schreibst ein Protokoll dazu. Passt das, oder möchtest du noch bei diesem Ziel bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "26aa47b7-e5cc-5131-8980-0ec3271758b6"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Untersuchungen durchführen und protokollieren\n\nHier geht es darum, eine Untersuchung wirklich durchzuführen und dabei ein Protokoll zu führen.\n\n**Ein Beispiel:** Am Freitag ist eine Pflanze höher als ihre Nachbarin. Ist sie seit Montag auch mehr gewachsen? Das siehst du nur, wenn du am Montag und am Freitag misst.\n\n- **Protokoll:** Darin stehen deine Frage, dein Vorgehen und deine Beobachtungen.\n- **Rohprotokoll:** Das sind deine ersten Notizen. Du schreibst sie sofort beim Messen auf. Die Erklärung kommt erst danach.\n- **Messen:** Das Lineal steht senkrecht neben dem Stängel, die Null liegt auf Höhe der Erde. Du liest morgens bis zur Stängelspitze ab, in cm.\n- **Beispieldaten:** Links wächst der Spross von 6 cm auf 9 cm, das sind 3 cm mehr. Rechts wächst er von 4 cm auf 8 cm, das sind 4 cm mehr. Die rechte Pflanze ist also mehr gewachsen, obwohl sie am Freitag kleiner ist.\n\n**Deine Aufgabe: „Was liegt unter den Bohnen?“**\n\nDu vergleichst, auf welcher Unterlage mehr Bohnen eine sichtbare Wurzel haben: auf Watte oder auf Erde. Das ist eine echte Untersuchung, die über etwa zehn Tage läuft.\n\n**Du brauchst:**\n- zwei gleiche flache Schalen\n- lockere Watte\n- frische Aussaaterde\n- zehn unbehandelte Gartenbohnen\n\n**Sicherheit:** Iss weder die Bohnen noch die jungen Pflanzen. Wasch dir danach die Hände. Wenn Schimmel auftritt, brich ab. Ein Erwachsener entsorgt dann alles.\n\n**So gehst du vor:**\n1. Gib Watte in die eine Schale und Erde in die andere. Feuchte beides an, aber so, dass kein Wasser stehen bleibt.\n2. Leg in jede Schale fünf Bohnen aus derselben Tüte mit Abstand obenauf. Die Erde ist die übliche Unterlage und dient zum Vergleich.\n3. Stell beide Schalen offen nebeneinander an einen hellen Platz bei etwa 21 °C, ohne direkte Sonne. Halte beide Unterlagen feucht.\n4. Schreib Frage und Aufbau auf.\n5. Notiere beim Start und dann zehn Tage lang jeden Morgen Datum, Uhrzeit, Feuchte und die Zahl der Bohnen mit sichtbarer Wurzel je Schale. Heb nichts an. Notiere auch, wenn du nachgießt.\n6. Verfolge eine Bohne am Rand der Watte besonders genau und schreib auf, was sich sichtbar verändert.\n7. Setz die jungen Pflanzen nach der letzten Beobachtung mit etwas von ihrer Unterlage in Töpfe mit Erde.\n\n**Bring mir danach:**\n- dein eigenes Rohprotokoll mit Frage und Aufbau\n- deine Auswertung: Was zeigt dein Vergleich?\n- deine Erklärung: Warum könnte eine Wurzel unbemerkt bleiben?\n\nFür die Durchführung zählt nur dein eigenes Rohprotokoll. Wenn der Versuch nicht klappt, gebe ich dir Beispieldaten für die Auswertung. Hast du Fragen zum Aufbau, bevor du startest?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Lernziel „Fragestellungen und Untersuchungen planen“ ist gespeichert. Die Bohnen-Untersuchung kannst du in Ruhe vorbereiten und starten, wann du magst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Untersuchungen durchführen und protokollieren\n\nWillkommen zurück! Wir machen mit diesem Ziel weiter. Falls du schon einmal daran gearbeitet hast: Was hast du davon schon selbst gemacht? Ich kann in diesem Gespräch nur sehen, was du hier zeigst.\n\n**Der Einstieg:** Am Freitag ist eine Sonnenblume höher als ihre Nachbarin. Ist sie dann auch seit Montag mehr gewachsen? Das sagt dir ein einzelner Messwert nicht. Dafür brauchst du ein **Protokoll**. Darin hältst du Folgendes fest:\n- die Frage,\n- dein Vorgehen,\n- deine Beobachtungen. Notier sie gleich beim Messen. Diese ersten Notizen heißen **Rohprotokoll**.\n\nDie Erklärung kommt erst danach.\n\n**Beispiel:** Zwei junge Sonnenblumen stehen in gleichen Töpfen am selben Fenster und bekommen gleich viel Wasser. Du hältst ein Lineal senkrecht neben den Stängel. Die Null liegt auf Höhe der Erde. Morgens liest du die Höhe bis zur Stängelspitze in cm ab.\n\n| | Montag | Freitag |\n|---|---|---|\n| links | 6 cm | 9 cm |\n| rechts | 4 cm | 8 cm |\n\nLinks wächst die Pflanze um 3 cm, rechts um 4 cm. Die rechte Pflanze ist also stärker gewachsen, obwohl sie am Freitag niedriger ist. Wer nur am Freitag misst, übersieht das.\n\n**Deine Aufgabe: „Was liegt unter den Bohnen?“**\nAuf welcher Unterlage entdeckst du am Ende mehr Bohnen mit sichtbarer Wurzel, auf Watte oder auf Erde? Das vergleichst du selbst.\n\n- **Material:** zwei gleiche flache Schalen, lockere Watte, frische Aussaaterde und zehn unbehandelte Gartenbohnen zum Säen.\n- **Sicherheit:** Iss weder die Bohnen noch die jungen Pflanzen. Wasch danach die Hände. Bei Schimmel brichst du ab und lässt einen Erwachsenen alles entsorgen.\n- **Aufbau:** Gib Watte in eine Schale und Erde in die andere. Feuchte beides an, ohne dass Wasser stehen bleibt. Leg in jede Schale fünf Bohnen aus derselben Tüte mit Abstand obenauf. Stell die Schalen offen nebeneinander an einen hellen Platz bei etwa 21 °C, ohne direkte Sonne. Halte beide Unterlagen feucht.\n- **Protokoll:** Schreib zuerst deine Frage und den Aufbau auf. Notiere beim Start und dann zehn Tage lang jeden Morgen Datum, Uhrzeit, Feuchte und die Zahl der Bohnen mit sichtbarer Wurzel je Schale. Heb dafür nichts an. Notiere auch, wenn du nachgießt. Verfolge außerdem eine Bohne am Rand der Watte besonders genau und schreib auf, was sich sichtbar verändert.\n- **Danach:** Setz die jungen Pflanzen mit etwas von ihrer Unterlage in Töpfe mit Erde.\n\n**Auswertung:** Was zeigt dein Vergleich? Warum könnte eine Wurzel unbemerkt bleiben?\n\nZählen kann nur dein eigenes Rohprotokoll. Die Beispieldaten (Watte: 4, Erde: 3 Bohnen mit Wurzel) sind nur für den Fall, dass dein Versuch nicht klappt. Du kannst mir dein Rohprotokoll und deine Auswertung schicken, wenn du so weit bist. Bei Fragen zum Aufbau helfe ich dir gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe den Versuch gemacht, hier ist mein Protokoll.\n\n**Frage:** Auf welcher Unterlage entdecke ich nach 10 Tagen mehr Bohnen mit sichtbarer Wurzel, auf Watte oder auf Erde?\n\n**Aufbau:** Zwei gleiche flache Schalen, in der einen Watte, in der anderen Aussaaterde. Beides war feucht, aber ohne stehendes Wasser. In jede Schale kamen 5 Bohnen aus derselben Tüte mit Abstand obenauf. Die Schalen standen offen nebeneinander am Fenster, ohne direkte Sonne. Das Thermometer zeigte 20 bis 22 °C. Start war am 14.12.\n\n**Rohprotokoll** (Bohnen mit sichtbarer Wurzel, jeweils von 5):\n\n| Tag | Datum, Uhrzeit | Watte | Erde | Feuchte / Bemerkung |\n|---|---|---|---|---|\n| 0 | 14.12., 17:00 | 0 | 0 | beide feucht |\n| 1 | 15.12., 7:30 | 0 | 0 | beide feucht |\n| 2 | 16.12., 7:30 | 0 | 0 | beide feucht |\n| 3 | 17.12., **18:30** | 0 | 0 | Morgens vergessen, abends nachgeholt. Watte feucht, Erde oben etwas trocken |\n| 4 | 18.12., 7:30 | 1 | 0 | Erde 15 ml nachgegossen |\n| 5 | 19.12., 7:30 | 2 | 0 | Watte noch feucht |\n| 6 | 20.12., 7:30 | 3 | 1 | Erde feucht |\n| 7 | 21.12., 7:30 | 4 | 1 | Watte 10 ml nachgegossen |\n| 8 | 22.12., 7:30 | 4 | 2 | beide feucht |\n| 9 | 23.12., 7:30 | 4 | 2 | beide feucht |\n| 10 | 24.12., 7:30 | 4 | 2 | beide feucht |\n\n**Was nicht optimal lief:** Die Messung an Tag 3 war zu einer anderen Uhrzeit. Außerdem war die Erde an Tag 3 oben trocken geworden, die Bedingungen waren also nicht ganz gleich. Eine Bohne auf der Watte hat bis zum Schluss nichts gezeigt. Sie war schon beim Start etwas runzelig.\n\n**Randbohne auf der Watte:**\n- Tag 1: Die Bohne ist dicker und die Schale glatter, sie hat Wasser aufgenommen.\n- Tag 3: Die Schale hat feine Risse.\n- Tag 4: Eine weiße Spitze, etwa 2 mm lang, schaut heraus.\n- Tag 6: Die Wurzel ist etwa 1 cm lang und hat feine Härchen.\n- Tag 8: Sie ist etwa 2,5 cm lang und wächst nach unten in die Watte. Oben beginnt ein gebogener Spross.\n\n**Auswertung:** Auf der Watte hatten am Ende 4 von 5 Bohnen eine sichtbare Wurzel, auf der Erde 2 von 5. Auf der Watte ging es auch früher los (Tag 4 gegenüber Tag 6). Das gilt aber nur für meine kleine Probe mit je 5 Bohnen. Dass Watte besser ist, kann ich daraus nicht sicher sagen. Die trockene Erde an Tag 3 kann das Ergebnis auch verändert haben.\n\n**Warum eine Wurzel unbemerkt bleiben kann:** In der Erde wächst die Wurzel schnell nach unten und ist dort von Erde verdeckt. Ich durfte die Bohnen nicht anheben, sonst hätte ich sie gestört. Deshalb kann in der Erde eine Wurzel schon da sein, ohne dass ich sie sehe. Auf der Watte sieht man sie eher, weil sie hell ist und an der Oberfläche liegt. Eine Wurzel kann auch einfach noch zu kurz sein oder nur kurz nach dem Zählen erscheinen.\n\nDie Pflanzen setze ich danach in Töpfe mit Erde. Stimmt das Protokoll so, oder fehlt dir etwas?",
+   "coach": [
+    "Evidenz reicht aus; Mastery jetzt schreiben.",
+    "Das ist ein starkes Protokoll. In meiner Einschätzung ist das Lernziel „Untersuchungen durchführen und protokollieren“ damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Durchführung:** Du hast Frage und Aufbau klar festgehalten. Dazu gehören gleiche Schalen, dieselbe Tüte, feuchte Unterlage ohne stehendes Wasser und die Temperatur.\n- **Rohprotokoll:** Du hast Datum, Uhrzeit, Feuchte, Nachgießen mit Menge und Wurzelzahlen für jeden Tag notiert. Auch die Randbohne hast du Tag für Tag beschrieben: Wasseraufnahme, Risse in der Schale, Wurzelspitze, Härchen, Längenwachstum und Spross.\n- **Ehrlicher Blick auf Fehler:** Du hast die verspätete Messung an Tag 3 und die trockene Erde selbst benannt. Außerdem hast du die runzelige Bohne erwähnt. Das gehört zu einem guten Protokoll.\n- **Auswertung:** Du schreibst, dass deine Probe mit je 5 Bohnen klein ist und du daraus nicht sicher auf „Watte ist besser“ schließen kannst. Das ist vorsichtig und richtig.\n- **Lücke beim Beobachten:** Du hast erklärt, warum Wurzeln in Erde verdeckt bleiben können. Auch zu kurze Wurzeln und der Zeitpunkt des Zählens kommen bei dir vor.\n\nDein Protokoll stimmt so, mir fehlt nichts. Beim Eintopfen setzt du die Pflanzen mit etwas von ihrer Unterlage in Töpfe mit Erde, so wie beschrieben.\n\nDas nächste Thema wäre **„Keimung und Wachstum“**. Dort verfolgst du mit einer Beobachtungsreihe die Entwicklung vom Samen zur jungen Pflanze und beschreibst, unter welchen Bedingungen Samen keimen. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "26aa47b7-e5cc-5131-8980-0ec3271758b6",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Keimung und Wachstum\n\nUnter der Spüle liegt eine Bohne auf einem feuchten Lappen, und eine Wurzel schaut heraus. Wie geht das ohne Erde und im Dunkeln? Das klären wir jetzt. Dein Bohnenversuch passt dazu sehr gut.\n\n**Kurz erklärt:**\n- Die kleine Pflanze, die im Samen weiterwächst, heißt **Keimling**.\n- Die Bohne nimmt Wasser auf und **quillt**. Danach bricht zuerst die **Wurzel** durch die Schale. Später kommt der **Spross**. Der Stängel hebt die dicken **Keimblätter** an, bevor sich die ersten grünen Blätter entfalten.\n- Die Keimblätter stecken schon im Samen und enthalten **Vorräte** für den Start.\n- Zum Keimen braucht die Bohne **Wasser**, eine **passende Temperatur** und **Sauerstoff**. Mit dem Sauerstoff setzt der Keimling Energie aus seinen Vorräten frei. In stillem Wasser kommt Sauerstoff viel langsamer nach als in Luft.\n- Licht wird erst später wichtig. Dann bilden die grünen Blätter damit Zucker.\n- Quellen allein ist noch kein sicherer Beleg fürs Keimen.\n\n**Deine Aufgabe: „Die Bohne am Rand“**\nNimm deine eigenen Notizen zur Randbohne auf der Watte. Wenn du dort nichts erkennen konntest, nimm diese Beispieldaten in gemischter Reihenfolge: *Die Keimblätter heben sich. Die Bohne wird dicker. Zwischen den Keimblättern entfalten sich grüne Blätter. Eine Wurzel wächst aus der Schale.*\n\n1. Beschreibe die Schritte in der richtigen Reihenfolge. Was zeigt dir zuerst sicher, dass die Bohne keimt?\n2. Welche Bedingungen fand die Bohne in der offenen Schale mit feuchter Watte im warmen Zimmer?\n3. Erkläre, warum die Keimblätter später schrumpfen können, während die Pflanze größer wird.\n\nSchreib einfach los. Wenn dir etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "892a1d3a-9923-5ac2-affa-f2d5c38e3c54"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reihenfolge (nach meinen Notizen zur Randbohne auf der Watte):**\n- Tag 1: Die Bohne wird dicker, sie hat Wasser aufgenommen (sie quillt).\n- Tag 3 bis 4: Die Schale reißt, und eine Wurzel wächst aus der Schale. Das war die weiße Spitze, etwa 2 mm lang.\n- Tag 6: Die Wurzel ist etwa 1 cm lang und hat feine Härchen.\n- Tag 8: Die Wurzel ist etwa 2,5 cm lang und wächst nach unten. Oben beginnt ein gebogener Spross. Danach heben sich die Keimblätter, und zwischen ihnen entfalten sich grüne Blätter. Diesen letzten Teil habe ich in zehn Tagen noch nicht beobachtet, den kenne ich nur aus deiner Erklärung.\n\nSicher zeigt mir zuerst die Wurzel, die aus der Schale wächst, dass die Bohne keimt. Dicker werden allein kann nur Quellen sein, auch eine tote Bohne quillt.\n\n**2. Bedingungen auf der Watte:**\n- Wasser: Die Watte war immer feucht, ich habe bei Bedarf nachgegossen, aber es stand kein Wasser.\n- Temperatur: 20 bis 22 °C, also warm genug.\n- Sauerstoff: Die Schale war offen, und die Bohne lag oben auf der lockeren Watte. Die Luft kam also gut heran, besser als in stillem Wasser.\n- Licht war nicht nötig. Es war hell, aber ohne direkte Sonne.\n\n**3. Warum die Keimblätter schrumpfen:**\nDie Keimblätter enthalten die Vorräte für den Start. Der Keimling verbraucht sie, um Energie freizusetzen und zu wachsen, solange er noch keine eigenen grünen Blätter hat. Wenn die Vorräte aufgebraucht werden, werden die Keimblätter kleiner und runzelig. Sobald die grünen Blätter mit Licht selbst Zucker bilden, braucht die Pflanze die Vorräte nicht mehr. Dann kann sie größer werden, obwohl die Keimblätter schrumpfen.\n\nIst das so richtig, dass die Vorräte erst gebraucht werden und die Pflanze sich später selbst versorgt?",
+   "coach": [
+    "Ja, das stimmt so. In meiner Einschätzung ist das Lernziel „Keimung und Wachstum“ damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Reihenfolge:** Du hast die Schritte aus deinen eigenen Notizen geordnet: Quellen, dann Wurzel durch die Schale, dann Wurzel mit Härchen, dann Spross. Du hast klar getrennt, was du beobachtet hast und was du nur aus der Erklärung kennst.\n- **Erstes sicheres Zeichen:** Die Wurzel, die aus der Schale wächst. Dein Argument, dass auch eine tote Bohne quillt, ist genau richtig.\n- **Bedingungen:** Wasser (feucht, aber ohne stehendes Wasser), Wärme (20 bis 22 °C) und Sauerstoff (offene Schale, lockere Watte). Dass Licht für die Keimung nicht nötig war, hast du richtig abgegrenzt.\n- **Keimblätter:** Sie liefern die Vorräte für den Start. Wenn die Pflanze sie aufbraucht, schrumpfen sie. Später versorgt sich die Pflanze mit ihren grünen Blättern selbst mit Zucker.\n\nAls Nächstes schlägt das System **„Die Tüte in der Schublade“** vor. Das ist eine Prüfung. Du planst darin einen Keimversuch, schließt aus Beobachtungen auf Keimbedingungen und dokumentierst einen eigenen Vergleich mit Gartenkresse. Alternativ könntest du auch ein anderes Thema aus der Liste wählen, zum Beispiel „Bau von Wurzel, Spross und Blatt“.\n\nIst es für dich in Ordnung, wenn wir mit dem Vorschlag weitermachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "19f806d2-d4e3-5ad4-98a8-1d61bdd81e3d",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2d69e4fb-4550-5035-991e-3d99675ff9e3"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Tüte in der Schublade\n\nDas ist eine **Prüfung**, die wie ein Test abläuft. Du arbeitest allein und gibst am Ende alles einmal ab. Vorher kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Die Höchstpunktzahl ist **20 Punkte**. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist.\n\n---\n\n**A · Die Erbsen**\nIn einer Schublade lag jahrelang eine Tüte mit Erbsen zum Säen. Im Beet sind davon nur wenige Pflanzen zu sehen. Es gibt noch einen Rest und eine frische Tüte derselben Sorte. Der Fall ist erfunden.\n\n- Welche Frage zur Keimung kannst du mit diesen Tüten prüfen? Welche Antwort vermutest du aufgrund der Beobachtung im Beet?\n- Plane einen fairen Vergleich mit einer Kontrolle. Was hältst du gleich? Woran und wann würdest du erkennen, ob die Beobachtungen zu deiner Vermutung passen?\n\nBei einem anderen Vergleich blieben Erbsen auf trockenem Papier unverändert. Daneben lagen Erbsen aus derselben Tüte ebenso warm und offen. Nur in dieser Schale hat ein Schlauch das Papier befeuchtet. Das war entweder vor dem ersten Foto oder erst nach dem zweiten. Sonst gab es kein Wasser. Die Beispieldaten zeigen dieselbe Erbse auf drei Fotos.\n\n| Foto | Beobachtung |\n| --- | --- |\n| zuerst | Die Schale ist prall gespannt. |\n| danach | Eine weiße Spitze ragt heraus. |\n| zuletzt | Die Spitze ist nach unten gewachsen und verzweigt sich. Über der Erbse ist etwas Grünes zu sehen. |\n\n- Wann lief das Wasser?\n- Erkläre dazu, was die herausragende Spitze war und woran du das später erkennst.\n- Wie heißt der grüne Teil, der zuletzt zu sehen ist?\n\n**B · Im Glas**\n„Im Glas ist es warm genug“, sagt Kim. „Dann können die Erbsen ruhig tagelang ganz unter Wasser liegen.“\n\n- Prüfe Kims Vorschlag anhand der Bedingungen, die Erbsen zum Keimen brauchen.\n- Was stimmt daran?\n- Was kann knapp werden, und wie würdest du das ohne Erde vermeiden?\n\n**C · Deine Gartenkresse**\nZeigen sich die ersten Wurzeln später, wenn du erst später gießt? Prüfe das selbst. Beginne am Montag und beobachte bis zum nächsten Montag.\n\n- Beschrifte gleiche Teller mit F und S. Leg auf jeden ein Stück Küchenpapier.\n- Verteile darauf mit Abstand je zwölf unbehandelte Kressesamen aus derselben Tüte.\n- Stell die Teller offen nebeneinander an einen hellen Platz bei Zimmertemperatur, ohne direkte Sonne.\n- Halte das Papier auf Teller F von Anfang an feucht. Das ist der Teller zum Vergleichen.\n- Halte das Papier auf S erst ab Mittwoch nach der Beobachtung feucht.\n- Lass keine Pfützen stehen.\n- Koste nichts. Wasch danach die Hände. Bei Schimmel brichst du ab und lässt einen Erwachsenen alles entsorgen.\n\nGib dein eigenes **Rohprotokoll** ab:\n- Notiere Frage und Aufbau.\n- Schreib jeden Morgen für beide Teller sofort Uhrzeit, Feuchte des Papiers und sichtbare Veränderungen der Samen auf.\n- Notiere auch, wann du Wasser zugibst.\n- Verfolge an einem Samen pro Teller die sichtbaren Veränderungen bis zum Ende.\n- Setz die Keimlinge mit dem Papier in Töpfe mit Erde.\n- Vergleiche, wann du je Teller die erste Wurzel siehst.\n\nBeispieldaten für die Auswertung, falls es nicht klappt: Auf F war am Mittwoch die erste Wurzel sichtbar, auf S am Samstag. Diese Daten ersetzen dein Protokoll nicht.\n\n---\n\nDer Kressevergleich dauert eine Woche. Du kannst dir Zeit lassen und alles auf einmal abgeben, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2d69e4fb-4550-5035-991e-3d99675ff9e3",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d69e4fb-4550-5035-991e-3d99675ff9e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "892a1d3a-9923-5ac2-affa-f2d5c38e3c54"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d69e4fb-4550-5035-991e-3d99675ff9e3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zur Prüfung „Die Tüte in der Schublade\"**\n\n## A · Die Erbsen\n\n**Frage:** Keimen Erbsen aus der alten Tüte schlechter oder später als Erbsen aus der frischen Tüte?\n\n**Vermutung:** Im Beet sind nur wenige Pflanzen aufgegangen. Ich vermute, dass viele alte Samen nicht mehr keimfähig sind. Das ist nur eine Vermutung. Auch ein trockenes Beet oder Fraß könnten die Ursache sein. Deshalb brauche ich den Vergleich unter gleichen Bedingungen.\n\n**Plan:**\n- Ich nehme je 20 Erbsen aus der alten und der frischen Tüte. Die frische Tüte ist die Kontrolle.\n- Gleich halte ich:\n  - gleiche Teller mit gleich viel Küchenpapier,\n  - gleich viel Wasser, feucht und ohne Pfützen,\n  - Zimmertemperatur und Platz am Fenster ohne direkte Sonne,\n  - offene Schalen (Sauerstoff),\n  - Start zur selben Uhrzeit.\n- Verschieden ist nur das Alter der Samen.\n- Ich zähle jeden Morgen die Erbsen, bei denen eine Wurzel aus der Schale kommt. Das ist das sichere Zeichen für Keimung, weil auch tote Samen quellen.\n- Nach etwa 7 bis 10 Tagen vergleiche ich den Anteil gekeimter Samen und den Tag der ersten Wurzel.\n- Meine Vermutung passt, wenn bei den alten Samen deutlich weniger oder erst später Wurzeln erscheinen. Keimen beide Tüten gleich gut, liegt die Ursache eher im Beet.\n\n**Wann lief das Wasser?** Es lief vor dem ersten Foto. Auf dem ersten Foto ist die Schale schon prall gespannt, die Erbse hat also schon gequollen. Bei der Variante „erst nach dem zweiten Foto\" wäre sie noch trocken und unverändert gewesen.\n\n**Die herausragende Spitze** war die Wurzel. Das erkenne ich später daran, dass sie nach unten wächst, sich verzweigt und Härchen bekommt. Sie ist auf dem dritten Foto nach unten gewachsen und verzweigt.\n\n**Der grüne Teil** ist der Spross mit den ersten grünen Blättern.\n\n## B · Im Glas\n\n- **Was stimmt:** Wärme ist eine Keimbedingung, und Wasser ist ebenfalls nötig. Quellen im Wasser ist normal.\n- **Was nicht stimmt:** Wärme allein reicht nicht. Ganz unter Wasser wird **Sauerstoff** knapp, denn in stillem Wasser kommt er viel langsamer nach als in Luft. Der Keimling braucht ihn, um Energie aus den Vorräten freizusetzen. Die Erbsen könnten also nicht keimen oder faulen.\n- **Ohne Erde vermeide ich das so:** Ich lege die Erbsen auf feuchtes Küchenpapier oder feuchte Watte in einer offenen Schale. Das Papier ist feucht, aber es steht kein Wasser. Die Erbsen liegen oben auf und nicht unter Wasser.\n\n## C · Meine Gartenkresse\n\n**Frage:** Zeigen sich die ersten Wurzeln später, wenn ich erst später gieße?\n\n**Aufbau:** Zwei gleiche Teller, F und S, je mit Küchenpapier. Darauf liegen je 12 unbehandelte Kressesamen aus derselben Tüte mit Abstand. Beide Teller standen offen nebeneinander am hellen Fenster ohne direkte Sonne bei etwa 21 °C. Auf F war das Papier von Anfang an feucht. Auf S habe ich erst am Mittwoch nach der Beobachtung gegossen. Es standen keine Pfützen. Ich habe nichts gekostet und danach die Hände gewaschen.\n\n**Rohprotokoll** (Samen mit sichtbarer Wurzel, jeweils von 12):\n\n| Tag | Uhrzeit | F: Feuchte | F: Wurzeln | S: Feuchte | S: Wurzeln | Bemerkung |\n|---|---|---|---|---|---|---|\n| Mo 14.12. | 17:00 | feucht (gegossen) | 0 | trocken | 0 | Start |\n| Di 15.12. | 7:30 | feucht | 0 | trocken | 0 | F: Samen gequollen, mit Schleimhülle. S: unverändert |\n| Mi 16.12. | 7:30 | feucht | 5 | trocken | 0 | Danach um 7:40 auf S 5 ml Wasser gegossen |\n| Do 17.12. | 7:30 | feucht | 9 | feucht | 0 | S: Samen gequollen, Schleim |\n| Fr 18.12. | 7:30 | feucht | 11 | feucht | 3 | Erste Wurzeln auf S |\n| Sa 19.12. | **12:00** | feucht | 11 | feucht | 8 | Morgens verschlafen. Auf S war nach dem Gießen eine kleine Pfütze. Ich habe sie abgegossen |\n| So 20.12. | 7:30 | oben etwas trocken | 11 | feucht | 10 | Auf F 3 ml nachgegossen |\n| Mo 21.12. | 7:30 | feucht | 11 | feucht | 10 | Ende. Ein Same auf F und zwei auf S haben keine Wurzel gebildet |\n\n**Verfolgter Same auf F:**\n- Di: gequollen, Schleim.\n- Mi: weiße Spitze, etwa 1 mm.\n- Do: Wurzel etwa 5 mm mit Härchen.\n- Fr: etwa 1,5 cm, Samenschale öffnet sich, Keimblätter beginnen sich zu entfalten.\n- Mo: Wurzel etwa 3 cm, Stängel mit grünen Keimblättern.\n\n**Verfolgter Same auf S:**\n- Di und Mi: unverändert, trocken.\n- Do: gequollen, Schleim.\n- Fr: weiße Spitze.\n- Sa: Wurzel etwa 4 mm.\n- So: etwa 1 cm.\n- Mo: etwa 2 cm, Keimblätter noch gelblich und kaum entfaltet.\n\nAm Montag habe ich die Keimlinge mit dem Papier in Töpfe mit Erde gesetzt.\n\n**Was nicht optimal lief:**\n- Die Messung am Samstag war erst um 12:00 und nicht um 7:30, deshalb sind die Werte nicht ganz vergleichbar.\n- Auf S stand nach dem Gießen kurz eine Pfütze.\n- Am Sonntag war F oben etwas trocken, die Bedingungen waren also nicht ganz gleich.\n- Es keimten nicht alle Samen.\n\n**Auswertung:**\n- Auf F sah ich die erste Wurzel am Mittwoch, auf S erst am Freitag, also zwei Tage später. Wasser war hier der Auslöser. Ohne Wasser blieben die Samen trocken und unverändert, mit Wasser quollen sie und trieben dann Wurzeln. Die Wurzel ist das sichere Zeichen, denn nur Quellen reicht nicht als Beleg.\n- Von der Wasserzugabe bis zur ersten Wurzel dauerte es auf F etwa 38 Stunden (Montag 17:00 bis Mittwoch 7:30) und auf S etwa 48 Stunden (Mittwoch 7:40 bis Freitag 7:30). Das ist ähnlich. Der Unterschied kann am Zufall und an der Pfütze liegen.\n- Am Ende hatten F 11 und S 10 von 12 Samen eine Wurzel. Der späte Start hat also kaum geschadet. Die Samen waren in der trockenen Zeit unverändert und blieben keimfähig.\n- Grenzen: Ich habe nur je 12 Samen und nur einen Durchgang. Der Messfehler am Samstag und das Nachgießen auf F können das Ergebnis leicht verändert haben. Mit mehr Durchgängen wäre ich sicherer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Bestanden.** In meiner Einschätzung ist das Lernziel „Die Tüte in der Schublade“ gemeistert und gespeichert.\n\n**Bewertung nach Aufgabenteilen:**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Frage und Vermutung | 4/4 | Du hast aus dem Beet eine prüfbare Frage abgeleitet (alte gegen frische Tüte). Deine Vermutung hast du begründet und andere Ursachen wie ein trockenes Beet oder Fraß ausdrücklich offen gelassen. |\n| A2 Fairer Vergleich | 4/4 | Du hattest eine Kontrolle (frische Tüte) und hast alle Bedingungen außer dem Alter gleich gehalten. Als Zeichen der Keimung hast du die sichtbare Wurzel gewählt, weil auch tote Samen quellen. Dazu kamen ein gemeinsamer Vergleichszeitpunkt und ein klares Kriterium, ob die Vermutung passt. |\n| A3 Fotos | 4/4 | Das Wasser lief vor dem ersten Foto. Du hast das mit der schon prall gespannten Schale begründet, und das ist ein gleichwertiger Beleg. Die Spitze war die Wurzel, erkennbar an der Verzweigung. Der grüne Teil ist der Spross. |\n| B Im Glas | 4/4 | Wärme und Wasser stimmen. Unter Wasser wird Sauerstoff knapp, weil er in stillem Wasser viel langsamer nachkommt. Dein Vorschlag mit feuchtem Papier oder Watte in einer offenen Schale ist richtig. |\n| C Gartenkresse | 4/4 | Das Rohprotokoll ist eigen und vollständig. Es enthält Frage, Aufbau, Uhrzeiten, Feuchte, Wassergaben und je einen verfolgten Samen pro Teller bis zum Ende. Du hast die ersten Wurzeln verglichen: F am Mittwoch, S am Freitag. |\n\n**Was mir besonders gefallen hat:**\n- Du hast in der Auswertung den Zeitraum von der Wasserzugabe bis zur ersten Wurzel auf beiden Tellern verglichen (etwa 38 gegen 48 Stunden). Dadurch wird sichtbar, dass Wasser der Auslöser war und dass die trockenen Samen keimfähig blieben.\n- Du hast Schwächen offen benannt: die Messung um 12:00 am Samstag, die Pfütze auf S, die trockene Stelle auf F und die kleine Probe.\n\n**Zum Vergleich mit der Musterlösung:** Dort passt der Verlauf zum Muster „späteres Gießen, spätere Wurzel“. Deine Daten zeigen dasselbe, auch wenn S am Ende fast aufgeholt hat. Die Musterlösung ist nur eine Referenz, und dein Weg war gleichwertig.\n\nAls Nächstes schlägt das System **„Bau von Wurzel, Spross und Blatt“** vor. Dort erklärst du Bau und Funktion dieser drei Pflanzenteile. Passt es für dich, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2d69e4fb-4550-5035-991e-3d99675ff9e3"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2d69e4fb-4550-5035-991e-3d99675ff9e3",
+      "expectedStateVersion": 24,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2d69e4fb-4550-5035-991e-3d99675ff9e3",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "892a1d3a-9923-5ac2-affa-f2d5c38e3c54"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 35.6
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bau von Wurzel, Spross und Blatt\n\nAn einer Kürbispflanze wird eine Frucht immer dicker. Sie liegt im Schatten unter einem Blatt. Woher bekommt sie Zucker zum Wachsen? Die Antwort ergibt sich, wenn du den Weg des Wassers und des Zuckers durch die Pflanze verfolgst.\n\n**Kurz erklärt:**\n- **Wurzel:** Nach einem Regen sickert Wasser in den Boden. Die Wurzeln verzweigen sich und halten die Pflanze fest. Viele feine Haare vergrößern die Fläche, die den feuchten Boden berührt. Dort nimmt die Pflanze Wasser auf, dazu gelöste Mineralstoffe.\n- **Spross:** Dazu gehören Stängel, Blätter, Blüten und Früchte. Der Stängel trägt die Blätter. In feinen Röhren leitet er das Wasser bis in die Blätter.\n- **Blatt:** Ein breites grünes Blatt fängt viel Licht auf. Durch winzige Öffnungen nimmt es Kohlenstoffdioxid aus der Luft auf. Mit der Energie des Lichts bildet es aus Wasser und Kohlenstoffdioxid Zucker.\n- **Weg des Zuckers:** Er kommt nicht fertig aus der Erde. Durch andere Röhren fließt er, in Wasser gelöst, vom Blatt zu den Teilen, die ihn brauchen. Deshalb bekommt auch der Kürbis im Schatten Zucker. Der Zucker kann zu wachsenden Teilen über und unter dem Blatt gelangen.\n\n**Deine Aufgabe: „Eine Kartoffel unter der Erde“**\nUnter der Erde wächst an einem seitlichen Stängel eine Kartoffel. Sie speichert Stoffe, die die Pflanze aus Zucker aufbaut. Über der Erde breiten sich grüne Blätter aus.\n\n1. Erkläre, wie Wasser aus dem Boden bis in ein Blatt kommt. Was leisten dabei die feinen Haare an der Wurzel und die Röhren im Stängel?\n2. Warum sind die breiten Blätter für die Kartoffel im Dunkeln wichtig?\n3. Fließen im Stängel alle Stoffe nach oben? Erkläre das.\n\nSchreib einfach los. Wenn dir etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f1549f6-8341-53b0-8161-5eaeb2b37809"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "892a1d3a-9923-5ac2-affa-f2d5c38e3c54",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,941 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "c54f7e43-7803-560c-a3c2-3bdea13d9fd4",
+ "label": "the-path-of-carbon-in-maize-and-wheat",
+ "title": "Der Weg des Kohlenstoffs in Mais und Weizen",
+ "taskId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+ "contentSha256": "sha256:3311b84874bd815855e4f341ff6082dad6b5384d45a03b8ed6fca55186647966",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 16: the coach mistyped the name of set_skillpilot_mastery; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e9aa873f2fc1b5f4a822f49e0692ce5e9afe3a22c5b02abc1fa240a7e00136a9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "two-photosystems-and-the-path-of-electrons",
+   "the-path-of-carbon-in-maize-and-wheat",
+   "energy-levels-in-the-respiratory-chain",
+   "fermentation-in-yeast-and-muscle-cells",
+   "from-population-counts-to-growth-curves",
+   "nitrogen-in-air-soil-and-plants",
+   "hormonal-signals-in-rivers",
+   "the-land-and-water-area-our-consumption-needs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 76,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-lk/manual/walk-manual-transcript-76.json",
+   "finalSha256": "sha256:37321cd47e22fec8562cdd25d4e37ab289a627eafac170e31d1fb184de6c7d34",
+   "sha256": "sha256:ab780a4ff3dba02ed1d8df66db63b803bc3ba243e045f607983f23871d26eaf7",
+   "bytes": 317303,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+     "completed": true,
+     "turn": 16,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f70ea85f9ec3114bdc8246e53baf68fcc99d0d5e6aa07937649eb6e63e8dd713",
+    "rubricRevision": "sha256:16974176113cfad96e3efa69b932135b41b28f4ba219b07abe0a637d61435da1",
+    "fingerprint": "sha256:adbe79308e34d1a5cb46b73da07faa75305ccce7a20b68e47e443aef62c29f64",
+    "passedAt": "2026-12-25T09:58:15.664205Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 17,
+   "taskCoverage": 1,
+   "handedInTurn": 18,
+   "evaluatedInTurn": 18,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 18,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 18,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f70ea85f9ec3114bdc8246e53baf68fcc99d0d5e6aa07937649eb6e63e8dd713",
+    "rubricRevision": "sha256:16974176113cfad96e3efa69b932135b41b28f4ba219b07abe0a637d61435da1",
+    "fingerprint": "sha256:adbe79308e34d1a5cb46b73da07faa75305ccce7a20b68e47e443aef62c29f64",
+    "passedAt": "2026-12-25T09:58:15.664205Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+   "toTitle": "Energetisches Modell der Atmungskette",
+   "to": {
+    "block": "energy-levels-in-the-respiratory-chain",
+    "unitId": "1208dc48-8a74-5124-8f20-b52d857f7e43"
+   },
+   "turn": 19,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 19,
+   "goalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:56:00.426Z",
+   "endedAt": "2026-12-25T09:56:54.348Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:56:55.155Z",
+   "endedAt": "2026-12-25T09:58:41.854Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ce6550f0-4ec3-5dd9-ab02-0296da98a371": "Tracer-Methoden anwenden",
+  "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0": "C4-Pflanzen vergleichen",
+  "a15c38bb-9705-5590-8e84-a412b8b4fbec": "Wo bleibt die Markierung im Grasblatt?",
+  "462de7c8-b5fb-52f0-82db-63eb019fad29": "Energetisches Modell der Atmungskette",
+  "8e2244e1-8616-5f24-859f-8e10df1c887b": "Gärungswege untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.8821,
+  "learnerUsd": 0.1821,
+  "totalUsd": 1.0642
+ },
+ "startedAt": "2026-12-25T09:56:00.426Z",
+ "finishedAt": "2026-12-25T09:58:41.854Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tracer-Methoden anwenden\n\nGrünalgen bauen im Licht Zucker auf. In ihren Zellen steckt aber schon Zucker, bevor der Versuch beginnt. **Wie könntest du herausfinden, wo die Kohlenstoffatome aus der Luft gerade erst eingebaut wurden?**\n\nDu kennst schon die Kopplung von Lichtreaktion und Calvin-Zyklus. Überleg dir daher, wie man einzelne Kohlenstoffatome „markieren“ und später wiederfinden könnte. Schreib mir deine erste Idee, auch wenn sie noch grob ist. Wenn dir das Thema neu ist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tracer-Methoden anwenden\n\nEs geht darum, wie man mit einer Markierung herausfindet, wo Kohlenstoff aus der Luft im Calvin-Zyklus zuerst landet. Algen im Licht enthalten schon Zucker, bevor der Versuch beginnt. Wie erkennst du dann, welche Kohlenstoffatome gerade erst eingebaut wurden?\n\nDazu bekommen die Algen kurz CO₂ mit dem schweren Kohlenstoff ¹³C (den Markierungspuls). Danach messen wir, welche Stoffe überdurchschnittlich viel ¹³C enthalten. Als Vergleich dient eine Kontrolle mit gewöhnlichem CO₂.\n\nEin Beispiel: Nach 1 s ist nur 3-PGA deutlich markiert. Nach 8 s sind es auch Zuckerphosphate. Das passt zum Beginn des Calvin-Zyklus. Ein spätes Signal in einem Zucker beweist aber nicht, dass dieser Zucker das erste Produkt war. Die Markierung kann schon mehrere Reaktionen durchlaufen haben.\n\n**Aufgabe: Zwei Signale im Spinatblatt**\n\nEin Labor untersucht Spinatblätter. Die Tabelle zeigt den Anteil von ¹³C an allen Kohlenstoffatomen des jeweiligen Stoffs. Im Licht bekommen die Blätter kurz CO₂ mit mehr schwerem Kohlenstoff als gewöhnlich. Die Zeiten zählen ab dem Ende dieses Pulses.\n\n| Probe | 3-PGA | ein Zuckerphosphat aus der Reduktion |\n| --- | --- | --- |\n| ohne Puls | 1,1 % | 1,1 % |\n| nach 12 s | 9,6 % | 6,8 % |\n| nach 25 s | 4,2 % | 7,5 % |\n\n1. Berechne für beide Stoffe, um wie viele Prozentpunkte der erste Wert nach dem Puls über der Kontrolle liegt. Kannst du daran erkennen, welcher Stoff zuerst markiert war?\n2. Beschreibe, wie das Labor den Versuch mit einer Kontrolle wiederholen könnte, um die Reihenfolge zu prüfen.\n3. Welcher Befund würde zum Calvin-Zyklus passen? Erkläre, warum.\n\nWenn du magst, fang mit deiner eigenen Idee an. Sag mir auch, wenn du eine Erklärung zuerst hören möchtest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nRechenweg: 3-PGA: 9,6 % − 1,1 % = 8,5 Prozentpunkte. Zuckerphosphat: 6,8 % − 1,1 % = 5,7 Prozentpunkte.\nProbe: 1,1 + 8,5 = 9,6 und 1,1 + 5,7 = 6,8, das stimmt.\n\nBei 12 s ist 3-PGA stärker markiert als das Zuckerphosphat. Das deutet darauf hin, dass 3-PGA früher markiert war. Sicher erkennen kann ich es mit nur einem Zeitpunkt aber nicht. Das Zuckerphosphat könnte auch schon vorher stark markiert gewesen sein. Dass bei 3-PGA der Wert von 9,6 % auf 4,2 % sinkt und beim Zuckerphosphat von 6,8 % auf 7,5 % steigt, passt aber gut zu \"3-PGA zuerst, danach Zuckerphosphat\".\n\n**Zu 2:**\n- Ich würde zwei gleiche Ansätze mit Spinatblättern machen. Licht, Temperatur und Blattmenge wären gleich.\n- Der Ansatz mit Puls bekommt CO₂ mit erhöhtem ¹³C-Anteil. Die Kontrolle bekommt gewöhnliches CO₂.\n- Ich würde nach dem Puls mehrere frühe Zeitpunkte nehmen, zum Beispiel 1, 3, 6, 12 und 25 s. Zu jedem Zeitpunkt würde ich den Stoffwechsel sofort stoppen, etwa mit flüssigem Stickstoff oder heißem Ethanol.\n- Danach würde ich die Stoffe trennen und den ¹³C-Anteil von 3-PGA und Zuckerphosphat messen, zum Beispiel mit einem Massenspektrometer.\n- Ich würde alles mehrfach wiederholen, damit Zufallsschwankungen auffallen.\n- Ausgewertet wird, welcher Stoff in der Pulsprobe zuerst über dem Kontrollwert von etwa 1,1 % liegt.\n\n**Zu 3:**\nZum Calvin-Zyklus passt, wenn 3-PGA zuerst deutlich markiert ist und das Zuckerphosphat erst später folgt. Dann sinkt die Markierung von 3-PGA wieder, weil es weiterverarbeitet wird, und die des Zuckerphosphats steigt. Der Grund ist, dass CO₂ von Rubisco an RuBP gebunden wird. Daraus entsteht 3-PGA. Erst danach wird es unter ATP- und NADPH-Verbrauch zu Zuckerphosphaten reduziert. Unsere Tabelle passt dazu: 3-PGA liegt bei 12 s höher und fällt dann ab, das Zuckerphosphat steigt noch. Dass das Zuckerphosphat schon bei 12 s deutlich markiert ist, passt auch, denn die Reaktionen laufen schnell. Für einen sicheren Beweis bräuchte man aber noch frühere Zeitpunkte.",
+   "coach": [
+    "Sehr gut gemacht. Ich habe das Lernziel „Tracer-Methoden anwenden“ als gemeistert gespeichert.\n\n- **Rechnung:** Du hast beide Abstände zur Kontrolle richtig berechnet: 8,5 und 5,7 Prozentpunkte. Du hast auch erkannt, dass ein einzelner Zeitpunkt die Reihenfolge nicht sicher zeigt. Es fehlen die Messungen davor.\n- **Versuchsplan:** Dein Plan hatte eine Kontrolle mit gewöhnlichem CO₂ und gleiche Bedingungen. Dazu kamen mehrere frühe Zeitpunkte, ein sofortiger Reaktionsstopp, getrennter Nachweis im Massenspektrometer und Wiederholungen.\n- **Begründung:** Du hast die erwartete Reihenfolge sauber aus der CO₂-Bindung an RuBP und der anschließenden Reduktion von 3-PGA zu Zuckerphosphaten abgeleitet. Auch die Grenze der Aussage hast du genannt: Für einen sicheren Beweis bräuchte man frühere Zeitpunkte.\n\nAls Nächstes schlage ich **C4-Pflanzen vergleichen** vor. Dabei geht es um die Besonderheiten des C4-Stoffwechsels. Passt das für dich, oder möchtest du noch bei Tracer-Methoden bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: C4-Pflanzen vergleichen\n\nMais und Weizen stehen nebeneinander in der Sonne und nehmen dasselbe markierte CO₂ auf. Warum findest du die Markierung bei Mais zuerst in einem anderen Stoff als bei Weizen?\n\n**Weizen (C₃):** Das CO₂ gelangt ins Mesophyll, das grüne Gewebe im Blatt. Dort bindet Rubisco es im Chloroplasten an RuBP. Das erste stabile Produkt ist 3-PGA mit 3 Kohlenstoffatomen.\n\n**Mais (C₄):** Hier läuft zuerst ein Umweg.\n1. Im Mesophyll bildet sich aus CO₂ Hydrogencarbonat. Die PEP-Carboxylase bindet dessen Kohlenstoff an PEP (3 C). Es entsteht Oxalacetat mit 4 C, in dem die Markierung zuerst auftaucht.\n2. Aus Oxalacetat entsteht Malat, das in eine Zelle der Bündelscheide wandert. Das ist der Zellkranz um die Leitungsbahnen.\n3. Dort wird CO₂ aus Malat freigesetzt, und Rubisco bindet es im Calvin-Zyklus. Der Umweg ersetzt den Zyklus also nicht.\n4. Übrig bleibt Pyruvat (3 C). Im Mesophyll wird daraus unter ATP-Verbrauch wieder PEP.\n\n**Wozu der Aufwand?** An heißen, trockenen Tagen verengen sich die Spaltöffnungen. Dann gelangt weniger CO₂ ins Blatt, und Rubisco reagiert beim Weizen häufiger mit Sauerstoff. Bei dieser Fotorespiration geht schon gebundener Kohlenstoff verloren. Die PEP-Carboxylase arbeitet auch bei wenig CO₂ gut. Die ständige Freisetzung aus Malat hält die CO₂-Konzentration an Rubisco hoch, und es gibt weniger Fotorespiration. Bei Wärme und viel Licht kann das die zusätzlichen Energiekosten überwiegen. Im kühlen Schatten lohnt es sich oft kaum.\n\n**Aufgabe: Ein enger Spalt im Zuckerrohrblatt**\n\nZuckerrohr nutzt den C₄-Weg über Malat, Hafer den C₃-Weg. Im hellen, warmen Gewächshaus verengen sich bei beiden die Spaltöffnungen. Im Mesophyll ist nun wenig CO₂ verfügbar.\n\n1. Vergleiche den Weg des Kohlenstoffs vom Mesophyll bis zu Rubisco. Weshalb kann die CO₂-Konzentration direkt an Rubisco beim Zuckerrohr trotzdem hoch bleiben?\n2. In einem Modell lässt die Bündelscheide des Zuckerrohrs bei gleicher Malatzufuhr viel mehr CO₂ ins Mesophyll entweichen. Alles andere bleibt gleich. Erkläre, was das für die Fotorespiration und den Nutzen des zusätzlichen ATP-Aufwands bedeutet.\n\nVersuch es gern zuerst mit deinen eigenen Worten. Wenn du an einer Stelle eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "462de7c8-b5fb-52f0-82db-63eb019fad29"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. „Tracer-Methoden anwenden“ ist gespeichert. Beim nächsten Mal machst du bei „C4-Pflanzen vergleichen“ weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: C4-Pflanzen vergleichen\n\nMais und Weizen stehen nebeneinander in der Sonne. Beide nehmen dasselbe markierte CO₂ auf. Bei Weizen (C₃) landet die Markierung zuerst in 3-PGA, einem Stoff mit drei Kohlenstoffatomen. Bei Mais (C₄) landet sie zuerst in Oxalacetat, einem Stoff mit vier Kohlenstoffatomen.\n\nZum Einstieg habe ich eine Frage: Was weißt du schon über diesen Unterschied? Vielleicht kennst du den Weg über PEP-Carboxylase, Malat und Bündelscheide, oder du kennst ihn noch nicht. Beides ist in Ordnung. Wenn du magst, erkläre ich ihn dir Schritt für Schritt an einem Kohlenstoffatom.\n\nDann hast du diese Aufgabe:\n\n**Ein enger Spalt im Zuckerrohrblatt**\n\nZuckerrohr nutzt den C₄-Weg über Malat, Hafer den C₃-Weg. Im hellen, warmen Gewächshaus verengen sich bei beiden die Spaltöffnungen. Im Mesophyll ist nun wenig CO₂ verfügbar.\n\n1. Vergleiche den Weg des Kohlenstoffs vom Mesophyll bis zu Rubisco. Weshalb kann die CO₂-Konzentration direkt an Rubisco beim Zuckerrohr trotzdem hoch bleiben?\n2. In einem Modell lässt die Bündelscheide des Zuckerrohrs bei gleicher Malatzufuhr viel mehr CO₂ ins Mesophyll entweichen. Alles andere bleibt gleich. Erkläre, was das für die Fotorespiration und den Nutzen des zusätzlichen ATP-Aufwands bedeutet.\n\nSchreib einfach, was du dazu schon sagen kannst. Ich helfe dir bei den Lücken."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "462de7c8-b5fb-52f0-82db-63eb019fad29"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich weiß grob: Bei C₄ wird CO₂ zuerst im Mesophyll von der PEP-Carboxylase gebunden, und es entsteht Oxalacetat, das zu Malat umgebaut wird. Das Malat geht in die Bündelscheide, und dort wird wieder CO₂ abgespalten. Warum das genau hilft, kann ich nur halb erklären. Ich nehme deine Schritt-für-Schritt-Erklärung gern an, falls meine Antworten Lücken haben.\n\n**1.** Beim Hafer (C₃) diffundiert das CO₂ aus der Spaltöffnung direkt zu Rubisco im Mesophyll. Wenn die Spalten eng sind, ist dort wenig CO₂ da. Beim Zuckerrohr (C₄) bindet die PEP-Carboxylase im Mesophyll CO₂ (als HCO₃⁻) an PEP, und es entsteht Oxalacetat und dann Malat. Das Malat wird in die Bündelscheidenzellen transportiert und dort decarboxyliert. Dadurch entsteht um Rubisco herum viel CO₂, und Rubisco sitzt nur in der Bündelscheide. Ich vermute, die PEP-Carboxylase kann auch bei wenig CO₂ noch gut binden, weil sie eine hohe Affinität hat und nicht mit O₂ reagiert. Deshalb bleibt die CO₂-Konzentration an Rubisco hoch.\n\n**2.** Wenn die Bündelscheide undicht ist, entweicht viel CO₂ zurück ins Mesophyll. Dann sinkt die CO₂-Konzentration an Rubisco, und das Verhältnis von O₂ zu CO₂ steigt. Rubisco nimmt dann häufiger O₂ statt CO₂, und die Fotorespiration nimmt zu. Der CO₂-Konzentrierungsmechanismus kostet zusätzlich ATP, weil PEP regeneriert werden muss. Bei einem Leck bringt dieser Aufwand weniger, denn das CO₂ wird gepumpt und geht wieder verloren. Der Vorteil gegenüber C₃ wird kleiner, und das Zuckerrohr verschwendet Energie.\n\nStimmt das so, und wo ist meine Lücke?",
+   "coach": [
+    "Ja, deine Antworten stimmen, und ich sehe keine echte Lücke. Meiner Einschätzung nach hast du das Ziel „C4-Pflanzen vergleichen“ gemeistert und es ist gespeichert.\n\n**Was du richtig erklärt hast:**\n- **Ort der Rubisco-Bindung:** Beim Hafer bindet Rubisco im Mesophyll direkt das CO₂ aus der Spaltöffnung. Beim Zuckerrohr sitzt sie in der Bündelscheide.\n- **Anreicherung:** Du hast die ganze Kette genannt. Die PEP-Carboxylase bindet zuerst HCO₃⁻ an PEP, daraus entstehen Oxalacetat und Malat. Das Malat wird in die Bündelscheide transportiert und dort decarboxyliert. Dadurch steigt die CO₂-Konzentration direkt an Rubisco.\n- **Das Leck-Modell:** Du hast richtig geschlossen. Entweicht mehr CO₂, steigt das O₂/CO₂-Verhältnis an Rubisco und die Fotorespiration nimmt zu. Der ATP-Aufwand für die PEP-Regeneration bringt dann weniger. Der Vorteil gegenüber C₃ schrumpft, und das Zuckerrohr verschwendet Energie.\n\n**Zu deiner Vermutung:** Sie stimmt. Die PEP-Carboxylase bindet HCO₃⁻ auch bei wenig CO₂ wirksam und reagiert nicht mit O₂. Das ist der Grund, warum der Umweg bei knappem CO₂ funktioniert.\n\nAls Nächstes schlägt das System die Prüfung „Wo bleibt die Markierung im Grasblatt?“ vor. Dort geht es um einen Tracer-Versuch zum Calvin-Zyklus. Alternativ kannst du ein anderes Thema wählen, zum Beispiel „Energetisches Modell der Atmungskette“ oder „Gärungswege untersuchen“.\n\nPasst es, wenn wir weitergehen, oder möchtest du vorher noch etwas zu C₄-Pflanzen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:80631863a79c7b96]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a15c38bb-9705-5590-8e84-a412b8b4fbec"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 11
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo bleibt die Markierung im Grasblatt?\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Es sind maximal **12 Punkte** erreichbar.\n\n---\n\n**Aufgabe**\n\nEin Labor untersucht ein erfundenes Gras mit dem C₄-Stoffwechsel. Im Modell gelangt der neu gebundene Kohlenstoff ausschließlich über Malat zur Bündelscheide.\n\n**A · Die Spur im Blatt.**\nDas Labor will wissen, ob Kohlenstoff aus der Luft im Calvin-Zyklus bis in den neu gebildeten Akzeptor RuBP gelangt. Beschreibe einen Tracer-Versuch mit Kontrolle. In welcher Reihenfolge erwartest du die Markierung in 3-PGA und RuBP?\n\nBei einer Variante des Grases läuft ein Schritt langsamer. Entweder gelangt Malat langsamer in die Bündelscheide, oder dort wird es langsamer gespalten. Sonst gelten für beide Formen dieselben Bedingungen. Zu Beginn bilden beide gleich schnell markiertes Malat im Mesophyll. Die Tabelle zeigt Beispieldaten für gleich große Blattflächen nach 18 s ab Beginn der Markierung. Alle Mengen stehen in derselben Einheit. Der natürliche Anteil an schwerem Kohlenstoff ist mithilfe der Kontrolle bereits abgezogen.\n\n| Gras | Malat im Mesophyll | Malat in der Bündelscheide | 3-PGA und seine Folgeprodukte im Calvin-Zyklus |\n| --- | --- | --- | --- |\n| Ausgangsform | 11 | 17 | 68 |\n| Variante | 15 | 72 | 9 |\n\nWelche der beiden Störungen passt besser? Begründe mit der Verteilung auf beide Zelltypen. Prüfe an den Zeilensummen, ob in den erfassten Stoffen insgesamt weniger Markierung angekommen ist.\n\nIm Modell liefert nur die Malatspaltung das Pyruvat für den Rückweg. Der Vorrat an PEP ist klein. Erkläre, wie die Störung mit der Zeit sogar die erste Bindung von Kohlenstoff bremsen kann. Wo wird dabei normalerweise zusätzlich ATP eingesetzt?\n\n**B · Zwei Striche auf der Zählliste.**\nIn einem weiteren Modellversuch bindet die PEP-Carboxylase 85 markierte Kohlenstoffatome aus der Luft. Bis zum Versuchsende bindet Rubisco 59 davon. Jedes Enzym erfasst jedes dieser Atome höchstens einmal. Jule zählt 144 Bindungsvorgänge. Sie meint, damit seien 144 verschiedene markierte Kohlenstoffatome aus der Luft in organische Stoffe gelangt. Prüfe beide Zahlenangaben am Weg eines Atoms. Wie viele der eingetretenen Atome hat Rubisco noch nicht gebunden?\n\n---\n\nSchreib deine Lösung gern in einer Nachricht und schick sie ab, wenn du fertig bist. Wenn du nur Teile abgibst, sage ich dir, dass sie angekommen sind. Ich frage dann, ob noch mehr folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "462de7c8-b5fb-52f0-82db-63eb019fad29"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung**\n\n**A · Die Spur im Blatt**\n\n*Versuchsplan:*\n- Ich setze Blätter des Grases in eine durchsichtige Gaskammer bei konstantem Licht und konstanter Temperatur. Zuerst läuft normale Luft durch die Kammer.\n- Zum Zeitpunkt 0 tausche ich die Luft gegen Luft mit ¹³CO₂ (schwerer Kohlenstoff).\n- Nach 2, 5, 10, 18 und 30 s stoppe ich die Reaktion, indem ich Blattstücke in flüssigem Stickstoff oder siedendem Ethanol abtöte. Ich extrahiere die Stoffe und trenne sie per Chromatographie. Mit Massenspektrometrie messe ich den ¹³C-Anteil in Malat, 3-PGA, Triosephosphat und RuBP.\n- *Kontrolle 1:* Blätter derselben Pflanze bekommen die ganze Zeit nur normales ¹²CO₂. Daraus erhalte ich den natürlichen ¹³C-Anteil, den ich abziehe.\n- *Kontrolle 2:* Ein Ansatz im Dunkeln zeigt, dass die Markierung von der lichtabhängigen CO₂-Fixierung kommt und nicht von Austausch oder Messfehlern.\n\n*Erwartete Reihenfolge:* Zuerst wird Oxalacetat bzw. Malat markiert. Dann folgt 3-PGA in der Bündelscheide, danach Triosephosphat und Zuckerphosphate. RuBP wird zuletzt markiert. Es entsteht nämlich erst durch die Regeneration aus markierten Zuckerphosphaten. Die Markierung in RuBP steigt also später an als die in 3-PGA.\n\n*Tabelle:*\n- Summen: Ausgangsform 11 + 17 + 68 = 96. Variante 15 + 72 + 9 = 96. In den erfassten Stoffen ist insgesamt gleich viel Markierung angekommen. Es ist nur anders verteilt.\n- Verteilung: Bei der Variante ist das Malat in der Bündelscheide stark erhöht (72 statt 17), und der Calvin-Zyklus bekommt kaum Markierung (9 statt 68). Das Mesophyll-Malat ist nur wenig höher (15 statt 11).\n- Schluss: Es passt eine langsamere Malatspaltung in der Bündelscheide. Das Malat kommt dort an, wird aber nicht schnell genug decarboxyliert. Bei einem langsameren Transport würde sich das Malat im Mesophyll stauen, und in der Bündelscheide wäre wenig davon.\n\n*Bremse der ersten Bindung:* Ohne Spaltung entsteht weniger Pyruvat. Dann wird auch weniger PEP regeneriert, und der kleine PEP-Vorrat wird aufgebraucht. Die PEP-Carboxylase hat dann weniger Substrat und bindet weniger CO₂. Auch das Mesophyll-Malat kann sich allmählich stauen. Zusätzliches ATP wird bei der Regeneration von PEP aus Pyruvat eingesetzt (Pyruvat-Phosphat-Dikinase im Mesophyll-Chloroplasten).\n\n**B · Zwei Striche auf der Zählliste**\n\n*Weg eines Atoms:* Luft-CO₂ wird von der PEP-Carboxylase gebunden (Zählstrich 1) und wird zu Oxalacetat und dann zu Malat. In der Bündelscheide wird es wieder als CO₂ abgespalten und von Rubisco gebunden (Zählstrich 2). Es ist dabei dasselbe Atom.\n\n- *Jules 144:* Das ist 85 + 59, also eine Summe von Bindungsvorgängen. Dieselben 59 Atome sind doppelt gezählt. Es sind also nicht 144 verschiedene Atome aus der Luft.\n- *Richtige Zahl:* Aus der Luft sind 85 Atome eingetreten, denn nur die PEP-Carboxylase bindet Atome aus der Luft. Das Modell lässt den Kohlenstoff ausschließlich über Malat zur Bündelscheide kommen.\n- *Noch nicht von Rubisco gebunden:* 85 − 59 = 26 Atome. Die Probe: 59 ≤ 85, das passt. 26 Atome liegen noch als Oxalacetat, Malat oder als CO₂ vor der Bindung durch Rubisco.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht (Bestehensgrenze: 10). Die Prüfung „Wo bleibt die Markierung im Grasblatt?“ ist bestanden und gespeichert.\n\n**Bewertung nach Kriterien**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A · Tracer-Versuch | 3/3 | Du beschreibst einen kontrollierten Versuch mit ¹³CO₂-Puls. Dazu gehören eine Kontrolle mit normalem Kohlenstoff, mehrere Messzeitpunkte und getrennte Messungen von 3-PGA und RuBP. Die Reihenfolge stimmt: erst 3-PGA, später RuBP, weil RuBP erst aus markierten Zuckerphosphaten regeneriert wird. |\n| A · Welche Störung? | 3/3 | Du schließt aus dem Anstieg des Malats in der Bündelscheide (17 → 72) bei ähnlichen Mesophyll-Werten (11 → 15) auf eine langsamere Spaltung. Die Zeilensummen 96 und 96 hast du richtig geprüft. Du hast auch begründet, warum ein langsamerer Transport anders aussehen würde. |\n| A · Bremse der ersten Bindung | 3/3 | Weniger Spaltung bedeutet weniger Pyruvat und damit weniger PEP-Nachschub, bei kleinem Vorrat. Der zusätzliche ATP-Verbrauch gehört zur PEP-Neubildung im Mesophyll. |\n| B · Zählliste | 3/3 | Du zeigst, dass dasselbe Atom zweimal gezählt wird. 144 ist die Summe der Bindungsvorgänge, es sind aber nur 85 verschiedene Atome aus der Luft. 85 − 59 = 26 Atome hat Rubisco noch nicht gebunden. |\n\n**Zur Musterlösung:** Ihr Versuchsplan ist knapper als deiner. Sie nutzt einen Puls mit schwerem Kohlenstoff und wechselt dann zurück zu normaler Luft. Dein Dauerversuch mit mehreren Messzeitpunkten ist gleichwertig. Auch Rückstau und Schlussfolgerung stimmen mit der Musterlösung überein.\n\n**Eine kleine Anmerkung:** Deine Dunkelkontrolle erwartet, dass im Dunkeln keine Markierung ankommt. Bei C₄-Pflanzen kann die PEP-Carboxylase aber auch im Dunkeln etwas binden. Das hat keine Punkte gekostet. Für die Auswertung wäre eine solche Kontrolle nur mit Vorsicht zu deuten.\n\nAls Nächstes schlägt das System „Energetisches Modell der Atmungskette“ vor. Möchtest du damit weitermachen, oder gibt es zur Prüfung noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+      "expectedStateVersion": 20,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "462de7c8-b5fb-52f0-82db-63eb019fad29"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 20.7
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energetisches Modell der Atmungskette\n\nIn der Brustmuskulatur eines fliegenden Vogels geben NADH und FADH₂ je ein Elektronenpaar an die Atmungskette ab. Trotzdem bringen die Elektronen aus FADH₂ meist weniger ATP. Woran liegt das?\n\nStell dir eine Treppe vor. Die Höhe steht für die Energie im Modell. Je größer ein Abstieg, desto mehr Energie wird frei. An einigen Stufen treibt diese Energie Protonen aus der Matrix in den Intermembranraum. Je größer das Gefälle dort schon ist, desto mehr Energie kostet ein weiteres Proton.\n\nWas hast du schon im Kopf: Kannst du erklären, warum FADH₂ weniger Protonen liefert als NADH? Oder soll ich es dir Schritt für Schritt an der Treppe zeigen? Beides ist in Ordnung.\n\nDann hast du diese Aufgabe:\n\n**Ein Bauteil für zwei Elektronenspender**\n\nIn einem Modell der inneren Mitochondrienmembran ersetzt ein neues Protein die Komplexe vor Cytochrom c. Es übernimmt ein Elektronenpaar von X oder Y und gibt die Elektronen einzeln an Cytochrom c weiter. Danach folgt der normale Weg über Komplex IV. Die Energiehöhen je Paar sind erfunden und stehen in derselben Einheit:\n\n| Station | X | Y | Cytochrom c | nach der Wasserbildung |\n| --- | --- | --- | --- | --- |\n| Höhe | 121 | 105 | 81 | 29 |\n\n1. Stelle die beiden Wege als Stufenfolge dar, mit Pfeilen oder in Worten. Gib die Energie an, die an jeder Stufe frei wird.\n2. Das neue Protein soll unabhängig vom Spender stets gleich viele Protonen je Paar nach außen bringen. Für das neue Protein und für Komplex IV gilt: Der Transport eines Protons kostet 9 Energieeinheiten. Die jeweilige Stufe muss mehr Energie liefern, als der Transport kostet. Wie viele ganze Protonen kann das neue Protein dann höchstens je Paar transportieren? Prüfe auch, ob Komplex IV wie gewohnt arbeiten kann.\n3. In zwei weiteren Läufen mit dem neuen Protein reichen die Sauerstoffvorräte jeweils für sechs Elektronenpaare. Danach kommt kein Sauerstoff nach. Zähle nur die sechs Paare, die bis zum Sauerstoff gelangen. In einem Lauf liefert nur X die Elektronen, im anderen nur Y. Vergleiche die Zahl der Protonen, die dabei jeweils nach außen gelangen. Weshalb könnte nach dem Stillstand der Kette noch kurz ATP entstehen?\n\nSchreib auf, was du schon sagen kannst. Ich helfe dir bei den Lücken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e2244e1-8616-5f24-859f-8e10df1c887b"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.9
+   }
+  }
+ ]
+}

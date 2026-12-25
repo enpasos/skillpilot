@@ -1,0 +1,1050 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "30d751c8-7d9c-5585-a52b-09e34ac3357c",
+ "label": "learning-in-models-and-experiments",
+ "title": "Lernen im Modell und im Versuch",
+ "taskId": "f96e3948-026d-556b-8035-9462965fa333",
+ "contentSha256": "sha256:4ed4fc979c00000e9d6079ca31ff5cc9cb5ceb7006235affe5c3552fefe236e1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:58e5473741702d9a7bf8bbcfc6f549715c0cc8a54cc5a3698b7b3ddf467a171e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-78854a74",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "the-fruit-fly-as-a-model-for-development",
+   "from-the-eye-and-ear-to-the-cerebral-cortex",
+   "learning-in-models-and-experiments"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 33,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-78854a74/manual/walk-manual-transcript-33.json",
+   "finalSha256": "sha256:44b400cec0b305713e331e8f5e59a1deeae78362bc80b4c3c80dcb69e82af437",
+   "sha256": "sha256:d9bc69ce42e1a7705c09aafa89691326cf60d7615fec3eb60fed0840f0084221",
+   "bytes": 132786,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 21,
+   "firstGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 20
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 25,
+   "conversation": 5,
+   "stoppedAtGoalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 26,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f96e3948-026d-556b-8035-9462965fa333",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8267e55164fe56483e6c45b1972e0380fb3453ef174f99f830b5dff0f150232",
+    "rubricRevision": "sha256:db2f67e484f7f0ba98f8587d5fb8680bf4691c286ec033b7c86bb41a7b9af0bc",
+    "fingerprint": "sha256:736c99d46840bffcb0b207a2ba727e368f4986e5a4a1268df3434c6dd72bb9e7",
+    "passedAt": "2026-12-25T10:30:18.494335Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 0.98,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8267e55164fe56483e6c45b1972e0380fb3453ef174f99f830b5dff0f150232",
+    "rubricRevision": "sha256:db2f67e484f7f0ba98f8587d5fb8680bf4691c286ec033b7c86bb41a7b9af0bc",
+    "fingerprint": "sha256:736c99d46840bffcb0b207a2ba727e368f4986e5a4a1268df3434c6dd72bb9e7",
+    "passedAt": "2026-12-25T10:30:18.494335Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a7eee23c-a5d0-5101-937a-ca441764cabf",
+   "toTitle": "Gehirnaufbau und -funktion",
+   "to": {
+    "outside": true
+   },
+   "turn": 32,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 20,
+   "goalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "f96e3948-026d-556b-8035-9462965fa333",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "a7eee23c-a5d0-5101-937a-ca441764cabf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:27:57.977Z",
+   "endedAt": "2026-12-25T10:28:54.883Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:28:55.617Z",
+   "endedAt": "2026-12-25T10:31:05.525Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c9a06264-cce2-54dd-9604-46dd5949f02e": "LTP und LTD an gegebenen Befunden einordnen",
+  "4f631f78-e13a-58e5-9092-f4db0b8d377a": "Hebb-Regel als gegebenes Lernmodell anwenden",
+  "f96e3948-026d-556b-8035-9462965fa333": "Das Zeichen auf der Ofentür",
+  "a7eee23c-a5d0-5101-937a-ca441764cabf": "Gehirnaufbau und -funktion",
+  "5670e999-922c-5862-ba77-2d93667badd4": "Nozizeption und Schmerzmodulation"
+ },
+ "cost": {
+  "coachUsd": 0.9066,
+  "learnerUsd": 0.2948,
+  "totalUsd": 1.2014
+ },
+ "startedAt": "2026-12-25T10:27:57.977Z",
+ "finishedAt": "2026-12-25T10:31:05.525Z",
+ "transcript": [
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: LTP und LTD an gegebenen Befunden einordnen\n\n**Die Frage:** Nach ein paar Proben gelingt der Einsatz im Orchester schon beim ersten Ton der Flöte. Der Ton ist derselbe geblieben. Was könnte sich an den Nervenzellen geändert haben, die das Signal weitergeben?\n\n**Kurz erklärt:**\n1. **Der Test:** Stell dir eine erregende Synapse vor. Zelle A gibt ein Signal an Zelle B weiter. Du löst in A jeweils ein einzelnes Aktionspotenzial aus und misst, um wie viel das Membranpotenzial von B kurz ansteigt. Dasselbe machst du vor und nach einer Übungsphase.\n2. **Beispieldaten:** Vor der Übung steigt B um 1,0 mV. Während der Übung feuern A und kurz darauf B wiederholt. Danach steigt B um 1,6 mV, und das bleibt auch nach 60 min so. In einer Kontrollreihe feuern beide Zellen gleich oft, aber zeitlich weit getrennt. Dort bleibt die Antwort bei 1,0 mV. Die Impulszahl ist also nicht der Unterschied, es kommt auf den zeitlichen Abstand an.\n3. **LTP und LTD:** Eine anhaltende Verstärkung heißt Langzeitpotenzierung (LTP). Eine anhaltende Abschwächung heißt Langzeitdepression (LTD). Das wäre zum Beispiel ein Absinken von 1,0 mV auf 0,6 mV, das dort bleibt. Eine Änderung, die nach kurzer Pause wieder verschwindet, spricht dagegen für einen vorübergehenden Effekt.\n4. **Bedeutung:** Dadurch kann derselbe Eingang später mehr oder weniger dazu beitragen, dass B die Schwelle für ein Aktionspotenzial erreicht.\n5. **Grenzen:** Der Versuch zeigt nur, wie wirksam eine Verbindung ist. Er zeigt nicht, dass ein Flötenton gespeichert ist oder dass jemand beim richtigen Ton einsetzt.\n\n**Deine Aufgabe: „Was nach einer Pause bleibt“**\nEin Labor prüft in getrennten Versuchsreihen, wie sich verschiedene Impulsfolgen auf erregende Synapsen auswirken. Die Kontrolle bekommt nur die Tests. Bei jedem Test startet die Zielzelle beim gleichen Membranpotenzial. Ein einzelnes Aktionspotenzial am getesteten Eingang lässt ihr Membranpotenzial kurz ansteigen. Die Werte sind Mittelwerte aus Beispieldaten.\n\n| Reihe | vorher | sofort danach | nach 30 min | nach 75 min |\n| --- | --- | --- | --- | --- |\n| P | 1,2 mV | 0,5 mV | 1,2 mV | 1,2 mV |\n| Q | 1,2 mV | 0,9 mV | 0,9 mV | 0,9 mV |\n| Kontrolle | 1,2 mV | 1,2 mV | 1,2 mV | 1,2 mV |\n\n1. Welche Reihe spricht eher für LTD? Begründe mit dem Verlauf und der Kontrolle.\n2. In welcher Reihe könnte die Zielzelle bei der letzten Messung mehr Erregung von anderen Eingängen brauchen als vor der Übung, um zu feuern? Erkläre, was das mit Lernen zu tun hat.\n3. Ein Mitschüler meint, die stärkste Abnahme direkt nach der Übung zeige, wo am meisten vergessen wurde. Was übersieht er?\n\nSchreib mir gern deine Gedanken dazu. Wenn dir etwas unklar ist, erkläre ich es dir nochmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4f631f78-e13a-58e5-9092-f4db0b8d377a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: LTP und LTD an gegebenen Befunden einordnen\n\nDu hast schon 7 von 10 Zielen in diesem Abschnitt geschafft. Wir machen mit dem nächsten weiter.\n\n**Einstieg:** Nach ein paar Proben gelingt der Einsatz im Orchester schon beim ersten Ton der Flöte. Der Ton ist derselbe geblieben. Was könnte sich an den Nervenzellen geändert haben, die das Signal weitergeben? Schreib kurz deine Idee auf. Wenn du unsicher bist, erkläre ich dir die Grundlagen mit einem Beispiel.\n\n**Aufgabe: Was nach einer Pause bleibt**\n\nEin Labor prüft in getrennten Versuchsreihen, wie sich verschiedene Impulsfolgen auf erregende Synapsen auswirken. Die Kontrolle bekommt nur die Tests. Bei jedem Test startet die Zielzelle beim gleichen Membranpotenzial. Ein einzelnes Aktionspotenzial am getesteten Eingang lässt ihr Membranpotenzial kurz ansteigen. Die Mittelwerte sind Beispieldaten.\n\n| Reihe | vorher | sofort danach | nach 30 min | nach 75 min |\n| --- | --- | --- | --- | --- |\n| P | 1,2 mV | 0,5 mV | 1,2 mV | 1,2 mV |\n| Q | 1,2 mV | 0,9 mV | 0,9 mV | 0,9 mV |\n| Kontrolle | 1,2 mV | 1,2 mV | 1,2 mV | 1,2 mV |\n\n1. Welche Reihe spricht eher für LTD? Begründe mit dem Verlauf und der Kontrolle.\n2. In welcher Reihe könnte die Zielzelle bei der letzten Messung mehr Erregung von anderen Eingängen brauchen als vor der Übung, um zu feuern? Erkläre, was das mit Lernen zu tun hat.\n3. Ein Mitschüler meint, die stärkste Abnahme direkt nach der Übung zeige, wo am meisten vergessen wurde. Was übersieht er?\n\nDu kannst gern zuerst deine Idee zum Flötenton schreiben oder gleich die Aufgabe bearbeiten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4f631f78-e13a-58e5-9092-f4db0b8d377a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Idee zum Flötenton: Die Synapsen zwischen den beteiligten Nervenzellen sind wahrscheinlich stärker geworden. Die Zielzelle reagiert dann auf denselben Reiz mit einem größeren Signal, vielleicht weil mehr Rezeptoren in der Membran sind oder mehr Transmitter freigesetzt wird.\n\n**Aufgabe**\n\n**1. Welche Reihe spricht eher für LTD?**\nReihe Q spricht eher für LTD. Das Potenzial fällt von 1,2 mV auf 0,9 mV und bleibt bei 30 und 75 min auf 0,9 mV. Die Abschwächung ist also dauerhaft. Die Kontrolle bleibt die ganze Zeit bei 1,2 mV. Der Abfall kommt also nicht von den Tests allein, sondern von der Impulsfolge.\n\n**2. Welche Reihe braucht bei der letzten Messung mehr Erregung von anderen Eingängen?**\nReihe Q. Bei 75 min liefert der getestete Eingang nur 0,9 mV statt 1,2 mV. Die Zielzelle wird dadurch schwächer erregt und erreicht die Schwelle seltener. Sie braucht mehr Erregung von anderen Eingängen, um zu feuern. Reihe P liegt bei 75 min wieder bei 1,2 mV, hier ist nichts geblieben. Für das Lernen heißt das: Die Verbindung wurde abgeschwächt. Unwichtige oder unpassende Verbindungen werden dadurch geschwächt, und wichtige Verbindungen heben sich besser ab. Das hilft beim Einüben und Aussortieren von Information.\n\n**3. Was übersieht der Mitschüler?**\nDie stärkste Abnahme direkt danach ist in Reihe P (1,2 auf 0,5 mV). Sie ist aber nur kurzzeitig, denn nach 30 min ist der Wert wieder bei 1,2 mV. Es ist also keine dauerhafte Veränderung und damit kein Vergessen im Sinn von LTD. Entscheidend für LTD ist, was nach längerer Zeit bleibt, nicht der größte Effekt am Anfang. Reihe Q zeigt die kleinere Abnahme, aber sie bleibt bestehen.",
+   "coach": [
+    "Das war sehr gut. Deine Idee zum Flötenton passt: Die Synapsen können sich verändern, und derselbe Reiz wirkt danach stärker oder schwächer.\n\n**Was du gezeigt hast:**\n- **Aufgabe 1:** Du hast Q als LTD erkannt. Dabei hast du den dauerhaften Verlauf und die Kontrolle genutzt.\n- **Aufgabe 2:** Du hast erklärt, dass eine schwächere Antwort die Schwelle seltener erreichen lässt. Dazu hast du den Bezug zum Lernen hergestellt.\n- **Aufgabe 3:** Du hast gesehen, dass der Effekt bei P nur vorübergehend ist.\n\nDiese Aufgabe ist damit abgeschlossen. Für dieses Lernziel fehlen aber noch zwei Punkte: die Einordnung einer **LTP** an Daten und die **Grenzen** der Befunde.\n\n**Nächste Aufgabe**\n\nEin Labor testet eine erregende Synapse mit einem einzelnen Aktionspotenzial. Vor der Übung steigt das Potenzial der Zielzelle um 0,8 mV. Während der Übung feuern beide Zellen kurz nacheinander. Danach misst das Labor:\n\n| Reihe | vorher | sofort danach | nach 60 min |\n| --- | --- | --- | --- |\n| R | 0,8 mV | 1,3 mV | 1,3 mV |\n| S | 0,8 mV | 1,3 mV | 0,8 mV |\n| Kontrolle | 0,8 mV | 0,8 mV | 0,8 mV |\n\n1. Welche Reihe spricht eher für LTP? Begründe mit dem Verlauf und der Kontrolle.\n2. Eine Schülerin schließt aus R: „Das Tier hat den Flötenton jetzt gespeichert und wird beim Konzert richtig einsetzen.\" Was zeigen diese Daten wirklich, und was zeigen sie nicht? Nenne mindestens eine Grenze der Aussage."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe**\n\n**1. Welche Reihe spricht eher für LTP?**\nReihe R spricht eher für LTP. Das Potenzial steigt von 0,8 mV auf 1,3 mV und bleibt auch nach 60 min bei 1,3 mV. Die Verstärkung ist also dauerhaft. Die Kontrolle bleibt die ganze Zeit bei 0,8 mV. Die Zunahme kommt also nicht von den Tests allein, sondern von der Übung mit den kurz nacheinander feuernden Zellen. Reihe S steigt zwar auch sofort an, liegt nach 60 min aber wieder bei 0,8 mV. Das ist nur eine kurzzeitige Verstärkung und keine LTP.\n\n**2. Was zeigen die Daten, und was nicht?**\nDie Daten zeigen, dass sich an dieser einen erregenden Synapse die Antwort der Zielzelle nach der Übung dauerhaft vergrößert hat, zumindest über 60 min. Das passt zu einem Mechanismus, der Lernen unterstützen kann.\n\nSie zeigen nicht, dass das Tier den Flötenton gespeichert hat oder beim Konzert richtig einsetzt. Grenzen der Aussage:\n- Es wurde nur eine Synapse mit einem einzelnen Aktionspotenzial getestet, kein Verhalten des ganzen Tieres.\n- 60 min sind kein Beweis für Tage oder Wochen. Dafür müsste man später noch einmal messen.\n- Ein Gedächtnis entsteht aus vielen Synapsen im Netzwerk. Eine einzelne verstärkte Verbindung reicht nicht als Beleg.\n- Die Werte sind Mittelwerte von Beispieldaten. Ohne Angabe zur Streuung und zur Zahl der Messungen ist unklar, wie sicher der Unterschied ist.\n\nDie Daten zeigen also einen möglichen zellulären Mechanismus, aber keinen Nachweis für das Gedächtnis im Verhalten.",
+   "coach": [
+    "Nach meiner Einschätzung ist dieses Lernziel („LTP und LTD an gegebenen Befunden einordnen“) damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- Du hast LTD (Reihe Q) und LTP (Reihe R) jeweils am Verlauf und an der Kontrolle erkannt.\n- Du hast den nur vorübergehenden Effekt (P und S) sauber davon getrennt.\n- Du hast erklärt, wie eine abgeschwächte Synapse die Schwelle der Zielzelle beeinflusst und was das mit Lernen zu tun hat.\n- Du hast die Grenzen der Befunde klar benannt: eine einzelne Synapse, nur 60 min, kein Verhalten, kein Netzwerk, unklare Streuung.\n\nAls Nächstes schlägt das System **„Hebb-Regel als gegebenes Lernmodell anwenden“** vor. Dort wendest du eine vorgegebene Hebb-Regel auf ein einfaches Modellnetz an und beurteilst Möglichkeiten und Grenzen dieses Lernmodells.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu LTP und LTD fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4f631f78-e13a-58e5-9092-f4db0b8d377a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hebb-Regel als gegebenes Lernmodell anwenden\n\n**Einstieg:** An einer Haltestelle ertönt kurz vor jeder Durchsage ein Gong. Im Hintergrund rauscht fast ständig der Verkehr. Warum könnte der seltenere Gong bald besser auf die Durchsage einstimmen als das häufige Rauschen? Schreib kurz deine Idee auf. Wenn du unsicher bist, erkläre ich dir die Hebb-Regel an einem Beispiel.\n\n**Aufgabe: Ein Eingang für zwei Bewegungen**\n\nEin Modell für das Tippen hat eine Zelle F für ein Farbsignal. Von F führt je eine Verbindung zu den Zellen L und M für verschiedene Fingerbewegungen. Beide Gewichte starten bei 0,5. In jeder Runde, in der beide Enden einer Verbindung aktiv sind, steigt ihr Gewicht um 0,2. Sonst ändert es sich nicht.\n\nIn den Übungsrunden sind nacheinander folgende Zellen aktiv. Jede Klammer steht für eine Runde:\n\n(F, L) (M) (F, L) (F, M) (L)\n\n1. Auf welche Bewegung wirkt das Farbsignal danach stärker? Rechne für beide Verbindungen.\n2. In einer Simulation mit einer anderen Regel steigen beide Gewichte bei der jeweils ersten gemeinsamen Runde auf 0,7. Bei weiteren gemeinsamen Runden bleiben sie dort. Was erklärt die erste Regel an diesem Verlauf, und wo scheitert sie?\n3. Ändere die erste Regel so, dass sie auch diesen Verlauf liefern kann. Was ergibt sich dann für M, wenn F und M noch einmal zusammen aktiv sind?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Du hast heute das Lernziel zu LTP und LTD gemeistert. Die Hebb-Regel-Aufgabe bleibt für später offen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hebb-Regel als gegebenes Lernmodell anwenden\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDu hast schon 8 von 10 Zielen in diesem Abschnitt geschafft. Jetzt geht es um die Hebb-Regel als Lernmodell.\n\n**Worum es geht:** An der Haltestelle ertönt kurz vor jeder Durchsage ein Gong, und im Hintergrund rauscht fast ständig der Verkehr. Warum könnte der seltenere Gong bald besser auf die Durchsage einstimmen als das häufige Rauschen?\n\n**Das Modell:** G (Gong) und V (Verkehr) haben je eine erregende Verbindung zu D (Durchsage). Beide Gewichte starten bei 0,2. Die Hebb-Regel lautet: Sind beide Zellen einer Verbindung in derselben Runde aktiv, steigt das Gewicht um 0,1. Sonst bleibt es gleich.\n\n| Runde | aktive Zellen |\n| --- | --- |\n| a | V |\n| b | G, D |\n| c | V, G, D |\n| d | V |\n\nG und D sind in b und c gemeinsam aktiv, also gilt 0,2 + 0,1 + 0,1 = 0,4. V ist nur in c zusammen mit D aktiv, also gilt 0,2 + 0,1 = 0,3. Der Gong wirkt damit stärker auf D als das Rauschen. So erklärt das Modell, wie ein Hinweisreiz an Bedeutung gewinnt.\n\nZwei Hinweise zu den Grenzen:\n- Endet ein Gewicht bei 0,3, war das Paar genau einmal gemeinsam aktiv. In welcher Runde das war, sagt das Gewicht nicht.\n- Die Regel ist ein Lernmodell und kein Gesetz aller Synapsen. Schon die Rundenlänge legen wir selbst fest.\n\n**Deine Aufgabe:**\nEin Modell für das Tippen hat eine Zelle F für ein Farbsignal. Von F führt je eine Verbindung zu L und M, den Zellen für zwei verschiedene Fingerbewegungen. Beide Gewichte starten bei 0,5. In jeder Runde, in der beide Enden einer Verbindung aktiv sind, steigt das Gewicht um 0,2. Sonst ändert es sich nicht.\n\nNacheinander sind diese Zellen aktiv (jede Klammer ist eine Runde):\n(F, L) (M) (F, L) (F, M) (L)\n\n1. Auf welche Bewegung wirkt das Farbsignal danach stärker? Rechne für beide Verbindungen.\n2. In einer Simulation mit einer anderen Regel steigen beide Gewichte bei der jeweils ersten gemeinsamen Runde auf 0,7. Bei weiteren gemeinsamen Runden bleiben sie dort. Was erklärt die erste Regel an diesem Verlauf, und wo scheitert sie?\n3. Ändere die erste Regel so, dass sie auch diesen Verlauf liefern kann. Was ergibt sich dann für M, wenn F und M noch einmal zusammen aktiv sind?\n\nSchreib gern deinen Gedankengang auf. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\nRunden: 1 (F, L), 2 (M), 3 (F, L), 4 (F, M), 5 (L).\n\n- F→L: F und L sind in Runde 1 und 3 gemeinsam aktiv. Also gilt 0,5 + 0,2 + 0,2 = 0,9.\n- F→M: In Runde 2 ist M allein aktiv, ohne F, das zählt nicht. In Runde 4 sind F und M gemeinsam aktiv. Also gilt 0,5 + 0,2 = 0,7.\n- In Runde 5 ist L allein aktiv, ohne F, da ändert sich nichts.\n\nProbe: F→L hat 2 gemeinsame Runden (2 · 0,2 = 0,4) und F→M hat 1 (0,2). Beide Ergebnisse stimmen damit.\n\nDas Farbsignal wirkt also stärker auf L (0,9 gegenüber 0,7).\n\n**Teilaufgabe 2**\nWas die erste Regel erklärt: Bei der ersten gemeinsamen Runde steigt das Gewicht um 0,2, also von 0,5 auf 0,7. Das passt zur Simulation. Auch dass nur gemeinsame Aktivität zählt und Einzelaktivität (z. B. M allein in Runde 2) nichts ändert, passt dazu.\n\nWo sie scheitert: In der Simulation bleibt das Gewicht bei weiteren gemeinsamen Runden auf 0,7. Bei der ersten Regel steigt es aber immer weiter, F→L käme auf 0,9. Die Regel kennt keine Sättigung oder Obergrenze. Sie kann deshalb nicht erklären, warum L und M in der Simulation am Ende gleich stark (beide 0,7) sind, obwohl L öfter gemeinsam mit F aktiv war.\n\n**Teilaufgabe 3**\nGeänderte Regel: Sind beide Zellen einer Verbindung aktiv, steigt das Gewicht um 0,2, aber höchstens bis zur Obergrenze 0,7. Also gilt w_neu = min(w + 0,2; 0,7). Sonst bleibt es gleich.\n\nProbe am Verlauf: F→L geht in Runde 1 auf 0,7 und bleibt in Runde 3 bei 0,7 (statt 0,9). F→M geht in Runde 4 auf 0,7. Das passt zur Simulation.\n\nFür M: Sind F und M noch einmal zusammen aktiv, wäre es nach der alten Regel 0,7 + 0,2 = 0,9. Mit der Obergrenze bleibt F→M bei 0,7.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war saubere Arbeit. Nach meiner Einschätzung ist dieses Lernziel (Hebb-Regel als gegebenes Lernmodell anwenden) gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Rechnen:** Du hast die gemeinsamen Runden für beide Verbindungen richtig gezählt. Das ergibt F→L = 0,9 und F→M = 0,7, also wirkt das Farbsignal stärker auf L. Die Probe über die Anzahl gemeinsamer Runden war ein guter Check.\n- **Grenzen des Modells:** Du hast erkannt, dass die erste Regel den ersten Anstieg erklärt, aber keine Sättigung kennt. Deshalb kann sie nicht erklären, dass die Gewichte bei 0,7 stehen bleiben.\n- **Regel anpassen:** Mit w_neu = min(w + 0,2; 0,7) liefert deine Regel den Verlauf der Simulation. Für M bleibt das Gewicht bei einer weiteren gemeinsamen Runde bei 0,7.\n\nAls Nächstes schlägt das System **„Das Zeichen auf der Ofentür“** vor. Das ist eine Prüfung. Du deutest dabei Messwerte an Synapsen als Modell für Lernen, rekonstruierst mit einer Hebb-Regel eine Übungsphase und prüfst, was die Befunde über eine Erinnerung aussagen.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Hebb-Regel klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4f631f78-e13a-58e5-9092-f4db0b8d377a",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f96e3948-026d-556b-8035-9462965fa333"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 12
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Zeichen auf der Ofentür\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren, auch keine Hinweise geben. Du kannst schriftlich oder gesprochen antworten. Die maximale Punktzahl ist **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nAuf einer Ofentür ist ein Dreieck abgebildet. In dieser erfundenen Geschichte berührt Jona die heiße Tür direkt neben dem Zeichen. Das tut weh. Wochen später sieht Jona das Dreieck auf einem kalten Ofen und erinnert sich an die Hitze. Wie weit lässt sich das mit Versuchen an Nervenzellen erklären?\n\n**A · Welche Signale wirken später stärker?**\n\nDie folgenden erfundenen Messwerte zeigen, wie ein Versuch an Nervengewebe ausfallen könnte. K, R und die Kontrolle C erregen dieselbe Zielzelle. Das Labor testet jeden Eingang einzeln mit je einem Aktionspotenzial. Die Tabelle zeigt, um wie viel das Membranpotenzial der Zielzelle dabei im Mittel steigt. Die Zielzelle startet bei allen Tests beim gleichen Membranpotenzial. Auch die übrigen Testbedingungen bleiben gleich.\n\n| Eingang | vor der Übung | nach 45 min | nach 90 min |\n| --- | --- | --- | --- |\n| K | 1,4 mV | 2,2 mV | 2,2 mV |\n| R | 2,2 mV | 1,4 mV | 1,4 mV |\n| C ohne Übung | 1,8 mV | 1,8 mV | 1,8 mV |\n\nDie Summe der getrennt gemessenen Antworten auf K und R bleibt gleich.\n\n1. Erkläre mit den Fachbegriffen für die Veränderungen, wie die Zielzelle trotzdem aus früherer Aktivität lernen könnte. Welche Erklärung für die Messwerte macht C unwahrscheinlich?\n\n2. In einem Modell führen S und T zu Z. S startet mit einem Gewicht von 11, T mit 17. Nach der vorgegebenen Hebb-Regel steigt ein Gewicht um 4, wenn beide verbundenen Zellen in derselben Runde aktiv sind. Sonst bleibt es gleich. Z war mit einem Eingang in 7 Runden gemeinsam aktiv, mit dem anderen in 5. Am Ende wirkt S stärker als T. Ermittle, wie viele gemeinsame Runden S und Z hatten. Begründe mit den Endgewichten oder ihrem Unterschied. Wie groß ist der Vorsprung am Ende?\n\n3. Zurück zum Gewebe. Das Labor reizte K und R in getrennten Übungsrunden. Beide waren gleich oft mit der Zielzelle aktiv. K feuerte kurz vor ihr. Bei R lag derselbe kurze Abstand dazwischen, aber die Zielzelle feuerte zuerst. Prüfe für beide Eingänge, wie gut die Regel die Richtung der Änderung vorhersagt. Welchen Unterschied müsste ein genaueres Modell hier berücksichtigen?\n\n**B · Was verrät ein elektrisches Signal?**\n\nBeim Sehen verarbeiten miteinander verbundene Hirnregionen Signale aus der Netzhaut. Bei starker Hitze senden Nervenenden der Haut Signale über das Rückenmark ans Gehirn. Dort wirken mehrere Regionen am Schmerzerleben mit. Bei einer Erinnerung können Teile eines früheren Aktivitätsmusters wiederkehren.\n\n„Auf beiden Wegen laufen Aktionspotenziale“, sagt Lea. „Also reicht es, an einer verstärkten Synapse wieder dieselbe Impulsfolge zu messen. Dann weißt man, dass Jona sich gerade an den Schmerz erinnert.“\n\n4. Was stimmt an Leas Aussage? Prüfe ihren Schluss. Nenne einen zusätzlichen Beleg, der für den Inhalt der Erinnerung spräche.\n\n---\n\nGib deine Lösung ein, wenn du fertig bist. Du kannst auch nur das abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f96e3948-026d-556b-8035-9462965fa333",
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f96e3948-026d-556b-8035-9462965fa333",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f96e3948-026d-556b-8035-9462965fa333",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Erklärung mit Fachbegriffen**\n- K: Das EPSP der Zielzelle steigt von 1,4 mV auf 2,2 mV (+0,8 mV). Das passt zu einer Langzeitpotenzierung (LTP). Die Synapse wird nach der Übung dauerhaft stärker.\n- R: Das EPSP sinkt von 2,2 mV auf 1,4 mV (−0,8 mV). Das passt zu einer Langzeitdepression (LTD). Die Synapse wird dauerhaft schwächer.\n- Beide Änderungen sind auch nach 90 min noch da. Es ist also keine kurze Bahnung, sondern eine anhaltende Veränderung der synaptischen Übertragung (synaptische Plastizität). Das kann z. B. an mehr oder weniger Rezeptoren in der postsynaptischen Membran liegen.\n- Die Summe bleibt gleich: 1,4 + 2,2 = 3,6 mV vorher und 2,2 + 1,4 = 3,6 mV nachher. Die Zielzelle verschiebt also nur, welcher Eingang mehr Gewicht hat. Sie wird nicht insgesamt erregbarer. So kann sie aus früherer Aktivität lernen.\n- Was C unwahrscheinlich macht: C bleibt bei 1,8 mV und wird nicht geübt. Damit sind diese Erklärungen unwahrscheinlich:\n  - Die Zielzelle ist allein durch die Zeit oder die Messung insgesamt empfindlicher oder weniger empfindlich geworden.\n  - Das Messgerät oder das Gewebe driftet.\n  \n  Eine solche allgemeine Veränderung würde auch C verändern. Die Änderung hängt also an den geübten Eingängen (eingangsspezifisch).\n\n**2. Modell mit S, T und Z**\n- Fall 1: S hatte 7 gemeinsame Runden, T hatte 5. Dann gilt S = 11 + 7·4 = 39 und T = 17 + 5·4 = 37. S ist stärker, das passt zur Aufgabe.\n- Fall 2: S hatte 5, T hatte 7. Dann gilt S = 11 + 20 = 31 und T = 17 + 28 = 45. T wäre stärker, das passt nicht.\n- Also hatten S und Z 7 gemeinsame Runden.\n- Begründung über den Unterschied: T startet 6 höher (17 − 11). S holt durch 2 Runden mehr 2·4 = 8 auf. Es bleibt 8 − 6 = 2.\n- Der Vorsprung am Ende beträgt 2 (39 gegenüber 37).\n\n**3. Reihenfolge im Gewebe**\n- Die einfache Hebb-Regel zählt nur gemeinsame Aktivität. K und R waren gleich oft mit der Zielzelle aktiv. Sie sagt deshalb für beide dieselbe Änderung voraus, nämlich eine Verstärkung.\n- K: Die Vorhersage stimmt. K feuerte vor der Zielzelle, das Gewicht stieg (LTP).\n- R: Die Vorhersage stimmt nicht. Das Gewicht sank, obwohl R gleich oft gemeinsam aktiv war. Die Regel sagt hier die falsche Richtung voraus.\n- Ein genaueres Modell muss die zeitliche Reihenfolge und den Abstand berücksichtigen (spike-timing-abhängige Plastizität). Feuert der Eingang kurz vor der Zielzelle, wird die Synapse stärker. Feuert er kurz danach, wird sie schwächer.\n\n**Teil B**\n\n**4. Leas Aussage**\n- Was stimmt: Auf beiden Wegen laufen Aktionspotenziale. Eine verstärkte Synapse kann außerdem ein Hinweis darauf sein, dass gelernt wurde.\n- Wo der Schluss nicht trägt:\n  - Aktionspotenziale sind Alles-oder-nichts-Signale. Sie sehen in Schmerz-, Seh- und anderen Bahnen gleich aus.\n  - Dieselbe Impulsfolge an einer Synapse sagt deshalb nicht, ob es um Schmerz oder um etwas anderes geht.\n  - Der Inhalt steckt darin, welche Zellen und Regionen in welchem Muster zusammen aktiv sind.\n  - Die gleiche Impulsfolge könnte auch durch etwas anderes entstehen.\n  - Eine verstärkte Synapse zeigt nur, dass sich etwas verändert hat, nicht was.\n- Zusätzlicher Beleg: Man müsste zeigen, dass beim Erinnern dasselbe Aktivitätsmuster in mehreren Regionen wiederkehrt wie beim ursprünglichen Schmerz. Das wären die Regionen, die damals beim Schmerz und beim Dreieck aktiv waren. Noch stärker wäre ein Eingriff. Wenn man genau diese Zellen hemmt, fällt Jona das Dreieck-Hitze-Erinnern nicht mehr ein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** In meiner Einschätzung ist „Das Zeichen auf der Ofentür“ damit gemeistert und gespeichert.\n\n**A1 (3 von 3 Punkten):**\n- Du hast K als Langzeitpotenzierung (LTP) und R als Langzeitdepression (LTD) gedeutet.\n- Du hast gezeigt, dass die gleiche Summe von 3,6 mV den Tausch der Gewichte nur verdeckt.\n- Mit C hast du eine allgemeine Verzerrung der Messwerte entkräftet.\n\n**A2 (3 von 3 Punkten):**\n- Du hast beide Zuordnungen durchgerechnet (S = 39 und T = 37 gegenüber S = 31 und T = 45).\n- Nur die erste passt zur Aufgabe, also hatten S und Z 7 gemeinsame Runden.\n- Der Vorsprung beträgt 2. Auch deine Begründung über den Gewichtsunterschied (6 Rückstand, 8 aufgeholt) ist richtig.\n\n**A3 (3 von 3 Punkten):**\n- Die Richtung stimmt bei K und ist bei R falsch.\n- Du hast die Reihenfolge des Feuerns als fehlenden Faktor genannt.\n- Die Musterlösung ergänzt: Ob die Reihenfolge allein den Unterschied erklärt, ist offen, weil K und R schon vorher unterschiedlich wirksam waren. Dein Begriff „spike-timing-abhängige Plastizität“ ist trotzdem ein passender Fachbegriff für die nächste Modellstufe.\n\n**B (3 von 3 Punkten):**\n- Du hast Leas Schluss widerlegt: Aktionspotenziale sind Alles-oder-nichts-Signale, und dieselbe Impulsfolge sagt nichts über den Inhalt.\n- Als zusätzlichen Beleg hast du das wiederkehrende Aktivitätsmuster und den Hemmungseingriff genannt. Die Musterlösung nennt als Beleg, dass Jona beim Anblick des Zeichens von sich aus den Schmerz beschreibt. Das ist ein Verhaltensbeleg.\n\nIn diesem Lernbereich gibt es im Moment kein Ziel mehr zu starten. Wenn du weitermachen möchtest, schauen wir gemeinsam, welche Lernbereiche zur Auswahl stehen, und du wählst den nächsten.\n\nPasst das für dich, oder möchtest du vorher noch etwas zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f96e3948-026d-556b-8035-9462965fa333"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f96e3948-026d-556b-8035-9462965fa333",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f96e3948-026d-556b-8035-9462965fa333",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 20.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage hätte ich noch: Bei A3 schreibst du, dass die Reihenfolge allein den Unterschied vielleicht nicht erklärt, weil K und R schon vorher unterschiedlich wirksam waren. Wie hängt das mit dem Ergebnis zusammen, dass K stieg und R sank? Danach möchte ich gern mit dem nächsten Lernbereich weitermachen und weiterlernen.",
+   "coach": [
+    "**Zu deiner Frage:** Die Musterlösung sagt: Ob die Reihenfolge allein den Unterschied zwischen K und R erklärt, ist offen.\n\n- **Vorher waren die Eingänge nicht gleich.** R wirkte vor der Übung stärker (2,2 mV) als K (1,4 mV). Die beiden Eingänge starteten also nicht gleich, schon die Ausgangslage unterschied sich.\n- **Die Reihenfolge ist plausibel, aber nicht bewiesen.** K feuerte vor der Zielzelle und stieg, bei R feuerte die Zielzelle zuerst und R sank. Das passt zu einem zeitabhängigen Modell. Der Versuch zeigt es aber nicht zwingend. Um die Reihenfolge als Ursache zu belegen, müsste man dieselbe Synapse mit umgekehrter Reihenfolge testen oder Eingänge mit gleicher Startstärke vergleichen. Dann bliebe nur die Reihenfolge als Unterschied.\n- **Ein möglicher Zusammenhang, ebenfalls nur eine Hypothese:** Ein schon starker Eingang könnte eher geschwächt und ein schwacher eher gestärkt werden. Dann hätte der Startwert den Unterschied mitgeprägt. Das lässt sich aus den Daten allein nicht trennen.\n\nDeine Deutung war für diese Aufgabe richtig. Die Daten stützen sie, beweisen sie aber nicht allein.\n\n**Wie es weitergeht:** Du kannst jetzt einen Lernbereich wählen:\n\n1. Wahrnehmen und Erinnern\n2. Erweiterungen ohne festes Halbjahr\n3. Sekundarstufe II\n4. Biologie (die gemeinsame Wurzel für Biologie am Gymnasium)\n5. Vom Embryo zum Organismus\n6. Biologie (Gesamtübersicht)\n\nWelchen Bereich möchtest du als Nächstes lernen? In „Wahrnehmen und Erinnern“ bleibst du thematisch nah an dem, was du gerade gemacht hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hilft mir! Dann ist der Startwert ein zweiter möglicher Faktor neben der Reihenfolge, und die Daten allein trennen die beiden nicht. Ich habe dazu keine weitere Frage.\n\nIch möchte gern mit dem nächsten Lernbereich weitermachen und wähle „Wahrnehmen und Erinnern“, weil du ihn empfiehlst.",
+   "coach": [
+    "Der Lernbereich „Wahrnehmen und Erinnern“ ist jetzt dein Fokus. Und ja, deine Zusammenfassung stimmt: Der Startwert ist ein zweiter möglicher Faktor neben der Reihenfolge, und die Daten allein trennen die beiden nicht.\n\nHier kannst du als Nächstes starten:\n\n1. **Gehirnaufbau und -funktion** (Empfehlung): Du beschreibst wesentliche Hirnareale und ihre Funktionen überblicksartig. Das ist eine gute Grundlage für das, was danach kommt.\n2. **Nozizeption und Schmerzmodulation:** Du erklärst periphere und zentrale Mechanismen der Schmerzverarbeitung und -modulation. Das knüpft direkt an Jonas heiße Ofentür an.\n\nMit welchem Ziel möchtest du anfangen? Wenn du einfach „weiter“ schreibst, starten wir mit der Empfehlung, also mit „Gehirnaufbau und -funktion“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-lk:structure:ffca3075-6518-5fd7-91b4-d5800a56307a",
+       "composition:de-de-gym-sekii-biology-lk:structure:c5a0810f-5300-5e55-a394-fcca5a2fb029"
+      ],
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a7eee23c-a5d0-5101-937a-ca441764cabf"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich starte mit der Empfehlung: „Gehirnaufbau und -funktion“.",
+   "coach": [
+    "Dein aktives Lernziel: Gehirnaufbau und -funktion\n\nStell dir vor, beim Frühstück rutscht Lea ein Becher vom Tisch. „Vorsicht!“, ruft sie und greift danach. Währenddessen atmet sie weiter. Wie schafft das Gehirn das alles auf einmal?\n\n**Die wichtigsten Bereiche an diesem Griff:**\n- **Großhirn:** In seiner äußeren Schicht, der Großhirnrinde, liegt hinten die Sehrinde. Mit weiteren Bereichen hilft sie Lea zu erkennen, wohin sich der Becher bewegt. Bereiche vorn im Großhirn helfen, den Griff zu planen und einzuleiten. Auch beim Sprechen arbeiten mehrere Bereiche zusammen.\n- **Kleinhirn:** Es liegt hinten unter dem Großhirn. Es erhält Informationen über die geplante Bewegung und Rückmeldungen über die Stellung der Glieder. Weicht die Hand vom geplanten Weg ab, hilft es, die Bewegung zu korrigieren. Es wirkt auch beim Gleichgewicht mit.\n- **Berührung:** Signale aus der Haut gelangen über das Rückenmark zum Thalamus. Dort übernehmen weitere Nervenzellen die Weiterleitung zur Großhirnrinde. Ein Bereich für Körperempfindungen hilft dort, den berührten Finger zu bestimmen.\n- **Hirnstamm:** Er verbindet das Gehirn mit dem Rückenmark. Seine Nervenzellen erzeugen den Atemrhythmus, andere beeinflussen zum Beispiel, wie schnell das Herz schlägt.\n\nMan könnte meinen, jede Tätigkeit habe ihren eigenen Ort im Gehirn. Die Sehrinde allein bewegt aber keine Hand, und das Kleinhirn allein entscheidet nicht, den Becher zu fangen. Weil die Bereiche gleichzeitig zusammenarbeiten, kann Lea den Griff noch ändern, während sie schon ruft.\n\n**Deine Aufgabe: Auf dem schmalen Steg**\n\nIn einer erfundenen Szene liest Noor auf einem Steg das Schild „Boote links“. Eine Welle hebt den Steg an. Noor breitet die Arme aus, hält das Gleichgewicht und ruft die Richtung zurück. Dabei schlägt das Herz schneller. Dann greift Noor ans Geländer.\n\n1. Beschreibe für Großhirn, Kleinhirn und Hirnstamm je einen Beitrag zu dieser Szene.\n2. Wie gelangt die Information über den Druck des Geländers an Noors Hand zur Großhirnrinde?\n3. In einem vereinfachten Modell fehlt dem Kleinhirn die Rückmeldung über die Stellung der Arme. Was dürfte beim Ausgleichen schwerer fallen? Begründe, warum Noor im Modell trotzdem noch die Richtung vorlesen kann.\n\nSchreib gern deinen Gedankengang auf. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich dir etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a7eee23c-a5d0-5101-937a-ca441764cabf",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7eee23c-a5d0-5101-937a-ca441764cabf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5670e999-922c-5862-ba77-2d93667badd4"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a7eee23c-a5d0-5101-937a-ca441764cabf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2.1
+   }
+  }
+ ]
+}

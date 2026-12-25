@@ -1,0 +1,614 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "ac505708-4ce8-5fc2-bb09-9a930fb7a155",
+ "label": "nitrogen-in-air-soil-and-plants",
+ "title": "Stickstoff zwischen Luft, Boden und Pflanze",
+ "taskId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+ "contentSha256": "sha256:dd627b25e5e5c401ade6dff654aa6a72a0a1527b7ddf18be72260e93bf31c6b5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Stickstoff zwischen Luft, Boden und Pflanze: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e9aa873f2fc1b5f4a822f49e0692ce5e9afe3a22c5b02abc1fa240a7e00136a9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "two-photosystems-and-the-path-of-electrons",
+   "the-path-of-carbon-in-maize-and-wheat",
+   "energy-levels-in-the-respiratory-chain",
+   "fermentation-in-yeast-and-muscle-cells",
+   "from-population-counts-to-growth-curves",
+   "nitrogen-in-air-soil-and-plants",
+   "hormonal-signals-in-rivers",
+   "the-land-and-water-area-our-consumption-needs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 60,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-lk/autopilot/walk-autopilot-transcript-60.json",
+   "finalSha256": "sha256:f0fec8e15c4ba2765ef11f8b7347027601bc76824127ac3361baa506e1e094ba",
+   "sha256": "sha256:81a8dd0c722d50c7188e69122c57e4e32abb95c14e8e79fa44fe386f21622a87",
+   "bytes": 251204,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 43,
+   "firstGoalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+   "chosenBy": "backend",
+   "startedInTurn": 42
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+     "completed": true,
+     "turn": 44,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 11,
+   "stoppedAtGoalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:25a59b184defb1538d13537a535396b768cb0c911a234d3ef6f1abf9dd03eab9",
+    "rubricRevision": "sha256:275b9913eeef9313d49c704fe9056dc5674560fb5ce2a4e21488e31161fcb739",
+    "fingerprint": "sha256:44fc761c82b6b2747f846d5f7cf44758eb16a00d8cf2f9c0bc01798db076db41",
+    "passedAt": "2026-12-25T10:07:37.721431Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 46,
+   "taskCoverage": 1,
+   "handedInTurn": 47,
+   "evaluatedInTurn": 47,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 47,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 47,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:25a59b184defb1538d13537a535396b768cb0c911a234d3ef6f1abf9dd03eab9",
+    "rubricRevision": "sha256:275b9913eeef9313d49c704fe9056dc5674560fb5ce2a4e21488e31161fcb739",
+    "fingerprint": "sha256:44fc761c82b6b2747f846d5f7cf44758eb16a00d8cf2f9c0bc01798db076db41",
+    "passedAt": "2026-12-25T10:07:37.721431Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+   "toTitle": "Endokrine Umweltstoffe reflektieren",
+   "to": {
+    "block": "hormonal-signals-in-rivers",
+    "unitId": "cd1c8ed4-231a-513b-b3f5-6e3a4e65ebb7"
+   },
+   "turn": 47,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 42,
+   "goalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 47,
+   "goalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:06:17.120Z",
+   "endedAt": "2026-12-25T10:06:54.744Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:06:55.593Z",
+   "endedAt": "2026-12-25T10:07:44.314Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1a3d8f28-b10f-54a8-81ef-b366b91ed025": "Stickstoff im Ökosystem verfolgen",
+  "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3": "Zwei Becken mit Schilf",
+  "71b21aef-796b-5506-a593-8d96b3d4b636": "Endokrine Umweltstoffe reflektieren",
+  "f22d35e5-423f-5814-87bd-253bf8504857": "Wenn der Fluss Kies anschüttet"
+ },
+ "cost": {
+  "coachUsd": 0.5428,
+  "learnerUsd": 0.1387,
+  "totalUsd": 0.6815
+ },
+ "startedAt": "2026-12-25T10:06:17.120Z",
+ "finishedAt": "2026-12-25T10:07:44.314Z",
+ "transcript": [
+  {
+   "index": 42,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Wenn der Fluss Kies anschüttet**\n\n## A · Die Kiesbank\n\n**Modellvergleich** (jeweils vom Zählwert am Anfang aus gerechnet)\n\nExponentiell: N₍neu₎ = N + 0,6·N = 1,6·N\n- 180 → 288 (beobachtet 234)\n- 234 → 374,4, also 374 (beobachtet 283)\n- 283 → 452,8, also 453 (beobachtet 319)\n\nLogistisch: ΔN = 0,6·N·(1 − N/360)\n- N = 180: 1 − 0,5 = 0,5, ΔN = 0,6·180·0,5 = 54, also 234 (beobachtet 234)\n- N = 234: 1 − 0,65 = 0,35, ΔN = 0,6·234·0,35 = 49,14, also 283,14 ≈ 283 (beobachtet 283)\n- N = 283: 1 − 283/360 ≈ 0,2139, ΔN = 0,6·283·0,2139 ≈ 36,3, also 319,3 ≈ 319 (beobachtet 319)\n\nDas logistische Modell trifft alle drei Werte, das exponentielle liegt immer zu hoch, und der Fehler wächst mit der Dichte (54, 91, 134). Das logistische Modell beschreibt die Entwicklung also besser. Der Zuwachs je Pflanze sinkt beobachtet von 54/180 = 0,30 über 49/234 ≈ 0,21 auf 36/283 ≈ 0,13. Das exponentielle Modell hält ihn dagegen bei 0,6.\n\n**Konkurrenz um Licht:** Bei dichtem Bestand beschatten sich die Pflanzen. Weniger Keimlinge kommen hoch, und die Pflanzen bilden weniger Samen. Dadurch sinkt der Zuwachs je Pflanze mit steigender Dichte. Das ist nur eine mögliche Erklärung. Auch Wasser, Nährstoffe oder Platz im Kies könnten mitwirken. Die Zähldaten allein zeigen nur die Dichteabhängigkeit, nicht die Ursache.\n\n**Zweite Fläche (180 → 261):**\n- ΔN = 261 − 180 = 81\n- 81 = 0,6·180·(1 − 180/K) = 108·(1 − 180/K)\n- 1 − 180/K = 0,75, also 180/K = 0,25 und K = **720**\n\nProbe: 1 − 180/720 = 0,75 und 108·0,75 = 81, also 180 + 81 = 261. ✓\n\n**Stichprobe:**\n- Der Rücken macht ¼ der Fläche aus, bekommt aber die Hälfte der Quadrate. Der einfache Mittelwert (27 + 15)/2 = 21 gewichtet den Rücken also doppelt so stark, wie es seinem Flächenanteil entspricht. Er vertritt die Kiesbank nicht angemessen und überschätzt sie.\n- Gewichteter Schätzwert: 0,25·27 + 0,75·15 = 6,75 + 11,25 = **18 Pflanzen je Quadrat**. Der einfache Mittelwert liegt damit um 3 zu hoch.\n\n## B · Vor dem Hochwasser\n\n**Prüfung von Miras Überlegung:** Das Hochwasser spült alle Pflanzen fort, nur reife Samen im Kies bleiben. Fällt es zwischen die beiden Reifezeiten, ist Q schon reif und hat Samen im Kies. P ist noch nicht reif und hat alle Pflanzen verloren, also 0 Samen.\n- P: 0 Samen, im nächsten Frühjahr keimt nichts aus diesem Jahrgang.\n- Q: wenige, aber vorhandene Samen, von denen im nächsten Frühjahr welche keimen.\n\nMiras Schluss ist für diesen Fall falsch. Die Samenzahl nützt nichts, wenn die Samen zum Zeitpunkt des Hochwassers noch nicht existieren. Zählen kann nur, was die Störung übersteht. Nur wenn das Hochwasser nach beiden Reifezeiten kommt, könnte P mit mehr Samen im Vorteil sein, und auch das nur, wenn die kleinen Samen ähnlich gut keimen.\n\n**Einordnung in die Idealtypen:**\n- P: Viele kleine Samen mit wenig Aufwand je Samen passen zum r-Typ. Die späte Reife passt nicht zum r-Typ, der früh fortpflanzt. P ist also gemischt.\n- Q: Wenige große Samen mit viel Reserve passen zum K-Typ. Die frühe Reife passt eher zum r-Typ. Q ist also ebenfalls gemischt.\n\nBeide Arten sind einjährig und pflanzen sich einmal fort. Es sind Idealtypen als Vergleichspunkte, keine festen Schubladen.\n\n## C · Meine eigene Zählung\n\nWegen der Jahreszeit habe ich die Kresse-Variante gemacht.\n\n**Rohprotokoll**\n- Datum: 25.12.2026, etwa 10 Minuten\n- Ortstyp: Fensterbank in der Küche (drinnen)\n- Art: Gartenkresse, gekauftes Schälchen\n- Zählregel: Ein Stängel zählt, wenn sein Fußpunkt im Quadrat liegt. Liegt der Fußpunkt auf der Linie, zählt nur die linke und die obere Kante.\n- Quadrate: je 2 cm × 2 cm, aus Pappe geschnitten\n- Plan, vorab festgelegt: Das Schälchen wurde längs in eine linke und eine rechte Hälfte geteilt. In jeder Hälfte lag je ein Quadrat oben, in der Mitte und unten, mit Abstand zueinander.\n- Einzelwerte: links 22, 27, 18 und rechts 15, 12, 20. Es gab kein leeres Quadrat.\n\n**Auswertung**\n- Mittelwert links: (22 + 27 + 18)/3 = 67/3 ≈ 22,3\n- Mittelwert rechts: (15 + 12 + 20)/3 = 47/3 ≈ 15,7\n- Unterschied: ≈ 6,7 Stängel je Quadrat, also rechts etwa 30 % weniger\n\n**Bewertung:**\n- Die Bereiche überlappen (links 18–27, rechts 12–20). Bei nur drei Quadraten je Seite ist der Unterschied deshalb nur ein Hinweis und kein sicherer Beleg.\n- Die linke Seite stand näher am Fenster. Das Licht könnte also den Unterschied verursachen, nicht die Aussaat. Das kann ich mit dieser Zählung nicht trennen.\n\n**Was schiefging:** Beim ersten Zählen kam ich im oberen linken Quadrat auf 23, beim Nachzählen auf 22. Ich habe mit der Randregel noch einmal gezählt und 22 notiert. Einige umgeknickte Stängel waren schwer zuzuordnen, deshalb ist ein Zählfehler von etwa ±1–2 je Quadrat möglich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Die Prüfung **Wenn der Fluss Kies anschüttet** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A · Modellvergleich | 4/4 | Du hast mit beiden Modellen jeweils vom Anfangswert aus gerechnet. Das logistische Modell trifft 234, 283 und 319. Das exponentielle liegt zunehmend zu hoch (288, 374, 453). Dazu kommt die Begründung über den sinkenden Zuwachs je Pflanze und die Lichtkonkurrenz, sauber als mögliche Ursache formuliert. |\n| A · Rückwärtsfrage | 4/4 | Mit 81 = 108·(1 − 180/K) kommst du auf K = 720. Die Probe durch Einsetzen stimmt (261). |\n| A · Stichprobe | 4/4 | Du hast erkannt, dass der einfache Mittelwert 21 den Rücken doppelt so stark gewichtet, wie es seinem Flächenanteil entspricht. Der flächengewichtete Wert ist 18 je Quadrat. |\n| B · Hochwasser | 4/4 | Du hast Miras Schluss widerlegt: Bei dem Hochwasser zwischen den Reifezeiten hat nur Q schon reife Samen im Kies, P hat 0. Die Zuordnung zu den Idealtypen war gegenläufig und gemischt: Die Samenzahl und Samengröße sprechen bei P für den r-Typ und bei Q für den K-Typ, die Reifezeit jeweils umgekehrt. |\n| C · Eigene Zählung | 4/4 | Dein Rohprotokoll ist vollständig: Datum, Ortstyp, Art, Zählregel mit Randregel, Seitenlänge, Lage vorab festgelegt und Einzelwerte. Die Mittelwerte 22,3 und 15,7 hast du verglichen. Du hast auch ehrlich die Grenzen genannt: Die Wertebereiche überlappen, das Licht am Fenster ist ein Störfaktor, und die Zählung hat Unsicherheit. |\n\nDie Musterlösung deckt sich mit deinem Vorgehen in allen Rechenteilen. Im Teil B betont sie zusätzlich: Wie viele Samen von Q am Ende wirklich keimen, bleibt offen. Das hast du mit „wenige, aber vorhandene Samen“ schon richtig eingeordnet.\n\nAls Nächstes steht **Stickstoff im Ökosystem verfolgen** an. Dabei geht es um den Stickstoffkreislauf und darum, warum in einem nassen Acker das Nitrat knapp werden kann, obwohl viel Stickstoff im Boden steckt.\n\nMöchtest du damit weitermachen, oder gibt es zur Prüfung noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 30.6
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stickstoff im Ökosystem verfolgen\n\nDu hast hier schon ein paar Voraussetzungen gesammelt (z. B. „Stoffkreisläufe bewerten“). Darauf bauen wir auf.\n\n**Einstiegsfrage:** Auf einem Weizenacker steht nach starkem Regen tagelang Wasser. Der Boden enthält viel Stickstoff. Trotzdem kann Nitrat knapp werden. Hast du schon eine Idee, warum?\n\nWenn dir das Thema neu ist, sag einfach Bescheid. Dann erkläre ich dir den Weg des Stickstoffs Schritt für Schritt an einem Beispiel.\n\n**Aufgabe „Zwei Wege im See“**, wenn du gleich damit starten möchtest:\n\nIn einem See binden manche Bakterien gelöstes Stickstoffgas. Beim Abbau ihrer Reste wird Ammonium frei. Nahe der Oberfläche ist das Wasser sauerstoffreich. Dort nehmen Grünalgen Nitrat auf. Abgestorbene Algen sinken zum Grund. Im Schlamm ist Sauerstoff knapp.\n\n1. Stelle den Kreislauf mit Pfeilen oder in Worten dar. Verbinde die fünf Fachbegriffe (Stickstofffixierung, Assimilation, Ammonifikation, Nitrifikation, Denitrifikation) mit den passenden Stoffen. Zeige, wo sich der Weg zum Algenprotein und der Weg zurück zum Gas trennen.\n2. Ein Sturm mischt sauerstoffreiches Wasser bis an den Grund. Wie ändern sich dort bei reichlich Ammonium und Nitrat zunächst die beiden mikrobiellen Umsetzungen, die Nitrat bilden und verbrauchen?\n3. Nach dem Sturm enthält das Wasser am Grund trotzdem weniger Nitrat pro Liter als vorher. Erkläre das mit der Durchmischung, wenn das Wasser von oben besonders nitratarm war.\n\nSchreib mir deine Gedanken oder deine Lösung, so weit du kommst. Ich helfe dir gern weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71b21aef-796b-5506-a593-8d96b3d4b636"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zur Einstiegsfrage: Bei Staunässe fehlt im Boden Sauerstoff. Dann laufen Denitrifikanten, die Nitrat zu N₂ umsetzen, und das Nitrat geht als Gas verloren. Außerdem kann Nitrat ausgewaschen werden. Der Gesamtstickstoff im Boden ist hoch, aber das pflanzenverfügbare Nitrat fehlt.\n\n**Aufgabe „Zwei Wege im See“**\n\n**1. Kreislauf**\n\n- N₂ (gelöst) → *Stickstofffixierung* (Bakterien) → NH₄⁺ bzw. Bakterienprotein\n- Abgestorbene organische Reste (Protein) → *Ammonifikation* → NH₄⁺\n- NH₄⁺ → *Nitrifikation* (nur mit O₂, über Nitrit NO₂⁻) → NO₃⁻\n- NO₃⁻ → *Assimilation* (Grünalgen, oben) → Algenprotein\n- Algen sterben, sinken ab → Ammonifikation im Schlamm → NH₄⁺\n- NO₃⁻ → *Denitrifikation* (ohne O₂, im Schlamm) → N₂\n\nDer Weg trennt sich beim Nitrat. Oben, mit Licht und Sauerstoff, nehmen die Algen es auf und bauen es in Algenprotein ein (Assimilation). Unten, wo Sauerstoff fehlt, nutzen Bakterien es zur Atmung und setzen es zu N₂ um (Denitrifikation). Dieses Gas verlässt den Kreislauf, bis es wieder fixiert wird.\n\n**2. Sturm, sauerstoffreiches Wasser am Grund**\n\n- Nitrifikation (Nitratbildung): Sie nimmt zu, weil jetzt O₂ da ist und reichlich Ammonium als Ausgangsstoff vorliegt.\n- Denitrifikation (Nitratverbrauch): Sie nimmt ab, weil O₂ sie hemmt. Die Bakterien veratmen dann lieber O₂ statt Nitrat.\n\n**3. Weniger Nitrat pro Liter am Grund**\n\nDas Wasser von oben ist nitratarm. Beim Durchmischen verdünnt es das nitratreichere Wasser vom Grund, und die Konzentration gleicht sich einem Mittelwert an. Pro Liter ist es am Grund also weniger, obwohl dort jetzt mehr Nitrat gebildet und weniger abgebaut wird. Die Verdünnung wirkt sofort, die Nitrifikation braucht länger, um das auszugleichen.\n\nIch bin nicht sicher, ob bei 1. auch Ammonium direkt von den Algen aufgenommen werden kann. Muss ich das im Kreislauf mit einzeichnen?",
+   "coach": [
+    "Sehr gut gemacht. Meiner Einschätzung nach hast du das Lernziel „Stickstoff im Ökosystem verfolgen“ gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Einstiegsfrage:** Bei Staunässe fehlt Sauerstoff. Dann überwiegt die Denitrifikation, und das Nitrat geht als Gas verloren. Dass der Gesamtstickstoff trotzdem hoch bleibt, hast du richtig erkannt.\n- **Kreislauf:** Alle fünf Umsetzungen sind mit den richtigen Stickstoffformen verknüpft, einschließlich Nitrit als Zwischenstufe. Die Verzweigung beim Nitrat hast du klar herausgearbeitet: oben Assimilation, unten Denitrifikation.\n- **Sturm:** Nitrifikation nimmt zu und Denitrifikation ab, weil Sauerstoff sie hemmt. Du hast auch erkannt, dass die Verdünnung sofort wirkt und die Nitrifikation nur langsamer nachzieht.\n\n**Zu deiner Frage:** Ja, Algen können Ammonium direkt aufnehmen, oft sogar bevorzugt, weil das Umwandeln von Nitrat Energie kostet. Für diese Aufgabe musst du das nicht einzeichnen. Als Ergänzung ist es aber richtig. Der Kreislauf hat dann eine kürzere Abkürzung: NH₄⁺ → Algenprotein.\n\nAls Nächstes wäre das Lernziel „Zwei Becken mit Schilf“ dran. Das ist eine Prüfung, die du ohne Hilfe bearbeitest und einmal abgibst. Passt das für dich, oder möchtest du vorher noch beim Stickstoff bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 14.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt beim Stickstoffkreislauf ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Becken mit Schilf\n\nDas ist eine Prüfung und funktioniert wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und keine Hinweise geben. Du kannst höchstens **12 Punkte** erreichen. Schreib deine Antworten in den Chat. Wenn du eine Zeichnung machst, schick sie als gut lesbares Foto. Pfeilschemata kannst du auch als Text oder als Folge von Sätzen schreiben.\n\n---\n\nIn einem Wasserpark wachsen Schilfpflanzen in Kies. Zwischen den Steinen leben Mikroorganismen. Einige können Luftstickstoff binden. Abgestorbene Halme bleiben im Becken.\n\n**A · Vom Halm ins Wasser.**\nVerfolge ein Stickstoffatom aus der Luft über ein Schilfprotein und die Reste des Halms zurück in die Luft. Es gelangt erst nach dem Absterben des Halms in Nitrat. Stelle diesen Kreislauf als Pfeilschema oder als Folge von Sätzen dar. Benenne die fünf Umsetzungen und gib auch die Zwischenstufe der Nitratbildung an.\n\nFür zwei Becken liegen Beispieldaten über denselben Zeitraum vor. Es fließt kein Wasser zu oder ab. Alle Werte geben die Masse des Stickstoffs in mg an. Im Modell entsteht Nitrat nur durch Nitrifikation. Für den Stickstoff im Nitrat gibt es im Modell nur drei Möglichkeiten. Er gelangt ins Schilf, wird zu Stickstoffgas oder bleibt im Nitrat.\n\n| Becken | in Nitrat zu Beginn | als Nitrat neu gebildet | aus Nitrat in Pflanzen eingebaut | in Nitrat am Ende |\n| --- | --- | --- | --- | --- |\n| West | 38 | 27 | 18 | 42 |\n| Ost | 38 | 11 | 13 | 17 |\n\nIn welchem Becken spricht die Bilanz für stärkeren Sauerstoffmangel im Kies? Berechne dazu für beide Becken die Masse des Stickstoffs, der zu Stickstoffgas wurde. Ziehe auch die Nitratbildung als zweiten Hinweis heran. Alle übrigen Bedingungen für die Mikroorganismen sind vergleichbar.\n\nIm Ostbecken soll künftig Luft durch den Kies strömen. Ammonium und abbaubare Pflanzenreste sind reichlich vorhanden. Der Anfangsvorrat ist gleich. In einem gleich langen Zeitraum nimmt das Schilf diesmal mehr Nitrat auf. Unter welcher Bedingung bleibt am Ende trotzdem mehr Nitrat übrig als bisher? Leite die Bedingung aus der Wirkung der Belüftung auf beide mikrobiellen Umsetzungen ab. Erkläre dabei die Rolle des Sauerstoffs bei der Umwandlung von Nitrit zu Nitrat.\n\n**B · Die Schilfernte.**\nIm Herbst wird ein Teil der Halme abgeschnitten. In diesem erfundenen Gespräch sagt eine Mitarbeiterin des Parks: „Mit den Halmen holen wir Stickstoff aus dem Wasserpark. Ob wir sie abfahren oder im Becken verrotten lassen, ist für die spätere Nitratbildung gleichgültig.“ Prüfe beide Aussagen. Erkläre an einem möglichen Weg des Stickstoffs, wann der Verbleib der Halme für die spätere Nitratbildung einen Unterschied macht.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71b21aef-796b-5506-a593-8d96b3d4b636"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe zur Prüfung „Zwei Becken mit Schilf\"**\n\n**A · Vom Halm ins Wasser**\n\n*Kreislauf als Pfeilschema:*\n\nN₂ (Luft) → **1. Stickstofffixierung** (Mikroorganismen) → Ammonium (NH₄⁺) → **2. Assimilation** (Schilf nimmt Ammonium oder Nitrat auf und baut es ein) → Schilfprotein → Halm stirbt ab → **3. Ammonifikation** (Destruenten bauen Protein ab) → Ammonium → **4. Nitrifikation** in zwei Schritten: Ammonium → **Nitrit (NO₂⁻)** als Zwischenstufe → Nitrat (NO₃⁻) → **5. Denitrifikation** (anaerob) → N₂ (Luft)\n\n*Bilanz:* Nitrat am Ende = Anfang + neu gebildet − von Pflanzen eingebaut − zu N₂ geworden. Also gilt: N₂ = Anfang + neu − Pflanzen − Ende.\n\n- West: 38 + 27 − 18 − 42 = **5 mg** wurden zu N₂.\n- Ost: 38 + 11 − 13 − 17 = **19 mg** wurden zu N₂.\n\nProbe: West 38 + 27 − 18 − 5 = 42 ✓. Ost 38 + 11 − 13 − 19 = 17 ✓.\n\n*Wo ist der Sauerstoffmangel stärker?* Im **Ostbecken**.\n- Erster Hinweis: Die Denitrifikation läuft nur ohne Sauerstoff. Im Osten wurden 19 mg zu N₂, im Westen nur 5 mg.\n- Zweiter Hinweis: Die Nitrifikation braucht Sauerstoff. Im Osten entstanden nur 11 mg Nitrat, im Westen 27 mg. Bei sonst vergleichbaren Bedingungen passt das zu weniger Sauerstoff im Osten.\n\n*Belüftung im Ostbecken:*\n- Die Nitrifikation wird gefördert, weil Ammonium reichlich da ist und jetzt Sauerstoff vorhanden ist. Es entsteht mehr Nitrat.\n- Die Denitrifikation wird gehemmt, weil sie ohne Sauerstoff abläuft. Es geht weniger Nitrat als N₂ verloren.\n- Das Schilf nimmt mehr Nitrat auf, nämlich 13 mg + Δ.\n- Am Ende bleibt mehr Nitrat als bisher (17 mg), wenn die Nitratbildung stärker steigt (Zuwachs gegenüber 11 mg) als die Mehraufnahme durch das Schilf, **zusammen** mit dem Nitrat, das die geringere Denitrifikation einspart (Rückgang gegenüber 19 mg).\n- Als Formel: (neu gebildet − 11) + (19 − Denitrifikation) > Δ Aufnahme.\n- Dann gilt: 38 + neu − (13 + Δ) − Denitrifikation > 17.\n\n*Rolle des Sauerstoffs bei Nitrit → Nitrat:* Nitritoxidierende Bakterien oxidieren Nitrit zu Nitrat. Dabei geben sie Elektronen ab und gewinnen Energie. Sauerstoff ist der letzte Elektronenakzeptor ihrer Atmungskette und nimmt die Elektronen auf. Ohne O₂ stoppt dieser Schritt, und Nitrit sammelt sich an oder es entsteht kein Nitrat.\n\n**B · Die Schilfernte**\n\n*Aussage 1* („Mit den Halmen holen wir Stickstoff aus dem Wasserpark\"): **richtig.** Die Halme enthalten Stickstoff in Proteinen. Wer sie abfährt, exportiert diesen Stickstoff aus dem System.\n\n*Aussage 2* („Ob abfahren oder verrotten, ist für die Nitratbildung gleichgültig\"): **falsch.**\n\n*Möglicher Weg:*\n- Bleibt der Halm im Becken, gilt: Halmprotein → Ammonifikation → Ammonium → Nitrifikation (über Nitrit) → Nitrat. Das Schilf kann dieses Nitrat wieder aufnehmen. Der Stickstoff bleibt im Kreislauf, und die spätere Nitratbildung ist höher.\n- Wird der Halm abgefahren, fehlt dieses Ammonium. Es entsteht weniger Nitrat.\n- Ob der Verbleib einen Unterschied macht, hängt vom Sauerstoff ab. Bei genug Sauerstoff wird das Ammonium aus den Resten zu Nitrat, und der Unterschied ist deutlich. Bei Sauerstoffmangel wird weniger nitrifiziert, und ein Teil des gebildeten Nitrats geht über die Denitrifikation als N₂ verloren. Dann ist der Unterschied kleiner.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Die Prüfung „Zwei Becken mit Schilf“ ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1: Kreislauf (3/3).** Du hast alle fünf Umsetzungen richtig verknüpft: Fixierung, Assimilation ins Schilfprotein, Ammonifikation, Nitrifikation und Denitrifikation. Das Schilf baut den Stickstoff also nicht direkt aus der Luft ein. Nitrat entsteht erst nach dem Absterben des Halms. Nitrit hast du als Zwischenstufe genannt.\n- **A2: Bilanz (3/3).** Du hast 5 mg (West) und 19 mg (Ost) berechnet und mit der Probe abgesichert. Daraus hast du richtig auf stärkeren Sauerstoffmangel im Ostbecken geschlossen. Als zweiten Hinweis hast du die geringere Nitratbildung (11 mg gegenüber 27 mg) genannt.\n- **A3: Belüftung (3/3).** Deine Bedingung stimmt. Das zusätzlich gebildete Nitrat und das nicht mehr denitrifizierte Nitrat müssen zusammen größer sein als die Mehraufnahme durch das Schilf. Außerdem hast du Sauerstoff als Elektronenakzeptor bei der Nitritoxidation benannt.\n- **B: Schilfernte (3/3).** Du hast Aussage 1 als richtig und Aussage 2 als falsch bewertet. Als Weg hast du Halmprotein → Ammonium → Nitrit → Nitrat beschrieben. Dabei hast du zu Recht die Abhängigkeit vom Sauerstoff betont.\n\n**Zur Musterlösung:** Sie deckt sich inhaltlich mit deiner Abgabe. Eine Ergänzung ist der Hinweis, dass sich die Nitratmenge aus der Halmmasse allein nicht vorhersagen lässt. Das hängt von Belüftung und Verteilung im Kies ab. Du hast diese Abhängigkeit ebenfalls beschrieben.\n\nDas nächste Thema ist „Endokrine Umweltstoffe reflektieren“. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5aba706-3cfe-549c-985a-f8c8dc7e9eb3",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 19.6
+   }
+  }
+ ]
+}

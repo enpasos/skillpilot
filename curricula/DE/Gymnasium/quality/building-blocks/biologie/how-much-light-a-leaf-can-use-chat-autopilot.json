@@ -1,0 +1,807 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "9c1c6bef-dbe8-5051-9d53-73fdb4dc7ea6",
+ "label": "how-much-light-a-leaf-can-use",
+ "title": "Wie viel Licht ein Blatt nutzen kann",
+ "taskId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+ "contentSha256": "sha256:fa965da23347600672dec47def69c5b05a8ba7c86387b43365348c3a1691717c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 22: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 26: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 22: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll call it again with the correct one.\"",
+  "turn 26: working note in English before render_skillpilot_goal_visualization: \"I typed the tool name wrong. I'll call it again with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:80c6e1ad16daaa26a7749a83d0f8538d46258748c53b401bfa83e3f289f6e233",
+   "sha256": "sha256:381f7347fdb748a1327d150a2e26f9ecca6617b1fbcaf360c88807013161461c",
+   "bytes": 496405,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+   "chosenBy": "backend",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+     "completed": true,
+     "turn": 24,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+     "completed": true,
+     "turn": 27,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 25,
+   "conversation": 7,
+   "stoppedAtGoalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 26,
+   "newLearningSession": true,
+   "resumedAtGoalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b1fb822beba32a2e8a4d25a6a2e567de3ec16f5eb62ffdee012357ae9f3e9d64",
+    "rubricRevision": "sha256:6224bf85942c6fba474f582f3f25c3d12d30b5f036be0dca9629f4be83825f42",
+    "fingerprint": "sha256:48c528898a8fb6539f8d1fa7e925e2d17136693d18bc17ee3662e0e22c746f4c",
+    "passedAt": "2026-12-25T08:31:44.419151Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 0.989,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b1fb822beba32a2e8a4d25a6a2e567de3ec16f5eb62ffdee012357ae9f3e9d64",
+    "rubricRevision": "sha256:6224bf85942c6fba474f582f3f25c3d12d30b5f036be0dca9629f4be83825f42",
+    "fingerprint": "sha256:48c528898a8fb6539f8d1fa7e925e2d17136693d18bc17ee3662e0e22c746f4c",
+    "passedAt": "2026-12-25T08:31:44.419151Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+   "toTitle": "Grundlagen der Zellatmung",
+   "to": {
+    "block": "the-balance-sheet-of-cellular-respiration",
+    "unitId": "ee993719-b63e-50eb-9685-529596f784ac"
+   },
+   "turn": 29,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 22,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll call it again with the correct one."
+  },
+  {
+   "turn": 26,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the tool name wrong. I'll call it again with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:29:49.645Z",
+   "endedAt": "2026-12-25T08:30:28.012Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:30:28.694Z",
+   "endedAt": "2026-12-25T08:31:51.457Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5ef8ffbf-aed6-5952-910a-1553580bac54": "Pflanzliche Anpassungen",
+  "32f47903-0788-5c27-ac88-7464f481f2f7": "Fotosynthese modellieren",
+  "9539cd9e-88db-5bf1-addb-65cacce4ddbb": "Ein Schattennetz auf dem Schuldach",
+  "135447a0-5d55-564a-afc3-3e3fbed77819": "Grundlagen der Zellatmung",
+  "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e": "Was fehlt beim nächsten Durchgang?"
+ },
+ "cost": {
+  "coachUsd": 0.6496,
+  "learnerUsd": 0.1595,
+  "totalUsd": 0.8091
+ },
+ "startedAt": "2026-12-25T08:29:49.645Z",
+ "finishedAt": "2026-12-25T08:31:51.457Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Prüfung: Was fehlt beim nächsten Durchgang?**\n\n**A1 · Einordnung der Probe**\n\nDer Calvin-Zyklus läuft im Stroma des Chloroplasten ab.\n\n1. **Fixierung:** Das Enzym Rubisco bindet CO₂ an den Akzeptor Ribulose-1,5-bisphosphat (C5). Es entstehen 2 Moleküle 3-Phosphoglycerat (C3).\n2. **Reduktion:** 3-Phosphoglycerat wird mit ATP phosphoryliert und mit NADPH reduziert. Dabei entsteht Triosephosphat (C3), und NADP⁺ und ADP bleiben zurück.\n3. **Regeneration:** Aus Triosephosphat wird mit ATP wieder der Akzeptor RuBP gebildet.\n\nDie Probe (alles in Triosephosphat) liegt am Ende der Reduktion. Davor liegen also Fixierung und Reduktion. Danach liegt die Regeneration. Die Zuckerbausteine zweigen genau hier ab. Von 6 Triosephosphaten verlässt eines den Zyklus (zur Glucose, Saccharose oder Stärke). Die übrigen 5 gehen in die Regeneration und ergeben 3 RuBP.\n\n**A2 · Elektronenakzeptor nicht wiederverwendbar**\n\nDer Elektronenakzeptor ist NADP⁺. Es entsteht, wenn der Calvin-Zyklus NADPH verbraucht. Wenn es nicht zu den Lichtreaktionen zurückkommt, kann dort kein neues NADPH gebildet werden. Die Elektronentransportkette staut sich, weil der Endakzeptor fehlt. Die Reduktion von 3-Phosphoglycerat zu Triosephosphat bleibt aus. 3-Phosphoglycerat häuft sich an, und es gibt kein Triosephosphat für die Regeneration. Dann fehlt RuBP, und die Fixierung stockt auf Dauer.\n\nDie Lichtreaktionen bilden aus ADP + Pᵢ das ATP (Protonengradient, ATP-Synthase) und aus NADP⁺ + Elektronen + H⁺ das NADPH. Die Elektronen kommen aus der Wasserspaltung, dabei entsteht O₂. Der Zyklus nutzt ATP für Reduktion und Regeneration und NADPH für die Reduktion.\n\nOrt der Lichtreaktionen: Thylakoidmembran der Chloroplasten.\n\n**A3 · Kohlenstoffbilanz**\n\nRechenweg: 21 Akzeptoren × 5 C = 105 C, dazu 21 C aus CO₂, zusammen 126 C.\nAm Ende der Variante sind es 12 Akzeptoren × 5 C = 60 C.\nDer Rest, 126 − 60 = 66 C, steckt in abgezweigten Zuckerbausteinen. Mit 3 C je Triosephosphat sind das 66 : 3 = **22 Zuckerbausteine**.\n\nProbe: Kontrolle: 126 − 105 = 21 C, also 7 Bausteine (passt zum Verhältnis 1 von 6 Triosen). Variante: 22 + 20 Triosen für die Regeneration = 42 Triosen = 126 C. Das stimmt.\n\nDie 12 neuen Akzeptoren können höchstens **12 Moleküle CO₂** binden (je eines), bevor weitere Akzeptoren entstehen.\n\n**B1 · Befund ohne neue Fixierung**\n\nDas Gas wird beim Ausschalten durch unmarkiertes ersetzt. Neu fixierter Kohlenstoff ist also unmarkiert und kann die Markierung in der Glucose nicht erhöhen. Beim Ausschalten sind aber schon markierte Zuckerbausteine und Zwischenprodukte im Blatt, zum Beispiel Triosephosphate, Zuckerphosphate und Speicherstoffe. Sie werden danach weiter zu Glucose umgesetzt. Die Markierung bleibt am Atom, daher steigt der markierte Anteil in der Glucose auch ohne neue Fixierung. Die Deutung ist damit nicht belegt.\n\n**B2 · Name „Dunkelreaktion\"**\n\nDer Name sagt nur, dass die Reaktionen keine Photonen direkt brauchen. Sie sind aber indirekt vom Licht abhängig, weil sie ATP und NADPH aus den Lichtreaktionen brauchen. Auch einige Enzyme des Zyklus werden bei Licht aktiviert. „Dunkelreaktion\" heißt also nicht, dass der Zyklus dauerhaft im Dunkeln läuft. Besser ist „lichtunabhängige Reaktionen\".\n\n**B3 · Fehlender Nachschub im Dunkeln**\n\nIm Dunkeln werden kein ATP und kein NADPH neu gebildet. Die Vorräte sind schnell verbraucht, und NADP⁺ und ADP häufen sich an. Die Reduktion stoppt, und 3-Phosphoglycerat staut sich. Es entsteht kaum noch Triosephosphat, und die Regeneration kommt zum Erliegen. RuBP wird nicht nachgebildet, und ohne Akzeptor stoppt die Fixierung. Der Zyklus läuft nur kurz weiter, solange noch Vorrat da ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Dass sie bestanden ist, ist gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3/3):** Du hast die Probe richtig zwischen Reduktion und Regeneration eingeordnet. Dort zweigen die Zuckerbausteine ab, und du hast den Ort (Stroma) und das Enzym (Rubisco) genannt. Das Verhältnis von 1 Triosephosphat zu 5 für die Regeneration passt dazu.\n- **A2 (3/3):** Du hast sauber begründet, dass ohne NADP⁺ kein neues NADPH entsteht. Dann stockt die Reduktion von 3-Phosphoglycerat, und es fehlt der Nachschub für die Regeneration. Auch die Thylakoidmembran als Ort der Lichtreaktionen stimmt.\n- **A3 (3/3):** Du hast 126 C − 60 C = 66 C und damit 22 Zuckerbausteine ermittelt. Die Höchstzahl von 12 CO₂ stimmt ebenfalls. Deine Probe mit 42 Triosen bestätigt das.\n- **B (3/3):** Du hast die Deutung zu Recht entkräftet. Die schon markierten Zwischenprodukte werden weiter zu Glucose umgesetzt, und neues Gas wäre unmarkiert. „Dunkelreaktion\" hast du richtig als „nicht direkt lichtabhängig, aber indirekt auf ATP und NADPH angewiesen\" erklärt.\n\n**Zur Musterlösung:** Sie sagt dasselbe wie deine Abgabe. Sie hält bei B außerdem fest, dass der Befund offenlässt, ob nach dem Ausschalten noch kurz neues Gas gebunden wurde. Das Modell zeigt aber, dass eine Fixierung die ganze Nacht über nicht tragen würde.\n\nAls Nächstes steht das Thema **Pflanzliche Anpassungen** an. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 27.3
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll call it again with the correct one.",
+    "Dein aktives Lernziel: Pflanzliche Anpassungen\n\nSchön, dass du weitermachst! Stell dir einen trockenen, sonnigen Hang vor. Dort stehen Sträucher mit schmalen, festen Blättern. Unten am feuchten Bach wachsen große, weiche Blätter.\n\n**Was hat die Form eines Blatts mit seinem Wasservorrat zu tun?**\n\nHast du schon eine erste Idee? Schreib einfach, was dir einfällt, zum Beispiel zu Blattfläche, Cuticula oder Spaltöffnungen. Wenn das Thema neu für dich ist, erkläre ich es dir gern Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "32f47903-0788-5c27-ac88-7464f481f2f7"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+      "expectedStateVersion": "16"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, an trockenen Standorten sind die Blätter schmal und fest, damit sie weniger Wasser verdunsten. Eine kleine Blattfläche hat weniger Oberfläche, und eine dicke Cuticula schützt zusätzlich. Die Spaltöffnungen sind wahrscheinlich ein Weg, über den Wasser verloren geht, aber ganz sicher bin ich da nicht.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast zwei Dinge richtig erkannt:\n\n- **Kleine Fläche:** Ein schmales Blatt verliert insgesamt weniger Wasser. Das gilt, wenn es pro Fläche gleich viel verliert wie ein breites.\n- **Dicke Cuticula:** Die wachsartige Schicht bremst den Wasserverlust durch die Blatthaut.\n\nBei den Spaltöffnungen liegst du ebenfalls richtig. Durch sie entweicht Wasserdampf aus den Lufträumen im Schwammgewebe. Es gibt aber noch einen Grund, warum die Poren nicht einfach dauerhaft zubleiben. Durch sie gelangt auch Kohlenstoffdioxid ins Blatt. Es wandert durch die Lufträume zu den Chloroplasten, vor allem im Palisadengewebe. Dort wird es für die Fotosynthese gebraucht. Die Pflanze steht also vor einem Zielkonflikt: Offene Poren bringen CO₂, kosten aber Wasser.\n\nDie Schließzellen an den Poren regeln das kurzfristig. Sie können den Spalt bei Wassermangel verengen und später wieder weiten. Das ist etwas anderes als der Bau des Blatts. Schmale Form und dicke Cuticula sind dauerhafte Merkmale, die zum Standort passen. Das nennt man Angepasstheit. Auch ein Blatt mit dicker Cuticula kann weit offene Poren haben.\n\nJetzt bist du dran, mit einem neuen Beispiel:\n\n**Wasser unter dem Kies**\nAuf einer Kiesbank ist der Boden oben oft trocken. Erst in größerer Tiefe bleibt er feucht. In diesem erfundenen Beispiel reichen die Wurzeln von Kraut R bis in diese Schicht. Seine Blätter haben eine dicke, kaum wasserdurchlässige Cuticula. Kraut S wurzelt flach. Seine Cuticula lässt mehr Wasser durch.\n\n1. Wie helfen die beiden Merkmale von R bei langer Trockenheit?\n2. Welcher Unterschied im Wasserverlust durch die Cuticula ist selbst dann noch zu erwarten, wenn beide Kräuter ihre Spaltöffnungen vollständig schließen? Vergleiche gleich große Blattflächen bei gleicher Temperatur, Luftfeuchte und Windstärke.\n3. Nach einem kurzen Schauer sind nur die obersten Bodenschichten neu durchfeuchtet. S öffnet seine Poren wieder. Erkläre, wie das den Zellen im Palisadengewebe zugutekommt und welchen Preis das Kraut dafür zahlt.\n\nNimm dir die Zeit, die du brauchst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** R hat tiefe Wurzeln, die bis zur feuchten Schicht reichen. So bekommt das Kraut auch bei langer Trockenheit Wasser nach. Die dicke Cuticula verhindert, dass es über die Blatthaut viel Wasser verliert. R hat also Nachschub und gleichzeitig wenig Verlust.\n\n**2.** Wenn beide Kräuter ihre Spaltöffnungen ganz schließen, verliert S trotzdem mehr Wasser als R. Das Wasser geht dann nur noch durch die Cuticula, und die von S ist durchlässiger. R verliert bei gleich großer Fläche und gleichen Bedingungen weniger Wasser.\n\n**3.** Wenn S die Poren öffnet, kann CO₂ durch die Spaltöffnungen und die Lufträume zu den Chloroplasten im Palisadengewebe wandern. Die Zellen können dann wieder Fotosynthese machen und Zucker bilden. Der Preis dafür ist, dass durch die offenen Poren auch Wasserdampf entweicht. S wurzelt flach und hat nur das Wasser aus der obersten Schicht, die schnell wieder austrocknet. Deshalb kann es bald Wassermangel bekommen und welken.\n\nStimmt das so? Bei Aufgabe 2 war ich mir am sichersten, bei Aufgabe 3 am wenigsten.",
+   "coach": [
+    "Ja, das stimmt so, und du hast es sauber begründet. Nach meiner Einschätzung ist das Lernziel „Pflanzliche Anpassungen“ damit gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Aufgabe 1:** Du hast die tiefen Wurzeln von R mit der feuchten Schicht verbunden. Dazu kam die dichte Cuticula, die den Verlust bremst. Nachschub und geringer Verlust zusammen waren die richtige Begründung.\n- **Aufgabe 2:** Hier lagst du richtig, obwohl du dir unsicher warst. Bei geschlossenen Poren geht Wasser nur noch durch die Cuticula verloren. Die von S ist durchlässiger, also verliert S bei gleicher Fläche und gleichen Bedingungen mehr.\n- **Aufgabe 3:** Das war ebenfalls richtig. Du hast den Weg des CO₂ durch Pore und Lufträume zu den Chloroplasten im Palisadengewebe beschrieben. Den Preis hast du auch genannt: Wasserdampf entweicht, und das flach wurzelnde S kann schnell welken.\n\nDie Spaltöffnungen hattest du schon am Anfang gut eingeordnet. Im Lauf der Aufgaben hast du außerdem Angepasstheit und kurzfristige Regelung auseinandergehalten.\n\nAls nächstes Thema ist „Fotosynthese modellieren“ vorgesehen. Dabei geht es um Licht, CO₂ und Temperatur als Einflussfaktoren und um die Lichtreaktion und den Calvin-Zyklus. Passt das für dich, oder möchtest du noch bei den pflanzlichen Anpassungen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel „Pflanzliche Anpassungen“ ist gespeichert. Starte einfach wieder über „Lernen starten“ auf skillpilot.com, wenn du weitermachen möchtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the tool name wrong. I'll call it again with the correct one.",
+    "Dein aktives Lernziel: Fotosynthese modellieren\n\nWeiter geht es mit der Fotosynthese. Dein Vorwissen zum Zusammenspiel der Fotosynthesereaktionen ist schon erfasst. Das hilft dir hier.\n\n**Die Leitfrage:** Ein Blatt im Schatten nimmt schon früh am Morgen mehr CO₂ auf, als es abgibt. Mittags bringt mehr Sonne kaum noch etwas. Warum?\n\nEin paar Bausteine dazu:\n- Die Messkammer zeigt die **Nettoaufnahme**, also Aufnahme minus Abgabe. Die Zellatmung läuft auch im Licht weiter und gibt CO₂ ab.\n- Beim **Lichtkompensationspunkt** gleichen sich Fotosynthese und Atmung aus, und die Anzeige steht auf 0. Das heißt nicht, dass die Fotosynthese stillsteht.\n- Bei **Lichtsättigung** bringt mehr Licht keinen Zuwachs mehr. Dann begrenzt etwas anderes, zum Beispiel CO₂ oder die Temperatur.\n\n**Aufgabe: Salat unter einer Pflanzenlampe**\n\nEin Kurs misst die Nettoaufnahme von CO₂ pro Zeit und Blattfläche in gleichen Einheiten. Gasangebot, Wasserversorgung und Porenöffnung sind gleich.\n\n| Blatttemperatur | dunkel | schwaches Licht | mittleres Licht | starkes Licht |\n| --- | --- | --- | --- | --- |\n| 16 °C | −1 | 0 | 8 | 8 |\n| 27 °C | −3 | −2 | 12 | 16 |\n\n1. Wo liegt jeweils der Lichtkompensationspunkt? Nimm einen stetigen Anstieg bis zur Sättigung an. Zeige rechnerisch, dass das wärmere Blatt bei schwachem Licht trotz des negativen Messwerts Fotosynthese betreibt. Nimm für jede Zeile eine gleichbleibende Atmung an.\n2. Vergleiche, wie die Blätter auf den Wechsel von mittlerem zu starkem Licht reagieren. Was lässt sich über den Einfluss der Temperatur sagen?\n3. Beim kühleren Blatt fällt bei schwachem Licht die Bildung von NADPH aus. ATP bleibt im Modell reichlich vorhanden. Auf welchen Wert stellt sich die Anzeige nach dem Verbrauch der NADPH-Vorräte ein? Begründe mit dem Calvin-Zyklus.\n\nVersuch es gern zuerst allein. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir den fehlenden Zusammenhang an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "135447a0-5d55-564a-afc3-3e3fbed77819"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+      "expectedStateVersion": "17"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Lichtkompensationspunkt**\n\nDie Atmung nehme ich aus dem Dunkelwert: bei 16 °C sind es 1 Einheit, bei 27 °C 3 Einheiten. Die Bruttofotosynthese ist Nettowert + Atmung.\n\n- 16 °C: Bei schwachem Licht ist die Anzeige 0. Der Lichtkompensationspunkt liegt also genau bei dieser Lichtstärke. Brutto sind das 0 + 1 = 1.\n- 27 °C: Bei schwachem Licht zeigt die Anzeige −2, bei mittlerem +12. Dazwischen geht sie durch 0. Der Lichtkompensationspunkt liegt also zwischen schwachem und mittlerem Licht. Er liegt näher am schwachen Licht, weil −2 nahe an 0 liegt. Mehr lässt sich aus den Daten nicht sagen.\n- Brutto bei 27 °C und schwachem Licht: −2 + 3 = 1. Das ist größer als 0. Das Blatt macht also Fotosynthese, aber die Atmung (3) ist größer als die Fotosynthese (1). Deshalb steht die Anzeige im Minus.\n\n**Teil 2: Mittleres zu starkem Licht**\n\n- 16 °C: Die Anzeige bleibt bei 8, brutto also bei 9. Das Blatt ist schon bei mittlerem Licht gesättigt. Mehr Licht bringt nichts. Etwas anderes begrenzt hier, und weil Gas, Wasser und Poren gleich sind, liegt es nahe, dass es die Temperatur ist.\n- 27 °C: Die Anzeige steigt von 12 auf 16, brutto von 15 auf 19. Das Blatt ist bei mittlerem Licht noch nicht gesättigt.\n- Zur Temperatur: Das wärmere Blatt erreicht höhere Raten und wird erst später gesättigt. Das passt dazu, dass die Enzyme des Calvin-Zyklus (z. B. Rubisco) bei Wärme schneller arbeiten. Die Lichtreaktion hängt kaum von der Temperatur ab. Bei Licht sieht man den Effekt also vor allem dort, wo der Calvin-Zyklus begrenzt. Da ich nur zwei Temperaturen habe, kann ich nichts zu einem Optimum sagen.\n\n**Teil 3: NADPH fällt aus (16 °C, schwaches Licht)**\n\nIm Calvin-Zyklus wird 3-Phosphoglycerat in der Reduktionsphase mit ATP und NADPH zu G3P umgesetzt. Ohne NADPH geht das nicht, auch wenn ATP reichlich da ist. Dann wird auch kein RuBP mehr nachgebildet, und die CO₂-Fixierung kommt zum Erliegen, sobald die Vorräte aufgebraucht sind. Die Fotosynthese ist dann 0. Die Atmung läuft aber weiter mit 1 Einheit (Dunkelwert bei 16 °C). Die Anzeige stellt sich also auf −1 ein, den gleichen Wert wie im Dunkeln.",
+   "coach": [
+    "Sehr gut gelöst. Nach meiner Einschätzung ist **dieses Lernziel** (Fotosynthese modellieren) gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Teil 1:** Du hast die Atmung richtig aus dem Dunkelwert abgeleitet. Bei 16 °C liegt der Kompensationspunkt genau bei schwachem Licht. Bei 27 °C liegt er zwischen schwachem und mittlerem Licht. Mit der Bruttorechnung (−2 + 3 = 1) hast du gezeigt, dass das warme Blatt trotz des negativen Messwerts Kohlenstoff bindet. Seine Atmung ist nur größer als die Fotosynthese.\n- **Teil 2:** Das kühle Blatt ist schon bei mittlerem Licht gesättigt (brutto 9 → 9). Das warme Blatt steigt noch an (brutto 15 → 19). Du hast das mit den temperaturabhängigen Enzymen des Calvin-Zyklus erklärt. Du hast auch bemerkt, dass zwei Temperaturen keine Aussage über ein Optimum erlauben.\n- **Teil 3:** Ohne NADPH kann der Calvin-Zyklus das 3-Phosphoglycerat nicht reduzieren, auch wenn ATP reichlich da ist. Die Fixierung stoppt, die Atmung läuft weiter, und die Anzeige stellt sich auf −1 ein.\n\nAls Nächstes wartet laut Plan eine **Prüfung**: „Ein Schattennetz auf dem Schuldach“. Sie wird wie eine Klausur in einem Rutsch bearbeitet, ohne Hinweise und mit einmaliger Abgabe. Sie greift die Themen Wasserverlust, Lichtbegrenzung und CO₂-Bilanz auf.\n\nMöchtest du direkt damit weitermachen, oder bleibst du lieber noch kurz bei der Fotosynthese und hast Fragen dazu?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "32f47903-0788-5c27-ac88-7464f481f2f7",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 16.3
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir die Prüfung **„Ein Schattennetz auf dem Schuldach“**. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher bespreche ich keine Teilaufgabe und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst auch ohne Wertung aussteigen. Es sind maximal **12 Punkte** möglich. Antworten kannst du schreiben oder sprechen.\n\n---\n\nIn diesem erfundenen Beispiel rankt eine Kletterpflanze am Geländer eines Schulgartens auf dem Dach. Mittags ist die Luft heiß und trocken. Der Wind streicht über die Blätter. Der Schulgartenkurs möchte wissen, wovon es abhängt, wie viel Zucker ein Blatt an einem solchen Tag aufbauen kann.\n\n**A · Blätter im Wind**\n\nDie Blattränder sind nach unten eingerollt. So entsteht auf der Unterseite eine Rinne. Alle Spaltöffnungen liegen am Grund der Rinne. Dort bewegt sich die Luft kaum.\n\n1. Erkläre, wie die Rinne den Wasserverlust verringern kann. Stell dir zum Vergleich dasselbe Blatt mit flachen Rändern und gleich weit geöffneten Poren vor. Welchen Nachteil kann die ruhige Luft für die Aufnahme von Kohlenstoffdioxid haben?\n\nDer Kurs vergleicht gleich große Blattflächen in Messkammern bei 38 °C Blatttemperatur. Die Spaltöffnungen sind gleich eng, aber noch offen. Nur die Lichtstärke und der Kohlenstoffdioxidgehalt der Luft ändern sich. Die Beispieldaten zeigen die Nettoaufnahme von CO₂ in gleichen Einheiten pro Zeit. Im Modell geht der gesamte durch Fotosynthese gebundene Kohlenstoff in Zucker über. Nur die Zellatmung setzt Kohlenstoffdioxid frei. Sie läuft in allen Kammern gleich schnell ab.\n\n| Luft | hell | sehr hell |\n| --- | --- | --- |\n| normal | 14 | 14 |\n| mit zusätzlichem CO₂ | 19 | 24 |\n\n2. Was begrenzt in der hellen Kammer mit normaler Luft den Zuckeraufbau? Vergleiche zur Begründung, was jeweils mehr Licht und mehr Kohlenstoffdioxid bei sonst gleichen Bedingungen bewirken. Um wie viel steigt die Nettoaufnahme pro Zeit in dieser Kammer, wenn der Kurs nur den Kohlenstoffdioxidgehalt erhöht?\n3. Warum wirkt sich der Wechsel von hell zu sehr hell je nach Luft unterschiedlich aus? Erkläre das mit dem Zusammenspiel von Lichtreaktion und Calvin-Zyklus. Nenne auch einen Stoff, den die Lichtreaktion aus dem Zyklus zurückerhält.\n\n**B · Unter dem Netz**\n\nDraußen vergleicht der Kurs bei normaler Luft gleich große Blattflächen über die gleiche Zeit. Wie in A geht der gebundene Kohlenstoff in Zucker über. Nur durch Zellatmung geht Kohlenstoff verloren. Die Blätter tauschen in dieser Zeit keinen Kohlenstoff mit der übrigen Pflanze aus. Beide Spalten geben Kohlenstoffmengen für die gesamte Messzeit in derselben Einheit an.\n\n| Platz | Nettoaufnahme | Abgabe durch Zellatmung |\n| --- | --- | --- |\n| in der Sonne, heißes Blatt | 14 | 9 |\n| unter dem Netz, kühleres Blatt | 18 | 5 |\n\n4. Mira meint, die untersuchte Blattfläche gewinne während der Messung unter dem Netz mehr Kohlenstoff hinzu. Also müsse die Fotosynthese dort mehr Zucker aufgebaut haben. Prüfe beide Aussagen rechnerisch. Wie stark unterscheiden sich die Zuwächse beim Kohlenstoff?\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Rinne und Wasserverlust**\nIn der Rinne bleibt die Luft ruhig. Das Wasser, das aus den Poren verdunstet, sammelt sich dort, und die Luft am Porengrund wird feuchter. Dadurch ist das Gefälle der Wasserdampfkonzentration zwischen Blattinnerem und Luft kleiner, und es verdunstet weniger Wasser. Ein flaches Blatt hat im Wind ständig trockene Luft an den Poren, also ein steileres Gefälle und mehr Wasserverlust.\nDer Nachteil der ruhigen Luft ist, dass auch das CO₂ langsamer zu den Poren gelangt. Die ruhige Schicht verlängert den Diffusionsweg. Bei gleich weit geöffneten Poren kommt dann weniger CO₂ ins Blatt, und die Fotosynthese kann dadurch begrenzt werden.\n\n**2. Begrenzung in der hellen Kammer mit normaler Luft**\n- Mehr Licht (hell → sehr hell, normale Luft): 14 → 14. Das bringt nichts.\n- Mehr CO₂ (normale Luft → zusätzliches CO₂, hell): 14 → 19. Das bringt etwas.\n\nAlso begrenzt hier das CO₂ den Zuckeraufbau. Die Poren sind eng, und das Licht reicht schon aus. Die Atmung ist in allen Kammern gleich, deshalb sind die Unterschiede in der Nettoaufnahme auch Unterschiede der Fotosynthese.\nDie Nettoaufnahme steigt um 19 − 14 = **5 Einheiten**.\n\n**3. Unterschiedliche Wirkung von hell → sehr hell**\n- Normale Luft: Der Calvin-Zyklus ist durch das wenige CO₂ begrenzt, vor allem die Fixierung durch Rubisco. Die Lichtreaktion liefert schon genug ATP und NADPH, mehr als der Zyklus verbrauchen kann. Mehr Licht ändert daher nichts (14 → 14).\n- Zusätzliches CO₂: Der Calvin-Zyklus kann schneller laufen und braucht mehr ATP und NADPH. Bei „hell“ begrenzt dann das Licht, weil die Lichtreaktion nicht genug liefert. Bei „sehr hell“ liefert sie mehr, und die Nettoaufnahme steigt (19 → 24, also +5).\n\nAus dem Zyklus erhält die Lichtreaktion zurück: NADP⁺ (außerdem ADP + Pi). Sie braucht diese Stoffe, um wieder NADPH und ATP zu bilden.\n\n**Teil B**\n\n**4. Mira**\nDie Nettoaufnahme ist schon Aufnahme minus Abgabe durch Atmung. Sie ist also der Kohlenstoffzuwachs der Blattfläche.\n- Zuwachs in der Sonne: 14\n- Zuwachs unter dem Netz: 18\n- Unterschied: 18 − 14 = **4 Einheiten** mehr unter dem Netz.\n\nMiras erste Aussage stimmt also: Die Blattfläche gewinnt unter dem Netz mehr Kohlenstoff hinzu.\nOb die Fotosynthese dort mehr Zucker aufgebaut hat, prüfe ich über die Bruttofotosynthese = Netto + Atmung:\n- Sonne: 14 + 9 = 23\n- Netz: 18 + 5 = 23\n\nDie Fotosynthese baut in beiden Fällen gleich viel auf (23). Miras zweite Aussage ist falsch. Der größere Zuwachs unter dem Netz kommt nur davon, dass das kühlere Blatt weniger Kohlenstoff durch Atmung verliert (5 statt 9, also 4 weniger). Das entspricht genau dem Unterschied von 4 beim Zuwachs.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast die Prüfung mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert und gespeichert.\n\n**Bewertung nach Teilaufgaben**\n\n- **A1 (3/3): Rinne und Wasserverlust.**\n  - Du hast richtig erklärt, dass die Luft in der Rinne feucht bleibt. Dadurch ist das Gefälle zwischen Blattinnerem und Luft kleiner, und es verdunstet weniger Wasser. Beim flachen Blatt trägt der Wind die feuchte Luft weg.\n  - Du hast auch den Nachteil genannt: Das CO₂ gelangt in der ruhigen Luft langsamer zu den Poren.\n- **A2 (3/3): Begrenzung durch CO₂.**\n  - Mehr Licht ändert nichts (14 → 14), mehr CO₂ schon (14 → 19). Deshalb begrenzt das CO₂.\n  - Der Anstieg beträgt 5 Einheiten.\n- **A3 (3/3): Lichtreaktion und Calvin-Zyklus.**\n  - Bei normaler Luft fehlt dem Zyklus CO₂, und mehr ATP und NADPH nützen ihm nichts.\n  - Mit zusätzlichem CO₂ kann der Zyklus die Produkte der Lichtreaktion nutzen, und die Aufnahme steigt (19 → 24).\n  - Du hast NADP⁺ sowie ADP und Pᵢ als Stoffe genannt, die zur Lichtreaktion zurückgehen.\n- **B (3/3): Miras Schluss.**\n  - Du hast gezeigt, dass der Zuwachs unter dem Netz um 4 Einheiten größer ist (18 − 14). Damit stimmt Miras erste Aussage.\n  - Dann hast du Netto und Atmung addiert und in beiden Fällen 23 erhalten. Die Fotosynthese ist also gleich, und der Unterschied kommt nur von der geringeren Atmung.\n\nDie Musterlösung deckt sich mit deinem Vorgehen. Ein zweiter, gleichwertiger Weg wäre bei B der Vergleich der Differenzen: Die Netto-Differenz von 4 wird durch die Atmungs-Differenz von 4 genau ausgeglichen.\n\nAls Nächstes schlägt das System **„Grundlagen der Zellatmung“** vor. Dabei skizzierst du Glykolyse, Citratzyklus und Atmungskette. Das passt gut zu dem, was du gerade über Atmung und Fotosynthese gezeigt hast.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen dazu besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9539cd9e-88db-5bf1-addb-65cacce4ddbb",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "135447a0-5d55-564a-afc3-3e3fbed77819",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 16.1
+   }
+  }
+ ]
+}

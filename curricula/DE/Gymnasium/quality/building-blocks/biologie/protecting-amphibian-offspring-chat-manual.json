@@ -1,0 +1,922 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "4b40d6e2-dc98-5a21-8824-583982d4a213",
+ "label": "protecting-amphibian-offspring",
+ "title": "Schutz für den Nachwuchs von Amphibien",
+ "taskId": "8af796bf-dd6f-5f09-bdd5-261c6d641bcc",
+ "contentSha256": "sha256:8f041707fc8b0433c4227554136c37938cc68b1e992e626a05b16218711f62d6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 111,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/manual/walk-manual-transcript-111.json",
+   "finalSha256": "sha256:6d33467e1c8ae0b50eb9c73e0db7d30f9d52f7552bbcc39b916ddb700532f571",
+   "sha256": "sha256:cb1e7bd2d774941226c6fbc44c817b510289c0657acc9cebbca0656fa1947317",
+   "bytes": 372116,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 42,
+   "firstGoalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 41
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+     "completed": true,
+     "turn": 43,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+     "completed": true,
+     "turn": 48,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 9,
+   "stoppedAtGoalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8af796bf-dd6f-5f09-bdd5-261c6d641bcc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5dc7f58a1f6c6583756412f1b8c368f57fb289692012ecfc0f1d53da66875ace",
+    "rubricRevision": "sha256:6a9388a37585c7c202f77da62ee66f4b44eeb92d547f0322bf6d7197f197d62c",
+    "fingerprint": "sha256:0201fc153f635d1074bb7e1f8e653232080bbc5b33c6f2a43321b7211a870853",
+    "passedAt": "2026-12-25T09:17:33.059171Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 49,
+   "taskCoverage": 1,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5dc7f58a1f6c6583756412f1b8c368f57fb289692012ecfc0f1d53da66875ace",
+    "rubricRevision": "sha256:6a9388a37585c7c202f77da62ee66f4b44eeb92d547f0322bf6d7197f197d62c",
+    "fingerprint": "sha256:0201fc153f635d1074bb7e1f8e653232080bbc5b33c6f2a43321b7211a870853",
+    "passedAt": "2026-12-25T09:17:33.059171Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+   "toTitle": "Veränderungen in der Pubertät",
+   "to": {
+    "block": "growing-up-at-your-own-pace",
+    "unitId": "7986c339-92ea-5fb0-b1fd-fc08af65bf78"
+   },
+   "turn": 51,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 41,
+   "goalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "8af796bf-dd6f-5f09-bdd5-261c6d641bcc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:15:57.342Z",
+   "endedAt": "2026-12-25T09:16:31.841Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:16:32.483Z",
+   "endedAt": "2026-12-25T09:17:51.759Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29": "Brutpflege und Fortpflanzung",
+  "cd1fa548-9b27-54df-89be-6a6ee3629eb9": "Gefährdung und Schutz",
+  "8af796bf-dd6f-5f09-bdd5-261c6d641bcc": "Über dem Wasser im Regenwald",
+  "91f62a7b-3b6a-5918-94ca-3f345f1f6584": "Veränderungen in der Pubertät",
+  "7b09d025-8465-505e-b196-61e1811309db": "Verantwortungsbewusst handeln"
+ },
+ "cost": {
+  "coachUsd": 0.6794,
+  "learnerUsd": 0.1363,
+  "totalUsd": 0.8157
+ },
+ "startedAt": "2026-12-25T09:15:57.342Z",
+ "finishedAt": "2026-12-25T09:17:51.759Z",
+ "transcript": [
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Brutpflege und Fortpflanzung**\n\nUm Wasserpflanzen im Teich liegen lange Schnüre mit dunklen Punkten. An Land trägt eine kleine Kröte solche Schnüre um die Hinterbeine. Was steckt in den Schnüren?\n\nDie Punkte sind **Eier**. Alle Eier, die ein Weibchen auf einmal legt, bilden ein **Gelege**.\n\n- **Erdkröte:** Sie legt meist etwa 3 000 bis 6 000 Eier. Die Eltern lassen die Schnüre im Teich zurück. Manche Eier werden gefressen, und auch die Kaulquappen haben Feinde.\n- **Geburtshelferkröte:** Sie legt nur etwa 20 bis 70 Eier. Das Männchen trägt die Eischnüre an Land um die Hinterbeine. Kurz vor dem Schlüpfen geht es mit ihnen ins Wasser. Bis dahin kommen hungrige Tiere im Teich nicht an die Eier heran. Auch das ist Brutpflege.\n\nHat die Erdkröte also auf jeden Fall mehr Nachwuchs? Du kennst nur die Zahl der Eier. Für den Vergleich fehlt noch, wie viele Junge bei jeder Art überleben.\n\nJetzt bist du dran. Die Eizahlen sind Beispiele:\n\nEin Grasfroschweibchen legt einen Ballen mit 1 200 Eiern ins Wasser. Die Eltern bewachen ihn nicht. Bei der Großen Wabenkröte bringt das Männchen 80 Eier auf den Rücken des Weibchens. Um jedes Ei bildet sich eine Hauttasche mit einer Abdeckung. Später kommen kleine Kröten aus den Hauttaschen.\n\n1. Vergleiche Eizahl und Brutpflege der beiden Arten. Um wie viele Eier unterscheiden sich die Gelege?\n2. Was müsste ein Tier, das Eier frisst, bei der Wabenkröte erst überwinden, wenn die Taschen geschlossen sind?\n\nSchreib mir gern zuerst deine eigene Idee. Wenn du Hilfe möchtest, erkläre ich es dir Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91f62a7b-3b6a-5918-94ca-3f345f1f6584"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Brutpflege und Fortpflanzung\n\nDas Bild zeigt zwei Krötenarten, die ihren Nachwuchs sehr unterschiedlich schützen.\n\n**Die Ausgangslage:** Die Erdkröte legt etwa 3 000 bis 6 000 Eier. Die Eltern lassen die Schnüre im Teich zurück, und viele Eier werden gefressen. Die Geburtshelferkröte legt nur etwa 20 bis 70 Eier. Das Männchen trägt sie an Land um die Hinterbeine und geht erst kurz vor dem Schlüpfen mit ihnen ins Wasser. Hat die Erdkröte deshalb auf jeden Fall mehr Nachwuchs? Für diesen Vergleich fehlt noch, wie viele Junge überleben.\n\n**Deine Aufgabe: „Eier auf dem Rücken“**\n\nEin Grasfroschweibchen legt einen Ballen mit 1 200 Eiern ins Wasser. Die Eltern bewachen ihn nicht. Bei der Großen Wabenkröte bringt das Männchen 80 Eier auf den Rücken des Weibchens. Um jedes Ei bildet sich eine Hauttasche mit einer Abdeckung. Später kommen kleine Kröten aus den Hauttaschen. Die Eizahlen sind Beispiele.\n\n1. Vergleiche Eizahl und Brutpflege. Um wie viele Eier unterscheiden sich die Gelege?\n2. Was müsste ein Tier, das Eier frisst, bei der Wabenkröte erst überwinden, wenn die Taschen geschlossen sind?\n\nSchreib gern deine erste Idee. Wenn du unsicher bist, erkläre ich dir zuerst etwas dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91f62a7b-3b6a-5918-94ca-3f345f1f6584"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Gelege unterscheiden sich um 1 200 − 80 = 1 120 Eier. Der Grasfrosch legt also viel mehr Eier, kümmert sich aber nicht darum. Die Wabenkröte legt nur 80 Eier, aber das Männchen bringt sie aufs Weibchen und sie sind in Hauttaschen geschützt.\n\n2. Ein Tier, das Eier frisst, müsste erst die Abdeckung und die Hauttasche um das Ei überwinden, also die Haut des Weibchens durchdringen. Das ist viel schwerer, als Eier einfach aus einem Ballen im Wasser zu fressen.\n\nMeine Vermutung: Bei der Wabenkröte überleben vermutlich mehr Eier, weil sie geschützt sind, deshalb braucht sie weniger Eier.",
+   "coach": [
+    "Das Lernziel „Brutpflege und Fortpflanzung“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Eizahlen:** Du hast den Unterschied richtig berechnet: 1 200 − 80 = 1 120 Eier.\n- **Vergleich der Brutpflege:** Du hast den ungeschützten Ballen des Grasfroschs der Wabenkröte gegenübergestellt. Bei ihr trägt das Männchen die Eier zum Weibchen, und sie liegen in Hauttaschen.\n- **Hindernis:** Du hast erklärt, dass ein Eierfresser erst Abdeckung und Hauttasche überwinden müsste.\n- **Deine Vermutung:** Mehr Schutz bedeutet bessere Überlebenschancen, und deshalb reichen weniger Eier. Das ist genau der Kerngedanke dieses Ziels.\n\nAls Nächstes schlage ich „Gefährdung und Schutz“ vor. Dabei geht es um Gefährdungen von Amphibien durch Umweltfaktoren und darum, Schutzmaßnahmen zu begründen. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cd1fa548-9b27-54df-89be-6a6ee3629eb9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gefährdung und Schutz\n\nIm Frühjahr liegen Tausende Kröteneier im Teich. Im Sommer ist der Boden rissig, und keine junge Kröte hüpft ans Ufer. Was ist passiert?\n\nStell dir vor, ein Graben leitet Wasser aus dem Teich ab. Es regnet kaum, und bald trocknen auch die letzten Pfützen aus. Kaulquappen atmen mit Kiemen und brauchen Wasser, bis sie sich zu kleinen Kröten entwickelt haben. Trocknet der Teich vorher aus, können alle Jungen dieses Jahres sterben. Tausende Eier sichern den Nachwuchs also nicht. Fachleute könnten den Abfluss bremsen, damit das Wasser länger im Teich bleibt.\n\nGefahr droht auch auf dem Weg zum Wasser. Zwischen Wald und Teich verläuft eine Straße, und beim Wandern können Kröten unter die Räder kommen. Ein Tunnel unter der Straße hilft ihnen auf die andere Seite. Ein niedriger, dichter Zaun leitet sie zum Tunneleingang. Ein Zaun ohne Durchgang würde ihnen dagegen den Weg zum Teich versperren.\n\n**Deine Aufgabe: „Die Lücke am Waldrand“**\n\nAn einer Straße endet der Zaun ein Stück vor dem Tunneleingang. Genau dort kriechen Molche auf die Fahrbahn. Auf der anderen Straßenseite liegt der Teich, in dem sie ihre Eier ablegen.\n\n1. Welche Gefahr besteht an der Lücke?\n2. Wie könnten Fachleute den Zaun so ändern, dass die Molche zum Teich gelangen?\n3. Warum wäre es ungünstig, einfach auch den Tunneleingang zu verschließen?\n\nSchreib gern deine Ideen. Wenn du unsicher bist, erkläre ich dir zuerst mehr dazu."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91f62a7b-3b6a-5918-94ca-3f345f1f6584"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Du hast „Brutpflege und Fortpflanzung“ gemeistert, und „Gefährdung und Schutz“ wartet beim nächsten Mal auf dich. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gefährdung und Schutz\n\nDie Atmung der Kaulquappen und die Brutpflege kennst du schon. Beides brauchst du hier.\n\nIm Frühjahr liegen Tausende Kröteneier im Teich. Im Sommer ist der Boden rissig, und keine junge Kröte hüpft ans Ufer. Was ist passiert? Und was droht Amphibien auf dem Weg zum Wasser?\n\nHier ist eine Aufgabe, **Die Lücke am Waldrand**:\n\nAn einer Straße endet der Zaun ein Stück vor dem Tunneleingang. Genau dort kriechen Molche auf die Fahrbahn. Auf der anderen Seite der Straße liegt der Teich, in dem sie ihre Eier ablegen.\n\n1. Welche Gefahr besteht an der Lücke?\n2. Wie könnten Fachleute den Zaun ändern, damit die Molche zum Teich gelangen?\n3. Warum wäre es ungünstig, einfach auch den Tunneleingang zu verschließen?\n\nSchreib mir gern, was dir dazu einfällt. Wenn du unsicher bist, erkläre ich dir zuerst die Zusammenhänge an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91f62a7b-3b6a-5918-94ca-3f345f1f6584"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Molche kriechen an der Lücke auf die Fahrbahn und können dort von Autos überfahren werden. Sie sind langsam und klein, deshalb werden sie leicht übersehen.\n\n2. Der Zaun müsste bis direkt an den Tunneleingang reichen, am besten so, dass er die Tiere zum Eingang hin leitet. Dann gibt es keine Lücke mehr, und die Molche laufen am Zaun entlang in den Tunnel und unter der Straße durch zum Teich.\n\n3. Wenn der Tunneleingang verschlossen wäre, kämen die Molche nicht mehr zum Teich. Der Zaun würde sie dann nur aufhalten, und sie könnten ihre Eier nicht im Wasser ablegen. Dann würde es im Teich keinen Nachwuchs geben, und die Population würde kleiner werden.",
+   "coach": [
+    "Das ist richtig und gut begründet. Du hast die Gefahr an der Lücke benannt. Du hast erklärt, warum der Zaun bis an den Tunnel reichen und die Tiere leiten muss. Außerdem hast du gesehen, dass ein verschlossener Eingang den Weg zum Teich unterbricht und so den Nachwuchs gefährdet.\n\nIn der Aufgabe ging es nur um die Straße. Zu diesem Lernziel gehört aber auch die zweite Gefahr, die Austrocknung des Teichs. Dazu eine neue Aufgabe:\n\nIn einem Teich liegen im Frühjahr Tausende Krötenlarven. Ein Graben leitet Wasser aus dem Teich ab, und es regnet kaum. Im Sommer bleiben nur noch einzelne, getrennte Pfützen übrig.\n\n1. Warum sind die Kaulquappen durch das fehlende Wasser besonders gefährdet? Denk dabei an ihre Atmung und ihre Entwicklung.\n2. Warum helfen Tausende Eier allein nicht, den Nachwuchs zu sichern?\n3. Welche Schutzmaßnahme könnten Fachleute am Graben ergreifen? Begründe, wie sie wirkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Kaulquappen atmen mit Kiemen und brauchen deshalb Wasser. Wenn der Teich austrocknet, bleiben nur kleine Pfützen übrig, in denen das Wasser schnell warm wird und wenig Sauerstoff enthält. Außerdem sind sie noch mitten in der Entwicklung. Sie haben noch keine Lungen und keine kräftigen Beine, um an Land zu gehen und ein anderes Gewässer zu suchen. Sie vertrocknen, bevor sie sich zu jungen Kröten umgewandelt haben.\n\n2. Tausende Eier helfen nicht, wenn das Wasser fehlt, bevor die Entwicklung abgeschlossen ist. Dann sterben fast alle Larven, egal wie viele es am Anfang waren. Es kommt darauf an, wie viele bis zur Verwandlung überleben und zu jungen Kröten werden.\n\n3. Fachleute könnten den Graben verschließen, zum Beispiel mit einem Damm oder einer Schwelle. Dann fließt kein Wasser mehr aus dem Teich ab, und der Wasserstand bleibt auch im Sommer höher. So haben die Kaulquappen genug Zeit und Wasser, um ihre Verwandlung abzuschließen.",
+   "coach": [
+    "Sehr gut, „Gefährdung und Schutz“ ist gemeistert und gespeichert.\n\n- **Zur Teichaufgabe:** Du hast erklärt, dass Kaulquappen mit Kiemen Wasser zum Atmen brauchen. In kleinen Pfützen wird es warm und sauerstoffarm. Außerdem können sie sich ohne Lungen und Beine nicht in ein anderes Gewässer retten. Du hast auch begründet, dass es auf die Zahl der Jungtiere ankommt, die bis zur Verwandlung überleben, und nicht auf die Zahl der Eier. Der Damm am Graben hält das Wasser im Teich, und das war eine passende Maßnahme.\n- **Zur Straßenaufgabe:** Du hast die Gefahr an der Lücke benannt. Du hast außerdem begründet, dass der Zaun die Tiere zum Tunnel leiten muss und dass ein verschlossener Eingang den Weg zum Teich versperrt.\n\nAls Nächstes schlägt das System die Prüfung **„Über dem Wasser im Regenwald“** vor. Dabei vergleichst du Eizahlen und Brutpflege zweier Froscharten, erschließt eine Gefahr beim Schlüpfen und begründest den Schutz kleiner Wasserstellen. Sie baut direkt auf dem auf, was du gerade gezeigt hast.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu Amphibien und ihrem Schutz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cd1fa548-9b27-54df-89be-6a6ee3629eb9",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8af796bf-dd6f-5f09-bdd5-261c6d641bcc"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Über dem Wasser im Regenwald\n\nDas ist eine Prüfung, die du wie eine Klassenarbeit allein bearbeitest und einmal vollständig abgibst. Bevor du abgibst, kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A · Zwei Fundorte**\n\nIn einem Wald in Mittelamerika lebt der Rotaugenlaubfrosch. Seine Eier kleben an einem Blatt über einem Teich. Die Eltern kehren nicht zum Gelege zurück. Beim Schlüpfen fallen die Kaulquappen gerade nach unten.\n\nIm selben Wald legt das Erdbeerfröschchen Eier am feuchten Boden ab. Das Männchen hält sie feucht. Das Weibchen trägt die Kaulquappen einzeln auf dem Rücken zu Pflanzen auf Bäumen. Zwischen den Blättern sammelt sich Regenwasser. Darin wachsen die Kaulquappen auf. Das Weibchen kommt später wieder und bringt ihnen Eier als Futter.\n\nFür beide Arten liegen Beispieldaten zu je einem Gelege vor.\n\n| Art | Eier | geschlüpfte Kaulquappen |\n| --- | --- | --- |\n| Rotaugenlaubfrosch | 40 | 32 |\n| Erdbeerfröschchen | 6 | 5 |\n\n1. Vergleiche die Brutpflege beider Arten von der Eiablage bis zu dem Moment, in dem die Jungen das Wasser erreichen. Wo liegen bei beiden Arten die Eier?\n2. Unter einem anderen Blatt landen frisch geschlüpfte Kaulquappen des Rotaugenlaubfroschs auf trockenem Schlamm. Bei der Eiablage hing das Blatt über Wasser. Es hängt noch an derselben Stelle. Was muss sich am Teich unter dem Blatt verändert haben? Erkläre die Gefahr für die Jungen, auch wenn mitten im Teich noch Wasser steht.\n3. Am Waldrand sollen alle Pflanzen entfernt werden, die auf Bäumen wachsen. Der Teich bleibt erhalten. Wie würdest du den Plan zum Schutz der Erdbeerfröschchen ändern? Erkläre, welche Rolle die Blätter spielen. Reicht es hier, den Teich zu erhalten?\n\n**B · Wer liegt vorn?**\n\nVon den geschlüpften Kaulquappen aus der Tabelle sterben beim Rotaugenlaubfrosch 29 und beim Erdbeerfröschchen eine. Alle übrigen werden zu Jungfröschen.\n\n„Aus dem größeren Gelege sind mehr Kaulquappen geschlüpft“, schreibt Leo in einem erfundenen Bericht. „Also sind daraus auch mehr Jungfrösche hervorgegangen.“\n\nPrüfe beide Sätze mit den Zahlen. Nenne die Eizahl und berechne die Zahl der Jungfrösche für jedes Gelege. Zeige, wie sich die beiden Gelege beim Schlüpfen und danach unterscheiden.\n\n---\n\nDu kannst deine Antworten schriftlich oder gesprochen abgeben. Schick am besten alles in einer Nachricht. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8af796bf-dd6f-5f09-bdd5-261c6d641bcc",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8af796bf-dd6f-5f09-bdd5-261c6d641bcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91f62a7b-3b6a-5918-94ca-3f345f1f6584"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8af796bf-dd6f-5f09-bdd5-261c6d641bcc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zwei Fundorte**\n\n**1.** Beim Rotaugenlaubfrosch kleben die Eier an einem Blatt über dem Teich. Die Eltern kümmern sich nicht weiter darum. Beim Schlüpfen fallen die Kaulquappen einfach ins Wasser, sie müssen also nicht getragen werden.\nBeim Erdbeerfröschchen liegen die Eier am feuchten Boden. Das Männchen hält sie feucht. Nach dem Schlüpfen trägt das Weibchen die Kaulquappen einzeln auf dem Rücken zu Pflanzen auf Bäumen. Dort sammelt sich Regenwasser zwischen den Blättern, und die Kaulquappen erreichen das Wasser.\nDer Unterschied: Beim Laubfrosch gibt es keine Brutpflege, beim Erdbeerfröschchen kümmern sich beide Eltern. Die Eier liegen beim Laubfrosch auf einem Blatt über dem Wasser, beim Erdbeerfröschchen am Boden.\n\n**2.** Der Wasserstand muss gesunken sein, vielleicht ist der Teich am Rand ausgetrocknet. Das Blatt hängt noch am selben Platz, aber darunter ist jetzt trockener Schlamm statt Wasser. Die Kaulquappen fallen senkrecht nach unten und können nicht zum Wasser kriechen. Sie atmen mit Kiemen, brauchen Wasser und trocknen aus. Dass mitten im Teich noch Wasser steht, hilft ihnen nicht, weil sie zu klein und zu schwach sind, um dorthin zu gelangen.\n\n**3.** Ich würde den Plan ändern und die Pflanzen auf den Bäumen erhalten oder nur einen Teil davon entfernen. Die Blätter sammeln das Regenwasser. Das sind die kleinen Wasserstellen, in denen die Kaulquappen aufwachsen. Ohne diese Pflanzen gäbe es keinen Ort, wo das Weibchen sie hintragen kann. Es reicht nicht, nur den Teich zu erhalten, denn das Erdbeerfröschchen nutzt den Teich gar nicht. Seine Kaulquappen wachsen in den Pflanzen auf den Bäumen auf.\n\n**B · Wer liegt vorn?**\n\nRotaugenlaubfrosch: 40 Eier, 32 Kaulquappen geschlüpft, 29 sterben. 32 − 29 = 3 Jungfrösche.\nErdbeerfröschchen: 6 Eier, 5 Kaulquappen geschlüpft, eine stirbt. 5 − 1 = 4 Jungfrösche.\n\nKontrolle: 3 + 29 = 32 und 4 + 1 = 5, stimmt.\n\nLeos erster Satz stimmt: Aus dem größeren Gelege schlüpften mehr Kaulquappen (32 gegenüber 5). Der zweite Satz stimmt nicht: Aus dem Gelege des Laubfroschs wurden nur 3 Jungfrösche, aus dem des Erdbeerfröschchens 4. Das kleinere Gelege hat also mehr Jungfrösche hervorgebracht.\n\nBeim Schlüpfen: Laubfrosch 32 von 40, das sind 80 %. Erdbeerfröschchen 5 von 6, etwa 83 %. Danach überleben beim Laubfrosch nur 3 von 32, also etwa 9 %, beim Erdbeerfröschchen 4 von 5, also 80 %. Die Brutpflege schützt die Jungen also deutlich besser, deshalb kommt es auf die überlebenden Jungfrösche an und nicht auf die Zahl der Eier oder der geschlüpften Kaulquappen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten**. „Über dem Wasser im Regenwald“ ist gemeistert und gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Brutpflege | 3/3 | Du hast den Vergleich vollständig gemacht. Beim Laubfrosch gibt es keine Betreuung, und die Larven fallen von selbst ins Wasser. Beim Erdbeerfröschchen hält das Männchen die Eier feucht, und das Weibchen trägt die Larven einzeln zu den Wasserstellen. Die Ablageorte hast du beide richtig genannt: Blatt über dem Teich und feuchter Boden. |\n| A2 Trockener Landeplatz | 3/3 | Der Wasserstand ist gesunken, und die Larven fallen senkrecht auf trockenen Schlamm. Sie brauchen als Kiemenatmer Wasser und erreichen das restliche Wasser in der Mitte nicht. |\n| A3 Schutzplan | 3/3 | Du würdest die Pflanzen auf den Bäumen erhalten. Ihre Blätter sammeln Regenwasser und sind so die kleinen Wasserstellen für die Larven. Du hast außerdem erkannt, dass der Teich allein nicht reicht. |\n| B Rechnung | 3/3 | Du hast 3 und 4 Jungfrösche richtig berechnet und die Probe gemacht. Leos erster Satz stimmt, der zweite nicht. Dein Vergleich der Überlebensraten (etwa 9 % gegenüber 80 %) geht über die Musterlösung hinaus und begründet den Zusammenhang sehr gut. |\n\nDie Musterlösung deckt sich mit deiner Antwort. Du hast nichts Wichtiges ausgelassen.\n\nAls Nächstes schlägt das System **„Veränderungen in der Pubertät“** vor. Sollen wir damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung oder zum Thema besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8af796bf-dd6f-5f09-bdd5-261c6d641bcc"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8af796bf-dd6f-5f09-bdd5-261c6d641bcc",
+      "expectedStateVersion": 41,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8af796bf-dd6f-5f09-bdd5-261c6d641bcc",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "91f62a7b-3b6a-5918-94ca-3f345f1f6584"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Veränderungen in der Pubertät\n\nStell dir vor, im Chor singt Niko plötzlich viel tiefer als früher. Ali singt noch dieselben hohen Töne wie im letzten Winter. Beide sind gleich alt. Wie passt das zusammen?\n\nDie Pubertät beginnt bei jedem Menschen unterschiedlich früh und verläuft unterschiedlich schnell. Deshalb klingen und sehen Gleichaltrige oft verschieden aus. Bei Niko ist die Stimme schon tiefer geworden. Bei Ali kann das später passieren.\n\nBei den Veränderungen unterscheidet man zwei Arten von Geschlechtsmerkmalen:\n- **Primäre Geschlechtsmerkmale** sind Organe wie Hoden, Penis und Eierstöcke. Sie sind schon bei der Geburt da und wachsen und reifen in der Pubertät weiter.\n- **Sekundäre Geschlechtsmerkmale** entstehen erst in der Pubertät, zum Beispiel die wachsende Brust, der Bartwuchs, die tiefere Stimme und kräftigere Haare unter den Armen.\n\nHier ist eine Aufgabe, **Im Museum ist ein Schild verrutscht**:\n\nIn einem erfundenen Museum siehst du ein Modell eines Kindes und ein Modell derselben Person in der Pubertät. Am zweiten Modell sind die Hoden größer. Unter den Armen sind kräftige Haare dazugekommen, und auf der Stirn sitzen Pickel.\n\n1. Beschreibe für einen Hörführer, was sich an einem primären und was sich an einem sekundären Geschlechtsmerkmal verändert hat. Erkläre dabei, wie du die beiden unterscheidest.\n2. Ein Schild mit der Aufschrift „Sekundäres Geschlechtsmerkmal“ zeigt auf die Pickel. Wohin würdest du es versetzen?\n3. Warum reicht „in der Pubertät neu“ als Begründung nicht aus?\n\nSchreib mir gern, was dir dazu einfällt. Wenn du vorher etwas erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b09d025-8465-505e-b196-61e1811309db"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

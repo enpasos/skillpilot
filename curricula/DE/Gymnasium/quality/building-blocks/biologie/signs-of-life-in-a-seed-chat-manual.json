@@ -1,0 +1,1112 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "ccd785fd-6d8e-50d5-b7cc-c4e4a2e46a23",
+ "label": "signs-of-life-in-a-seed",
+ "title": "Lebenszeichen im Samenkorn",
+ "taskId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+ "contentSha256": "sha256:916ab5df189c769fcb886e3f07a47b9c995faee611fc49b3b842ad01a2fd8e6e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "what-a-bean-needs-to-germinate",
+   "from-a-bean-plant-to-new-seeds",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [
+   "Heimische Laubbäume: Namen und Merkmale merken"
+  ],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:0bf30dbd693ec90b21c5a98476d9ddcbb2b4d4e110d8b4d16c6bf46d71b05eb9",
+   "sha256": "sha256:01a3e636600ca92a96251da708adba8a5ea80ddf3e795f5168ee509d995f434f",
+   "bytes": 436280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "8d35381e-d646-512c-b0c2-bb90c4974208",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8d35381e-d646-512c-b0c2-bb90c4974208",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0b5a91b7a9c11fe2bb6718e43623bdca5910acc28f19305c4a77f6b860db718",
+    "rubricRevision": "sha256:15e0d0e9f58bf237aecfd306c08b421f057665482d953a2225ae57fe1081ac40",
+    "fingerprint": "sha256:df46df57882db6e78c0ab5d02ade91e3d7f82c358026e4a6c0aff9212f9459bc",
+    "passedAt": "2026-12-25T08:53:11.921462Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 0.983,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0b5a91b7a9c11fe2bb6718e43623bdca5910acc28f19305c4a77f6b860db718",
+    "rubricRevision": "sha256:15e0d0e9f58bf237aecfd306c08b421f057665482d953a2225ae57fe1081ac40",
+    "fingerprint": "sha256:df46df57882db6e78c0ab5d02ade91e3d7f82c358026e4a6c0aff9212f9459bc",
+    "passedAt": "2026-12-25T08:53:11.921462Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+   "toTitle": "Fragestellungen und Untersuchungen planen",
+   "to": {
+    "block": "what-a-bean-needs-to-germinate",
+    "unitId": "b508ce92-b7e5-5760-aa7b-08526c51a014"
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "8d35381e-d646-512c-b0c2-bb90c4974208",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:50:53.527Z",
+   "endedAt": "2026-12-25T08:51:36.977Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:51:37.667Z",
+   "endedAt": "2026-12-25T08:53:32.506Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8d35381e-d646-512c-b0c2-bb90c4974208": "Biologie als Wissenschaft vom Leben beschreiben",
+  "08fa0412-7bcb-53b5-8660-5c4effa680ff": "Lebewesen nach vorgegebenen Kriterien ordnen",
+  "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba": "Kennzeichen von Lebewesen ordnen",
+  "d584b972-27ee-5dd3-b3ec-d91749a95789": "Die Lücke im Schmetterlingsfilm",
+  "d97f6957-fbc9-569c-8648-f7df5eb9dfd8": "Fragestellungen und Untersuchungen planen",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "26aa47b7-e5cc-5131-8980-0ec3271758b6": "Untersuchungen durchführen und protokollieren"
+ },
+ "cost": {
+  "coachUsd": 0.8712,
+  "learnerUsd": 0.1626,
+  "totalUsd": 1.0338
+ },
+ "startedAt": "2026-12-25T08:50:53.527Z",
+ "finishedAt": "2026-12-25T08:53:32.506Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biologie als Wissenschaft vom Leben beschreiben\n\nStell dir eine trockene Bohne vor. Sie klappert in der Tüte wie ein kleiner Stein. Woran erkennst du, ob noch Leben in ihr steckt? Genau solche Fragen stellt die Biologie. Sie ist die Wissenschaft vom Leben und braucht dafür eine Frage und Beobachtungen, mit denen sich diese Frage beantworten lässt.\n\nQuillt die Bohne in feuchter Erde auf, ist das noch kein Beweis. Das tut auch ein trockener Schwamm. Erst wenn eine weiße Spitze herauskommt, länger wird und eine Wurzel und später Blätter entstehen, siehst du Wachstum und Entwicklung. Die Bohne keimt also. Bleibt die Wurzel aus, bleibt die Frage offen. Vielleicht war es zu kalt.\n\n**Aufgabe: Besuch am Teich**\n\nAm Teich steht ein Reiher. Ab und zu stößt er den Schnabel ins Wasser. Mila fragt sich, was der Vogel dort fängt. Finn möchte wissen, wie tief der Teich ist.\n\n1. Erkläre in eigenen Worten, was die Biologie untersucht.\n2. Welche der beiden Fragen handelt direkt von einem Lebewesen?\n3. Wie könntest du diese Frage vom Ufer aus untersuchen, ohne den Reiher zu stören?\n4. Einmal kommt sein Schnabel leer aus dem Wasser. Was kannst du daraus schließen?\n\nSchreib einfach los. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8d35381e-d646-512c-b0c2-bb90c4974208"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8d35381e-d646-512c-b0c2-bb90c4974208",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d35381e-d646-512c-b0c2-bb90c4974208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "08fa0412-7bcb-53b5-8660-5c4effa680ff"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d35381e-d646-512c-b0c2-bb90c4974208",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d35381e-d646-512c-b0c2-bb90c4974208",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Biologie untersucht das Leben und die Lebewesen: wie sie aufgebaut sind, wie sie wachsen und sich entwickeln, was sie fressen und wie sie sich verhalten. Dafür stellt man Fragen und beantwortet sie mit Beobachtungen.\n\n2. Milas Frage handelt direkt von einem Lebewesen, nämlich davon, was der Reiher fängt. Finns Frage betrifft nur den Teich, also die Tiefe des Wassers, und nicht direkt ein Lebewesen.\n\n3. Ich könnte vom Ufer aus mit einem Fernglas beobachten, in einiger Entfernung und ruhig. Jedes Mal, wenn der Reiher zustößt, schaue ich, was im Schnabel ist, und schreibe es auf, zum Beispiel Fisch, Frosch oder Insekt. Ich zähle auch, wie oft er zustößt und wie oft er etwas fängt, damit ich nicht nur einmal schaue.\n\n4. Aus einem leeren Schnabel kann ich nur schließen, dass er diesmal nichts gefangen hat oder dass ich es nicht gesehen habe, weil die Beute vielleicht sehr klein war. Ich kann daraus nicht schließen, dass im Teich nichts lebt. Dafür brauche ich mehrere Beobachtungen.",
+   "coach": [
+    "Das war richtig gut. In deiner Antwort steckt alles, was für dieses Ziel nötig war:\n\n- **Biologie beschreiben:** Du hast Leben, Aufbau, Wachstum, Entwicklung, Ernährung und Verhalten genannt. Außerdem hast du gesagt, dass man Fragen mit Beobachtungen beantwortet.\n- **Die richtige Frage wählen:** Milas Frage zur Beute des Reihers handelt direkt von einem Lebewesen. Finns Frage nach der Tiefe betrifft nur den Teich.\n- **Beobachtung aus der Ferne:** Du beobachtest mit dem Fernglas, notierst die Beute und zählst Stöße und Fänge. So schaust du nicht nur einmal hin.\n- **Vorsichtiger Schluss:** Ein leerer Schnabel sagt nur etwas über diesen einen Stoß. Du hast zu Recht gesagt, dass man daraus nicht schließen kann, dass im Teich nichts lebt.\n\nAus meiner Sicht hast du das Ziel „Biologie als Wissenschaft vom Leben beschreiben“ gemeistert. Es ist gespeichert.\n\nAls Nächstes schlage ich „Lebewesen nach vorgegebenen Kriterien ordnen“ vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d35381e-d646-512c-b0c2-bb90c4974208",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d35381e-d646-512c-b0c2-bb90c4974208",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "08fa0412-7bcb-53b5-8660-5c4effa680ff"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lebewesen nach vorgegebenen Kriterien ordnen\n\nUnter einer Hecke liegen Blätter. Ein herzförmiges Blatt liegt neben einem länglichen. Können die beiden trotzdem in dieselbe Gruppe gehören? Ja, das hängt davon ab, wonach du ordnest. Das Merkmal, auf das du achtest, heißt **Kriterium**.\n\nSoll der Blattrand entscheiden, bildest du zwei Gruppen: „glatter Rand“ und „gezähnter Rand“. Dafür fährst du in Gedanken am Rand jedes Blattes entlang. Findest du keine Zähnchen, kommt das Blatt zu „glatter Rand“, auch wenn die Form verschieden ist. Wechselst du mitten beim Ordnen das Kriterium, gerät alles durcheinander. Du kannst die Blätter auch in eine **Reihe** bringen, zum Beispiel nach der Länge, das kürzeste zuerst. Diese Reihenfolge kannst du aus der Form allein nicht ablesen.\n\n**Aufgabe: Tiere auf der Mauer**\n\nAuf einer Mauer sitzt eine Spinne mit acht Beinen. Daneben laufen eine Ameise und ein Käfer mit je sechs Beinen. Eine erwachsene Kellerassel hat vierzehn Laufbeine.\n\n1. Bilde Gruppen nach der Zahl der Laufbeine.\n2. Bring die Gruppen in eine Reihe. Beginne mit der kleinsten Beinzahl.\n3. Die Tiere stehen auf Karten. Auf einer weiteren Karte steht nur „klein und schwarz“. Wo kommt diese Karte hin? Begründe.\n\nProbier es gern selbst. Wenn du unsicher bist, helfe ich dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d97f6957-fbc9-569c-8648-f7df5eb9dfd8"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Ziel „Biologie als Wissenschaft vom Leben beschreiben“ ist gespeichert. Die Aufgabe „Tiere auf der Mauer“ kannst du später in Ruhe lösen. 🌿"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 0.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lebewesen nach vorgegebenen Kriterien ordnen\n\nUnter einer Hecke liegen Blätter. Ein herzförmiges Blatt liegt neben einem länglichen. Können die beiden trotzdem in dieselbe Gruppe gehören?\n\nDas hängt davon ab, wonach du ordnest. Das Merkmal, auf das du dabei achtest, heißt **Kriterium**. Soll zum Beispiel der Blattrand entscheiden, bildest du zwei Gruppen: „glatter Rand“ und „gezähnter Rand“. Gezähnt heißt, dass am Rand kleine Spitzen wie die Zähne einer Säge sitzen. Das herzförmige und das längliche Blatt haben beide keine Zähnchen. Also gehören sie in dieselbe Gruppe, obwohl ihre Form verschieden ist.\n\nDu kannst auch eine **Reihe** bilden, etwa vom kürzesten zum längsten Blatt. Dafür vergleichst du die Längen. Die Reihenfolge lässt sich aus der Form allein nicht ablesen.\n\n**Aufgabe: Tiere auf der Mauer**\n\nAuf einer Mauer sitzt eine Spinne mit acht Beinen. Daneben laufen eine Ameise und ein Käfer mit je sechs Beinen. Eine erwachsene Kellerassel hat vierzehn Laufbeine.\n\n1. Bilde Gruppen nach der Zahl der Laufbeine.\n2. Bring die Gruppen in eine Reihe. Beginne mit der kleinsten Beinzahl.\n3. Die Tiere stehen auf Karten. Auf einer weiteren Karte steht nur „klein und schwarz“. Wo kommt diese Karte hin? Begründe.\n\nSchreib mir gern deine Lösung. Wenn du vorher eine Frage hast, stell sie einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d97f6957-fbc9-569c-8648-f7df5eb9dfd8"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gruppen nach der Zahl der Laufbeine:**\n- 6 Beine: Ameise und Käfer\n- 8 Beine: Spinne\n- 14 Beine: Kellerassel\n\n**2. Reihe, kleinste Beinzahl zuerst:**\n6 Beine (Ameise, Käfer) → 8 Beine (Spinne) → 14 Beine (Kellerassel)\n\n**3. Karte „klein und schwarz“:**\nDie Karte kann ich nicht in eine Gruppe legen. Das Kriterium ist die Zahl der Laufbeine, und auf der Karte steht nichts über Beine. „Klein und schwarz“ ist ein anderes Merkmal. Außerdem passt es zu mehreren Tieren: Eine Ameise kann klein und schwarz sein, ein Käfer auch, und eine Spinne ebenfalls. Ich würde die Karte deshalb beiseitelegen, bis man weiß, wie viele Beine das Tier hat.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt, und deine Lösung ist vollständig richtig.\n\n- **Gruppen:** Du hast Ameise und Käfer nach gleicher Beinzahl zusammengefasst. Spinne und Kellerassel stehen jeweils allein.\n- **Reihe:** 6 → 8 → 14 Laufbeine ist die richtige aufsteigende Reihenfolge.\n- **Karte „klein und schwarz“:** Du hast sie offengelassen und das gut begründet. Das Kriterium ist die Beinzahl, und die Karte sagt dazu nichts. Dein Beispiel, dass auch eine Spinne klein und schwarz sein kann, zeigt außerdem, dass das Merkmal nicht trennt.\n\nMeiner Einschätzung nach hast du das Lernziel „Lebewesen nach vorgegebenen Kriterien ordnen“ gemeistert, und ich habe es gespeichert.\n\nAls Nächstes schlage ich „Kennzeichen von Lebewesen ordnen“ vor. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kennzeichen von Lebewesen ordnen\n\nEine Schnecke frisst am Salat. Die Salatpflanze kann nicht davonkriechen. Was haben die beiden als Lebewesen gemeinsam?\n\nDafür kannst du auf fünf Dinge achten:\n\n- **Aufbau:** Beide bestehen aus **Zellen**. Das sind winzige Bausteine von Lebewesen.\n- **Stoffwechsel:** Die Schnecke zerlegt beim Verdauen das Futter und baut aus Teilen davon eigene Stoffe auf. Das grüne Blatt stellt im Licht Zucker her. Solche Vorgänge, bei denen Stoffe aufgenommen und umgewandelt werden, heißen Stoffwechsel.\n- **Wachstum und Entwicklung:** Die Schnecke wird größer. Aus einer Knospe wird eine Blüte.\n- **Fortpflanzung:** Aus Schneckeneiern schlüpfen junge Schnecken. Aus Samen wachsen neue Pflanzen. Die Jungen erben dabei von den Eltern Anleitungen, die zum Beispiel die Form des Schneckenhauses mitbestimmen.\n- **Reaktion auf die Umgebung:** Bei Berührung zieht die Schnecke ihre Fühler ein. Ein junger Stängel biegt sich zum Licht. Wer nur darauf achtet, ob etwas seinen Platz wechselt, übersieht solche Lebenszeichen bei Pflanzen.\n\n**Aufgabe: Im Eichhörnchennest**\n\nIn einer erfundenen Tiergeschichte liest du, wie ein Eichhörnchen Junge bekommt. Die Jungen trinken Milch. Ihr Körper macht daraus unter anderem Muskeln. Die Jungen werden länger. Bei einem lauten Knall zuckt ein Junges zusammen.\n\n1. Sammle vier Kennzeichen des Lebens aus der Geschichte.\n2. Ordne sie der Mutter und den Jungen zu und nenne jeweils die passende Textstelle.\n3. Ein Windstoß lässt das ganze Nest wackeln. Woran unterscheidet sich das vom Zusammenzucken?\n\nSchreib mir gern deine Lösung. Wenn du vorher Fragen hast, stell sie einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d97f6957-fbc9-569c-8648-f7df5eb9dfd8"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vier Kennzeichen aus der Geschichte:**\n- Fortpflanzung: Das Eichhörnchen bekommt Junge.\n- Stoffwechsel: Die Jungen trinken Milch, und ihr Körper macht daraus Muskeln.\n- Wachstum: Die Jungen werden länger.\n- Reaktion auf die Umgebung: Bei einem lauten Knall zuckt ein Junges zusammen.\n\n**2. Zuordnung:**\n- Mutter: Fortpflanzung. Textstelle: „ein Eichhörnchen Junge bekommt“.\n- Junge: Stoffwechsel. Textstelle: „Die Jungen trinken Milch. Ihr Körper macht daraus unter anderem Muskeln.“ Sie nehmen Stoffe auf und wandeln sie um.\n- Junge: Wachstum. Textstelle: „Die Jungen werden länger.“\n- Junge: Reaktion auf die Umgebung. Textstelle: „Bei einem lauten Knall zuckt ein Junges zusammen.“ Der Knall ist der Reiz aus der Umgebung.\n\n**3. Windstoß und Zusammenzucken:**\nBeim Windstoß wird das Nest nur von außen bewegt, wie ein Ding, das geschoben wird. Das wäre bei einem leblosen Gegenstand genauso. Beim Zusammenzucken reagiert das Junge selbst auf einen Reiz mit seinem eigenen Körper. Das ist eine Reaktion des Lebewesens und gehört deshalb zu den Kennzeichen des Lebens.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Lösung ist vollständig richtig.\n\n- **Kennzeichen und Zuordnung:** Du hast Fortpflanzung der Mutter zugeordnet und mit der Geburt belegt. Bei den Jungen hast du Stoffwechsel (Milch wird zu Muskeln), Wachstum (werden länger) und Reaktion (Zusammenzucken beim Knall) mit passenden Textstellen belegt.\n- **Windstoß und Zusammenzucken:** Du hast richtig unterschieden. Der Wind schiebt das Nest von außen, das passiert auch bei einem leblosen Gegenstand. Beim Zusammenzucken antwortet das Junge selbst auf einen Reiz.\n\nMeiner Einschätzung nach hast du das Lernziel „Kennzeichen von Lebewesen ordnen“ gemeistert, und ich habe es gespeichert.\n\nAls Nächstes sind **1 Lernkarte** dieser Einheit fällig. Möchtest du sie jetzt durchgehen? Danach würde ich dir als Nächstes die Prüfung „Die Lücke im Schmetterlingsfilm“ vorschlagen. Oder möchtest du zuerst noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Sie liegt im Kartenfenster, dort kannst du sie durchgehen und bewerten. Sag mir einfach „weiter“, wenn du fertig bist. Danach geht es mit der Prüfung „Die Lücke im Schmetterlingsfilm“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-j5",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich lade zuerst den aktuellen Stand neu, weil sich durch die Karten etwas geändert haben kann.",
+    "Die Karte ist erledigt. Jetzt geht es mit der Prüfung „Die Lücke im Schmetterlingsfilm“ weiter.",
+    "Dein aktives Lernziel: Die Lücke im Schmetterlingsfilm\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher prüfe oder kommentiere ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n**Kohlweißlinge sind Schmetterlinge.** Für einen Film über sie hat eine Klasse diese Notizen gesammelt. Der Fall ist erfunden.\n\n| Karte | Was geschieht? |\n| --- | --- |\n| R | Der Körper einer Raupe wird über mehrere Tage größer. |\n| S | Ein Falter legt Eier auf ein Kohlblatt. |\n| T | Die Raupe verdaut Kohl und baut daraus Stoffe für ihren Körper auf. |\n| U | Die Raupe wird zur Puppe. In dieser Zeit bilden sich unter der Puppenhaut die Flügel des Falters aus. |\n\n**A · Der Film**\n\n1. Was untersucht die Biologie als Wissenschaft? Nenne eine Frage zum Film, die die Karten offenlassen. Worauf würdest du beim Anschauen achten?\n2. Ordne die Karten in zwei Gruppen. Was geschieht mit dem Körper eines einzelnen Tieres? Wo geht es um Nachwuchs? Sammle für jede Gruppe die passenden Kennzeichen des Lebens. Schreib zu jeder Karte, woran du das Kennzeichen erkennst.\n3. Nach Szene S fällt die Kamera für einige Tage aus. Vorher war auf dem Blatt keine Raupe. Als die Kamera wieder läuft, sitzen dort winzige Raupen neben leeren Eihüllen. Das Blatt war in einem Behälter mit einem feinen Netz darüber. Von außen konnten keine Raupen hineingelangen. Woher stammen die Raupen wahrscheinlich? Welche Spuren stützen deine Erklärung, und wozu ist die Angabe zum Netz wichtig?\n\n**B · Die Pause**\n\nIn einem anderen erfundenen Film sitzt eine Libelle an einem Schilfhalm. „Sie rührt sich die ganze Szene über nicht“, meint Jona. „Sie ist bestimmt tot.“ Prüfe, was die Aufnahme über das Leben der Libelle aussagt. Welche spätere Aufnahme desselben Tieres könnte Jonas Schluss widerlegen?\n\nSchreib deine Antworten gern in einer Nachricht und gib sie dann ab. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d97f6957-fbc9-569c-8648-f7df5eb9dfd8"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Film**\n\n**1. Was die Biologie untersucht, und eine offene Frage**\nDie Biologie untersucht Lebewesen: wie sie aufgebaut sind, was in ihnen abläuft, wie sie sich entwickeln und wie sie mit ihrer Umgebung zusammenhängen. Eine Frage, die die Karten offenlassen: Woran erkennt der Falter ein Kohlblatt, auf das er seine Eier legt? Oder: Wie lange dauert die Puppenzeit? Beim Anschauen würde ich darauf achten, wie sich der Falter dem Blatt nähert, ob er daran landet und es betastet, und wie viele Tage zwischen den Szenen vergehen.\n\n**2. Zwei Gruppen**\n\n*Gruppe 1: Was geschieht mit dem Körper eines einzelnen Tieres? (R, T, U)*\n- Karte R: **Wachstum**. Ich erkenne es daran, dass der Körper der Raupe über mehrere Tage größer wird.\n- Karte T: **Stoffwechsel**. Ich erkenne es daran, dass die Raupe Kohl verdaut (Stoffe aufnimmt) und daraus Stoffe für den eigenen Körper aufbaut (umwandelt).\n- Karte U: **Entwicklung**. Ich erkenne es daran, dass aus der Raupe eine Puppe wird und sich dabei die Flügel des Falters ausbilden. Der Körper verändert sich in seiner Gestalt.\n\n*Gruppe 2: Nachwuchs (S)*\n- Karte S: **Fortpflanzung**. Ich erkenne es daran, dass der Falter Eier legt, aus denen neue Tiere entstehen.\n\n**3. Die Raupen nach dem Kameraausfall**\nDie winzigen Raupen stammen wahrscheinlich aus den Eiern, die der Falter in Szene S auf das Blatt gelegt hat. Sie sind in den Tagen ohne Kamera geschlüpft.\n\nSpuren, die das stützen:\n- Neben den Raupen liegen leere Eihüllen. Das sind die Reste der Eier, aus denen sie geschlüpft sind.\n- Die Raupen sind winzig, also gerade erst geschlüpft und nicht groß geworden.\n- Vorher war auf dem Blatt keine Raupe, aber es waren Eier darauf (Szene S).\n\nDie Angabe zum Netz ist wichtig, weil sie ausschließt, dass die Raupen von außen auf das Blatt gekrochen oder gelangt sind. Es konnte keine fremde Raupe hinein. Damit bleiben nur die Eier auf dem Blatt als Herkunft. Die Raupen sind also nicht einfach so aus dem Nichts entstanden, sondern aus Lebewesen (dem Falter und seinen Eiern).\n\n**B · Die Pause**\n\nDie Aufnahme zeigt nur, dass sich die Libelle in dieser einen Szene nicht bewegt. Das sagt nichts darüber, ob sie lebt. Viele Tiere sitzen lange still, etwa beim Ausruhen, Sonnen oder Lauern. Dass etwas seinen Platz nicht wechselt, ist kein sicheres Zeichen für „tot“. Jonas Schluss ist also nicht belegt, weil man aus einer kurzen Szene nicht auf das ganze Leben schließen kann.\n\nEine spätere Aufnahme, die Jonas Schluss widerlegen könnte: Die Libelle fliegt weg oder putzt sich die Augen oder Flügel. Auch wenn sie sich bei einer Annäherung oder Berührung bewegt, wäre das eine Reaktion auf die Umgebung. Dann kann sie nicht tot gewesen sein.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden: **12 von 12 Punkten**. Ich habe sie gespeichert.\n\n**A1 · Wissenschaft und offene Frage (3/3):** Du hast die Biologie als Wissenschaft vom Leben beschrieben und eine Frage genannt, die die Karten offenlassen: Woran erkennt der Falter ein Kohlblatt? Dazu hast du eine konkrete Beobachtung angegeben, nämlich wie sich der Falter dem Blatt nähert.\n\n**A2 · Kennzeichen ordnen (3/3):** R, T und U beschreiben den Körper eines einzelnen Tieres. Du hast sie richtig als Wachstum, Stoffwechsel und Entwicklung eingeordnet. S gehört zum Nachwuchs, also zur Fortpflanzung. Zu jeder Karte hast du den passenden Hinweis aus dem Text genannt.\n\n**A3 · Woher die Raupen kommen (3/3):** Du hast aus den leeren Eihüllen geschlossen, dass die Raupen aus den Eiern geschlüpft sind. Du hast auch erkannt, dass das Netz ausschließt, dass sie von außen auf das Blatt gelangt sind.\n\n**B · Die Libelle (3/3):** Du hast Jonas Schluss entkräftet, weil auch ein lebendes Tier lange still sitzen kann. Als Lebenszeichen für eine spätere Aufnahme hast du Wegfliegen, Putzen und eine Reaktion auf Annäherung genannt.\n\nDie Musterlösung stimmt in allen Punkten mit deiner Antwort überein. Bei A1 hast du sogar zwei Fragen genannt.\n\nAls Nächstes würde ich „Fragestellungen und Untersuchungen planen“ vorschlagen. Passt das, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d97f6957-fbc9-569c-8648-f7df5eb9dfd8"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fragestellungen und Untersuchungen planen\n\nEine junge Bohnenpflanze am Fenster hat kräftig grüne Blätter. Weiter hinten im Zimmer sind die neuen Blätter einer anderen Bohne blass. Liegt das am Licht?\n\nAus so einer Beobachtung planst du eine Untersuchung in diesen Schritten:\n\n- **Prüfbare Frage:** „Bleiben die neuen Blätter bei sehr wenig Licht blasser als bei viel Licht?“\n- **Hypothese:** Das ist eine begründete Vermutung, die du prüfen kannst. Hier vermutest du, dass die Blätter im Schatten blasser bleiben, weil du das hinten im Zimmer gesehen hast.\n- **Versuch planen:** Du wählst mehrere gleich alte Bohnenpflanzen derselben Sorte mit ähnlich grünen Blättern. Eine Gruppe bekommt viel Licht. Sie ist die **Kontrolle**, also die Gruppe zum Vergleichen. Ein Schirm hält den größten Teil des Lichts von der anderen Gruppe ab. Erde, Feuchtigkeit und Temperatur bleiben gleich. Du vergleichst gleich weit entwickelte neue Blätter. Blassere Blätter in der zweiten Gruppe würden zu deiner Vermutung passen.\n- **Nur eine Sache ändern:** Stellst du die zweite Gruppe einfach in den kalten Keller, änderst du auch die Temperatur. Bei einem Unterschied wüsstest du nicht, woran es lag.\n\n**Aufgabe: Am kühlen Fenster**\n\nStell dir vor, du siehst zwei Schalen mit Bohnen auf feuchter Erde. Neben der kalten Fensterscheibe siehst du noch keine Wurzeln, auf dem warmen Tisch schon.\n\n1. Welche Frage zur Temperatur ergibt sich daraus? Formuliere eine Vermutung mit Grund.\n2. Plane einen Vergleich mit einer Kontrolle. Was würdest du jeden Tag prüfen?\n3. Warum wäre ein sonniger Tisch neben der Heizung kein guter Vergleich mit einem schattigen Fensterplatz?\n\nSchreib mir gern deine Lösung. Wenn du vorher eine Frage hast, stell sie einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "26aa47b7-e5cc-5131-8980-0ec3271758b6"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

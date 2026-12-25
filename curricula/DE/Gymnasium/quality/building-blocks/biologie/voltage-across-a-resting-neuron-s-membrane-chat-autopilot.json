@@ -1,0 +1,940 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "e4c63814-49a0-51f4-9674-b35bc7abce91",
+ "label": "voltage-across-a-resting-neuron-s-membrane",
+ "title": "Spannung an der ruhenden Nervenzelle",
+ "taskId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+ "contentSha256": "sha256:de2709b4fa48498c1017d97d9e8d8a261b2c7de6623777a02af136418582bb93",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:391196110596e16988d45bf1fe4b0c82793447ca2aaf36c524acaf5cafc71af2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b6579672",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "how-species-shape-each-other-by-selection",
+   "costs-and-benefits-of-behaviour",
+   "voltage-across-a-resting-neuron-s-membrane"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 29,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-b6579672/autopilot/walk-autopilot-transcript-29.json",
+   "finalSha256": "sha256:33870b328b24527b08276b2f0e877f4f2c2db811251e0688f882351e51434f8d",
+   "sha256": "sha256:8a83b3e15f57534928a2d62c4946c95e10466ba3b141b44eb7346d78628ed926",
+   "bytes": 109027,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 18,
+   "firstGoalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+   "chosenBy": "backend",
+   "startedInTurn": 17
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+     "completed": true,
+     "turn": 19,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+     "completed": true,
+     "turn": 22,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+     "completed": true,
+     "turn": 24,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 20,
+   "conversation": 5,
+   "stoppedAtGoalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 21,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e433cac957aa4899da6feaddede697b0985ccdf2cf0c972f0d35335be66b5bd1",
+    "rubricRevision": "sha256:5d2c21d2f7768e47f4ff2ad552ee923efb0ee26e65f4e68fee6b9145efd21971",
+    "fingerprint": "sha256:52d44ef2420bc7df602a6fe62beb11a8cee491cea1a8cf2cbd645576d3d67f29",
+    "passedAt": "2026-12-25T10:25:53.197682Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 25,
+   "taskCoverage": 1,
+   "handedInTurn": 26,
+   "evaluatedInTurn": 26,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 26,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 26,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e433cac957aa4899da6feaddede697b0985ccdf2cf0c972f0d35335be66b5bd1",
+    "rubricRevision": "sha256:5d2c21d2f7768e47f4ff2ad552ee923efb0ee26e65f4e68fee6b9145efd21971",
+    "fingerprint": "sha256:52d44ef2420bc7df602a6fe62beb11a8cee491cea1a8cf2cbd645576d3d67f29",
+    "passedAt": "2026-12-25T10:25:53.197682Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+   "toTitle": "Aktionspotential und Codierung erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 28,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 17,
+   "goalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 19,
+   "goalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:23:43.230Z",
+   "endedAt": "2026-12-25T10:24:14.488Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:24:15.155Z",
+   "endedAt": "2026-12-25T10:26:25.450Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ce19b80f-d392-5851-ac92-750c85adfb3e": "Neuronaler Aufbau",
+  "1b38144f-cdbd-5dfe-a792-94669bdc31d8": "Biomembranen und Kompartimenttransport erklären",
+  "e3fb5f1d-e277-5e28-8883-45821b972607": "Ruhepotential aus Ionenverteilungen erklären",
+  "90a64f33-d13d-555d-9478-d44adcbf3d27": "Eine Zelle im Schaltplan",
+  "04d770b3-ba5e-5438-88ca-110cbaeba62c": "Aktionspotential und Codierung erklären",
+  "12cafe8d-4641-5124-81be-712249c8e1bf": "Klopfen am Höhleneingang"
+ },
+ "cost": {
+  "coachUsd": 0.8029,
+  "learnerUsd": 0.2781,
+  "totalUsd": 1.081
+ },
+ "startedAt": "2026-12-25T10:23:43.230Z",
+ "finishedAt": "2026-12-25T10:26:25.450Z",
+ "transcript": [
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung „Klopfen am Höhleneingang“, meine Bearbeitung**\n\n**A · Die Höhle verteidigen**\n\n*Takt und Anteile*\n- Üblicher Takt: 38 : 50 = 0,76, also 76 % kommen nach vorn.\n- Unregelmäßige Abstände: 11 : 50 = 0,22, also 22 %.\n- Der Unterschied beträgt 54 Prozentpunkte. Beim üblichen Takt kommen 0,76 : 0,22 ≈ 3,5-mal so viele Tiere nach vorn.\n- Rolle des Takts: Er könnte ein Signal sein, mit dem das vordere Weibchen dem hinteren sagt: „Komm, wir wehren gemeinsam ab.“ So wird die Abwehr abgestimmt.\n- Der Vergleich zeigt, dass es am Rhythmus liegt und nicht am Klopfen allgemein. Anzahl, Stärke und Gesamtdauer der Schläge sind gleich, und es gibt keinen Räuber. Das Los bestimmt die Folge, daher passen die Gruppen vorher nicht systematisch unterschiedlich.\n- Grenzen: Es fehlt eine Kontrolle ganz ohne Klopfen. Die 22 % zeigen nur, dass auch unregelmäßiges Klopfen manche Tiere nach vorn bringt. Außerdem zeigt der Versuch nur, dass die Tiere kommen, nicht, ob die Abwehr gelingt oder die Jungen überleben.\n\n*Direkte Weitergabe der vorderen Weibchen*\n- Ausweichen: 54 · 7 = 378 Junge. Das sind 378 : 65 ≈ 5,8 pro Weibchen.\n- Klopfen und Angriff: 36 · 9 = 324 Junge. Das sind 324 : 65 ≈ 5,0 pro Weibchen.\n- Direkt schneidet Klopfen und Angriff also schlechter ab (324 gegen 378).\n- Rolle des Überlebens: Überlebende ziehen beim Angriff mehr Junge groß (9 gegen 7). Aber nur 36 : 65 ≈ 55 % überleben, gegen 54 : 65 ≈ 83 % beim Ausweichen. Der Verlust an Überlebenden wiegt mehr als der Gewinn pro Überlebendem.\n\n*Gesamtfitness und r*\n- Ausweichen: 378 + r · 252.\n- Klopfen und Angriff: 324 + r · 396.\n- Selektion begünstigt Klopfen, wenn 324 + 396 r > 378 + 252 r gilt.\n- Das ergibt 144 r > 54, also r > 54 : 144 = 0,375 (3/8).\n- Grenzfall r = 0,375: Beide Seiten ergeben 472,5 (378 + 94,5 und 324 + 148,5). Die Gesamtfitness ist gleich, es gibt keinen Selektionsvorteil für Klopfen. Es ist neutral.\n- Vereinbar sind also Werte über 0,375 bis höchstens 1. Vollgeschwister oder Mutter und Tochter (r = 0,5) passen. Halbgeschwister (r = 0,25) passen nicht.\n\n**B · Nach dem Sturm**\n\n*Satz 1: „Einige Weibchen müssen ihr Verhalten geändert haben.“*\n- Das ist plausibel. Es sind dieselben markierten Tiere, alle überleben, und es gibt keine Fortpflanzung. Wenn danach mehr Weibchen angreifen, müssen einzelne Tiere vom Nicht-Angreifen zum Angreifen gewechselt haben. Mit nur einer Begegnung pro Tier und Zeitpunkt kann auch der Zufall mitspielen.\n\n*Satz 2: „Daran sieht man, wie schnell die erbliche Variante durch Selektion zugenommen hat.“*\n- Das ist nicht richtig. Selektion braucht Unterschiede im Überleben oder in der Fortpflanzung zwischen erblichen Varianten, und die Häufigkeit ändert sich erst über Generationen. Hier überleben alle, es gibt keine Brut, und es wurden dieselben Individuen verglichen. Eine Verhaltensänderung bei denselben Tieren zeigt Flexibilität und ist keine Evolution.\n\n*Mögliche Erklärung*\n- Nach dem Sturm sind viele Nischen verschüttet, Ausweichen ist oft nicht mehr möglich. Dann bleibt nur der Angriff. Die Umwelt hat die Wahl verändert. Auch der Räuber oder die Lage der Begegnung könnten sich verändert haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Takt (3/3):** 76 % gegen 22 % stimmt. Du deutest den Takt als mögliches Signal zur Abstimmung. Du hast nicht behauptet, dass der Versuch einen gemeinsamen Angriff beweist, und die fehlenden Kontrollen und Folgen für die Jungen selbst benannt.\n- **A2, direkte Weitergabe (3/3):** Du nennst beide Gesamtzahlen, 378 gegen 324. Du erklärst, dass der Überlebensnachteil (36 statt 54 Weibchen) den Vorteil je Überlebendem (9 statt 7 Junge) überwiegt.\n- **A3, Verwandtschaftsgrad (3/3):** Du hast die Ungleichung 324 + 396r > 378 + 252r hergeleitet. Daraus folgt r > 0,375. Am Grenzwert sind beide Seiten gleich (472,5), also gibt es keinen Selektionsvorteil. Die Beispiele zu r = 0,5 und 0,25 passen dazu.\n- **B, Sturm (3/3):** Du hast gesehen, dass ein Verhaltenswechsel derselben Tiere keine Zunahme einer erblichen Variante ist. Dazu fehlen Unterschiede im Überleben und in der Fortpflanzung und mehrere Generationen. Deine Erklärung mit den verschütteten Nischen passt zur Musterlösung.\n\nEin Unterschied zur Musterlösung: Sie nennt zusätzlich den Unterschied der Summen, 378 − 324 = 54 Junge, und den Zugewinn der hinteren Weibchen, 396 − 252 = 144 Junge. Du hast beides in deiner Ungleichung schon stecken.\n\nAls Nächstes steht das Lernziel **„Neuronaler Aufbau“** an. Dabei geht es um den Aufbau einer Nervenzelle und den Weg eines Signals bis zur Synapse.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "12cafe8d-4641-5124-81be-712249c8e1bf"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Neuronaler Aufbau\n\nBeim Klavierspielen läuft ein Signal aus dem Rückenmark bis zu einem Muskel im Unterarm. Wie weit kommt es dabei in einer einzigen Nervenzelle? Und was überbrückt am Ende der Botenstoff?\n\n**Kurz zum Modell:**\n- **Dendriten** sind kurze, verzweigte Fortsätze. Sie nehmen Signale anderer Zellen auf.\n- Im **Zellkörper** (mit Zellkern) und am Beginn des **Axons** wirken die ankommenden Signale zusammen. Reicht die Erregung aus, entsteht ein Nervenimpuls.\n- Das **Axon** leitet diesen elektrischen Impuls weiter. Die **Myelinhülle** isoliert es und beschleunigt die Leitung.\n- Das **Endknöpfchen** setzt einen Botenstoff frei. Er geht durch den synaptischen Spalt zur nächsten Zelle. Diese Kontaktstelle heißt chemische Synapse.\n\n**Deine Aufgabe: „Wo bleibt das Signal?“**\n\nEin Modell einer Nervenzelle erhält Signale aus beiden Ohren:\n- Eine Gruppe kurzer Äste am Zellkörper empfängt die Signale aus dem linken Ohr, eine andere die aus dem rechten.\n- Ein langer Fortsatz führt zu einer weiteren Nervenzelle. Dort liegt eine chemische Synapse.\n\n1. Stell die Zelle als beschriftete Skizze oder in Worten dar. Zeige beide Gruppen von Dendriten, Zellkörper, Axon und Endknöpfchen.\n2. Erkläre an den einzelnen Teilen, wie ein ausreichend starkes Signal von links zur nächsten Zelle gelangt.\n3. Jetzt ist genau ein Vorgang gestört. Der Impuls kommt am Ende des langen Fortsatzes an. An der Membran der nächsten Zelle kommen derselbe Botenstoff, dieselbe Menge und derselbe Zeitpunkt an wie zuvor. Die nächste Zelle reagiert trotzdem nicht. An welcher Seite der Synapse würdest du den Fehler suchen? Begründe.\n\nWenn du bei etwas unsicher bist, sag Bescheid. Dann erkläre ich es dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b38144f-cdbd-5dfe-a792-94669bdc31d8"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Skizze in Worten** (von links nach rechts):\n\n```\nDendriten links  ─┐\n(Signale linkes Ohr) ├─► Zellkörper (mit Zellkern) ─► Axonhügel ─► Axon (mit Myelinhülle) ─► Endknöpfchen ║ synaptischer Spalt ║ nächste Zelle\nDendriten rechts ─┘\n(Signale rechtes Ohr)\n```\n\n- Zwei Gruppen kurzer, verzweigter Dendriten sitzen am Zellkörper: die linke für das linke Ohr, die rechte für das rechte Ohr.\n- Vom Zellkörper geht das lange Axon ab. Es ist von der Myelinhülle umgeben.\n- Am Ende des Axons liegt das Endknöpfchen. Dahinter folgen der synaptische Spalt und die Membran der nächsten Zelle.\n\n**2. Weg eines ausreichend starken Signals von links**\n1. Die linken Dendriten nehmen das Signal aus dem linken Ohr auf.\n2. Im Zellkörper und am Beginn des Axons wirken die ankommenden Signale zusammen. Ist die Erregung insgesamt stark genug, entsteht ein Nervenimpuls. Bei einem zu schwachen Signal entsteht keiner.\n3. Das Axon leitet den elektrischen Impuls weiter. Die Myelinhülle isoliert es und macht die Leitung schneller.\n4. Im Endknöpfchen wird der Botenstoff freigesetzt.\n5. Der Botenstoff geht durch den synaptischen Spalt und bindet an die Membran der nächsten Zelle. Dort wird das Signal wieder aufgenommen. Die chemische Synapse überbrückt also den Spalt, den der elektrische Impuls nicht überspringen kann.\n\n**3. Gestörte Synapse**\nIch würde den Fehler auf der Empfängerseite suchen, also an der Membran der nächsten Zelle (postsynaptisch). Der Impuls ist angekommen, und Botenstoff, Menge und Zeitpunkt sind wie vorher. Die Senderseite (Axon, Endknöpfchen, Freisetzung) funktioniert also offenbar. Möglich wäre, dass an der Empfängermembran die passenden Rezeptoren fehlen, blockiert oder defekt sind. Dann kann der Botenstoff nicht andocken oder nichts auslösen, und die Zelle reagiert nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das hast du sehr gut gelöst. Meiner Einschätzung nach ist das Lernziel „Neuronaler Aufbau“ damit gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Modell:** Dein Modell hängt zusammen. Es enthält beide Dendritengruppen, den Zellkörper, das Axon mit Myelinhülle, das Endknöpfchen, den synaptischen Spalt und die nächste Zelle.\n- **Signalweg von links:** Du hast die Aufnahme, das Zusammenwirken am Axonanfang (mit Schwelle), die elektrische Leitung und die chemische Weitergabe an den passenden Teilen erklärt. Dabei hast du auch benannt, dass der Spalt vom elektrischen Impuls nicht überbrückt wird.\n- **Gestörte Synapse:** Du hast die Fehlersuche richtig auf die Empfängerseite gelegt. Der Impuls ist angekommen und der Botenstoff kommt unverändert an. Deshalb ist die Senderseite intakt, und die Rezeptoren an der Empfängermembran fehlen, sind blockiert oder defekt.\n\nAls Nächstes steht „Biomembranen und Kompartimenttransport erklären“ an. Dort geht es um das Flüssig-Mosaik-Modell und um passiven und aktiven Transport. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Nervenzelle fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 10
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biomembranen und Kompartimenttransport erklären\n\nZum Einstieg ein Gedanke: Wenn du die Luft anhältst, gelangt noch eine Weile Sauerstoff aus dem Blut in deine Zellen. Natriumionen aus dem Blut kommen dagegen viel schwerer durch die Lipide der Membran. Dass beides durch dieselbe Membran läuft, kannst du mit dem Flüssig-Mosaik-Modell erklären. Dazu passt die Aufgabe unten.\n\n**Aufgabe: Ein Bläschen mit Farbstoff**\n\nKünstliche Bläschen enthalten dieselbe wässrige Lösung eines ungeladenen, wasserlöslichen Farbstoffs. Außen ist anfangs reines Wasser.\n- Bei den Bläschen ohne Proteine bleibt der Farbstoff während der Beobachtung innen. Sie dienen als Kontrolle.\n- Bei ansonsten gleichen Bläschen mit einem bestimmten Kanalprotein färbt sich auch das Wasser außen.\n- Markierte Lipide verteilen sich in beiden Gruppen von einer kleinen Stelle aus über die Oberfläche.\n\nDas sind Beispieldaten.\n\n1. Erkläre die Verteilung der Lipide und den Weg des Farbstoffs mit dem Flüssig-Mosaik-Modell. Wie liegen die Lipide zwischen den beiden wässrigen Räumen?\n2. Jetzt kommt außen so viel Farbstoff dazu, dass seine Konzentration dort größer ist als innen. Wie ändert sich der Transport bei offenem Kanal? Begründe, ob dafür ATP nötig ist.\n\nSchreib einfach deine erste Idee dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir das direkt mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Lipide bilden eine Doppelschicht: Die hydrophilen Köpfe zeigen zu den wässrigen Räumen innen und außen, die hydrophoben Schwänze liegen in der Mitte. Die Lipide sind seitlich beweglich, deshalb verteilen sich die markierten Lipide, und der wasserlösliche Farbstoff kommt nicht durch die hydrophobe Mitte, sondern nur durch das Kanalprotein. Wenn außen mehr Farbstoff ist als innen, fließt er netto durch den offenen Kanal nach innen, weil er dem Konzentrationsgefälle folgt. Das ist passiver Transport (erleichterte Diffusion) und braucht kein ATP.",
+   "coach": [
+    "Das war eine starke Antwort, und ich habe das Lernziel gespeichert. Nach meiner Einschätzung beherrschst du „Biomembranen und Kompartimenttransport erklären“ damit.\n\nDas hast du gezeigt:\n- **Aufbau der Membran:** Du hast die Doppelschicht richtig beschrieben. Die hydrophilen Köpfe zeigen zu den wässrigen Räumen, die hydrophoben Schwänze liegen in der Mitte.\n- **Seitliche Beweglichkeit:** Du hast sie als Grund dafür genannt, dass sich die markierten Lipide verteilen.\n- **Weg des Farbstoffs:** Er kommt nicht durch die hydrophobe Mitte, sondern nur durch das Kanalprotein. Das erklärt den Unterschied zur Kontrolle.\n- **Neues Gefälle:** Bei mehr Farbstoff außen fließt er netto nach innen, weil er dem Konzentrationsgefälle folgt. Du hast das als erleichterte Diffusion eingeordnet, die kein ATP braucht.\n\nAls Nächstes wäre „Ruhepotential aus Ionenverteilungen erklären“ dran. Dort geht es darum, warum eine ruhende Nervenzelle ATP verbraucht, obwohl sie gerade kein Signal sendet. Passt es für dich, damit weiterzumachen, oder möchtest du zum jetzigen Thema noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b38144f-cdbd-5dfe-a792-94669bdc31d8",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ruhepotential aus Ionenverteilungen erklären\n\nEine Nervenzelle im Schlaf sendet gerade keinen Impuls und verbraucht trotzdem ATP. Wofür braucht sie in dieser Pause Energie? Das klären wir mit der folgenden Aufgabe.\n\n**Aufgabe: Die ersten Augenblicke ohne Pumpe**\n\nIn einer Simulation ruhen zwei gleiche Nervenzellen bei −72 mV. Bei beiden misst man:\n- innen 128 mmol/L Kalium und 12 mmol/L Natrium,\n- außen 5 mmol/L Kalium und 142 mmol/L Natrium.\n\nNur diese Ionen können die Membran passieren. Für Kalium ist sie in Ruhe viel durchlässiger. Alle Angaben sind Beispieldaten.\n\n1. Erkläre aus den Werten und der Durchlässigkeit, wie die Ladung an der Innenseite zustande kommt. Was treibt Natrium durch offene Kanäle?\n2. Bei einer Zelle werden jetzt alle Natrium-Kalium-Pumpen abgeschaltet. Die andere bleibt unverändert. Warum verschwindet die Spannung nicht schlagartig?\n3. Sag voraus, wie sich die Konzentrationen im Inneren mit der Zeit im Vergleich zur Kontrolle ändern. Erkläre, wofür die Kontrolle ATP verbraucht.\n\nSchreib einfach deine erste Idee dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir das direkt mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Innen ist viel Kalium, außen wenig. Weil in Ruhe viele Kaliumkanäle offen sind, diffundiert K⁺ nach außen, dem Konzentrationsgefälle folgend. Die negativen Ladungen innen (z. B. Proteine, organische Anionen) können nicht mitgehen. Dadurch wird die Innenseite negativ, und es entsteht das Ruhepotential von −72 mV. Natrium wird von zwei Kräften nach innen getrieben: vom Konzentrationsgefälle (außen 142, innen 12) und von der negativen Ladung innen. Es strömt aber nur wenig ein, weil in Ruhe nur wenige Na⁺-Kanäle offen sind.\n\n2. Die Spannung beruht auf einer winzigen Ladungstrennung direkt an der Membran. Dafür muss nur sehr wenig K⁺ wandern, und die Konzentrationen im Zellinneren ändern sich dadurch praktisch nicht. Direkt nach dem Abschalten sind die Gefälle noch fast gleich, deshalb bleibt die Spannung zunächst bestehen.\n\n3. Meine Vorhersage: Ohne Pumpe strömt durch die wenigen offenen Kanäle langsam Na⁺ ein und K⁺ aus. Innen steigt das Natrium also allmählich und das Kalium sinkt. Die Gefälle werden kleiner, und die Spannung geht langsam Richtung 0 mV. In der Kontrolle bleiben die Werte stabil. Dort bringt die Natrium-Kalium-Pumpe unter ATP-Verbrauch 3 Na⁺ nach außen und 2 K⁺ nach innen, also gegen das Konzentrationsgefälle (aktiver Transport). Damit gleicht sie den ständigen Leckstrom aus und hält die Gefälle aufrecht.",
+   "coach": [
+    "Auch dieses Lernziel ist gespeichert. Nach meiner Einschätzung beherrschst du „Ruhepotential aus Ionenverteilungen erklären“.\n\nDas hast du gezeigt:\n- **Ladung an der Innenseite:** Du hast sie mit dem Kaliumausstrom durch die offenen Kanäle erklärt. Die negativen Anionen bleiben zurück und können nicht mitgehen.\n- **Natriumeinstrom:** Du hast Konzentrationsgefälle und elektrische Anziehung als zwei getrennte Kräfte benannt.\n- **Spannung ohne Pumpe:** Sie verschwindet nicht schlagartig, weil nur eine winzige Ladungstrennung nötig ist und die Konzentrationen sich zunächst kaum ändern.\n- **Vorhersage und Pumpe:** Die Gefälle nehmen allmählich ab. Die Kontrolle verbraucht ATP, um 3 Na⁺ hinaus und 2 K⁺ hinein zu pumpen und so den Leckstrom auszugleichen.\n\nAls Nächstes steht „Eine Zelle im Schaltplan“ an. Das ist eine Prüfung: Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher gebe ich keine Hinweise und prüfe keine Teilantworten. Passt es für dich, jetzt damit weiterzumachen, oder möchtest du vorher noch etwas zum Ruhepotential fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 10
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Zelle im Schaltplan\n\n**Prüfung (maximal 12 Punkte)**\n\nBearbeite alles allein und gib am Ende einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang. Du kannst auch abgeben, was du hast, das wird dann so bewertet. Skizzen kannst du als lesbares Foto im Chat teilen. Die erklärenden Teile kannst du schriftlich oder mündlich beantworten.\n\nFür eine Ausstellung entsteht ein Computermodell mit erfundenen Messdaten. In der Mitte steht die Nervenzelle M. Sie empfängt Signale von P und Q. Ein Impuls von M erreicht über eine gemeinsame Strecke die Zellen R und S. Alle Kontakte zwischen Zellen sind chemische Synapsen.\n\n**A · Vom Schaltplan zur Membran.**\n\nStell M als beschriftete Skizze oder in Worten dar. Erkläre an ihrem Bau, wie die Signale von P und Q bis zu R und S gelangen. Gib eine Stelle an M an, an der eine Unterbrechung der Leitung nur S vom Signal abschneiden würde.\n\nEine Großansicht zeigt einen Ausschnitt der Biomembran von M. Ein markiertes Kanalprotein wandert seitlich. Hält man es am Ort fest, passieren weiterhin Kaliumionen die Membran. Erst wenn man bei festgehaltenem Kanal gezielt seine Pore verschließt, endet der Durchtritt an dieser Stelle. Erkläre diese Befunde mit dem Flüssig-Mosaik-Modell. Beschreibe dabei auch, wie die Lipide zum Wasser hin ausgerichtet sind.\n\nFür die ruhende Zelle gelten folgende Konzentrationen in Millimol pro Liter. Weitere Ionen gleichen die Ladungen in beiden Flüssigkeiten fast vollständig aus.\n\n| Ion | innen | außen |\n| --- | --- | --- |\n| Kalium | 136 mmol/L | 6 mmol/L |\n| Natrium | 13 mmol/L | 148 mmol/L |\n\nIn Ruhe verlassen durch die Kanäle mehr Kaliumionen die Zelle, als hereinkommen. Bei Natrium ist es umgekehrt. Ein Schalter öffnet zusätzliche Kanäle für genau eine dieser Ionensorten. Kurz darauf sinkt das Membranpotenzial von −66 mV auf −74 mV. Ohne Schalten bleibt es gleich. Sonst ändert sich zunächst nichts.\n- Welche Kanäle öffnet der Schalter?\n- Begründe deine Wahl und den Ausschluss der Alternative mit den Messwerten und der Ladung an der Membran.\n- Wie wirkt die stärker negative Spannung auf die Bewegung der Ionen durch die zusätzlichen offenen Kanäle, solange die Konzentrationen praktisch gleich bleiben?\n\n**B · Die gleiche Anzeige.**\n\nIn zwei anderen Modellvarianten bleibt das Ruhepotenzial jeweils bei −68 mV. In jeder Variante bleiben der Bau der Membran und die Konzentrationen konstant. Für gleich lange Zeiträume zählt das Programm die Ionen, die durch Kanäle wandern. Die Gegenrichtung ist jeweils schon abgezogen. Nur Natrium-Kalium-Pumpen gleichen diese Ströme aus.\n\n| Variante | Natrium hinein | Kalium hinaus |\n| --- | --- | --- |\n| X | 216 | 144 |\n| Y | 324 | 216 |\n\nLea meint, bei konstanter Spannung bleibe die Ladung auf jeder Seite der Membran mit der Zeit gleich. Deshalb müssten die Pumpen in beiden Varianten gleich viel ATP verbrauchen. Prüfe ihren Schluss anhand beider Ionensorten. Gib den richtigen Teil an und belege dein Urteil mit einer Rechnung.\n\nViel Erfolg! Schick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Eine Zelle im Schaltplan**\n\n**A · Vom Schaltplan zur Membran**\n\n*Skizze in Worten:* M ist ein Neuron. Die Dendriten und der Zellkörper (Soma) tragen die Synapsen von P und Q. Dahinter liegt der Axonhügel, dann das lange Axon. Das Axon ist die gemeinsame Strecke. Am Ende verzweigt es sich in zwei Endäste. Ein Ast führt mit Endknöpfchen zu R, der andere zu S.\n\n*Signalweg:*\n1. Der Impuls von P und Q kommt an einer chemischen Synapse an. Transmitter wird freigesetzt, diffundiert durch den Spalt und bindet an Rezeptoren an Dendrit oder Soma von M.\n2. Dadurch entstehen postsynaptische Potenziale. Erregende (EPSP) machen die Zelle positiver, hemmende (IPSP) negativer.\n3. Am Axonhügel werden sie summiert. Wird die Schwelle erreicht, entsteht ein Aktionspotenzial.\n4. Dieses läuft über das Axon (die gemeinsame Strecke) und teilt sich an der Verzweigung auf beide Äste auf.\n5. In den Endknöpfchen wird Transmitter freigesetzt. Über die chemischen Synapsen erreicht das Signal R und S.\n\n*Unterbrechung nur für S:* Der Endast zwischen Verzweigung und S, oder das Endknöpfchen an der Synapse zu S. Dort fehlt das Signal nur bei S. Bei einer Unterbrechung im gemeinsamen Axon wären R und S beide betroffen.\n\n*Flüssig-Mosaik-Modell:*\n- Die Membran ist eine fluide Lipiddoppelschicht. Die Proteine schwimmen darin wie Mosaiksteine und können seitlich wandern.\n- Die Lipide liegen mit den hydrophilen Köpfen zum Wasser innen und außen. Die hydrophoben Schwänze zeigen nach innen in die Mitte der Membran.\n- Der Durchtritt der K⁺-Ionen hängt nicht von der Bewegung des Kanals ab. Er läuft durch die Pore des Kanalproteins, deshalb geht er auch beim festgehaltenen Kanal weiter.\n- Geladene Ionen können die hydrophobe Mitte nicht durchqueren. Sie kommen nur durch die Pore. Wird die Pore verschlossen, endet der Durchtritt an dieser Stelle.\n\n*Schalter:*\n- Der Schalter öffnet **Kaliumkanäle**.\n- Kalium hat ein Gefälle nach außen (136 innen, 6 außen). Öffnen sich mehr K⁺-Kanäle, verlassen mehr K⁺ die Zelle. Die positive Ladung geht verloren, und die Innenseite wird negativer. Das passt zu −66 mV → −74 mV.\n- Natrium hat ein Gefälle nach innen (13 innen, 148 außen). Mehr offene Na⁺-Kanäle brächten positive Ladung in die Zelle. Die Spannung würde positiver (Depolarisation), also gerade nicht negativer. Das schließt Natrium aus.\n\n*Wirkung der negativeren Spannung auf K⁺:*\n- Die elektrische Kraft zieht das positive K⁺ ins negative Innere, also entgegen dem chemischen Gefälle nach außen. Der Nettoausstrom durch die zusätzlichen Kanäle wird deshalb kleiner.\n- Das Gleichgewichtspotenzial liegt bei etwa 61 mV · log(6/136) ≈ −83 mV.\n- Bei −66 mV beträgt die Differenz dazu etwa 17 mV, bei −74 mV nur etwa 9 mV. Die Triebkraft für den K⁺-Ausstrom halbiert sich also ungefähr.\n- Die Spannung nähert sich −83 mV an, erreicht es aber nicht, solange noch Na⁺-Einstrom besteht.\n\n**B · Die gleiche Anzeige**\n\n*Rechnung:* Die Pumpe transportiert pro Zyklus 3 Na⁺ hinaus und 2 K⁺ hinein, mit 1 ATP.\n\n| Variante | Na⁺ hinein | Na⁺-Zyklen (÷3) | K⁺ hinaus | K⁺-Zyklen (÷2) |\n| --- | --- | --- | --- | --- |\n| X | 216 | 72 | 144 | 72 |\n| Y | 324 | 108 | 216 | 108 |\n\n- Bei beiden Ionensorten ergibt sich dieselbe Zyklenzahl. Das ist stimmig. Die Pumpe gleicht damit beide Ströme aus, und die Konzentrationen bleiben konstant.\n- X braucht 72 ATP pro Zeitraum, Y braucht 108 ATP. Das ist das 1,5-Fache.\n- Ladungskontrolle:\n  - In X wandern durch die Kanäle netto 216 − 144 = 72 positive Ladungen hinein. Die Pumpe bringt pro Zyklus netto 1 positive Ladung hinaus, bei 72 Zyklen also 72.\n  - In Y sind es 324 − 216 = 108 Ladungen hinein und 108 Zyklen.\n\n*Urteil über Leas Schluss:*\n- **Richtig** ist der erste Teil. Bei konstanter Spannung bleibt die Ladung auf jeder Seite gleich, weil die Pumpe die Nettoladung des Kanalstroms genau ausgleicht.\n- **Falsch** ist der Schluss auf gleichen ATP-Verbrauch. Der Verbrauch hängt nicht von der Ladungsbilanz ab, sondern davon, wie viele Ionen durch die Kanäle lecken und wieder zurückgepumpt werden müssen. Das sind in Y mehr Ionen als in X. Y verbraucht deshalb mehr ATP (108 statt 72).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Eine Zelle im Schaltplan“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und das Lernziel gilt nach meiner Einschätzung als gemeistert.\n\n**Auswertung**\n\n- **A1, Signalweg (3/3):** Dein Weg von den Synapsen über Axonhügel und Axon bis zu den Endästen ist vollständig. Besonders gut ist die Summation der EPSP und IPSP am Axonhügel. Die Unterbrechung auf dem Ast zu S hinter der Gabelung ist richtig gewählt.\n- **A2, Flüssig-Mosaik-Modell (3/3):** Du hast erklärt, dass der Durchtritt durch die Pore läuft und nicht von der Position des Kanals abhängt. Die Ausrichtung der Lipide stimmt: Köpfe zum Wasser, Schwänze zueinander.\n- **A3, Kaliumkanäle (3/3):** Du hast Kalium richtig gewählt und Natrium mit Gefälle und Ladungsrichtung ausgeschlossen. Mit dem Gleichgewichtspotenzial von etwa −83 mV hast du zusätzlich belegt, dass die Triebkraft für den K⁺-Ausstrom bei −74 mV sinkt.\n- **B, Leas Schluss (3/3):** Du hast die ATP-Zahlen richtig berechnet: 72 für Variante X und 108 für Variante Y. Dass die Ladungsbilanz konstant bleibt, hast du als richtigen Teil benannt. Den falschen Teil hast du ebenfalls korrekt benannt: Der ATP-Bedarf hängt von der Zahl der zurückzupumpenden Ionen ab, nicht von der Ladungsbilanz.\n\nDie Musterlösung geht denselben Weg wie deine Abgabe. Sie rechnet ebenfalls 216:3 = 144:2 = 72 und 324:3 = 216:2 = 108.\n\nDamit sind alle 15 Lernziele im aktuellen Lernbereich gemeistert. Im Moment ist dort kein weiteres Ziel offen. Wenn du weitermachen möchtest, kannst du hier im Chat einen neuen Lernbereich wählen. Möchtest du das jetzt tun, oder machst du erst einmal Pause?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 26.3
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Auswertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Ich würde jetzt einen neuen Lernbereich wählen. Welche Lernbereiche stehen zur Auswahl?",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Evolution und Artenvielfalt**\n2. **Der Nutzen von Verhalten**\n3. **Vom Nerv zum Muskel**\n4. **Halbjahr Q2**\n5. **Sekundarstufe II**\n6. **Biologie** (der gesamte Biologie-Bereich)\n\nDie ersten drei sind enger gefasste Themenbereiche. „Halbjahr Q2“, „Sekundarstufe II“ und „Biologie“ sind größere Bereiche, die mehr Inhalte umfassen. Im Bereich „Vom Nerv zum Muskel“ bist du gerade schon unterwegs.\n\nWelchen Bereich möchtest du als Nächstes lernen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte gern mit „Vom Nerv zum Muskel“ weitermachen. Du hast gesagt, dass ich dort schon unterwegs bin, und das passt auch direkt zu Ruhepotential und Nervenzelle, die wir gerade hatten.",
+   "coach": [
+    "Dein aktives Lernziel: Aktionspotential und Codierung erklären\n\nDu bist damit im Bereich „Vom Nerv zum Muskel“. Dort bauen wir direkt auf dem Ruhepotential auf. Zum Einstieg ein Gedanke: Ein Dorn drückt erst leicht, dann kräftiger in die Haut. Werden die einzelnen Impulse in der Nervenfaser beim stärkeren Druck größer? Die Aufgabe zeigt dir, woran man die Reizstärke ablesen kann.\n\n**Aufgabe: Ein Duft in zwei Schüben**\n\nIn einem Modell trifft ein Duftstoff in zwei Schüben auf eine Riechsinneszelle. In reiner Luft sendet sie keine Impulse.\n- Beim ersten Schub zählt das Gerät im Axon in der ersten Sekunde zwölf Impulse, in der nächsten vier.\n- Beim zweiten Schub sind es in jeder der beiden Sekunden acht.\n- Die Spitzen erreichen jeweils +28 mV. Das Ruhepotenzial liegt bei −68 mV.\n- Die Spannung steigt nach Erreichen der Schwelle steil an und fällt nach der Spitze kurz auf −75 mV.\n\nDas sind Beispieldaten.\n\n1. Erkläre den steilen Anstieg und den Abfall unter den Ruhewert auf der Ebene der Teilchen.\n2. Was würde sich am Anstieg ändern, wenn sich die spannungsabhängigen Natriumkanäle gar nicht öffnen könnten?\n3. Berechne für jeden Schub die mittlere Frequenz über beide Sekunden. Vergleiche auch, wie sich die Impulse auf die beiden Sekunden verteilen. Welche Information geht verloren, wenn du nur den Mittelwert angibst?\n\nSchreib einfach deine erste Idee dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir das direkt mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-gk:structure:01bbc306-e5ab-59ac-98fd-a64e5fedca8e",
+       "composition:de-de-gym-sekii-biology-gk:structure:5f07892b-6ca6-5c1e-9f17-4c4262e956f0",
+       "composition:de-de-gym-sekii-biology-gk:structure:77769e39-c127-5356-a1d2-256fafcd78ab"
+      ],
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.7
+   }
+  }
+ ]
+}

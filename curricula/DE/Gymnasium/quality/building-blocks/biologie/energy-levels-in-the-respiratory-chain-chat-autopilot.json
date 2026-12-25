@@ -1,0 +1,604 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "1208dc48-8a74-5124-8f20-b52d857f7e43",
+ "label": "energy-levels-in-the-respiratory-chain",
+ "title": "Energiestufen der Atmungskette",
+ "taskId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+ "contentSha256": "sha256:cd5bc0b81afcfcf64246c51a6e2877baf852cfb46481091745a67a2d32bbd6a2",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback energy-levels-in-the-respiratory-chain: 11.5 of 12 points",
+  "pause Energiestufen der Atmungskette: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e9aa873f2fc1b5f4a822f49e0692ce5e9afe3a22c5b02abc1fa240a7e00136a9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "two-photosystems-and-the-path-of-electrons",
+   "the-path-of-carbon-in-maize-and-wheat",
+   "energy-levels-in-the-respiratory-chain",
+   "fermentation-in-yeast-and-muscle-cells",
+   "from-population-counts-to-growth-curves",
+   "nitrogen-in-air-soil-and-plants",
+   "hormonal-signals-in-rivers",
+   "the-land-and-water-area-our-consumption-needs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 60,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-lk/autopilot/walk-autopilot-transcript-60.json",
+   "finalSha256": "sha256:f0fec8e15c4ba2765ef11f8b7347027601bc76824127ac3361baa506e1e094ba",
+   "sha256": "sha256:81a8dd0c722d50c7188e69122c57e4e32abb95c14e8e79fa44fe386f21622a87",
+   "bytes": 251204,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 17,
+   "firstGoalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+   "chosenBy": "backend",
+   "startedInTurn": 16
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+     "completed": true,
+     "turn": 18,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 19,
+   "conversation": 5,
+   "stoppedAtGoalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 20,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fa420e7f3ec9dc7f8abcebb7306df4a1de8eb119e2ec7ffd8d79d2cb98fd9530",
+    "rubricRevision": "sha256:5685ed27183beefeab4f174b6873c87bf758be161a8f2029540c9659d7799273",
+    "fingerprint": "sha256:88dedfa2ade6fd841a87208229c60abd0c8bb575d6335b53bacb240e6889bd5d",
+    "passedAt": "2026-12-25T09:59:24.076505Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 20,
+   "taskCoverage": 1,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fa420e7f3ec9dc7f8abcebb7306df4a1de8eb119e2ec7ffd8d79d2cb98fd9530",
+    "rubricRevision": "sha256:5685ed27183beefeab4f174b6873c87bf758be161a8f2029540c9659d7799273",
+    "fingerprint": "sha256:88dedfa2ade6fd841a87208229c60abd0c8bb575d6335b53bacb240e6889bd5d",
+    "passedAt": "2026-12-25T09:59:24.076505Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+   "toTitle": "Gärungswege untersuchen",
+   "to": {
+    "block": "fermentation-in-yeast-and-muscle-cells",
+    "unitId": "af9bad2d-d935-5be6-a273-d5ae445bb5b6"
+   },
+   "turn": 21,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 16,
+   "goalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:57:59.720Z",
+   "endedAt": "2026-12-25T09:58:42.302Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:58:43.131Z",
+   "endedAt": "2026-12-25T09:59:31.679Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "462de7c8-b5fb-52f0-82db-63eb019fad29": "Energetisches Modell der Atmungskette",
+  "cd17260e-df2a-535a-ba21-2971855e6bbc": "Ein verstellbarer Elektronenträger",
+  "8e2244e1-8616-5f24-859f-8e10df1c887b": "Gärungswege untersuchen",
+  "a15c38bb-9705-5590-8e84-a412b8b4fbec": "Wo bleibt die Markierung im Grasblatt?"
+ },
+ "cost": {
+  "coachUsd": 0.5318,
+  "learnerUsd": 0.1167,
+  "totalUsd": 0.6485
+ },
+ "startedAt": "2026-12-25T09:57:59.720Z",
+ "finishedAt": "2026-12-25T09:59:31.679Z",
+ "transcript": [
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Wo bleibt die Markierung im Grasblatt?“**\n\n**A · Die Spur im Blatt**\n\n*Tracer-Versuch mit Kontrolle:*\n- Ich setze zwei gleiche Grasblätter bei gleichem Licht, gleicher Temperatur und gleicher Luftfeuchte in zwei Küvetten. Das Versuchsblatt bekommt Luft mit ¹³CO₂ (schwerer Kohlenstoff). Das Kontrollblatt bekommt Luft mit normalem ¹²CO₂.\n- Nach 2, 5, 10, 18 und 30 s fixiere ich je ein Blatt sofort, zum Beispiel in heißem Ethanol. So stehen alle Enzyme still.\n- Aus dem Extrakt trenne ich die Stoffe (Chromatografie) und messe den ¹³C-Anteil mit einem Massenspektrometer. Vom Messwert ziehe ich den natürlichen ¹³C-Anteil ab, den ich an der Kontrolle bestimme.\n- Erwartete Reihenfolge: Zuerst wird Oxalacetat und Malat markiert. Danach ist 3-PGA markiert, weil Rubisco das freigesetzte CO₂ an RuBP bindet. Erst später ist RuBP markiert, weil die Markierung aus 3-PGA über Triosephosphat und die Regeneration des Akzeptors erst wieder in neu gebildetes RuBP gelangen muss. Die Reihenfolge ist also Malat, dann 3-PGA, dann RuBP.\n\n*Welche Störung passt?*\n- Zeilensummen: Ausgangsform 11 + 17 + 68 = 96. Variante 15 + 72 + 9 = 96. Beide Summen sind gleich, in den erfassten Stoffen ist also insgesamt nicht weniger Markierung angekommen. Nur die Verteilung ist anders.\n- In der Variante steht die Markierung in der Bündelscheide (72 statt 17), und im Calvin-Zyklus kommt kaum etwas an (9 statt 68). Das Malat kommt also in der Bündelscheide an, wird dort aber zu langsam gespalten. Es staut sich an, und es entsteht zu wenig CO₂ für Rubisco.\n- Wäre der Transport langsamer, bliebe das Malat im Mesophyll hängen. Dort wäre der Wert stark erhöht und in der Bündelscheide niedrig. Das passt nicht zu den Daten. Es passt also die langsamere Spaltung in der Bündelscheide.\n\n*Wirkung auf die erste Bindung:*\n- Die Malatspaltung liefert das Pyruvat für den Rückweg. Wird sie langsamer, kommt weniger Pyruvat im Mesophyll an, und es wird weniger PEP regeneriert.\n- Der PEP-Vorrat ist klein, er sinkt also bald. Dann kann die PEP-Carboxylase weniger HCO₃⁻ binden, und die erste Bindung von Kohlenstoff wird gebremst. Der Engpass wirkt dadurch auf den Anfang der Kette zurück.\n- Zusätzlich ATP wird bei der Regeneration von Pyruvat zu PEP im Mesophyll eingesetzt.\n\n**B · Zwei Striche auf der Zählliste**\n\n- Weg eines Atoms: Es wird zuerst von der PEP-Carboxylase gebunden. Im Modell gelangt es nur über Malat zur Bündelscheide, wo Rubisco es später bindet. Die 59 Atome, die Rubisco bindet, gehören also zu den 85, die schon die PEP-Carboxylase erfasst hat.\n- Jules Zahl: 85 + 59 = 144 zählt diese 59 Atome doppelt, einmal bei der PEP-Carboxylase und einmal bei Rubisco. Es sind also nicht 144 verschiedene Atome. Richtig sind 85 verschiedene markierte Atome, die aus der Luft in organische Stoffe gelangt sind. 144 sind nur die Bindungsvorgänge.\n- Noch nicht von Rubisco gebunden: 85 − 59 = 26 Atome. Sie sind noch im C₄-Teil der Kette, zum Beispiel als Oxalacetat oder Malat.\n- Kurze Kontrolle: 59 + 26 = 85. Das stimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Du hast bestanden.** Die Prüfung „Wo bleibt die Markierung im Grasblatt?“ ist in meiner Bewertung gemeistert und gespeichert.\n\n**A · Tracer-Versuch (3 von 3):** Dein Versuch mit ¹³CO₂, Kontrollblatt und mehreren Fixierzeitpunkten ist sauber aufgebaut. Du trennst die Stoffe und misst sie einzeln, und du ziehst den natürlichen ¹³C-Anteil ab. Deine erwartete Reihenfolge stimmt: Die Markierung erscheint zuerst in 3-PGA und erst später in RuBP, weil der Akzeptor aus den Reduktionsprodukten neu aufgebaut wird.\n\n**A · Welche Störung passt (3 von 3):** Du hast richtig auf die langsamere Spaltung in der Bündelscheide geschlossen. Die Markierung staut sich dort (72 statt 17), und im Calvin-Zyklus kommt kaum etwas an (9 statt 68). Dein Ausschluss des Transports ist stimmig: Bei langsamerem Transport müsste sich das Malat im Mesophyll anstauen. Die Zeilensummen von je 96 hast du ebenfalls richtig als Beleg genutzt.\n\n**A · Rückwirkung auf die erste Bindung (3 von 3):** Weniger Spaltung bedeutet weniger Pyruvat, weniger PEP-Regeneration und damit weniger Bindung durch die PEP-Carboxylase. Den zusätzlichen ATP-Verbrauch hast du zutreffend der Regeneration von PEP im Mesophyll zugeordnet.\n\n**B · Zählliste (3 von 3):** Du hast erkannt, dass die 59 Atome doppelt gezählt wurden, einmal bei der PEP-Carboxylase und einmal bei Rubisco. Es sind also 85 verschiedene Atome und nicht 144. Dass 26 Atome noch nicht von Rubisco gebunden sind, hast du richtig berechnet und gegengeprüft.\n\nDie Musterlösung geht denselben Weg. Ein kleiner Unterschied: Sie beschreibt einen Puls mit markiertem CO₂ und anschließendem Wechsel zu normaler Luft. Du hast eine durchgehende Markierung gewählt. Das zählt nach der Bewertung gleichwertig.\n\nAls Nächstes käme das Lernziel **Energetisches Modell der Atmungskette**. Dabei geht es darum, warum Elektronen aus FADH₂ weniger ATP bringen als die aus NADH. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a15c38bb-9705-5590-8e84-a412b8b4fbec",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energetisches Modell der Atmungskette\n\nSchön, dass du weitermachst! Ich weiß nicht, was du in früheren Sitzungen schon gelöst hast. Was davon hast du schon bearbeitet, zum Beispiel Aufgaben zu NADH und FADH₂ oder zur Protonenbilanz?\n\n**Einstieg:** In der Brustmuskulatur eines fliegenden Vogels geben NADH und FADH₂ je ein Elektronenpaar an die Atmungskette ab. Warum bringen die Elektronen aus FADH₂ meist weniger ATP als die aus NADH? Schreib mir gern deine erste Idee. Wenn dir der Zugang fehlt, erkläre ich dir das Treppenmodell Schritt für Schritt.\n\n**Aufgabe: Ein Bauteil für zwei Elektronenspender**\n\nIn einem Modell der inneren Mitochondrienmembran ersetzt ein neues Protein die Komplexe vor Cytochrom c. Es übernimmt ein Elektronenpaar von X oder Y und gibt die Elektronen einzeln an Cytochrom c weiter. Danach folgt der normale Weg über IV. Die Energiehöhen je Paar sind erfunden und haben dieselbe Einheit:\n\n| Station | X | Y | Cytochrom c | nach der Wasserbildung |\n| --- | --- | --- | --- | --- |\n| Höhe | 121 | 105 | 81 | 29 |\n\n1. Stelle die beiden Wege als Stufenfolge dar, mit Pfeilen oder in Worten. Gib die Energie an, die an jeder Stufe frei wird.\n2. Das neue Protein soll unabhängig vom Spender stets gleich viele Protonen je Paar nach außen bringen. Für das neue Protein und für IV gilt: Der Transport eines Protons kostet 9 Energieeinheiten. Die jeweilige Stufe muss mehr Energie liefern, als der Transport kostet. Wie viele ganze Protonen kann das neue Protein dann höchstens je Paar transportieren? Prüfe auch, ob IV wie gewohnt arbeiten kann.\n3. In zwei weiteren Läufen mit dem neuen Protein reichen die Sauerstoffvorräte jeweils für sechs Elektronenpaare. Danach kommt kein Sauerstoff nach. Zähle nur die sechs Paare, die bis zum Sauerstoff gelangen. In einem Lauf liefert nur X die Elektronen, im anderen nur Y. Vergleiche die Zahl der Protonen, die dabei jeweils nach außen gelangen. Weshalb könnte nach dem Stillstand der Kette noch kurz ATP entstehen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e2244e1-8616-5f24-859f-8e10df1c887b"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee zum Einstieg: FADH₂ gibt seine Elektronen erst später ab, also auf niedrigerer Energiehöhe. Dadurch wird auf dem Weg weniger Energie frei und es werden weniger Protonen gepumpt, und deshalb entsteht weniger ATP.\n\n**1. Stufenfolge**\n- Weg X: X (121) → neues Protein → Cytochrom c (81) → IV → Wasserbildung (29)\n  - Stufe 1: 121 − 81 = 40 frei\n  - Stufe 2: 81 − 29 = 52 frei\n  - Gesamt: 92\n- Weg Y: Y (105) → neues Protein → Cytochrom c (81) → IV → Wasserbildung (29)\n  - Stufe 1: 105 − 81 = 24 frei\n  - Stufe 2: 81 − 29 = 52 frei\n  - Gesamt: 76\n\n**2. Höchstzahl der Protonen**\n- Das neue Protein muss für beide Spender gleich viele Protonen schaffen, also gilt die kleinere Stufe (Y mit 24).\n- Bedingung: n · 9 < 24. Für n = 2 ist 18 < 24, für n = 3 ist 27 > 24, das geht nicht.\n- Für X allein wären bis zu 4 möglich (4 · 9 = 36 < 40), aber das gilt nicht für Y.\n- Ergebnis: höchstens **2 Protonen** je Paar am neuen Protein.\n- IV: Die Stufe liefert 52. Zwei Protonen kosten 18, und 18 < 52, also arbeitet IV wie gewohnt. Rechnerisch wären sogar 5 möglich (45 < 52), aber ich nehme die 2 von IV als gegeben an.\n\n**3. Sechs Paare**\n- Je Paar gelangen 2 (Protein) + 2 (IV) = 4 Protonen nach außen.\n- Bei 6 Paaren sind das 6 · 4 = 24 Protonen, **in beiden Läufen gleich**, weil das Protein spenderunabhängig feste 2 Protonen pumpt.\n- Der Unterschied liegt nur bei der Energie. Am Protein werden bei X 6 · 40 = 240 frei, bei Y 6 · 24 = 144. Für die Protonen werden jeweils 6 · 18 = 108 gebraucht. Bei X bleiben also 132 übrig, bei Y nur 36. Das geht wohl überwiegend als Wärme verloren.\n- Kontrolle: 6 · 4 = 24 stimmt, und 240 − 108 = 132 sowie 144 − 108 = 36 stimmen auch.\n- ATP nach dem Stillstand: Wenn kein Sauerstoff mehr da ist, steht die Kette. Der Protonengradient über der Membran ist aber noch da. Die ATP-Synthase lässt Protonen zurückfließen und bildet damit noch kurz ATP, bis der Gradient aufgebraucht ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Energetisches Modell der Atmungskette“ ist gemeistert und gespeichert. Deine Abgabe war vollständig und selbstständig gelöst.\n\n- **Stufenmodell:** Die Energieabnahmen stimmen für beide Wege. Bei X sind es 40 und 52, bei Y 24 und 52.\n- **Protonenzahl:** Du hast richtig erkannt, dass die kleinere Stufe (24) die Obergrenze setzt. Wegen 2·9 = 18 < 24 und 3·9 = 27 > 24 sind es höchstens 2 Protonen. Auch die Prüfung von IV stimmt, denn 18 < 52.\n- **Begrenzter Sauerstoff:** In beiden Läufen gelangen 6·(2+2) = 24 Protonen nach außen. Der Unterschied liegt nur in der Energie, die an der Stufe frei wird und nicht in Protonen gebunden ist.\n- **Restliches ATP:** Dein Gedanke stimmt. Der noch vorhandene Protonengradient treibt die ATP-Synthase weiter an, bis er aufgebraucht ist.\n\nZu deiner Einstiegsidee kommt noch ein Punkt dazu: FADH₂ steigt auf tieferer Stufe ein, und Komplex II pumpt selbst keine Protonen. Deshalb fehlt der Beitrag von Komplex I zum Gefälle. Das ergibt 6 statt 10 Protonen, also etwa 1,5 statt 2,5 ATP.\n\nAls Nächstes steht eine Prüfung an: „Ein verstellbarer Elektronenträger“. Sie gilt wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst einmal ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "462de7c8-b5fb-52f0-82db-63eb019fad29",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 17.1
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Arbeit heute. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein verstellbarer Elektronenträger\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher prüfe oder bespreche ich keine Teilaufgabe und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nEine Simulation der inneren Mitochondrienmembran lässt dich die Energiestufe des Trägers Q verschieben. Die Tabelle enthält erfundene Werte für je ein Elektronenpaar. Alle Höhen sind in derselben Energieeinheit angegeben. Für Cytochrom c sind die beiden einzelnen Übertragungen zusammengefasst.\n\n| Zustand | Höhe |\n| --- | --- |\n| Elektronen auf Cytochrom c | 94 |\n| Elektronen auf NADH in der Matrix | 254 |\n| Elektronen nach der Wasserbildung | 22 |\n| Elektronen auf Q | 162 |\n\n**A · Die Einstellung für Q.**\nErstelle für den Weg von NADH bis zum Wasser ein Stufenmodell als Skizze, Tabelle oder Text. Ordne jedem Übergang den Komplex, die frei werdende Energie und die übliche Zahl transportierter Protonen zu. Gib die Transportrichtung an.\n\nDie Simulation hält das Protonengefälle jetzt auf einem hohen Wert. Dann kostet der Transport jedes Protons nach außen 19 Energieeinheiten. Jeder Komplex muss seine übliche Protonenzahl transportieren. In der Simulation läuft er genau dann, wenn seine eigene Stufe mehr Energie liefert, als er dafür braucht.\n\nWas geschieht bei den Tabellenwerten mit dem dauerhaften Elektronenfluss zum Sauerstoff? Prüfe die Stufen einzeln und vergleiche mit einer Rechnung über den gesamten Weg.\n\nNur die Höhe von Q lässt sich ändern. Auch Zwischenwerte sind möglich. In welchem Bereich muss sie liegen, damit die ganze Kette bei diesem Gefälle läuft? Leite die Grenzen her und prüfe eine Einstellung innerhalb des Bereichs.\n\n**B · Ein Seitenweg.**\nStarte ohne Protonengefälle mit der Höhe von Q aus der Tabelle. Ein Seitenweg überträgt alle Elektronen von Q direkt auf Sauerstoff. Dabei gelangen keine Protonen nach außen. Im Modell ändert nur der Protonentransport durch die Membran das Gefälle. Protonen strömen allein durch die ATP-Synthase zurück. Jede Pumpe auf dem benutzten Weg kann das nötige Gefälle für die ATP-Bildung aufbauen und die zurückströmenden Protonen ersetzen. Betrachte die Einstiege einzeln. Der jeweilige Elektronenspender sowie Sauerstoff, ADP und Phosphat stehen ständig zur Verfügung.\n\nEin Kommentar zur Simulation lautet: „Der Sauerstoffverbrauch kann weitergehen. Aber jetzt kann die Kette weder mit NADH aus der Matrix noch mit FADH₂ aus dem Citratzyklus ein Protonengefälle aufbauen.“ Prüfe beide Aussagen. Erkläre für jeden Einstieg, ob er auf Dauer ATP-Bildung über die ATP-Synthase ermöglichen kann.\n\n---\n\nSchick mir deine vollständige Lösung in einer Nachricht. Wenn du etwas skizzierst, kannst du die Skizze als lesbares Foto mitschicken. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e2244e1-8616-5f24-859f-8e10df1c887b"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\n**A · Stufenmodell (Transportrichtung: Protonen aus der Matrix nach außen, in den Intermembranraum)**\n\nDie Stufen ergeben sich aus der Tabelle (Höhe vorher minus Höhe nachher):\n\n| Übergang | Komplex | frei werdende Energie | übliche Protonenzahl |\n| --- | --- | --- | --- |\n| NADH (254) → Q (162) | I | 254 − 162 = 92 | 4 H⁺ |\n| Q (162) → Cytochrom c (94) | III | 162 − 94 = 68 | 4 H⁺ |\n| Cytochrom c (94) → Wasser (22) | IV | 94 − 22 = 72 | 2 H⁺ |\n\nKontrolle: 92 + 68 + 72 = 232 = 254 − 22. Das passt.\n\n**Prüfung bei 19 Einheiten pro Proton**\n\nJede Stufe muss mehr Energie liefern, als der Transport ihrer Protonen kostet.\n- Komplex I: Bedarf 4 · 19 = 76. Es gilt 92 > 76, er läuft.\n- Komplex III: Bedarf 4 · 19 = 76. Es gilt 68 < 76, er läuft nicht.\n- Komplex IV: Bedarf 2 · 19 = 38. Es gilt 72 > 38, er läuft.\n\nGesamtrechnung: Es werden 10 Protonen transportiert, das kostet 10 · 19 = 190. Der ganze Weg liefert 232, also 232 > 190. Insgesamt wäre genug Energie da.\n\nTrotzdem fließen die Elektronen nicht dauerhaft zum Sauerstoff. Die Stufen arbeiten einzeln, und Komplex III ist mit 68 < 76 blockiert. Die Gesamtrechnung täuscht, weil der Überschuss von I und IV nicht auf III übertragen werden kann. Die Kette staut sich an III.\n\n**Bereich für Q (Höhe x)**\n\n- Komplex I: 254 − x > 76, also x < 178.\n- Komplex III: x − 94 > 76, also x > 170.\n- Komplex IV hängt nicht von x ab (72 > 38).\n\nDie Höhe von Q muss also zwischen 170 und 178 liegen: **170 < x < 178**. Die Grenzen selbst gehören nicht dazu, weil „mehr“ verlangt ist.\n\nProbe mit x = 174:\n- I: 254 − 174 = 80 > 76. ✓\n- III: 174 − 94 = 80 > 76. ✓\n- IV: 72 > 38. ✓\n\nAlle drei Komplexe laufen, die Kette läuft also durch.\n\n**B · Seitenweg**\n\nDer Seitenweg überträgt die Elektronen von Q direkt auf Sauerstoff. Komplex III und IV werden dabei nicht benutzt und pumpen nichts. Der Sauerstoffverbrauch kann also weitergehen, und Q wird dabei ständig wieder oxidiert. Die Energie von Q bis zum Wasser geht als Wärme verloren. Der erste Teil des Kommentars stimmt.\n\n- **NADH aus der Matrix:** Die Elektronen gehen über Komplex I auf Q und pumpen dabei 4 H⁺ nach außen. Das passiert vor dem Seitenweg. Ohne Gefälle läuft Komplex I mit 92 Energieeinheiten ohne Probleme. Er kann das Gefälle aufbauen und die durch die ATP-Synthase zurückströmenden Protonen ersetzen. Er läuft, solange ein Proton weniger als 92 / 4 = 23 Einheiten kostet. Das Gefälle reicht also für ATP-Bildung auf Dauer, **wenn auch mit wenig Ausbeute** (4 statt 10 H⁺ pro Elektronenpaar). Der zweite Teil des Kommentars ist für NADH **falsch**.\n- **FADH₂ aus dem Citratzyklus:** Die Elektronen gehen über Komplex II auf Q. Komplex II pumpt keine Protonen. Danach geht es über den Seitenweg ohne Protonentransport weiter. Auf diesem Weg wird also kein Protonengefälle aufgebaut, und ohne Gefälle gibt es auf Dauer keine ATP-Bildung über die ATP-Synthase. Für FADH₂ stimmt der Kommentar.\n\nDer Kommentar ist insgesamt teilweise richtig: Der Sauerstoffverbrauch geht weiter, und FADH₂ kann kein Gefälle aufbauen, NADH aber schon.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 11,5 von 12 Punkten** (Bestehensgrenze: 10). Ich habe das Lernziel „Ein verstellbarer Elektronenträger\" als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 – Stufenmodell (3/3):** Du hast die Stufen richtig berechnet (92, 68 und 72) und die Kontrolle 232 gemacht. Komplex I, III und IV haben 4, 4 und 2 H⁺. Die Richtung Matrix → Intermembranraum stimmt.\n- **A2 – Stillstand (3/3):** Du hast die Stufen einzeln geprüft. Komplex III liefert 68 und braucht 76, also läuft er nicht. Die Gesamtbilanz (232 gegenüber 190) hast du als irreführend erkannt, weil der Überschuss nicht auf III übertragen wird.\n- **A3 – Bereich für Q (3/3):** Die Grenzen 170 < x < 178 sind richtig hergeleitet, beide Grenzen sind ausgeschlossen, und die Probe mit x = 174 stimmt.\n- **B – Seitenweg (2,5/3):**\n  - **Gezeigt:** Du hast beide Einstiege einzeln aus dem verbleibenden Protonentransport abgeleitet. Mit NADH läuft Komplex I, der Einstieg baut also ein Gefälle auf und ermöglicht dauerhaft ATP-Bildung. Mit FADH₂ läuft Komplex II, der keine Protonen pumpt. Dann entsteht kein Gefälle, und ATP-Bildung ist nicht möglich. Dass der Kommentar nur teilweise stimmt, hast du richtig erkannt.\n  - **Fehlt:** Beim weiteren Sauerstoffverbrauch hast du die Wasserbildung am Ende des Seitenwegs nicht genannt. Du hast nur gesagt, dass Q ständig wieder oxidiert wird. Deshalb fehlt ein halber Punkt.\n\nDein Ergebnis ist zusammen mit der Musterlösung stimmig. Besonders gut finde ich, dass du die 23 Energieeinheiten pro Proton für Komplex I ohne Gefälle ausgerechnet hast. Das geht über die Musterlösung hinaus.\n\nAls Nächstes gibt es das Lernziel **„Gärungswege untersuchen\"**. Dabei geht es um alkoholische und Milchsäuregärung und um die Frage, wie Hefe und Muskel ohne Sauerstoff an ATP kommen. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+      "expectedStateVersion": 15,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cd17260e-df2a-535a-ba21-2971855e6bbc",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e2244e1-8616-5f24-859f-8e10df1c887b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 19.7
+   }
+  }
+ ]
+}

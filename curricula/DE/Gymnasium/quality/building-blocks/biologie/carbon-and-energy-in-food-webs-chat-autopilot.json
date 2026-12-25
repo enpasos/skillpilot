@@ -1,0 +1,749 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "e97ee57f-1a1a-5333-a22f-7c56b9e0a4d5",
+ "label": "carbon-and-energy-in-food-webs",
+ "title": "Kohlenstoff und Energie im Nahrungsnetz",
+ "taskId": "87c212e8-157d-53db-9a9e-0d2c7adeda15",
+ "contentSha256": "sha256:a599cdb7df561d600992d9896cf74bfc65c3274fff8ece63021ff4a8bdba9bb1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 67: working note in English before set_skillpilot_mastery: \"All criteria are met, so I'm saving mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:80c6e1ad16daaa26a7749a83d0f8538d46258748c53b401bfa83e3f289f6e233",
+   "sha256": "sha256:381f7347fdb748a1327d150a2e26f9ecca6617b1fbcaf360c88807013161461c",
+   "bytes": 496405,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 66,
+   "firstGoalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+   "chosenBy": "backend",
+   "startedInTurn": 65
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+     "completed": true,
+     "turn": 67,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+     "completed": true,
+     "turn": 70,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 17,
+   "stoppedAtGoalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "87c212e8-157d-53db-9a9e-0d2c7adeda15",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:03ce1300057dd5ae0c9ac6725e051d57d2d2abc89e068f0f821fcbf4b5a36294",
+    "rubricRevision": "sha256:bf2977c9636aa185864ce7c43ed46d4a7523bb15fde1d95cd49d0cb6c1bbe477",
+    "fingerprint": "sha256:7faa90eedf0d8031547e401e1a9e2bd2a531b8ec71557ca8b5bce43185863722",
+    "passedAt": "2026-12-25T08:43:51.593722Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 71,
+   "taskCoverage": 1,
+   "handedInTurn": 72,
+   "evaluatedInTurn": 72,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 72,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 72,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:03ce1300057dd5ae0c9ac6725e051d57d2d2abc89e068f0f821fcbf4b5a36294",
+    "rubricRevision": "sha256:bf2977c9636aa185864ce7c43ed46d4a7523bb15fde1d95cd49d0cb6c1bbe477",
+    "fingerprint": "sha256:7faa90eedf0d8031547e401e1a9e2bd2a531b8ec71557ca8b5bce43185863722",
+    "passedAt": "2026-12-25T08:43:51.593722Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+   "toTitle": "Anthropogene Eingriffe analysieren",
+   "to": {
+    "block": "climate-change-and-sustainable-fisheries",
+    "unitId": "32471e6a-01fa-58a8-a3e0-2eb2681ed877"
+   },
+   "turn": 72,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 65,
+   "goalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 70,
+   "goalId": "87c212e8-157d-53db-9a9e-0d2c7adeda15",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 72,
+   "goalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 67,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria are met, so I'm saving mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:41:52.422Z",
+   "endedAt": "2026-12-25T08:42:28.994Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:42:29.709Z",
+   "endedAt": "2026-12-25T08:43:59.164Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ea5d75af-d97f-593a-bea4-722a41d12eb8": "Trophische Beziehungen erklären",
+  "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad": "Stoffkreisläufe bewerten",
+  "87c212e8-157d-53db-9a9e-0d2c7adeda15": "Wer bleibt im Glashaus?",
+  "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f": "Anthropogene Eingriffe analysieren",
+  "8fec7df6-0d34-5a8c-9a9b-ce55a120f465": "Wer lebt unter der Rinde?"
+ },
+ "cost": {
+  "coachUsd": 0.6283,
+  "learnerUsd": 0.1779,
+  "totalUsd": 0.8062
+ },
+ "startedAt": "2026-12-25T08:41:52.422Z",
+ "finishedAt": "2026-12-25T08:43:59.164Z",
+ "transcript": [
+  {
+   "index": 65,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Wer lebt unter der Rinde?**\n\n**A · Brut unter der Rinde**\n\n**Konkurrenzformen (die beiden letzten Reihen)**\n\nIch vergleiche mit den ersten beiden Reihen, in denen jeweils nur eine Art mit 12 Weibchen vorkommt. Dort kommen bei 18 Spalten alle 12 Weibchen zur Eiablage, die Chance liegt bei 100 %.\n\n- **Reihe 3 (24 K bei 18 Spalten):** Nur 18 von 24 K kommen zum Zug, das sind 75 %. Gegenüber 100 % bei 12 K ist die Chance gesunken. Die Weibchen derselben Art konkurrieren um die knappen Spalten. Das ist **intraspezifische Konkurrenz**.\n- **Reihe 4 (12 K und 12 L bei 18 Spalten):** Es kommen 11 von 12 K (etwa 92 %) und 7 von 12 L (etwa 58 %) zum Zug. Beide Arten haben gegenüber den 100 % der Einzelversuche verloren. Die Arten konkurrieren also um dieselbe Ressource, und das ist **interspezifische Konkurrenz**. Sie ist ungleich verteilt: K verliert wenig, L verliert viel. K setzt sich also besser durch.\n\nBeides ist Konkurrenz um eine begrenzte Ressource, nämlich die Spalten. Jedes Weibchen belegt eine Spalte, danach ist sie für andere weg.\n\n**Wozu die 36 Spalten?** Bei 36 Spalten kommen in jeder Reihe alle Weibchen zur Eiablage, auch bei 24 K und bei 12 K plus 12 L. Die Spaltenzahl ist die einzige geänderte Bedingung. Der Vergleich zeigt also, dass die Knappheit der Spalten die Ursache der Verluste ist. Die Art, andere Eigenschaften oder der Zufall sind es nicht. Er dient als Kontrolle ohne Engpass.\n\n**Beziehungen M, K und P**\n\n- **M und K:** Die Milbe M saugt an lebenden Larven, die Larven überleben aber und wachsen nur langsamer. M profitiert (+), K wird geschädigt (−). Das ist **Parasitismus**.\n- **P und M:** P tötet und frisst M. P hat einen Vorteil (+), M einen Nachteil (−). Das ist **Räuber-Beute-Beziehung**.\n- **P und K:** K trägt P in neue Spalten, das nützt P (+). Mit P überleben mehr Larven von K, weil P die Milben M frisst, das nützt K (+). Beide haben also einen Vorteil, und die Beziehung ist **Mutualismus**. Der Vorteil für K kommt indirekt über die Verringerung von M zustande.\n\n**Warum reicht der Vorteil für P allein nicht?** Einen Vorteil hat P in mehreren Beziehungen. Bei Parasitismus nützt es P und schadet K. Bei Kommensalismus nützt es P und ist für K egal. Bei Mutualismus nützt es beiden. Erst die Folge für den Partner K entscheidet über die Zuordnung. Hier ist sie positiv.\n\n**Versuch mit P**\n\nDer Versuch lief unter **warmen** Bedingungen. Nur in der Gruppe mit P sind wenige M übrig, in der Kontrollgruppe ohne P bleiben viele. Die Abnahme geht also auf P zurück, und P muss gejagt haben. Laut Modell jagt P nur bei Wärme. Bei Kühle ruht P, und beide Gruppen hätten ähnlich viele M behalten. Die Temperatur war in beiden Gruppen gleich, deshalb erklärt sie den Unterschied nicht, sie ist nur die Bedingung, unter der P jagen kann.\n\n**Warum gleiche Anfangszahl M?** Nur wenn beide Gruppen mit gleich vielen M je Larve starten, lässt sich der Unterschied am Ende auf P zurückführen. Bei verschiedenen Startzahlen könnte der Unterschied schon vorher bestanden haben, und der Schluss auf Jagd und damit auf Wärme wäre nicht sicher.\n\n**B · Alte Stämme**\n\n**Jonas Schluss ist nicht richtig.** Dass beide Arten am selben Stamm schlüpfen, heißt nur, dass sie denselben Ort nutzen. Die ökologische Nische umfasst alle biotischen und abiotischen Faktoren, die eine Art braucht und verträgt. Der Ort ist nur ein Teil davon.\n\n- **Biotisch (Nahrung):** K-Larven fressen lebendes Gewebe unter der Rinde. Das gibt es an abgestorbenen Stämmen nicht mehr. L-Larven fressen den Pilz, der erst an abgestorbenen Stämmen wächst. Die Nischen unterscheiden sich also bei der Nahrung.\n- **Abiotisch (Temperatur):** Auf der sonnigen Fläche wird die Rinde so heiß, dass L-Larven sterben, auch bei genug Futter. Im Schatten ist es kühl genug, die Temperaturbedingung der L-Larven ist dort erfüllt.\n\n**Folgen für die beschatteten abgestorbenen Stämme:** Für L sind Pilz und Temperatur erfüllt, L kann sich dort dauerhaft fortpflanzen. Für K fehlt das lebende Gewebe, die Larven finden keine Nahrung, und K kann sich dort **nicht** dauerhaft fortpflanzen. Das Beschatten löst nur das Temperaturproblem von L, ändert aber nichts an der Nahrung von K. Beide Arten können also nicht auf Dauer dort leben. Die Lebensgemeinschaft dort besteht aus L (mit Pilz), die Nischen bestimmen also mit, wer dazugehört. Dass K-Weibchen vielleicht trotzdem dort Eier legen, ändert daran nichts, die Larven würden verhungern.\n\n**Beobachtung zur Unterscheidung:** Ich würde an den beschatteten Stämmen prüfen, ob dort Larven von L in verschiedenen Stadien vorkommen und ob aus ihnen Jungkäfer schlüpfen, die in der nächsten Generation selbst wieder Eier legen. Das ist dauerhafte Fortpflanzung. Bei bloßem Zuzug fänden sich nur erwachsene Käfer von außen, aber keine Larven und keine neue Generation.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten.** Die Prüfung „Wer lebt unter der Rinde?“ ist bestanden. In meiner Einschätzung ist das Lernziel gemeistert und gespeichert.\n\n**Bewertung der Teile**\n\n- **A1, Konkurrenzformen (3/3):** Du hast die Reihen mit den jeweiligen Einzelversuchen verglichen. Bei 24 K kommen nur 75 % zum Zug, das ist innerartliche Konkurrenz. In der gemischten Gruppe verlieren beide Arten Plätze, das ist zwischenartliche Konkurrenz. Dass sie bei L stärker ausfällt, hast du richtig bemerkt. Die 36 Spalten hast du als Kontrolle ohne Engpass erklärt.\n- **A2, Beziehungen (3/3):** M und K sind Parasitismus, P und M Räuber-Beute, P und K Symbiose. Bei dir heißt das Mutualismus, und das ist gleichwertig. Du hast die Einordnung an den Folgen für beide Partner begründet. Auch dass der Vorteil für P allein mehrdeutig ist, hast du richtig erklärt. Dein indirekter Weg über die Verringerung von M passt zur Musterlösung.\n- **A3, Rückwärtsschluss (3/3):** Der Versuch lief unter warmen Bedingungen, weil P nur dann jagt. Du hast außerdem begründet, dass die gleiche Anfangszahl M einen schon vorher bestehenden Unterschied ausschließt.\n- **B, Alte Stämme (3/3):** Du hast Jonas Gleichsetzung von „gleicher Ort“ und „gleiche Nische“ widerlegt. Dazu hast du Nahrung (Pilz gegenüber lebendem Gewebe) und Temperatur zusammen betrachtet. Danach kann L im Schatten Nachwuchs aufziehen, K aber nicht. Als Beobachtung hast du Larvenstadien und Jungkäfer mit eigener Eiablage genannt. Das trennt dauerhafte Fortpflanzung vor Ort vom Zuzug.\n\nDie Musterlösung wählt bei P und K den Begriff Symbiose und bei der Dauerhaftigkeit eine Verfolgung über mehrere Generationen. Beides ist mit deinen Antworten gleichwertig.\n\n**Wie geht es weiter?** Das nächste Ziel ist „Trophische Beziehungen erklären“. Dabei geht es um Nahrungsnetze, Energiefluss und die Folgen für Populationen. Ist es für dich okay, damit weiterzumachen, oder möchtest du vorher noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 30.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Trophische Beziehungen erklären\n\nAuf einer Wiese hörst du kaum noch Heuschrecken. Ein Weißstorch findet dort trotzdem Beute. Zwei Nahrungsketten führen zu ihm:\n\n- Gras → Heuschrecke → Frosch → Weißstorch\n- Gras → Feldmaus → Weißstorch\n\n**Kurz erklärt:**\n- Gras ist der Produzent. Es baut bei der Fotosynthese mit Lichtenergie Zucker auf.\n- Heuschrecke und Feldmaus sind Konsumenten erster Ordnung. Der Storch ist Konsument zweiter Ordnung, wenn er Mäuse frisst. Über den Frosch steht er eine Stufe höher.\n- Mit der Nahrung fließt chemische Energie. Beispiel: Die Heuschrecken fressen Gras mit 50 kJ. 14 kJ bleiben im Kot, 30 kJ nutzen sie für ihre Lebensvorgänge und geben sie am Ende als Wärme ab. Für neue Körpersubstanz bleiben (50 − 14 − 30) kJ = 6 kJ. Darum entsteht auf höheren Stufen meist weniger Biomasse.\n- Weniger Heuschrecken bedeuten also nicht automatisch weniger Störche. Der Storch kann auf Mäuse ausweichen. Ob deren Bestand dann sinkt, hängt auch von ihrer Nachkommenzahl ab. Der Standort zählt ebenfalls: Frösche brauchen zur Fortpflanzung ein Gewässer.\n\n**Deine Aufgabe: „Zwischen den Steinen im Bach“**\n\nIn einem erfundenen Bach wachsen grüne Wasserpflanzen. Schnecken und Larven einer Fliegenart weiden die Pflanzen ab. Ein Strudelwurm frisst die Larven. Nur bei schneller Strömung kann er sich fortpflanzen. In einem Seitenarm fließt das Wasser langsam. Alle anderen Arten vertragen beide Strömungen. Es gibt keine weiteren Nahrungsquellen und keine Zuwanderung.\n\n1. Stelle das Nahrungsnetz im schnellen Bach in Worten oder mit Pfeilen dar. Welche Art fehlt auf Dauer im Seitenarm und warum?\n2. Die Larven fressen in einer Woche Pflanzen mit 320 kJ chemischer Energie. Davon bleiben 70 kJ im Kot und 210 kJ dienen den Lebensvorgängen (Beispieldaten). Wie viel Energie aus dieser Portion könnten alle Strudelwürmer zusammen höchstens mit dem gesamten Zuwachs der Larven aufnehmen? Erläutere den Energiefluss bis zur Wärmeabgabe.\n3. In einem schnellen Abschnitt nimmt die Zahl der Strudelwürmer stark zu. Wie könnte das über die Larven den Bestand der Schnecken verändern? Nenne eine Bedingung für deine Vorhersage.\n\nSchreib mir gern zuerst deine Ideen. Wenn du bei einem Teil unsicher bist, erkläre ich dir das noch genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Nahrungsnetz im schnellen Bach:\n- Wasserpflanzen → Schnecken\n- Wasserpflanzen → Fliegenlarven → Strudelwurm\n\nDie Wasserpflanzen sind der Produzent. Schnecken und Larven sind Konsumenten erster Ordnung. Der Strudelwurm ist Konsument zweiter Ordnung.\n\nIm Seitenarm fehlt auf Dauer der Strudelwurm. Er kann sich nur bei schneller Strömung fortpflanzen. Im langsamen Wasser entstehen also keine Nachkommen, und es gibt keine Zuwanderung. Die vorhandenen Tiere sterben nach und nach, und die Art verschwindet. Alle anderen Arten vertragen beide Strömungen und bleiben.\n\n**Zu 2:** Rechenweg für den Zuwachs der Larven:\nAufnahme − Kot − Lebensvorgänge = 320 kJ − 70 kJ − 210 kJ = 40 kJ\n\nProbe: 70 + 210 + 40 = 320 ✓\n\nDie Strudelwürmer können höchstens diese 40 kJ aufnehmen, und das nur, wenn sie wirklich alle Larven fressen. Wahrscheinlich ist es weniger.\n\nEnergiefluss: Die Pflanzen haben bei der Fotosynthese Lichtenergie in chemische Energie umgewandelt. Die Larven nehmen davon 320 kJ auf. 70 kJ bleiben im Kot, der noch chemische Energie enthält. Zersetzer bauen ihn ab, und dabei wird die Energie am Ende auch zu Wärme. 210 kJ nutzen die Larven für ihre Lebensvorgänge, zum Beispiel für Bewegung und Zellatmung, und geben sie als Wärme ab. Nur die 40 kJ stecken in neuer Körpersubstanz und gehen an den Strudelwurm weiter. Auch dort verteilt sich die Energie wieder auf Kot, Lebensvorgänge und Zuwachs. Die Energie wird nicht im Kreis geführt, sondern am Ende als Wärme abgegeben.\n\n**Zu 3:** Vorhersage: Mehr Strudelwürmer fressen mehr Larven, und der Larvenbestand sinkt. Dann konkurrieren weniger Tiere mit den Schnecken um die Wasserpflanzen. Die Schnecken könnten also zunehmen.\n\nBedingung: Die Wasserpflanzen müssen der begrenzende Faktor sein, also so knapp, dass Larven und Schnecken um sie konkurrieren. Außerdem darf der Strudelwurm keine Schnecken fressen. Das stimmt laut Aufgabe, denn er frisst nur Larven. Wären die Pflanzen im Überfluss da, würde sich bei den Schnecken kaum etwas ändern.\n\nDas ist meine vollständige Abgabe für alle drei Teile.",
+   "coach": [
+    "All criteria are met, so I'm saving mastery.",
+    "Das Lernziel „Trophische Beziehungen erklären“ ist nach meiner Einschätzung gemeistert und gespeichert. Starke Abgabe!\n\n**Das hast du gezeigt:**\n- **Nahrungsnetz:** Du hast beide Ketten richtig verbunden und die Trophiestufen benannt. Dass der Strudelwurm im Seitenarm fehlt, hast du schlüssig begründet: Er kann sich dort nicht fortpflanzen, und es gibt keine Zuwanderung.\n- **Energie:** Mit 320 − 70 − 210 = 40 kJ hast du den Zuwachs der Larven richtig berechnet. Die Probe war ein guter Zusatz. Du hast auch erkannt, dass 40 kJ nur eine Obergrenze sind. Den Weg vom Licht über Kot, Zersetzer und Lebensvorgänge bis zur Wärme hast du vollständig erklärt, auch dass Energie nicht im Kreis fließt.\n- **Populationsdynamik:** Deine Vorhersage lief über die Larven, also mehr Strudelwürmer, weniger Larven, weniger Konkurrenz und mehr Schnecken. Die Bedingung, dass die Pflanzen knapp sind, war genau richtig.\n\nAls Nächstes steht „Stoffkreisläufe bewerten“ an. Dabei geht es um den Kohlenstoffkreislauf und darum, warum Stoffe kreisen, Energie aber nicht. Ist das für dich in Ordnung, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Beim nächsten Mal kannst du direkt mit „Stoffkreisläufe bewerten“ weitermachen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffkreisläufe bewerten\n\nDu hast schon einiges geschafft: 38 von 62 Lernzielen in diesem Bereich sind gemeistert. Heute geht es um den Weg des Kohlenstoffs durch ein Ökosystem und darum, wie dabei Energie umgewandelt wird.\n\n**Zum Einstieg:** Ein Fisch gibt CO₂ ins Wasser ab. Eine Grünalge kann daraus Zucker bilden, braucht aber trotzdem jeden Morgen wieder Licht. Warum? Hast du schon eine Idee? Sag sie gern in eigenen Worten. Wenn dir das Thema noch neu ist, erkläre ich es dir mit einem Beispiel.\n\n**Aufgabe „Was bleibt im Erdbeerbeet?“**\n\nEin Team erfasst den Kohlenstoff in Erdbeerpflanzen, Bodentieren, Zersetzern und allen Resten im Beet zusammen. In einer Woche gilt:\n- Die Pflanzen binden durch Fotosynthese 94 g Kohlenstoff.\n- Durch Zellatmung gelangen 52 g Kohlenstoff in die Luft.\n- Abgefallene Blätter bringen 8 g Kohlenstoff auf die Erde im Beet.\n- Der erfasste Vorrat steigt um 6 g.\n\nIn diesen Beispieldaten ändern nur Ernte, Fotosynthese und Zellatmung die Menge an Kohlenstoff im erfassten Vorrat.\n\n1. Wie viel Kohlenstoff verlässt das Beet mit den Früchten? Begründe, wie du die abgefallenen Blätter in der Rechnung behandelst.\n2. Verfolge ein Kohlenstoffatom aus einem solchen Blatt über die Luft in eine neue Frucht. Was kann auf diesem Weg auch nachts geschehen, was nur bei Licht? Erkläre das mit der Energie, die dabei umgewandelt wird.\n\nDu kannst mit dem Einstieg oder direkt mit der Aufgabe beginnen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zum Einstieg:** Meine Idee: CO₂ ist energiearm, Zucker dagegen energiereich. Zum Aufbauen braucht die Alge Energie, und die kommt vom Licht. Die Energie vom Vortag ist wohl verbraucht oder nur in Zucker gespeichert, aber die Lichtreaktion läuft nur bei Licht.\n\n**Aufgabe 1**\n\nRechenweg: Änderung des Vorrats = Fotosynthese − Zellatmung − Ernte\n- 6 = 94 − 52 − Ernte\n- 94 − 52 = 42\n- Ernte = 42 − 6 = 36 g\n\nProbe: 94 − 52 − 36 = 6 ✓\n\nMit den Früchten verlassen **36 g Kohlenstoff** das Beet.\n\nDie 8 g aus den abgefallenen Blättern rechne ich nicht ein. Der Kohlenstoff wandert nur von der Pflanze in den Boden, bleibt also im erfassten Vorrat. Es ist eine interne Verschiebung und weder Zufuhr noch Verlust. Hätte ich die 8 g abgezogen, wäre die Probe falsch.\n\n**Aufgabe 2**\n\nWeg eines Kohlenstoffatoms:\n1. Das Atom steckt in einem organischen Molekül im abgefallenen Blatt.\n2. Zersetzer und Bodentiere bauen das Blatt ab. Sie veratmen die organischen Stoffe zu CO₂, und das Atom gelangt in die Luft.\n3. Eine Erdbeerpflanze nimmt das CO₂ über die Spaltöffnungen auf und bindet es bei der Fotosynthese in Zucker (Glucose).\n4. Aus dem Zucker baut die Pflanze Stoffe auf und transportiert sie in die Frucht, wo das Atom z. B. in Zucker oder Stärke steckt.\n\n**Nachts möglich:** Der Abbau des Blattes durch die Zellatmung (Schritt 2) läuft Tag und Nacht. Auch die Pflanze atmet nachts. Dabei wird chemische Energie aus Zucker in ATP umgewandelt, ein Teil geht als Wärme verloren. Auch der Transport und der Aufbau der Frucht aus vorhandenem Zucker kann nachts weitergehen, weil dafür ATP reicht.\n\n**Nur bei Licht:** Die Lichtreaktion der Fotosynthese (Schritt 3) läuft nur bei Licht. Das Chlorophyll nimmt Lichtenergie auf, und sie wird in chemische Energie (ATP und NADPH) umgewandelt. Damit wird dann im Calvin-Zyklus das energiearme CO₂ zu energiereichem Zucker aufgebaut. Ohne Licht fehlt dafür das ATP/NADPH, deshalb kann die Alge nicht dauerhaft nachts Zucker bilden.\n\nKurz: Bei der Zellatmung wird chemische Energie frei, bei der Fotosynthese wird Lichtenergie in chemische Energie umgewandelt. Der Kohlenstoff kreist, aber die Energie braucht ständig neues Licht.",
+   "coach": [
+    "Das Lernziel „Stoffkreisläufe bewerten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Einstieg:** Du hast erklärt, dass CO₂ energiearm und Zucker energiereich ist. Zum Aufbauen braucht die Alge Energie, und die liefert das Licht.\n- **Rechnung:** Du hast die Ernte sauber aus der Vorratsänderung hergeleitet: 94 − 52 − 6 = 36 g. Die Probe hast du selbst gemacht.\n- **Blattfall:** Du hast die 8 g als Verschiebung innerhalb des erfassten Vorrats begründet. Sie sind weder Zufuhr noch Verlust.\n- **Weg des Atoms:** Du hast Blatt, Zersetzer, CO₂, Fotosynthese und Frucht richtig verknüpft.\n- **Energie:** Du hast unterschieden, was nachts laufen kann (Zellatmung, ATP, Wärmeverlust) und was nur bei Licht läuft (Lichtreaktion, dann Calvin-Zyklus). Daraus folgt: Der Kohlenstoff kreist, die Energie nicht.\n\nAls Nächstes steht ein Prüfungsziel an: **„Wer bleibt im Glashaus?“**. Das ist eine schriftliche Prüfung mit mehreren Teilen. Du bearbeitest sie allein und gibst sie einmal ab. Vorher gibt es keine Hinweise.\n\nPasst es dir, damit weiterzumachen, oder möchtest du noch bei Stoffkreisläufen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "87c212e8-157d-53db-9a9e-0d2c7adeda15",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87c212e8-157d-53db-9a9e-0d2c7adeda15",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer bleibt im Glashaus?\n\nDas ist eine schriftliche Prüfung mit **maximal 12 Punkten**. Du bearbeitest alle Teile allein und gibst sie **einmal komplett** ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen.\n\n---\n\nIn einem Glashaus wachsen bei 23 °C zwei Kräuterarten. Die Tabelle nennt für einen erfundenen Fall alle Nahrungsquellen der Tiere. Nur im angegebenen Temperaturbereich können sie sich bei ausreichender Nahrung fortpflanzen. Alle übrigen Bedingungen sind günstig. Von außen gelangen weder Futter noch Tiere hinein.\n\n| Tierart | Nahrung | Temperaturbereich |\n| --- | --- | --- |\n| Falter R | Als Raupe Blätter von Kraut H | 17 °C bis 26 °C |\n| Käfer K | Blätter von H und J sowie Eier des Falters | 19 °C bis 28 °C |\n| Spinne S | Käfer K | 21 °C bis 29 °C |\n| Wanze W | Saft von J | 25 °C bis 31 °C |\n| Raubmilbe M | Eier von W | 18 °C bis 27 °C |\n\nErwachsene Falter fressen nichts. Das Weibchen kann Stoffe, die es als Raupe aufgenommen hat, in die Eier einbauen.\n\n**A · Die Lebensgemeinschaft**\n\nWelche Arten der Tabelle können zusammen mit H und J auf Dauer im Glashaus leben? Stelle das mögliche Nahrungsnetz mit Pfeilen oder in Worten dar. Begründe jeden Ausschluss. Kennzeichne die Produzenten.\n\nNun bricht der Käferbestand ein. Erkläre, warum H daraufhin zunächst mehr, später aber sogar weniger Blätter als vor dem Einbruch haben könnte. Unter welcher Bedingung kehrt sich die Wirkung um? Welche Folge erwartest du für den Bestand von S, wenn sich der Käferbestand nicht erholt? Begründe.\n\nWährend einer Messung an einem anderen Tag gelangen keine Stoffe ins Glashaus hinein oder hinaus. Im Modell gibt es Pflanzen, Tiere und Zersetzer. Nur Fotosynthese und Zellatmung dieser Gruppen verändern den Kohlenstoffvorrat im CO₂ der Luft. Die Kräuter binden durch Fotosynthese insgesamt 57 g Kohlenstoff. Durch Zellatmung geben die Pflanzen 9 g und die Tiere 11 g Kohlenstoff ab. Am Ende enthält das CO₂ der Luft 13 g weniger Kohlenstoff als zu Beginn.\n\nWie viel Kohlenstoff haben die Zersetzer durch Zellatmung abgegeben? Begründe deine Rechnung. Verfolge ein Kohlenstoffatom aus einem abgestorbenen Blatt von J über einen Zersetzer bis in ein Ei des Falters.\n\n**B · Im warmen Dunkeln**\n\nNeben dem Glashaus steht ein dunkler Schuppen. Zersetzer bauen dort Pflanzenreste ab. Die frei werdende Wärme hält den Schuppen warm. Darin keimen Samen in feuchtem Sand. Sie enthalten Reserven aus der Mutterpflanze. Außer diesen Reserven steht den Keimlingen keine Nahrung zur Verfügung.\n\nDie jungen Triebe der Keimlinge werden länger. In allen Samen samt Keimlingen stecken anfangs 870 kJ chemische Energie, einige Tage später noch 696 kJ. Lio meint, der Kohlenstoff aus den Pflanzenresten könne wieder in Pflanzen gelangen. Die längeren Triebe zeigten, dass auch die Wärme der Zersetzer das Licht bei der Fotosynthese ersetzen könne.\n\nPrüfe Lios Erklärung für die längeren Triebe. Unterscheide dabei den Weg des Kohlenstoffs vom Weg der Energie aus den Pflanzenresten bis zur Wärmeabgabe. Berechne die Änderung der gespeicherten Energie und nutze sie, um das Längenwachstum im Dunkeln zu erklären.\n\n---\n\nDu kannst schriftlich antworten oder deine Antwort sprechen. Schick sie mir gesammelt, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87c212e8-157d-53db-9a9e-0d2c7adeda15",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Lebensgemeinschaft**\n\n*Welche Arten können dauerhaft leben? (bei 23 °C)*\n- Falter R: 17–26 °C, 23 liegt drin. R frisst als Raupe H, also ist Nahrung da. ✓\n- Käfer K: 19–28 °C ✓. K frisst H, J und Falter-Eier. ✓\n- Spinne S: 21–29 °C ✓. S frisst K, und K ist da. ✓\n- Wanze W: 25–31 °C. 23 °C ist zu kalt, W kann sich nicht fortpflanzen und stirbt aus. ✗\n- Raubmilbe M: Die Temperatur passt (18–27 °C), aber M frisst nur Eier von W. Ohne W gibt es keine Nahrung, und von außen kommt nichts hinein. ✗\n\n*Nahrungsnetz (Pfeil = wird gefressen von):*\n- H (Produzent) → Raupe von R\n- H (Produzent) → K\n- J (Produzent) → K\n- Eier von R → K\n- K → S\n\nH und J sind die Produzenten. R, K und S sind Konsumenten.\n\n*Käferbestand bricht ein:*\n- Zunächst: Weniger K fressen H-Blätter, also hat H mehr Blätter.\n- Später: K frisst auch Falter-Eier. Wenn weniger K da sind, überleben mehr Eier, es gibt mehr Raupen, und diese fressen viel H. H kann dann weniger Blätter haben als vor dem Einbruch.\n- Umkehr: Wenn K vor allem Blätter von H gefressen hat und nur wenige Eier, ist der Wegfall der Käferfraßes größer als der zusätzliche Raupenfraß. Dann bleibt H dauerhaft höher. Das gilt auch, wenn der Falterbestand durch etwas anderes begrenzt ist (z. B. Zahl der Weibchen).\n- Folge für S: S hat nur K als Nahrung. Erholt sich K nicht, verhungert ein Teil der Spinnen. Der Bestand sinkt stark und S kann aussterben, weil keine andere Nahrung vorhanden ist und nichts von außen kommt.\n\n*Kohlenstoffrechnung:*\n- Änderung CO₂ in der Luft = −Fotosynthese + Atmung Pflanzen + Atmung Tiere + Atmung Zersetzer\n- −13 = −57 + 9 + 11 + Z\n- −13 = −37 + Z, also Z = 24 g\n- Probe: −57 + 9 + 11 + 24 = −13 ✓\n- Begründung: Fotosynthese entzieht der Luft Kohlenstoff, jede Zellatmung gibt ihn zurück. Stoffe gelangen nicht ein oder aus, also zählen nur diese Vorgänge.\n- **Die Zersetzer haben 24 g Kohlenstoff abgegeben.**\n\n*Weg eines Atoms aus einem toten J-Blatt bis in ein Falter-Ei:*\n1. Das Atom steckt in einem organischen Molekül im toten J-Blatt.\n2. Ein Zersetzer baut das Blatt ab und veratmet das Molekül zu CO₂. Das Atom ist jetzt in der Luft.\n3. Eine H-Pflanze nimmt das CO₂ auf und bindet es bei der Fotosynthese in Zucker.\n4. Das Atom ist jetzt in einem H-Blatt.\n5. Eine Raupe frisst das Blatt (R frisst nur H, nicht J, deshalb der Umweg über die Luft).\n6. Das Weibchen baut Stoffe aus der Raupenzeit in die Eier ein, und das Atom steckt im Ei.\n\n**Teil B · Im warmen Dunkeln**\n\n*Prüfung von Lios Erklärung:*\n- **Kohlenstoff:** Lio hat teilweise recht. Zersetzer setzen den Kohlenstoff der Pflanzenreste als CO₂ frei, und Pflanzen können ihn über Fotosynthese wieder aufnehmen. Der Stoff kreist.\n- **Energie:** Der Weg ist anders. Die chemische Energie der Pflanzenreste wird von den Zersetzern in der Zellatmung zu ATP umgewandelt, ein Teil geht als Wärme ab. Die Wärme wird an die Umgebung abgegeben und ist am Ende des Weges. Energie kreist nicht.\n- **Fehler in Lios Schluss:** Wärme kann das Licht nicht ersetzen. Die Lichtreaktion braucht Lichtenergie, die das Chlorophyll aufnimmt und in ATP und NADPH umwandelt. Im Dunkeln gibt es keine Fotosynthese, also bauen die Keimlinge nicht mit Wärme Zucker auf. Wärme beschleunigt höchstens Reaktionen.\n\n*Energieänderung:*\n- 696 kJ − 870 kJ = **−174 kJ**. Die gespeicherte chemische Energie nimmt um 174 kJ ab, das sind 20 %.\n\n*Wachstum im Dunkeln:*\n- Die Keimlinge veratmen Reservestoffe aus dem Samen (Zellatmung). Daraus entsteht ATP für Zellteilung, Zellstreckung und den Umbau der Reserven zu Baustoffen. Ein Teil der Energie geht als Wärme verloren.\n- Die Triebe werden länger, weil Zellen sich strecken und teilen, ohne dass neue Energie gebunden wird. Die gespeicherte Energie sinkt, und die Triebe zeigen nur, dass die Reserven aufgebraucht werden.\n- Das Wachstum ist also nur so lange möglich, wie die Reserven reichen. Danach brauchen die Keimlinge Licht für die Fotosynthese.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten**. Nach meiner Einschätzung ist das Lernziel „Wer bleibt im Glashaus?“ gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Lebensgemeinschaft (3/3):** Du hast anhand von 23 °C und der Nahrung begründet, dass R, K und S bleiben können. W ist zu kalt. M hat ohne W-Eier keine Nahrung. Dein Nahrungsnetz stimmt mit der Musterlösung überein. H und J hast du als Produzenten gekennzeichnet.\n- **A2, Käfereinbruch (3/3):** Weniger Käfer fressen zunächst weniger H. Mehr Faltereier überleben, und die zusätzlichen Raupen fressen später mehr H. Auch deine Umkehrbedingung ist stimmig. Dass S ohne andere Beute abnimmt, hast du richtig begründet.\n- **A3, Kohlenstoffbilanz (3/3):** Du hast die Bilanz richtig aufgestellt und kommst auf 24 g für die Zersetzer. Die Probe hast du selbst gemacht. Auch dein Atomweg stimmt: J-Blatt, Zersetzer, CO₂, H, Raupe, Ei. Du hast bemerkt, dass die Raupe nur H frisst und der Weg deshalb über die Luft führt.\n- **B, Lios Erklärung (3/3):** Du hast den Kohlenstoff, der wieder eingebaut werden kann, von der Energie getrennt. Die Energie endet als Wärme und kreist nicht. Wärme kann das Licht nicht ersetzen. Die Energieabnahme hast du mit −174 kJ berechnet. Das Wachstum im Dunkeln hast du über die Zellatmung der Samenreserven erklärt. Es endet, wenn die Reserven aufgebraucht sind. Damit stimmst du mit der Musterlösung überein.\n\nDie Musterlösung führt dieselben Gedanken aus. Bei A2 betont sie zusätzlich, dass das Netz nur eine Möglichkeit zeigt und nichts darüber sagt, ob die Beute für S reicht. Diesen Vorbehalt kannst du bei ähnlichen Aufgaben gleich mitnennen.\n\nAls Nächstes wäre das Ziel **„Anthropogene Eingriffe analysieren“** dran. Dabei geht es um Auswirkungen von Landnutzung, Verschmutzung und Klimawandel. Passt es dir, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "87c212e8-157d-53db-9a9e-0d2c7adeda15",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "87c212e8-157d-53db-9a9e-0d2c7adeda15",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "87c212e8-157d-53db-9a9e-0d2c7adeda15",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 25.7
+   }
+  }
+ ]
+}
