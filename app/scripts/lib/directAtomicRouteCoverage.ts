@@ -8,6 +8,10 @@ export interface DirectAtomicRouteProfile {
   terminalAutonomyClusterIds: string[]
   terminalAutonomyGoalIds?: string[]
   goalSelector: (goal: LearningGoal) => boolean
+  /** Goals of this stage of the course that their own tags file elsewhere. */
+  routeSupport?: (goal: LearningGoal) => boolean
+  /** Earlier subject knowledge that an explicit endpoint may need beside its assessed goals. */
+  priorStageSupport?: (goal: LearningGoal) => boolean
 }
 
 /** CQR-102 reachability only. This does not claim GVR-012 semantic route order. */
@@ -77,6 +81,8 @@ export function evaluateDirectAtomicRouteCoverage(landscape: SkillLandscape, pro
     learning.add(id)
     pending.push(...(edges.get(id) ?? []))
   }
+  const inBasis = profile.routeSupport ?? profile.priorStageSupport
+  if (inBasis) for (const goal of landscape.goals) if (ownGoalIds.has(goal.id) && inBasis(goal)) learning.add(goal.id)
   const terminalGoalIds = [...clusterTerminalIds, ...explicit.goals
     .filter(goal => explicitAtomicEndpointApplies(goal, selectedIds, learning)).map(goal => goal.id)]
   if (!selectedGoals.length) configurationIssues.push('No selected atomic route goals.')

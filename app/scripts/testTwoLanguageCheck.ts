@@ -49,6 +49,8 @@ ensure(formulaKey('0,5') !== formulaKey('0.5'), 'a decimal comma is written {,} 
 ensure(formulaKey('(1; 2)') !== formulaKey('(1, 2)'), 'a semicolon counts only in a tuple with a decimal')
 ensure(formulaKey('2\\,\\text{m/s}') !== formulaKey('2\\,\\text{km/h}'), 'units inside \\text stay significant')
 equal(formulaKey('2\\,\\text{m/s}'), formulaKey('2\\text{m / s}'), 'spacing inside a unit does not count')
+equal(formulaKey('5{,}2\\,\\mathrm{AE}'), formulaKey('5.2\\,\\mathrm{AU}'), 'the astronomical unit has its own symbol in German')
+ensure(formulaKey('5{,}2\\,\\mathrm{AE}') !== formulaKey('5.4\\,\\mathrm{AU}'), 'its number stays significant')
 ensure(formulaKey('A = LU') !== formulaKey('A = LR'), 'a different factor name stays different')
 ensure(formulaKey('E_\\mathrm{ges}') !== formulaKey('E_\\mathrm{tot}'), 'an index word outside \\text stays different')
 

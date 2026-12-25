@@ -1,0 +1,541 @@
+{
+  "$schema": "https://skillpilot.com/schemas/goal-description-review/v1/goal-description-rollout-synthesis-decision-manifest.schema.json",
+  "schemaVersion": 1,
+  "synthesisContract": "goal-description-rollout-synthesis-decision-v1",
+  "manifestId": "math-m9-sek1-20261224-v50-synthesis",
+  "authority": "ai_synthesis",
+  "synthesizedBy": "Claude Opus 5.6 (Claude Code)",
+  "synthesizedAt": "2026-12-24T14:51:01.000Z",
+  "batch": {
+    "batchId": "math-m9-sek1-20261224-v50",
+    "batchManifestDigest": "sha256:cf18534f9fa768e16a43f91cc34c0d0a54814892b3030578d2bd8f5713119c58",
+    "configDigest": "sha256:9031fce6360b6647cd12b289ca3b49956ae0e76591ec0b8b167a390c078b7a44",
+    "bundleFingerprint": "sha256:bc5646606b4cfcda33b4a459c15bedfab734deb2d11a3bd59be7051de7f3b2c2",
+    "bookDigest": "sha256:ee6e4fa8ccec33f533b59065d94ab622baf3eaad8a892cce07c0c5f676c46a4a",
+    "reviewInputFingerprint": "sha256:2f8e9dd864de9e9e9bc1d613a47f5c0b27285cbf2f4da9f0bdc2a80042f69f53",
+    "dualSummaryDigest": "sha256:86a762fc0808960e137e4bd88114e0868cb50d27bd383f22874d48d904d6b4ed",
+    "canonicalLandscapeDigest": "sha256:e26923b6242fc4ce6afa1e465332f1fdb15812834be2609cb2972bfea07220b7"
+  },
+  "rounds": {
+    "first": {
+      "campaignId": "math-m9-sek1-20261224-v50-a",
+      "campaignDigest": "sha256:2d8dc4d06682b5ec9037f3884ed9341a10ff30ff4a420d066130e2e2a0525b88",
+      "roundId": "math-m9-sek1-20261224-v50-first-pass-a",
+      "independenceGroupId": "math-m9-sek1-20261224-v50-independent-a",
+      "reviewInputFingerprint": "sha256:2f8e9dd864de9e9e9bc1d613a47f5c0b27285cbf2f4da9f0bdc2a80042f69f53",
+      "batchId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001",
+      "batchInputFingerprint": "sha256:78d293344ac1139408c02d11cad527e19bc8fb924a587b6814b8094590cfcb4c",
+      "runId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet",
+      "runManifestDigest": "sha256:6167c6bae5b746e9c5f687cae388240a00346153fb4b81f44cf11c5a7471fc36",
+      "resultsDigest": "sha256:ed2fefdbeae77b4cb2daa067f666f2e7f32ff413d5483bb9e0b934b0e7777162"
+    },
+    "second": {
+      "campaignId": "math-m9-sek1-20261224-v50-b",
+      "campaignDigest": "sha256:3659f82cf84ed1ca536a790d05a5da2a040acad7ffcf934f9755c9f4754bd4f6",
+      "roundId": "math-m9-sek1-20261224-v50-first-pass-b",
+      "independenceGroupId": "math-m9-sek1-20261224-v50-independent-b",
+      "reviewInputFingerprint": "sha256:2f8e9dd864de9e9e9bc1d613a47f5c0b27285cbf2f4da9f0bdc2a80042f69f53",
+      "batchId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001",
+      "batchInputFingerprint": "sha256:46810cb64a8a5a429f2732521df20cc1a8e43fbf190b5f8b43e039fc6a8634e4",
+      "runId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus",
+      "runManifestDigest": "sha256:a6c4ec8a62be83c0b269793a7097bf34d637dd8fd58392d171216168dac1a26b",
+      "resultsDigest": "sha256:27d5e92d85b371601d95f7b6423b0dfe98a3577ee358feb5346674e30e174517"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-001",
+      "goalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:06878b02f5784d7a90117ccce0e7013fb61bbad5b0ec784d5974f6aa04d4f71e",
+      "pageFingerprint": "sha256:10936ab89a6fba2720edb1b13e67fe60a834b3b4362a851004980b4b1685b4fe",
+      "goalReviewContextFingerprint": "sha256:e8da0909341fa62b7a851b0aa756fd2d55956c033e849f317737f60026433344",
+      "finalText": {
+        "titleDe": "Tilgung oder Sparrate tabellarisch näherungsweise bestimmen",
+        "titleEn": "Estimate a regular repayment or savings amount using a spreadsheet",
+        "descriptionDe": "Die lernende Person kann mit einer Tabellenkalkulation einen regelmäßigen Tilgungsbetrag oder eine regelmäßige Sparrate für ein vorgegebenes Finanzziel näherungsweise bestimmen und anhand der berechneten Restschuld- oder Guthabenentwicklung im Kontext prüfen.",
+        "descriptionEn": "The learner can use a spreadsheet to estimate the regular repayment amount or savings contribution needed for a given financial target and check it in context using the calculated development of the remaining debt or balance."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+          "recordDigest": "sha256:5e069a42216a9ae6810b3757a2859cf6547ca8ceb16406c8e300d14e0100cf67"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+          "recordDigest": "sha256:856e7701bad25842b1864be89397cd669aee3b98019ae15557d58a7b7f022ec3"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Beim Sparen wächst das Guthaben in jeder Periode um die Zinsen und die Sparrate. Beim Tilgen wächst die Restschuld um die Zinsen und sinkt um den gezahlten Betrag. Ein größerer regelmäßiger Betrag führt zu einem höheren Endguthaben oder zu einer kleineren Restschuld. Deshalb lässt sich der gesuchte Betrag zwischen einem zu kleinen und einem zu großen Wert einschließen.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: When saving, the balance grows in every period by the interest and the contribution. When repaying, the remaining debt grows by the interest and falls by the amount paid. A larger regular amount leads to a higher final balance or to a smaller remaining debt. The required amount can therefore be enclosed between a value that is too small and a value that is too large."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-002",
+      "goalId": "6596405a-9728-41df-9163-53670ec2a937",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:2c8004ddb8a8f027c1d555c14ee6618ded81feef788d6dc65d198e7bc9c8a49d",
+      "pageFingerprint": "sha256:e693db0d1e0d5ba45dd52b95e1b591187a2e73b9415b2d841bbd0795c3d386ac",
+      "goalReviewContextFingerprint": "sha256:944166f7b18b648f0c07b543c1f64bceaf16758fa17fd09d473c7c859442e458",
+      "finalText": {
+        "titleDe": "Potenzgesetze mit ganzzahligen Exponenten anwenden",
+        "titleEn": "Apply exponent rules with integer exponents",
+        "descriptionDe": "Die lernende Person kann Rechengesetze für Potenzen mit ganzzahligen Exponenten plausibel machen und sie in einfachen algebraischen Situationen sicher anwenden.",
+        "descriptionEn": "The learner can make exponent rules for integer exponents plausible and apply them reliably in simple algebraic situations."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-6596405a-9728-41df-9163-53670ec2a937",
+          "recordDigest": "sha256:8ca327d977eb0a84e5598e0bc5d3e9d8e351b5578200951ca9c715ae7806582d"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-6596405a-9728-41df-9163-53670ec2a937",
+          "recordDigest": "sha256:500ad87d20d260c7bbc0b300e9d8398a049df575889073c5c422cc65f8f01591"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Potenzgesetze fassen das Zählen gleicher Faktoren zusammen. Bei gleicher Basis gilt $a^m\\cdot a^n=a^{m+n}$ und $\\frac{a^m}{a^n}=a^{m-n}$. Beim Potenzieren einer Potenz gilt $\\left(a^m\\right)^n=a^{m\\cdot n}$. Bei gleichem Exponenten gilt $a^n\\cdot b^n=(a\\cdot b)^n$. Mit $a^{-n}=\\frac{1}{a^n}$ bleiben die Gesetze für alle ganzzahligen Exponenten und für Basen ungleich null gültig. Für Summen von Potenzen gibt es kein solches Gesetz.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: Exponent rules summarise the counting of equal factors. For equal bases, $a^m\\cdot a^n=a^{m+n}$ and $\\frac{a^m}{a^n}=a^{m-n}$ hold. For a power of a power, $\\left(a^m\\right)^n=a^{m\\cdot n}$ holds. For equal exponents, $a^n\\cdot b^n=(a\\cdot b)^n$ holds. With $a^{-n}=\\frac{1}{a^n}$, the rules remain valid for all integer exponents and for non-zero bases. There is no such rule for sums of powers."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-003",
+      "goalId": "ffd1ae26-c461-4439-9b18-d835c8f38e1a",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:f9155b86a6fa8027d7e3513bd96d897ed978ad7d47d0738e1eeceb5dcbddbd83",
+      "pageFingerprint": "sha256:915eded59b68c22a3b27884c7ef941b68d03a9e8124103be10513e9c43aaf522",
+      "goalReviewContextFingerprint": "sha256:14053c862e4112b5473df23bc0c5f44610c19e82de863e0c37aaa2c8be45a464",
+      "finalText": {
+        "titleDe": "Ähnlichkeit und Strahlensatz anwenden",
+        "titleEn": "Apply similarity and the intercept theorem",
+        "descriptionDe": "Die lernende Person kann Ähnlichkeitsbeziehungen erkennen, den ersten und den zweiten Strahlensatz bei parallelen Geraden nutzen und Streckenverhältnisse in geometrischen Situationen begründet bestimmen.",
+        "descriptionEn": "The learner can recognize similarity relations, use the first and second intercept theorems with parallel lines, and determine segment ratios in geometric situations with justification."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-ffd1ae26-c461-4439-9b18-d835c8f38e1a",
+          "recordDigest": "sha256:ef47fd892c19752e201c92e6f01d0f5836d8586a8504524fed76b38e3a185646"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-ffd1ae26-c461-4439-9b18-d835c8f38e1a",
+          "recordDigest": "sha256:6325979de152e26cd18293fe9744ff4e9049ebea5c428c225b45c8b0116b7269"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: In ähnlichen Figuren sind entsprechende Winkel gleich groß, und entsprechende Seiten stehen im gleichen Verhältnis. Schneiden zwei Parallelen zwei Geraden durch einen Punkt $S$, entstehen ähnliche Dreiecke. Der erste Strahlensatz vergleicht Strecken auf den Geraden durch $S$, also $\\frac{SA}{SA'}=\\frac{SB}{SB'}$. Der zweite bezieht die Strecken auf den Parallelen ein, also $\\frac{AB}{A'B'}=\\frac{SA}{SA'}$. Dabei wird auf den Geraden von $S$ aus gemessen.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: In similar figures, corresponding angles are equal and corresponding sides are in the same ratio. When two parallel lines cut two lines through a point $S$, similar triangles arise. The first intercept theorem compares segments on the lines through $S$, so $\\frac{SA}{SA'}=\\frac{SB}{SB'}$. The second includes the segments on the parallel lines, so $\\frac{AB}{A'B'}=\\frac{SA}{SA'}$. Here, lengths on the lines are measured from $S$."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-004",
+      "goalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:3cf257d8380137386b90055bbf6414a215b749eae02bc979ef3250f8c7e9ae70",
+      "pageFingerprint": "sha256:f464d6ea64567247c9b433ab33215b347c173712eeebf7d44bcbc8fac8f707c7",
+      "goalReviewContextFingerprint": "sha256:847dede2ba1d5686edbcbf3536e43e372dac91606f1474ae546e45045dd41784",
+      "finalText": {
+        "titleDe": "Nichtumkehrbarkeit des zweiten Strahlensatzes mit Gegenbeispiel begründen",
+        "titleEn": "Show with a counterexample that the converse of the second intercept theorem fails",
+        "descriptionDe": "Die lernende Person kann erklären, dass die Umkehrung des zweiten Strahlensatzes im Allgemeinen nicht gilt, und dies an einem geeigneten Gegenbeispiel begründen.",
+        "descriptionEn": "The learner can explain that the converse of the second intercept theorem does not generally hold and justify this with a suitable counterexample."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-a4246bef-647c-582f-aaa5-8ccd3120e7ef",
+          "recordDigest": "sha256:cea3adb4316c3c0f4bb2c92987c480fb649daedb2398e37a6001a23013d1b3f1"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-a4246bef-647c-582f-aaa5-8ccd3120e7ef",
+          "recordDigest": "sha256:a136bfb1eee92b5abba7d727656ef9cbaf313b30ae5a39eac3ed7ada325ed654"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Der zweite Strahlensatz schließt von parallelen Geraden auf gleiche Streckenverhältnisse. Die Umkehrung würde von $\\frac{AB}{A'B'}=\\frac{SA}{SA'}$ auf Parallelität schließen. Dieser Schluss ist im Allgemeinen falsch, denn der Kreis um $A'$ mit dem passenden Radius kann den zweiten Strahl in zwei Punkten schneiden. Nur einer davon liegt auf der Parallelen zu $AB$. Ein einziges Gegenbeispiel genügt, um eine allgemeine Aussage zu widerlegen.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: The second intercept theorem concludes equal ratios of segments from parallel lines. The converse would conclude from $\\frac{AB}{A'B'}=\\frac{SA}{SA'}$ that the lines are parallel. In general this conclusion is false, because the circle around $A'$ with the suitable radius can meet the second ray in two points. Only one of them lies on the parallel to $AB$. A single counterexample is enough to refute a general statement."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-005",
+      "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:f163ba76cd1dc1f60bf44e7d8b072f65ab960030b9e1b441ff51ebcbe1c17704",
+      "pageFingerprint": "sha256:d23e6ef7239ef62e5d0fd5837bf833fb3c12c6ee69423b54b441bac3f724994d",
+      "goalReviewContextFingerprint": "sha256:bb4146b34091f19040d77fd25c79e8d64e0410d959e424d20dff70d798b942e3",
+      "finalText": {
+        "titleDe": "Quadratwurzeln definieren und schätzen",
+        "titleEn": "Define and estimate square roots",
+        "descriptionDe": "Die lernende Person kann die Quadratwurzel einer nichtnegativen Zahl als die nichtnegative Zahl erklären, deren Quadrat die Ausgangszahl ergibt, und Quadratwurzeln aus Quadratzahlen exakt sowie andere Quadratwurzeln näherungsweise bestimmen.",
+        "descriptionEn": "The learner can explain the square root of a non-negative number as the non-negative number whose square equals the original number, determine square roots of perfect squares exactly, and approximate other square roots."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+          "recordDigest": "sha256:e779a99cdc83e3c4a405ad7b976b19922eba91461499db7229e80a9c0c579b89"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+          "recordDigest": "sha256:f62630e52eebc2e56deae4ae1326546821596cc62767f990a0087d8e75b67c06"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Für $a\\geq 0$ bezeichnet $\\sqrt{a}$ genau eine Zahl, nämlich die nichtnegative Zahl mit $\\left(\\sqrt{a}\\right)^2=a$. Die Gleichung $x^2=25$ hat zwei Lösungen, aber $\\sqrt{25}$ ist nur $5$. Bei nichtnegativen Zahlen gehört zur größeren Zahl auch das größere Quadrat. Deshalb lässt sich jede Quadratwurzel zwischen zwei Zahlen einschließen, deren Quadrate kleiner und größer als $a$ sind.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: For $a\\geq 0$, $\\sqrt{a}$ denotes exactly one number, namely the non-negative number with $\\left(\\sqrt{a}\\right)^2=a$. The equation $x^2=25$ has two solutions, but $\\sqrt{25}$ is only $5$. Among non-negative numbers, the larger number also has the larger square. Every square root can therefore be enclosed between two numbers whose squares are smaller and larger than $a$."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-006",
+      "goalId": "7676b0f9-340d-4a91-ab1f-92745a8f88db",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:ac130a7bdbc0c75d6a8fd8533fa7fddba407531b9162106f7a6109f32ad565fa",
+      "pageFingerprint": "sha256:6b131a778bc67038ce976fcf54a804a4cc5bc9074c895013c83a557a02513ac0",
+      "goalReviewContextFingerprint": "sha256:d3f510e1868b6cdf2226aa113abde59b62137e5c680d0fb61c89151362adeecf",
+      "finalText": {
+        "titleDe": "Irrationalität von $\\sqrt{2}$ indirekt begründen",
+        "titleEn": "Justify the irrationality of $\\sqrt{2}$ by indirect proof",
+        "descriptionDe": "Die lernende Person kann beim indirekten Beweis der Irrationalität von $\\sqrt{2}$ die Annahme einer vollständig gekürzten rationalen Darstellung, die daraus folgenden Teilbarkeitsaussagen und den entstehenden Widerspruch erläutern und den Widerspruch auf die Ausgangsannahme zurückführen.",
+        "descriptionEn": "The learner can explain, in the indirect proof that $\\sqrt{2}$ is irrational, the assumption of a rational representation in lowest terms, the resulting divisibility statements, and the contradiction, and relate that contradiction back to the initial assumption."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-7676b0f9-340d-4a91-ab1f-92745a8f88db",
+          "recordDigest": "sha256:fefae5b1dd12592b896e8059a89a32fe1ee1c90b6f62c4c559af5ba9eb6f3dcd"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-7676b0f9-340d-4a91-ab1f-92745a8f88db",
+          "recordDigest": "sha256:fd7c665fdbc17b320620758609343c83e7fdbd8f5a789e7827346fa9e38ffd21"
+        }
+      },
+      "revisionDissent": {
+        "sourceRound": "first",
+        "disposition": "rejected_keep_current",
+        "proposedDescriptionDe": "Die lernende Person kann den indirekten Beweis erläutern, dass $\\sqrt{2}$ irrational ist: die Annahme eines vollständig gekürzten Bruchs, die daraus folgenden Teilbarkeitsaussagen und den Widerspruch. Sie kann begründen, warum die Annahme deshalb falsch und $\\sqrt{2}$ irrational ist.",
+        "proposedDescriptionEn": "The learner can explain the indirect proof that $\\sqrt{2}$ is irrational: the assumption of a fraction in lowest terms, the resulting divisibility statements and the contradiction. The learner can justify why the assumption is therefore false and $\\sqrt{2}$ is irrational.",
+        "rationaleDe": "Die Lesung schlug eine genauere Fassung vor. Eine Lesung behält den Text, die andere schlug eine Änderung vor. Das Zurückführen des Widerspruchs auf die Annahme ist der Schluss des indirekten Beweises. Die Belege der zweiten Lesung gelten.",
+        "rationaleEn": "This review proposed a more detailed wording. One reading keeps the text, the other proposed a change. Relating the contradiction back to the assumption is the conclusion of the indirect proof. The evidence of the second reading applies."
+      },
+      "rationaleDe": "Eine Lesung behält den Text, die andere schlug eine Änderung vor. Das Zurückführen des Widerspruchs auf die Annahme ist der Schluss des indirekten Beweises. Die Belege der zweiten Lesung gelten.",
+      "rationaleEn": "One reading keeps the text, the other proposed a change. Relating the contradiction back to the assumption is the conclusion of the indirect proof. The evidence of the second reading applies."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-007",
+      "goalId": "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:0fa7aed9e73e5f90471abebbcd17bff5e476ddc50267368faafc3c37acdb2de5",
+      "pageFingerprint": "sha256:9ac594256b92e065d1825f4a298bf4fda9295635aec65a87513ae7b4e96d6111",
+      "goalReviewContextFingerprint": "sha256:c59e2ef8cc2338e706652d07371f8122529fbaada389a5973d3ecb39c3ffdfc8",
+      "finalText": {
+        "titleDe": "Einfache Wurzelterme vollständig radizieren und mit Beträgen vereinfachen",
+        "titleEn": "Simplify square roots of perfect squares and use absolute values",
+        "descriptionDe": "Die lernende Person kann einfache vollständig radizierbare Wurzelterme vereinfachen und bei Variablen die entstehenden Beträge korrekt verwenden.",
+        "descriptionEn": "The learner can simplify simple radical expressions whose radicand is a perfect square and correctly use absolute values when variables are involved."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5",
+          "recordDigest": "sha256:450e245a29000a66362faf32d427acac7ab528a615a1eaa09716fde21e738c6c"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5",
+          "recordDigest": "sha256:09d3abd33065448ecf793c7b9d3038c495b5decc8732177e356c9d5121620181"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Ein Wurzelterm lässt sich vollständig radizieren, wenn der ganze Radikand ein Quadrat ist, zum Beispiel $49x^2=(7x)^2$. Weil eine Quadratwurzel nie negativ ist, gilt $\\sqrt{x^2}=|x|$. Die Gleichung $\\sqrt{x^2}=x$ stimmt nur für $x\\geq 0$. Bei $\\sqrt{x^4}=x^2$ ist kein Betrag nötig, weil $x^2$ nie negativ ist.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: The root in a radical expression can be extracted completely when the whole radicand is a square, for example $49x^2=(7x)^2$. Because a square root is never negative, $\\sqrt{x^2}=|x|$ holds. The equation $\\sqrt{x^2}=x$ is true only for $x\\geq 0$. For $\\sqrt{x^4}=x^2$, no absolute value is needed because $x^2$ is never negative."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-008",
+      "goalId": "62e0a4e3-d1d3-46a2-982d-6b99dca6d3fb",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:5ed7a23a22baf70e61184257e6739516c25247967b535256cb9a051548061cb1",
+      "pageFingerprint": "sha256:9a1cc5c56dab20dfda46ef6ecc1320783181a8865c8b237c1664bc7915656cbf",
+      "goalReviewContextFingerprint": "sha256:e3e363e2b4bbc6ef33aa7d3d68a1358222229c6b787eff61f2664ecb35216de7",
+      "finalText": {
+        "titleDe": "Wurzelterme teilweise radizieren",
+        "titleEn": "Take square factors out of radical expressions",
+        "descriptionDe": "Die lernende Person kann Wurzelterme teilweise radizieren und entsprechende Umformungen auch mit Variablen unter Einsatz von Beträgen korrekt darstellen.",
+        "descriptionEn": "The learner can simplify radical expressions by taking square factors out of the radical and correctly write corresponding transformations, also with variables, using absolute values."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-62e0a4e3-d1d3-46a2-982d-6b99dca6d3fb",
+          "recordDigest": "sha256:9c571108f4eb42d11432f7ffc394d423fbdf4d20a60722ef059ef1df9d018392"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-62e0a4e3-d1d3-46a2-982d-6b99dca6d3fb",
+          "recordDigest": "sha256:0fe1c25acecc947569b0442fc5644ea6422968b2b8084d862cc0bb35db62e2a4"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Für $a\\geq 0$ und $b\\geq 0$ gilt $\\sqrt{a\\cdot b}=\\sqrt{a}\\cdot\\sqrt{b}$. Ist ein Faktor des Radikanden ein Quadrat, kann seine Wurzel vor das Wurzelzeichen gezogen werden. Der übrige Faktor bleibt unter der Wurzel. Mit einer Variablen gilt $\\sqrt{x^2\\cdot b}=|x|\\cdot\\sqrt{b}$ für $b\\geq 0$. Der Betrag ist nötig, solange $x$ negativ sein kann. Der Wert des Terms bleibt gleich.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: For $a\\geq 0$ and $b\\geq 0$, $\\sqrt{a\\cdot b}=\\sqrt{a}\\cdot\\sqrt{b}$ holds. If one factor of the radicand is a square, its root can be moved in front of the radical sign. The other factor stays under the root. With a variable, $\\sqrt{x^2\\cdot b}=|x|\\cdot\\sqrt{b}$ holds for $b\\geq 0$. The absolute value is needed as long as $x$ can be negative. The value of the expression stays the same."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-009",
+      "goalId": "e131c594-c45e-5718-9f33-7ae39ddc82ad",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:a77633cb73fab23165d4123f56fbe39a360246fcbec373fa93a2b76516eb577b",
+      "pageFingerprint": "sha256:a0cbf107fb691e52594f8bf7b15830e873fef2b3ec24347eca226010d8c40046",
+      "goalReviewContextFingerprint": "sha256:6e5683d576285cb7b6564a78ce33a6205bf363b02fc2ba1fbeba7a117827052b",
+      "finalText": {
+        "titleDe": "Nenner mit Wurzeltermen rationalisieren",
+        "titleEn": "Rationalize denominators containing radicals",
+        "descriptionDe": "Die lernende Person kann einfache Wurzelterme so umformen, dass Nenner rational werden, und die Äquivalenz der Umformung begründen.",
+        "descriptionEn": "The learner can transform simple radical expressions so denominators become rational and justify the equivalence of the transformation."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-e131c594-c45e-5718-9f33-7ae39ddc82ad",
+          "recordDigest": "sha256:91f5bcb471a830a6140c279556ef1f52221c36dd117f1c90c0a03e4fdbe72c88"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-e131c594-c45e-5718-9f33-7ae39ddc82ad",
+          "recordDigest": "sha256:0c5a801aca930b87507e017fc92bf5fcdb2286324f60ea55915cf5f31444daeb"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Ein Bruch behält seinen Wert, wenn Zähler und Nenner mit derselben von null verschiedenen Zahl multipliziert werden. Für eine rationale Zahl $b>0$ gilt $\\sqrt{b}\\cdot\\sqrt{b}=b$. Deshalb macht das Erweitern mit $\\sqrt{b}$ den Nenner rational, also $\\frac{a}{\\sqrt{b}}=\\frac{a\\sqrt{b}}{b}$. Die Wurzel verschwindet dabei nicht, sondern steht nun im Zähler.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: A fraction keeps its value when numerator and denominator are multiplied by the same non-zero number. For a rational number $b>0$, $\\sqrt{b}\\cdot\\sqrt{b}=b$ holds. Expanding with $\\sqrt{b}$ therefore makes the denominator rational, so $\\frac{a}{\\sqrt{b}}=\\frac{a\\sqrt{b}}{b}$. The root does not disappear but now stands in the numerator."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-010",
+      "goalId": "68505a32-3b1d-57b2-a495-00b4097eb50d",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:22ab49ef2f97e068ef14fe0ff7f165d56ea0702a12b816f131f3e6aaab1684df",
+      "pageFingerprint": "sha256:4110a0615b08c13ee6573c59cc7f93a17c0a28a0473385220e405209b6237984",
+      "goalReviewContextFingerprint": "sha256:e5f62248b560740ccfab51ac989e17612202c9c4ff213702bf024b60600e57bd",
+      "finalText": {
+        "titleDe": "Potenzen von Wurzeltermen vereinfachen",
+        "titleEn": "Simplify powers of radical expressions",
+        "descriptionDe": "Die lernende Person kann Potenzen von Wurzeltermen zielgerichtet vereinfachen und die verwendeten Potenz- und Wurzelgesetze begründen.",
+        "descriptionEn": "The learner can simplify powers of radical expressions purposefully and justify the exponent and radical laws used."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-68505a32-3b1d-57b2-a495-00b4097eb50d",
+          "recordDigest": "sha256:94e1702cc74985941e58775a3f8cc88a65eb412b4a23fbb75454f893bf8fc239"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-68505a32-3b1d-57b2-a495-00b4097eb50d",
+          "recordDigest": "sha256:afbd0bb8d9cdcc694c7116e049dc94322edb666f569b9eb133d1c2cd9e528ad7"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Für $a\\geq 0$ gilt $\\left(\\sqrt{a}\\right)^2=a$. Beim Potenzieren eines Produkts wird jeder Faktor potenziert, also $\\left(k\\sqrt{a}\\right)^n=k^n\\cdot\\left(\\sqrt{a}\\right)^n$. Höhere Potenzen lassen sich in Quadrate zerlegen, zum Beispiel $\\left(\\sqrt{a}\\right)^3=a\\sqrt{a}$. Eine Summe darf dagegen nicht gliedweise potenziert werden.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: For $a\\geq 0$, $\\left(\\sqrt{a}\\right)^2=a$ holds. When a product is raised to a power, every factor is raised to that power, so $\\left(k\\sqrt{a}\\right)^n=k^n\\cdot\\left(\\sqrt{a}\\right)^n$. Higher powers can be split into squares, for example $\\left(\\sqrt{a}\\right)^3=a\\sqrt{a}$. A sum, however, must not be raised to a power term by term."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-011",
+      "goalId": "4f889e45-3c1d-4a8e-8fcb-3582d40d9e8a",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:8b62a68eb7ce6aba51dfbceb5fbf67c4ea448389f8979c51224e31215698e102",
+      "pageFingerprint": "sha256:02bffb5f0e525cd17ee58a9bf81f637a93f8cb30b61c72ca8e6a552cb5daf13f",
+      "goalReviewContextFingerprint": "sha256:ca38f111f97a62acf45c973ab33826438dbabcf6307da5c458f44b0a875b7dab",
+      "finalText": {
+        "titleDe": "Wurzelterme addieren und subtrahieren",
+        "titleEn": "Add and subtract radical expressions",
+        "descriptionDe": "Die lernende Person kann gleichartige Wurzelterme in Summen und Differenzen strukturiert zusammenfassen und die Rechenschritte fachsprachlich erläutern.",
+        "descriptionEn": "The learner can combine like radical expressions in sums and differences in a structured way and explain the calculation steps using mathematical language."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-4f889e45-3c1d-4a8e-8fcb-3582d40d9e8a",
+          "recordDigest": "sha256:3296accd5aed0d77859163c7be0577e62ba1031e6614353dbb6f7a345e8b49ce"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-4f889e45-3c1d-4a8e-8fcb-3582d40d9e8a",
+          "recordDigest": "sha256:48e1fd21d75109288ae32346b7b3af9a5633de51e5f7806d0c42d29df751d6a3"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Wurzelterme sind gleichartig, wenn sie denselben Wurzelteil haben, zum Beispiel $3\\sqrt{2}$ und $5\\sqrt{2}$. Mit dem Distributivgesetz wird der gemeinsame Wurzelteil ausgeklammert, also $3\\sqrt{2}+5\\sqrt{2}=(3+5)\\sqrt{2}=8\\sqrt{2}$. Nur die Vorfaktoren werden addiert oder subtrahiert, die Radikanden nicht. In $\\sqrt{2}+\\sqrt{3}$ bleiben beide Summanden stehen.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: Radical expressions are like terms when they have the same radical part, for example $3\\sqrt{2}$ and $5\\sqrt{2}$. The distributive law is used to factor out the common radical part, so $3\\sqrt{2}+5\\sqrt{2}=(3+5)\\sqrt{2}=8\\sqrt{2}$. Only the coefficients are added or subtracted, not the radicands. In $\\sqrt{2}+\\sqrt{3}$, both terms remain."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-012",
+      "goalId": "94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:4c0c8744a4bb7bec52b8ad9068628d6b0628021844a26419c55f9e4f466ef07b",
+      "pageFingerprint": "sha256:ad5fe6e133ab43d569878b746a7e8b9af3fdc9b00eb70991e19330fcdc41cc55",
+      "goalReviewContextFingerprint": "sha256:7a61c8c27f31b1918866fd6e3ef994339ccd816e02568e94664d716bab553179",
+      "finalText": {
+        "titleDe": "Vektoren als Orts- und Verschiebungsvektoren deuten",
+        "titleEn": "Interpret vectors as position and displacement vectors",
+        "descriptionDe": "Die lernende Person kann Vektoren in Tupeldarstellung als Orts- oder Verschiebungsvektoren deuten und ihre geometrische Bedeutung in einfachen Situationen erklären.",
+        "descriptionEn": "The learner can interpret vectors in tuple form as position or displacement vectors and explain their geometric meaning in simple situations."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6",
+          "recordDigest": "sha256:247c11b4cba7741d43cd7accedbe2cde80774a44ad147088323cf970da919d6f"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6",
+          "recordDigest": "sha256:d3bda9a733a950a5a34d9ce96439a3d124f4c54192c31b9bb6e481e7eb6d7401"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Das Tupel $\\begin{pmatrix}3\\\\2\\end{pmatrix}$ beschreibt eine Verschiebung um $3$ in $x$-Richtung und um $2$ in $y$-Richtung. Als Verschiebungsvektor wird es durch jeden Pfeil mit dieser Länge und Richtung dargestellt, gleich wo der Pfeil beginnt. Als Ortsvektor beginnt der Pfeil im Ursprung und endet im Punkt $P(3\\mid 2)$. Welche Deutung gemeint ist, ergibt sich aus der Situation.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: The tuple $\\begin{pmatrix}3\\\\2\\end{pmatrix}$ describes a displacement by $3$ in the $x$-direction and by $2$ in the $y$-direction. As a displacement vector, it is represented by every arrow with this length and direction, no matter where the arrow starts. As a position vector, the arrow starts at the origin and ends at the point $P(3\\mid 2)$. The situation shows which interpretation is meant."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-013",
+      "goalId": "4d78bbcc-89b8-47f0-aa45-516199e4da5d",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:b3bc3cd3899862dbfe171f5b6f35fcdc956885be6c5579618011a11e05c93624",
+      "pageFingerprint": "sha256:a3ea6e68c0b7813e767d760be57940a47f76a713fa7dded3d615462e4f681d39",
+      "goalReviewContextFingerprint": "sha256:a10001566793df41e38ae2a050ef817d695b50f78caaac3e5fb25310aab5078d",
+      "finalText": {
+        "titleDe": "Satz des Pythagoras anwenden",
+        "titleEn": "Apply the Pythagorean theorem",
+        "descriptionDe": "Die lernende Person kann den Satz des Pythagoras in rechtwinkligen Dreiecken anwenden, Strecken berechnen und Ergebnisse geometrisch begründen.",
+        "descriptionEn": "The learner can apply the Pythagorean theorem in right triangles, calculate lengths, and justify results geometrically."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-4d78bbcc-89b8-47f0-aa45-516199e4da5d",
+          "recordDigest": "sha256:ca55b33780989cc2cb10c91b70c9d78d4effcf37a201e927649aa540b7a01bc2"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-4d78bbcc-89b8-47f0-aa45-516199e4da5d",
+          "recordDigest": "sha256:7bde2bd6527bf6977ccbbf9f009e45f61d6a0058b87b8dee5457190a011fdd17"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: In einem rechtwinkligen Dreieck mit den Katheten $a$ und $b$ und der Hypotenuse $c$ gilt $a^2+b^2=c^2$. Die Hypotenuse liegt dem rechten Winkel gegenüber und ist die längste Seite. Der Satz vergleicht die Flächen der Quadrate über den Seiten und nicht die Seitenlängen selbst. Voraussetzung ist der rechte Winkel.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: In a right triangle with legs $a$ and $b$ and hypotenuse $c$, $a^2+b^2=c^2$ holds. The hypotenuse lies opposite the right angle and is the longest side. The theorem compares the areas of the squares on the sides and not the side lengths themselves. The right angle is the condition for using it."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-014",
+      "goalId": "d589c036-9280-42b9-aa39-f6aa4ee19786",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:ba597188308530f33faa561c0af55f917a47a103487b2072f1afc7e1e7c97594",
+      "pageFingerprint": "sha256:f68dff693165a25b92b6ebc768c937029e89c2e310b3a3120d4f75ceea059d17",
+      "goalReviewContextFingerprint": "sha256:7593e5696409d43c80c788fa3170414f96deedd00fed86926a932117594c65e6",
+      "finalText": {
+        "titleDe": "Kathetensatz im rechtwinkligen Dreieck formulieren, begründen und anwenden",
+        "titleEn": "Formulate, justify, and apply the leg theorem in right triangles",
+        "descriptionDe": "Die lernende Person kann den Kathetensatz im rechtwinkligen Dreieck formulieren, aus geeigneten Ähnlichkeits- oder Flächenbeziehungen begründen und zur Berechnung fehlender Streckenlängen anwenden.",
+        "descriptionEn": "The learner can formulate the leg theorem in a right triangle, justify it using suitable similarity or area relationships, and apply it to calculate missing lengths."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-d589c036-9280-42b9-aa39-f6aa4ee19786",
+          "recordDigest": "sha256:e34f01da477ef48f40a91e199f663ed0871a18e6b6dc2c854e0adc6dd447a5e4"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-d589c036-9280-42b9-aa39-f6aa4ee19786",
+          "recordDigest": "sha256:247955324e9049f76a818dd2ea46b1728f884773f82cde76d2a404a73b24688f"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Die Höhe auf die Hypotenuse $c$ teilt diese in zwei Abschnitte. Liegt $p$ an der Kathete $a$ und $q$ an der Kathete $b$, gilt $a^2=c\\cdot p$ und $b^2=c\\cdot q$. Das Teildreieck an $a$ ist zum ganzen Dreieck ähnlich, weil beide einen rechten Winkel und einen gemeinsamen Winkel haben. Daraus folgt $\\frac{a}{c}=\\frac{p}{a}$. Das Quadrat über einer Kathete ist also so groß wie das Rechteck aus der Hypotenuse und dem anliegenden Abschnitt.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: The altitude to the hypotenuse $c$ divides it into two segments. If $p$ is adjacent to the leg $a$ and $q$ is adjacent to the leg $b$, then $a^2=c\\cdot p$ and $b^2=c\\cdot q$ hold. The smaller triangle at $a$ is similar to the whole triangle because both have a right angle and one angle in common. This gives $\\frac{a}{c}=\\frac{p}{a}$. The square on a leg is therefore as large as the rectangle formed by the hypotenuse and the adjacent segment."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-015",
+      "goalId": "9189339d-1788-406c-a1a4-e0e6b851c4ea",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:89627e33c9667741e3a619e7bf4c86e6b86143f5838e6abcd0c7d5a8fcf4b2de",
+      "pageFingerprint": "sha256:5800d35b69bf8837eda52a149422bf1dcb18e4de0d928f05b7d789bf833832aa",
+      "goalReviewContextFingerprint": "sha256:efbe86a300394b262cdec44d6b67df47d1a7f2233b31b6e03fe6b661833652d9",
+      "finalText": {
+        "titleDe": "Höhensatz im rechtwinkligen Dreieck formulieren, begründen und anwenden",
+        "titleEn": "Formulate, justify, and apply the altitude theorem in right triangles",
+        "descriptionDe": "Die lernende Person kann den Höhensatz im rechtwinkligen Dreieck formulieren, aus geeigneten Ähnlichkeits- oder Flächenbeziehungen begründen und zur Berechnung fehlender Streckenlängen anwenden.",
+        "descriptionEn": "The learner can formulate the altitude theorem in a right triangle, justify it using suitable similarity or area relationships, and apply it to calculate missing lengths."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-9189339d-1788-406c-a1a4-e0e6b851c4ea",
+          "recordDigest": "sha256:23c3571f7733d4d91b3db6780088486e38ed5f31e17d6a59e8a24895aec55df9"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-9189339d-1788-406c-a1a4-e0e6b851c4ea",
+          "recordDigest": "sha256:2e79659c2d1171a3bd981c0bca32778176e820dad80b482ac891be4a6f4880c0"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Die Höhe $h$ auf die Hypotenuse teilt diese in die Abschnitte $p$ und $q$. Die beiden Teildreiecke sind ähnlich, weil ihre Winkel übereinstimmen. Daraus folgt $\\frac{h}{p}=\\frac{q}{h}$ und damit $h^2=p\\cdot q$. Das Quadrat über der Höhe ist also so groß wie das Rechteck aus den beiden Abschnitten. Der Satz setzt einen rechten Winkel gegenüber der geteilten Seite voraus.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: The altitude $h$ to the hypotenuse divides it into the segments $p$ and $q$. The two smaller triangles are similar because their angles agree. This gives $\\frac{h}{p}=\\frac{q}{h}$ and therefore $h^2=p\\cdot q$. The square on the altitude is as large as the rectangle formed by the two segments. The theorem requires a right angle opposite the divided side."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-016",
+      "goalId": "71a483ba-9680-4654-bb5e-5ab5427f0919",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:21e5e09a6f7d61597f015a0b90565dec514a5fa393e27a4b6f4d6c0ab9ba274d",
+      "pageFingerprint": "sha256:2480898063f6f566a0eb18177cb4e32fbd2f4fb11170f6ee327d136c4a0aa81f",
+      "goalReviewContextFingerprint": "sha256:a27b40ca681a18b5b2407f1bde014daf2c1db7e247887f657896ac262e8b3d29",
+      "finalText": {
+        "titleDe": "Trigonometrie am rechtwinkligen Dreieck anwenden",
+        "titleEn": "Apply trigonometry in right triangles",
+        "descriptionDe": "Die lernende Person kann Sinus, Kosinus und Tangens am rechtwinkligen Dreieck nutzen, fehlende Seiten oder Winkel bestimmen und Ergebnisse mit Skizzen und Kontexten begründet deuten.",
+        "descriptionEn": "The learner can use sine, cosine, and tangent in right triangles, determine missing sides or angles, and interpret results with sketches and contextual reasoning."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-71a483ba-9680-4654-bb5e-5ab5427f0919",
+          "recordDigest": "sha256:2392f2056f8e02a541732a32216e9a7a1c5fcb29f5169ccdccbdc710766b38a4"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-71a483ba-9680-4654-bb5e-5ab5427f0919",
+          "recordDigest": "sha256:1f20c350d877cc27df9110abe2ee72d225bd653f0dafe43d1571f6f1f40cde7c"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Rechtwinklige Dreiecke mit demselben spitzen Winkel $\\alpha$ sind ähnlich. Deshalb hängen ihre Seitenverhältnisse nur vom Winkel ab und nicht von der Größe des Dreiecks. $\\sin(\\alpha)$ ist Gegenkathete durch Hypotenuse, $\\cos(\\alpha)$ ist Ankathete durch Hypotenuse und $\\tan(\\alpha)$ ist Gegenkathete durch Ankathete. Welche Kathete Gegenkathete ist, richtet sich nach dem betrachteten Winkel.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: Right triangles with the same acute angle $\\alpha$ are similar. Their side ratios therefore depend only on the angle and not on the size of the triangle. $\\sin(\\alpha)$ is opposite side over hypotenuse, $\\cos(\\alpha)$ is adjacent side over hypotenuse, and $\\tan(\\alpha)$ is opposite side over adjacent side. Which leg is the opposite side depends on the angle in question."
+    },
+    {
+      "decisionId": "math-m9-sek1-20261224-v50-synthesis-decision-017",
+      "goalId": "97b3232d-b89f-48b8-9fa1-7a25a1bdbb3d",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:a99fda2b80a2efc3a5a48ee50e25d074ce6fe90afa88bcbe47f9f589953edc64",
+      "pageFingerprint": "sha256:d1aba37978b95c78ed44e30196a2372fa8d72e710873fc67609eafe23de8ac35",
+      "goalReviewContextFingerprint": "sha256:3cce5e0440c95ba82e555968097976a018f838cedc3b8c37636a8cb2f603ab97",
+      "finalText": {
+        "titleDe": "Sinus- und Kosinuswerte am Einheitskreis im Gradmaß deuten",
+        "titleEn": "Interpret sine and cosine values on the unit circle in degrees",
+        "descriptionDe": "Die lernende Person kann Sinuswerte als $y$- und Kosinuswerte als $x$-Koordinaten zu Winkeln von $0^\\circ$ bis $360^\\circ$ am Einheitskreis deuten, ihre Vorzeichen bestimmen, zu vorgegebenen Werten passende Winkel finden und vom Taschenrechner ausgegebene negative Winkelgrößen als äquivalente Winkel im betrachteten Bereich einordnen.",
+        "descriptionEn": "The learner can interpret sine values as $y$-coordinates and cosine values as $x$-coordinates on the unit circle for angles from $0^\\circ$ to $360^\\circ$, determine their signs, find angles matching given values, and relate negative angle measures returned by a calculator to equivalent angles in the stated interval."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-a.batch-001-sonnet-97b3232d-b89f-48b8-9fa1-7a25a1bdbb3d",
+          "recordDigest": "sha256:ace2a0fb0098ef88fabdfff3c9861cbe9b761218548047e64243dc57fa182fad"
+        },
+        "second": {
+          "recordId": "math-m9-sek1-20261224-v50-first-pass-b.batch-001-opus-97b3232d-b89f-48b8-9fa1-7a25a1bdbb3d",
+          "recordDigest": "sha256:589b3b3ac88c4c265a7e8ef79fe543c2cd541ca8f8be404a195e2744de040e08"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den Text. Die Belege der zweiten Lesung halten den tragenden Gedanken fest: Zu jedem Winkel $\\alpha$ gehört auf dem Kreis mit Radius $1$ um den Ursprung der Punkt $P(\\cos(\\alpha)\\mid\\sin(\\alpha))$. Gedreht wird ab der positiven $x$-Achse gegen den Uhrzeigersinn. Die Vorzeichen folgen aus der Lage des Punktes. Zu den meisten Werten gehören zwei Winkel, weil eine Parallele zu einer Achse den Kreis meist zweimal schneidet. Ein negativer Winkel dreht im Uhrzeigersinn, und eine volle Drehung um $360^\\circ$ führt zum selben Punkt.",
+      "rationaleEn": "Both readings keep the text. The evidence of the second reading states the central idea: Every angle $\\alpha$ corresponds to the point $P(\\cos(\\alpha)\\mid\\sin(\\alpha))$ on the circle with radius $1$ around the origin. The rotation starts at the positive $x$-axis and goes anticlockwise. The signs follow from the position of the point. Most values belong to two angles because a parallel to an axis usually meets the circle twice. A negative angle turns clockwise, and a full turn of $360^\\circ$ leads to the same point."
+    }
+  ],
+  "deferredGoals": [
+    {
+      "goalId": "26f668a0-6425-5466-9cf7-6295dd189005",
+      "firstDecision": "keep",
+      "secondDecision": "revise",
+      "rationaleDe": "Ein Leser empfahl, die Potenz und nicht den Exponenten als Kehrwert zu deuten und eine Basis ungleich null zu verlangen. Das Ziel wird in der Fassung v57 neu gelesen.",
+      "rationaleEn": "One reader recommended interpreting the power and not the exponent as a reciprocal and requiring a nonzero base. The goal is read again in version v57."
+    }
+  ],
+  "manifestFingerprint": "sha256:302cf9571a2cc35a75890f0bcf2a63f89bc10a876784ee97bbdc17414709ca0d"
+}

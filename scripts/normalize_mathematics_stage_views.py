@@ -659,7 +659,9 @@ class Normalizer:
                     loose[topic].append(node)
         for topic, children in sorted(loose.items()):
             generated = parent_id + '-content-' + topic
-            result.append(structure(published.get(generated, generated), self.goals[topic]['title'], children))
+            # A section added by a later run carries the family's common label at once.
+            title = getattr(self, 'common_family_labels', {}).get(topic, self.goals[topic]['title'])
+            result.append(structure(published.get(generated, generated), title, children))
         return result
 
     def sort_topics(self, node, targets):
@@ -1078,7 +1080,21 @@ class Normalizer:
             # A catch-all foundation unit can itself interleave unrelated
             # concepts. Keep the actual subject families as separate units.
             position = parent['children'].index(foundation)
-            parent['children'][position:position + 1] = self.wrap_topics(retained, foundation['id'])
+            published = {child['id']: child for child in parent['children'] if child['kind'] == 'structure'}
+            families = []
+            for family in self.wrap_topics(retained, foundation['id']):
+                section = published.get(family.get('id')) if family['kind'] == 'structure' else None
+                if section is None:
+                    families.append(family)
+                    continue
+                # A published section of this family stands here already. Two
+                # sections must not share an address, so it takes the new entries.
+                joined = {node['goalId'] for node in family['children']}
+                section['children'] = [node for node in section['children']
+                    if not (node['kind'] == 'goalEntry' and node['goalId'] in joined
+                            and node.get('projectionRole') == 'prerequisiteOnly' and not node.get('acquisitionPlacement'))
+                    ] + family['children']
+            parent['children'][position:position + 1] = families
         for root in view['rootNodes']:
             visit(root, [])
         self.repair_preparation_topics(view)
@@ -1963,7 +1979,10 @@ class Normalizer:
                 latest_goal, earliest_place = max(prerequisite_places, key=lambda item: self.placement_rank(item[1]))
                 if self.placement_rank(earliest_place) > self.placement_rank(place):
                     place = earliest_place
-                if required_at and self.placement_rank(earliest_place) > self.placement_rank(required_at):
+                # A repair pass places only the missing atoms. The published ones are still
+                # in a replayed, not yet regrouped order here; the final view is checked whole.
+                if (only is None or atom in only) and required_at \
+                        and self.placement_rank(earliest_place) > self.placement_rank(required_at):
                     self.learning_window_conflicts.append(dict(viewId=view['viewId'], goalId=atom,
                         prerequisiteGoalId=latest_goal, afterPlace=list(earliest_place),
                         requiredByPath=paths[atom], beforePlace=list(required_at)))
@@ -3505,6 +3524,41 @@ class Normalizer:
         prior = self.course_replay()
         return self.refresh_course_preparations(prior.normalize_legacy(value), prior)
 
+    @staticmethod
+    def left_by_earlier_run(child, unit, goal):
+        """The same section or entry, holding nothing but passive references to the goal."""
+        if child['kind'] != unit['kind'] or child.get('id') != unit.get('id'):
+            return False
+        if child['kind'] == 'structure':
+            return bool(child['children']) and all(
+                Normalizer.left_by_earlier_run(part, dict(kind=part['kind'], id=part.get('id')), goal)
+                for part in child['children'])
+        return (child['kind'] == 'goalEntry' and child['goalId'] == goal
+                and child.get('projectionRole') == 'prerequisiteOnly' and not child.get('acquisitionPlacement'))
+
+    def sections_kept_by_other_course(self, view):
+        """Sections that keep their place in the view of the other course.
+
+        The other course holds a goal there that this view does not have. Such a
+        section must not move with its last goal, or both courses would show it
+        at different places.
+        """
+        def goals(view_id):
+            found = {}
+            def walk(nodes):
+                for node in nodes:
+                    if node['kind'] == 'structure':
+                        found[node['id']] = {child['goalId'] for child in node['children'] if 'goalId' in child}
+                        walk(node['children'])
+            walk(self.full_view_inputs.get(view_id, {}).get('rootNodes', []))
+            return found
+        own_id = view['viewId']
+        swapped = re.sub(r'-(gk|lk)(?=-|$)', lambda m: '-lk' if m.group(1) == 'gk' else '-gk', own_id)
+        if swapped == own_id:
+            return set()
+        own = goals(own_id)
+        return {section for section, held in goals(swapped).items() if section in own and held - own[section]}
+
     def place_earlier(self, view, learning, targets, added):
         """Advance a needed learning place across year boundaries only by first use."""
         # First-use adjustments are confined to the changed dependencies.
@@ -3512,6 +3566,7 @@ class Normalizer:
         # or empty an existing section when moving a single learning place.
         where = defaultdict(list)
         periods = []
+        kept = self.sections_kept_by_other_course(view)
         def walk(nodes, trail=(), term=-1):
             for node in nodes:
                 if node['kind'] == 'structure':
@@ -3538,9 +3593,13 @@ class Normalizer:
                 raise ValueError(f"{view['viewId']}: ambiguous place for {goal}")
             # Keep a section with a single member intact when advancing it.
             container, unit = list(trail), node
-            while len(container[-1]['children']) == 1 and not self.year_structure(container[-1]):
+            while (len(container[-1]['children']) == 1 and not self.year_structure(container[-1])
+                    and container[-1]['id'] not in kept):
                 unit = container.pop()
             source = container[-1]['children']
+            if len(source) == 1 and container[-1]['id'] in kept:
+                # The section stays for the other course and for saved plans.
+                source.append(dict(kind='goalEntry', goalId=goal, projectionRole='prerequisiteOnly'))
             if len(source) == 1:
                 raise ValueError(f"{view['viewId']}: emptying {container[-1]['id']}")
             # A single-skill section can meet its own topic when it moves
@@ -3551,7 +3610,11 @@ class Normalizer:
                     raise ValueError(f"{view['viewId']}: distinct single-skill topic label needed for {goal}")
                 unit['label'] = label
             source.remove(unit)
-            dest[-1]['children'].insert(dest[-1]['children'].index(first), unit)
+            siblings = dest[-1]['children']
+            # An earlier run left its place here as a passive reference to the
+            # same goal. The returning entry takes that address over again.
+            siblings[:] = [child for child in siblings if child is first or not self.left_by_earlier_run(child, unit, goal)]
+            siblings.insert(siblings.index(first), unit)
             self.moves.append(dict(viewId=view['viewId'], goalId=goal, requiredBy=use,
                                    sourcePlacement=[periods[term]['id']], learningPlacement=[periods[earlier]['id']],
                                    reason='Prerequisite needed by first use. Original target membership and role retained.'))
@@ -3598,6 +3661,9 @@ class Normalizer:
         if missing:
             self.add_acquisition_places(view, only=missing)
             self.integrate_acquisition_contexts(view)
+            # A section added here belongs to its reviewed subject domain at once.
+            # Otherwise the view would change again on the next run.
+            self.group_reviewed_topic_hierarchy(view)
         # Inside a topic the entries have no separate childOrder. Show a
         # new preparation just before the first sibling that requires it,
         # preserving the relative order of every published entry.

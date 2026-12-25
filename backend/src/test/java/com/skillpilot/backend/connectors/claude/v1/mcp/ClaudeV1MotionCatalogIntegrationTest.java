@@ -280,7 +280,7 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
             if (id.equals(TANGENT)) assertTangentExercise(active);
         }
         if (id.equals(RATE)) {
-            assertThat(active.at("/activeGoalContext/practiceExercise/prompt").asText()).contains("30 cm", "12 cm", "stillstehen");
+            assertThat(active.at("/activeGoalContext/practiceExercise/prompt").asText()).contains("$30\\,\\mathrm{cm}$", "$12\\,\\mathrm{cm}$", "stillstehen");
             motionTrace.add(Map.of("step", "pause", "goal", id));
             newChat();
             JsonNode resumed = context();

@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:8ec668db156266be6729b82ac93b5c0f005d2a51e13f3a203e47e4dc3f00b807
+Remaining must fix: none.
+Omission scripts:
+- parcel-scale-errors-a: 9/12, pass mark 10, fails.
+- parcel-scale-errors-b: 9/12, pass mark 10, fails.
+- parcel-scale-errors-c: 9/12, pass mark 10, fails.
+- parcel-scale-errors-d: 9/12, pass mark 10, fails.
+Fair pass: A learner of the path reaches all four cores by correct reasoning in words or terms, and small slips keep the points.
+
+Last reading of 25 December 2026, edition sha256:6919f171bd178b75f050f5da377eac25d80030a78c9cfd759bf3021dbd97ee7f: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I recomputed 0.197 for one gram around a peak of 0.20, the exponents with 32, 882, 72 and 98, both derivatives of the density and the inflection points 136 and 148 as well as 106 and 120. My own solution of the closing task gave probability zero for the exact hit and the bound 0.10 · 0.37 = 0.037, no bell around zero for magnitudes however many weighings there are, mean −0.18 and standard deviation 0.66 with corrected centre 0.08 and inflections −0.58 and 0.74, and the density with factor 1/(270√(2π)) and centre −310, where the proposal would have area 1000. Every question of the task is scored once, four cores give 10 of 12 and a missing core leaves at most 9. New are only the English texts of the four pictures; they match the pictures, including the height of 60.7 % = e^(−1/2) at the inflection points. The records name the same steps and values and stay true.
+
+Edition sha256:8ec668db156266be6729b82ac93b5c0f005d2a51e13f3a203e47e4dc3f00b807: an editor decided about the findings of that reading (0 to be fixed, 4 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I answered part A before reading the solution: an error of exactly zero has probability 0, the number of hits is discrete, the single error is continuous, and the bound is 0.10 · 0.37 = 0.037. The model solution now says outright that the claim of 37 % is wrong and that the peak value is a height of the density and not a probability, which is the judgement the task asks for and the core scores. In the water-level exercise the new sentence on the two end points of the interval from 183.5 to 184.5 is correct, and the texts for the coin and stopwatch picture and for the two histograms match the images in both languages. The other parts recompute to 0.66 and 0.08 grams and to 270 and −310 milligrams, so the records hold.

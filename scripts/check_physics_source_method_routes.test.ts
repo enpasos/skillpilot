@@ -434,6 +434,11 @@ test('K4 warning disposition is current, exact and rejects a same-key scope expa
   const expandedGoal = structuredClone(input.goal)
   expandedGoal.extendedData.applicabilityOverrides.jurisdiction.push('DE-HE')
   assert.throws(() => validateArrowWarningDisposition({...input, goal: expandedGoal}), /stale actual K4 goal/)
+  const changedArrowGoal = {...input.arrowGoal, description: input.arrowGoal.description + ' Mehr.'}
+  assert.throws(() => validateArrowWarningDisposition({...input, arrowGoal: changedArrowGoal}), /stale arrow goal scope/)
+  const otherImage = structuredClone(input.arrowGoal)
+  otherImage.resourceLinks[0].url += '?other'
+  assert.throws(() => validateArrowWarningDisposition({...input, arrowGoal: otherImage}), /stale arrow goal scope/)
   const changedFinding = {...input.currentFinding, message: input.currentFinding.message + ' DE-HE'}
   assert.throws(() => validateArrowWarningDisposition({...input, currentFinding: changedFinding}), /warning message or exact scope changed/)
   const missingOffer = structuredClone(input.currentAudit)

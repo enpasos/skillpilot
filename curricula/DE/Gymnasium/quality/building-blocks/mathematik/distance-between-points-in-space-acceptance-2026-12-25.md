@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:bd2eac26a007f4612e9f2caf827637d773d148455fd21ca52b79196ef5a49563
+Remaining must fix: none.
+
+Omission scripts:
+- measure-direct-gap: 9 of 12, pass mark 10, fails.
+- interpret-readings: 9 of 12, pass mark 10, fails.
+- recover-height: 9 of 12, pass mark 10, fails.
+- compare-scales: 9 of 12, pass mark 10, fails.
+
+Fair pass: A learner with correct reasoning and small arithmetic, notation or unit slips keeps every core and can reach 12, and one missed detail in each part still leaves 10.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:3b0a71ed108d0a61bcf29e87c59bddc809bfae6833f9fbe04acd796d85152840 with this one. The west/cable-marker exercise got a fuller title, parts A and B and split hints; recomputed x=4 or 12 with x=4 west, |SE|=210 m, 140/210=2/3 and marker (80|70|120), matching the unlabelled two-paragraph solution. The sentence removed from the prior oblique-view lesson (wire-frame target picture) is not needed for distances, and the magnitude picture gives √169=13.
+
+Last reading of 25 December 2026, edition sha256:ba532753f92b8b5efc234b936d0ce4aff0311485784e0d9c4aad883cc9ab1200: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I recomputed every length in the lessons and exercises: 7 for (-2;6;-3), root 45 against root 48, root 74, h = 9 or 5, the point (3|3|2) at one third of 9 m, x = 4 or 12, and 210 m with the marker at (80|70|120). The new lesson passage is correct, (3;-1;2) plus (-2;5;6) gives (1;4;8) with length 9, it says the same in both languages, and it now teaches the chaining in space that part A needs without giving away its numbers. The closing task gave (2;3;6) with 7 mm, root 161 for both readings against a true distance of root 122, h = 5 or 17 with root 5 selecting 17, and root 241 below 16 against the misread 17; each missing core leaves 9 of 12. In the cuboid picture the depth edge of 4 units is drawn as 2 units long, x points right and y obliquely back, so the new explanation is true against the earlier drawing rule with y to the right and x to the lower left. The scoring and the task are unchanged, so acceptance and level hold, and the path record only needs its sentences on chaining and on the picture brought up to date.
+
+Edition sha256:bd2eac26a007f4612e9f2caf827637d773d148455fd21ca52b79196ef5a49563: an editor decided about the findings of that reading and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. The core of part B no longer demands an interpretation of the two readings, because the task itself already gives them as equal distances from the origin. Solved afresh, both readings are √161 mm, the displacement from P to Q is (−5; 9; −4) and the distance √122 mm, so the claim is refuted and starting at Q changes only the signs. A bare no or the zero difference of the readings still earns nothing, so a script without this ability still ends at 9 of 12, and acceptance and level hold. Two sentences of the path record are corrected, because the lesson itself now adds two displacements in space, (1; 4; 8) with length 9, and the text beside the cuboid now says that its view differs from the earlier drawings.

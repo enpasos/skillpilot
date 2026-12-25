@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:558b88188fd36635222658d705d6f7c7bc30b6e5dcc0ef80d2df636cbda011ff");
+                .isEqualTo("sha256:f7658577fb1b47d7a387fa5732a8b2ea3ae2309c9f9439727503a232075888a5");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -64,7 +64,7 @@ class ProvisionedCurriculumPackageConformanceTest {
             }
         }).sum();
         // The renewal script counts the cards of both languages.
-        assertThat(cardCount).isEqualTo(156);
+        assertThat(cardCount).isEqualTo(510);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
                 .hasSize(879);
@@ -74,23 +74,23 @@ class ProvisionedCurriculumPackageConformanceTest {
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
                         .mapToLong(CurriculumRuntimeSnapshot.Artifact::bytes)
                         .sum())
-                .isEqualTo(1_285_318_253L);
+                .isEqualTo(1_059_894_726L);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/jpeg"))
                         .count())
-                .isEqualTo(539);
+                .isEqualTo(509);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(316);
+                .isEqualTo(346);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
                         .count())
                 .isEqualTo(24);
-        assertThat(snapshot.artifactsByKey()).hasSize(1280);
+        assertThat(snapshot.artifactsByKey()).hasSize(1391);
         assertThat(snapshot.artifactsByRole().get("mapping"))
                 .singleElement()
                 .satisfies(artifact -> {
@@ -100,7 +100,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.artifactsByRole().get("quality-evidence"))
                 .singleElement()
                 .satisfies(artifact -> assertThat(artifact.runtimeRequired()).isFalse());
-        assertThat(snapshot.definitionCount()).isEqualTo(3058);
+        assertThat(snapshot.definitionCount()).isEqualTo(3523);
 
         PackageCompositionViewState compositionViews = PackageCompositionViewState.load(snapshot, mapper);
         assertThat(compositionViews.generationSha256()).isEqualTo(snapshot.generationSha256());
@@ -134,7 +134,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 mapper);
         assertThat(domainState.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(domainState.landscapes()).hasSize(1);
-        assertThat(domainState.landscapeIdByGoalId()).hasSize(1466);
+        assertThat(domainState.landscapeIdByGoalId()).hasSize(1577);
         // Reading coordinates precedes arithmetic. Interpreting a translation is a separate goal.
         String coordinates = "b2fab23f-4b80-5f94-97a8-4e821a1bb642";
         String arithmetic = "22b66c1e-50b1-505f-a388-c39131a4e1c3";

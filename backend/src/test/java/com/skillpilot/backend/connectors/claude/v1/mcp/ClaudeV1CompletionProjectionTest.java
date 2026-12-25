@@ -115,6 +115,34 @@ class ClaudeV1CompletionProjectionTest {
     }
 
     @Test
+    void oneSectionUnderSeveralNamesListsItsAssessmentsOnceAndKeepsEveryNameSelectable() {
+        var well = new LevelCompletionResponse.Assessment("well", Map.of("de", "Brunnen"), false, true, null);
+        var ramp = new LevelCompletionResponse.Assessment("ramp", Map.of("de", "Rampe"), false, true, null);
+        var overview = new LevelCompletionResponse("valid", "scope", "automatic:personal-curriculum", "1", "generation", 10,
+                Map.of("de", "Dein Personal Curriculum"), false, 0, 0, 3, 3, 0, 2, List.of(), List.of(), List.of(
+                new LevelCompletionResponse.ProfileOption("all", Map.of("de", "Dein Personal Curriculum"), 3, 2, List.of(well, ramp)),
+                new LevelCompletionResponse.ProfileOption("subject", Map.of("de", "Mathematik"), 3, 2, List.of(well, ramp)),
+                new LevelCompletionResponse.ProfileOption("view", Map.of("de", "Mathematik"), 3, 2, List.of(well, ramp)),
+                new LevelCompletionResponse.ProfileOption("term", Map.of("de", "E2"), 3, 1, List.of(well)),
+                new LevelCompletionResponse.ProfileOption("stage", Map.of("de", "Sekundarstufe II"), 3, 2, List.of(well, ramp)),
+                new LevelCompletionResponse.ProfileOption("a", Map.of("de", "Abschnitt A"), 1, 0),
+                new LevelCompletionResponse.ProfileOption("b", Map.of("de", "Abschnitt B"), 1, 0)), null, false, null, List.of());
+        var wellListed = Map.of("title", "Brunnen", "mastered", false, "startAvailable", false);
+        var rampListed = Map.of("title", "Rampe", "mastered", false, "startAvailable", false);
+        for (var lane : List.of(CompletionRouteChoices.CLAUDE, CompletionRouteChoices.OPENAI)) {
+            assertThat(lane.project(overview, "de").get("sections")).isEqualTo(List.of(
+                    Map.of("title", "Dein Personal Curriculum = Mathematik = Sekundarstufe II",
+                            "targetCount", 3, "requiredAssessmentCount", 2, "assessments", List.of(wellListed, rampListed)),
+                    Map.of("title", "E2", "targetCount", 3, "requiredAssessmentCount", 1, "assessments", List.of(wellListed)),
+                    Map.of("title", "Abschnitt A", "targetCount", 1, "requiredAssessmentCount", 0),
+                    Map.of("title", "Abschnitt B", "targetCount", 1, "requiredAssessmentCount", 0)));
+        }
+        assertThat(CompletionCallContext.with(supported(), () -> CompletionRouteChoices.CLAUDE.published(overview, "de")))
+                .extracting(CompletionRouteChoices.Choice::label).contains("Abschnitt wählen: Dein Personal Curriculum",
+                        "Abschnitt wählen: E2", "Abschnitt wählen: Sekundarstufe II");
+    }
+
+    @Test
     void supportedContextOffersBoundLocalizedChoicesWithoutRawProfileOrGenerationIds() {
         CoachToolFacade facade = mock(CoachToolFacade.class);
         when(facade.getLearnerState("learner")).thenReturn(state(completion(10, false)));

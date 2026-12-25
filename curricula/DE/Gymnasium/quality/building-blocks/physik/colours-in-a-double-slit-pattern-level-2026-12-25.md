@@ -1,0 +1,17 @@
+Verdict: confirmed (at or above)
+
+Edition: sha256:59de31f46a8dd3049f43a4a042c79a0890df370eed149b7e63ffd159a97294e5
+
+Real tasks compared: basic level 2025 gN SW mg3 1b, 2a; 2026 GN SW mg4 1a, 1b, 2a; 2026 GN SW mg1 1a.
+
+Comparison: A judges a two-lamp argument. B reconstructs the wavelength from a span across both sides, more reverse reasoning than mg3 2a. C quantifies the small-angle error at 14 degrees against the reading precision. D finds the first common maximum of two colours and judges reinforcement there and in the centre, beyond mg4 2b. E derives $\Delta s=d\sin\theta$ and names what fails for a near screen, matching mg3 1b. The lesson teaches that derivation, as basic papers presuppose. No part is too high.
+
+What real tasks demand beyond this: calculations at large angles, such as deciding whether a higher order falls on a given screen (mg4 2a); this uses the relations of C and belongs to this block. Gratings (mg3 2b) lie outside this block.
+
+Must fix: none.
+
+Should improve: none.
+
+Last reading of 25 December 2026, edition sha256:c882cfeb27b3af4a31592200f9f4267011ca7adeb2edd563cef776e78522617e: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the two lessons, both exercises, the closing task, the solution and the rubric in both languages and recomputed 1.64 mm and 2.76 mm for violet and red, 540 nm from four spacings, 0.368 mm in the exercise and the picture values ±5.0 mm and ±2.5 mm. My own solution gives 468 nm in B (467.96 nm with exact geometry), 291 mm against 300 mm in C, an error of 9 mm or 3.0 per cent against a reading precision of 1 mm or 0.33 per cent, and 3320 nm at 33.2 mm in D, where 604 nm fits 5.5 times and cancels. The changed passages hold: behind the perpendicular the paths are only practically equal, the derivation from the two path lengths gives the same formula for a distant screen, and the comparison in numbers is what C asks for. Every question of A to E is scored, five cores give 12.5 of 15 points and a missing core leaves at most 12. So the former records stay true, including the 14 degrees of part C in the level record (14.04 degrees).
+
+Edition sha256:59de31f46a8dd3049f43a4a042c79a0890df370eed149b7e63ffd159a97294e5: an editor decided about the findings of that reading (0 to be fixed, 3 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I opened the double-slit picture and compared it with the new English text: normal incidence, the exact relation y = L · tan θ, whole and half-integer path differences and the example with 5.0 mm and 2.5 mm are the same in picture, German and English and are correct. I solved all five parts before reading the solution (the jumping phase difference of two independent lamps in A, seven spacings of 4.68 mm and 468 nm in B, an error of about 9 mm against 1 mm in C, orders 8 and 5 with 3320 nm and 33.2 mm in D, the right-angled triangle with hypotenuse d in E). Part A now introduces the filters before it uses them, and the new detail of E also gives the half mark to a learner who derives the formula from the two path lengths and names the assumption of that way. The omission scripts still end at 12 of 15 against 12.5, and the sentences of the records about A as judging a given argument and about E and its far-screen condition stay true.

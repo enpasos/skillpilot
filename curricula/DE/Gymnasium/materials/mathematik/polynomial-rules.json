@@ -31,23 +31,23 @@
       "goalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
       "de": {
         "title": "Was wird aus der Startzahl?",
-        "prompt": "Zu Beginn sind 18 Tropfen einer Flüssigkeit in einem Gefäß. Für die ersten zwei Minuten beschreibt $V(t)=18+5t+3t^2$ die Menge in Tropfen, $t$ in Minuten. Wie schnell nimmt sie nach einer Minute zu? Leite zuerst den Term ab und erkläre, was bei jedem Summanden passiert. Was würde sich an der Rate ändern, wenn zu Beginn 25 Tropfen im Gefäß wären und der Zufluss gleich bliebe?",
-        "hint": "Welcher Summand ändert sich überhaupt nicht? Für positive ganze Exponenten gilt die Potenzregel. Multipliziere mit dem bisherigen Exponenten und senke ihn um eins. Welcher Faktor stand vorher schon vor der Potenz?",
-        "solution": "Nach der Summenregel darfst du jeden Summanden einzeln ableiten. Die 18 ist konstant, also ist ihr Beitrag null. Nach der Faktorregel bleiben 5 und 3 stehen. Aus $t$ wird 1 und aus $t^2$ wird nach der Potenzregel $2t$. Daher gilt $V^\\prime(t)=0+5\\cdot1+3\\cdot2t=5+6t$. Nach einer Minute sind das 11 Tropfen je Minute. Die neue Startmenge hebt alle Mengen um sieben Tropfen an. Die Rate bleibt gleich.",
+        "prompt": "Zu Beginn sind 18 Tropfen einer Flüssigkeit in einem Gefäß. Für die ersten zwei Minuten beschreibt $V(t)=18+5t+3t^2$ die Menge in Tropfen, $t$ in Minuten. Danach wird der Zufluss gedrosselt, und für die Menge gilt $W(t)=52-\\frac{24}{t}$. Die Zeit $t$ zählt dabei weiter ab dem Beginn. Wie schnell nimmt die Menge eine Minute nach dem Beginn zu, wie schnell vier Minuten nach dem Beginn? Leite zuerst beide Terme ab und erkläre, was bei jedem Summanden passiert. Was würde sich an den Raten ändern, wenn zu Beginn 25 Tropfen im Gefäß wären und der Zufluss gleich bliebe?",
+        "hint": "Welcher Summand ändert sich überhaupt nicht? Schreibe den Bruch als Potenz. Nach der Potenzregel multiplizierst du mit dem bisherigen Exponenten und senkst ihn um eins. Welcher Faktor stand vorher schon vor der Potenz?",
+        "solution": "Nach der Summenregel darfst du jeden Summanden einzeln ableiten. Die 18 ist konstant, also ist ihr Beitrag null. Nach der Faktorregel bleiben 5 und 3 stehen. Aus $t$ wird 1 und aus $t^2$ wird nach der Potenzregel $2t$. Daher gilt $V^\\prime(t)=0+5\\cdot1+3\\cdot2t=5+6t$. Nach einer Minute sind das 11 Tropfen je Minute. Den zweiten Term schreibst du als $W(t)=52-24t^{-1}$. Die 52 trägt nichts bei, der Faktor $-24$ bleibt stehen, und aus $t^{-1}$ wird $-1\\cdot t^{-2}$. Also ist $W^\\prime(t)=\\frac{24}{t^2}$, nach vier Minuten sind das noch $1{,}5$ Tropfen je Minute. Die neue Startmenge hebt alle Mengen um sieben Tropfen an. Die Raten bleiben gleich.",
         "evidenceCriteria": [
           "Nenne für alle Summanden die passende Regel.",
-          "Vereinfache die Rate und setze die Zeit ein.",
+          "Vereinfache beide Raten, auch die mit dem negativen Exponenten, und setze die Zeiten ein.",
           "Erkläre die Wirkung einer anderen Startmenge."
         ]
       },
       "en": {
         "title": "What happens to the starting amount?",
-        "prompt": "A container holds 18 drops of liquid at the start. For the first two minutes $V(t)=18+5t+3t^2$ models the amount in drops, with $t$ in minutes. How fast is the amount increasing after one minute? Differentiate first and explain what happens to each term. Would the rate change if the container started with 25 drops and the inflow stayed the same?",
-        "hint": "Which term never changes? For a positive integer exponent the power rule says to multiply by the old exponent and decrease the exponent by one. Which factor was already in front of the power?",
-        "solution": "The sum rule lets you differentiate the terms separately. The constant 18 contributes zero. The constant multiple rule keeps 5 and 3 as factors. The derivative of $t$ is 1, and by the power rule the derivative of $t^2$ is $2t$. Thus $V^\\prime(t)=0+5\\cdot1+3\\cdot2t=5+6t$. After one minute this gives 11 drops per minute. The new starting amount adds seven drops at every time. The rate stays the same.",
+        "prompt": "A container holds 18 drops of liquid at the start. For the first two minutes $V(t)=18+5t+3t^2$ models the amount in drops, with $t$ in minutes. After that the inflow is throttled and the amount is given by $W(t)=52-\\frac{24}{t}$. The time $t$ is still counted from the start. How fast is the amount increasing one minute after the start, and how fast four minutes after the start? Differentiate both expressions first and explain what happens to each term. Would the rates change if the container started with 25 drops and the inflow stayed the same?",
+        "hint": "Which term never changes? Write the fraction as a power. The power rule says to multiply by the old exponent and decrease the exponent by one. Which factor was already in front of the power?",
+        "solution": "The sum rule lets you differentiate the terms separately. The constant 18 contributes zero. The constant multiple rule keeps 5 and 3 as factors. The derivative of $t$ is 1, and by the power rule the derivative of $t^2$ is $2t$. Thus $V^\\prime(t)=0+5\\cdot1+3\\cdot2t=5+6t$. After one minute this gives 11 drops per minute. Write the second expression as $W(t)=52-24t^{-1}$. The 52 contributes nothing, the factor $-24$ stays, and $t^{-1}$ becomes $-1\\cdot t^{-2}$. So $W^\\prime(t)=\\frac{24}{t^2}$, which is still $1.5$ drops per minute after four minutes. The new starting amount adds seven drops at every time. The rates stay the same.",
         "evidenceCriteria": [
           "Name the appropriate rule for each term.",
-          "Simplify the rate and substitute the time.",
+          "Simplify both rates, including the one with the negative exponent, and substitute the times.",
           "Explain the effect of a different starting amount."
         ]
       }
@@ -106,23 +106,23 @@
       "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
       "de": {
         "title": "Wie schnell steigt die Last zwischen zwei Signalen?",
-        "prompt": "Ein kleiner Kran hebt eine Last. Die Höhe in Zentimetern ist in den ersten fünf Sekunden $s(t)=20+t^3-6t^2+15t$, die Zeit $t$ in Sekunden. Der Kran gibt jeweils bei einer Aufwärtsgeschwindigkeit von 12 cm/s ein Signal. Bestimme die beiden Zeiten und die zugehörigen Höhen. Wie schnell steigt die Last zwischen den Signalen im Mittel?",
-        "hint": "In welcher Gleichung kommt die Geschwindigkeit vor? Stelle sie so um, dass du eine quadratische Gleichung lösen kannst. Mit welchen beiden Messpunkten kannst du anschließend rechnen?",
-        "solution": "Glied für Glied erhalte ich $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. Bei der gesuchten Geschwindigkeit gilt $3t^2-12t+15=12$, also $(t-2)^2=3$. Die Zeiten sind $2-\\sqrt3$ und $2+\\sqrt3$ Sekunden. Für die Probe schreibe ich $s^\\prime(t)=3(t-2)^2+3$. Beide Zeiten liefern 12. Setze ich sie in die Höhe ein, erhalte ich etwa 23,6 cm und 44,4 cm. Die Last gewinnt in etwa 3,46 Sekunden rund 20,8 cm an Höhe. Das sind im Mittel ungefähr 6 cm/s. Genau gerechnet ergibt sich $\\frac{12\\sqrt3}{2\\sqrt3}=6$. An beiden Enden beträgt die Geschwindigkeit 12 cm/s, dazwischen ist sie kleiner.",
+        "prompt": "Ein kleiner Kran hebt eine Last. Die Höhe in Zentimetern ist in den ersten fünf Sekunden $s(t)=20+t^3-6t^2+15t$, die Zeit $t$ in Sekunden. Nach einer Sekunde und nach drei Sekunden gibt der Kran ein Signal. Wie schnell steigt die Last genau in diesen beiden Augenblicken? Wie schnell steigt sie zwischen den Signalen im Mittel? Erkläre, warum die Werte nicht übereinstimmen.",
+        "hint": "Welche Funktion gibt die Geschwindigkeit in einem Augenblick an? Für das Mittel brauchst du nur die beiden Höhen. Was macht die Geschwindigkeit in der Mitte zwischen den Signalen?",
+        "solution": "Glied für Glied erhalte ich $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. Beim ersten Signal ist $s^\\prime(1)=3-12+15=6$, beim zweiten $s^\\prime(3)=27-36+15=6$. Die Last steigt in beiden Augenblicken mit 6 cm/s. Für das Mittel brauche ich die Höhen $s(1)=30$ und $s(3)=38$. Die Last gewinnt in zwei Sekunden 8 cm, das sind im Mittel $\\frac{38-30}{3-1}=4$ cm/s. Zwischen den Signalen muss sie also langsamer gewesen sein als an den beiden Enden. Die Probe in der Mitte bestätigt das. Dort ist $s^\\prime(2)=12-24+15=3$, die Last steigt nur noch mit 3 cm/s.",
         "evidenceCriteria": [
-          "Erkläre die Ableitung jedes Summanden und vereinfache.",
-          "Finde alle Zeiten mit der gemessenen Geschwindigkeit.",
+          "Leite jeden Summanden richtig ab und vereinfache.",
+          "Bestimme die Geschwindigkeit in beiden Augenblicken aus der Ableitung.",
           "Vergleiche die momentane Geschwindigkeit mit dem Mittelwert zwischen den Signalen."
         ]
       },
       "en": {
         "title": "How fast does the load rise between two signals?",
-        "prompt": "A small crane lifts a load. During the first five seconds its height in centimetres is $s(t)=20+t^3-6t^2+15t$, with $t$ in seconds. The crane beeps each time the upward velocity is 12 cm/s. Find both times and the corresponding heights. How fast does the load rise on average between the beeps?",
-        "hint": "Which equation involves the velocity? Rearrange it to obtain a quadratic equation. Which two points can you then use?",
-        "solution": "Term by term I get $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. For the given velocity $3t^2-12t+15=12$, so $(t-2)^2=3$. The times are $2-\\sqrt3$ and $2+\\sqrt3$ seconds. To check I write $s^\\prime(t)=3(t-2)^2+3$. Both times give 12. Substituting into the height function gives about 23.6 cm and 44.4 cm. The load rises about 20.8 cm in about 3.46 seconds, giving an average of about 6 cm/s. Using exact values gives $\\frac{12\\sqrt3}{2\\sqrt3}=6$. At both ends the velocity is 12 cm/s, and in between it is lower.",
+        "prompt": "A small crane lifts a load. During the first five seconds its height in centimetres is $s(t)=20+t^3-6t^2+15t$, with $t$ in seconds. The crane beeps after one second and after three seconds. How fast is the load rising at exactly these two instants? How fast does it rise on average between the beeps? Explain why the values differ.",
+        "hint": "Which function gives the velocity at an instant? For the average you only need the two heights. What does the velocity do halfway between the beeps?",
+        "solution": "Term by term I get $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. At the first beep $s^\\prime(1)=3-12+15=6$, at the second $s^\\prime(3)=27-36+15=6$. The load is rising at 6 cm/s at both instants. For the average I need the heights $s(1)=30$ and $s(3)=38$. The load gains 8 cm in two seconds, which is $\\frac{38-30}{3-1}=4$ cm/s on average. So between the beeps it must have been slower than at the two ends. Checking the midpoint confirms this. There $s^\\prime(2)=12-24+15=3$, so the load is rising at only 3 cm/s.",
         "evidenceCriteria": [
-          "Explain the derivative of each term and simplify.",
-          "Find all times with the recorded velocity.",
+          "Differentiate each term correctly and simplify.",
+          "Find the velocity at both instants from the derivative.",
           "Compare the instantaneous velocity with the average velocity between the beeps."
         ]
       }

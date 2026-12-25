@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "documentType": "goal-visualization-replacement-review",
+  "subject": "physik",
+  "purpose": "New and replaced goal images: former and new image, the author's measured self-check and the independent reading.",
+  "rows": [
+    {
+      "goalId": "58fc7852-722c-5a67-be6a-bfd1be0b527e",
+      "title": "Totalreflexion und Glasfasern",
+      "oldImageUrl": "/assets/goal-visualizations/physik/58fc7852-722c-5a67-be6a-bfd1be0b527e/58fc7852-722c-5a67-be6a-bfd1be0b527e.jpg",
+      "oldAssetSha256": "sha256:37ee6c68182ee99f034528608229cab4b71065624381b01452fd8ec8ad41f62d",
+      "previousAltText": "Didaktische Visualisierung zum Lernziel \"Totalreflexion und Glasfasern\". Die lernende Person kann das Phänomen der Totalreflexion qualitativ erklären und einfache Anwendungen wie Lichtleitung in Glasfasern deuten.",
+      "imageUrl": "/assets/goal-visualizations/physik/58fc7852-722c-5a67-be6a-bfd1be0b527e/58fc7852-722c-5a67-be6a-bfd1be0b527e.m9-20261225.jpg",
+      "assetSha256": "sha256:6ac48393314612a4a5092ca60011f8acdbbb8bf29171fa7fadec7578523c6b9c",
+      "altText": "Links trifft ein Lichtstrahl in Glas auf die Grenzfläche zu Luft. Glas ist optisch dichter als Luft, seine Brechzahl n₁ ist größer als die Brechzahl n₂ der Luft. Der Winkel θ zum Lot ist größer als der Grenzwinkel θc, deshalb wird der Strahl vollständig reflektiert und es tritt kein Licht aus. Rechts läuft Licht durch wiederholte Reflexion am Rand des Kerns durch eine gebogene Glasfaser.",
+      "provider": "Claude Code / local correction with Python and Pillow (base image: Google Gemini / Nano Banana Pro)",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "retouch",
+      "change": "Der Lichtweg in der gebogenen Faser gehorchte dem Reflexionsgesetz nicht, und das kurze Lichtstück vor der Faser war gebogen. Jetzt tritt das Licht gerade entlang der Faser in die Mitte des Kerns ein und wird am gezeichneten Rand zweimal unter gleichem Winkel zum Lot reflektiert, erst unter 64,6°, dann unter 62,7°. Beide Winkel liegen über dem Grenzwinkel von 42°.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/physik/58fc7852-722c-5a67-be6a-bfd1be0b527e/58fc7852-722c-5a67-be6a-bfd1be0b527e.m9-20261225.prompt.md",
+      "promptSha256": "sha256:5054d7c644f85d55837bd300685fac1db67c7720759cf65a56d9b7b42ed8c0be",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-25T09:06:34Z",
+        "checks": [
+          "Rand des Kerns an 464 Stellen oben und 477 Stellen unten gemessen, die Randkurve weicht im Mittel 0,06 Bildpunkte ab.",
+          "Alter Weg am gemessenen Rand, Winkel zum Lot vor/nach den fünf Treffern: 71,6°/61,9°, 45,6°/53,1°, 56,4°/40,1°, 52,0°/62,4°, 46,6°/52,2°. Der Befund ist bestätigt.",
+          "Neuer Weg in Bildpunkten: (1593,5|1044,7), (1955,5|1044,7), (2249,6|683,3), (2645,0|708,9).",
+          "Treffer 1 am unteren Rand: gerechnet 64,6° vor und 64,6° nach der Reflexion, am fertigen Bild unabhängig gemessen 64,5° und 64,6°.",
+          "Treffer 2 am oberen Rand: gerechnet 62,7° vor und 62,7° nach der Reflexion, am fertigen Bild unabhängig gemessen 62,8° und 62,6°.",
+          "Grenzwinkel der Lektion 42°: alle vier Winkel liegen mindestens 20° darüber.",
+          "Jedes Stück ist gerade: größte Abweichung von der Geraden 0,10 Bildpunkte in der Luft und 0,07, 0,14 und 0,13 Bildpunkte in der Faser.",
+          "Der Weg bleibt im Kern: Die Strahlmitte ist überall mindestens 10,5 Bildpunkte vom äußeren Rand der dunklen Linie entfernt, das ist die halbe Strichbreite.",
+          "Das Lichtstück in der Luft und das erste Stück im Kern liegen auf derselben Geraden y = 1044,7 durch die Mitte der Stirnfläche.",
+          "Linke Hälfte unverändert und geprüft: Einfall 45,6°, Ausfall 45,5° zum Lot, beide über 42°.",
+          "Geändert nur x 1415 bis 2650, y 566 bis 1159. Außerhalb ist vor dem Speichern jeder Bildpunkt gleich, nach dem JPEG sind es 98,2 %, die größte Abweichung beträgt 6 von 255 Stufen.",
+          "Kleinste Schrift: Indexziffern 37 bis 38 Bildpunkte, schräge Zeile „kein Austritt“ 38."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-25T09:11:38Z",
+        "accepted": true,
+        "measured": "Fibre path: (1500,1045)-(1955,1045)-(2249,683)-(2585,696), segment slopes 0°, 50.8°, -3.6°. Fitted core edge tangent at hit 1 24.7-25.4°, angles to the normal about 65° before and 64° after; at hit 2 tangent 23.5°, angles 62.7° and 62.9°. Both hits lie on the core edge within the ray width, all segments stay in the core, the entry stub is straight. Left half: about 46° and 45° to the normal, above 42°. Changes are confined to the fibre.",
+        "polish": "The ray is very faint where it passes the end face of the mantle (about x 1550-1650)."
+      }
+    },
+    {
+      "goalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+      "title": "Gleich- und Wechselspannungsversorgungen einordnen",
+      "oldImageUrl": "/assets/goal-visualizations/physik/4a42cddd-7827-5204-87e5-8d9eac7792f1/4a42cddd-7827-5204-87e5-8d9eac7792f1.jpg",
+      "oldAssetSha256": "sha256:5958c2b3f17bd15e30aff44e3decd8499d7565d3d481137cf4d4a96cb9424b62",
+      "previousAltText": "Zwei Spannungsversorgungen werden mit ihren U(t)-Diagrammen verglichen. Links liefert eine Batterie eine Gleichspannung, die als gleichbleibende positive Linie verläuft, die Polarität bleibt gleich. Rechts liefert eine Steckdose eine Wechselspannung, die als Wellenlinie abwechselnd über und unter null verläuft, die Polarität wechselt. Über dem linken Diagramm steht der gerade Strich für Gleichspannung, über dem rechten die Welle für Wechselspannung.",
+      "imageUrl": "/assets/goal-visualizations/physik/4a42cddd-7827-5204-87e5-8d9eac7792f1/4a42cddd-7827-5204-87e5-8d9eac7792f1.m9-20261225.jpg",
+      "assetSha256": "sha256:bbf62cdb71bd51cca3ebabfa9d44e086ca6d2607f292013c1bd229d3df5a5f10",
+      "altText": "Zwei Spannungsversorgungen werden mit ihren U(t)-Diagrammen verglichen. Links liefert eine Batterie eine Gleichspannung, die als gleichbleibende positive Linie verläuft, die Polarität bleibt gleich. Rechts liefert eine Steckdose eine Wechselspannung, die als Wellenlinie abwechselnd über und unter null verläuft, die Polarität wechselt. Über dem linken Diagramm steht der gerade Strich für Gleichspannung, über dem rechten die Welle für Wechselspannung.",
+      "provider": "Claude Code / local correction with Python and Pillow (base image: Google Gemini / Nano Banana Pro)",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "retouch",
+      "change": "Im Zeichen für Gleichspannung standen unter der langen Linie ein Strich und zwei Punkte. Jetzt stehen dort drei gleich lange kurze Striche, wie es die Lektion beschreibt.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/physik/4a42cddd-7827-5204-87e5-8d9eac7792f1/4a42cddd-7827-5204-87e5-8d9eac7792f1.m9-20261225.prompt.md",
+      "promptSha256": "sha256:881cb7782d230d69bd523e4492607974c28451c2adb49f0461f4c2f4d6c24dbc",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-25T09:06:02Z",
+        "checks": [
+          "Drei Striche bei x 889 bis 925, 943 bis 979 und 997 bis 1033, je 37 Bildpunkte lang, Lücken je 17, alle bei y 746 bis 761.",
+          "Die lange Linie ist unverändert (x 889 bis 1033, y 707 bis 722), die drei Striche schließen links und rechts bündig mit ihr ab.",
+          "Kurven nachgemessen: Die Gleichspannung ist konstant positiv, die Wechselspannung schlägt nach oben 175 und nach unten 176 Bildpunkte aus.",
+          "Geändert nur x 878 bis 1046, y 737 bis 770. Außerhalb ist vor dem Speichern jeder Bildpunkt gleich, nach dem JPEG weichen sie im Mittel um 1,3 und höchstens um 18 von 255 Stufen ab, weil das Original mit Farbunterabtastung gespeichert ist.",
+          "Kleinste Schrift 54 Bildpunkte hoch."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-25T09:11:38Z",
+        "accepted": true,
+        "measured": "DC symbol: long line x 889-1034, three equal dashes 889-926, 943-980, 997-1034 at y 746-762. Changes only in x 910-1043, y 736-773. DC graph: red line constant at y 861 from x 730 to 1190. Sine: zero axis y 1026.5, peak 851 at x 2170, trough 1201.5 at x 2370, both amplitude 175 px, further points x 2120/2220/2270/2320/2420 fit one period. Capitals well above 20 px.",
+        "polish": ""
+      }
+    }
+  ]
+}

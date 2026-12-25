@@ -1,0 +1,17 @@
+Verdict: confirmed (at or above)
+Edition: sha256:6732e1e42e664c0d5e6bbd281f69b7fe2dd9325f8bdea770494072c81da5d4f1
+Real tasks compared:
+- 2023 gA, part B Stochastik WTR 2, 2a–b: relative frequency from observed throws, then a binomial probability.
+- 2022 gA, part B WTR 1, a–b: binomial probabilities; relative deviation of an observed count from the expected value.
+- 2018 gA, part B WTR 1, part 2: read a binomial distribution diagram and compare variances.
+Comparison:
+The closing task infers the success probability from cumulative counts, builds the observed and expected profile, rejects a claimed proof using spread and bars, weighs the forced equality of the means and designs a discriminating observation (the lesson shows this design in another context). It exceeds the real parts in linking and reasoning, with basic-level tools. No part is too high.
+What real tasks demand beyond this:
+Reading parameters from a given distribution diagram and using large-sample cumulative probabilities with technology. Both belong to the earlier Q2 basic-course binomial blocks.
+Must fix: none.
+Should improve:
+- None required for level.
+
+Last reading of 25 December 2026, edition sha256:27fef382c5d29e087cbc2c3651a2859be560f3c6f2818d9a061f6ab677f63301: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the lesson, the exercise, the closing task, the solution and the rubric in German and English and opened the picture. Recomputed in the lesson: p = 32/128 = 1/4, expected boxes 36, 24, 4 against 44, 8, 12, standard deviations 0.79 and 0.61, and for the lights p = 2/3 with 8.33, 33.33, 33.33 bikes. In the closing task 82 + 46 + 22 = 150 of 375 videos give p = 0.4, the classes are 43, 36, 24, 22 against 27, 54, 36, 8, both means are 1.2 and the standard deviations are 1.10 and 0.85. Only the English picture text is new: 9, 10, 10, 11, 9, 11 add up to 60 rolls, the mean is 214/60 = 3.57, and the text says the same as the German one. The three records stay true and a missing core leaves 9 of 12 points below the pass mark of 10, but the core of B scores numbers of sessions, which the German task, unlike the English one, never asks for.
+
+Edition sha256:6732e1e42e664c0d5e6bbd281f69b7fe2dd9325f8bdea770494072c81da5d4f1: an editor decided about the findings of that reading (1 to be fixed, 2 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I solved all four parts: 82 + 46 + 22 = 150 hits among 375 videos give 0.4, the bars are 43, 36, 24, 22 against 27, 54, 36, 8, and both means are 1.2 while the standard deviations are about 1.10 and 0.85. Part B now says that the model bars are expected numbers of sessions, which is what its core demands, and part D asks for the outcome for and against the explanation, which the core scores as a distinguishable result. The new first sentence on the binomial model names a fixed number of independent trials with the same chance and agrees with the English text. The records describe exactly these steps, and leaving out any one part still gives at most 9 of 12. After this confirmation the improvements this reader proposed were inserted word for word: exercise “Radlampen paarweise prüfen” | “Checking bicycle lights in pairs”, solution; closing task, model solution B.

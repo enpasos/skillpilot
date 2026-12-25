@@ -1,0 +1,24 @@
+Verdict: confirmed
+Edition: sha256:81d9cf6f2291d0803645da4cef2c8905cdd7dd1a433029dde5d8598ac81d7ffa
+Path:
+- 4ae9e316: bounded model from data with a constant remaining fraction, limit from the ratio of changes, check on a further reading, sign for warming, sensitivity to reading errors; example and exercise correct.
+- 886caebc: long-term behaviour of linear, exponential and bounded models judged against a capacity; example and exercise correct.
+- ccd83f05: asymptotic approach in the model, rate without and with a derivative, measurement resolution; example and exercise correct.
+Closing task:
+- A: goal 1; transfer: warming with unknown limit and one step back to the start.
+- B: goal 2; transfer: fitting from the first reading and judging against equilibration.
+- C: goal 3; transfer: factor per six minutes, refuting a given log entry and giving the rate at one time.
+- D: goals 1 and 3; reverse step from a threshold to times and a logging rule.
+Must fix: none.
+Should improve:
+- Goal 3: introduce e as a fixed number before using it to explain ln. (solved)
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:c281f62c3b65932f962c60699d2669e4813973655139f89f27d8e6c9812ea6d1 with this one. Lesson 3 now introduces Euler's number e≈2.718 before explaining ln(b) by e^(ln b)=b, correct in both languages, and the following rate ln2·8≈5.5 mg/h still holds; this solves the path wish. Recomputed the plant picture (remaining 20, 10, 5, 2.5 cm) and H(2), H(4), H(6)=53.04, 67.89, 74.56 cm.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:79c8daf69a336b7befd54357169e5b35edb5263286b6ff741b41ace1720b887a with this one. Goal 2 now asks to read limits as the model's long-term prediction and to judge whether it fits the situation. Lesson 2 does this with linear, exponential and bounded models (B(1)=90-66*9/11=36 g) and the capacity, and closing B still requires judging the unbounded proposals against temperature equalisation (32 and 529/14 deg C).
+
+Prior knowledge of 2026-12-25: the block was unchanged at that check. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. W1, W2 and W6 are not needed for the constant ratio of temperature differences; logarithm and exponential priors are unaffected by T36.
+
+Last reading of 25 December 2026, edition sha256:cc59bcc101423f9b5017d5c4d9eb065b3f1bbcbb8879c5f65464063e7f1ae81f: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. Read the three lessons, their exercises and the four closing parts on the cold stone in both languages and recomputed them: q=1/3, limit 27.5 °C, start -13 °C, T(18)=26 °C, the two rejected proposals reaching 32 and 529/14≈37.8 °C at the third reading, rate (ln 3/6)·13.5≈2.5 °C per minute, gap exactly 0.5 degrees at t=24 and the log entry in minute 26. The tea (45 and 37 °C from 21+54(2/3)^(t/4)), the paper (limit 28 g, 34.75 g after two quarter hours), the sponge (24 and 36 g), the reading room (48 and 72 places) and the film (ln 2·8≈5.5 mg/h) are right as well. Every question is scored and every core is asked, part C needs no derivative for its core, and a missing core leaves 9 of 12 below the pass mark 10. The three pictures were opened; the plant heights 10, 20, 25 and 27.5 cm, the pond curve 1200-1000e^(-0.3t) and the points 53.04, 67.89 and 74.56 cm agree with the new English texts and with the new explanation H(t)=30-20(1/2)^(t/2). The records hold, because the introduction of e≈2.718, the three models of the sponge lesson and the closing task they describe are unchanged and only picture texts are new.
+
+Edition sha256:81d9cf6f2291d0803645da4cef2c8905cdd7dd1a433029dde5d8598ac81d7ffa: an editor decided about the findings of that reading (0 to be fixed, 1 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I solved part C independently: the gap is 40.5·(1/3)^(t/6), its rate is (ln 3/6) times the gap, so it stays positive, tends to zero and equals (ln 3/6)·13.5 ≈ 2.47 °C per minute after six minutes. The solution now gives only the route with the derivative, and the scoring still accepts the route without it, so a learner with all four cores keeps 10 of 12 as the acceptance record says. The fish pond picture shows 1200 − 1000e^(−0.3t) rising from 200 towards the dashed line at 1200, which matches both texts, and the other parts with limit 27.5 °C, start −13 °C and boundary t = 24 are correct.

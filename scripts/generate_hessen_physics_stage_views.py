@@ -14,9 +14,9 @@ import copy
 import hashlib
 import json
 from dataclasses import dataclass
-from functools import cache, wraps
+from functools import cache, partial, wraps
 from pathlib import Path
-from generate_physics_circuit_places import CircuitProjection
+from generate_physics_circuit_places import CircuitProjection, settle_revisions
 from generate_physics_partial_orders import (
     INTERFEROMETER, VECTOR_SECTION, acquisition_placements, contextual_targets, course_seeds, partial_order,
 )
@@ -3680,6 +3680,7 @@ def main():
                 path.write_bytes(payload)
         elif not path.exists() or json.loads(path.read_text()) != generated:
             raise ValueError(path.name + ": stale Hessen Physics stage placement")
+    settle_revisions({view["viewId"]: projection.revisions.get(view["viewId"]) for _, view in outputs}, args.write)
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(f"Hessen Physics stage views: {len(outputs)} checked; atomic target/support roles verified.")
@@ -3691,7 +3692,7 @@ def source_plans(args, projection):
     report = []
     for name in ([] if args.duration_views else FILES):
         path = DIRECTORY / name
-        current = projection.source(json.loads(path.read_text()))
+        current = projection.source(json.loads(path.read_text()), verify=args.check)
         generated, shifts = generate_complete(current)
         repeated, _ = generate_complete(generated)
         if generated != repeated:
@@ -3709,7 +3710,7 @@ def source_plans(args, projection):
                            [(pair["unit"], pair["after"]) for pair in node["childOrder"]["after"]])[1]}
                            for node in walk(generated["rootNodes"]) if "childOrder" in node]})
     if args.duration_views:
-        for path, generated, details in duration_outputs(projection.source):
+        for path, generated, details in duration_outputs(partial(projection.source, verify=args.check)):
             outputs.append((path, generated))
             report.append({"file": path.name, "changed": not path.exists() or json.loads(path.read_text()) != generated, **details})
     outputs = [(path, complete_authoring(view)) for path, view in outputs]

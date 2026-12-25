@@ -904,9 +904,13 @@ export interface RouteProfile {
   clusterSelector: (goal: LearningGoal) => boolean
   /** Earlier subject knowledge available on a route without moving its own assessment to the later stage. */
   priorStageSupport?: (goal: LearningGoal) => boolean
+  /** Goals taught in this stage of the course although their own tags file them elsewhere. */
+  routeSupport?: (goal: LearningGoal) => boolean
   /** Broader inherited placement targets remain visible as scope-alignment debt. */
   inheritedStageTargetSelector?: (goal: LearningGoal) => boolean
   terminalCoursePaths?: ReadonlyMap<string, readonly string[]>
+  /** Lower-stage closing tasks scheduled by the course without a Land. A Land view owes one once it places it. */
+  courseTaskGoalIds?: ReadonlySet<string>
 }
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
@@ -959,7 +963,7 @@ const ARCHIVED_MATH_EXAM_SHA256: ReadonlyMap<string, string> = new Map([
   ['a8525adc-fad3-53f5-953f-213bd37b09e8', '3446fc891a82e6a5e0d0d47c00d29bf234947a30528ccd99949b4e3df0d0cf8f'],
   ['99e45593-8509-5f51-832e-39ed2a9c10d9', '5d0a32bcc5ebb047cf63a4cf5781e4ce7c6eeae9efaf1f323e7de4057390bca7'],
   ['c83dc2d1-f44f-5fae-86ce-280c68c3c55e', 'b69e4d15a19869556a3ac19a91d59b859943960a5fbc66f747caf1ef2f4b986b'],
-  ['4d6094ba-128d-52c8-933a-198557bd9652', '12c68c91160e63635a94b7addbc0ebc528a6186b16f5692919ad5aea0550f8ed'],
+  ['4d6094ba-128d-52c8-933a-198557bd9652', '67d93e55ca522cbc7b53928cf7b0d116a115533cc7af98c066fa17ae11c86176'],
 ])
 const CANONICAL_GYM_PHYSICS_LANDSCAPE_ID = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const CANONICAL_GYM_PHYSICS_MOTIVATION_GOAL_ID = '5c44b9ba-9b05-4774-95d5-073230d3fc4f'
@@ -1521,13 +1525,30 @@ export const routeProfileDefinitions: RouteProfile[] = [
   },
 ]
 
+/** Every view without a Land owes each closing task of the course, a Land view only one that it places. */
+export function viewOwesCourseTask(goalId: string, profile: Pick<RouteProfile, 'courseTaskGoalIds'>,
+  viewJurisdiction: string | null | undefined, placedGoalIds: ReadonlySet<string>): boolean {
+  return !viewJurisdiction || !profile.courseTaskGoalIds?.has(goalId) || placedGoalIds.has(goalId)
+}
+
 /** Bind the same reviewed stage overrides for CQR, graph validation and diagnostics. */
 export function createRouteProfiles(
   repositoryRoot = repoRoot,
   inputs: Pick<VerificationInputReader, 'readText'> = { readText: path => readFileSync(path, 'utf8') },
 ): RouteProfile[] {
   const placements = loadPhysicsQaStageTargets(repositoryRoot, path => inputs.readText(path))
+  // The course names the stage of its own Mathematics tasks and goals. New tasks need no entry here.
+  const mathBlocks = (JSON.parse(inputs.readText(resolve(repositoryRoot, 'scripts/config/canonical-course-mathematik.json'))) as {
+    blocks: { level: string; goalIds: string[]; taskId?: string; practiceIds?: string[] }[]
+  }).blocks.filter(block => block.level === 'I')
+  const lowerMathIds = new Set(mathBlocks.flatMap(block => [block.taskId, ...block.practiceIds ?? []]))
+  const lowerMathTasks = mathCourseTasks.map(task => task.goalId).filter(id => lowerMathIds.has(id))
+  const lowerMathGoals = new Set(mathBlocks.flatMap(block => block.goalIds))
   return routeProfileDefinitions.map(profile => {
+    if (profile.profileId === 'canonical-math-sek1') return { ...profile,
+      terminalAutonomyGoalIds: [...profile.terminalAutonomyGoalIds ?? [], ...lowerMathTasks],
+      courseTaskGoalIds: new Set(lowerMathTasks),
+      routeSupport: (goal: LearningGoal) => lowerMathGoals.has(goal.id) }
     if (profile.landscapeId !== CANONICAL_GYM_PHYSICS_LANDSCAPE_ID) return profile
     const stage = profile.profileId === 'canonical-physics-sek1' ? 'SekI' : 'SekII'
     const explicitTargets = placements.explicitTargetIdsByStage.get(stage)!
@@ -1537,6 +1558,7 @@ export function createRouteProfiles(
       ...profile,
       terminalAutonomyGoalIds: [...(profile.terminalAutonomyGoalIds ?? []), ...placements.courseEndpoints[stage]],
       terminalCoursePaths: placements.coursePathsByStage.get(stage),
+      ...(stage === 'SekI' ? { courseTaskGoalIds: new Set(placements.courseEndpoints.SekI) } : {}),
       // Explicit reviewed goalEntry placements supplement the existing lane;
       // inherited subtree targets do not silently redefine that global lane.
       goalSelector: goal => profile.goalSelector(goal) || (inStage(goal.id)
@@ -2567,6 +2589,9 @@ function evaluateRouteEndpointCompositionVisibility(
         // If the task is not itself selected, its complete real prerequisite
         // and assessed-content demand must belong to this S→requires basis.
         // This check cannot import a missing exposed preparation atom.
+        // The national check above requires the course's own tasks in each of its views.
+        // A Land view that does not place one keeps its own endpoints and its complete route check.
+        .filter((goal) => viewOwesCourseTask(goal.id, profile, viewJurisdiction, visibleTargetAtomicGoalIds))
         .filter((goal) => !explicitTerminalGoalIds.has(goal.id)
           || explicitAtomicEndpointApplies(goal, visibleTargetAtomicGoalIds, sourceLearningBasis,
             visibleTargetAtomicGoalIds.has(goal.id)))
@@ -2990,6 +3015,10 @@ export function evaluateRouteProfile(
   const globalLearningBasis = collectCompositionStageLearningBasis(new Set([
     ...globalSelectedIds, ...clusterTerminalAutonomyGoals.map(goal => goal.id),
   ]), effectiveEdges, profile.motivationAnchorGoalIds)
+  // The lower course teaches some goals that are filed under the upper stage, and an upper-stage goal
+  // it teaches early ends in a task with earlier subject knowledge. Both belong to the learner's basis.
+  const inBasis = profile.routeSupport ?? profile.priorStageSupport
+  if (inBasis) for (const goal of landscape.goals) if (ownGoalIds.has(goal.id) && inBasis(goal)) globalLearningBasis.add(goal.id)
   const terminalGoalIds = [...clusterTerminalAutonomyGoals, ...explicitTerminals.goals
     .filter(goal => explicitAtomicEndpointApplies(goal, globalSelectedIds, globalLearningBasis))].map(goal => goal.id)
 

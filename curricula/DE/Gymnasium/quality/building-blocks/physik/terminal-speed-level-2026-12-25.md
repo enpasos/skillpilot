@@ -1,0 +1,22 @@
+Verdict: confirmed (at or above)
+
+Edition: sha256:2b61172920af3bc6ffb90991b1632cc4849f99a1d8a553b71accc4fc04a012f8
+
+Real tasks compared:
+Near matches only; no basic-level air-drag terminal-speed task found in the sources searched.
+- Sachsen-Anhalt 2024, grundlegend, V2 (Millikan), p. 8: describe the experiment including forces on a floating droplet. https://www.bildung-lsa.de/files/7b813937649657c8710d2f97f06bb735/2024_Phy_gAN_Aufgaben_V_.pdf
+- Sachsen-Anhalt 2005, Grundkurs, V3, p. 8 ff.: uniformly sinking and rising droplets with Stokes drag; compute speeds and charges with a given formula. https://www.selbstlernmaterial.de/p/abi/ST/ph2005gk_A.pdf
+
+Comparison: Closing task is at or above for force balance at constant velocity: unknown ballast from the balance, force picture above terminal speed, refuting a given statement with a reason, constant-velocity height change and measurement limit. The real parts describe or insert into formulas. Changed: arrows (B) and, in C, the value of the net force and the air-based reason are detail points, so a pass can lack them; cores still demand interpreting the force surplus and testing both claims with the direction and shrinking of the net force; level holds. Latest edition: the value 0.58 N moved from the core to the detail of C, and the exercise also asks how a larger area shifts terminal speed; level unaffected.
+
+What real tasks demand beyond this: Balances with electric force, buoyancy or a drag law with radius and viscosity, and written description and evaluation of an experiment. Electric forces belong to the basic-course field blocks; drag formulas are not needed for this goal.
+
+Must fix: none.
+
+Should improve: none. The exercise on paper cases asks how a doubled mass and a larger area shift terminal speed; the closing task does not test it.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:f8621e3762ca68762d31ae97775bc5c1fe2a6b464390033b77dc97db5b6732b5 with this one. Only the terminal-speed picture and its description are new. Weight stays 2 N while drag grows 0, 1, 2 N and the forces balance at constant speed, which agrees with the path record on the force balance and arrows.
+
+Last reading of 25 December 2026, edition sha256:a7f7720228f4148a197a931abbbcc7a080fcbe83a8463edfd9a7058d021a753b: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the lesson, the exercise, the card and the closing task in both languages and recomputed them. The paper cup arrows are 3 cm and 2 cm for 0.12 N and 0.08 N, and the muffin calibration fits one drag law (about 9.8 mN at 1.0 m/s against a weight of 9.81 mN, 19.2 mN at 1.4 m/s against 19.62 mN). The closing task gives 3.92/9.81 = 0.400 kg and 130 g of ballast, 0.63 N upwards at 7.0 m/s, 0.58 N downwards at 6.0 m/s and 3.25 m in half a second. The new question on the opened case is right and taught (same weight, more drag at every speed, terminal speed below 1.0 m/s). In step C the 0.58 N moved from the core to the detail; the task still asks for it, the core still demands the direction and shrinking of the net force, so “acceleration falls, so speed falls” still ends at 9 of 12 below the pass mark of 10, and the level holds because only one subtraction left the core.
+
+Edition sha256:2b61172920af3bc6ffb90991b1632cc4849f99a1d8a553b71accc4fc04a012f8: an editor decided about the findings of that reading (0 to be fixed, 2 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. In the exercise on paper cases the question about the third, wider case now stands last and asks for a reason, in the same order as the solution. Recomputed, one case of 9.81 mN balances the drag at about 1.0 m/s, the pair of 19.62 mN still outweighs the 19.2 mN at 1.4 m/s, and the wider case settles below 1.0 m/s, which the lesson on mass and area prepares. The picture shows 2 N of weight in all three stages and 0, 1 and 2 N of drag with arrows drawn to scale, and the new English description says the same as the German one. The closing task gives 130 g, 0.63 N upwards, 0.58 N downwards and 3.25 m, and the value 0.58 N counts only for the detail of C, so the four ceilings of 9 of 12 hold and just two wishes in the records that are fulfilled by now had to be corrected.

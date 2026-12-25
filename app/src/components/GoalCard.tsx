@@ -707,7 +707,8 @@ export const GoalCard: React.FC<GoalCardProps> = ({
       {/* SSE auto-refresh now active - manual refresh button removed */}
 
       {isPrimaryVisualizationVisible && primaryVisualization && failedVisualizationUrl !== primaryVisualization.url && (
-        <figure className="mt-4 mb-4 overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950">
+        // Some goal images have a transparent ground, so it stays white in dark mode as well.
+        <figure className="mt-4 mb-4 overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700">
           <img
             src={primaryVisualization.url}
             alt={primaryVisualization.altText ?? primaryVisualization.description ?? primaryVisualization.title ?? displayTitle}

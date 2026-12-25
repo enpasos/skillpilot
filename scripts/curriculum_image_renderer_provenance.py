@@ -47,7 +47,7 @@ TRUSTED_MANIFESTS_BY_SUBJECT = {
         "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-mv-quantum-pairs-20261210-v1/manifest.json": "sha256:91ffb6d909ec75ce102e37afe80c46cde0ce133b5c9898c25fcdd6dbfcbc2a43",
         "curricula/DE/Gymnasium/quality/goal-visualization-review/physik-h6-bildbefunde-20261204-v1/manifest.json": "sha256:0adc90d4afe252df1531025ae1a95809786273ed7c35595d2878c5daaa15660d",
         "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-p3-20261202-renderer-v1/retained-phase2-20261203.manifest.json": "sha256:0a673d8a6f875076c30723b93b67562722c47dd16bf7790b6a94bd826f2532da",
-        "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-phase2-20261203-renderer-v1/manifest.json": "sha256:2ca9a153e050dcf7c128852827009be370316ba3e1fb3c8458a2c1970136ad87",
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-phase2-20261203-renderer-v1/retained-klasse8.manifest.json": "sha256:eee4a8af1d8a2f7a719f2308bb2c4cbe3e7f20ca8d4904c5f5c54e10c1cec360",
     },
 }
 # Separate editions need their own reviewed replay programs and measured outputs.

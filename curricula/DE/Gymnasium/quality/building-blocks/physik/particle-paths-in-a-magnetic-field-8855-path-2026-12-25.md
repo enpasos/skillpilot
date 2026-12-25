@@ -1,0 +1,24 @@
+Verdict: confirmed
+Edition: sha256:fb0bcf609c2efdf7a6828056c828e949eb30c201138f673b4cbfeaa808dffa45
+Path:
+- Lorentz force on free charges: magnitude, right-hand rule, sign reversal, straight and circular limiting paths, constant speed with its reason; example and exercise correct.
+- Tracks in uniform fields: sign from curvature, r = mv/(|q|B) from the usable mv²/r, comparisons; example and exercise correct.
+Closing task:
+- A: goal 1; transfer is the oblique direction described in words.
+- B: goal 1; transfer is chord against arc to test the braking claim.
+- C: goals 1 and 2; transfer is reconstructing the direction and judging ambiguity.
+- D: goal 2; transfer is finding the mass backwards and a counterexample.
+- E: goal 2; transfer is the inverse dependence on flux density, worked backwards.
+Must fix: none.
+Should improve:
+- Cards for F_L = |q|vB sin α and for the constant speed.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:402813529484a403c8e79bfbb36f270d8ecef48aa3c753b1d5429a527fd0da8e with this one. Only the two picture descriptions are new (Lorentz force on ±e; ion paths in tube and field). Recomputed F = 1.6e-19 C · 1e5 m/s · 1e-3 T = 16 aN and checked the force directions (field into the page, motion right: positive up, negative down) and the sense of the circle against r = mv/(|q|B) and the records; no contradiction.
+
+Edition change of 24 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:f52ce69b513dd105abaab0b4a17a8541bc337b171db1fbe56b528da191ffa3cb with this one. Goal 1 now defines alpha as the angle between v and B and separates the straight path (parallel entry) from the circular path (perpendicular entry); content is unchanged and matches the path record and closing parts A and B. The reworded field-line prior goal and the added compass lesson give at least the earlier prior knowledge, and angle, trigonometry and similarity goals are still listed.
+
+Last reading of 25 December 2026, edition sha256:d66a81fe7b8c0f42b1ca89c7da5dd959a27a4c02d36374f6a580b37b77ae6caf: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read both lessons with their exercises, the closing task, solution, rubric and the two cards in both languages and opened both pictures. Recomputed were 4.8e-16 N in the lesson, 2.6e-15 N upwards on the negative ion and the speed ratio 7/9 in the exercises, 16 aN in the pictures, and in the closing task 2.1e-15 N into the page (A), a positive charge running clockwise that flies upwards at the right edge in the reversed field (C), 1.60e-25 kg, the product ratio 1.8 and 15.84 km/s (D) and the factor 1.43 for the flux density (E). All numbers and directions are right, and the only new texts, the two English picture texts, agree with crosses, arrows and scale bars. The scoring adds up to 15 with pass mark 12.5 and a missing core leaves 12, so no sentence of the three records became untrue. The block stays open because the cores of B and C demand reasons the task does not ask for, the solution leaves the first question of A unanswered, and exercise 2 says in German that the particles move out of the plane.
+
+Edition sha256:2001e629e49a3024a68913173e3a7eef462acbb521e8f4e8aa27bd2ed7849de8: an editor decided about the findings of that reading (5 to be fixed, 4 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I solved the changed parts A, B and C and recomputed D and E: 2.1e-15 N into the page for the electron, equally long arc and straight path with a shorter chord at constant speed, a positive charge running clockwise and then upwards at the right edge, 1.60e-25 kg, 15.84 km/s and B/0.70. Task B now asks for the reasons from the magnetic force that its new core requires, C asks for the same kind of reason at the right edge, and neither names a shape or a direction. The lesson now lists the flux density among the quantities that set the force and explains the attonewton used in the picture, where 1.6e-19 C at 100 km/s in 1 mT gives 16 aN, upwards for +e and downwards for -e with the field into the page. The records name the oblique direction, chord against arc and the ambiguous outline, and these are still the transfers.
+
+Edition sha256:fb0bcf609c2efdf7a6828056c828e949eb30c201138f673b4cbfeaa808dffa45: In the solution of part E the index names that differed between the languages were replaced by words ($0.70m$ instead of $m$, $0.70v$ instead of $v$, $B/0.70$), so that both languages use the same formulas. An independent reader recalculated the values and confirmed both versions on 25 December 2026.

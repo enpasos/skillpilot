@@ -39,11 +39,11 @@
       },
       "en": {
         "title": "What do three readings reveal?",
-        "prompt": "The flow rate decreases continuously. At $0$, $2$ and $4$ minutes the readings are $8$, $5$ and $4$ litres per minute. Check whether the model $r(t)=0.25t^2-2t+8$ fits the three readings. Then use only the readings and the fact that the rate decreases. Estimate the total volume delivered using two trapezoids. Use rectangles to find reliable lower and upper bounds. When would the trapezoidal calculation be guaranteed to be exact? Bound the error of the trapezoidal estimate. What could we still guarantee without knowing the rate was decreasing?",
+        "prompt": "The flow rate decreases continuously. At $0$, $2$ and $4$ minutes the readings are $8$, $5$ and $4$ litres per minute. Check whether the model $r(t)=0.25t^2-2t+8$ fits the three readings. Then use only the readings and the fact that the rate decreases. Estimate the total volume delivered using two trapezia. Use rectangles to find reliable lower and upper bounds. When would the trapezium calculation be guaranteed to be exact? Bound the error of the trapezium estimate. What could we still guarantee without knowing the rate was decreasing?",
         "hint": "Look for the smallest and largest possible rate on each interval. Must the curve follow the line segment between the points?",
-        "solution": "The model gives $r(0)=8$, $r(2)=1-4+8=5$ and $r(4)=4-8+8=4$. As the rate falls, the right endpoints give the lower sum $2(5+4)=18$ litres and the left endpoints the upper sum $2(8+5)=26$ litres. The trapezoids give $2\\cdot(8+5)/2+2\\cdot(5+4)/2=22$ litres. This is exact for a linear profile between readings. The error is at most $4$ litres since the actual value lies between $18$ and $26$ litres. Without the decreasing rate assumption, peaks or dips could go undetected. The readings alone would not ensure these bounds.",
+        "solution": "The model gives $r(0)=8$, $r(2)=1-4+8=5$ and $r(4)=4-8+8=4$. As the rate falls, the right endpoints give the lower sum $2(5+4)=18$ litres and the left endpoints the upper sum $2(8+5)=26$ litres. The trapezia give $2\\cdot(8+5)/2+2\\cdot(5+4)/2=22$ litres. This is exact for a linear profile between readings. The error is at most $4$ litres since the actual value lies between $18$ and $26$ litres. Without the decreasing rate assumption, peaks or dips could go undetected. The readings alone would not ensure these bounds.",
         "evidenceCriteria": [
-          "The learner checks all three model values, justifies both rectangle sums and bounds the error of the trapezoidal estimate.",
+          "The learner checks all three model values, justifies both rectangle sums and bounds the error of the trapezium estimate.",
           "The explanation distinguishes a property of the curve from what the data alone show."
         ]
       }

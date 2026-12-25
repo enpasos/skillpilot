@@ -179,9 +179,11 @@ public final class CompletionRouteChoices {
             result.put("unitAssessment", summary);
         }
         if (!active(completion) && completion.profileOptions() != null && !completion.profileOptions().isEmpty()) {
-            result.put("sections", completion.profileOptions().stream().limit(MAX_CHOICES).map(option -> {
+            result.put("sections", sameSections(completion.profileOptions()).stream().limit(MAX_CHOICES).map(same -> {
+                var option = same.getFirst();
                 Map<String, Object> section = new LinkedHashMap<>();
-                section.put("title", label(option.title(), language));
+                section.put("title", String.join(" = ", same.stream().map(named -> label(named.title(), language))
+                        .distinct().toList()));
                 if (option.targetCount() != null) section.put("targetCount", option.targetCount());
                 if (option.requiredAssessmentCount() != null) section.put("requiredAssessmentCount", option.requiredAssessmentCount());
                 if (!option.assessments().isEmpty()) {
@@ -281,6 +283,23 @@ public final class CompletionRouteChoices {
                 + "If the calculation is unavailable, do not invent remaining obligations or report failure. "
                 + "An endAssessment choice is neutral navigation: never transmit an unsuccessful attempt, score or chat text.");
         return result;
+    }
+
+    /**
+     * Sections with the same counts and the same assessments, in their first order. With one subject the Personal
+     * Curriculum, the subject and its stage are the same section; the coach then reads its assessments once, under
+     * every name, and not once per name in each result.
+     */
+    private static List<List<LevelCompletionResponse.ProfileOption>> sameSections(
+            List<LevelCompletionResponse.ProfileOption> options) {
+        Map<Object, List<LevelCompletionResponse.ProfileOption>> sections = new LinkedHashMap<>();
+        for (var option : options) {
+            // Counts alone do not make two sections without an assessment the same.
+            Object key = option.assessments().isEmpty() ? new Object()
+                    : java.util.Arrays.asList(option.targetCount(), option.requiredAssessmentCount(), option.assessments());
+            sections.computeIfAbsent(key, ignored -> new ArrayList<>()).add(option);
+        }
+        return List.copyOf(sections.values());
     }
 
     private static String assessmentChoice(LevelCompletionResponse.Assessment assessment, String language) {
