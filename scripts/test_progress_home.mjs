@@ -123,7 +123,7 @@ try {
     let response = base
     await page.route('**/*',route=>{
       const target = route.request().url()
-      if ([url, url+'?kurs=chemie', url+'?kurs=lineare-algebra'].includes(target)) return route.fulfill({contentType:'text/html',body:pageHtml})
+      if ([url, url+'?kurs=chemie', url+'?kurs=biologie', url+'?kurs=lineare-algebra'].includes(target)) return route.fulfill({contentType:'text/html',body:pageHtml})
       if (target === url+'data.json') return route.fulfill({json:response,status:response.root?200:202})
       const katexFile = target.startsWith(url+'katex/') && target.slice((url+'katex/').length)
       if (katexFile && /^[\w-]+(?:\/\w[\w.-]*|\.[\w.-]+)$/.test(katexFile)) return route.fulfill({path:katexDist+katexFile})
@@ -422,6 +422,22 @@ try {
     Object.assign(response.chemistry.pace,{done:4})
     await page.evaluate(()=>refresh())
     assert.match(await page.locator('#pace').innerText(),/noch nicht abschätzbar\s+ab 3 Tagen/)
+    // Before the course is on main, Biology shows only the dated local note.
+    response = {...response,biology:{subjects:{B:'Biologie'},blocks:[],work:{asOf:'2026-12-24T07:00:00+01:00',package:0,steps:['Die Lesung läuft.']}}}
+    await page.goto(url+'?kurs=biologie')
+    await page.locator('#school-work').waitFor()
+    assert.equal(await page.locator('h1').innerText(),'Biologie')
+    assert.equal(await page.locator('#courses [aria-current]').innerText(),'Biologie')
+    assert.match(await page.locator('#overview').innerText(),/Auf main liegt noch kein Baustein.*Die Lesung läuft.*zählt erst auf main/s)
+    await fits()
+    // While blocks are still to be read, its page counts the readings.
+    response = {...response,biology:{...response.chemistry,subjects:{B:'Biologie'},
+      blocks:response.chemistry.blocks.map(b=>({...b,subject:'B'})),pace:{...response.chemistry.pace,goal:3}}}
+    await page.evaluate(()=>refresh())
+    await page.locator('#pace').waitFor()
+    assert.match(await page.locator('#overview').innerText(),/Biologie · 2/)
+    assert.doesNotMatch(await page.locator('#overview').innerText(),/beide Fächer/)
+    assert.match(await page.locator('#pace-note').innerText(),/bis auf den Chat geprüft/)
     await page.goto(url)
     await page.locator('#pace').waitFor()
     assert.equal(await page.locator('#courses [aria-current]').innerText(),'Mathematik und Physik')
