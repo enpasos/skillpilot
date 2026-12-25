@@ -1,0 +1,20 @@
+Verdict: confirmed (at or above)
+Edition: sha256:44cecc3cc03fccbe6a31e6d1cd5fbf15fc05f4395c98c9dade226ab9b4622da0
+Real tasks compared:
+- 2026 elevated, ENFEmg4 2a: derive the peak voltage from the induction law.
+- ENFEmg4 2b, 2c: compute the peak and sketch one period.
+- 2026 elevated, ENFEmg3 1d: voltage from rates of change read graphically.
+Comparison:
+A differentiates a two-frequency flux; B sets up Φ(t), derives the peak voltage and finds B; C reconstructs flux from voltage; D sketches a full revolution with swapped connections and judges a proposal. Independence, chain of steps and difficulty reach or exceed the real parts.
+What real tasks demand beyond this:
+- Graphical slopes from a drawn curve (ENFEmg3 1d): not required by task or block; it belongs here.
+- Voltage from L and dI/dt (ENFEmg3 1d context): block b610f256.
+Must fix: none.
+Should improve:
+none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:d9a547b15772820b3fba52905ade69460431a18850da5478dc121829e79e3778 with this one. The goal's induction law U_ind(t) = -N dΦ/dt and two prior goals (flux Φ = B·A·cos α, mean emf -N ΔΦ/Δt with Lenz's rule) were retypeset in TeX. Signs, N and the angle definition between field and area normal are unchanged, so the derivative lesson still builds on the same prior knowledge.
+
+Last reading of 25 December 2026, edition sha256:74fcc06aa29a47c5f1b03daff0f594db88145332913f0b09dd88940d0b5cd23d: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the lesson, the exercise, the closing task, the solution and the rubric in both languages and recomputed the lesson (peak 2.43 V and back to 0.16 T, +0.36 mWb with end values 0.47 and 0.25 mWb), the exercise (22.05x V, so −11.025 V and then +11.025 V) and parts A to C: −4.96 V at t = 0, confirmed with a numerical derivative, T = 88 ms, ω = 71.4 s⁻¹ and B = 0.131 T, then −0.32 mWb and +0.26 mWb, which leaves −0.06 mWb for every starting height. For part D I followed the swapped display N·dΦ/dt through one revolution: zero at the flux maximum, negative peak after a quarter, zero after a half, positive peak after three quarters, so the proposed mark lies a quarter turn too early and only the change from positive to negative meets the maximum. The new first sentence of D refers to the coil of part B, which turns steadily in a uniform field about an axis perpendicular to it, so the task still states all it needs, fits solution and rubric and gives nothing away. The picture has the voltage maximum at T/4 and the minimum at 3T/4 for the original connections, and the German and the new English text say the same. Three cores with all other points give 9 of 12, below the pass mark of 10, and the records only name swapped connections, the sign of the slope and a judged proposal for D, which are all still there.
+
+Edition sha256:44cecc3cc03fccbe6a31e6d1cd5fbf15fc05f4395c98c9dade226ab9b4622da0: an editor decided about the findings of that reading (0 to be fixed, 1 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I checked the extended detail of D in both languages after solving D myself. With swapped connections the display starts at zero, has its negative peak after a quarter turn and its positive peak after three quarters of a turn, so the workshop would set the mark a quarter turn too early, and the zero crossing from positive to negative marks the largest flux at any rotation frequency. The task asks for this test of the proposal and the solution carries it out, so scoring it in the detail closes a gap and leaves the core of D, its 3 points and the pass mark of 10 out of 12 as they were. The former readings remain true, and −4.96 V in A, 88 ms and 0.131 T in B and the remaining −0.06 mWb in C came out again.

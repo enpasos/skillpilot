@@ -1,0 +1,18 @@
+Verdict: confirmed (at or above)
+Edition: sha256:5f97454d62f17bc900fccacea9ad7e8d31a83188dc61e10de350073155645e00
+Real tasks compared:
+- 2021 elevated B AGLA(A2) WTR e–g
+- 2022 elevated A AGLA(A2) 2_2
+- 2024 elevated A AGLA(A2) 1_2
+- 2025 elevated A AGLA(A2) 2_2 b
+Comparison: Real parts verify a common line, find parameters for meeting a face or for perpendicularity, judge a statement about a projected plane, test whether a plane belongs to a family and prove that no two members are parallel. The closing task classifies a line family as intersecting or skew (A), determines the complete common set and corrects a claim about it (B), finds the member parallel to a fixed plane and tests coincidence (C) and solves a coupled line-plane angle condition with two solutions (D). Methods are not given and reasoning in context is required; the demand reaches or exceeds comparable parts.
+What real tasks demand beyond this:
+- Membership test for a given plane (2024 1_2 b) and a statement about all pairs of members (2025 2_2 b): belong here.
+- Invariance for every parameter, swept solid and volume (2024 elevated B AGLA(A2) WTR_1 f, h): integrative, full-paper practice.
+- Optimising over a family (2025 elevated B AGLA(A2) WTR e): full-paper practice.
+Must fix: none.
+Should improve: none.
+
+Last reading of 25 December 2026, edition sha256:d8ab17e38aac9b8db2e5cfe85a3cb42875d777ad49f211c5ea580b2d8aa1817b: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I recomputed the lessons and exercises, that is a = 3 with P(8|5|13), a = 18 with P(10|9|14), the common sundial line P(t|7-t|16-2t), a = -1 for the prescribed line, the parallel plane 5x + 3y + z = 37, the laser sines 1, 1/3, 0 and 7/11 with t(2 - a²) = 12, and the settings ±√11 and ±6√3, and found no wrong number. My own solution of the closing task gave a = 5 with (15|22|4), the vertical line x = 13, y = 17 as the common set, a = 6 with the value 12 at K, and a = 9/4 and a = 4 with the sine exactly 24/25, all as in the model solution. Only the English picture texts are new, and they agree with the German and with the drawings (meeting point P(1|1|0) for a = 0, E₁ parallel to F with 2 and 2.5, 45° for k = ±1). The block is open because the core of B demands proof that the common set is complete for every setting, while the task only says “Bestimme genau, was alle Ebenen gemeinsam haben”. The three records stay true, because the steps of the path, the 9 of 12 points without one core and the comparison with real tasks do not depend on that wording.
+
+Edition sha256:5f97454d62f17bc900fccacea9ad7e8d31a83188dc61e10de350073155645e00: an editor decided about the findings of that reading (1 to be fixed, 2 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I solved A to D and found setting 5 with the meeting point (15|22|4), the vertical line x = 13, y = 17 as the common set, setting 6 with the value 12 at K and therefore distinct parallel planes, and the settings 9/4 and 4 for the sine 24/25. The new reason in A, one line horizontal and the other not, rules out parallel lines for every setting. Part B now asks for the proof of completeness that its core has always scored, and it does not reveal that the common set is a line. Picture, German text and English text agree on the distinct parallel plane for k = 1 and on the line of intersection at z = 0.5 for k = 0, so the records hold. After this confirmation the improvement this reader proposed was inserted word for word: closing task, part B, sentence beginning "Bestimme dazu genau" / "To do this, find exactly".

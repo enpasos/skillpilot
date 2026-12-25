@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:71535a2c7b3b444e8a0af4eacd4512dc1421c67eb244e01b599c64fd8d796621
+Edition: sha256:88a4ee6432400077bf6fd3a5db50f36adf36db6c2d7c55d5d58c7c82d7ecd7fd
 
 Path:
 - Goal 1: normal from two spanning vectors by elimination, why two checks suffice, orientation, multiples; example and exercise correct.
@@ -16,7 +16,7 @@ Closing task:
 Must fix: none.
 
 Should improve:
-- Align the name of performance C with its core, which does not require the interpretation of the right side.
+- Align the name of performance C with its core, which does not require the interpretation of the right side. (solved)
 
 Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:e5a86f798566c5b7fcc1e109efc6897606ba007162fbbba2f9222a65325b1229 with this one. Only the name of indispensable performance C changed (DE, EN); it now says to derive the equation from the normal and the new point, matching rubric core C and task C. Recomputed U(13,10,24) and 7x−4y=51; the right-hand side is still asked and scored (misconception excluded from the core, explanation as detail).
 
@@ -28,4 +28,8 @@ Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) wh
 
 Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:48f3b3d4794f83d804add16c443d5f27ac8e7f01201aa7407910257bf94807a2 with this one. The conversion goal now asks to explain the meaning of the normal vector. Lesson 4 and its exercise teach the coefficient column, the perpendicular direction, scaling by -2 and reversal (z=41/2), and closing D (converting both ways, sense of the normal, -116) with A and C examines it, in DE and EN.
 
-Prior knowledge of 2026-12-25: the block is unchanged. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. Normal equation of a plane: the only dropped goal W9 is replaced by the added coordinate-system goal; nothing else changed in the prior texts.
+Prior knowledge of 2026-12-25: the block was unchanged at that check. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. Normal equation of a plane: the only dropped goal W9 is replaced by the added coordinate-system goal; nothing else changed in the prior texts.
+
+Last reading of 25 December 2026, edition sha256:2d357cc32af3555ca7b05a37e2e340658c375235f04b1bc9c842aadc466e794b: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the four lessons, the four exercises and the four-part closing task with solution and rubric in both languages and opened all four pictures; only their English texts are new and they agree with the pictures (n = (6; −3; 1), 2x − y + 4z = 12, 2x − y + z = 3, P(3|0|0) on 2x − y + 3z = 6). Recomputed in the lessons n = (2, 1, 4), the midpoint P(4|−2|7), the failed test −13, 4x + 3y = 3, P(5|1|2) and −62, and in the exercises (−13, 5, −7), 22, −4y + 7z = 23 and 7x − 3y + 2z = 41 with z = 41/2. Closing task: (10, 26, 22) with both checks 0, M(6|4|12) with normal (12, −6, 8), U(13|10|24) and 7x − 4y = 51, y = 4 and (−8, −14, 6) with −116 = −2 · 58; four cores give exactly 10 and a missing core leaves 9. The block stays open because the rubric counts only a traceable core and wants the equation in C derived, while the task asks there for nothing but the results. The records hold, except that the suggestion on the name of performance C in the path record has been carried out.
+
+Edition sha256:88a4ee6432400077bf6fd3a5db50f36adf36db6c2d7c55d5d58c7c82d7ecd7fd: an editor decided about the findings of that reading (1 to be fixed, 1 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I solved all four parts: the arrow (10, 26, 22), the midpoint (6|4|12) with normal (12, −6, 8), the new wall point (13|10|24) with 7x − 4y = 51, and y = 4 with right-hand side −116. The new scoring sentence in C is correct, because after division by √65 the right-hand side 51/√65 ≈ 6.3 is the distance from the origin while 51 itself is not, so it protects a correct other way without rewarding the misconception. The request to show the working in each part fits a scoring that counts only a traceable core, and the English lesson now explains the short name normal form like the German one. The records still describe these four steps, only one fulfilled wish is not marked as solved.

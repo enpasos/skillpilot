@@ -1,0 +1,17 @@
+Verdict: confirmed (at or above)
+
+Edition: sha256:e8dad7370f910e794702b5e643b4e22adbcb0c6c1f8d2c369e6da840813df795
+
+Real tasks compared: LISA grade 6, 2026 A1g (one digit so that a four-digit number is divisible by 3); ISB BMT8 2023 3b (refute a general statement by a counterexample) for testing statements. No real paper asks for prime factors.
+
+Comparison: 2026 A1g is 1 BE with one condition and one answer. Closing B has two gaps and three divisibility conditions, asks for all numbers and reasons. A asks for an own conjecture, chosen test cases and the limit of examples; C judges a given argument and explains the rule by place value; D factorises two ways. C's justification is for one concrete number, as taught, and is not a general proof. Well above the real items, within grade 5.
+
+What real tasks demand beyond this: Refuting a given statement by a self-found counterexample is not asked in the closing task; the lesson teaches it (conjecture disproved by 13), and the prior goals include it.
+
+Must fix: none.
+
+Should improve: none for level.
+
+Last reading of 25 December 2026, edition sha256:6fc90e8987c19b022745fa7d8228a57770fd8d42bd87d283ec5b96e094617ff1: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I recomputed the divisor counts 1, 2, 3, 4, 6, 2, 9 for 1, 2, 4, 6, 12, 13, 100, the chairs up to 100·102 = 10 200, the decisions for 534, 735 and 614, the gaps 420 and 0, 3, 6, 9, and the factorisations of 90, 77, 84 and 350, and compared the three pictures (divisor counts, the numbers 246, 315, 742 and 1230, two trees of 72) with the German and the new English texts. In the closing task "über 1" makes part A unambiguous, because 5 is the only common divisor of 15 and 20 above 1, while part B gives exactly 4275, 4575 and 4875, part C leaves one and two coins and part D gives 2·2·3·11. The changed rubric lines for A, C and D fit the task and agree in both languages; only the number of coins left over in C is scored without being asked, and it never decides about passing. The core of A wants numbers of different kinds, which the task does not say in words, but lesson 1 teaches it and "erkläre deine Auswahl" leads to it, so a learner who has understood the goal meets it. The records hold (9 of 12 without one core), except for four suggestions in the path record that are already built, one of which now says something false about the pictures.
+
+Edition sha256:e8dad7370f910e794702b5e643b4e22adbcb0c6c1f8d2c369e6da840813df795: an editor decided about the findings of that reading (0 to be fixed, 1 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. Closing part C now asks how many coins are left over in each case, which the detail has always scored. I solved it by place value: with two bags only the three ones matter and one coin stays, with three bags 4 + 1 + 3 = 8 coins are left to share and two stay, which agrees with 413 = 3 · 137 + 2. The core is still the explanation that every hundred and every ten leaves one coin, so the new question gives nothing away, and the reworded prior passage on ten crates and the fifth place supports this kind of argument. The English question says the same, and the path entry for C and the omission result of 9 of 12 hold.
