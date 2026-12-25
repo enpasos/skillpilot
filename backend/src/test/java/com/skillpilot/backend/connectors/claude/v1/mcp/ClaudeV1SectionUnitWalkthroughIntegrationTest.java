@@ -345,7 +345,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
                     offer.at("/cardStep/checkAction").required("arguments"), new TypeReference<Map<String, Object>>() {}));
             Set<String> ids = new LinkedHashSet<>();
             batch.required("cards").forEach(card -> ids.add(card.required("cardId").asText()));
-            assertThat(ids).isNotEmpty().doesNotContainAnyElementsOf(checked);
+            assertThat(ids).isNotEmpty().noneMatch(checked::contains);
             Set<String> deck = Stream.of(Set.of(DIAGRAM_CARD), circuitCards, basics)
                     .filter(cards -> cards.containsAll(ids)).findFirst().orElseThrow();
             if (deck != basics) assertThat(ids).isEqualTo(deck);
