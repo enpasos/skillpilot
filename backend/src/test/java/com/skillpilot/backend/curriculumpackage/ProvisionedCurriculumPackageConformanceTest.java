@@ -55,7 +55,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.offeringsById()).hasSize(140);
         assertThat(snapshot.decksByKey()).hasSize(12);
         assertThat(snapshot.resourcesById()).hasSize(955);
-        assertThat(snapshot.resourcesByPublicUrl()).hasSize(878);
+        assertThat(snapshot.resourcesByPublicUrl()).hasSize(879);
         long cardCount = snapshot.decksByKey().values().stream().mapToLong(deck -> {
             try {
                 return mapper.readTree(deck.json()).path("cards").size();
@@ -67,7 +67,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(cardCount).isEqualTo(152);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
-                .hasSize(878);
+                .hasSize(879);
         // Path B replaces three diagrams, including one JPEG now delivered as a PNG.
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
