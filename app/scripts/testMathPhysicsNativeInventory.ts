@@ -125,8 +125,9 @@ const circuitDecks = [
   ['69f0038a-6e2b-55b5-8ff0-d2ea8852e793', 'fields_q1', Array.from({ length: 18 }, (_, i) =>
     'physics_q1_c' + String(i + 1).padStart(2, '0'))],
   ['616e5896-9ad0-53a4-96ca-4c941aebe431', 'resistance_pairs', ['physics_resistance_pairs_state', 'physics_resistance_pairs_ammeter']],
-  ['d01eab0c-35d5-5b3f-b683-4e591dc19b00', 'seki_core', Array.from({ length: 21 }, (_, i) =>
-    'physics_seki_c' + String(i + 1).padStart(2, '0'))],
+  // The card review took card 68 out before the deck was delivered; its number stays free.
+  ['d01eab0c-35d5-5b3f-b683-4e591dc19b00', 'seki_core', Array.from({ length: 81 }, (_, i) =>
+    'physics_seki_c' + String(i + 1).padStart(2, '0')).filter(id => id !== 'physics_seki_c68')],
   ['3701f1c3-aa3d-59e9-8cfc-cac6df053f0c', 'discharge_record', ['physics_discharge_record_tail', 'physics_discharge_record_capacitance']],
 ] as const
 assert.equal(inventory.summary.memoryGoals, 15 + 3)
