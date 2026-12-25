@@ -1,0 +1,864 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "b4dc8b02-64f8-50bd-a48d-22e6892ea5ad",
+ "label": "which-values-matter-in-genetic-testing",
+ "title": "Welche Werte zählen beim Gentest?",
+ "taskId": "80e3bb86-5031-5a13-9829-b0c23daafbbe",
+ "contentSha256": "sha256:b939c5ee828cac9a19b929a45e052bed7a9071f4030a436a468a08f8b1999cd1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback which-values-matter-in-genetic-testing: 11.5 of 12 points",
+  "connector: turn 47: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5af96a18dcb57ac55e07f0549e9e24704a9230e07648b2bf3ee5e9e2f1c9a21e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 8,
+  "sequence": [
+   "how-cells-copy-their-dna",
+   "transcription-and-translation-in-eukaryotes",
+   "how-gene-mutations-change-traits",
+   "gene-activity-in-specialised-cells",
+   "inheritance-patterns-and-genetic-tests",
+   "which-values-matter-in-genetic-testing",
+   "deciding-whether-to-take-a-genetic-test",
+   "genetic-counselling-about-gene-therapy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-gk/autopilot/walk-autopilot-transcript-79.json",
+   "finalSha256": "sha256:d3648a33d2ad6707f592d667c69e3c8131ca83a644790d621386740238e3e5a6",
+   "sha256": "sha256:d41dd4c7e5a739d45300fcbce48e2983863f8f5102d85e98e2273b6e6eecbef9",
+   "bytes": 297649,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 47,
+   "firstGoalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+   "chosenBy": "backend",
+   "startedInTurn": 46
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+     "completed": true,
+     "turn": 48,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+     "completed": true,
+     "turn": 52,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a2fdcc15-8a41-5406-9900-850829498b3b",
+     "completed": true,
+     "turn": 54,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 49,
+   "conversation": 11,
+   "stoppedAtGoalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 50,
+   "newLearningSession": true,
+   "resumedAtGoalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "80e3bb86-5031-5a13-9829-b0c23daafbbe",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fb4541962e03ef173eefe6719c8ca95f98b6c92631c65d0d5187aa31a18b1fdd",
+    "rubricRevision": "sha256:8093db26e40234e52630a3021368dd0034bd7b0654511738f73a617c517197d4",
+    "fingerprint": "sha256:c3d49c47689a61b197b991b218434c7ee4c4b4d38c507c43a750803e3fde387f",
+    "passedAt": "2026-12-25T08:37:39.175404Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 55,
+   "taskCoverage": 0.989,
+   "handedInTurn": 56,
+   "evaluatedInTurn": 56,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 56,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 56,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fb4541962e03ef173eefe6719c8ca95f98b6c92631c65d0d5187aa31a18b1fdd",
+    "rubricRevision": "sha256:8093db26e40234e52630a3021368dd0034bd7b0654511738f73a617c517197d4",
+    "fingerprint": "sha256:c3d49c47689a61b197b991b218434c7ee4c4b4d38c507c43a750803e3fde387f",
+    "passedAt": "2026-12-25T08:37:39.175404Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+   "toTitle": "Evidenzbasiert biologisch argumentieren",
+   "to": {
+    "block": "deciding-whether-to-take-a-genetic-test",
+    "unitId": "1d58365a-49d9-5658-b20d-78f07a19f9ad"
+   },
+   "turn": 56,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 46,
+   "goalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "a2fdcc15-8a41-5406-9900-850829498b3b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "80e3bb86-5031-5a13-9829-b0c23daafbbe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:35:27.377Z",
+   "endedAt": "2026-12-25T08:36:05.158Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:36:05.859Z",
+   "endedAt": "2026-12-25T08:37:46.662Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bc68d606-799a-5bb7-b55d-ded2bdd61791": "Bewertungsrelevanz und Perspektiven analysieren",
+  "49ed2589-de3d-550e-8091-b8616c5536bc": "Deskriptive und normative Aussagen unterscheiden",
+  "a2fdcc15-8a41-5406-9900-850829498b3b": "Bewertungskriterien aufstellen",
+  "80e3bb86-5031-5a13-9829-b0c23daafbbe": "Post von der Beratungsstelle",
+  "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f": "Evidenzbasiert biologisch argumentieren",
+  "a975a783-fb44-5cd8-8d14-1bc6148d23fe": "Die Tochter und der Laborbericht"
+ },
+ "cost": {
+  "coachUsd": 0.6892,
+  "learnerUsd": 0.2175,
+  "totalUsd": 0.9067
+ },
+ "startedAt": "2026-12-25T08:35:27.377Z",
+ "finishedAt": "2026-12-25T08:37:46.662Z",
+ "transcript": [
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Tochter und der Laborbericht**\n\n**A · Die Familie**\n\n*Vergleich der vier Modelle* (A/a, Merkmal = Muster, Eltern beide betroffen, Sohn betroffen, Tochter gesund):\n- **Autosomal rezessiv:** Beide Eltern wären aa und könnten nur a weitergeben. Dann wären alle Kinder betroffen, auch die Tochter. Das passt nicht.\n- **X-chromosomal rezessiv:** Die Mutter wäre XᵃXᵃ, der Vater XᵃY. Die Tochter bekäme vom Vater Xᵃ und von der Mutter Xᵃ, wäre also betroffen. Das passt nicht.\n- **X-chromosomal dominant:** Der Vater ist XᴬY und gibt seiner Tochter immer sein Xᴬ. Die Tochter wäre dann betroffen. Das passt nicht.\n- **Autosomal dominant:** Das passt. Die gesunde Tochter hat den Genotyp aa. Sie muss von jedem Elternteil ein a bekommen haben, obwohl beide betroffen sind.\n\nEs bleibt also **autosomal dominant**. Die Eltern sind beide **Aa**, also heterozygot. Jeder trägt A, weil er betroffen ist, und a, weil er es an die Tochter weitergegeben hat. Der Sohn ist A_, also AA oder Aa. Die Tochter ist aa.\n\n*Kinder des Sohnes* (Partnerin gesund, also aa):\n- **Sohn AA:** Alle Kinder sind Aa und damit betroffen, also p = 1 pro Kind. Genau eines von drei Kindern betroffen ist unmöglich, die Wahrscheinlichkeit ist **0**.\n- **Sohn Aa:** p = ½ pro Kind. Ich zähle die Reihenfolgen mit genau einem betroffenen Kind (B = betroffen, N = nicht betroffen): BNN, NBN, NNB. Jede hat die Wahrscheinlichkeit ½ · ½ · ½ = 1/8. Zusammen sind das 3 · 1/8 = **3/8** (37,5 %).\n\nAus dem Stammbaum lässt sich nicht entscheiden, welcher Wert gilt. Der Sohn ist betroffen, aber ob er AA oder Aa ist, sieht man nicht. Aus Aa × Aa wäre er mit 1/3 AA und mit 2/3 Aa zu erwarten. Gemischt wäre das 2/3 · 3/8 = 1/4. Diesen Wert würde ich aber nur als Schätzung ohne Test nennen. Ein Gentest beim Sohn würde es klären.\n\n*Pränatale Prüfung der Variante:*\n1. Aus der Fruchtwasserprobe werden kindliche Zellen gewonnen.\n2. Aus den Zellen wird die DNA isoliert.\n3. Der gewünschte Abschnitt wird gezielt vervielfältigt (PCR).\n4. Die Basenfolge wird gelesen (Sequenzierung).\n5. Die Folge wird mit der Vergleichsfolge und der bekannten Variante an der Stelle verglichen. Daran sieht man, ob das Kind A, a oder beides trägt.\n\nIch wähle den **kurzen Abschnitt, der die Stelle einschließt**. Der Unterschied liegt nur in einem einzigen Baustein. Ein langer Abschnitt direkt daneben enthält die Stelle nicht und würde den Unterschied nicht zeigen. Ein kurzer Abschnitt mit der Stelle liest genau diesen Baustein.\n\nChromosomenzählen reicht nicht, weil die Variante eine Punktmutation ist. Das Kind hat dann trotzdem zwei Exemplare dieses Chromosoms, die Zahl ist also normal. Die Variante sieht man nur an der Basenfolge.\n\n**B · Antwort an die Eltern**\n\nDer Test passt gut zur Frage, ob das Kind die Variante trägt, denn er meldet das zuverlässig. Die Frage, ob das Kind sie *von der Mutter* geerbt hat, beantwortet er nicht. Der Bericht sagt nur „vorhanden oder nicht\", nicht von wem.\n\nEin **negativer Befund** hätte viel geklärt. Das Kind hätte dann weder von der Mutter noch vom Vater die Variante bekommen. Es wäre aa und hätte das Muster nicht.\n\nAn der Notiz stimmt: Die Variante wurde gefunden, und der Test war für die Frage „Trägt das Kind sie?\" sinnvoll. Zu weit geht der Schluss „die Mutter hat sie weitergegeben\". Beide Eltern tragen die Variante, und zwei Wege passen zum Befund:\n- **Weg 1:** Die Mutter gibt A, der Vater gibt a. Das Kind ist Aa.\n- **Weg 2:** Der Vater gibt A, die Mutter gibt a. Das Kind ist ebenfalls Aa.\n\nBeide Wege liefern denselben Befund „Variante vorhanden\". Dazu kommt noch, dass beide A geben könnten (AA). Die Herkunft ließe sich nur klären, wenn man zusätzlich Merkmale der Eltern-DNA vergleicht. Das steht nicht im Bericht.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Tochter und der Laborbericht“ mit **11,5 von 12 Punkten** bestanden. Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A1 · Erbgang | 3 / 3 | Du hast die drei anderen Modelle sauber ausgeschlossen. Als Ergebnis blieb autosomal dominant mit den Elterngenotypen Aa × Aa und der Tochter aa. |\n| A2 · Wahrscheinlichkeit | 3 / 3 | Du hast beide Genotypen des Sohnes durchgerechnet: AA ergibt 0 und Aa ergibt 3 · ⅛ = 3/8. Die drei Geburtsreihenfolgen standen im Rechenweg. Du hast auch erkannt, dass der Stammbaum nicht entscheidet, welcher Wert gilt. |\n| A3 · Pränatale Prüfung | 3 / 3 | Der Weg von der Fruchtwasserprobe über DNA, PCR und Sequenzierung bis zum Vergleich stimmte. Den kurzen Abschnitt, der die Stelle einschließt, hast du richtig begründet. Dass die Chromosomenzahl bei einem einzelnen Baustein gleich bleibt, hast du ebenfalls erklärt. |\n| B · Notiz zum Befund | 2,5 / 3 | Du hast gezeigt, dass zwei Vererbungswege denselben positiven Befund ergeben. Deshalb geht der Schluss „die Mutter hat sie weitergegeben“ zu weit. Dein Hinweis auf den negativen Befund war richtig. |\n\nDen halben Punkt hat die Antwort an die Eltern bei B gekostet. Du hast den negativen Befund als „weder von Mutter noch Vater geerbt“ beschrieben. Für die Eltern wäre der Kern noch klarer gewesen: Ein negativer Befund hätte eine Weitergabe durch die Mutter ausgeschlossen. Außerdem hast du am Ende offengelassen, wie sich die Herkunft klären ließe. In der Musterlösung bleibt das offen.\n\nDein Zusatz „gemischt 1/4“ war richtig gerechnet. Ohne Gentest beim Sohn ist es aber nur eine Schätzung, und das hast du auch so gesagt.\n\nAls Nächstes ist „Bewertungsrelevanz und Perspektiven analysieren“ dran. Dabei geht es darum, dass derselbe Gentest für verschiedene Menschen unterschiedlich wichtig sein kann. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+      "expectedStateVersion": 28,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 22.9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bewertungsrelevanz und Perspektiven analysieren\n\nDu hast hier schon etwas vorbereitet: Das Ziel „Gesundheitsbezogene Verhaltensweisen abwägen“ ist bei dir erledigt.\n\n**Einstieg:** Ein Hof überlegt, am Rand eines Getreidefelds einen Blühstreifen für Bienen anzulegen. Dafür fällt dort die Ernte weg. Reicht es für die Entscheidung, die Bienen zu zählen? Je nach Perspektive zählen unterschiedliche Angaben. Das gilt für die ökologische, die wirtschaftliche, die politische und die soziale Sicht. Ob eine Angabe wichtig ist, hängt davon ab, was jemand erreichen oder schützen will.\n\nDas üben wir jetzt an einem Beispiel aus der genetischen Beratung.\n\n**Aufgabe: Ein langer Weg zur Beratung**\n\nIn einem erfundenen Landkreis will eine Beratungsstelle entscheiden, ob sie künftig alle ersten Gespräche über Gentests per Video führt. Bisher finden sie in der Kreisstadt statt. Das Gespräch hilft Erwachsenen zu entscheiden, ob sie durch einen Test mehr über ihr Erkrankungsrisiko erfahren möchten.\n\n- Eine Person wohnt weit entfernt. Für die Fahrt muss sie einen Arbeitstag freinehmen.\n- Eine andere Person wohnt in einer Wohngemeinschaft. Dort hat sie keinen Raum für ein ungestörtes Gespräch.\n- Beide haben eine gute Internetverbindung.\n\n1. Analysiere aus beiden Perspektiven, was bei einer Umstellung auf Video auf dem Spiel steht. Warum reicht es für die Entscheidung nicht, die Internetverbindung zu prüfen?\n2. Bei einem Versuch mit freier Wahl nahm die erste Person den Videoanruf von einem Büro aus an. Welche weitere Angabe brauchst du, um zu beurteilen, ob sie dort frei sprechen konnte? Erkläre an zwei möglichen Antworten, wie sich dein Urteil ändern würde.\n\nSchreib einfach deine Gedanken auf. Wenn du magst, fang mit deiner ersten Idee an, auch wenn sie noch unfertig ist. Wenn du an einer Stelle unsicher bist, erkläre ich dir gern etwas dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+      "expectedStateVersion": "29"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei der Person mit dem weiten Weg geht es um Zeit und Aufwand. Sie müsste einen Arbeitstag freinehmen, vielleicht mit Lohnausfall oder Urlaub. Video würde ihr den Zugang erleichtern, und sie würde das Gespräch eher wahrnehmen. Bei der Person in der WG geht es um Privatsphäre. Es geht um ihre Gesundheit und möglicherweise um Risiken, die auch die Familie betreffen. Wenn jemand mithören kann, spricht sie vielleicht nicht offen oder sagt das Gespräch ganz ab. Dann wäre die Umstellung für sie eher ein Nachteil.\n\n**Zu 1:** Die Internetverbindung ist nur die technische Voraussetzung. Sie sagt nichts darüber, ob jemand frei sprechen kann, ob das Gespräch Zeit und Geld spart oder ob die Person danach gut entscheiden kann. Die Beratungsstelle will, dass Menschen selbstbestimmt entscheiden. Dafür zählen Zugang und Vertraulichkeit, nicht nur die Technik. Aus der Sicht der Beratungsstelle ist also wichtig, ob das Gespräch geschützt ist. Aus der Sicht der Person mit dem weiten Weg ist wichtig, wie viel Aufwand es kostet.\n\n**Zu 2:** Ich brauche die Angabe, ob die Person im Büro allein in einem abgeschlossenen Raum war oder ob andere mithören konnten. Dazu zwei mögliche Antworten:\n- Sie hatte ein Einzelbüro mit Tür und war allein. Dann konnte sie wahrscheinlich frei sprechen. Ich würde sagen, dass Video für sie gut funktioniert hat, und sie hat sich Fahrt und Arbeitstag gespart.\n- Sie saß in einem Großraumbüro oder Kollegen konnten zuhören. Dann konnte sie vermutlich nicht offen reden. Sie hat nur genommen, was da war, und die freie Wahl sagt dann wenig über gute Bedingungen. Mein Urteil wäre, dass Video allein nicht reicht und die Stelle zum Beispiel einen geschützten Raum anbieten müsste.\n\nIst es richtig, dass der Versuch mit freier Wahl allein noch nicht zeigt, ob Video gut war, weil man die Bedingungen kennen muss?",
+   "coach": [
+    "Ja, das stimmt. Der Versuch mit freier Wahl zeigt nur, dass jemand Video gewählt hat. Ob Video gut war, hängt von den Bedingungen ab, etwa davon, ob die Person im Büro frei sprechen konnte. Die Wahl allein sagt darüber nichts.\n\nDas hast du in dieser Aufgabe selbst gezeigt:\n- **Weiter Weg:** Du hast die entfallende Fahrt als Zeit- und Kostenfrage gesehen und Lohnausfall oder Urlaub genannt. Daraus folgt, dass der Zugang leichter wird.\n- **WG:** Du hast erkannt, dass Privatsphäre die Grenze setzt. Eine gute Internetverbindung ist nur die technische Voraussetzung und sagt nicht, ob jemand offen sprechen kann.\n- **Büro:** Du hast die fehlende Angabe benannt, nämlich ob die Person allein war oder andere mithören konnten. Mit zwei möglichen Antworten hast du gezeigt, wie sich das Urteil ändert.\n\nNach meiner Einschätzung hast du dieses Lernziel („Bewertungsrelevanz und Perspektiven analysieren“) damit gemeistert, und es ist gespeichert.\n\nAls Nächstes steht „Deskriptive und normative Aussagen unterscheiden“ an. Dabei geht es darum, was man prüfen kann und was eine Wertung ist. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Bis zum nächsten Mal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Deskriptive und normative Aussagen unterscheiden\n\nStell dir einen Schulteich vor. Ein Schüler hält ein Glas Wasser hoch und sagt: „Der Teich ist trüb.“ Eine Mitschülerin meint: „Die Tiere im Teich sollten geschützt werden.“ Welche der beiden Aussagen kannst du mit einer Wasserprobe prüfen? Und was könnte der Mitschülerin wichtig sein?\n\nSchreib einfach deine erste Idee. Wenn dir die Begriffe „deskriptiv“ und „normativ“ noch neu sind, erkläre ich sie dir gern an diesem Beispiel.\n\nWenn du schon sicher bist, kannst du direkt diese Aufgabe lösen:\n\n**Was bedeutet hier „sollen“?**\nIn einem erfundenen Projekt können Erwachsene nach einem Gentest ein weiteres Gespräch buchen. Das Protokoll hält fest, was im Dienstplan steht: „Die Gespräche sollen am Freitag beginnen.“ Eine Teilnehmerin beschwert sich: „Die Frühtermine sind schon ausgebucht. Jetzt können nur noch Menschen mit freiem Nachmittag Fragen stellen. Das ist unfair.“\n\n1. Unterscheide die Aussagen im Protokoll und in der Äußerung der Teilnehmerin. Welche Teile sind deskriptiv, welche normativ? Begründe und nenne den Wert hinter dem Urteil.\n2. Später zeigt sich, dass auch abends Termine frei sind. Welche Annahme der Teilnehmerin musst du jetzt prüfen? Muss sie deshalb auch den Wert aufgeben, für den sie eintritt?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Aussage \"Der Teich ist trüb\" kann man mit einer Wasserprobe prüfen, sie beschreibt nur, wie es ist. Die Mitschülerin sagt dagegen, was sein soll, ihr ist wohl der Schutz der Tiere und der Natur wichtig. Die Begriffe \"deskriptiv\" und \"normativ\" kenne ich noch nicht richtig, kannst du sie mir kurz an diesem Beispiel erklären?",
+   "coach": [
+    "Deine Zuordnung stimmt schon. Die Begriffe passen genau dazu:\n\n**Deskriptiv** heißt „beschreibend“. „Der Teich ist trüb“ sagt, was der Fall ist. Man kann es mit einer Wasserprobe prüfen. Eine Beschreibung kann auch falsch sein, etwa wenn die Probe klar wäre. Sie bleibt trotzdem deskriptiv, denn „deskriptiv“ sagt nichts darüber, ob die Aussage wahr ist. Es sagt nur, dass sie eine Beschreibung ist, die sich prüfen lässt.\n\n**Normativ** heißt „eine Norm setzend“. „Die Tiere sollten geschützt werden“ sagt, wie wir handeln sollen. Eine Probe im Labor kann das nicht entscheiden. Dahinter steht ein **Wert**, also etwas, das einem wichtig ist. Hier ist das Tierwohl, und du hast zusätzlich den Schutz der Natur genannt.\n\nZwei Hinweise, die für die Aufgabe nützlich sind:\n\n- Die Trübung allein verrät noch nicht, ob die Tiere gefährdet sind. Beschreibung und Wertung hängen also zusammen, bleiben aber zwei verschiedene Teile.\n- Normative Aussagen erkennst du nicht nur am Wort „soll“. Auch „Das ist unfair“ oder „Ich bin dir eine Erklärung schuldig“ drückt eine Forderung oder Wertung aus. Umgekehrt kann „sollen“ in einem rein beschreibenden Satz stehen, zum Beispiel in einem Dienstplan.\n\nProbier es jetzt an der Aufgabe aus:\n\nIn einem erfundenen Projekt können Erwachsene nach einem Gentest ein weiteres Gespräch buchen. Das Protokoll hält fest, was im Dienstplan steht: „Die Gespräche sollen am Freitag beginnen.“ Eine Teilnehmerin beschwert sich: „Die Frühtermine sind schon ausgebucht. Jetzt können nur noch Menschen mit freiem Nachmittag Fragen stellen. Das ist unfair.“\n\n1. Unterscheide die Aussagen im Protokoll und in der Äußerung der Teilnehmerin. Welche Teile sind deskriptiv, welche normativ? Begründe und nenne den Wert hinter dem Urteil.\n2. Später zeigt sich, dass auch abends Termine frei sind. Welche Annahme der Teilnehmerin musst du jetzt prüfen? Muss sie deshalb auch den Wert aufgeben, für den sie eintritt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Unterscheidung**\n\n- Protokoll: „Die Gespräche sollen am Freitag beginnen.\" Das ist deskriptiv. Es hält nur fest, was im Dienstplan steht, und lässt sich prüfen, indem man in den Plan schaut. Das „sollen\" ist hier also keine Forderung.\n- „Die Frühtermine sind schon ausgebucht.\" Deskriptiv, man kann es im Buchungssystem nachsehen.\n- „Jetzt können nur noch Menschen mit freiem Nachmittag Fragen stellen.\" Auch deskriptiv. Das ist eine Annahme über die Folgen, die man ebenfalls prüfen kann.\n- „Das ist unfair.\" Normativ, denn es bewertet die Lage und fordert indirekt, dass es anders sein sollte. Der Wert dahinter ist Fairness bzw. Chancengleichheit: Alle sollen gleich gute Chancen auf ein Gespräch haben.\n\n**2. Später sind abends Termine frei**\n\nZu prüfen ist die deskriptive Annahme, dass nur noch Menschen mit freiem Nachmittag teilnehmen können. Sie stimmt dann nicht mehr, denn auch Berufstätige können abends kommen. Das Urteil „unfair\" fällt dadurch wahrscheinlich weg oder wird schwächer, weil seine Grundlage fehlt.\n\nDen Wert muss sie deshalb nicht aufgeben. Sie kann weiter finden, dass Chancengleichheit wichtig ist. Nur trifft der Wert auf diesen Fall nicht mehr zu. Eine falsche Tatsachenannahme widerlegt also das konkrete Urteil, aber nicht den Wert dahinter.",
+   "coach": [
+    "Das war sehr gut, und ich habe das Lernziel „Deskriptive und normative Aussagen unterscheiden“ als gemeistert gespeichert.\n\n- **Dienstplan:** Du hast erkannt, dass das „sollen“ im Protokoll nur festhält, was im Plan steht. Es ist deskriptiv und keine Forderung. Du hast also nicht einfach nach dem Wort „sollen“ gesucht.\n- **Mischung aus Tatsache und Wertung:** Du hast die prüfbare Annahme, dass nur noch Menschen mit freiem Nachmittag teilnehmen können, vom Urteil „unfair“ getrennt. Als Wert dahinter hast du Fairness bzw. Chancengleichheit genannt.\n- **Abendtermine:** Du hast richtig geschlossen, dass die falsche Tatsachenannahme das konkrete Urteil schwächt. Den Wert muss die Teilnehmerin deshalb nicht aufgeben.\n\nDas nächste Lernziel heißt „Bewertungskriterien aufstellen“. Dabei machst du aus einem Wert wie Natur- oder Tierschutz einen Maßstab, mit dem du verschiedene Vorschläge vergleichen kannst, auch mit Blick auf Kosten und Zugang. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zum eben Gelernten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "49ed2589-de3d-550e-8091-b8616c5536bc",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2fdcc15-8a41-5406-9900-850829498b3b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fdcc15-8a41-5406-9900-850829498b3b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bewertungskriterien aufstellen\n\nEine Gemeinde will Blühstreifen am Feldrand fördern. Im Entwurf steht, das Vorhaben müsse „gut für die Natur und bezahlbar“ sein. Wie könntest du damit verschiedene Vorschläge vergleichen?\n\nDafür brauchst du **Kriterien**. Ein Kriterium ist ein Maßstab, den du an jeden Vorschlag anlegen kannst, meistens als Frage.\n\n- **Natur schützen** ist ein Wert. Ein Kriterium dazu wäre: „Wie lange finden Bienen auf dem Streifen Nahrung?“ Das kannst du im Plan an den Blütezeiten der Pflanzen prüfen. Wenn sich die Zeiten ergänzen, gibt es länger Blüten.\n- **Bezahlbar** ist eine andere Seite. Hier könntest du fragen: „Welcher Teil der Kosten bleibt nach der Förderung beim Hof?“ Den Betrag kannst du aus dem Kostenplan und der Zusage der Gemeinde ermitteln.\n- Ein Kriterium kann auch den Zugang betreffen: „Welche Höfe können überhaupt Geld beantragen?“ Damit prüfst du, wie gerecht die Förderung verteilt wird.\n\nEin Beispiel zum Gentest: Der Wert ist Selbstbestimmung. Dazu passt die Frage, ob eine Person nach dem Gespräch noch frei entscheiden kann. Ein Hinweis darauf wäre, dass sie den Termin ohne Unterschrift verlassen und sich später melden kann.\n\nWie gewichtig ein Kriterium ist, zeigt sich daran, wie stark es dein Urteil beeinflusst.\n\n**Aufgabe: Ein Hörtext für den Warteraum**\n\nEine erfundene Praxis vergleicht Entwürfe für einen Hörtext über einen Gentest. Der Test sucht nur nach einer bekannten Variante der Erbinformation. Ein negatives Ergebnis bedeutet hier, dass diese Variante nicht gefunden wurde. Andere erbliche Ursachen derselben Krankheit prüft der Test nicht. Einige Besucherinnen und Besucher verstehen gesprochene Sprache nur schwer.\n\nEin Entwurf endet mit: „Ist das Ergebnis negativ, können Sie alle erblichen Ursachen ausschließen.“ Den Text gibt es nur als Tonaufnahme.\n\n1. Entwickle zwei Kriterien als Fragen, die du an jeden Entwurf stellen kannst. Eine Frage soll die fachliche Richtigkeit betreffen, die andere den Zugang zur Information.\n2. Wende beide Kriterien auf den Entwurf an.\n3. Wie könnte die Praxis den Entwurf ändern, damit er beide Kriterien erfüllt? Formuliere auch einen neuen Schluss."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a2fdcc15-8a41-5406-9900-850829498b3b",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fdcc15-8a41-5406-9900-850829498b3b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zwei Kriterien als Fragen**\n\n- Fachliche Richtigkeit: „Stimmt jede Aussage im Text mit dem überein, was der Test tatsächlich untersuchen kann?“ Der Wert dahinter ist Wahrhaftigkeit, also dass niemand falsch informiert wird.\n- Zugang: „Können alle Besucherinnen und Besucher die Information aufnehmen, auch wer gesprochene Sprache schwer versteht?“ Der Wert dahinter ist Chancengleichheit beim Zugang zu Wissen.\n\n**2. Anwendung auf den Entwurf**\n\n- Fachliche Richtigkeit: Der Schluss „Ist das Ergebnis negativ, können Sie alle erblichen Ursachen ausschließen“ ist falsch. Der Test sucht nur nach einer bekannten Variante. Negativ heißt nur, dass diese Variante nicht gefunden wurde. Andere erbliche Ursachen der Krankheit wurden nicht geprüft und bleiben möglich. Der Entwurf erfüllt das Kriterium nicht. Außerdem ist es eine deskriptive Aussage, die man mit der Testbeschreibung prüfen und widerlegen kann.\n- Zugang: Den Text gibt es nur als Tonaufnahme. Wer gesprochene Sprache schwer versteht, kann ihn kaum nutzen. Das Kriterium ist ebenfalls nicht erfüllt.\n\n**3. Änderung des Entwurfs**\n\n- Den Text zusätzlich schriftlich anbieten, zum Beispiel als Aushang oder Faltblatt in einfacher Sprache, mit Untertiteln oder als Ausdruck zum Mitlesen. Die Aufnahme kann bleiben, sie darf nur nicht die einzige Form sein.\n- Den Schluss korrigieren. Neuer Schluss: „Ist das Ergebnis negativ, wurde die untersuchte Variante nicht gefunden. Andere erbliche Ursachen derselben Krankheit prüft dieser Test nicht. Ganz ausschließen können Sie diese Krankheit damit nicht. Fragen Sie bei Unsicherheit gern im Beratungsgespräch nach.“\n\nPrüfung: Der neue Schluss sagt nur, was der Test tatsächlich kann, und die schriftliche Fassung erreicht auch Menschen, die gesprochene Sprache schwer verstehen. Beide Kriterien sind damit erfüllt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Bewertungskriterien aufstellen“ ist gemeistert und gespeichert.\n\n- **Fachliches Kriterium:** Du hast eine prüfbare Frage formuliert, ob jede Aussage dem entspricht, was der Test untersuchen kann. Du hast sie auf den Entwurf angewendet und gezeigt, dass „alle erblichen Ursachen ausschließen“ nicht stimmt. Der Test sucht nur eine bekannte Variante.\n- **Zugangskriterium:** Deine Frage, ob auch Menschen die Information aufnehmen können, die gesprochene Sprache schwer verstehen, ist unabhängig vom Hören gestellt. Du hast sie richtig an der reinen Tonaufnahme geprüft.\n- **Überarbeitung:** Du hast eine zusätzliche schriftliche Form vorgeschlagen, zum Beispiel in einfacher Sprache oder mit Untertiteln. Dein neuer Schluss ist fachlich korrekt und offen formuliert.\n\nAls Nächstes kommt die Prüfung „Post von der Beratungsstelle“. Sie ist wie eine schriftliche Klausur aufgebaut: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Erst nach der Abgabe bewerte ich sie. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch etwas zu den letzten Themen fragen oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a2fdcc15-8a41-5406-9900-850829498b3b",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a2fdcc15-8a41-5406-9900-850829498b3b",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80e3bb86-5031-5a13-9829-b0c23daafbbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80e3bb86-5031-5a13-9829-b0c23daafbbe",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Post von der Beratungsstelle\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Du bekommst alle Teile auf einmal und arbeitest allein. Gib am Ende einmal alles zusammen ab. Vorher kann ich nichts bestätigen, korrigieren oder dir Hinweise geben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist.\n\n---\n\nIn einem erfundenen Projekt haben Erwachsene ihre Erbinformation untersuchen lassen. Bei einigen fand das Labor eine Variante, deren Bedeutung damals unklar war. Neue Daten zeigen nun, dass Menschen mit dieser Variante häufiger an einer bestimmten Krankheit erkranken als Menschen ohne sie. Ob und wann eine einzelne Person erkrankt, bleibt offen.\n\nAlle kennen diese neuen Daten. Die Beratungsstelle hat ihnen auch erklärt, wer nach dem ersten Plan eine Karte bekommen würde. Alle Beteiligten haben allgemeinen Briefen zum Projekt zugestimmt. Niemand weiß bisher, ob er oder sie die Variante trägt. Einige möchten ihr Ergebnis erfahren, andere vorerst nicht.\n\n**A · Die Einladung**\n\nDer erste Plan sieht vor, nur Personen mit der Variante zu einem freiwilligen Gespräch einzuladen. Auf der Karte steht lediglich „Sie können jetzt einen Termin buchen“.\n\n1. Können die Empfänger noch selbst entscheiden, ob sie ihr Ergebnis erfahren, wenn die Karte bei ihnen ankommt? Vergleiche die Folgen für jemanden, der das Ergebnis erfahren will, und für jemanden, der es noch nicht wissen will. Welche Angabe über den Versand ist dafür entscheidend?\n\n2. Nun erhalten alle dieselbe Einladung. Wer ein Gespräch wünscht, kann eine Antwortkarte zurückschicken. Nach einem Probelauf ersetzt das Team die offene Antwortkarte durch ein Blatt in einem verschlossenen, neutralen Rückumschlag. Der Text auf dem Blatt bleibt gleich. Erschließe aus genau dieser Änderung einen möglichen Wert. Trenne dabei die beobachtbare Änderung von einer dazu passenden Forderung und benenne beide Aussagearten.\n\n3. Das Team will später anhand von Gesprächsprotokollen prüfen, wie es bei der Beratung mit Begleitpersonen umgegangen ist. Entwickle eine Prüffrage, die du allein anhand des Protokolls beantworten kannst. Sie soll zeigen, woran du erkennst, ob die Beratung die Wünsche der ratsuchenden Person zur Anwesenheit einer Begleitperson berücksichtigt hat. Gib an, welcher Eintrag im Protokoll für eine gute Beratung spräche.\n\n**B · Die Rückmeldungen**\n\nBei einem Probelauf mit der Einladung an alle baten 54 von 72 Angeschriebenen um ein Gespräch. Die übrigen antworteten nicht. Eine Mitarbeiterin meint, die Sache sei klar: „Die Mehrheit hat ein Gespräch angefordert. Also war die Einladung gut. Je mehr Zusagen, desto besser.“\n\n4. Prüfe, was die Zahlen belegen und welchen Maßstab die Mitarbeiterin anlegt. Zeige mit zwei möglichen Gründen für das Ausbleiben einer Antwort, wie dieselbe Zahl zu ganz unterschiedlichen Urteilen über die Einladung passen kann.\n\n---\n\nSchreib deine Antworten, wenn du so weit bist, und gib sie am Stück ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80e3bb86-5031-5a13-9829-b0c23daafbbe",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Einladung**\n\n**1.** Nein, nicht ganz. Entscheidend ist, dass die Karte nur an Personen mit der Variante geht. Wer sie bekommt, kann daraus schließen, dass er die Variante trägt, auch wenn er das Gespräch nicht bucht. Für jemanden, der das Ergebnis erfahren will, ist die Karte kein Problem, sie führt ihn direkt zum Gespräch. Für jemanden, der es noch nicht wissen will, ist die Entscheidung schon vorweggenommen, denn er erfährt es durch die Karte selbst. Das Recht auf Nichtwissen ist dann verletzt. Die Karte selbst verrät also das Ergebnis, bevor jemand gewählt hat.\n\n**2.** Beobachtbare Änderung (deskriptiv): Die Antwort geht jetzt in einem verschlossenen, neutralen Umschlag zurück statt auf einer offenen Karte. Der Text ist gleich geblieben. Dadurch können Dritte, zum Beispiel Postboten oder Mitbewohner, nicht mehr sehen, dass jemand ein Gespräch will.\nMöglicher Wert: Privatsphäre bzw. Schutz persönlicher Daten, und dahinter Selbstbestimmung.\nPassende Forderung (normativ): „Die Antwort auf die Einladung soll vertraulich bleiben, damit niemand gegen seinen Willen etwas über andere erfährt.\"\nDie Änderung selbst ist deskriptiv, die Forderung ist normativ. Aus der Änderung allein folgt der Wert nur als plausible Annahme, das Team hat ihn nicht ausdrücklich genannt.\n\n**3.** Prüffrage: „Steht im Protokoll, dass die ratsuchende Person gefragt wurde, ob sie allein oder mit Begleitperson beraten werden möchte, und wurde ihr Wunsch dann umgesetzt?\"\nEin Eintrag, der für gute Beratung spricht, wäre zum Beispiel: „Person wurde zu Beginn nach Begleitung gefragt; sie wünschte, allein zu sprechen; die Begleitperson wartete im Wartebereich.\" Genauso gut wäre: „Sie wünschte Begleitung, diese war während des Gesprächs anwesend.\" Schlecht wäre ein Protokoll ohne Eintrag zur Frage oder mit einer Begleitperson, obwohl die Person allein wollte.\n\n**B · Die Rückmeldungen**\n\n**4.** Die Zahlen belegen: 54 von 72 sind 75 %. Sie haben um ein Gespräch gebeten, 18 (25 %) haben nicht geantwortet. Mehr belegen sie nicht. Sie sagen nichts darüber, warum jemand zugesagt oder nicht geantwortet hat, und ob die Einladung für alle gut war.\nMaßstab der Mitarbeiterin: Sie misst Qualität an der Zahl der Zusagen („je mehr, desto besser\"). Das ist ein normativer Maßstab, nämlich ein Kriterium, das sie nicht begründet. Ein anderer Maßstab wäre, dass jede Person frei und ohne Druck entscheiden kann, auch für ein Nein.\nZwei Gründe für fehlende Antwort:\n- Jemand will sein Ergebnis bewusst nicht wissen und entscheidet sich frei dagegen. Dann wäre die Einladung gut gelungen, denn sie hat diese Entscheidung ermöglicht.\n- Jemand hat die Einladung nicht verstanden oder wollte antworten, hatte aber Angst, dass andere es sehen, oder die Einladung ist nicht angekommen. Dann wäre sie schlecht gewesen, obwohl die Zahl gleich ist.\nDieselben 54 von 72 passen also zu einem guten und zu einem schlechten Urteil. Man müsste nachfragen, warum die 18 nicht geantwortet haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 11,5 von 12 Punkten. Bestanden (ab 10 Punkten).** Deine Einschätzung nach ist die Prüfung „Post von der Beratungsstelle“ damit gemeistert und gespeichert.\n\n**A1 · Folgen der ersten Karte: 2,5 von 3.**\n- **Gezeigt:** Du hast beide Perspektiven verglichen. Wer das Ergebnis wissen will, wird direkt zum Gespräch geführt. Wer es nicht wissen will, erfährt es durch die Karte selbst, und seine Entscheidung ist damit vorweggenommen. Das Recht auf Nichtwissen ist dann verletzt.\n- **Fehlt:** Das Detail, dass alle den Versandplan kennen und nur deshalb schließen können, was die Karte bedeutet. Das liefert die Musterlösung. Du hast zwar gesagt, dass die Karte nur an Personen mit der Variante geht. Dass diese Kenntnis bei allen Beteiligten die Bedingung für den Schluss ist, hast du nicht ausdrücklich genannt.\n\n**A2 · Wert aus dem Rückumschlag: 3 von 3.** Du hast die beobachtbare Änderung (deskriptiv) sauber von der Forderung (normativ) getrennt. Als Wert hast du Privatsphäre und Selbstbestimmung erschlossen, und du hast dazugesagt, dass das nur eine plausible Annahme ist. Das ist genau richtig.\n\n**A3 · Prüffrage zur Begleitperson: 3 von 3.** Deine Frage ist am Protokoll prüfbar. Du fragst, ob die Person nach ihrem Wunsch gefragt wurde und ob er umgesetzt wurde. Dazu hast du einen passenden guten Eintrag angegeben. Die Musterlösung fragt nach dem gewünschten Zeitpunkt, deine Variante zählt gleichwertig.\n\n**B · Rückmeldungen: 3 von 3.** Du hast die Zahlen belegt (54 von 72 sind 75 %, 18 Personen haben nicht geantwortet) und den Maßstab „je mehr Zusagen, desto besser“ als unbegründet erkannt. Mit deinen zwei Gründen, einem freien Nein und einer Angst, dass andere es sehen, hast du gezeigt, dass dieselbe Zahl zu ganz verschiedenen Urteilen passt.\n\nAls Nächstes kommt „Evidenzbasiert biologisch argumentieren“. Dabei argumentierst du mit Daten, zum Beispiel mit Anteilen statt bloßen Fallzahlen. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "80e3bb86-5031-5a13-9829-b0c23daafbbe",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80e3bb86-5031-5a13-9829-b0c23daafbbe",
+      "expectedStateVersion": 32,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80e3bb86-5031-5a13-9829-b0c23daafbbe",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 11
+   }
+  }
+ ]
+}

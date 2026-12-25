@@ -1,0 +1,780 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6cf986b0-a69b-51b7-9967-8efa542bc391",
+ "label": "how-cells-copy-their-dna",
+ "title": "Wie die Zelle ihre DNA kopiert",
+ "taskId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+ "contentSha256": "sha256:a4b28b8b8e1af283441e952619f8b0951f8edeb2dfe3a6f1311af34cc94a8967",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 3: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll call it again with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5af96a18dcb57ac55e07f0549e9e24704a9230e07648b2bf3ee5e9e2f1c9a21e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 8,
+  "sequence": [
+   "how-cells-copy-their-dna",
+   "transcription-and-translation-in-eukaryotes",
+   "how-gene-mutations-change-traits",
+   "gene-activity-in-specialised-cells",
+   "inheritance-patterns-and-genetic-tests",
+   "which-values-matter-in-genetic-testing",
+   "deciding-whether-to-take-a-genetic-test",
+   "genetic-counselling-about-gene-therapy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-gk/autopilot/walk-autopilot-transcript-79.json",
+   "finalSha256": "sha256:d3648a33d2ad6707f592d667c69e3c8131ca83a644790d621386740238e3e5a6",
+   "sha256": "sha256:d41dd4c7e5a739d45300fcbce48e2983863f8f5102d85e98e2273b6e6eecbef9",
+   "bytes": 297649,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0daa79f6-8f61-5506-98f9-65db83062ba8",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0daa79f6-8f61-5506-98f9-65db83062ba8",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6744e33f-c810-52b6-b781-2936011de016",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "6744e33f-c810-52b6-b781-2936011de016",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6744e33f-c810-52b6-b781-2936011de016",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:74049ae6c4606d7814f54ae351ebb06f2842051cb21192404ced600c50067b10",
+    "rubricRevision": "sha256:b43f85645c05cff1a95e5aa523277dbaab272acd20ce00262e3b39a597428024",
+    "fingerprint": "sha256:fc591077fc645e5e8b5de0fa519e9ef9b53e5088486a8251bc331a9ea5ad148b",
+    "passedAt": "2026-12-25T08:25:47.099814Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:74049ae6c4606d7814f54ae351ebb06f2842051cb21192404ced600c50067b10",
+    "rubricRevision": "sha256:b43f85645c05cff1a95e5aa523277dbaab272acd20ce00262e3b39a597428024",
+    "fingerprint": "sha256:fc591077fc645e5e8b5de0fa519e9ef9b53e5088486a8251bc331a9ea5ad148b",
+    "passedAt": "2026-12-25T08:25:47.099814Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+   "toTitle": "Proteinbiosynthese erklären",
+   "to": {
+    "block": "transcription-and-translation-in-eukaryotes",
+    "unitId": "f4c54596-20b2-56ca-a905-7b406643d7c1"
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0daa79f6-8f61-5506-98f9-65db83062ba8",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "6744e33f-c810-52b6-b781-2936011de016",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll call it again with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:23:20.788Z",
+   "endedAt": "2026-12-25T08:23:56.126Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:23:56.883Z",
+   "endedAt": "2026-12-25T08:25:52.394Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0daa79f6-8f61-5506-98f9-65db83062ba8": "DNA-Aufbau darstellen",
+  "6744e33f-c810-52b6-b781-2936011de016": "DNA- und RNA-Strukturmodelle vergleichen",
+  "0be7507a-c79a-5ec5-a553-4716e8a6e835": "Semikonservative Replikation erklären",
+  "be32c1b7-61dc-5966-aa07-6b9f21562fc4": "Was fehlt im Trickfilm?",
+  "475eebb4-4eb0-524f-b1ec-4a672bf856d2": "Proteinbiosynthese erklären",
+  "440854be-7f06-5678-91cb-ba8dcab56959": "Stammbäume analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.5695,
+  "learnerUsd": 0.1613,
+  "totalUsd": 0.7308
+ },
+ "startedAt": "2026-12-25T08:23:20.788Z",
+ "finishedAt": "2026-12-25T08:25:52.394Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: DNA-Aufbau darstellen\n\nEine Erbsenpflanze kann violette Blüten tragen, eine andere weiße. Die DNA-Stränge sind immer gleich gebaut. Wie kann die DNA trotzdem so viele verschiedene Bauanleitungen speichern? Das schauen wir uns an, indem du ein DNA-Modell baust.\n\n**Der Baustein (Nukleotid):** Ein Nukleotid besteht aus drei Teilen:\n- einem Phosphat (Kreis),\n- dem Zucker Desoxyribose (Fünfeck),\n- einer Base (Schild) mit einem der Buchstaben A, G, T oder C.\n\nPhosphat und Base hängen beide am Zucker.\n\n**Die Kette:** Die Nukleotide werden zu einem Strang verbunden. Zwischen zwei benachbarten Zuckern liegt jeweils ein Phosphat. Dieses Rückgrat sieht immer gleich aus. Die Basen hängen seitlich daran, und ihre Reihenfolge kann sich ändern. Darin steckt die Information. Jeder Strang hat zwei verschiedene Enden, 5' und 3'.\n\n**Der Gegenstrang:** Der zweite Strang läuft in die Gegenrichtung. Die Basen zeigen nach innen und paaren sich komplementär:\n- A–T, gehalten von 2 Wasserstoffbrücken,\n- G–C, gehalten von 3 Wasserstoffbrücken.\n\nZu 5'-AGTC-3' gehört also 3'-TCAG-5'. Beide Stränge winden sich zur Doppelhelix.\n\n**Deine Aufgabe: „Die Buchstaben im Umschlag“**\n\nFür ein DNA-Modell aus Papier liegt ein Strang bereit: 5'-TGC AAT-3'. Im Umschlag für den Gegenstrang liegen zwei A, zwei T, ein G und ein C.\n\n1. Reicht der Inhalt des Umschlags? Stell das vollständige Modell mit beiden Richtungen als Skizze oder in Worten dar. Zeig dabei, wo die Teile eines Nukleotids sitzen.\n2. Eine zweite Gruppe hat genau solche Umschläge. Ihr erster Strang lautet 5'-ACT GTA-3'. Erkläre an einem Basenpaar, ob die gleiche Auswahl an Buchstaben auch dieselbe gespeicherte Folge bedeutet.\n\nVersuch es gern zuerst allein. Wenn du irgendwo hängst, sag mir, wo, und ich erkläre es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0daa79f6-8f61-5506-98f9-65db83062ba8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0daa79f6-8f61-5506-98f9-65db83062ba8",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0daa79f6-8f61-5506-98f9-65db83062ba8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Reicht der Umschlag?**\n\nStrang 1: 5'-T G C A A T-3'\nGegenstrang, komplementär (A–T, G–C), Position für Position:\nT→A, G→C, C→G, A→T, A→T, T→A\n\nDer Gegenstrang lautet 3'-A C G T T A-5'. In 5'→3'-Richtung gelesen ist das 5'-ATT GCA-3'.\n\nIch brauche also 2 A, 2 T, 1 G und 1 C. Im Umschlag liegen genau 2 A, 2 T, 1 G und 1 C, **er reicht**.\n\nSkizze (P = Phosphat, Z = Zucker, Base als Buchstabe):\n\n```\n5'  P–Z–P–Z–P–Z–P–Z–P–Z–P–Z  3'\n       |    |    |    |    |    |\n       T    G    C    A    A    T\n       :    :::  :::  :    :    :\n       A    C    G    T    T    A\n       |    |    |    |    |    |\n3'  Z–P–Z–P–Z–P–Z–P–Z–P–Z–P  5'\n```\n\nZwischen T und A liegen 2 Wasserstoffbrücken (\":\"), zwischen G und C 3 (\":::\").\n\nIn jedem Nukleotid sitzt die Base am Zucker, und das Phosphat sitzt ebenfalls am Zucker. Das Rückgrat aus Zucker–Phosphat–Zucker–Phosphat ist außen und hat bei beiden Strängen die gleiche Form. Die Basen zeigen nach innen. Beide Stränge laufen gegenläufig und winden sich zur Doppelhelix.\n\n**Aufgabe 2: Gleiche Buchstaben, gleiche Information?**\n\nGruppe 2: 5'-A C T G T A-3'. Das sind 2 A, 2 T, 1 C und 1 G, also die gleiche Auswahl an Buchstaben wie bei Gruppe 1. Ihr Gegenstrang lautet 3'-T G A C A T-5'.\n\nIch vergleiche das erste Basenpaar am 5'-Ende des ersten Strangs:\n- Gruppe 1: T–A (oben T, unten A)\n- Gruppe 2: A–T (oben A, unten T)\n\nDie Paare sind verschieden, obwohl beide Gruppen dieselben Buchstaben haben. Die Information steckt in der **Reihenfolge** der Basen, nicht darin, welche Buchstaben vorkommen. Gruppe 1 hat also eine andere gespeicherte Folge als Gruppe 2. Das Rückgrat ist bei beiden gleich, und nur die Basenfolge unterscheidet die beiden Modelle. So kann die DNA mit gleichem Bau trotzdem viele verschiedene Bauanleitungen speichern.\n\nHabe ich das richtig verstanden?",
+   "coach": [
+    "Ja, das hast du richtig verstanden. Ich habe „DNA-Aufbau darstellen“ als gemeistert gespeichert.\n\n- **Aufgabe 1:** Der Gegenstrang 3'-ACGTTA-5' (gelesen 5'-ATTGCA-3') stimmt. Du hast auch richtig gezählt: 2 A, 2 T, 1 G und 1 C, der Umschlag reicht also. Die Skizze zeigt, wie die Teile sitzen. Phosphat und Base hängen am Zucker. Das Rückgrat liegt außen, die Basen zeigen nach innen, und die Stränge laufen gegenläufig. Auch die 2 und 3 Wasserstoffbrücken hast du richtig eingetragen.\n- **Aufgabe 2:** Beide Gruppen haben dieselben Buchstaben. Am ersten Basenpaar siehst du aber den Unterschied: T–A bei Gruppe 1, A–T bei Gruppe 2. Die gespeicherte Information liegt also in der Reihenfolge der Basen und nicht in der Auswahl der Buchstaben.\n\nAls Nächstes käme „DNA- und RNA-Strukturmodelle vergleichen“. Dort baust du aus dem DNA-Modell ein RNA-Modell um. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur DNA?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0daa79f6-8f61-5506-98f9-65db83062ba8",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0daa79f6-8f61-5506-98f9-65db83062ba8",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6744e33f-c810-52b6-b781-2936011de016",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6744e33f-c810-52b6-b781-2936011de016",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Bis zum nächsten Mal, und viel Erfolg bis dahin!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6744e33f-c810-52b6-b781-2936011de016",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll call it again with the correct one.",
+    "Dein aktives Lernziel: DNA- und RNA-Strukturmodelle vergleichen\n\nDu kennst den DNA-Aufbau schon. Jetzt stellst du ihn dem Bau der RNA gegenüber. Das hilft dir später bei der Proteinbiosynthese.\n\n**Aufgabe: Ein Umbausatz für das Museum**\n\nEin Museum hat ein Modell der DNA im Zellkern. Ein Strang trägt die Folge 5'-CTT AGC-3'. Die Werkstatt soll daraus das Modell eines einzelnen, ungefalteten RNA-Strangs bauen. Dabei steht U an den bisherigen T-Stellen.\n\n1. Beschreibe das Ausgangsmodell. Gehe dabei auf die Doppelhelix, die Richtung der Stränge und die passenden Basenpaare ein.\n2. Beschreibe die Änderungen an Strängen, Zucker, Phosphat und Basen. Welche Folge liest du danach?\n3. Für den Rückbau ist der abgelegte Gegenstrang verschwunden. Welche Folge muss die Werkstatt bestellen, wenn die Bestellung mit dem 5'-Ende beginnen soll?\n\nSchreib einfach auf, was du dazu weißt. Wenn du an einer Stelle unsicher bist, sag es mir. Dann erkläre ich dir die Stelle an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6744e33f-c810-52b6-b781-2936011de016",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "475eebb4-4eb0-524f-b1ec-4a672bf856d2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "6744e33f-c810-52b6-b781-2936011de016",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6744e33f-c810-52b6-b781-2936011de016",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6744e33f-c810-52b6-b781-2936011de016",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ausgangsmodell:**\nDie DNA ist eine Doppelhelix aus zwei Strängen. Die Stränge verlaufen antiparallel: Der eine läuft 5'→3', der andere 3'→5'. Der Zucker ist Desoxyribose, dazu kommen Phosphat und die Basen A, T, G und C. Die Basen paaren sich komplementär: A mit T über 2 Wasserstoffbrücken, G mit C über 3.\nDer Strang 5'-CTT AGC-3' hat also gegenüber 3'-GAA TCG-5'. Das ist die Gegenstrangfolge.\n\n**2. Änderungen für das RNA-Modell:**\n- Stränge: Es gibt nur einen Einzelstrang, keine Doppelhelix und keine Basenpaarung mit einem Gegenstrang.\n- Zucker: Ribose statt Desoxyribose. Sie hat an C2' eine OH-Gruppe.\n- Phosphat: bleibt gleich. Zucker und Phosphat bilden weiter das Rückgrat.\n- Basen: U statt T. A, G und C bleiben.\n\nDie Folge lautet danach: 5'-CUU AGC-3'.\n\n**3. Bestellung des verschwundenen Gegenstrangs:**\nIch lese die Frage so, dass der DNA-Gegenstrang des Ausgangsmodells ersetzt werden soll. Der Gegenstrang ist 3'-GAA TCG-5'. Von 5' nach 3' gelesen muss die Werkstatt also 5'-GCT AAG-3' bestellen. Das ist ein DNA-Strang, also mit T und Desoxyribose.\n\nGanz sicher bin ich bei Aufgabe 3 nicht. Sollte der Gegenstrang zur RNA gemeint sein, wäre es 5'-GCU AAG-3' mit U und Ribose. Welche Lesart ist gemeint?",
+   "coach": [
+    "Sehr gut gemacht. Meiner Einschätzung nach hast du das Lernziel „DNA- und RNA-Strukturmodelle vergleichen“ gemeistert, und ich habe es gespeichert.\n\n- **DNA-Modell:** Du hast die Doppelhelix mit antiparallelen Strängen und die komplementären Paare beschrieben (A–T mit 2, G–C mit 3 Wasserstoffbrücken).\n- **RNA-Modell:** Du hast die Änderungen richtig benannt: Einzelstrang, Ribose statt Desoxyribose, gleiches Phosphat-Rückgrat und U statt T. Daraus folgt 5'-CUU AGC-3'.\n- **Gegenstrang:** 3'-GAA TCG-5' hast du richtig umgedreht zu 5'-GCT AAG-3'.\n\nZu deiner Rückfrage: Gemeint war der DNA-Gegenstrang. Du hast also die richtige Lesart gewählt, und auch die Alternative 5'-GCU AAG-3' wäre für einen RNA-Gegenstrang korrekt gewesen.\n\nDas nächste Thema wäre „Semikonservative Replikation erklären“. Dort geht es um Replikationsgabel, Leit- und Folgestrang und die Enzyme Helicase, Primase, DNA-Polymerase und Ligase. Passt es für dich weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6744e33f-c810-52b6-b781-2936011de016",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6744e33f-c810-52b6-b781-2936011de016",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Semikonservative Replikation erklären\n\nHier geht es um die Frage, wie die Zelle ihre DNA verdoppelt, obwohl die beiden Stränge gegenläufig sind. Du kennst schon die Richtungen 5' und 3' und die Basenpaarung. Dieses Wissen brauchst du jetzt.\n\n**Aufgabe: Zwei Gabeln an einer Stelle**\n\nIn einer Zelle an der Basis eines wachsenden Grasblatts öffnet sich die DNA von einer Stelle aus nach beiden Seiten. Die obere alte Vorlage verläuft von links nach rechts von 3' nach 5'.\n\n1. Welche neuen Stränge entstehen an der linken und an der rechten Gabel fortlaufend, welche in Stücken? Begründe mit der Arbeitsweise von Helicase, Primase und DNA-Polymerase.\n2. Im Modell setzt die Primase kurz aus. Die Gabeln öffnen sich in dieser Zeit weiter. Was kann die Polymerase an bereits begonnenen Abschnitten noch tun? Welche neu freigelegten Vorlagen bleiben zunächst unkopiert?\n3. Erkläre, wie die Zelle nach diesem kurzen Ausfall die Stücke mithilfe der Ligase zu Ende verarbeitet. Welche Stränge liegen danach zusammen?\n\nEine Skizze auf Papier hilft hier oft. Du musst sie aber nicht schicken, eine Beschreibung in Worten reicht. Wenn du bei einem Punkt nicht weiterkommst, sag Bescheid. Dann erkläre ich ihn dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Leit- und Folgestrang**\n\nDie Polymerase liest die Vorlage von 3' nach 5' und baut den neuen Strang nur von 5' nach 3'. Die Helicase öffnet die Doppelhelix, und die Primase setzt Starter (Primer), weil die Polymerase nur an ein freies 3'-Ende anbauen kann.\n\n- Die obere Vorlage läuft links 3' → rechts 5'. Der neue Gegenstrang wird dort also von links nach rechts gebaut.\n- Die untere Vorlage läuft links 5' → rechts 3'. Ihr neuer Gegenstrang wird von rechts nach links gebaut.\n\nRechte Gabel (öffnet nach rechts):\n- Oben baut die Polymerase in Öffnungsrichtung. Der Strang entsteht fortlaufend (Leitstrang) mit einem Primer.\n- Unten baut sie gegen die Öffnungsrichtung. Der Strang entsteht in Stücken (Folgestrang, Okazaki-Fragmente), jedes Stück braucht einen eigenen Primer.\n\nLinke Gabel (öffnet nach links):\n- Unten baut die Polymerase in Öffnungsrichtung, also fortlaufend (Leitstrang).\n- Oben baut sie gegen die Öffnungsrichtung, also in Stücken (Folgestrang).\n\n**2. Primase setzt kurz aus**\n\nDie Polymerase kann nur an vorhandenen 3'-Enden weiterbauen. Das heißt:\n- Die Leitstränge wachsen weiter, weil sie schon einen Primer haben.\n- Bereits gestartete Okazaki-Fragmente werden bis zum nächsten Fragment oder bis zum Ende des offenen Stücks verlängert.\n\nUnkopiert bleiben die neu geöffneten Abschnitte der Folgestrang-Vorlagen, also oben links und unten rechts. Dort fehlt ein Primer, deshalb bleiben sie vorerst einzelsträngig.\n\n**3. Nach dem Ausfall**\n\nSobald die Primase wieder arbeitet, setzt sie neue Primer an diese freien Abschnitte, und die Polymerase baut neue Fragmente. Dann werden die RNA-Primer entfernt und durch DNA ersetzt. Das übernimmt, soweit ich es weiß, eine DNA-Polymerase (bei Bakterien Pol I). Die Ligase verknüpft die Fragmente zu einem durchgehenden Strang, indem sie die Lücke (Nick) zwischen Zucker und Phosphat mit einer Phosphodiesterbindung schließt.\n\nDanach liegen zwei vollständige Doppelhelices vor. In jeder ist ein alter Strang mit einem neuen gepaart:\n- obere alte Vorlage + neuer Strang (links aus Fragmenten, rechts fortlaufend)\n- untere alte Vorlage + neuer Strang (links fortlaufend, rechts aus Fragmenten)\n\nDas ist semikonservativ: Jedes Tochtermolekül behält einen alten Strang.\n\nUnsicher bin ich bei der Primerentfernung. Wie genau läuft sie bei Eukaryoten ab, wie in einem Grasblatt?",
+   "coach": [
+    "Das war eine saubere Lösung. Meiner Einschätzung nach hast du das Lernziel „Semikonservative Replikation erklären“ gemeistert, und ich habe es gespeichert.\n\n- **Leit- und Folgestrang:** Du hast an beiden Gabeln aus Öffnungsrichtung und Syntheserichtung (5'→3') abgeleitet, welcher Strang fortlaufend und welcher in Okazaki-Fragmenten entsteht. Das stimmt für die linke und die rechte Gabel.\n- **Primase-Ausfall:** Du hast erkannt, dass bereits gestartete Stränge weiterwachsen, weil sie ein 3'-Ende haben. Die neu geöffneten Folgestrang-Vorlagen bleiben ohne Primer unkopiert.\n- **Primerersatz und Ligase:** Du hast den Ersatz der Primer durch DNA und das Schließen der Lücken durch die Ligase beschrieben. Du hast auch erklärt, dass in jeder Tochter-Doppelhelix ein alter und ein neuer Strang liegen.\n\nZu deiner Frage zu Eukaryoten: Das Prinzip ist gleich, nur die Enzyme heißen anders. Dort entfernen RNase H und das Enzym FEN1 die Primer. Eine DNA-Polymerase (δ) füllt die Lücken mit DNA, und die Ligase verschließt den letzten Nick. Das musst du für dieses Lernziel nicht auswendig können.\n\nAls Nächstes folgt „Was fehlt im Trickfilm?“. Das ist eine Prüfung zu den Themen Strukturmodelle und Replikation, die du gerade gelernt hast. Passt es für dich weiterzumachen, oder möchtest du vorher noch Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0be7507a-c79a-5ec5-a553-4716e8a6e835",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was fehlt im Trickfilm?\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du arbeitest allein und gibst alles auf einmal ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Es sind maximal 12 Punkte möglich. Du kannst in Worten antworten oder skizzieren, etwa als Foto im Chat.\n\n**Aufgabe**\n\nEin erfundener Trickfilm zeigt, wie eine Zelle in einer Farnwurzel ein Stück DNA kopiert. Einige Bilder sind beschädigt. Die Blickrichtung bleibt im ganzen Film gleich.\n\n**A · Die Einzelbilder**\n\nVom alten Doppelstrang ist in jeder Hälfte nur eine Zeile lesbar. Beide Einträge laufen auf der Leinwand von links nach rechts. Die Endangaben zeigen die Richtung im jeweiligen Ausschnitt. Die Stränge laufen in der Mitte ohne Unterbrechung weiter.\n\n| Alter Strang | Linke Hälfte | Rechte Hälfte |\n| --- | --- | --- |\n| oben | 5'-GAT CCA-3' | verdeckt |\n| unten | verdeckt | 3'-CTA TGC-5' |\n\n1. Stell den Ausschnitt als Modell aus Nukleotiden dar, in Worten oder als Skizze. Zeig dabei den Bau der beiden Stränge. Erkläre an den verdeckten Stellen, wo die Information steckt und wie du sie durch Basenpaarung wiedergewinnen kannst. Kennzeichne auch die Bindungen zwischen den Basen.\n\n2. Ein loses Filmstück zeigt einen kurzen Strang, der an DNA gebunden ist. Ein Ausschnitt daraus lautet 5'-AGC GGA-3'. Vergleiche die üblichen Modelle für Zellkern-DNA und RNA nach Strangbau, Zucker und Basen. Was könnte die Zeichnerin hier beschriften, damit du den kurzen Strang eindeutig zuordnen kannst? Erkläre auch, was die Buchstaben allein verraten.\n\n3. Eine Szene zeigt mehrere getrennte neue Stücke an der oberen alten Vorlage. Die Zeichnerin hat für jedes Stück markiert, an welchem Ende es gewachsen ist. Bei jedem Stück liegt die Markierung links. Die Stücke gehören alle zur selben Gabel.\n   - In welche Richtung läuft die Gabel?\n   - Leite aus den Enden und der Arbeitsrichtung der DNA-Polymerase ab, wo Leit- und Folgestrang entstehen.\n   - Erkläre dabei, wie Helicase und Primase das Wachstum ermöglichen.\n   - An welcher Seite des jüngsten Stücks liegt sein Startpunkt?\n\n**B · Die letzte Szene**\n\nDie alten Stränge tragen je eine dauerhafte Markierung, oben rot und unten blau. Kurz vor Ende der ersten Kopierrunde ist das Rückgrat eines neuen Strangs noch an einer Stelle unterbrochen. Dort fehlt keine Base mehr.\n\nDer Sprecher meint: „Alle Basen sind da. Die Information an dieser Stelle kann also schon vollständig sein. Jetzt verbindet die Ligase die beiden neuen Stränge miteinander. Rot und Blau liegen am Ende wieder zusammen.\"\n\nPrüfe seine Erklärung. Verfolge dazu, was aus den Primern wird und wie die fertigen Doppelstränge entstehen. Sag auch, was an seiner Aussage über die Basen stimmt.\n\nSchick deine Lösung am besten gesammelt ab. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1 Modell des Ausschnitts**\n\nRechenweg: Die Stränge sind antiparallel, also läuft unten von links nach rechts 3'→5'. Ich paare Base für Base: A-T, G-C.\n- Obere linke Hälfte: 5'-GAT CCA-3'. Der untere Partner links ist 3'-CTA GGT-5' (G-C, A-T, T-A, C-G, C-G, A-T).\n- Untere rechte Hälfte: 3'-CTA TGC-5'. Der obere Partner rechts ist 5'-GAT ACG-3' (C-G, T-A, A-T, T-A, G-C, C-G).\n\nDer ganze Ausschnitt sieht so aus:\n- oben: 5'-GATCCA GATACG-3'\n- unten: 3'-CTAGGT CTATGC-5'\n\nDie Probe stimmt: Beide Seiten lesen sich gegenläufig und jede Base hat ihren Partner.\n\nBau: Jedes Nukleotid besteht aus Desoxyribose, einem Phosphat und einer Base. Die Base hängt am C1' des Zuckers. Innerhalb eines Strangs verbinden Phosphodiesterbindungen das 3'-C des einen Zuckers über das Phosphat mit dem 5'-C des nächsten Zuckers. So entsteht das Zucker-Phosphat-Rückgrat. Zwischen den Strängen liegen Wasserstoffbrücken, bei A-T zwei und bei G-C drei. Die Information steckt in der Basenfolge. Weil die Paarung komplementär ist, trägt jeder Strang die Information des anderen mit. Deshalb kann ich die verdeckten Stellen aus der sichtbaren Gegenseite zurückgewinnen.\n\n**A2 Kurzer Strang 5'-AGC GGA-3'**\n\n- DNA im Zellkern: Doppelstrang, Zucker Desoxyribose, Basen A, T, G, C.\n- RNA: meist Einzelstrang, Zucker Ribose (mit OH an C2'), Basen A, U, G, C.\n\nDie Buchstaben allein verraten nichts, denn die Folge enthält weder T noch U. Sie passt also zu DNA und zu RNA. Die Zeichnerin sollte den Zucker (Ribose oder Desoxyribose) beschriften, etwa durch das 2'-OH, oder ein T oder U in der Folge zeigen. Bei einem kurzen Strang an einer Vorlage könnte es ein Primer sein, also RNA. Das ist aber nur eine Vermutung und folgt nicht aus den Buchstaben.\n\n**A3 Gabel und Stücke**\n\n- Die obere Vorlage läuft links nach rechts 5'→3'. Die neuen Stücke sind antiparallel dazu. Die Markierung links bedeutet das wachsende Ende, also das 3'-Ende. Die Stücke werden demnach von rechts nach links gebaut (5' rechts, 3' links).\n- Die Polymerase baut nur 5'→3', und diese Stücke wachsen von der Gabel weg. Es sind also Okazaki-Fragmente, die Gabel läuft folglich nach rechts.\n- Oben entsteht damit der Folgestrang aus Stücken. Unten entsteht der Leitstrang. Er läuft 5'→3' von links nach rechts, also in Öffnungsrichtung, und wird fortlaufend gebaut.\n- Die Helicase öffnet die Doppelhelix nach rechts und legt immer neue Vorlage frei. Die Primase setzt auf der Folgestrangvorlage immer wieder einen neuen Primer. Die Polymerase braucht ein freies 3'-Ende und kann erst dort anbauen. Am Leitstrang genügt ein Primer, am Folgestrang braucht jedes Stück einen eigenen.\n- Das jüngste Stück liegt am nächsten an der Gabel, also ganz rechts. Sein Startpunkt (Primer, 5'-Ende) liegt an seiner rechten Seite.\n\n**B Die letzte Szene**\n\n- Richtig ist: Alle Basen sind da, die Information kann also schon vollständig sein. Es fehlt nur eine Phosphodiesterbindung im Rückgrat, also ein Nick.\n- Falsch ist: Die Ligase verbindet nicht zwei neue Stränge miteinander. Sie schließt den Nick innerhalb eines neuen Strangs. Sie verknüpft das 3'-OH des einen Fragments mit dem 5'-Phosphat des nächsten.\n- Die RNA-Primer wurden vorher entfernt und durch DNA ersetzt, das übernimmt eine DNA-Polymerase. Dann fehlt keine Base mehr und nur der Nick bleibt.\n- Auch das Ende stimmt nicht. Die Replikation ist semikonservativ. Der rote alte Strang paart mit einem neuen Strang, der blaue alte Strang paart mit dem anderen neuen Strang. Es entstehen zwei Doppelhelices, jeweils Rot und neu sowie Blau und neu. Rot und Blau liegen nicht wieder zusammen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was fehlt im Trickfilm?“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Teilaufgaben**\n\n- **A1 (3/3):** Du hast die verdeckten Stellen über die Basenpaarung richtig ergänzt. Dein Ergebnis oben 5'-GATCCA GATACG-3' und unten 3'-CTAGGT CTATGC-5' stimmt mit der Musterlösung überein. Die Information steckt in der Basenfolge, nicht im gleichförmigen Rückgrat. Auch die Wasserstoffbrücken (2 bei A–T, 3 bei G–C) hast du benannt.\n- **A2 (3/3):** Du hast DNA und RNA nach Strangbau, Zucker und Basen verglichen. Du hast den Zucker (Ribose oder Desoxyribose) als eindeutiges Merkmal gewählt. Du hast auch erkannt, dass weder T noch U im Ausschnitt vorkommen. Deshalb verraten die Buchstaben allein nichts.\n- **A3 (3/3):** Du hast die Richtung richtig abgeleitet. Die 3'-Enden liegen links, die Gabel läuft nach rechts, oben entsteht der Folgestrang und unten der Leitstrang. Die Rollen von Helicase, Primase und Polymerase hast du schlüssig erklärt. Der Startpunkt des jüngsten Stücks liegt rechts.\n- **B (3/3):** Du hast richtig bestätigt, dass die Basenfolge schon vollständig sein kann. Die Ligase schließt den Nick innerhalb eines neuen Strangs, nachdem die Primer durch DNA ersetzt wurden. Rot und Blau liegen am Ende nicht zusammen, sondern jeweils mit einem neuen Strang.\n\nDu hast die Prüfung ohne Hilfe gelöst. Ich sehe keinen Punkt, den du noch nachholen müsstest.\n\nAls Nächstes folgt „Proteinbiosynthese erklären“. Dabei geht es um den Weg von der DNA über prä-mRNA und mRNA bis zum Polypeptid, also um Transkription und Translation. Passt es für dich weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 23.4
+   }
+  }
+ ]
+}

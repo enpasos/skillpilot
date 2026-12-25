@@ -1,0 +1,1138 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "d03c86d0-dc1e-5205-b509-7ad43bb0633b",
+ "label": "checking-starch-digestion-data",
+ "title": "Messreihen zum Stärkeabbau prüfen",
+ "taskId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+ "contentSha256": "sha256:33e974d57a72e46830bb80bbe9d4a35be6a11f4ed56b83aae9b33112d8a9833f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 119: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 124: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 119: working note in English before render_skillpilot_goal_visualization: \"The tool name was wrong; I'll use the registered handle.\"",
+  "turn 124: working note in English before render_skillpilot_goal_visualization: \"I typed the tool name wrong, so I'm retrying with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 11,
+  "sequence": [
+   "what-a-single-cell-can-do",
+   "traces-of-bacteria-inside-cells",
+   "models-of-the-cell-membrane",
+   "water-and-salts-entering-a-root",
+   "onion-cells-in-salt-water",
+   "road-salt-in-soil-after-winter",
+   "how-an-enzyme-splits-lactose",
+   "enzymes-in-heat-and-acid",
+   "when-an-enzyme-slows-down",
+   "planning-a-starch-digestion-experiment",
+   "checking-starch-digestion-data"
+  ],
+  "leftOpen": [
+   "Enzymaktivität bei Substrat- und pH-Änderung"
+  ],
+  "status": "complete",
+  "turns": 131,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/manual/walk-manual-transcript-131.json",
+   "finalSha256": "sha256:1f09613e0cc10af7855f129fea5dfc9c423ea5fbdfc61a60b1a07bae262a39de",
+   "sha256": "sha256:4a23f6efd3642e4622ad5c7f3c392cd1c3e947f0074a204d54eb5b42bb17dbb9",
+   "bytes": 534934,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 119,
+   "firstGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 118
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+     "completed": true,
+     "turn": 121,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+     "completed": true,
+     "turn": 125,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4f741ece-e38e-5c6d-ae59-c0f017753177",
+     "completed": true,
+     "turn": 127,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 123,
+   "conversation": 21,
+   "stoppedAtGoalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 124,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f9a8cca410eea2306896bd002bed860c7e3011a6ab478177a5a17e9e272a584",
+    "rubricRevision": "sha256:57e1b63901170dc0589583494ed16c7094607b45e4c9bbbb49e8f8466102b578",
+    "fingerprint": "sha256:b94fa34d23d22640799087d6f20b107987fef74e10b55d9f9921e7369423ded9",
+    "passedAt": "2026-12-25T09:25:07.110591Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 128,
+   "taskCoverage": 1,
+   "handedInTurn": 129,
+   "evaluatedInTurn": 129,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 129,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 129,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f9a8cca410eea2306896bd002bed860c7e3011a6ab478177a5a17e9e272a584",
+    "rubricRevision": "sha256:57e1b63901170dc0589583494ed16c7094607b45e4c9bbbb49e8f8466102b578",
+    "fingerprint": "sha256:b94fa34d23d22640799087d6f20b107987fef74e10b55d9f9921e7369423ded9",
+    "passedAt": "2026-12-25T09:25:07.110591Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "21bca0dc-27b0-5fe7-8c33-0e1859174f90",
+   "toTitle": "Enzymaktivität bei Substrat- und pH-Änderung",
+   "to": {
+    "outside": true
+   },
+   "turn": 130,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 118,
+   "goalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 122,
+   "goalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 126,
+   "goalId": "4f741ece-e38e-5c6d-ae59-c0f017753177",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 128,
+   "goalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 130,
+   "goalId": "21bca0dc-27b0-5fe7-8c33-0e1859174f90",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 119,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "The tool name was wrong; I'll use the registered handle."
+  },
+  {
+   "turn": 124,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the tool name wrong, so I'm retrying with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:22:00.675Z",
+   "endedAt": "2026-12-25T09:22:54.489Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:22:55.213Z",
+   "endedAt": "2026-12-25T09:25:31.882Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b66372fc-f72d-5686-9570-1939ed3fbd2a": "Datenstrukturen theoriebezogen deuten",
+  "8375310d-1f7e-542d-9969-55ad4bd37f7c": "Datenvalidität, Fehlerquellen und Modellgrenzen reflektieren",
+  "4f741ece-e38e-5c6d-ae59-c0f017753177": "Hypothesen durch Befunde stützen oder widerlegen",
+  "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d": "Öltropfen im Wasser",
+  "21bca0dc-27b0-5fe7-8c33-0e1859174f90": "Enzymaktivität bei Substrat- und pH-Änderung",
+  "1b566274-a107-5ade-aee7-602e7413f562": "Kartoffelzellen unter Salzstress und Katalase"
+ },
+ "cost": {
+  "coachUsd": 0.9675,
+  "learnerUsd": 0.3136,
+  "totalUsd": 1.2811
+ },
+ "startedAt": "2026-12-25T09:22:00.675Z",
+ "finishedAt": "2026-12-25T09:25:31.882Z",
+ "transcript": [
+  {
+   "index": 118,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Datenstrukturen theoriebezogen deuten\n\nBei diesem Ziel geht es darum, in Messdaten Verläufe und Trends zu erkennen und sie mit Theorie zu erklären. Ein Beispiel: Im Aquarium steigen Bläschen von einer Wasserpflanze auf. Wird die Lampe näher gerückt, kommen erst mehr Bläschen, dann ändert sich kaum noch etwas. Daraus folgt nicht, dass die Pflanze kein Licht mehr braucht. Vergleiche Zuwächse Schritt für Schritt. Sie zeigen dir, wo die Kurve flacher wird. Danach suchst du eine Erklärung aus der Theorie, zum Beispiel einen anderen begrenzenden Faktor.\n\n**Aufgabe: Was verrät der Malzzucker?**\n\nDas Verdauungsenzym Amylase spaltet die langen Ketten der Stärke in kürzere Stücke. Dabei entsteht unter anderem Malzzucker. Im Fachraum misst eine Gruppe, wie viel Malzzucker sich in einer Mischung ansammelt. Er wird hier nicht weiter abgebaut. Die Temperatur bleibt gleich. Die Kontrolle ohne Amylase enthält zu keinem Zeitpunkt messbaren Malzzucker. Die Tabelle zeigt Beispieldaten.\n\n| Zeit in $\\mathrm{min}$ | $0$ | $5$ | $10$ | $20$ |\n| --- | --- | --- | --- | --- |\n| Malzzucker in $\\mathrm{mg}$ | $0$ | $50$ | $75$ | $95$ |\n\n1. Stell die Werte als Kurve dar oder beschreibe den Verlauf mit Wertepaaren. Wann entsteht im Mittel am meisten Malzzucker je Minute? Vergleiche alle Zeitabschnitte. Teile jeweils den Zuwachs durch die Dauer.\n2. Wie könnte sich der Verlauf erklären, wenn immer weniger spaltbare Ketten übrig sind? Nutze auch die Kontrolle.\n3. Eine andere Gruppe vermutet, dass die Amylase mit der Zeit ihre Wirkung verliert. Wie könntest du mit frischer Stärke im Fachraum prüfen, ob die Amylase am Ende noch arbeitet? Plane eine Vergleichsprobe und begründe deine Vorhersage."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4f741ece-e38e-5c6d-ae59-c0f017753177"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+      "expectedStateVersion": 78
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "The tool name was wrong; I'll use the registered handle.",
+    "Dein aktives Lernziel: Datenstrukturen theoriebezogen deuten\n\nDu lernst gerade im Bereich „Messreihen zum Stärkeabbau prüfen“. Bei diesem Ziel geht es darum, in Messdaten Muster zu erkennen und sie mit biologischer Theorie zu erklären.\n\n**Zum Einstieg:** Im Aquarium steigen Bläschen von einer Wasserpflanze auf. Rückt die Lampe näher, kommen erst immer mehr Bläschen. Irgendwann ändert sich kaum noch etwas. Hat die Pflanze dann „genug Licht“?\n\nHier sind Beispieldaten für dieselbe Pflanze bei gleicher Temperatur und gleichem CO₂-Angebot:\n\n| Lichtstärke | 0 | 10 | 20 | 30 | 40 | 50 | 60 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Brutto-O₂-Rate in µL/min | 0 | 9 | 16 | 21 | 23 | 24 | 24 |\n\nWas fällt dir an der Reihe auf? Vergleiche die Zuwächse von Schritt zu Schritt. Wie würdest du den Verlauf erklären? Schreib einfach deine erste Idee auf. Wenn du unsicher bist, erkläre ich dir gern zuerst die Zusammenhänge an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4f741ece-e38e-5c6d-ae59-c0f017753177"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+      "expectedStateVersion": "78"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+      "expectedStateVersion": 78
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Zuwächse werden von Schritt zu Schritt kleiner: erst +9, dann +7, +5, +2, +1 und am Ende 0. Ich vermute, dass anfangs das Licht der begrenzende Faktor ist, und später etwas anderes, zum Beispiel die Enzyme der Dunkelreaktion. Dann hat die Pflanze nicht \"genug Licht\", sondern mehr Licht bringt einfach nichts mehr.",
+   "coach": [
+    "Deine Auswertung stimmt. Die Zuwächse +9, +7, +5, +2, +1, 0 sind richtig, und der Verlauf wird flacher. Dein Schluss ist auch richtig: Mehr Licht bringt hier kaum noch etwas, aber das heißt nicht, dass die Pflanze kein Licht mehr braucht. Im Dunkeln fällt die Rate auf null. Als begrenzenden Faktor nennst du die Enzyme der Dunkelreaktion. Das ist eine plausible Hypothese. Das CO₂-Angebot wäre eine weitere, denn es steht derselben Reaktion zur Verfügung.\n\nBisher hast du die Daten gedeutet. Noch offen ist, wie du deine Hypothese prüfst. Dazu die nächste Aufgabe:\n\n**Aufgabe:** Du willst herausfinden, ob bei Lichtstärke 50 wirklich das CO₂-Angebot die Rate begrenzt.\n\n1. Plane einen Versuch mit einer Vergleichsprobe. Was veränderst du, was hältst du konstant und was misst du?\n2. Gib für zwei mögliche Ergebnisse an, was sie für deine Hypothese bedeuten. Was folgt, wenn die Rate steigt, und was, wenn sie gleich bleibt?\n3. Eine Mitschülerin sagt: „Die Rate ist 24 µL/min. Das ist die Menge Sauerstoff, die die Pflanze netto an die Umgebung abgibt.“ Stimmt das? Begründe es mit der Definition aus den Daten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Versuchsplan**\nIch nehme dieselbe Wasserpflanze und stelle die Lampe fest auf Lichtstärke 50. Ich verändere nur das CO₂-Angebot: Ansatz A (Vergleichsprobe) mit normalem Leitungswasser, Ansatz B mit etwas Natron (Natriumhydrogencarbonat) im Wasser, also mehr CO₂ bzw. Hydrogencarbonat.\nKonstant halte ich Lichtstärke, Temperatur (z. B. Wasserbad oder Abstand zur Lampe, damit sich das Wasser nicht erwärmt), dieselbe Pflanze bzw. gleich große Sprossstücke, Wassermenge und Gefäß.\nGemessen wird die Zahl der Bläschen pro Minute (oder das Gasvolumen in einer Kapillare), mehrfach, und ich bilde einen Mittelwert. Vor der Messung lasse ich die Pflanze ein paar Minuten warten, bis sich die Rate eingependelt hat.\n\n**2. Mögliche Ergebnisse**\n- Die Rate in B steigt deutlich gegenüber A: Dann hat CO₂ bei Lichtstärke 50 die Rate begrenzt. Meine Hypothese wäre gestützt, aber nicht endgültig bewiesen.\n- Die Rate bleibt gleich: Dann begrenzt CO₂ hier nicht. Die Hypothese wäre widerlegt, und ein anderer Faktor wäre begrenzend, zum Beispiel die Enzymmenge oder die Temperatur. Ich müsste prüfen, ob der Versuch richtig lief, etwa ob das Natron wirklich mehr CO₂ geliefert hat.\n\n**3. Aussage der Mitschülerin**\nDas stimmt nicht. Die Tabelle gibt die Brutto-O₂-Rate an, also den insgesamt in der Photosynthese gebildeten Sauerstoff. Die Pflanze atmet aber auch und verbraucht dabei selbst O₂. Netto-Abgabe = Brutto − Verbrauch durch Atmung. Die Netto-Abgabe an die Umgebung ist also kleiner als 24 µL/min. Dass die Rate bei Licht 0 gleich 0 ist, passt zur Bruttorate: Ohne Licht wird kein O₂ gebildet. Die Netto-Rate wäre im Dunkeln negativ, weil die Pflanze dann nur O₂ verbraucht.",
+   "coach": [
+    "Das war sehr gut. Meiner Einschätzung nach ist das Lernziel „Datenstrukturen theoriebezogen deuten“ damit gemeistert und gespeichert.\n\n- **Daten gedeutet:** Du hast die Zuwächse richtig bestimmt (+9, +7, +5, +2, +1, 0) und den flacher werdenden Verlauf erkannt. Dazu hast du den Fehlschluss „genug Licht“ vermieden.\n- **Theoretisch erklärt:** Du hast den Wechsel vom begrenzenden Faktor Licht zu einem anderen Faktor als Hypothese formuliert.\n- **Hypothese geprüft:** Dein Versuch hatte eine Vergleichsprobe und änderte nur das CO₂-Angebot. Die übrigen Bedingungen hast du konstant gehalten und mehrfach gemessen. Für beide möglichen Ergebnisse hast du die Schlussfolgerung vorsichtig formuliert, also „gestützt“ statt „bewiesen“.\n- **Brutto und Netto getrennt:** Du hast sauber unterschieden, dass die Netto-Abgabe kleiner ist als die Brutto-Rate und im Dunkeln negativ wird.\n\nAls Nächstes schlägt das System **„Datenvalidität, Fehlerquellen und Modellgrenzen reflektieren“** vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+      "expectedStateVersion": 78
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8375310d-1f7e-542d-9969-55ad4bd37f7c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Datenvalidität, Fehlerquellen und Modellgrenzen reflektieren\n\nZum Einstieg ein Alltagsbeispiel. Ein Blatt sieht unter einer Lampe auf dem Foto fast gelb aus, am Fenster war es noch grün. Hat es in wenigen Augenblicken Blattgrün verloren? Wie grün ein Blatt auf dem Foto wirkt, hängt auch von der Beleuchtung ab. Wenn du eine grüne Karte danebenlegst und sie ebenfalls gelblich erscheint, hast du einen Grund, deiner ersten Deutung zu misstrauen. Genau so ein Vergleich mit etwas Bekanntem ist die Idee dieses Ziels.\n\n**Aufgabe: Welche Zeit gehört ins Protokoll?**\n\nZwei Gruppen prüfen im Fachraum dieselbe Amylaselösung. In allen Versuchen mit Enzym sind die Mengen an Stärke und Amylase gleich. Volumen, Säuregrad und Temperatur stimmen überein. Alle 10 s entnehmen die Gruppen eine Probe und notieren die Entnahmezeit. Die Entnahme ändert die Reaktionsbedingungen nicht. In der Probe läuft die Reaktion bis zum Stoppen genauso weiter wie im ursprünglichen Ansatz. Danach folgt der Iodtest unter gleichen Bedingungen. Die Kontrollen ohne Amylase bleiben blau.\n\n| Gruppe | Entnahmezeit der ersten Probe ohne Blau in s | Wartezeit bis zum Stoppen |\n| --- | --- | --- |\n| Rot | 160, 170, 160 | sofort gestoppt |\n| Grün | 130, 140, 130 | immer 30 s |\n\n1. Was würdest du nach den Entnahmezeiten über die beiden Gruppen sagen? Prüfe deinen ersten Eindruck mit den tatsächlichen Reaktionszeiten aus diesen Beispieldaten. Warum fällt der Fehler in den Kontrollen nicht auf?\n2. Im Modell wechselt die Probe zu einem ganz bestimmten Zeitpunkt von Blau zu „kein Blau“. Wie genau kannst du diesen Zeitpunkt im ersten Versuch von Grün eingrenzen, wenn die vorherige Probe noch blau war? Was leistet das Modell, und was bleibt offen?\n3. Plane für beide Gruppen eine Änderung am Ablauf. Sage begründet voraus, was dann mit dem Zeitunterschied geschehen sollte.\n\nSchreib einfach los. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir die Zusammenhänge zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+      "expectedStateVersion": 79
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4f741ece-e38e-5c6d-ae59-c0f017753177"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+      "expectedStateVersion": 80
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute das Ziel „Datenstrukturen theoriebezogen deuten“ gemeistert. Die Aufgabe zu „Datenvalidität, Fehlerquellen und Modellgrenzen reflektieren“ kannst du später einfach neu starten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the tool name wrong, so I'm retrying with the correct one.",
+    "Dein aktives Lernziel: Datenvalidität, Fehlerquellen und Modellgrenzen reflektieren\n\nWeiter geht es mit dem Iodtest beim Stärkeabbau. Ein Beispiel zeigt, warum Daten nicht immer das sagen, was sie auf den ersten Blick zu sagen scheinen. Ein Blatt unter einer Lampe wirkt auf dem Foto gelblich. Das liegt nicht unbedingt am Blattgrün, sondern oft am Licht. Erst eine grüne Vergleichskarte zeigt dir, ob du der Deutung trauen kannst. Bei der Amylase gilt dasselbe. Du brauchst eine Kontrolle, und du musst die Reaktion sofort stoppen. Sonst misst du etwas anderes als die Enzymwirkung.\n\nWenn du an diesem Ziel schon einmal gearbeitet hast, sag mir kurz, was du davon bereits gelöst hast. Dann knüpfe ich daran an. Hier ist deine Aufgabe:\n\n**Welche Zeit gehört ins Protokoll?**\n\nZwei Gruppen prüfen im Fachraum dieselbe Amylaselösung. In allen Versuchen mit Enzym sind die Mengen an Stärke und Amylase gleich. Volumen, Säuregrad und Temperatur stimmen überein. Alle $10\\,\\mathrm{s}$ entnehmen die Gruppen eine Probe. Sie notieren die Entnahmezeit. Die Entnahme ändert die Reaktionsbedingungen nicht. In der Probe läuft die Reaktion bis zum Stoppen genauso weiter wie im ursprünglichen Ansatz. Danach folgt der Iodtest unter gleichen Bedingungen. Die Kontrollen ohne Amylase bleiben blau.\n\n| Gruppe | Entnahmezeit der ersten Probe ohne Blau in $\\mathrm{s}$ | Wartezeit bis zum Stoppen |\n| --- | --- | --- |\n| Rot | $160$, $170$, $160$ | sofort gestoppt |\n| Grün | $130$, $140$, $130$ | immer $30\\,\\mathrm{s}$ |\n\n1. Was würdest du nach den Entnahmezeiten über die beiden Gruppen sagen? Prüfe deinen ersten Eindruck mit den tatsächlichen Reaktionszeiten aus diesen Beispieldaten. Warum fällt der Fehler in den Kontrollen nicht auf?\n2. Im Modell wechselt die Probe zu einem ganz bestimmten Zeitpunkt von Blau zu „kein Blau“. Wie genau kannst du diesen Zeitpunkt im ersten Versuch von Grün eingrenzen, wenn die vorherige Probe noch blau war? Was leistet das Modell, was bleibt offen?\n3. Plane für beide Gruppen eine Änderung am Ablauf und sage begründet voraus, was dann mit dem Zeitunterschied geschehen sollte.\n\nNimm dir Zeit und antworte in deinen eigenen Worten. Wenn du an einer Stelle nicht weiterkommst, sag Bescheid. Dann erkläre ich dir den Hintergrund."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4f741ece-e38e-5c6d-ae59-c0f017753177"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+      "expectedStateVersion": "80"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+      "expectedStateVersion": 80
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu dem Ziel habe ich bisher noch nichts gelöst, ich fange also hier neu an.\n\n**1. Erster Eindruck und Prüfung**\nNach den Entnahmezeiten sieht Grün schneller aus. Der Mittelwert ist (130 + 140 + 130) / 3 ≈ 133 s, bei Rot (160 + 170 + 160) / 3 ≈ 163 s. Das sind etwa 30 s Unterschied.\n\nDie tatsächliche Reaktionszeit ist aber Entnahmezeit plus Wartezeit bis zum Stoppen.\n- Rot wird sofort gestoppt, also ist die Reaktionszeit 160, 170 und 160 s.\n- Grün wartet immer 30 s, also ist die Reaktionszeit 130 + 30 = 160 s, 140 + 30 = 170 s und 130 + 30 = 160 s.\n\nDie Werte sind damit identisch. Der Unterschied kommt nur aus dem Protokollieren der Entnahmezeit statt der Reaktionszeit.\n\nIn den Kontrollen fällt das nicht auf, weil dort keine Amylase ist. Es wird gar keine Stärke abgebaut, also bleibt die Probe blau, egal ob man sofort stoppt oder 30 s wartet. Die Kontrolle zeigt nur, dass Stärke nicht von allein verschwindet. Sie zeigt nicht, ob die Wartezeit die Messung mit Enzym verfälscht.\n\n**2. Eingrenzung im Modell**\nDie vorherige Probe wurde bei 120 s entnommen und nach 30 s gestoppt, ihre Reaktionszeit war also 150 s, und sie war noch blau. Die Probe bei 130 s hat 160 s Reaktionszeit und ist nicht mehr blau. Der Wechsel liegt im Modell also zwischen 150 und 160 s, ein Intervall von 10 s.\n\nDas Modell leistet eine klare Eingrenzung auf 10 s, nämlich den Abstand der Entnahmen, und es sagt, dass der Wechsel zu einem bestimmten Zeitpunkt stattfindet. Offen bleibt der genaue Zeitpunkt innerhalb der 10 s. Ebenso offen bleibt, ob der Wechsel in echt so abrupt ist oder ob die Farbe nur allmählich schwächer wird und ich „kein Blau“ nach Augenmaß entscheide.\n\n**3. Änderung am Ablauf**\nIch würde beide Gruppen gleich machen, am besten beide mit sofortigem Stoppen. Dann muss Grün nicht mehr 30 s warten, und das Protokoll enthält direkt die Reaktionszeit. Zusätzlich würde ich die Wartezeit immer mit ins Protokoll schreiben und Reaktionszeit = Entnahmezeit + Wartezeit berechnen.\n\nMeine Vorhersage: Grün hat dann Entnahmezeiten von etwa 160, 170 und 160 s, also genau wie Rot. Der scheinbare Unterschied von 30 s sollte bis auf Streuung im 10-s-Raster verschwinden. Wenn er bleibt, wäre die Wartezeit nicht die Ursache, und ich müsste nach anderen Fehlerquellen suchen, zum Beispiel unterschiedlich beurteilte Blaufärbung.",
+   "coach": [
+    "Das Ziel „Datenvalidität, Fehlerquellen und Modellgrenzen reflektieren“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Fehlerquelle erkannt:** Du hast die Wartezeit bis zum Stoppen als Fehlerquelle gefunden. Mit „Reaktionszeit = Entnahmezeit + Wartezeit“ hast du deinen ersten Eindruck berichtigt. Beide Gruppen kommen dann auf 160, 170 und 160 s.\n- **Kontrollen:** Du hast richtig erklärt, warum die Kontrollen den Fehler nicht zeigen. Ohne Amylase bleibt die Probe so oder so blau. Die Kontrollen belegen nur, dass Stärke nicht von selbst verschwindet.\n- **Modell:** Du hast den Wechsel auf das Intervall zwischen 150 und 160 s eingegrenzt. Du hast auch benannt, was offen bleibt: der genaue Zeitpunkt im 10-s-Raster und die Frage, ob „kein Blau“ nach Augenmaß ein abrupter Wechsel ist.\n- **Verbesserter Ablauf:** Deine Änderung war sofortiges Stoppen bei beiden Gruppen. Die Vorhersage dazu war begründet, und du hast gleich gesagt, wo du weitersuchen würdest, falls der Unterschied bleibt.\n\nAls Nächstes schlägt das System „Hypothesen durch Befunde stützen oder widerlegen“ vor. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+      "expectedStateVersion": 80
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8375310d-1f7e-542d-9969-55ad4bd37f7c",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4f741ece-e38e-5c6d-ae59-c0f017753177"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 17.6
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hypothesen durch Befunde stützen oder widerlegen\n\nHier geht es darum, Messergebnisse auf eine Hypothese zurückzubeziehen. Du entscheidest dann, ob die Daten sie stützen oder widerlegen.\n\nZwei Beispiele dazu:\n- **Keimung:** Die Hypothese „Diese Samen keimen nur bei Licht“ ist schon widerlegt, sobald Samen im Dunkeln keimen. Ob Licht die Keimung begünstigt, ist eine andere Frage. Ein kleiner Unterschied wie sechs gegen fünf Samen sagt dazu wenig.\n- **Streuung:** Auch bei gleichen Bedingungen unterscheiden sich Messwerte etwas. Ein Unterschied zwischen zwei Reihen zählt erst dann, wenn er deutlich größer ist als diese Streuung.\n\nWenn du an diesem Ziel schon einmal gearbeitet hast, sag mir kurz, was du davon bereits gelöst hast. Hier ist deine Aufgabe:\n\n**Lohnt sich ein noch wärmeres Wasserbad?**\n\nEine Gruppe vermutet, dass ihre Amylase bei jedem weiteren Erwärmen schneller arbeitet. Im Fachraum vergleicht sie frische Ansätze mit gleichen Mengen Stärke und Amylase, gleichem Volumen und gleichem Säuregrad. Alle $10\\,\\mathrm{s}$ entnimmt sie eine Probe und stoppt die Reaktion darin sofort. Sie prüft alle Proben unter gleichen Bedingungen mit Iodlösung. Ohne Amylase bleibt der Nachweis immer blau.\n\n| Wasserbad | Erste Zeit ohne Blau je Ansatz in $\\mathrm{s}$, Beispieldaten |\n| --- | --- |\n| $30\\,\\mathrm{^\\circ C}$ | $150$, $170$, $160$, $150$, $170$ |\n| $35\\,\\mathrm{^\\circ C}$ | $140$, $170$, $150$, $160$, $150$ |\n| $60\\,\\mathrm{^\\circ C}$ | $270$, $290$, $280$, $270$, $290$ |\n\n1. Welche Reihenfolge der Zeiten erwartest du nach der Hypothese? Prüfe zuerst nur die beiden kühleren Reihen. Vergleiche ihre Mittelwerte und die Streuung. Wie sicher ist dein Urteil?\n2. Entscheide dann mit allen Daten, ob die Hypothese standhält. Belege dein Urteil mit einem Vergleich der Messbereiche.\n3. Welche Erklärung für das Ergebnis im heißesten Bad ist möglich, aber durch die Zeiten allein nicht belegt?\n\nWenn du an einer Stelle nicht weiterkommst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4f741ece-e38e-5c6d-ae59-c0f017753177",
+      "expectedStateVersion": 81
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4f741ece-e38e-5c6d-ae59-c0f017753177",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1b566274-a107-5ade-aee7-602e7413f562"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4f741ece-e38e-5c6d-ae59-c0f017753177",
+      "expectedStateVersion": 82
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4f741ece-e38e-5c6d-ae59-c0f017753177",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu diesem Ziel habe ich bisher noch nichts gelöst, ich fange also hier neu an.**\n\n**1. Erwartung und die beiden kühleren Reihen**\nNach der Hypothese „jedes weitere Erwärmen macht schneller“ müssten die Zeiten mit steigender Temperatur kürzer werden: 30 °C > 35 °C > 60 °C.\n\nMittelwerte der kühleren Reihen:\n- 30 °C: (150 + 170 + 160 + 150 + 170) / 5 = 800 / 5 = 160 s, Messbereich 150 bis 170 s.\n- 35 °C: (140 + 170 + 150 + 160 + 150) / 5 = 770 / 5 = 154 s, Messbereich 140 bis 170 s.\n\nBei 35 °C sind die Zeiten im Mittel 6 s kürzer, das passt zur Hypothese. Die Messbereiche überlappen aber stark. Einzelne Ansätze bei 30 °C (150 s) sind schneller als manche bei 35 °C (160 und 170 s). Die Streuung innerhalb einer Reihe beträgt 20 bis 30 s und ist viel größer als die 6 s Unterschied. Mein Urteil ist deshalb unsicher: Die Daten stützen die Hypothese höchstens schwach und widerlegen sie nicht.\n\n**2. Alle Daten**\n60 °C: (270 + 290 + 280 + 270 + 290) / 5 = 1400 / 5 = 280 s, Messbereich 270 bis 290 s.\n\nDer Messbereich bei 60 °C (270 bis 290 s) liegt komplett über denen bei 30 °C (150 bis 170 s) und 35 °C (140 bis 170 s). Es gibt keine Überlappung. Der Unterschied beträgt etwa 120 s und ist damit viel größer als die Streuung. Die Zeit ist bei 60 °C also deutlich länger, nicht kürzer, und die Reaktion ist langsamer. Die Hypothese „bei jedem weiteren Erwärmen schneller“ ist damit widerlegt. Ein deutliches Gegenbeispiel reicht dafür. Es kann höchstens sein, dass die Reaktion im kühleren Bereich bei Erwärmung etwas schneller wird, das ist aber nicht sicher.\n\n**3. Mögliche, aber nicht belegte Erklärung**\nMöglich wäre, dass die Amylase bei 60 °C durch die Hitze geschädigt wird. Ihre räumliche Struktur würde sich verändern (Denaturierung), das aktive Zentrum würde nicht mehr passen, und ein Teil der Enzyme würde ausfallen. Dann dauert der Stärkeabbau länger. Die Zeiten zeigen aber nur, dass es langsamer geht. Sie zeigen nicht, was im Enzym passiert. Dafür bräuchte man zum Beispiel einen Ansatz, in dem das Enzym erst erhitzt, dann abgekühlt und dann getestet wird. Wäre es danach auch bei kühler Temperatur langsam, spräche das für eine bleibende Schädigung.",
+   "coach": [
+    "Das Ziel „Hypothesen durch Befunde stützen oder widerlegen“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Erwartung aus der Hypothese:** Du hast die Reihenfolge der Zeiten abgeleitet, nämlich kürzere Zeiten bei steigender Temperatur.\n- **Die beiden kühleren Reihen:** Die Mittelwerte (160 s und 154 s) hast du richtig berechnet. Du hast gesehen, dass die 6 s Unterschied kleiner sind als die Streuung von 20 bis 30 s und dass sich die Messbereiche überlappen. Dein Urteil „höchstens schwach gestützt, nicht widerlegt“ passt dazu.\n- **Gegenbefund:** Der Messbereich bei 60 °C (270 bis 290 s) liegt ohne Überlappung weit über den anderen. Damit hast du die Hypothese zu Recht widerlegt.\n- **Erklärung vom Befund trennen:** Du hast die Denaturierung als mögliche Erklärung genannt. Du hast aber festgehalten, dass die Zeiten nur zeigen, dass es langsamer geht, und nicht, was im Enzym passiert. Dein Vorschlag mit Erhitzen, Abkühlen und anschließendem Testen ist ein guter Weg, das zu prüfen.\n\nAls Nächstes schlägt das System die Prüfung „Öltropfen im Wasser“ vor. Dabei erklärst du Messreihen zur Fettverdauung, prüfst eine Hypothese zu zusätzlicher Lipase und beurteilst die Grenzen eines Modells und eines Farbtests. Sie ist eine Prüfung, die du allein und in einem Zug bearbeitest. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4f741ece-e38e-5c6d-ae59-c0f017753177",
+      "expectedStateVersion": 82
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4f741ece-e38e-5c6d-ae59-c0f017753177",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Öltropfen im Wasser\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Bis dahin kann ich keine Teile prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Du kannst höchstens 12 Punkte erreichen.\n\n---\n\nEin Mixer verteilt Öl in Wasser. Das Verdauungsenzym Lipase spaltet Fett und setzt dabei Fettsäuren frei. Es greift dort an, wo Öl und Wasser aneinandergrenzen. Bei gleicher Ölmenge haben viele kleine Tropfen zusammen mehr Oberfläche als wenige große.\n\n**A · Frisch gemixt und nach dem Stehen.** Im Modell braucht jedes Lipaseteilchen zum Arbeiten einen Platz auf der Tropfenoberfläche. Je mehr Teilchen gleichzeitig einen Platz finden, desto schneller wird Fett gespalten. Die Tropfen behalten im Modell ihre Größe. Sage vor der Auswertung voraus, wann kleinere Tropfen nach dem Modell den Abbau beschleunigen. Erkläre anhand der Messbereiche für beide Lipasemengen, wie die Daten zu deiner Vorhersage passen. Welche Mischung zeigt im Messzeitraum im Mittel den schnellsten Abbau? Stelle die Messbereiche als Diagramm oder als Tabelle mit Tiefst- und Höchstwerten dar.\n\nDie Beispieldaten aus dem Fachraum zeigen, wie viel Fettsäure in den ersten $25\\,\\mathrm{s}$ frei wird. Die Fettsäuremenge dient als Maß für den Fettabbau. Jeder Wert stammt aus einer frisch angesetzten Mischung. Die Lipaseportionen sind gleich groß. Die Gruppe verwendet dasselbe Öl in gleicher Menge. Gesamtvolumen, Temperatur und Säuregrad hält sie gleich. In den Kontrollen ohne Lipase wird bei beiden Tropfengrößen keine Fettsäure frei.\n\n| Tropfen | eine Portion, in $\\mathrm{mg}$ | zwei Portionen, in $\\mathrm{mg}$ |\n| --- | --- | --- |\n| groß | $41$, $43$, $42$ | $58$, $56$, $57$ |\n| klein | $43$, $42$, $41$ | $77$, $79$, $78$ |\n\nDie Gruppe vermutet, dass die zweite Portion Lipase bei großen und kleinen Tropfen gleich viel zusätzliche Fettsäure freisetzt. Prüfe diese Hypothese anhand der mittleren Zunahmen und der Streuung. Zeige, wie du die mittleren Zunahmen berechnest.\n\nEine fein verteilte Mischung steht vor der Enzymzugabe längere Zeit. Nimm an, dass sich nur die Tropfengröße ändern kann. Die Tropfen sind klein geblieben oder zu großen Tropfen zusammengeflossen. Die Gruppe testet zwei Teile dieser Mischung unter denselben Messbedingungen wie zuvor. Der Teil mit einer Portion setzt $42\\,\\mathrm{mg}$ Fettsäure frei, der Teil mit zwei Portionen $56\\,\\mathrm{mg}$. Was ist beim Stehen vermutlich passiert? Vergleiche beide Ergebnisse mit deinen Messbereichen. Zeige dabei, wie weit dich das Modell mit fester Tropfengröße bringt und wo es an seine Grenze stößt. Wie könntest du deinen Schluss unabhängig von der Fettspaltung prüfen?\n\n**B · Zwei neue Rezepte.** Beide Mischungen enthalten gleich viel Lipase und dasselbe Öl. Ein Farbstoff schlägt in beiden Rezepten beim selben Säuregrad um. Bei Rezept M schlägt die Farbe nach $33\\,\\mathrm{s}$ um, bei N nach $55\\,\\mathrm{s}$. Diese Zeiten wiederholen sich. In den Kontrollen fehlt nur die Lipase. Dort bleibt die Farbe gleich. Gibt man diesen Kontrollen Fettsäuren zu, schlägt die Farbe bei M nach Zugabe von $132\\,\\mathrm{mg}$ um, bei N nach $330\\,\\mathrm{mg}$. Die Lipase selbst beeinflusst den Farbstoff nicht. Gleiche Mengen zugesetzter und freigesetzter Fettsäuren wirken sich im selben Rezept gleich auf den Farbumschlag aus. Bis zum jeweiligen Umschlag entstehen die Fettsäuren in jedem Ansatz gleichmäßig.\n\n„Bei M erreichen wir den gleichen Säuregrad früher. Also arbeitet die Lipase dort schneller.“ Prüfe beide Sätze aus diesem erfundenen Protokoll. Berechne die je Sekunde freigesetzte Menge für jedes Rezept. Erkläre damit, was beim Vergleich der Zeiten schiefgeht.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Für das Diagramm oder die Tabelle mit den Messbereichen reicht auch eine Tabelle im Text."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+      "expectedStateVersion": 83
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b566274-a107-5ade-aee7-602e7413f562"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Vorhersage nach dem Modell:** Kleinere Tropfen beschleunigen den Abbau nur, wenn die Plätze auf der Oberfläche knapp sind. Das ist der Fall, wenn mehr Lipaseteilchen da sind, als auf den großen Tropfen Platz finden. Bei einer Portion sollten die Plätze auch bei großen Tropfen reichen, also sollte die Tropfengröße keinen Unterschied machen. Bei zwei Portionen sollten die kleinen Tropfen deutlich mehr Fettsäure liefern.\n\n**Messbereiche und Mittelwerte (25 s):**\n\n| Mischung | Tiefstwert | Höchstwert | Mittelwert |\n| --- | --- | --- | --- |\n| groß, eine Portion | 41 mg | 43 mg | (41+43+42)/3 = 42 mg |\n| klein, eine Portion | 41 mg | 43 mg | (43+42+41)/3 = 42 mg |\n| groß, zwei Portionen | 56 mg | 58 mg | (58+56+57)/3 = 57 mg |\n| klein, zwei Portionen | 77 mg | 79 mg | (77+79+78)/3 = 78 mg |\n\nDie Daten passen zur Vorhersage. Bei einer Portion sind die Bereiche gleich (41 bis 43 mg), die Tropfengröße spielt keine Rolle. Bei zwei Portionen liegen die Bereiche weit auseinander (56 bis 58 mg gegen 77 bis 79 mg) und überlappen nicht. Den schnellsten Abbau zeigt die Mischung mit kleinen Tropfen und zwei Portionen, im Mittel 78 mg in 25 s.\n\n**Hypothese „zweite Portion bringt bei großen und kleinen Tropfen gleich viel zusätzlich“:**\n- Große Tropfen: 57 − 42 = 15 mg zusätzlich. Der Bereich ist 56 − 43 = 13 mg bis 58 − 41 = 17 mg.\n- Kleine Tropfen: 78 − 42 = 36 mg zusätzlich. Der Bereich ist 77 − 43 = 34 mg bis 79 − 41 = 38 mg.\n\nDie Streuung beträgt nur etwa ±1 mg, die Zunahmen unterscheiden sich um 21 mg. Die Bereiche (13 bis 17 gegen 34 bis 38 mg) überlappen nicht. Die Hypothese ist widerlegt. Bei großen Tropfen nutzt die zweite Portion nur wenig, weil die Plätze fehlen.\n\n**Mischung nach dem Stehen:** Mit einer Portion gab es 42 mg und mit zwei Portionen 56 mg. 56 mg liegt im Bereich der großen Tropfen (56 bis 58 mg) und weit unter dem der kleinen (77 bis 79 mg). Vermutlich sind die Tropfen beim Stehen zu großen zusammengeflossen. Das Ergebnis mit einer Portion sagt dazu nichts, denn 42 mg passt zu beiden Tropfengrößen.\n\nDas Modell mit fester Tropfengröße hilft mir, die zwei Ergebnisse als „klein“ oder „groß“ einzuordnen, weil ich damit die Referenzbereiche habe. Es erklärt aber nicht, warum oder wie die Tropfen zusammengeflossen sind, denn im Modell ändern sie ihre Größe nie. Außerdem passt der Wert nur am unteren Rand des Bereichs. Die Annahme, dass sich nur die Tropfengröße ändert, habe ich vorausgesetzt und nicht geprüft.\n\nUnabhängig von der Fettspaltung könnte man die Tropfen direkt ansehen, etwa unter dem Mikroskop mit Maßstab oder auf einem Foto mit Lineal. Auch die Trübung hilft: Eine fein verteilte Mischung wirkt milchig, grobe Tropfen setzen sich schneller ab und die Mischung wird klarer.\n\n**Teil B**\n\n**Rate je Sekunde:**\n- Rezept M: 132 mg / 33 s = 4,0 mg/s\n- Rezept N: 330 mg / 55 s = 6,0 mg/s\n\n**Prüfung der Sätze:**\n- Satz 1 „Bei M erreichen wir den gleichen Säuregrad früher“ stimmt als Zeitangabe, 33 s gegen 55 s.\n- Satz 2 „Also arbeitet die Lipase dort schneller“ stimmt nicht. N setzt mit 6,0 mg/s das 1,5-Fache von M frei (4,0 mg/s).\n\n**Was beim Zeitvergleich schiefgeht:** Der Farbumschlag bei „gleichem Säuregrad“ braucht in den Rezepten unterschiedlich viel Fettsäure, bei M 132 mg und bei N nur wegen der anderen Zusammensetzung 330 mg. N puffert vermutlich stärker, sodass mehr Fettsäure nötig ist, bis sich der Säuregrad ändert. Die Zeit bis zum Umschlag hängt also von der Rate und von der nötigen Menge ab. Zeiten sind nur vergleichbar, wenn dieselbe Menge Fettsäure freigesetzt wird. Man muss die Zeiten daher mit den Mengen verrechnen. Dann zeigt sich, dass die Lipase in N schneller arbeitet, obwohl der Umschlag dort später kommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Öltropfen im Wasser“ mit **12 von 12 Punkten** bestanden (Bestehensgrenze: 10 Punkte). In meiner Einschätzung ist das Ziel gemeistert und gespeichert.\n\n**Bewertung nach Kriterien:**\n\n| Kriterium | Punkte | Begründung |\n| --- | --- | --- |\n| A1 · Messbefunde und Vorhersage | 3 von 3 | Du hast die Vorhersage zum Platzangebot richtig abgeleitet. Alle vier Messbereiche stehen in deiner Tabelle. Bei einer Portion sind die Bereiche gleich. Bei zwei Portionen überlappen sie nicht. Kleine Tropfen mit zwei Portionen bauen am schnellsten ab. |\n| A2 · Hypothese zurückweisen | 3 von 3 | Du hast den Rechenweg gezeigt. Die Zunahmen von 15 mg und 36 mg haben nicht überlappende Bereiche (13 bis 17 mg gegen 34 bis 38 mg), und die Streuung ist viel kleiner. |\n| A3 · Reichweite des Modells | 3 von 3 | Du hast die 42 mg als nicht aussagekräftig erkannt, weil sie zu beiden Tropfengrößen passen. Die 56 mg sprechen für zusammengeflossene Tropfen. Du hast die Grenze des Modells benannt: Es hält die Tropfengröße fest und kann das Zusammenfließen nicht erklären. Mikroskop mit Maßstab und Trübung sind unabhängige Prüfungen. |\n| B · Ansatzprüfung | 3 von 3 | Die Raten stimmen: 4,0 mg/s bei M und 6,0 mg/s bei N. Du hast Satz 1 bestätigt und Satz 2 widerlegt. Du hast erkannt, dass die Rezepte bis zum Umschlag verschieden viel Fettsäure brauchen, deshalb ist der Zeitvergleich allein irreführend. |\n\n**Kleine Anmerkung:** Dass N „vermutlich stärker puffert“, ist eine plausible Erklärung. Die Aufgabe belegt sie aber nicht. Sie gibt nur die unterschiedlichen Fettsäuremengen bis zum Umschlag vor. Für die Wertung spielte das keine Rolle, weil der Kern, die unterschiedlichen Mengen, klar bei dir stand.\n\nZur Musterlösung: Dein Weg stimmt in allen Punkten mit ihr überein. Auch das Mikroskop kommt dort als unabhängige Prüfung vor.\n\nAls Nächstes schlägt das System die Prüfung „Enzymaktivität bei Substrat- und pH-Änderung“ vor. Dabei wertest du zwei kontrollierte Enzymversuche aus und deutest Substratsättigung und ein pH-Optimum. Möchtest du damit weitermachen, oder gibt es zu dieser Prüfung noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+      "expectedStateVersion": 84,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1b566274-a107-5ade-aee7-602e7413f562"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 21.4
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Zu deiner Anmerkung habe ich eine kurze Frage: Hätte ich die Pufferung besser gar nicht erwähnen sollen, oder wäre es richtig gewesen, sie als bloße Vermutung zu kennzeichnen?\n\nDanach würde ich gern weitermachen, am liebsten mit der Prüfung „Enzymaktivität bei Substrat- und pH-Änderung“.",
+   "coach": [
+    "**Zu deiner Frage:** Die zweite Variante war richtig. Die Pufferung zu erwähnen war eine gute Idee, aber sie hätte als Vermutung gekennzeichnet sein sollen, etwa so: „Eine mögliche Erklärung wäre, dass N stärker puffert. Das geben die Daten nicht her, ließe sich aber prüfen, zum Beispiel mit einer Titration beider Rezepte.“ So trennst du, was die Daten belegen (unterschiedliche Fettsäuremengen bis zum Umschlag), von dem, was du als Ursache vermutest. Genau diese Trennung wird in solchen Aufgaben belohnt. Bei dir war sie fast da, nur das Wort „vermutlich“ hat die Vermutung nicht deutlich genug von deinem Befund abgesetzt.\n\n---\n\nDein aktives Lernziel: Enzymaktivität bei Substrat- und pH-Änderung\n\nDas ist wieder eine Prüfung. Du bearbeitest alles allein und gibst einmal vollständig ab. Bis dahin kann ich keine Teile prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Du kannst höchstens 24 Punkte erreichen.\n\n---\n\n**Kontext:**\nEin Kurs misst die Anfangsaktivität einer Amylase, die Stärke abbaut. In jeder Versuchsreihe bleiben Enzymmenge, Messdauer und Temperatur gleich; nur die jeweils angegebene Einflussgröße wird verändert.\n\n**Material 1 (Substratreihe bei pH 7):**\n\n| Stärkekonzentration (relative Einheiten) | 1 | 2 | 4 | 8 | 16 |\n|---|---:|---:|---:|---:|---:|\n| Anfangsaktivität (relative Einheiten) | 2 | 4 | 7 | 10 | 11 |\n\n**Material 2 (pH-Reihe bei Stärkekonzentration 16):**\n\n| pH-Wert | 3 | 5 | 7 | 9 | 11 |\n|---|---:|---:|---:|---:|---:|\n| Anfangsaktivität (relative Einheiten) | 1 | 6 | 11 | 5 | 1 |\n\n**Aufgaben:**\n1. Beschreiben Sie den Verlauf in Material 1. Erklären Sie, warum der Zuwachs bei hoher Substratkonzentration kleiner wird, obwohl mehr Stärke vorhanden ist. Verwenden Sie ein einfaches Modell mit einer festen Enzymmenge und begrenzten aktiven Zentren. (10 BE)\n2. Bestimmen Sie aus Material 2 das gemessene pH-Optimum. Deuten Sie die geringere Aktivität bei pH 3 und 11 und grenzen Sie das gemessene Optimum von einem exakt bestimmten Optimum ab. (8 BE)\n3. Nennen Sie für beide Reihen die jeweils veränderte Größe und zwei Bedingungen, die für den Vergleich konstant bleiben müssen. Erklären Sie, weshalb man aus den beiden Tabellen allein keine gemeinsame Wirkung von pH und Substratmenge bei beliebigen Kombinationen berechnen kann. (6 BE)\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "21bca0dc-27b0-5fe7-8c33-0e1859174f90",
+      "expectedStateVersion": 85
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21bca0dc-27b0-5fe7-8c33-0e1859174f90",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b566274-a107-5ade-aee7-602e7413f562"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "21bca0dc-27b0-5fe7-8c33-0e1859174f90",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2.9
+   }
+  }
+ ]
+}

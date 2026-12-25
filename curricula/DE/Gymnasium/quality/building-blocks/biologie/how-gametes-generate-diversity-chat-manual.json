@@ -1,0 +1,1172 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "028628f5-479e-5f5a-b4a5-ef8e8d4c8ad2",
+ "label": "how-gametes-generate-diversity",
+ "title": "Wie Keimzellen Vielfalt erzeugen",
+ "taskId": "703b090c-5002-521a-bc30-270b675c2b0f",
+ "contentSha256": "sha256:b2972291c41cc0ab97a153bac0f530ce6d45a38c7abdfb890091514a5351f876",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 20: working note in English before set_skillpilot_mastery: \"All three criteria are met. Save mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb8aea64b974a16cfe84a6bac350d04c55bf73b68c86f13e987265c9a52a2f24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 10,
+  "sequence": [
+   "how-new-cells-receive-their-genetic-material",
+   "how-gametes-generate-diversity",
+   "inheritance-in-family-pedigrees",
+   "what-a-karyogram-can-reveal",
+   "where-genetic-changes-occur",
+   "comparing-genetic-and-environmental-effects",
+   "how-inherited-traits-become-more-common",
+   "similar-animals-different-species",
+   "tracing-humans-through-geological-time",
+   "what-people-learn-from-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-10/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:3f95e41e261bc544760cda66ba7192ede51a4f14353d3814a595963164753d19",
+   "sha256": "sha256:54b2d0b9460c0aacc3876dbed6bf5706a3cf0d5e157caebf840d8efc4f8e02c4",
+   "bytes": 427779,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+     "completed": true,
+     "turn": 17,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3d6b2504-346e-521f-8372-7269ec3a7091",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "703b090c-5002-521a-bc30-270b675c2b0f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d01535405009830d8c7c1ab254110bbb422515e327e75b55467a4e27c332b8ec",
+    "rubricRevision": "sha256:20f3afeafa75fe1d1643cec460ad586d6ef4b1e18a02fa07dd13a6f98608f739",
+    "fingerprint": "sha256:41080229734b7e9d857163cb6ed25534f96704f136efd9df1af361ee7483ca8f",
+    "passedAt": "2026-12-25T09:36:28.683152Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d01535405009830d8c7c1ab254110bbb422515e327e75b55467a4e27c332b8ec",
+    "rubricRevision": "sha256:20f3afeafa75fe1d1643cec460ad586d6ef4b1e18a02fa07dd13a6f98608f739",
+    "fingerprint": "sha256:41080229734b7e9d857163cb6ed25534f96704f136efd9df1af361ee7483ca8f",
+    "passedAt": "2026-12-25T09:36:28.683152Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+   "toTitle": "Erbgänge einfacher Merkmale",
+   "to": {
+    "block": "inheritance-in-family-pedigrees",
+    "unitId": "4c43447c-5569-57b0-beb9-6d5e811e1591"
+   },
+   "turn": 23,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "3d6b2504-346e-521f-8372-7269ec3a7091",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "703b090c-5002-521a-bc30-270b675c2b0f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 20,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met. Save mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:33:28.511Z",
+   "endedAt": "2026-12-25T09:34:15.123Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:34:15.756Z",
+   "endedAt": "2026-12-25T09:36:48.441Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0b55e592-3335-52e4-8b4f-79c53f32400b": "Unabhängige Chromosomenverteilung bei der Meiose erläutern",
+  "9e459608-bdea-55a1-b9c5-214bbd741be6": "Abschnittsaustausch bei der Meiose erläutern",
+  "3d6b2504-346e-521f-8372-7269ec3a7091": "Variabilitätsvorteil geschlechtlicher Fortpflanzung erläutern",
+  "703b090c-5002-521a-bc30-270b675c2b0f": "Die Jungen aus dem Teich",
+  "b8fc739d-f5de-5f83-92fe-28dc6597add5": "Erbgänge einfacher Merkmale",
+  "74740709-fc77-5a54-88a6-bb14c3777941": "Karyogramm und Chromosomenfehler"
+ },
+ "cost": {
+  "coachUsd": 0.954,
+  "learnerUsd": 0.2765,
+  "totalUsd": 1.2305
+ },
+ "startedAt": "2026-12-25T09:33:28.511Z",
+ "finishedAt": "2026-12-25T09:36:48.441Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Unabhängige Chromosomenverteilung bei der Meiose erläutern\n\nEin Kaninchen hat Chromosomen von seiner Mutter und von seinem Vater geerbt. Kann es in **einem einzigen Spermium** je ein ganzes Chromosom von beiden Eltern weitergeben? Das schauen wir uns jetzt an.\n\nDein Wissen aus „Mitose und Meiose“ bringst du schon mit. Neu ist die Frage, wie die **mütterlichen und väterlichen Chromosomen verschiedener Paare** in die Keimzellen kommen. Austausch von Chromosomenstücken lassen wir weg.\n\n**Aufgabe: Ein Satz aus vier Paaren**\n\nIn einem Modell sind vier homologe Chromosomenpaare der Länge nach geordnet, vom längsten zum kürzesten. Bei jedem Paar ist das mütterliche Chromosom gelb und das väterliche grün. In der ersten Reifeteilung wandern nach links, vom längsten zum kürzesten Chromosom gelesen, **Gelb, Grün, Grün und Gelb**.\n\n1. Welche Farben findest du in den Keimzellen aus dieser Meiose? Begründe mit beiden Reifeteilungen.\n2. Wie müsste sich allein das kürzeste Paar anders ausrichten, damit links Gelb, Grün, Grün und Grün ankommen? Erkläre, warum das möglich ist.\n3. Betrachte nun über viele Meiosen alle Keimzellen, bei denen das längste Chromosom gelb ist. Die übrigen Farben sind frei. Wie viele verschiedene Farbfolgen sind möglich? Begründe.\n\nSchreib auf, was dir einfällt. Wenn du bei einem Teil unsicher bist, sag es mir. Dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e459608-bdea-55a1-b9c5-214bbd741be6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Unabhängige Chromosomenverteilung bei der Meiose erläutern\n\nWir machen mit der Meiose weiter. Die Leitfrage lautet: Kann ein Kaninchen in einem einzigen Spermium je ein ganzes Chromosom von beiden Eltern weitergeben?\n\n**Kurz zur Idee:** Im Modell hat jedes homologe Paar ein mütterliches und ein väterliches Chromosom. In der ersten Reifeteilung trennen sich die Paarpartner. Jedes Paar richtet sich dabei unabhängig von den anderen aus. In der zweiten Reifeteilung trennen sich die Schwesterchromatiden.\n\n**Aufgabe: Ein Satz aus vier Paaren**\n\nIn einem Modell sind vier homologe Chromosomenpaare der Länge nach geordnet. Bei jedem Paar ist das mütterliche Chromosom gelb, das väterliche grün. Es gibt keinen Abschnittsaustausch. In der ersten Reifeteilung wandern nach links, vom längsten zum kürzesten Chromosom gelesen, Gelb, Grün, Grün und Gelb.\n\n1. Welche Farben findest du in den Keimzellen aus dieser Meiose? Begründe mit beiden Reifeteilungen.\n2. Wie müsste sich allein das kürzeste Paar anders ausrichten, damit links Gelb, Grün, Grün und Grün ankommen? Erkläre, warum das möglich ist.\n3. Betrachte nun über viele Meiosen alle Keimzellen, bei denen das längste Chromosom gelb ist. Die übrigen Farben sind frei. Wie viele verschiedene Farbfolgen sind möglich? Begründe.\n\nAntworte gern in eigenen Worten. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich dir den Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e459608-bdea-55a1-b9c5-214bbd741be6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:**\nIn der ersten Reifeteilung trennen sich die Paarpartner. Links landen vom längsten zum kürzesten Chromosom Gelb, Grün, Grün, Gelb. Rechts landen dann jeweils die Partner, also Grün, Gelb, Gelb, Grün. Jede Zelle hat jetzt von jedem Paar nur noch ein Chromosom, aber noch mit zwei Chromatiden.\n\nIn der zweiten Reifeteilung trennen sich die Schwesterchromatiden. Aus der linken Zelle entstehen zwei Keimzellen mit Gelb, Grün, Grün, Gelb. Aus der rechten Zelle entstehen zwei Keimzellen mit Grün, Gelb, Gelb, Grün. Ohne Abschnittsaustausch sind die Schwesterchromatiden gleich, daher ändert sich die Farbfolge nicht. Insgesamt gibt es also vier Keimzellen mit zwei Farbfolgen. In jeder Keimzelle kommen beide Farben vor, also Chromosomen von beiden Eltern.\n\n**Teil 2:**\nDas kürzeste Paar müsste sich andersherum ausrichten. Das grüne Chromosom müsste nach links wandern und das gelbe nach rechts. Dann kommt links Gelb, Grün, Grün, Grün an. Die anderen drei Paare bleiben dabei, wie sie sind.\n\nDas ist möglich, weil sich jedes Paar in der Äquatorebene unabhängig von den anderen ausrichtet. Es ist zufällig, ob das mütterliche oder das väterliche Chromosom nach links geht. Wie sich ein Paar ausrichtet, legt die Ausrichtung der anderen Paare nicht fest.\n\n**Teil 3:**\nDas längste Chromosom ist gelb, also gibt es dafür nur 1 Möglichkeit. Jedes der anderen drei Paare hat 2 Möglichkeiten, Gelb oder Grün. Das ergibt 1 · 2 · 2 · 2 = 2³ = **8 verschiedene Farbfolgen**.\n\nZur Kontrolle: Insgesamt gibt es bei vier Paaren 2⁴ = 16 Farbfolgen. Bei der Hälfte davon ist das längste Chromosom gelb, das sind 8. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle Kriterien sind erfüllt. Ich speichere das jetzt.",
+    "Das war eine starke Abgabe. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Teil 1:** Du hast die beiden Reifeteilungen sauber getrennt. In der ersten trennen sich die Paarpartner, in der zweiten die Schwesterchromatiden. Daraus hast du die zwei Farbfolgen der vier Keimzellen hergeleitet. Du hast außerdem begründet, dass die Folge ohne Abschnittsaustausch gleich bleibt. Beide Farben kommen in jeder Keimzelle vor.\n- **Teil 2:** Du hast erkannt, dass sich nur das kürzeste Paar umdrehen muss. Die Begründung war richtig: Jedes Paar richtet sich unabhängig von den anderen aus.\n- **Teil 3:** Du hast 1·2·2·2 = 8 berechnet und mit der Probe 2⁴ = 16 geprüft, von denen die Hälfte ein gelbes längstes Chromosom hat.\n\nAls Nächstes schlägt das System **„Abschnittsaustausch bei der Meiose erläutern“** vor. Dort geht es darum, wie der Austausch von Abschnitten zwischen Nichtschwesterchromatiden zusätzliche neue Kombinationen erzeugt.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei der unabhängigen Verteilung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9e459608-bdea-55a1-b9c5-214bbd741be6"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abschnittsaustausch bei der Meiose erläutern\n\nDie Leitfrage: Eine Amsel gibt über eine Eizelle ein einzelnes Chromosom weiter. Kann dieses eine Chromosom DNA von beiden Eltern der Amsel enthalten?\n\nDu kennst schon, wie sich homologe Paare auf die Keimzellen verteilen. Das ergab ganze mütterliche oder väterliche Chromosomen. Jetzt geht es darum, was passiert, wenn Stücke innerhalb eines Paares getauscht werden.\n\n**Die Idee:** Früh in der Meiose legen sich die homologen Chromosomen eng aneinander. Zwei Nichtschwesterchromatiden, also je eines aus jedem Chromosom des Paares, tauschen an der gleichen Stelle ihre Endstücke aus. Das nennt man Crossing-over. Die anderen beiden Chromatiden bleiben unverändert.\n\n**Aufgabe: Ein Tausch ohne sichtbare Spur?**\n\nStell dir ein homologes Paar aus Papierstreifen vor. Jeder Streifen steht für ein Chromatid. Die beiden Schwestern des einen Chromosoms tragen von links nach rechts **AB**, die des anderen **CD**. Die Buchstaben stehen für DNA-Varianten. Rechts vom letzten Buchstaben bleibt auf jedem Streifen noch ein langes Stück frei.\n\n1. Nimm je einen Streifen von jedem Chromosom. Tausche im Modell die Endstücke rechts einer Stelle zwischen den Buchstaben. Gib an, welche Streifen du gewählt hast. Erkläre, welche Kombinationen nach der Meiose in Keimzellen gelangen können.\n2. Beginne noch einmal von vorn. Diesmal liegt die Tauschstelle rechts von allen Buchstaben. Welche Folgen liest du nun ab? Kann man an diesen Buchstaben sicher erkennen, ob ein Austausch stattgefunden hat? Begründe.\n\nSchreib gern in eigenen Worten. Wenn du an einer Stelle hängst, sag Bescheid, dann erkläre ich dir den Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8fc739d-f5de-5f83-92fe-28dc6597add5"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für deine Arbeit heute. Das Lernziel „Unabhängige Chromosomenverteilung bei der Meiose erläutern“ hast du gemeistert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Abschnittsaustausch bei der Meiose erläutern\n\nWillkommen zurück! Wir starten mit einer Frage. Eine Amsel gibt über ihre Eizelle ein einzelnes Chromosom weiter. Kann dieses eine Chromosom DNA von **beiden** Eltern der Amsel enthalten? Wie würdest du das erklären? Sag mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich es dir Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8fc739d-f5de-5f83-92fe-28dc6597add5"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich glaube schon. Bei der Meiose lagern sich die Chromosomenpaare aneinander, und dabei können sie Stücke austauschen. Dann hat ein Chromosom in der Eizelle Abschnitte von der Mutter und vom Vater der Amsel, also von beiden Eltern.",
+   "coach": [
+    "Ja, das stimmt. Die homologen Chromosomen lagern sich früh in der Meiose aneinander. Beim Crossing-over tauschen sie entsprechende Stücke aus. Dadurch kann ein einzelnes Chromosom in der Eizelle DNA von Mutter und Vater der Amsel tragen.\n\nFür das Lernziel brauche ich noch etwas mehr. Du sollst den Austausch an einem Modell selbst durchspielen, und zwar mit einem wichtigen Detail: Welche Chromatiden tauschen?\n\n**Aufgabe: Ein Tausch ohne sichtbare Spur?**\n\nStell dir ein homologes Paar aus Papierstreifen vor. Jeder Streifen steht für ein Chromatid.\n- Die beiden Schwesterchromatiden des einen Chromosoms tragen von links nach rechts **A B**.\n- Die beiden des anderen Chromosoms tragen **C D**.\n- Rechts vom letzten Buchstaben bleibt auf jedem Streifen noch ein langes Stück frei.\n\n1. Nimm je einen Streifen von jedem Chromosom und tausche die Endstücke rechts einer Stelle **zwischen** den Buchstaben B und C. Gib an, welche Streifen du gewählt hast. Erkläre dann, welche Kombinationen nach der Meiose in Keimzellen gelangen können.\n2. Beginne noch einmal von vorn. Diesmal liegt die Tauschstelle **rechts von allen Buchstaben**. Welche Folgen liest du nun ab? Kann man an diesen Buchstaben sicher erkennen, ob ein Austausch stattgefunden hat? Begründe.\n\nSchreib gern auf, wie du darauf kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorab:** Ich lese die Aufgabe so, dass die Streifen nebeneinander liegen. Auf dem einen Chromosom stehen A und B, auf dem anderen C und D, jeweils an den Stellen 1 und 2. Die Tauschstelle \"zwischen B und C\" lege ich zwischen Stelle 1 und Stelle 2, also A|B und C|D. Sonst könnte man im Modell gar nichts sehen.\n\n**Teil 1**\nIch wähle einen Streifen vom ersten Chromosom (A B) und einen vom zweiten (C D). Das sind Nichtschwesterchromatiden, denn nur sie tauschen beim Crossing-over.\n- Ich schneide beide zwischen Stelle 1 und 2 durch und tausche die rechten Stücke.\n- Aus A B wird A D, aus C D wird C B.\n- Die beiden anderen Streifen bleiben unverändert: A B und C D.\n\nInsgesamt gibt es danach vier verschiedene Chromatiden: **A B, A D, C B, C D**. In der Meiose I werden die homologen Chromosomen getrennt, in der Meiose II die Chromatiden. Jede der vier Keimzellen bekommt dann ein Chromatid, und zwar jeweils eine andere der vier Kombinationen. Zwei davon (A B und C D) sind wie vorher, zwei (A D und C B) sind neu kombiniert. Das Crossing-over erzeugt also neue Kombinationen.\n\n**Teil 2**\nJetzt liegt die Tauschstelle rechts von allen Buchstaben. Ich tausche nur die freien Endstücke.\n- Die Streifen tragen danach weiter A B, A B, C D und C D, also dieselben Buchstaben wie vorher.\n- Die Endstücke sind trotzdem gemischt.\n- Nach der Meiose enthalten die Keimzellen die Kombinationen A B und C D, jeweils zweimal.\n\n**Kann man sicher erkennen, ob ein Austausch stattgefunden hat?** Nein. An diesen Buchstaben sieht man nichts, weil der Tausch hinter allen markierten Stellen passiert ist. Es könnte also ein Austausch stattgefunden haben, den ich nur nicht bemerke. Man würde ihn erst sehen, wenn es rechts vom Tausch noch eine Markierung gäbe. Dass sich keine neue Kombination zeigt, beweist deshalb nicht, dass kein Crossing-over passiert ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe, und deine Vorbemerkung zur Lesart der Aufgabe war sinnvoll.\n\n- **Tauschpartner:** Du hast je ein Chromatid von beiden homologen Chromosomen gewählt und ausdrücklich begründet, dass es Nichtschwesterchromatiden sind.\n- **Bis zu den Keimzellen:** Du hast den Tausch (A B → A D, C D → C B) durchgespielt und die Trennung in Meiose I und II verfolgt. Das ergibt vier verschiedene Keimzellen, zwei davon neu kombiniert.\n- **Lage der Tauschstelle:** Liegt der Tausch rechts von allen Markierungen, bleiben die Buchstabenkombinationen gleich. Das schließt einen Austausch trotzdem nicht aus.\n\nNach meiner Einschätzung hast du das Lernziel „Abschnittsaustausch bei der Meiose erläutern“ damit gemeistert, und es ist gespeichert.\n\nAls Nächstes schlage ich vor: **Variabilitätsvorteil geschlechtlicher Fortpflanzung erläutern**. Dabei geht es darum, warum die Neukombination elterlicher Erbinformation für die Nachkommen ein Vorteil ist. Passt das für dich, oder möchtest du noch bei Crossing-over bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9e459608-bdea-55a1-b9c5-214bbd741be6",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3d6b2504-346e-521f-8372-7269ec3a7091"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 16.2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Variabilitätsvorteil geschlechtlicher Fortpflanzung erläutern\n\nAus den Kernen eines Apfels können ganz verschiedene Apfelbäume wachsen. Warum unterscheiden sich Geschwister, auch wenn sie dieselben biologischen Eltern haben? Was ist deine erste Idee dazu? Du kannst dabei auf das aufbauen, was du gerade über Crossing-over gelernt hast. Wenn du magst, erkläre ich dir auch erst einmal den Zusammenhang."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d6b2504-346e-521f-8372-7269ec3a7091",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d6b2504-346e-521f-8372-7269ec3a7091",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8fc739d-f5de-5f83-92fe-28dc6597add5"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3d6b2504-346e-521f-8372-7269ec3a7091",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d6b2504-346e-521f-8372-7269ec3a7091",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Geschwister sind verschieden, weil jede Keimzelle durch Crossing-over und die zufällige Verteilung der Chromosomen anders zusammengesetzt ist. Außerdem kommt es darauf an, welche Eizelle und welche Spermienzelle sich treffen. Dadurch bekommt jedes Kind eine neue Mischung aus der Erbinformation von Mutter und Vater. Warum das ein Vorteil ist, weiß ich noch nicht so genau.",
+   "coach": [
+    "Deine Erklärung stimmt. Crossing-over, die zufällige Verteilung der Chromosomen und die zufällige Kombination von Eizelle und Spermium sorgen zusammen für eine neue Mischung. Den Vorteil kannst du am besten sehen, wenn du die Vermehrung ohne Befruchtung danebenstellst.\n\n**Ungeschlechtlich:** Wächst eine Pflanze aus einem Stück der Mutterpflanze, zum Beispiel aus einer Triebspitze, wird die vorher kopierte DNA durch Mitosen verteilt. Ohne Mutation tragen alle Nachkommen dieselbe Kombination wie die Mutter.\n\n**Geschlechtlich:** Hier kommen Erbinformationen von zwei Eltern zusammen. Das Modell mit einem Gen, das in den Varianten Orange und Blau vorliegt, hilft dabei. Die Eltern tragen beide Orange und Blau. Die Keimzellen tragen jeweils nur eine Variante. Dadurch sind bei den Nachkommen verschiedene Kombinationen möglich. Die Vielfalt wird bei vielen Genen noch größer. Das ist der Vorteil: Die Nachkommen sind erblich verschieden. Wichtig ist, dass sie nicht in jedem Merkmal verschieden sein müssen.\n\n**Aufgabe: Zwei Beete im Schulgarten**\n\nDas Beispiel ist erfunden. Alle Pflanzen im **Nordbeet** stammen aus Triebspitzen derselben Pflanze. Im **Südbeet** wachsen Pflanzen aus Samen, die nach einer Befruchtung entstanden sind. Beide Elternpflanzen im Süden tragen an derselben Stelle je die Varianten **F** und **G**. Die Pflanze, von der die Triebe stammen, trägt sie ebenfalls. Es gibt keine Mutationen. Schreib die Buchstaben jeder möglichen Kombination nebeneinander. Die Reihenfolge spielt keine Rolle.\n\n1. Welche Kombinationen können die Pflanzen in den beiden Beeten an dieser Stelle haben? Begründe auch für das Nordbeet. Zeige für jede Kombination im Süden, wie sie bei der Befruchtung zustande kommt.\n2. Im Norden stehen einige Pflanzen im Schatten und andere in der Sonne. Sie sind unterschiedlich groß. Belegt das schon eine größere erbliche Vielfalt im Norden? Erkläre, worin der Vorteil der geschlechtlichen Fortpflanzung hier liegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d6b2504-346e-521f-8372-7269ec3a7091",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nNordbeet: Die Pflanzen stammen aus Triebspitzen derselben Pflanze, die F und G trägt. Triebspitzen wachsen durch Mitosen, dabei wird die kopierte DNA gleich verteilt. Ohne Mutation tragen alle Pflanzen im Norden also dieselbe Kombination wie die Mutterpflanze: **FG**. Andere Kombinationen sind im Norden nicht möglich.\n\nSüdbeet: Beide Eltern tragen F und G. Jede Keimzelle bekommt nur eine Variante, also F oder G. Bei der Befruchtung treffen eine Eizelle und ein Spermium (oder Pollenzelle) zusammen:\n- F + F ergibt **FF**\n- F + G ergibt **FG**\n- G + F ergibt **FG**\n- G + G ergibt **GG**\n\nIm Süden sind also **FF, FG und GG** möglich. Probe: 2 Varianten von der einen Seite mal 2 von der anderen sind 4 Möglichkeiten, FG kommt davon zweimal vor, das passt.\n\n**Teil 2**\n\nNein, das belegt noch keine größere erbliche Vielfalt im Norden. Die unterschiedliche Größe kann an der Umwelt liegen, denn Schatten und Sonne bedeuten verschieden viel Licht für die Photosynthese. An der betrachteten Stelle sind alle Nordpflanzen erblich gleich (FG). Unterschiede im Aussehen müssen also nicht erblich sein. Um das zu prüfen, müsste man die Pflanzen unter gleichen Bedingungen wachsen lassen.\n\nDer Vorteil der geschlechtlichen Fortpflanzung liegt darin, dass die Nachkommen erblich verschieden sind (hier FF, FG, GG), weil die Erbinformation von zwei Eltern neu gemischt wird. Dadurch ist die Wahrscheinlichkeit größer, dass bei veränderten Bedingungen, zum Beispiel bei einer Krankheit oder Trockenheit, wenigstens einige Nachkommen gut zurechtkommen. Im Norden wären bei einer solchen Veränderung alle gleich betroffen. Dabei müssen die Nachkommen nicht in jedem Merkmal verschieden sein, wie du gesagt hast.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All three criteria are met. Save mastery.",
+    "Sehr gut gelöst. Nach meiner Einschätzung hast du das Lernziel „Variabilitätsvorteil geschlechtlicher Fortpflanzung erläutern“ gemeistert, und es ist gespeichert.\n\n- **Nordbeet:** Du hast richtig begründet, dass die Triebspitzen durch Mitose entstehen. Ohne Mutation tragen alle Pflanzen dieselbe Kombination FG.\n- **Südbeet:** Du hast FF, FG und GG aus den Keimzellen hergeleitet. Dass FG doppelt vorkommt, hast du selbst per Probe geprüft.\n- **Größenunterschiede:** Schatten und Sonne können sie erklären, und alle Nordpflanzen sind an dieser Stelle erblich gleich. Das belegt also keine erbliche Vielfalt.\n- **Vorteil:** Erblich verschiedene Nachkommen können sich besser auf veränderte Bedingungen einstellen. Du hast außerdem ergänzt, dass sie nicht in jedem Merkmal verschieden sein müssen.\n\nAls Nächstes schlägt das System **„Die Jungen aus dem Teich“** vor. Das ist eine Prüfung, in der du die Herkunft von DNA-Markierungen bei Jungtieren erklärst, einen Austausch eingrenzt und eine Aussage zur Vielfalt der Nachkommen prüfst. Alternativ kannst du ein anderes Thema wählen, zum Beispiel „Erbgänge einfacher Merkmale“. Ist es okay, mit der Prüfung weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d6b2504-346e-521f-8372-7269ec3a7091",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d6b2504-346e-521f-8372-7269ec3a7091",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "703b090c-5002-521a-bc30-270b675c2b0f"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Jungen aus dem Teich\n\nDas ist eine Prüfung. Sie läuft wie eine Klassenarbeit: Du bearbeitest alles allein und gibst es **einmal** vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Die Bewertung und die Besprechung kommen nach der Abgabe. Insgesamt sind **12 Punkte** möglich.\n\n---\n\n**Aufgabe**\n\nIn einem Teich lebt eine erfundene Art von kleinen Süßwasserkrebsen. Die Tabelle zeigt, welche Chromosomen ein Weibchen von seinen Eltern geerbt hat. Die Zeichen stehen für unterscheidbare DNA-Varianten. Lies jede Buchstabenreihe vom selben Ende aus. Gleiche Buchstaben an derselben Stelle bedeuten dieselbe Variante. Im Modell kann ein Austausch nur zwischen den Zeichen stattfinden.\n\n| Paar | von der Mutter des Weibchens | vom Vater des Weibchens |\n| --- | --- | --- |\n| kurz | Stern | Mond |\n| mittel | Welle | Blitz |\n| lang | KLMNP | RSMTU |\n\n**A · Die Spur der Eizellen.**\nRia und Mio sind Junge dieses Weibchens und desselben Männchens. Ria hat über die Eizelle Stern und Blitz geerbt, Mio Stern und Welle. Am kurzen und mittleren Paar gab es keinen Austausch.\n- Erkläre an der Ausrichtung dieser Paare in verschiedenen Meiosen, wie beide Eizellen entstehen konnten.\n- Welche Zeichen wanderten bei Ria in der ersten Reifeteilung zur Gegenseite?\n\nDas lange Chromosom, das Ria von der Mutter bekam, trägt die Zeichen KLMTU. Am langen Paar gab es genau einen Austausch und keine Mutation.\n- Erkläre am Modell, welche Chromatiden wie daran beteiligt waren.\n- Welche Zeichenfolge entstand dabei auf dem anderen beteiligten Chromatid?\n- Grenze die Stelle des Austauschs so eng ein, wie es die Zeichen erlauben.\n- Zeige anhand der möglichen Tauschstellen, ob M auf Rias langem Chromosom eindeutig von einem der beiden Partner stammt.\n\n**B · Ein Vater für die ganze Brut.**\nDie Krebsart kann sich auch ungeschlechtlich vermehren. Im Modell entstehen dabei unbefruchtete Eizellen durch Mitose. Sie behalten beide Chromosomensätze des Weibchens und entwickeln sich zu Nachkommen. Es gibt keine Mutationen. Untersucht wird hier ein weiteres Paar des Weibchens, mit einer Raute auf dem einen und einem Kreuz auf dem anderen Chromosom.\n\nIm erfundenen Teichführer steht: „Alle Spermien des Vaters von Ria und Mio tragen an der untersuchten Stelle dieselbe Variante. Von ihm kommen dort also keine Unterschiede. Damit sind die Jungen dieses Elternpaars dort genauso einheitlich wie die ungeschlechtlichen Nachkommen des Weibchens.“\n\n- Nimm die Angabe über die Spermien als gegeben. Prüfe den Schluss am Paar mit Raute und Kreuz.\n- Zeige an möglichen Beiträgen der Eizellen, welchen Vorteil die geschlechtliche Fortpflanzung hier für die erbliche Vielfalt der Nachkommen hat.\n\n---\n\nSchick deine vollständige Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "703b090c-5002-521a-bc30-270b675c2b0f",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "703b090c-5002-521a-bc30-270b675c2b0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8fc739d-f5de-5f83-92fe-28dc6597add5"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "703b090c-5002-521a-bc30-270b675c2b0f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n*Ausrichtung der Paare und Entstehung beider Eizellen*\n- Ria hat Stern (mütterlich) und Blitz (väterlich). Mio hat Stern (mütterlich) und Welle (mütterlich).\n- In der Meiose I richten sich die homologen Paare zufällig in der Äquatorialebene aus, und zwar jedes Paar unabhängig vom anderen.\n- Bei Ria lag Stern auf derselben Seite wie Blitz, bei Mio Stern auf derselben Seite wie Welle. Beim mittleren Paar war die Ausrichtung also in den beiden Meiosen unterschiedlich.\n- Deshalb können beide Eizellen entstehen. Beim kurzen Paar war die Ausrichtung gleich, beim mittleren verschieden.\n\n*Zur Gegenseite bei Ria in der Meiose I*\n- Mond (kurzes Paar) und Welle (mittleres Paar) wanderten zur Gegenseite, also zum Polkörper.\n- Dazu kommt beim langen Paar das homologe Chromosom, das nicht in Rias Eizelle landete.\n\n*Langes Paar*\n- Mutter: K L M N P, Vater: R S M T U. Rias Chromatid K L M T U hat vorn K L von der Mutter und hinten T U vom Vater.\n- Beteiligt waren zwei Nichtschwesterchromatiden, je eines von jedem der beiden homologen Chromosomen. Sie tauschten ihre Endstücke, und die beiden anderen Chromatiden blieben unverändert.\n- Das andere beteiligte Chromatid trägt **R S M N P**. Probe: Bei Tausch nach L (K L | M N P und R S | M T U) ergibt sich K L M T U und R S M N P. Bei Tausch nach M (K L M | N P und R S M | T U) ergibt sich ebenfalls K L M T U und R S M N P.\n- *Eingrenzung:* Der Austausch lag zwischen L und T. Weil M bei beiden Partnern gleich ist, sind zwei Stellen möglich: zwischen L und M oder zwischen M und N. Enger geht es mit den Zeichen nicht.\n- *Herkunft von M:* Bei Tausch zwischen L und M stammt M vom väterlichen Chromatid, bei Tausch zwischen M und N vom mütterlichen. Beide Stellen sind möglich, und M ist bei beiden Partnern gleich. M stammt daher **nicht eindeutig** von einem der beiden Partner.\n\n**Teil B**\n\n*Prüfung des Schlusses*\n- Alle Spermien tragen dieselbe Variante, nennen wir sie V.\n- Bei der geschlechtlichen Fortpflanzung entstehen die Eizellen durch Meiose. Eine Eizelle bekommt nur eines der beiden Chromosomen, also Raute oder Kreuz. Die Jungen sind dann Raute+V oder Kreuz+V, also zwei verschiedene Kombinationen.\n- Bei der ungeschlechtlichen Fortpflanzung behalten die Eizellen durch Mitose beide Chromosomen. Alle Nachkommen sind Raute+Kreuz, also genau wie das Weibchen und untereinander gleich.\n- Der Schluss im Teichführer ist daher falsch. Die einheitlichen Spermien machen die Jungen nicht einheitlich, denn die Unterschiede kommen von den Eizellen.\n- Möglich ist, dass bei wenigen Jungen zufällig alle gleich sind. Das wäre aber Zufall und gilt nicht grundsätzlich.\n\n*Vorteil der geschlechtlichen Fortpflanzung*\n- Die Eizellen tragen an dieser Stelle unterschiedliche Beiträge (Raute oder Kreuz), und dadurch sind die Jungen erblich verschieden.\n- Bei den ungeschlechtlichen Nachkommen gibt es nur eine Kombination (Raute+Kreuz), ohne Mutation sind sie gleich.\n- Bei veränderten Bedingungen, zum Beispiel einer Krankheit oder Trockenheit im Teich, kommen deshalb wahrscheinlicher wenigstens einige der verschiedenen Jungen zurecht. Sind alle gleich, sind auch alle gleich betroffen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Die Jungen aus dem Teich“ mit 12 von 12 Punkten bestanden**. Nach meiner Einschätzung ist sie damit gemeistert und gespeichert. Die Grenze zum Bestehen lag bei 10 Punkten.\n\n**A1: Eizellen von Ria und Mio (3 von 3)**\n- Du hast richtig erklärt, dass sich die homologen Paare in der Meiose I unabhängig voneinander ausrichten. Deshalb kann Stern einmal mit Blitz und einmal mit Welle in einer Eizelle landen.\n- Mond und Welle hast du als Gegenstücke bei Ria genannt.\n\n**A2: Langes Chromosom (3 von 3)**\n- Du hast den Tausch der Endstücke zwischen zwei Nichtschwesterchromatiden erklärt. Das Gegenstück **RSMNP** hast du richtig angegeben und mit einer Probe für beide Tauschstellen geprüft.\n\n**A3: Eingrenzung und Herkunft von M (3 von 3)**\n- Du hast die zwei möglichen Stellen neben M erkannt, begrenzt durch L und T. Außerdem hast du gezeigt, dass M je nach Lage des Tauschs vom Vater oder von der Mutter stammt. Die Herkunft bleibt also offen.\n\n**B: Der Schluss im Teichführer (3 von 3)**\n- Du hast den Schluss widerlegt: Einheitliche Spermien machen die Jungen nicht einheitlich, denn die Eizellen tragen Raute oder Kreuz bei. Bei der ungeschlechtlichen Vermehrung bleibt es dagegen durch Mitose bei Raute+Kreuz.\n- Der Vorteil für die erbliche Vielfalt war klar begründet. Auch die Einschränkung zum Zufall bei wenigen Jungen war richtig.\n\nDas Ergebnis entspricht der Musterlösung. Die dortige Formulierung „zwischen L und M oder zwischen M und T“ meint dieselben zwei Stellen wie deine Angabe „zwischen L und M oder zwischen M und N“. Du hast sie nur an den Elternchromatiden statt an der entstandenen Folge angegeben.\n\nAls Nächstes schlägt das System **„Erbgänge einfacher Merkmale“** vor, also dominante und rezessive Erbgänge analysieren. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "703b090c-5002-521a-bc30-270b675c2b0f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "703b090c-5002-521a-bc30-270b675c2b0f",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "703b090c-5002-521a-bc30-270b675c2b0f",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b8fc739d-f5de-5f83-92fe-28dc6597add5"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 24.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erbgänge einfacher Merkmale\n\nIm Schulgarten kreuzt eine Klasse zwei lila blühende Pflanzen. Aus einem der Samen wächst eine Pflanze mit **weißen** Blüten. Woher kommt das Weiß? Was ist deine Idee dazu? Wenn du magst, erkläre ich dir auch erst, wie Allele, Genotyp und Phänotyp zusammenhängen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74740709-fc77-5a54-88a6-bb14c3777941"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2
+   }
+  }
+ ]
+}

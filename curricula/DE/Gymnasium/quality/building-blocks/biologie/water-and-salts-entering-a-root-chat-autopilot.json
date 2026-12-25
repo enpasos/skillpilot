@@ -1,0 +1,763 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "11f5f8b2-3b2a-5d63-aaf6-15931bc6c680",
+ "label": "water-and-salts-entering-a-root",
+ "title": "Wasser und Salze auf dem Weg in die Wurzel",
+ "taskId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+ "contentSha256": "sha256:495420cc1f8373e11ae4d523cdfe56c505af851df74a6c20ca6d91cdc9ff0b13",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 11,
+  "sequence": [
+   "what-a-single-cell-can-do",
+   "traces-of-bacteria-inside-cells",
+   "models-of-the-cell-membrane",
+   "water-and-salts-entering-a-root",
+   "onion-cells-in-salt-water",
+   "road-salt-in-soil-after-winter",
+   "how-an-enzyme-splits-lactose",
+   "enzymes-in-heat-and-acid",
+   "when-an-enzyme-slows-down",
+   "planning-a-starch-digestion-experiment",
+   "checking-starch-digestion-data"
+  ],
+  "leftOpen": [
+   "Enzymaktivität bei Substrat- und pH-Änderung"
+  ],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/autopilot/walk-autopilot-transcript-101.json",
+   "finalSha256": "sha256:3f7432dfe0d730564c55bbe9f9e11b31d413e6cbd97d8890fbae1241b1f1858d",
+   "sha256": "sha256:8c2546bec2906b557742e52b7c1034554fb5403389160992f0891ce174896b91",
+   "bytes": 405460,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 29,
+   "firstGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+   "chosenBy": "backend",
+   "startedInTurn": 28
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+     "completed": true,
+     "turn": 31,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+     "completed": true,
+     "turn": 35,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 32,
+   "conversation": 7,
+   "stoppedAtGoalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 33,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:102537daf67140f62399e4276b2fc5e102b735ef185a41206114abd90b437be2",
+    "rubricRevision": "sha256:c094535e1b1d408143897363f66d93ed3429e7e5a11eaa8b93f4387aa1976bc8",
+    "fingerprint": "sha256:3fe47a42e9717fbb0d5a0e9b03855ceb1d3700ee4c655814f8c670826bf1fa86",
+    "passedAt": "2026-12-25T08:58:58.576673Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 36,
+   "taskCoverage": 0.99,
+   "handedInTurn": 37,
+   "evaluatedInTurn": 37,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 37,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 37,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:102537daf67140f62399e4276b2fc5e102b735ef185a41206114abd90b437be2",
+    "rubricRevision": "sha256:c094535e1b1d408143897363f66d93ed3429e7e5a11eaa8b93f4387aa1976bc8",
+    "fingerprint": "sha256:3fe47a42e9717fbb0d5a0e9b03855ceb1d3700ee4c655814f8c670826bf1fa86",
+    "passedAt": "2026-12-25T08:58:58.576673Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "toTitle": "Transportprozesse experimentell untersuchen",
+   "to": {
+    "block": "onion-cells-in-salt-water",
+    "unitId": "019fa54f-ed78-5452-bb88-e302df5f61ad"
+   },
+   "turn": 37,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 28,
+   "goalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:56:59.206Z",
+   "endedAt": "2026-12-25T08:57:36.205Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:57:36.881Z",
+   "endedAt": "2026-12-25T08:59:04.262Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e76315b1-2fed-525c-8efa-ca09da46f632": "Diffusion und Osmose erklären",
+  "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13": "Proteinvermittelten Membrantransport erklären",
+  "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238": "Was geschieht in der mittleren Kammer?",
+  "861fbc18-06a1-56e3-8619-fd47534d7a5d": "Transportprozesse experimentell untersuchen",
+  "b40c311a-9440-5f34-91ab-ab7ee978cb09": "Ein Stopfen für das Protein P",
+  "19bcea3a-af7a-5feb-b083-d11bd51303a0": "Labor- und Freilandtechniken sicher anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.6162,
+  "learnerUsd": 0.1714,
+  "totalUsd": 0.7876
+ },
+ "startedAt": "2026-12-25T08:56:59.206Z",
+ "finishedAt": "2026-12-25T08:59:04.262Z",
+ "transcript": [
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Stopfen für das Protein P**\n\n**A · Wege durch die Membran**\n\n*Aufbau der Membran (gilt für beide Modelle), Querschnitt von außen nach innen:*\n\n```\nAUSSEN (Wasser)\n O O O O O O O O   hydrophile Lipidköpfe, zum Wasser außen\n | | | | | | | |   hydrophobe Schwänze (Mitte)\n | | |[ P ]| | |   P reicht durch die ganze Doppelschicht\n | | | | | | | |\n O O O O O O O O   hydrophile Lipidköpfe, zum Wasser innen\nINNEN (Wasser im Bläschen)\n```\n\nDie Köpfe der Lipide zeigen zum Wasser, außen und innen. Die Schwänze liegen in der Mitte und sind wasserabweisend. Geladene Ionen kommen durch diese Mitte nicht hindurch. Das zeigt die Kontrolle ohne P, bei der alle drei Ionen unter der Nachweisgrenze bleiben. P muss also durch die Membran reichen, weil Ionen nur mit P von außen nach innen kommen.\n\n*Modell 1 (gemeinsamer Kanal):* In P gibt es einen Kanal, der von außen nach innen führt. Durch ihn können X und Y.\n\n*Modell 2 (getrennte Kanäle):* In P gibt es einen Kanal nur für X und einen zweiten nur für Y.\n\n*Wege nach den Daten:*\n- X und Y haben mit P einen Weg durch P, ohne P keinen.\n- Z hat keinen nachgewiesenen Weg. Weil sehr seltene Übertritte unerkannt bleiben, kann ich nur sagen, dass kein Weg nachgewiesen ist. Ausgeschlossen ist er nicht.\n- Durch die Lipide allein führt für keine der drei Sorten ein Weg.\n\n*Verhältnis:* X : Y = 84 : 42 = 2 : 1. Dieses Verhältnis schließt kein Modell aus.\n- Modell 1: X passt besser durch den gemeinsamen Kanal oder wird leichter aufgenommen, daher doppelt so viele Übertritte.\n- Modell 2: Es gibt doppelt so viele X-Kanäle wie Y-Kanäle, oder der X-Kanal lässt mehr durch.\n\nDie Größe der Ionen ist im Modell gleich, sie erklärt den Unterschied also nicht.\n\n*Stopfen:* Der Stopfen verschließt den Kanal, durch den X passt. Danach ist X unter der Nachweisgrenze, Y zeigt 43 Übertritte. Das passt zu **Modell 2**.\n- Modell 1 sagt voraus: Wenn der gemeinsame Kanal verschlossen ist, kann auch Y nicht mehr hindurch. Y müsste dann unter der Nachweisgrenze liegen. Das ist nicht der Fall.\n- Der Wert 43 liegt dicht bei 42. Die kleine Abweichung ist vermutlich Zufall beim Zählen. Y wird also nicht merklich behindert, sein Weg ist unabhängig vom X-Kanal.\n\n*Rolle der Messung ohne Stopfen:* Sie ist die Kontrolle. Sie zeigt, dass der Stopfen wirkt und nichts anderes. P wurde durch den Stopfen nicht dauerhaft verändert, denn ohne Stopfen kommen wieder die Tabellenwerte (84 und 42) heraus. Sie zeigt auch, dass die Ausgangswerte reproduzierbar sind. So lässt sich der Wegfall von X auf den Stopfen zurückführen und nicht auf einen anderen Unterschied zwischen den Bläschen.\n\n**B · Wo sitzt die Marke?**\n\n*Satz 1: „Bei der Hälfte liegt die Marke außen.“* Das ist durch die Messung gestützt. Der Test erfasst nur Marken mit Kontakt zum Wasser außen, und das sind bei intakten Bläschen 50 %. Nach dem Öffnen werden 100 % erfasst. Die anderen 50 % der Marken sind also vorhanden und liegen innen. Sie waren nur nicht erreichbar.\n\n*Satz 2: „Also reicht nur diese Hälfte der Proteine durch die ganze Membran.“* Das folgt nicht. Die Marke sitzt bei allen Q am selben Ende. Dass sie bei der Hälfte außen liegt, sagt nur, wie diese Q ausgerichtet sind. Die anderen Q können genauso durchgehend sein, nur andersherum. Die Messung sagt nichts darüber, ob ein Protein durch die ganze Membran reicht.\n\n*Anordnung, die beide Messungen erklärt:* Alle Q reichen durch die ganze Membran.\n\n```\nAUSSEN\n Q(Marke außen)    Q(Marke innen)\n durchgehend       durchgehend\nINNEN\n```\n\nBei der Hälfte der Q zeigt das markierte Ende nach außen, bei der anderen Hälfte nach innen. Bei intakten Bläschen erfasst der Test nur die Marken außen, also 50 %. Nach dem Öffnen erreicht er auch die Marken innen, also 100 %. Beide Messungen passen, obwohl alle Q durchgehend sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**A1 · Modelle und Wege (3 von 3):** Du hast die Lipide mit den Köpfen zum Wasser außen und innen dargestellt. P reicht durch die ganze Doppelschicht. Für X und Y gibt es einen Weg durch P, für Z ist kein Weg nachgewiesen. Dass die Lipidmitte allein die Ionen nicht durchlässt, hast du mit der Kontrolle ohne P begründet. Du hast auch angemerkt, dass sehr seltene Übertritte unerkannt bleiben. Die Größe hast du als Erklärung zu Recht ausgeschlossen, weil die Ionen gleich groß sind.\n\n**A2 · Zählwerte (3 von 3):** Das Verhältnis von X zu Y ist 84 : 42, also 2 : 1. Du hast richtig erkannt, dass es kein Modell ausschließt. Für jedes Modell hast du einen schlüssigen Grund genannt, zum Beispiel einen besser passenden gemeinsamen Kanal oder doppelt so viele X-Kanäle.\n\n**A3 · Stopfen (3 von 3):** Du hast auf getrennte Kanäle geschlossen. Bei einem gemeinsamen Kanal müsste der Stopfen auch Y blockieren, aber Y bleibt bei 43. Die Messung ohne Stopfen ist deine Kontrolle. Sie zeigt, dass P nicht verändert wurde und dass der Wegfall von X am Stopfen liegt.\n\n**B · Marke (3 von 3):** Satz 1 hast du bestätigt, weil der Test von außen nur die Hälfte der Marken erreicht. Satz 2 hast du widerlegt. Als Gegenbeispiel hast du alle Q durchgehend angeordnet, bei der Hälfte mit der Marke nach außen und bei der anderen Hälfte nach innen. Das erklärt 50 % bei intakten Bläschen und 100 % nach dem Öffnen. Diese Lösung entspricht der Musterlösung.\n\nAls Nächstes schlägt das System „Diffusion und Osmose erklären“ vor. Es geht darum, in welche Richtung sich Teilchen und Wasser an einer Membran bewegen, wenn sich die Konzentrationen ändern.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 24.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Diffusion und Osmose erklären\n\nDu hast schon mal Gurkenscheiben gesalzen: Kurz danach steht Flüssigkeit in der Schüssel. Dabei ist das Salz noch gar nicht in die Zellen gelangt. Wie kann dann Wasser aus den Zellen kommen?\n\nWir klären das in zwei Schritten.\n\n**Diffusion:** Gelöste Teilchen bewegen sich zufällig. Bei gleich großen Portionen wechseln mehr Teilchen aus dem Bereich mit höherer Konzentration in den mit niedrigerer als umgekehrt. Übrig bleibt ein Nettostrom. Beispiel: Ein Duftstoff, der durch die Membran passt, hat links 18 und rechts 6 Teilchen pro Portion. Der Nettostrom geht dann nach rechts. Erhöht man rechts auf 24, kehrt er sich um. Bei gleicher Konzentration wechseln weiterhin Teilchen die Seite, aber in beide Richtungen gleich viele.\n\n**Osmose:** Lässt die Membran nur Wasser durch, zählt die Summe der Konzentrationen aller gelösten Teilchen, die auf ihrer Seite bleiben. Bei gleichem Druck und gleicher Temperatur fließt Wasser netto zur Seite mit mehr gelösten Teilchen pro Portion.\n\n**Gleich dein erster Schritt:** Was vermutest du? Warum entsteht die Pfütze unter den gesalzenen Gurkenscheiben? Erkläre es in eigenen Worten, auch wenn du dir unsicher bist. Dann geht es weiter mit einer Aufgabe zu zwei Zuckern in einem Beutel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das Salz außen eine höhere Konzentration an gelösten Teilchen hat als die Flüssigkeit in den Zellen. Weil die Zellmembran das Salz nicht so leicht durchlässt, fließt das Wasser aus den Zellen nach außen zum Salz, und so entsteht die Pfütze. Stimmt das so ungefähr?",
+   "coach": [
+    "Ja, das stimmt im Kern, und du hast die Logik richtig erkannt. Das Salz löst sich in der Feuchtigkeit auf der Gurke. Dadurch hat die Flüssigkeit außen mehr gelöste Teilchen pro Portion als der Zellinhalt. Die Membran hält das Salz zurück, lässt Wasser aber durch die Wasserkanäle durch. Netto fließt das Wasser deshalb zur Seite mit mehr gelösten Teilchen, also nach außen. Das ist die Pfütze. Man muss nicht warten, bis das Salz hineingelangt.\n\nJetzt kommt die Aufgabe, bei der du es selbst anwendest.\n\n**Zwei Zucker im Beutel**\n\nIm Modell liegt ein weicher Beutel in einer verdünnten Zuckerlösung. Im Beutel ist ebenfalls eine verdünnte Lösung. Die Tabelle zeigt, wie viele Teilchen in einer gleich großen Portion stecken (Beispieldaten). Beide Zucker sind ungeladen. Glucose ist Traubenzucker, Lactose ist Milchzucker. Druck und Temperatur sind anfangs auf beiden Seiten gleich.\n\n| Lösung | Glucose | Milchzucker |\n| --- | --- | --- |\n| innen | 12 | 28 |\n| außen im ersten Ansatz | 30 | 10 |\n| außen im zweiten Ansatz | 8 | 22 |\n\n1. Erkläre für beide Ansätze die anfängliche Nettorichtung der Glucosediffusion, wenn nur Glucose durch die Beutelwand kommt.\n2. Nun lässt die Wand bei denselben Startwerten nur Wasser durch. Erkläre für beide Ansätze, wie sich das Volumen des Beutels anfangs verändert.\n3. Im zweiten Ansatz erhöhst du außen die Zahl der Milchzuckerteilchen pro Portion. Die Glucosekonzentration bleibt gleich. Um wie viele Teilchen pro Portion kannst du die Milchzuckerkonzentration erhöhen, damit sich die Richtung der Wasserbewegung umkehrt? Begründe.\n\nSchreib gern deinen Gedankengang mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Glucose, nur Glucose kommt durch die Wand**\nInnen sind es 12 Glucoseteilchen pro Portion.\n- Erster Ansatz: außen sind es 30. Das ist mehr als innen, also geht der Nettostrom von außen nach innen.\n- Zweiter Ansatz: außen sind es 8. Das ist weniger als innen, also geht der Nettostrom von innen nach außen.\n\n**Aufgabe 2: Nur Wasser kommt durch die Wand**\nHier zählt die Summe aller gelösten Teilchen pro Portion.\n- Innen: 12 + 28 = 40.\n- Erster Ansatz außen: 30 + 10 = 40. Das ist gleich viel, also gibt es keinen Nettostrom von Wasser. Das Volumen bleibt anfangs gleich. Wasser wechselt zwar die Seite, aber in beide Richtungen gleich viel.\n- Zweiter Ansatz außen: 8 + 22 = 30. Innen sind mehr gelöste Teilchen (40 gegenüber 30), also fließt Wasser netto nach innen. Der Beutel nimmt an Volumen zu.\n\n**Aufgabe 3: Milchzucker außen im zweiten Ansatz erhöhen**\nAußen sind es anfangs 30 Teilchen, innen 40. Die Wasserbewegung kehrt sich um, wenn außen mehr gelöste Teilchen sind als innen, also mehr als 40.\nDie Glucose bleibt bei 8. Dann gilt: 8 + x > 40, also x > 32. Milchzucker außen muss von 22 auf mehr als 32 steigen, also um mehr als 10 Teilchen.\nBei genau +10 (Milchzucker 32) sind beide Summen 40. Dann gibt es keinen Nettostrom und die Richtung ist noch nicht umgekehrt. Ab +11 fließt das Wasser netto nach außen und der Beutel verliert Volumen.\n\nKurzer Check: 8 + 32 = 40 und 8 + 33 = 41, das passt.",
+   "coach": [
+    "Das passt vollständig, und es ist sauber begründet.\n\n- **Aufgabe 1:** Du hast beide Glucoserichtungen aus dem Vergleich der Konzentrationen abgeleitet. Im ersten Ansatz (30 gegenüber 12) geht der Strom nach innen, im zweiten (8 gegenüber 12) nach außen.\n- **Aufgabe 2:** Du hast bei der wasserdurchlässigen Wand die Summen beider Zucker verglichen. Das ergibt 40 zu 40 und damit keinen Nettostrom. Im zweiten Ansatz sind es 40 zu 30, also strömt Wasser netto in den Beutel und das Volumen nimmt zu.\n- **Aufgabe 3:** Du hast die Bedingung 8 + x > 40 aufgestellt und daraus eine Erhöhung um mehr als 10 abgeleitet. Besonders gut ist, dass du den Grenzfall +10 selbst als „noch keine Umkehr“ erkannt hast.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nAls Nächstes steht „Proteinvermittelten Membrantransport erklären“ an. Dabei geht es um die Frage, wann Transport durch Kanäle und Carrier passiv ist und wann aktiv. Passt es dir, damit weiterzumachen, oder möchtest du zu Diffusion und Osmose noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt bei „Diffusion und Osmose erklären“ ist gespeichert. Wenn du weitermachst, starte einfach eine neue Lernsitzung auf skillpilot.com."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Proteinvermittelten Membrantransport erklären\n\nEine überdüngte Pflanze kann trotz feuchter Erde welken. Ihre Wurzelzellen nehmen dabei trotzdem weiter Nitrat auf. Nitrat ist ein negativ geladenes Ion. Wie kann das gehen, wenn innen schon mehr Nitrat gelöst ist als außen?\n\nBevor ich etwas erkläre, interessiert mich deine Idee. Was vermutest du: Woher könnte die Zelle die Energie nehmen, um Nitrat gegen sein Konzentrationsgefälle hineinzubekommen? Wenn du unsicher bist, sag es einfach. Dann erkläre ich es dir Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "861fbc18-06a1-56e3-8619-fd47534d7a5d"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vielleicht aus ATP? Ich glaube, die Zelle könnte irgendein Transportprotein benutzen, das ATP verbraucht, um das Nitrat gegen das Gefälle nach innen zu pumpen. Genau weiß ich es aber nicht.",
+   "coach": [
+    "Dein Ansatz mit ATP stimmt zum Teil. Bei Nitrat läuft es nur anders, als du vermutest.\n\n**Was stimmt:** Aktiver Transport braucht eine Energiequelle, und ATP ist ein wichtiger Energieträger der Zelle.\n\n**Was fehlt:** Das Nitrat wird nicht direkt mit ATP hineingepumpt. Es läuft in zwei Schritten ab:\n\n1. **Die Pumpe** spaltet ATP und befördert Protonen (H⁺) nach außen. Außen sind dadurch mehr Protonen als innen. Weil positive Ladung nach außen wandert, wird das Zellinnere im Modell negativ gegenüber außen. So entsteht ein Vorrat an Energie: Protonen \"wollen\" zurück nach innen, wegen des Konzentrationsgefälles und wegen der Spannung.\n2. **Der Nitratcarrier** koppelt den Rückstrom der Protonen an die Aufnahme von Nitrat. Der Carrier spaltet selbst kein ATP. Die Energie des Protonenrückstroms treibt Nitrat gegen sein Gefälle nach innen. Das ist **aktiver Transport**, weil eine Energiequelle ihn antreibt. Die Pumpe nutzt das ATP direkt, der Carrier nutzt die Energie indirekt.\n\n**Zum Vergleich: passiver Transport.** Ein Kanal oder ein Carrier kann Teilchen auch ohne zusätzliche Energie nur mit dem Gefälle transportieren. Ein Protein allein macht den Transport also noch nicht aktiv. Entscheidend sind Gefälle und Energieeinsatz.\n\nJetzt bist du dran. Die Aufgabe hat zwei Teile:\n\nEine künstliche Membran enthält einen **Kanal** und einen **Carrier**.\n- Der Kanal lässt nur positive Ionen J durch.\n- Der Carrier befördert J und den ungeladenen Stoff T immer **paarweise**.\n- Ein Gerät hält die elektrische Spannung bei null. Während der Messung liefert keine Pumpe Energie. Beide Proteine spalten kein ATP.\n\n| Teilchen | außen | innen |\n| --- | --- | --- |\n| J | 90 | 9 |\n| T | 4 | 16 |\n\n**a)** Ordne den Transport von J durch den Kanal und die Aufnahme von T durch den Carrier jeweils als passiv oder aktiv ein. Begründe, und sag, woher die Energie für die Aufnahme von T kommt.\n\n**b)** Vor der Messung hat eine Pumpe mit ATP die Ionen J nach außen befördert. Sie bleibt nun aus. Was geschieht mit der Aufnahme von T, wenn der Kanal das Gefälle von J vollständig abgebaut hat und innen weiterhin mehr T pro Portion vorliegt als außen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Kanal, J:** passiv. J geht von außen (90) nach innen (9), also mit dem Konzentrationsgefälle. Die Spannung ist null, es gibt also auch kein elektrisches Gegengefälle. Der Kanal spaltet kein ATP und braucht keine Energie.\n- **Carrier, T:** aktiv. T geht von außen (4) nach innen (16), also gegen sein Gefälle. Das ist nur möglich, weil T an J gekoppelt ist.\n- **Energiequelle:** das Gefälle von J. Der Gefälle-Vergleich: J außen/innen = 90/9 = 10, T innen/außen = 16/4 = 4. Das J-Gefälle ist also stärker als das T-Gefälle, und die Aufnahme von T ist möglich. Es ist indirekt aktiver Transport. Das ATP wurde schon vorher von der Pumpe verbraucht, um das J-Gefälle aufzubauen. Der Carrier selbst spaltet kein ATP.\n\n**b)** Wenn der Kanal das J-Gefälle vollständig abgebaut hat (J außen = J innen) und keine Pumpe es erneuert, fehlt die Energiequelle. Die Aufnahme von T stoppt. Weil innen mehr T ist als außen, würde der Carrier T sogar zusammen mit J wieder nach außen befördern. Das wäre dann passiver Transport mit dem T-Gefälle, und er läuft, bis sich T-Gefälle und J-Gefälle ausgleichen. Netto wird T also nicht mehr aufgenommen, sondern wandert nach außen. Der Carrier kann T nur gegen sein Gefälle aufnehmen, solange ein größeres J-Gefälle ihn antreibt.\n\nIch hoffe, das stimmt so. Den Teil mit dem Rücktransport bin ich mir nicht ganz sicher.",
+   "coach": [
+    "Das stimmt, und Teil b) hast du richtig gelöst, auch den Rücktransport, bei dem du unsicher warst. Ich habe das Lernziel „Proteinvermittelten Membrantransport erklären“ als gemeistert gespeichert.\n\n**Das hat gepasst:**\n- **a) Kanal, J:** Du hast ihn als passiv eingeordnet. Der Grund ist das Gefälle von 90 nach 9 bei Spannung null.\n- **a) Carrier, T:** Du hast die Aufnahme als aktiv eingeordnet, weil T gegen sein Gefälle wandert. Du hast die Energie auf das J-Gefälle zurückgeführt, das die Pumpe vorher mit ATP aufgebaut hat. Dass der Carrier selbst kein ATP spaltet, hast du ebenfalls genannt.\n- **b) Ende der Anreicherung:** Wenn J ausgeglichen ist und keine Pumpe nachliefert, fehlt der Antrieb. Dann wird T nicht mehr angereichert.\n- **b) Rücktransport:** Dein Schluss ist richtig. J-Gefälle null und innen mehr T bedeuten, dass der Carrier T mit J netto nach außen bringt. Das ist dann passiver Transport mit dem T-Gefälle.\n\nEine Kleinigkeit zum Schluss: Der Rücktransport hört auf, wenn sich die Verhältnisse von J und T zwischen innen und außen angleichen. Ein einzelnes Gefälle reicht dafür nicht als Maßstab.\n\nDas nächste Thema ist die Prüfung „Was geschieht in der mittleren Kammer?“. Dort geht es um Stoffströme zwischen drei Kammern und um passiven und aktiven Transport. Sie ist eine schriftliche Prüfung mit mehreren Teilen, die du allein bearbeitest und einmal abgibst. Passt es dir weiterzumachen, oder möchtest du vorher noch Fragen zum Membrantransport klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c2ce7b1-30ba-5e9c-99de-1ffac126ec13",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was geschieht in der mittleren Kammer?\n\nDas ist eine Prüfung wie eine schriftliche Arbeit. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe prüfe oder kommentiere ich keinen Teil und gebe keine Hinweise. Du kannst in Text oder Sprache antworten. Maximal sind **12 Punkte** erreichbar.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Modell liegen drei Kammern mit beweglichen Wänden nebeneinander. Je eine Membran trennt die Mitte von der linken und der rechten Kammer. Die verdünnten Lösungen enthalten zunächst nur die ungeladenen Stoffe S und M. Die Zahlen geben an, wie viele Teilchen im Mittel in jeweils gleich großen Portionen der Lösung stecken. Für die Osmose zählen alle gleich viel.\n\n| Stoff | links | Mitte | rechts |\n| --- | --- | --- | --- |\n| S | 14 | 26 | 38 |\n| M | 49 | unbekannt | 57 |\n\nJeder Durchgang beginnt neu mit der Tabelle. Betrachte nur den Anfang bei gleichem Druck und gleicher Temperatur. Es gibt keine chemischen Reaktionen der gelösten Stoffe. Sind alle Wege gesperrt, wechselt kein Stoff die Kammer.\n\n**A · Die beiden Grenzen der Mitte**\n\n1. Zuerst kann nur S die Membranen passieren. Sein einziger Weg ist jeweils ein Carrier, der S ohne zusätzliche Energiequelle transportiert. Erkläre die Nettorichtung der Diffusion von S an beiden Membranen. Was ändert sich, wenn rechts zu Beginn nur 17 statt 38 Teilchen S pro Portion vorliegen? Begründe, welche Tabellenzeile für den Vergleich zählt.\n\n2. Im nächsten Durchgang lassen beide Membranen nur Wasser durch. Netto fließt Wasser von links in die Mitte und von der Mitte nach rechts. In welchem Bereich muss die Konzentration von M in der Mitte liegen? Leite beide Grenzen aus den Wasserbewegungen her. Erkläre, ob die Grenzwerte selbst möglich sind.\n\n3. Nun bleiben die rechte Membran und alle Wege für Wasser gesperrt. Links arbeitet der Carrier für S weiter wie im ersten Durchgang. Nur in diesem Durchgang kommt ein ungeladener Hilfsstoff hinzu. Eine ATP-betriebene Pumpe hält seine Konzentration links höher als in der Mitte. Der einzige weitere Weg für S ist ein Protein P, das S zusammen mit dem Hilfsstoff in dieselbe Richtung befördert. P spaltet selbst kein ATP und ändert den Transport durch den ersten Carrier nicht. Sobald P arbeitet, bleibt die Menge von S in der Mitte konstant. Erkläre dies durch einen Vergleich der beiden Wege für S nach Richtung, Gefälle und Energieeinsatz. Wie groß müssen die beiden Nettoströme im Verhältnis zueinander sein?\n\n**B · Eine einzelne Probe**\n\nIn einem anderen Durchgang kann auch Wasser die Kammern wechseln. Welche Wege für S offen sind, ist unbekannt. Die Konzentration von S in der Mitte steigt. „Jetzt enthält eine gleich große Probe aus der Mitte mehr S als vorher“, steht im erfundenen Protokoll. „Also muss S netto in die Mitte gelangt sein.“ Prüfe beide Sätze. Zeige an einem möglichen Verlauf, wie weit der Schluss trägt. Welche weitere Messgröße brauchst du zu beiden Zeitpunkten, um die Mengen zu vergleichen?\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1)** Der Carrier arbeitet ohne zusätzliche Energie, also passiv. S wandert daher nur vom höheren zum niedrigeren Wert. Für den Vergleich zählt nur die S-Zeile, weil M die Membranen nicht passieren kann und für S nur das eigene Gefälle zählt.\n- Links/Mitte: links 14, Mitte 26. S geht netto von der Mitte nach links.\n- Mitte/rechts: Mitte 26, rechts 38. S geht netto von rechts in die Mitte.\n- Die Mitte nimmt also rechts S auf und gibt links S ab.\n\nBei rechts 17: Mitte 26 ist größer als 17. Dann geht S auch an der rechten Membran von der Mitte nach rechts. Die Richtung an der rechten Membran kehrt sich um, und die Mitte verliert S an beiden Seiten. Links ändert sich nichts.\n\n**A2)** Wasser fließt zur höheren Teilchenkonzentration. Es zählen alle gelösten Teilchen zusammen (S + M).\n- Links: 14 + 49 = 63\n- Mitte: 26 + M\n- Rechts: 38 + 57 = 95\n- Links → Mitte: Die Mitte muss höher konzentriert sein. 26 + M > 63, also M > 37.\n- Mitte → rechts: Rechts muss höher konzentriert sein. 26 + M < 95, also M < 69.\n\nErgebnis: 37 < M < 69. Die Grenzwerte selbst sind nicht möglich. Bei M = 37 wäre die Mitte gleich konzentriert wie links, bei M = 69 gleich konzentriert wie rechts. Dann gäbe es dort keinen Netto-Wasserfluss, aber die Aufgabe sagt, dass er an beiden Membranen stattfindet.\n\n**A3)** Es gibt zwei Wege für S, beide an der linken Membran.\n- **Weg 1, Carrier:** S geht von der Mitte (26) nach links (14), also mit seinem Gefälle. Das ist passiv und braucht keine Energie.\n- **Weg 2, Protein P:** P befördert S zusammen mit dem Hilfsstoff. Der Hilfsstoff ist links höher konzentriert als in der Mitte, also läuft er von links in die Mitte, mit seinem Gefälle. S wird mit ihm in dieselbe Richtung mitgenommen, von links (14) in die Mitte (26), also gegen sein Gefälle. Das ist indirekt aktiver Transport. Die Energie kommt vom Gefälle des Hilfsstoffs, das die ATP-Pumpe aufrechterhält. P selbst spaltet kein ATP.\n\nDie Richtungen sind entgegengesetzt. Weil die Menge S in der Mitte konstant bleibt und es keine weiteren Wege gibt, müssen beide Nettoströme gleich groß sein, also im Verhältnis 1 : 1. Der Ausstrom durch den Carrier gleicht den Einstrom durch P genau aus. Das ist ein Fließgleichgewicht und kein Gleichgewicht ohne Energie, denn die Pumpe muss weiter ATP verbrauchen.\n\n**Teil B**\n\n- **Satz 1** ist als Messung richtig. Die Probe aus der Mitte enthält mehr S, die Konzentration ist also gestiegen.\n- **Satz 2** ist ein Fehlschluss. Konzentration = Menge / Volumen. Sie kann steigen, ohne dass S netto in die Mitte kommt, zum Beispiel wenn Wasser die Mitte verlässt und das Volumen sinkt.\n- **Beispiel:** Die Mitte hat 10 Volumeneinheiten mit 26 S pro Einheit, also 260 S insgesamt. Wasser fließt hinaus, das Volumen sinkt auf 5. Selbst wenn zugleich 40 S die Mitte verlassen, bleiben 220 S in 5 Einheiten, also 44 pro Einheit. Die Konzentration ist von 26 auf 44 gestiegen, obwohl S netto aus der Mitte hinausgegangen ist.\n- **Weitere Messgröße:** das Volumen der Mitte zu beiden Zeitpunkten. Dann kann man die Stoffmenge als Konzentration × Volumen berechnen und vergleichen. Erst die Mengen zeigen, ob netto S in die Mitte gelangt ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. In meiner Bewertung ist „Was geschieht in der mittleren Kammer?“ damit gemeistert und gespeichert.\n\n**A1 (3/3):** Du hast die Richtungen allein aus dem S-Gefälle abgeleitet: Mitte → links (26 > 14) und rechts → Mitte (38 > 26). Mit 17 rechts verliert die Mitte S an beiden Membranen, und links ändert sich nichts. Auch deine Begründung, warum nur die S-Zeile zählt, war richtig.\n\n**A2 (3/3):** Du hast die Gesamtkonzentrationen (63 links, 95 rechts) verglichen und daraus 37 < M < 69 hergeleitet. Außerdem hast du erklärt, dass an den Grenzwerten kein Nettofluss von Wasser bestünde. Die Grenzwerte sind deshalb nicht möglich.\n\n**A3 (3/3):** Du hast den passiven Ausstrom durch den Carrier mit dem aktiven Rücktransport durch P verglichen. Die Energie kommt indirekt vom Gefälle des Hilfsstoffs, das die ATP-Pumpe aufrechterhält. P selbst spaltet kein ATP, und du hast das nicht mit „passiv“ verwechselt. Die beiden Nettoströme sind gleich groß und entgegengesetzt. Dein Hinweis auf das Fließgleichgewicht war eine schöne Ergänzung.\n\n**B (3/3):** Dein Gegenbeispiel (260 S in 10 Einheiten, dann 220 S in 5 Einheiten, also 44 pro Einheit) zeigt, dass die Konzentration auch steigt, wenn netto S die Mitte verlässt. Das Volumen der Mitte zu beiden Zeitpunkten ist die richtige zusätzliche Messgröße. Die Musterlösung nutzt ein anderes Beispiel mit demselben Kern, nämlich Wasser, das die Mitte verlässt.\n\nAls Nächstes steht „Transportprozesse experimentell untersuchen“ an. Dabei geht es um Diffusion, Osmose und Plasmolyse im Experiment, mit Zwiebelhäutchen, Salzwasser und Gelwürfeln. Passt es dir weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+      "expectedStateVersion": 24,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 20.3
+   }
+  }
+ ]
+}

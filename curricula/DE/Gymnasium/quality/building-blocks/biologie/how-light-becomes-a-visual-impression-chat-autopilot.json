@@ -1,0 +1,1044 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "15fa70bf-86cb-52c2-bb76-d9ebafda5942",
+ "label": "how-light-becomes-a-visual-impression",
+ "title": "Wie aus Licht ein Seheindruck wird",
+ "taskId": "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08",
+ "contentSha256": "sha256:2bd1bd219fb88a67484a5524c4eda8d30f9a639c556a1d99dd5c3281a49302a9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 21: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 21: working note in German before render_skillpilot_goal_visualization: \"Ich nutze den korrekten Tool-Namen.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 114,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/autopilot/walk-autopilot-transcript-114.json",
+   "finalSha256": "sha256:a3077ac1a8bc760e07505dcecffd23ce5b9282d219f44267bf81c598a8cd44da",
+   "sha256": "sha256:ca56f459e7c059a258a3378c1691414e3dd86bb3711fadb5442db1ecdb2a2de3",
+   "bytes": 395064,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 21,
+   "firstGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+   "chosenBy": "backend",
+   "startedInTurn": 20
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9ac89f04-4483-5aac-8636-65c9d967048a",
+     "completed": true,
+     "turn": 26,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "33262175-0139-5d8a-a3f2-641191459f71",
+     "completed": true,
+     "turn": 30,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "967b666d-aed4-50d8-be73-70269cb306db",
+     "completed": true,
+     "turn": 33,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 27,
+   "conversation": 5,
+   "stoppedAtGoalId": "33262175-0139-5d8a-a3f2-641191459f71",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 28,
+   "newLearningSession": true,
+   "resumedAtGoalId": "33262175-0139-5d8a-a3f2-641191459f71",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b3448d43b03fdf219f2bb611361c28cf4af96b4918daca48fee365b04cbd583b",
+    "rubricRevision": "sha256:d6443af610a10af73c3111433c8e1eb8d441cf4299bb47c6c04959eef634e3e6",
+    "fingerprint": "sha256:eacce88e337364aee0766019aa24ef7663e9533c77c6ecf1c5615352ce081477",
+    "passedAt": "2026-12-25T09:27:37.305552Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 34,
+   "taskCoverage": 0.963,
+   "handedInTurn": 35,
+   "evaluatedInTurn": 35,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 35,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 35,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b3448d43b03fdf219f2bb611361c28cf4af96b4918daca48fee365b04cbd583b",
+    "rubricRevision": "sha256:d6443af610a10af73c3111433c8e1eb8d441cf4299bb47c6c04959eef634e3e6",
+    "fingerprint": "sha256:eacce88e337364aee0766019aa24ef7663e9533c77c6ecf1c5615352ce081477",
+    "passedAt": "2026-12-25T09:27:37.305552Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+   "toTitle": "Bewegungsapparat von Insekten und Wirbeltieren vergleichen",
+   "to": {
+    "block": "how-insects-move-their-wings",
+    "unitId": "cab71e39-0f5e-5f0f-8866-df5f59bd2549"
+   },
+   "turn": 35,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 20,
+   "goalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "9ac89f04-4483-5aac-8636-65c9d967048a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "33262175-0139-5d8a-a3f2-641191459f71",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 30,
+   "goalId": "967b666d-aed4-50d8-be73-70269cb306db",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 33,
+   "goalId": "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 21,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Ich nutze den korrekten Tool-Namen."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:24:41.667Z",
+   "endedAt": "2026-12-25T09:25:48.801Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:25:49.490Z",
+   "endedAt": "2026-12-25T09:27:43.164Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30": "Bau von Auge oder Ohr",
+  "9ac89f04-4483-5aac-8636-65c9d967048a": "Abbildung und Reizaufnahme",
+  "33262175-0139-5d8a-a3f2-641191459f71": "Verarbeitung im Nervensystem",
+  "967b666d-aed4-50d8-be73-70269cb306db": "Gesundheit und Gefährdungen",
+  "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08": "Das Zeichen für den Vorhang",
+  "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492": "Bewegungsapparat von Insekten und Wirbeltieren vergleichen",
+  "6afc7e58-c6ee-584a-a065-8342d4f8287b": "Das fehlende Etikett"
+ },
+ "cost": {
+  "coachUsd": 0.7914,
+  "learnerUsd": 0.3019,
+  "totalUsd": 1.0933
+ },
+ "startedAt": "2026-12-25T09:24:41.667Z",
+ "finishedAt": "2026-12-25T09:27:43.164Z",
+ "transcript": [
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Spielprobe**\n\n**Steckbriefe:**\n- **K = Blutplättchen (Thrombozyten):** Sie sind Zellbruchstücke ohne Zellkern. Sie kleben an Verletzungen und bilden den ersten Pfropf. Außerdem setzen sie die Gerinnung in Gang.\n- **L = Blutplasma:** Es ist der flüssige Teil des Bluts. Darin sind Traubenzucker, Hormone und Antikörper gelöst, und das Eiweiß Fibrinogen für die Gerinnung.\n- **M = rote Blutkörperchen (Erythrozyten):** Sie haben keinen Zellkern und enthalten Hämoglobin. Daran wird Sauerstoff transportiert.\n- **N = weiße Blutkörperchen (Leukozyten):** Sie gehören zur Abwehr, zum Beispiel Fresszellen und Lymphozyten.\n\n**Wie der Hinweis auf ganze Zellen hilft:** In der hellen Schicht liegen nur weiße Blutkörperchen und Plättchen, also sind K und N diese beiden. Ganze Zellen zeigen M und N. Plättchen sind nur Zellbruchstücke, also keine ganzen Zellen. Deshalb ist N die ganze Zelle, also das weiße Blutkörperchen, und K ist das Plättchen. M sind dann die roten Blutkörperchen.\n\n**Fehlende Folie:** Es fehlt **L, das Plasma.**\n- Sauerstoff reist weiter am Hämoglobin der roten Blutkörperchen (M). Die sind noch da.\n- Fresszellen (N) können noch Bakterien aufnehmen.\n- Die Plättchen (K) bilden noch den ersten Pfropf. Es entsteht aber kein Fibrinnetz, weil das Fibrinogen im Plasma fehlt.\n- Traubenzucker und gelöste Antikörper werden im Plasma transportiert. Dieser Transport fällt deshalb aus.\n\n**Wirkung auf den Pfropf:** Ohne Fibrinnetz ist der Pfropf nur locker. Er hält nicht fest und kann vom Blutstrom weggespült werden, sodass die Wunde wieder aufgeht.\n\n**Etikett:** Auf dem Etikett steht **B negativ.**\n- **Person B negativ:** Sie hat Anti-A im Plasma. Die Spende darf also kein A tragen. Das lässt B und 0 zu.\n- **Person A positiv:** Sie hat Anti-B. Die Spende passt nicht, also muss sie das Merkmal B tragen, an das Anti-B bindet. Eine 0-Spende hätte kein B und würde passen. Deshalb bleibt nur B.\n- **Rhesus:** Die Person B negativ hat kein D. Die Spende darf deshalb kein D tragen, also ist sie negativ. Bei A positiv wäre D kein Problem, weil die Person es selbst trägt. Dort scheitert es nur an B.\n\n**Warum D bei der ersten Person ausgeschlossen wird:** Die Person hat vielleicht noch kein Anti-D. Nach dem ersten Kontakt mit D kann sie es aber bilden. Bei erneutem Kontakt mit D-positiven Zellen würde das Anti-D an die Spenderzellen binden. Sie würden verklumpen und geschädigt oder zerstört werden.\n\n**Teil B · Die Tauschkarte**\n\n**Rote Blutkörperchen von AB positiv an 0 positiv:** Ich suche die Antikörper bei der empfangenden Person. Die Person 0 hat Anti-A und Anti-B. Die Spenderzellen tragen A und B. Die Antikörper können an die Spenderzellen binden. Die Karte passt für rote Blutkörperchen **nicht.**\n\n**Plasma von AB positiv an 0 positiv:** Hier suche ich die Antikörper in der Spende, weil sie mit ins Blut kommen. Plasma von AB hat weder Anti-A noch Anti-B. Es gibt also nichts, was an die roten Blutkörperchen der Person 0 binden könnte. Die Zellen der Person 0 tragen weder A noch B. Die Karte passt für Plasma **im AB0-System.**\n\n**Ergebnis:** Ihr Gedanke stimmt nur für Plasma. Für rote Blutkörperchen stimmt er nicht. Die Karte passt also nicht „genauso gut“ für beide Bestandteile, weil man jeweils auf einer anderen Seite nach den Antikörpern schaut.\n\n**Was bei einer Bindung passiert:** Die Antikörper verbinden die roten Blutkörperchen miteinander, sie verklumpen. Die Zellen können dann platzen oder werden abgebaut.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Das fehlende Etikett“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n**Bewertung der einzelnen Teile**\n- **A1, Steckbriefe (3 von 3):** Alle vier Bestandteile haben den richtigen Namen und passende Eigenschaften. Du hast K und N sauber getrennt. Plättchen sind Zellstücke und keine ganzen Zellen, N ist die ganze Zelle.\n- **A2, fehlende Folie (3 von 3):** Du hast L (Plasma) gewählt. Die verbliebenen Aufgaben von M, N und K hast du richtig zugeordnet. Das Fibrinnetz entsteht aus dem Fibrinogen im Plasma, nicht aus den Plättchen. Ohne Netz hält der Pfropf schlechter und kann weggespült werden.\n- **A3, Etikett (3 von 3):** Auf dem Etikett steht B negativ. Du hast die Antikörper in beiden Spielzügen genutzt: Anti-A bei der Person mit B negativ, Anti-B bei der Person mit A positiv. Du hast auch gesehen, dass D bei der ersten Person ausscheidet, weil sie nach Kontakt Anti-D bilden kann. Bei erneutem Kontakt kann es die Spenderzellen schädigen.\n- **B, Tauschkarte (3 von 3):** Du hast gezeigt, dass die Idee der Spielerin nur für Plasma stimmt. Dort suchst du die Antikörper in der Spende. Bei roten Blutkörperchen suchst du sie bei der empfangenden Person, und die Karte passt nicht. Die Folge der Bindung ist Verklumpung und Zerstörung der Zellen.\n\nZur Musterlösung gibt es nichts zu korrigieren. Dein Weg war gleichwertig. Wenn du zu einem Punkt noch Fragen hast, stell sie gern.\n\nAls Nächstes wäre das Lernziel „Bau von Auge oder Ohr“ dran. Passt das für dich, oder möchtest du vorher noch bleiben und etwas besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 18.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich nutze den korrekten Tool-Namen.",
+    "Dein aktives Lernziel: Bau von Auge oder Ohr\n\nHeute geht es um den Bau des Auges. Auf einem Foto aus dem Garten hat Sam kleine schwarze Punkte in den Augen. Auf einem Foto aus dem dunklen Flur sind sie viel größer. Ist der schwarze Teil des Auges gewachsen?\n\nWas vermutest du? Schreib mir gern deine erste Idee dazu. Wenn dir das Thema noch neu ist, erkläre ich es dir auch Schritt für Schritt.\n\nWenn du schon etwas Vorwissen hast, kannst du direkt mit dieser Aufgabe starten:\n\n**Der schwarze Schlitz**\nIn einem Tierfilm schaut eine Hauskatze ins Helle. In jedem Auge siehst du einen schmalen schwarzen Schlitz in einem grünen Ring. Auf der glatten, durchsichtigen Fläche davor spiegelt sich ein Fenster. Die genannten Teile liegen im Katzenauge so wie beim Menschen.\n\n1. Welche Teile des Auges erkennst du an diesen Merkmalen?\n2. Beschreibe den Weg des Lichts vom Schlitz bis zu den Sinneszellen.\n3. Ein erfundener Filmtext endet mit dem Satz „Von dort gelangt das Licht durch einen Nerv aus dem Auge.“ Wie würdest du diesen Satz verbessern? Nenne auch die Stelle, an der der Nerv austritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+      "expectedStateVersion": "19"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der schwarze Teil nicht gewachsen ist, sondern sich nur geweitet hat, weil im dunklen Flur mehr Licht ins Auge soll. Ich glaube, der schwarze Punkt ist die Pupille, bin mir aber nicht sicher, wie sie das macht.",
+   "coach": [
+    "Genau, deine Vermutung stimmt. Der schwarze Punkt ist die **Pupille**. Sie ist kein Teil, der wächst. Sie ist ein Loch in der Mitte der **Iris**, des farbigen Rings.\n\n**So funktioniert es:** In der Iris sitzen Muskeln.\n- **Bei hellem Licht** verengen sie die Pupille. Dann fällt weniger Licht ins Auge. Das schützt das Auge.\n- **Im dunklen Flur** wird die Öffnung weiter. Dann kommt mehr Licht hinein. Auf dem Foto siehst du deshalb weniger von der farbigen Iris.\n\nDie Pupille wirkt schwarz, weil aus dem Inneren des Auges nur wenig Licht zurückkommt.\n\n**Der Weg des Lichts durch das Auge:**\n1. **Hornhaut:** Sie ist ein klares Fenster vorn am Auge. Sie schützt das Auge und lässt Licht durch.\n2. **Pupille:** Das Licht tritt durch die Öffnung in der Iris.\n3. **Linse:** Sie liegt hinter der Pupille. Zusammen mit der Hornhaut bündelt sie die Lichtstrahlen, lenkt sie also aufeinander zu.\n4. **Glaskörper:** Das ist eine klare, gelartige Masse, die fast den ganzen Augapfel ausfüllt. Das Licht geht durch ihn hindurch.\n5. **Netzhaut:** Sie kleidet das Auge hinten innen aus. Dort sitzen die Sinneszellen, die auf Licht reagieren.\n6. **Sehnerv:** Er verlässt das Auge hinten und leitet die Signale der Netzhaut zum Gehirn.\n\nJetzt bist du dran, mit der Aufgabe von eben. Beantworte sie bitte in eigenen Worten:\n\n**Der schwarze Schlitz:** Eine Hauskatze schaut ins Helle. In jedem Auge siehst du einen schmalen schwarzen Schlitz in einem grünen Ring. Davor ist eine glatte, durchsichtige Fläche, auf der sich ein Fenster spiegelt. Die Teile liegen im Katzenauge so wie beim Menschen.\n\n1. Welche Teile des Auges erkennst du an diesen Merkmalen?\n2. Beschreibe den Weg des Lichts vom Schlitz bis zu den Sinneszellen.\n3. Ein erfundener Filmtext endet mit dem Satz „Von dort gelangt das Licht durch einen Nerv aus dem Auge.“ Wie würdest du diesen Satz verbessern? Nenne auch die Stelle, an der der Nerv austritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 4
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erkannte Teile:**\n- Der schmale schwarze Schlitz ist die **Pupille**. Bei der Katze ist sie bei hellem Licht eng, deshalb ein Schlitz.\n- Der grüne Ring ist die **Iris**.\n- Die glatte, durchsichtige Fläche davor, auf der sich das Fenster spiegelt, ist die **Hornhaut**.\n\n**2. Weg des Lichts:**\nDas Licht trifft zuerst auf die Hornhaut und geht durch sie hindurch. Dann tritt es durch die Pupille, den Schlitz in der Iris. Dahinter liegt die Linse. Sie bündelt das Licht zusammen mit der Hornhaut. Danach geht es durch den Glaskörper, der den Augapfel ausfüllt. Am Ende trifft es hinten im Auge auf die Netzhaut, wo die Sinneszellen sitzen und auf das Licht reagieren.\n\n**3. Verbesserter Satz:**\nDer Satz ist falsch, weil durch den Nerv kein Licht geht. Besser: „Die Sinneszellen der Netzhaut wandeln das Licht in Signale um. Diese Signale leitet der Sehnerv zum Gehirn.\" Der Sehnerv tritt hinten am Auge aus der Netzhaut aus.\n\nIst das so richtig? Ich bin mir bei der Stelle des Austritts nicht ganz sicher.",
+   "coach": [
+    "Ja, das ist richtig. Der Sehnerv verlässt das Auge hinten und leitet die Signale der Netzhaut zum Gehirn. Dort verlässt er das Auge auch, nicht irgendwo an der Seite.\n\nDu hast alles richtig gemacht:\n- Du hast Hornhaut, Iris und Pupille an Lage und Aussehen erkannt.\n- Du hast den Weg des Lichts in der richtigen Reihenfolge beschrieben: Hornhaut, Pupille, Linse, Glaskörper, Netzhaut.\n- Du hast den Filmsatz richtiggestellt. Durch den Nerv geht kein Licht. Die Sinneszellen wandeln das Licht in Signale um, und der Sehnerv leitet diese Signale zum Gehirn.\n\nNach meiner Einschätzung hast du das Lernziel „Bau von Auge oder Ohr“ damit erreicht. Es ist gespeichert.\n\nAls Nächstes käme „Abbildung und Reizaufnahme“. Dabei geht es darum, warum das Bild auf der Netzhaut auf dem Kopf steht und wie die Linse scharf stellt. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zum Auge?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ac89f04-4483-5aac-8636-65c9d967048a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ac89f04-4483-5aac-8636-65c9d967048a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abbildung und Reizaufnahme\n\nAn der Wand hängt ein Wegweiser. Sein Pfeil zeigt nach oben. Im Bild auf der Netzhaut liegt die Spitze des Pfeils aber unten. Wie kommt sie dorthin?\n\nWas vermutest du? Schreib mir gern deine Idee. Wenn du lieber eine Erklärung möchtest, gebe ich dir die. Dann gehen wir auch darauf ein, wie die Linse scharf stellt.\n\nWenn du schon Vorwissen hast, kannst du direkt mit dieser Aufgabe starten:\n\n**Die Naht am Fußball**\nEin Torwart schaut erst zur Anzeigetafel am anderen Ende des Platzes. Dann betrachtet er eine helle Naht am Ball in seinen Händen. Für einen Augenblick ist die Naht unscharf. Die Linse hat noch die Form wie beim Blick in die Ferne.\n\n1. Erkläre mit dem Lichtweg durch Hornhaut und Linse, warum das Licht von einem Punkt der Naht zunächst eine Fläche auf der Netzhaut trifft.\n2. Wie ändert sich die Linse beim Scharfstellen?\n3. Erkläre, was mit dem Bild der fernen Tafel geschieht, solange das Auge auf die Naht eingestellt bleibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9ac89f04-4483-5aac-8636-65c9d967048a",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ac89f04-4483-5aac-8636-65c9d967048a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sich die Lichtstrahlen bei der Linse kreuzen: Strahlen von der Pfeilspitze oben landen deshalb unten auf der Netzhaut. Bei der Linse bin ich unsicher, ich glaube, sie wird beim Scharfstellen dicker oder dünner, aber nicht, wann welches gilt.",
+   "coach": [
+    "Deine Vermutung zum Kreuzen stimmt. Kleine Korrektur: Die Strahlen werden nicht nur an der Linse gebrochen, sondern schon an der **Hornhaut**. Hornhaut und Linse lenken sie zusammen so ab, dass sich die Lichtbündel im Auge kreuzen. Deshalb steht das Netzhautbild auf dem Kopf, und links und rechts sind vertauscht.\n\n**Wann wird die Linse dicker oder dünner?**\nDie Linse ändert ihre Wölbung, damit sich die Strahlen von einem Punkt genau **auf der Netzhaut** treffen.\n\n- **Ferner Gegenstand:** Die Strahlen kommen fast parallel an. Die Linse ist flacher, also weniger gewölbt. Das reicht aus, um sie auf der Netzhaut zu bündeln.\n- **Naher Gegenstand:** Die Strahlen laufen beim Eintritt stärker auseinander. Sie müssen stärker gebündelt werden. Dafür **wölbt sich die Linse stärker**, sie wird also dicker.\n\nMerkregel: Je näher der Gegenstand, desto stärker die Wölbung. Bei stärkerer Bündelung treffen sich die Strahlen früher.\n\n**Was passiert bei falscher Einstellung?**\nTreffen sich die Strahlen schon vor der Netzhaut, laufen sie danach wieder auseinander. Aus dem Punkt wird auf der Netzhaut ein Fleck. Das Bild ist unscharf. Hat die Linse sich noch nicht angepasst, passiert das beim Gegenstand, der gerade nicht scharf gestellt ist.\n\nJetzt bist du dran. Versuch bitte die Aufgabe in eigenen Worten:\n\n**Die Naht am Fußball:** Ein Torwart schaut erst zur Anzeigetafel am anderen Ende des Platzes. Dann betrachtet er eine helle Naht am Ball in seinen Händen. Für einen Augenblick ist die Naht unscharf. Die Linse hat noch die Form wie beim Blick in die Ferne.\n\n1. Erkläre mit dem Lichtweg durch Hornhaut und Linse, warum das Licht von einem Punkt der Naht zunächst eine Fläche auf der Netzhaut trifft.\n2. Wie ändert sich die Linse beim Scharfstellen?\n3. Erkläre, was mit dem Bild der fernen Tafel geschieht, solange das Auge auf die Naht eingestellt bleibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ac89f04-4483-5aac-8636-65c9d967048a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lichtweg bei der Naht (Punkt der Naht):**\nDie Naht ist nah, deshalb laufen die Strahlen von einem Punkt der Naht beim Eintritt ins Auge stark auseinander. Hornhaut und Linse lenken sie zusammen aufeinander zu. Die Linse hat aber noch die flache Form wie beim Blick in die Ferne, also bündelt sie zu schwach. Die Strahlen treffen sich deshalb erst hinter der Netzhaut. Auf der Netzhaut sind sie noch nicht in einem Punkt vereint, sondern treffen eine kleine Fläche, einen Fleck. Darum ist die Naht unscharf.\n\n**2. Änderung der Linse:**\nBeim Scharfstellen auf den nahen Ball wölbt sich die Linse stärker, sie wird dicker. Dann bündelt sie die Strahlen stärker, und sie treffen sich genau auf der Netzhaut. Der Punkt der Naht wird wieder ein Punkt, das Bild ist scharf.\n\n**3. Bild der fernen Tafel:**\nDie Strahlen von der Tafel kommen fast parallel an. Bleibt die Linse stark gewölbt, wie für die Naht, bündelt sie diese zu stark. Die Strahlen treffen sich schon vor der Netzhaut und laufen danach wieder auseinander. Auf der Netzhaut entsteht ein Fleck statt eines Punktes. Die Tafel ist also unscharf, solange das Auge auf die Naht eingestellt bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Antwort. Du hast alle drei Punkte richtig erklärt.\n\n- **Unschärfe der Naht:** Die Strahlen von der nahen Naht laufen beim Eintritt stark auseinander. Die Linse ist noch flach wie beim Blick in die Ferne und bündelt zu schwach. Deshalb treffen die Strahlen auf der Netzhaut einen Fleck.\n- **Scharfstellen:** Die Linse wölbt sich stärker und wird dicker. Dann bündelt sie stärker, und die Strahlen treffen sich auf der Netzhaut in einem Punkt.\n- **Ferne Tafel:** Bleibt die Linse stark gewölbt, bündelt sie die fast parallelen Strahlen zu stark. Sie treffen sich vor der Netzhaut und laufen danach wieder auseinander. Auf der Netzhaut entsteht ein Fleck, und die Tafel ist unscharf.\n\nEin kleiner Fehler ist dir in Teil 1 unterlaufen. Bei flacher Linse treffen sich die Strahlen von der nahen Naht *hinter* der Netzhaut. Das hast du auch so geschrieben. Passt.\n\nNach meiner Einschätzung hast du das Lernziel „Abbildung und Reizaufnahme“ damit erreicht. Es ist gespeichert.\n\nAls Nächstes käme „Verarbeitung im Nervensystem“. Dabei geht es darum, wie das Gehirn aus den Signalen des Auges eine Reaktion macht. Zum Beispiel bleibt jemand an einer roten Ampel stehen, geht aber an einer roten Mütze vorbei. Passt es für dich weiterzumachen, oder möchtest du noch bei Fragen zum Auge bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ac89f04-4483-5aac-8636-65c9d967048a",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ac89f04-4483-5aac-8636-65c9d967048a",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33262175-0139-5d8a-a3f2-641191459f71",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33262175-0139-5d8a-a3f2-641191459f71",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Heute hast du „Bau von Auge oder Ohr“ und „Abbildung und Reizaufnahme“ geschafft, beide sind gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33262175-0139-5d8a-a3f2-641191459f71",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verarbeitung im Nervensystem\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nWir starten mit einer Frage: Eine rote Ampel und eine rote Mütze schicken beide rotes Licht ins Auge. Warum bleibt jemand an der Ampel stehen und geht an der Mütze vorbei?\n\nHast du schon eine Idee? Sag einfach, was du vermutest. Wenn dir das Thema neu ist, erkläre ich es dir gern Schritt für Schritt.\n\nWenn du soweit bist, kommt eine Aufgabe zum Anwenden („Der Trick mit dem Schläger“). Darin verfolgst du ein Signal von der Netzhaut bis zur Armbewegung."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33262175-0139-5d8a-a3f2-641191459f71",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "33262175-0139-5d8a-a3f2-641191459f71",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33262175-0139-5d8a-a3f2-641191459f71",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das Auge nur das Licht aufnimmt und das Gehirn dann entscheidet, was es bedeutet. Bei der Ampel weiß man aus Erfahrung, dass Rot \"Stopp\" heißt, und die Mütze ist einfach nur ein Gegenstand ohne Bedeutung.",
+   "coach": [
+    "Ja, das stimmt im Kern. Das Auge nimmt den Reiz auf, und das Gehirn gibt ihm Bedeutung. Die Bedeutung kommt aus der Erfahrung, also aus dem, was du gelernt hast.\n\nZwei Dinge fehlen noch:\n\n- **Der Weg der Signale:** Im Auge verändert das Licht die elektrischen Signale der Sinneszellen in der Netzhaut. Nervenzellen vergleichen schon dort die Signale benachbarter Stellen. Die Fortsätze vieler Nervenzellen bilden den Sehnerv. Durch ihn läuft kein Licht, sondern es laufen elektrische Signale zum Gehirn. Welche Zellen wann Signale senden, verrät dem Gehirn Farbe, Form, Ort und Bewegung.\n- **Warum die Mütze nicht zählt:** Die Mütze ist nicht einfach bedeutungslos. Das Gehirn verknüpft den Seheindruck mit der gelernten Regel. Bei der Ampel passen Form und Lage dazu, nämlich ein roter Kreis oben in einem dunklen Kasten am Straßenrand. Die Mütze bewegt sich dagegen mit dem Kopf eines Menschen mit, und dazu passt die Ampelregel nicht. Nach der Verarbeitung laufen Signale über das Rückenmark und die Nerven zu den Beinmuskeln. Das ist die Reaktion.\n\nJetzt bist du dran. Wende es auf eine neue Situation an:\n\n**Der Trick mit dem Schläger.** In einer erfundenen Tischtennisszene täuscht Kim einen Schlag an. Der Schläger bewegt sich, der Ball bleibt liegen. Beim nächsten Schwung fliegt der Ball übers Netz. Erst jetzt hebt die Spielerin auf der anderen Seite ihren Schläger.\n\n1. Beschreibe, wie die Information über den fliegenden Ball von der Netzhaut ins Gehirn der Mitspielerin gelangt.\n2. Woran kann ihr Gehirn die Täuschung vom echten Schlag unterscheiden?\n3. Verfolge die Signale bis zur Bewegung ihres Arms."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33262175-0139-5d8a-a3f2-641191459f71",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg der Information über den Ball:**\nLicht vom Ball fällt durch die Linse auf die Netzhaut. Dort verändert es die elektrischen Signale der Sinneszellen. Nervenzellen in der Netzhaut vergleichen die Signale benachbarter Stellen. Die Fortsätze vieler Nervenzellen bilden den Sehnerv. Durch ihn laufen elektrische Signale, kein Licht, zum Gehirn. Welche Zellen wann Signale senden, verrät dem Gehirn Form, Ort und Bewegung des Balls. Im Gehirn werden die Signale in den Sehbereichen verarbeitet.\n\n**2. Täuschung oder echter Schlag:**\nBei der Täuschung sieht das Gehirn zwar die Schlägerbewegung, aber vom Ball kommt kein Bewegungssignal, weil er liegen bleibt. Beim echten Schlag ändert sich die Ballposition sofort, und die Signale zeigen, dass er wegfliegt. Außerdem hat das Gehirn aus Erfahrung gelernt: Eine Schlägerbewegung allein heißt noch nicht, dass der Ball kommt. Erst wenn Schlägerbewegung und Ballbewegung zusammenpassen, gilt der Reiz als Schlag. Deshalb reagiert die Spielerin erst beim zweiten Schwung.\n\n**3. Weg der Signale bis zum Arm:**\nNach der Verarbeitung im Gehirn (Bewegung des Balls erkannt, Entscheidung „Ich schlage zurück\") planen Bereiche im Gehirn die Bewegung. Von dort laufen elektrische Signale über das Rückenmark und die Nerven zu den Armmuskeln. Die Muskeln ziehen sich zusammen, und der Arm hebt den Schläger. Das ist die Reaktion.\n\nIst das so richtig? Ich bin mir nicht sicher, ob ich bei Teil 3 genug über das Rückenmark gesagt habe.",
+   "coach": [
+    "Ja, das ist richtig, und Teil 3 reicht. Du hast alle drei Punkte allein gezeigt:\n\n- **Weg zum Gehirn:** Du bist von der Netzhaut über die Sinneszellen und den Sehnerv bis ins Gehirn gekommen. Dabei hast du richtig betont, dass im Sehnerv kein Licht läuft, sondern elektrische Signale.\n- **Täuschung oder echter Schlag:** Du hast beide Schwünge an der Ballbewegung unterschieden. Bleibt der Ball liegen, ist es eine Täuschung. Fliegt er, ist es ein echter Schlag. Dazu hast du die Erfahrung des Gehirns genannt.\n- **Weg zum Arm:** Du bist vom Gehirn über das Rückenmark und die Nerven zu den Armmuskeln und dann zur Reaktion gekommen.\n\nAus meiner Sicht ist das Lernziel „Verarbeitung im Nervensystem“ damit gemeistert und gespeichert.\n\nDas nächste Thema wäre „Gesundheit und Gefährdungen“. Dabei geht es darum, wie Gefahren wie Alkohol, Lärm oder Splitter die Sinnesorgane und die Wahrnehmung beeinträchtigen. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "33262175-0139-5d8a-a3f2-641191459f71",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "33262175-0139-5d8a-a3f2-641191459f71",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "967b666d-aed4-50d8-be73-70269cb306db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "967b666d-aed4-50d8-be73-70269cb306db",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesundheit und Gefährdungen\n\nWir starten mit einem Beispiel. Ein Radfahrer hat auf einer Feier Alkohol getrunken. Auf dem Heimweg sieht er einen einzelnen Pfosten doppelt. Das Licht der Straßenlaterne fällt dabei wie gewohnt auf den Pfosten und von dort in seine Augen.\n\n**Wie kann Alkohol beim Radfahren das Sehen beeinträchtigen?** Schreib auf, was du vermutest. Wenn du unsicher bist, erkläre ich es dir gern.\n\nDanach kommt eine Anwendungsaufgabe, die „Am Rand der Baustelle“ heißt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "967b666d-aed4-50d8-be73-70269cb306db",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "967b666d-aed4-50d8-be73-70269cb306db",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Alkohol das Gehirn beeinflusst, nicht das Auge selbst. Das Licht kommt normal im Auge an, aber die Verarbeitung der Signale im Gehirn und die Steuerung der Augenmuskeln sind gestört. Dadurch sehen die beiden Augen nicht mehr genau zusammen, und der Pfosten erscheint doppelt.",
+   "coach": [
+    "Das stimmt. Alkohol ist eine Droge und verändert die Arbeit der Nervenzellen. Das Licht kommt normal im Auge an, aber die Abstimmung der Augenmuskeln wird gestört.\n\nNormalerweise richten beide Augen sich auf dieselbe Stelle. Jedes Auge sieht den Pfosten aus einer etwas anderen Richtung. Das Gehirn verbindet beide Ansichten zu einem Seheindruck, und die kleinen Unterschiede helfen ihm, den Abstand einzuschätzen. Weichen die Blickrichtungen zu stark voneinander ab, kann das Gehirn die Ansichten oft nicht mehr zusammenfügen. Dann erscheint der Pfosten doppelt. Mehr Licht würde daran nichts ändern.\n\nAuch ohne Doppelbilder kann Alkohol die Abstandsschätzung verschlechtern und die Reaktion verlangsamen. Wer getrunken hat, lässt das Rad stehen.\n\nEs gibt auch Gefahren, die das Sinnesorgan direkt treffen. Ein Splitter kann die Hornhaut verletzen, sehr laute Geräusche können Sinneszellen tief im Ohr dauerhaft schädigen.\n\nJetzt kommt die Anwendung. **Am Rand der Baustelle:** In einer erfundenen Szene trennt ein Arbeiter mit einer lauten Maschine Steine. Splitter fliegen. Er trägt eine Schutzbrille und einen Gehörschutz. Ein erwachsener Besucher hat Alkohol getrunken. Am Bauzaun sieht er das Tor klar und ohne Doppelbilder. Als er es öffnen will, greift er neben den Griff.\n\n1. Erkläre für beide Schutzmittel, wie sie eine Verletzung verhindern helfen.\n2. Wie könnte Alkohol zum Fehlgriff beitragen, auch ohne Doppelbilder?\n3. Lässt sich aus dem Fehlgriff sicher auf die Ursache schließen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "967b666d-aed4-50d8-be73-70269cb306db",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schutzmittel:**\nDie Schutzbrille hält die fliegenden Splitter vom Auge fern. So können sie die Hornhaut nicht verletzen. Der Gehörschutz dämpft den Lärm der Maschine. Dadurch kommen weniger starke Schallwellen im Ohr an, und die Sinneszellen tief im Ohr werden nicht dauerhaft geschädigt.\n\n**2. Alkohol und der Fehlgriff:**\nAlkohol verändert die Arbeit der Nervenzellen. Auch ohne Doppelbilder kann er die Abstandsschätzung verschlechtern. Dann sieht der Besucher das Tor klar, schätzt aber falsch, wie weit der Griff entfernt ist. Außerdem kann die Steuerung der Bewegung gestört sein: Die Signale vom Gehirn über Rückenmark und Nerven zu den Armmuskeln sind weniger genau, und die Reaktion ist langsamer. Deshalb greift er daneben.\n\n**3. Sichere Ursache?**\nNein, das lässt sich nicht sicher sagen. Ein Fehlgriff kann auch andere Gründe haben, zum Beispiel Unaufmerksamkeit, Müdigkeit, schlechtes Licht oder einen Griff, der anders aussieht als gedacht. Aus einem einzelnen Fehlgriff kann man nicht beweisen, dass der Alkohol schuld war. Man weiß nur, dass Alkohol so etwas wahrscheinlicher machen kann.\n\nIst das so richtig?",
+   "coach": [
+    "Ja, das ist richtig. Dein Lernziel „Gesundheit und Gefährdungen“ ist aus meiner Sicht gemeistert und gespeichert.\n\n- **Schutzmittel:** Die Schutzbrille hält Splitter von der Hornhaut fern. Der Gehörschutz dämpft den Schall, der die Sinneszellen im Ohr erreicht. Beides hast du der passenden Gefahr zugeordnet.\n- **Alkohol und Fehlgriff:** Du hast erklärt, dass Alkohol die Abstandsschätzung verschlechtern kann, auch ohne Doppelbilder. Dazu hast du die langsamere und ungenauere Steuerung der Bewegung genannt.\n- **Ursache:** Du hast begründet, dass der Fehlgriff allein die Ursache offenlässt. Auch Unaufmerksamkeit, Müdigkeit oder schlechtes Licht kommen in Frage.\n\nAls Nächstes wartet eine Prüfung mit dem Titel „Das Zeichen für den Vorhang“. Sie hat 20 Punkte. Du bearbeitest sie allein und gibst sie einmal komplett ab. Während der Bearbeitung kann ich nichts davon besprechen oder korrigieren.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch Fragen zu diesem Thema stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "967b666d-aed4-50d8-be73-70269cb306db",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "967b666d-aed4-50d8-be73-70269cb306db",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Das Zeichen für den Vorhang“. Du kannst höchstens 20 Punkte erreichen. Bearbeite alles allein und gib es einmal komplett ab. Bis dahin kann ich nichts prüfen, bestätigen oder Tipps geben.\n\n---\n\nHinter der Bühne hängen eine weiße und eine blaue Lampe dicht übereinander. Die weiße hängt oben. Wie kann das Bühnenteam die Zeichen der Lampen auseinanderhalten?\n\n**A · Die Probe.** Das Team richtet ein vereinfachtes Augenmodell auf die gleichzeitig leuchtenden Lampen. Es hat eine klare gewölbte Kappe, einen Ring mit verstellbarer Öffnung, eine Linse und einen Schirm.\n\n1. Beschreibe den Bau des echten Auges von vorn nach hinten anhand dieser Teile. Nenne auch die Füllung zwischen der Linse und der Schicht, die dem Schirm entspricht.\n2. Erkläre für das scharf eingestellte Auge, wie aus den kleinen Lampen getrennte Lichtpunkte auf der Netzhaut werden. Begründe auch, welcher Punkt oben liegt.\n\nJemand tauscht die Linse gegen eine andere am selben Platz aus. Für den Vergleich bleiben die Lampen, die Kappe und der Ring unverändert. Der Schirm lässt sich verschieben. Hier sind Beispieldaten:\n\n| Abstand von der Linse zum Schirm | Alte Linse | Neue Linse |\n| --- | --- | --- |\n| 16 cm | scharfe Punkte | überlappende Flecken |\n| 19 cm | unscharfe Flecken | scharfe Punkte |\n\n3. Bündelt die neue Linse stärker oder schwächer? Begründe mit beiden Abständen. Beschreibe, wie die Strahlen einer Lampe mit der neuen Linse an der Stelle des alten scharfen Bildes verlaufen.\n\nWeiß vor Blau bedeutet „Vorhang auf“, Blau vor Weiß bedeutet „Vorhang zu“. Bei der Probe leuchtet erst die blaue Lampe auf, dann die weiße.\n\n4. Beschreibe den Weg vom Lichtreiz bis zur Hand am Seil. Erkläre dabei, wie das Team trotz gleicher Farben das richtige Zeichen erkennt. Was geschieht mit dem Vorhang?\n\n**B · Die Bühnenkante.** In einer erfundenen Szene hat ein erwachsener Helfer Alkohol getrunken. Unterhalb der Bühnenkante stehen weitere Kisten. Der Helfer hält abwechselnd ein Auge zu und liest jedes Mal die kleine Schrift auf der Kiste, die er tragen soll. „Mit jedem Auge kann ich die Schrift erkennen“, sagt er. „Also kann ich beim Tragen auch sicher abschätzen, wie weit die Kiste noch von der Bühnenkante entfernt ist.“\n\n5. Was zeigt seine Probe wirklich? Prüfe seinen Schluss.\n6. Erkläre, wie eine mögliche Wirkung von Alkohol auf das Sehen beim Tragen zu einer Augenverletzung führen könnte.\n\n---\n\nDu kannst schriftlich antworten. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Probe**\n\n**1. Bau des Auges von vorn nach hinten:**\n- Vorn liegt die klare, gewölbte Hornhaut (die Kappe). Sie lässt Licht herein und bricht es schon.\n- Dahinter liegen die Regenbogenhaut mit der Pupille (der Ring mit verstellbarer Öffnung). Sie regelt, wie viel Licht ins Auge kommt.\n- Danach kommt die Linse. Sie bündelt das Licht weiter und kann ihre Wölbung ändern.\n- Zwischen Linse und Netzhaut liegt der klare, gallertartige Glaskörper.\n- Ganz hinten liegt die Netzhaut (der Schirm) mit den Sinneszellen.\n\n**2. Getrennte Lichtpunkte auf der Netzhaut:**\nVon jedem Punkt einer Lampe gehen Strahlen in viele Richtungen. Die Strahlen, die ins Auge fallen, werden von Hornhaut und Linse gebrochen und gebündelt. Beim scharf eingestellten Auge treffen sich alle Strahlen eines Lampenpunkts genau auf der Netzhaut wieder in einem Punkt. Die zwei Lampen haben verschiedene Orte, ihre Strahlen kommen aus verschiedenen Richtungen. Deshalb entstehen zwei getrennte Punkte.\nDie Strahlen kreuzen sich auf dem Weg durch das Auge. Die obere weiße Lampe wird deshalb unten auf der Netzhaut abgebildet, das Bild steht auf dem Kopf. Das Gehirn macht daraus wieder den richtigen Seheindruck.\n\n**3. Neue Linse:**\n- Rechnung und Schluss: Die alte Linse bildet bei 16 cm scharf ab, die neue erst bei 19 cm. Die Strahlen treffen sich bei der neuen Linse also erst weiter hinten. Die neue Linse bündelt daher **schwächer**.\n- Bei 16 cm zeigt die neue Linse überlappende Flecken. Die Strahlen haben sich dort noch nicht getroffen, und die Flecken der beiden Lampen überlappen sich.\n- Bei 19 cm zeigt die alte Linse unscharfe Flecken. Ihre Strahlen haben sich schon bei 16 cm getroffen und laufen danach wieder auseinander.\n- Probe: Beide Messwerte passen zu dem Schluss, dass die neue Linse schwächer bündelt.\n- Verlauf an der Stelle des alten scharfen Bildes: Die Strahlen einer Lampe laufen mit der neuen Linse bei 16 cm noch zusammen, sind aber noch nicht in einem Punkt vereint. Sie treffen sich erst hinter dieser Stelle bei etwa 19 cm.\n\n**4. Vom Lichtreiz bis zur Hand am Seil:**\n- Das Licht fällt durch Hornhaut, Pupille, Linse und Glaskörper auf die Netzhaut. Dort verändert es die elektrischen Signale der Sinneszellen. Die Zapfen sind für das Farbensehen zuständig.\n- Nervenzellen in der Netzhaut vergleichen die Signale benachbarter Stellen. Die Fortsätze vieler Nervenzellen bilden den Sehnerv. Durch ihn laufen elektrische Signale, kein Licht, zum Gehirn.\n- Die Sehbereiche im Gehirn verarbeiten Farbe, Ort und zeitliche Abfolge.\n- Die Farben allein helfen nicht, denn beide Lampen leuchten in der Probe nacheinander einmal. Entscheidend ist die Reihenfolge: erst Blau, dann Weiß. Das Gehirn vergleicht sie mit der gelernten Regel „Blau vor Weiß heißt Vorhang zu“. Dazu kommt die Lage, denn Weiß hängt oben.\n- Danach planen Bereiche im Gehirn die Bewegung. Signale laufen über das Rückenmark und die Nerven zu den Arm- und Handmuskeln. Die Muskeln ziehen sich zusammen, die Hand zieht am Seil.\n- Der Vorhang geht **zu**.\n\n**B · Die Bühnenkante**\n\n**5. Seine Probe:**\nSein Schluss stimmt nicht. Die Probe zeigt nur, dass jedes Auge für sich die kleine Schrift scharf erkennt, also die Sehschärfe. Das Abschätzen von Entfernungen funktioniert anders. Dabei sieht jedes Auge den Gegenstand aus einer etwas anderen Richtung, und das Gehirn verbindet beide Ansichten und nutzt die Unterschiede. Mit einem Auge zu testet er das gar nicht. Alkohol verändert die Arbeit der Nervenzellen. Er kann die Abstimmung der Augenmuskeln, die Verarbeitung im Gehirn und die Reaktion stören, auch wenn die Schrift scharf bleibt. Deshalb kann seine Abstandsschätzung trotzdem schlechter sein.\n\n**6. Alkohol und Augenverletzung:**\nMit Alkohol kann der Helfer den Abstand zur Bühnenkante oder zu anderen Kisten falsch schätzen. Seine Reaktion ist langsamer, und die Bewegungssteuerung ist ungenauer. Vielleicht sieht er sogar doppelt. Er könnte dann gegen eine Kiste oder Kante laufen oder stolpern. Eine Kistenkante, ein Splitter oder ein Gegenstand könnte dabei das Auge treffen und zum Beispiel die Hornhaut verletzen. Eine Schutzbrille würde helfen, aber Alkohol ist hier der falsche Begleiter. Wer getrunken hat, trägt keine Kisten an einer Bühnenkante.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Die Prüfung „Das Zeichen für den Vorhang“ ist aus meiner Sicht gemeistert und gespeichert.\n\n**A1 – Bau des Auges (4/4):** Du hast die Reihenfolge Hornhaut, Iris mit Pupille, Linse und Netzhaut richtig beschrieben. Du hast die Pupille als Öffnung gesehen und den Glaskörper zwischen Linse und Netzhaut genannt.\n\n**A2 – Lichtpunkte auf der Netzhaut (4/4):** Du hast erklärt, dass jede Lampe ihr Licht an einem eigenen Punkt bündelt. Du hast die Lage mit der Kreuzung der Strahlen begründet. Der Punkt der oberen weißen Lampe liegt unten, der der blauen Lampe oben.\n\n**A3 – Neue Linse (4/4):** Du hast richtig geschlossen, dass die neue Linse schwächer bündelt. Dafür hast du beide Abstände genutzt, 16 cm und 19 cm. Am alten Schirmplatz laufen die Strahlen noch aufeinander zu.\n\n**A4 – Signalweg (4/4):** Du bist von den Sinneszellen über den Sehnerv, in dem Signale und kein Licht laufen, ins Gehirn gekommen. Dort wird die Reihenfolge Blau vor Weiß mit der gelernten Regel verglichen. Dann bist du über Rückenmark und Nerven zur Hand am Seil gekommen. Der Vorhang geht zu.\n\n**B – Bühnenkante (4/4):** Du hast gesehen, dass die Probe nur die Sehschärfe jedes einzelnen Auges zeigt. Sie zeigt nicht, ob beide Augen gut zusammenarbeiten und den Abstand richtig einschätzen. Mit Alkohol kann die Abstandsschätzung schlechter werden. Das kann zu einem Sturz und zu einer Augenverletzung führen.\n\nAls Nächstes wäre das Thema „Bewegungsapparat von Insekten und Wirbeltieren vergleichen“ dran. Dabei geht es um Außen- und Innenskelett und darum, woran die Muskeln ziehen. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch Fragen zur Prüfung oder zur Musterlösung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08",
+      "expectedStateVersion": 23,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bc0cea7f-a1c3-5ecd-aa59-553eae95fb08",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 26.6
+   }
+  }
+ ]
+}

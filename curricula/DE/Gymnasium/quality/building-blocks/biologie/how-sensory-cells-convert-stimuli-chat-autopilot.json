@@ -1,0 +1,747 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "8f5b81fe-1059-542f-9fd3-eb1989487f7e",
+ "label": "how-sensory-cells-convert-stimuli",
+ "title": "Wie Sinneszellen Reize übersetzen",
+ "taskId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+ "contentSha256": "sha256:7a924f87e737458f518c3defc9e6f48b929fcaaffaa30c310f9cdf21c72abb49",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 34: the coach mistyped the name of get_skillpilot_exam_evaluation; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5295340fc4e67e19fc5dc7e3a36c2e6465a7f1a70703064908f92bc56e5da113"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "mating-and-competition-in-primates",
+   "the-african-origins-of-our-species",
+   "tools-language-and-dispersal",
+   "how-sensory-cells-convert-stimuli",
+   "nerves-and-hormones-under-stress",
+   "how-excitation-and-inhibition-interact",
+   "how-learning-changes-connections",
+   "recording-and-imaging-neural-activity",
+   "when-signals-in-the-brain-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-lk/autopilot/walk-autopilot-transcript-79.json",
+   "finalSha256": "sha256:64c74adcd3c8545fdbcb0ddde889f403491d9424dc9f381691782bf470487cac",
+   "sha256": "sha256:32d67cb1ed7c9bee2e29604bd8f87523ebdf44a425c778acb2da4c63c4c7d613",
+   "bytes": 317929,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 27,
+   "firstGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+   "chosenBy": "backend",
+   "startedInTurn": 26
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+     "completed": true,
+     "turn": 29,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+     "completed": true,
+     "turn": 32,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 30,
+   "conversation": 7,
+   "stoppedAtGoalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 31,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22b379233f58cc05d93bb3c4be4d9eceb07b679a07be3fd79296c99a793515b6",
+    "rubricRevision": "sha256:11c2f403d4e1d8bf5774b00b5a18be2e1545d6ac8fda8327ab1222cb80e82382",
+    "fingerprint": "sha256:6dcada399e75303e70570dccd8f164ff0df10d11ce0ac60fadf83d3ef7d1546e",
+    "passedAt": "2026-12-25T08:33:22.378151Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 33,
+   "taskCoverage": 1,
+   "handedInTurn": 34,
+   "evaluatedInTurn": 34,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 34,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 34,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22b379233f58cc05d93bb3c4be4d9eceb07b679a07be3fd79296c99a793515b6",
+    "rubricRevision": "sha256:11c2f403d4e1d8bf5774b00b5a18be2e1545d6ac8fda8327ab1222cb80e82382",
+    "fingerprint": "sha256:6dcada399e75303e70570dccd8f164ff0df10d11ce0ac60fadf83d3ef7d1546e",
+    "passedAt": "2026-12-25T08:33:22.378151Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+   "toTitle": "Hormonelle Steuerung verknüpfen",
+   "to": {
+    "block": "nerves-and-hormones-under-stress",
+    "unitId": "7184f324-b25a-5d43-a635-cd51f96024ce"
+   },
+   "turn": 34,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 26,
+   "goalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 32,
+   "goalId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:31:19.782Z",
+   "endedAt": "2026-12-25T08:31:57.190Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:31:58.026Z",
+   "endedAt": "2026-12-25T08:33:29.863Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "78748ef2-93fb-5ec3-8c1e-90e42b9ea863": "Rezeptorpotenziale und Sinneszellen",
+  "8b23f8fb-555d-5720-b5f2-dd6f28a0e786": "Sensorische Signaltransduktion und Codierung deuten",
+  "751fa8f5-a349-58ce-8a9e-a18b2b737fbf": "Was verrät die Strömung?",
+  "19758e09-1bc4-5ee4-bf52-89b3bc28e947": "Hormonelle Steuerung verknüpfen",
+  "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc": "Das Tor in der Bucht"
+ },
+ "cost": {
+  "coachUsd": 0.6564,
+  "learnerUsd": 0.2058,
+  "totalUsd": 0.8622
+ },
+ "startedAt": "2026-12-25T08:31:19.782Z",
+ "finishedAt": "2026-12-25T08:33:29.863Z",
+ "transcript": [
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die erste Saison**\n\n**1.** Ihnen fehlte vermutlich die Regel zum Zeitpunkt. Das Tor muss offen sein, wenn die Fische kurz vor dem höchsten Wasserstand hineinschwimmen. Sobald das Wasser zu sinken beginnt, muss es geschlossen werden, bevor die Fische hinausschwimmen. Bei Niedrigwasser sahen die Neuankömmlinge nur den Bau und das probeweise Schließen, aber nicht den richtigen Moment.\n\n**2.** Die Wirkung der Falle zeigt sich erst bei steigendem und fallendem Wasser. Fische kommen hinein, bleiben beim Rückgang in den tiefen Tümpeln und sind dann leicht zu fangen. Durch Sprache lässt sich das schon bei Niedrigwasser erfahren, etwa so: \"Schließt das Tor, sobald das Wasser fällt, dann bleiben die Fische in den Tümpeln.\" Sprache vermittelt also Abläufe, Zeitpunkte und Zweck, die man in diesem Moment nicht sehen kann.\n\n**3.** Sie sollen den Zaun und das Tor stehen lassen und beim nächsten Gezeitenwechsel rechtzeitig vor dem höchsten Wasserstand da sein. Sie sollen das Tor offen halten und schließen, sobald das Wasser fällt. Eine Markierung am Zaun hilft, den Wasserstand zu beobachten. Danach prüfen sie die Tümpel auf Fische.\n\n**4.** Rechnung (Kinder je anfänglichem Paar):\n- nur Vormachen: 81 : 45 = 1,8\n- Vormachen und Erklären: 60 : 25 = 2,4\n- Probe: 45 · 1,8 = 81 und 25 · 2,4 = 60. Der Unterschied beträgt 0,6 Kinder je Paar, also etwa 33 % mehr.\n\nDie Fangtechnik kann eine erbliche Variante nur dann begünstigen, wenn drei Dinge zusammenkommen. Erstens ist die Nahrung knapp, sodass nur mit der Technik genug Fisch gefangen wird. Zweitens hängt es von einer erblichen Variante ab, ob jemand die Technik lernt oder nutzt, etwa von einer Variante, die das Verstehen von Erklärungen erleichtert. Drittens haben Träger dieser Variante dadurch dauerhaft mehr erwachsene Kinder. Im Beispiel kommt der Unterschied von der Anleitung, also von der Kultur. Ohne Hinweis auf genetische Unterschiede zwischen den Gruppen ist er kein Beleg für Selektion einer Variante.\n\n**5.** Wer die erste Saison nicht überlebt, zählt zum Fortpflanzungserfolg dazu, denn Selektion wirkt auch über den Tod vor der Fortpflanzung. Teilte man durch die Paare der mittleren Spalte, ließe man diese Verluste weg. Dann wäre 81 : 36 = 2,25 und 60 : 24 = 2,5, also nur 0,25 Unterschied. Das unterschätzt den Vorteil, denn die Überlebensraten sind 36 : 45 = 80 % gegenüber 24 : 25 = 96 %.\n\n**6.** Beim Besiedeln neuer Lebensräume konnten Gruppen bewährtes Wissen über Nahrung, Wasser und Gefahren sofort übernehmen. Sie mussten nicht alles durch eigene riskante Versuche herausfinden. So passten sie sich schnell an neue Bedingungen an, ohne auf genetische Veränderung zu warten, und weniger Menschen starben.\n\n**7.** Bei mehreren schmalen Rinnen kann eine einzelne Person nicht alle Tore im richtigen Moment bedienen. Die Zusammenarbeit verändert sich: Aufgaben werden geteilt, jede Rinne bekommt eine Wache, und man verständigt sich durch Zurufe über den Wasserstand. Die Technik verändert sich auch: Es entstehen kleinere Tore oder Reusen für die Rinnen. Durch Sprache wird jede Verbesserung weitergegeben und von der nächsten Generation weiterentwickelt, statt jedes Mal neu erfunden zu werden.\n\n**8.** Aufgabe für Neuankömmlinge: Sie erreichen eine neue Küste mit anderem Gezeitenrhythmus und mehreren Rinnen. Sie sollen aus den Erzählungen der Eltern ableiten, dass das Tor kurz vor Hochwasser offen sein muss, und den Zeitpunkt vor Ort prüfen. Dann bauen sie je Rinne ein passendes Tor. Das Wissen reist also mit und wird an neue Bedingungen angepasst. So konnten Menschen immer neue Küsten und Lebensräume besiedeln, und das trug zur weltweiten Ausbreitung bei.\n\n**B · Spuren im Stein**\n\n**9.** Der Vorteil ist technisch plausibel. Beidseitiges Bohren verringert bei diesem Stein das Splittern, es gibt also weniger Ausschuss. Dazu passt, dass im Norden die Technik später übernommen wurde. Das ist aber nur ein Vorteil in der Herstellung. Ein Vorteil für Überleben und Fortpflanzung ist nicht gezeigt, denn Anhänger sind vermutlich Schmuck. Der Vorteil gilt nur für diesen Stein, und wie stark er ist, wissen wir nicht.\n\n**10.** Die DNA der nördlichen Skelette ähnelt sich vor und nach dem Wechsel stark und unterscheidet sich deutlich vom Süden. Das spricht klar gegen einen vollständigen Bevölkerungsaustausch, denn dann müsste sich die DNA nach dem Wechsel dem Süden annähern. Die Abfälle zeigen, dass die Anhänger vor Ort gefertigt wurden. Es bleiben Weitergabe der Technik und unabhängige Erfindung. Beide passen zu den Befunden. Die Technik könnte nachgeahmt worden sein. Ebenso könnten die Menschen im Norden das Splittern bemerkt und selbst die zweite Seite gebohrt haben, da der Vorteil naheliegt.\n\nSicherheit: Gegen den vollständigen Austausch ist der Schluss recht sicher, weil viele Skelette vorliegen. Eine kleine Zuwanderung wäre damit aber nicht ausgeschlossen, und Skelette sind nur eine Stichprobe. Zwischen Weitergabe und Erfindung kann ich nicht entscheiden, das bleibt offen.\n\n**11.** Am ehesten spräche eine Spur ohne praktischen Nutzen für Wissensaustausch, etwa gleiche willkürliche Eigenheiten wie ein bestimmtes Verzierungsmuster, ein gleicher Lochdurchmesser oder die gleiche Bohrreihenfolge. Auch Steine aus dem Süden, die im Norden liegen, würden Kontakt zeigen. Dazu käme eine sichere Datierung, nach der die Technik im Süden eindeutig älter ist als im Norden. Eine Technik mit klarem Nutzen kann auch unabhängig entstehen, willkürliche Merkmale dagegen eher nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Das Tor in der Bucht“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und nach meiner Einschätzung ist dieses Lernziel beherrscht.\n\n**A1 (3 von 3 Punkten):** Du hast die Torregel richtig erschlossen. Es ist offen, wenn die Fische hereinschwimmen, und wird beim fallenden Wasser geschlossen, bevor sie umkehren. Du hast auch erklärt, was Sprache schon bei Niedrigwasser vermitteln kann. Dein Rat für verspätet Eintreffende (beim nächsten Gezeitenwechsel rechtzeitig da sein) war sinnvoll.\n\n**A2 (3 von 3 Punkten):** Die Rechnung stimmt: 81 : 45 = 1,8 gegen 60 : 25 = 2,4, und du hast die Probe gemacht. Dass die erlernte Regel nicht vererbt wird, hast du sauber getrennt. Eine erbliche Variante kann nur begünstigt werden, wenn sie das Lernen oder Nutzen der Technik erleichtert und ihren Trägern dauerhaft mehr erwachsene Kinder bringt. Zur Bezugsgröße hast du richtig argumentiert: Wer die erste Saison nicht überlebt, gehört zum Fortpflanzungserfolg dazu.\n\n**A3 (3 von 3 Punkten):** Du hast die Wache pro Rinne, die geteilten Aufgaben und die kleineren Tore oder Reusen als Folgen der Weitergabe über Generationen beschrieben. Die Aufgabe für Neuankömmlinge an einer neuen Küste hast du überzeugend mit der Ausbreitung verbunden.\n\n**B (3 von 3 Punkten):** Du hast den Vorteil geprüft und festgehalten, dass er nur für die Herstellung gilt. Die DNA-Befunde sprechen klar gegen einen vollständigen Austausch. Weitergabe und unabhängige Erfindung bleiben möglich. Du hast die Sicherheit eingeschätzt und bedacht, dass kleine Zuwanderung nicht ausgeschlossen ist. Als zusätzliche Spur hast du willkürliche gemeinsame Merkmale und eine sichere Datierung genannt.\n\nDie Musterlösung geht ähnlich vor. Zusätzlich nennt sie als Spur für Wissensaustausch Herstellungsabfälle an mehreren Orten auf dem Weg nach Norden, die eine zeitliche und räumliche Abfolge zeigen. Das ergänzt deine Spuren gut.\n\nAls Nächstes wäre „Rezeptorpotenziale und Sinneszellen“ dran. Dabei geht es um abgestufte Spannungsänderungen und um primäre und sekundäre Sinneszellen. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 34.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rezeptorpotenziale und Sinneszellen\n\nDu hast im Kurs „Wie Sinneszellen Reize übersetzen“ schon die erregenden chemischen Synapsen gelernt. Darauf bauen wir jetzt auf.\n\n**Einstieg:** Eine Chilischote kommt direkt aus dem Kühlschrank, und trotzdem brennt sie im Mund wie heiße Suppe. Wie kann das sein? Hast du eine erste Idee, was in den Nervenendigungen der Mundschleimhaut passiert? Wenn du magst, schreib einfach auf, was du schon weißt oder vermutest. Wenn das Thema neu ist, erkläre ich es dir gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19758e09-1bc4-5ee4-bf52-89b3bc28e947"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass in den Nervenendigungen ein Rezeptorprotein sitzt, das auf Capsaicin reagiert, aber auch auf Hitze. Das öffnet wohl Ionenkanäle, es strömen Kationen ein und es entsteht ein Rezeptorpotenzial, und das Gehirn deutet das dann als \"heiß\", obwohl die Schote kalt ist.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du hast den Kern richtig erfasst:\n\n- Ein Kanal (TRPV1) reagiert auf Hitze und auf Capsaicin.\n- Er öffnet sich, und Kationen strömen ein (Na⁺ und Ca²⁺).\n- Das Ergebnis ist ein Rezeptorpotenzial.\n- Das Gehirn deutet die Erregung dieser Schmerz- und Hitzebahn als „heiß“. Eine eigene Geschmackszelle für „scharf“ braucht es dafür nicht.\n\nZwei Dinge fehlen noch: wie es nach dem Rezeptorpotenzial weitergeht und was ein Rezeptorpotenzial genau ist. Das übst du jetzt an einer Aufgabe, die beides verbindet.\n\n**Aufgabe: Wo setzt die Übertragung aus?**\n\nIn einem Modell reagieren die Zellen P und Q auf Berührung. Beide haben in Ruhe eine Membranspannung von −68 mV. Bei leichter Berührung misst man am gereizten Ort jeweils −62 mV, bei kräftiger Berührung −51 mV. Das sind Beispieldaten.\n\nBei kräftiger Berührung entstehen in einem Fortsatz von P Impulse. Q hat kein Axon. Bei ihr misst man die ersten Impulse in einer angrenzenden Nervenzelle, die nur von Q erregt wird.\n\na) Was verraten die Spannungswerte über das Rezeptorpotenzial? Ordne P und Q begründet den beiden Sinneszelltypen zu.\n\nb) Im Modell fällt bei P und Q nur die Freisetzung von Transmitter aus. Welche durch die kräftige Berührung ausgelösten Signale misst man dann noch an den bisherigen Messorten? Vergleiche mit dem Zustand ohne Störung.\n\nAntworte gern in eigenen Worten. Ich bewerte erst, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ruhe −68 mV. Leichte Berührung: −62 mV, also +6 mV Depolarisation. Kräftige Berührung: −51 mV, also +17 mV Depolarisation. Das Rezeptorpotenzial ist also graduiert: Je stärker der Reiz, desto größer die Änderung der Membranspannung. Es folgt nicht dem Alles-oder-nichts-Prinzip. Außerdem ist es hier noch unter einem typischen Schwellenwert von etwa −50 mV, deshalb entsteht am Ort der Reizung selbst kein Aktionspotenzial.\n\nZuordnung: P ist eine primäre Sinneszelle, denn sie ist selbst eine Nervenzelle mit Fortsatz, und in diesem Fortsatz entstehen die Impulse direkt. Q ist eine sekundäre Sinneszelle, denn sie hat kein Axon und gibt die Information über einen Transmitter an eine nachgeschaltete Nervenzelle weiter, in der erst die Aktionspotenziale entstehen.\n\n**b)** Ohne Störung:\n- P: Das Rezeptorpotenzial (−51 mV) entsteht am Reizort. Im Fortsatz entstehen Aktionspotenziale, die dann zum ZNS weitergeleitet werden.\n- Q: Das Rezeptorpotenzial entsteht an Q. Q setzt Transmitter frei, die nachgeschaltete Zelle wird erregt (EPSP), und dort entstehen Aktionspotenziale.\n\nMit ausgefallener Transmitterfreisetzung:\n- P: Die Rezeptorpotenziale entstehen weiter, denn sie hängen nur an den Kanälen, die auf den Reiz reagieren, nicht an der Synapse. Die Aktionspotenziale im Fortsatz entstehen ebenfalls weiter, weil sie direkt vom Rezeptorpotenzial ausgelöst werden. Es ändert sich an den bisherigen Messorten nichts. Erst an der nachgeschalteten Synapse im ZNS käme nichts mehr an.\n- Q: Das Rezeptorpotenzial misst man weiter (−51 mV, unverändert). Aber in der angrenzenden Nervenzelle misst man weder EPSP noch Aktionspotenziale, weil ohne Transmitter keine Erregung übertragen wird. Dort bleibt es beim Ruhepotenzial.\n\nZusammengefasst: Bei P bleibt alles an den Messorten wie ohne Störung, bei Q fällt das Signal in der nachgeschalteten Zelle aus, nur das Rezeptorpotenzial an Q bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. Das Lernziel „Rezeptorpotenziale und Sinneszellen“ gilt damit als gemeistert, und ich habe es gespeichert.\n\n**Was du richtig gemacht hast:**\n- **Rezeptorpotenzial:** Du hast +6 mV und +17 mV als abgestufte Depolarisationen beschrieben, die nicht nach dem Alles-oder-nichts-Prinzip ablaufen. Deine Zuordnung zu den Zelltypen war auch richtig.\n- **Zuordnung:** Du hast P und Q danach unterschieden, wo die ersten Aktionspotenziale entstehen. P ist primär, Q ist sekundär.\n- **Ausfall der Transmitterfreisetzung:** Du hast erkannt, dass die Rezeptorpotenziale an den Messorten erhalten bleiben. Bei P laufen die Impulse im Fortsatz weiter. Bei Q bleibt die nachgeschaltete Zelle auf dem Ruhepotenzial.\n\nEin kleiner Hinweis: Die −50 mV waren eine Annahme von dir. Das ist als Näherung in Ordnung. Die Schwelle ist aber je nach Zelle verschieden und im Modell nicht vorgegeben.\n\nAls Nächstes steht „Sensorische Signaltransduktion und Codierung deuten“ an. Dort geht es um den Weg vom Ionenstrom über das Rezeptorpotenzial bis zur Impulsfrequenz. Außerdem geht es darum, wie man Reizstärke und Reizdauer aus Impulsfolgen liest, auch bei Adaptation.\n\nMöchtest du direkt damit weitermachen, oder hast du zuerst noch Fragen zu Rezeptorpotenzialen und Sinneszellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt ist gespeichert, und beim nächsten Mal geht es mit „Sensorische Signaltransduktion und Codierung deuten“ weiter. Du hast heute gut gearbeitet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sensorische Signaltransduktion und Codierung deuten\n\nStell dir vor, ein Rucksackriemen drückt auf deine Schulter. Dann legt jemand ein Buch in den Rucksack. Ein einzelnes Aktionspotenzial (AP) sieht danach fast genauso aus wie vorher. Woran erkennt das Gehirn trotzdem, dass der Riemen jetzt stärker drückt?\n\n**Kurz zum Modell:** Druck verformt die Membran einer Nervenendigung in der Haut. Dadurch öffnen sich Kanäle für Kationen, die einströmen und die Membran depolarisieren. Diese Umwandlung eines Reizes in ein Zellsignal heißt Signaltransduktion. Bei stärkerem Druck öffnen sich mehr Kanäle. Es strömt mehr Ladung ein und das Rezeptorpotenzial wird größer. Die Axonmembran erreicht nach der kurzen Refraktärphase schneller wieder die Schwelle. Die APs folgen dichter aufeinander, und das Gehirn liest die Reizstärke an dieser Frequenz ab.\n\n**Aufgabe: „Ein Muskel bleibt gedehnt“**\n\nEin Modell zeigt eine primäre Sinneszelle in einem Muskel. Dehnung öffnet Kanäle für Natriumionen in der Nervenendigung. Bei gleichbleibender Dehnung schließen sich einige davon wieder. Ohne Dehnung entstehen im Modell keine Impulse.\n\nDie Tabelle zeigt Beispieldaten für gleich lange Abschnitte von je 200 ms. Jede Dehnung beginnt mit dem ersten Abschnitt und endet an einer Abschnittsgrenze. Bis zu ihrem Ende bleibt sie gleich stark und löst in jedem Abschnitt Impulse aus.\n\n| Dehnung | Impulse je Abschnitt in zeitlicher Folge |\n| --- | --- |\n| keine | 0, 0, 0, 0, 0 |\n| leicht | 8, 5, 5, 5, 0 |\n| kräftig | 16, 10, 0, 0, 0 |\n\n1. Erkläre die unterschiedlichen Anfangsfrequenzen vom Ionenstrom bis zum Aktionspotenzial. Berechne beide Frequenzen.\n2. Warum sinkt die Frequenz bei leichter Dehnung schon im nächsten Abschnitt? Bestimme die Dauer beider Reize. Woran erkennst du hier ihr Ende?\n3. Was ließe sich über die Dauer noch sagen, wenn sich während der Dehnung alle geöffneten Dehnungskanäle wieder schließen könnten?\n\nSchreib gern deine eigenen Gedanken dazu auf. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir die Stelle genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19758e09-1bc4-5ee4-bf52-89b3bc28e947"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Anfangsfrequenzen**\nRechenweg: Jeder Abschnitt dauert 200 ms = 0,2 s.\n- leichte Dehnung: 8 Impulse / 0,2 s = **40 Hz**\n- kräftige Dehnung: 16 Impulse / 0,2 s = **80 Hz**\n\nErklärung: Die Dehnung verformt die Membran der Nervenendigung. Bei kräftiger Dehnung öffnen sich mehr Na⁺-Kanäle als bei leichter. Es strömt mehr Na⁺ ein, die Depolarisation und damit das Rezeptorpotenzial werden größer. Das Rezeptorpotenzial ist abgestuft, also nicht „alles oder nichts“. Am Axonanfang liegt das Membranpotenzial dann länger oder stärker über der Schwelle. Nach jeder Refraktärphase wird die Schwelle schneller wieder erreicht, und die APs folgen dichter aufeinander. Die APs selbst sind alle gleich groß. Die Reizstärke steckt nur in der Frequenz.\nKontrolle: 80 Hz ist doppelt so viel wie 40 Hz, und die kräftige Dehnung gibt das stärkere Rezeptorpotenzial. Das passt.\n\n**Teil 2: Absinken und Dauer**\nDas Absinken (leicht 8 → 5, kräftig 16 → 10) kommt von der Adaptation. Bei gleichbleibender Dehnung schließen sich einige Na⁺-Kanäle wieder. Dann strömt weniger Na⁺ ein, das Rezeptorpotenzial sinkt und die Frequenz fällt. Das passiert schon im zweiten Abschnitt, weil die Kanäle direkt nach dem Öffnen anfangen sich zu schließen. Der Reiz ist dabei nicht schwächer geworden.\n\nDauer:\n- leicht: Impulse in 4 Abschnitten (8, 5, 5, 5), im 5. Abschnitt 0. Das sind 4 · 200 ms = **800 ms**.\n- kräftig: Impulse in 2 Abschnitten (16, 10), danach 0. Das sind 2 · 200 ms = **400 ms**.\n\nDas Ende erkenne ich daran, dass die Frequenz auf 0 fällt. Ohne Dehnung entstehen im Modell keine Impulse. Eine 0 direkt nach Abschnitten mit Impulsen heißt also: Die Dehnung ist vorbei. Das bloße Absinken (z. B. 16 → 10) zeigt kein Ende an, denn es kommen ja noch Impulse.\n\n**Teil 3: Wenn sich alle Kanäle wieder schließen könnten**\nDann könnte die Frequenz auch bei anhaltender Dehnung auf 0 fallen. Eine 0 hieße dann zwei Dinge: Die Dehnung ist vorbei, oder die Zelle ist vollständig adaptiert. Das Ende der Impulse zeigt dann nicht mehr sicher das Ende des Reizes. Über die Dauer ließe sich nur noch sagen, dass die Dehnung mindestens bis zum letzten Abschnitt mit Impulsen angedauert hat. Sie könnte aber danach noch weitergehen. Die Zelle würde dann vor allem Änderungen melden, also den Beginn einer Dehnung, aber nicht mehr, wie lange sie anhält.",
+   "coach": [
+    "Das Ziel „Sensorische Signaltransduktion und Codierung deuten“ ist nach deiner Einschätzung gemeistert und gespeichert. Deine Lösung war in allen drei Teilen stimmig.\n\n- **Teil 1:** Du hast beide Frequenzen richtig berechnet (8 Impulse in 0,2 s sind 40 Hz, 16 Impulse in 0,2 s sind 80 Hz). Die Kette Na⁺-Einstrom, größeres Rezeptorpotenzial, schnelleres Erreichen der Schwelle und dichtere APs hast du sauber erklärt. Besonders gut finde ich, dass du das abgestufte Rezeptorpotenzial vom Alles-oder-nichts-AP abgegrenzt hast.\n- **Teil 2:** Das Absinken hast du mit Adaptation begründet, also damit, dass sich Kanäle wieder schließen. Du hast außerdem erkannt, dass der Reiz selbst nicht schwächer wird. Die Dauern stimmen (800 ms und 400 ms). Dein Argument, dass die 0 als Ende gilt, weil ohne Dehnung keine Impulse entstehen, ist richtig. Das bloße Absinken zeigt dagegen kein Ende an.\n- **Teil 3:** Du hast die Grenze der Deutung genau getroffen. Fällt die Frequenz bei vollständiger Adaptation auf 0, sagt das nur noch „mindestens bis hierhin“ über die Dauer aus. Die Zelle meldet dann vor allem Änderungen.\n\nAls Nächstes steht in deinem Lernpfad eine Prüfung an: „Was verrät die Strömung?“. Dabei vergleichst du zwei Sinneszelltypen und erschließt aus Nervenimpulsen den Verlauf einer Wasserbewegung. Sie läuft wie eine Klausur ab. Du bekommst alle Teile auf einmal und gibst deine Lösung einmal ab, ohne Hinweise vorher.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu Signaltransduktion und Codierung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8b23f8fb-555d-5720-b5f2-dd6f28a0e786",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was verrät die Strömung?\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\nEin Zebrafisch spürt Wasserbewegungen mit der Seitenlinie, einer Reihe von Sinnesorganen an der Flanke. Das Wasser verbiegt dort feine Fortsätze einer Haarzelle H. Sie gibt an einer Synapse einen erregenden Transmitter an die Nervenzelle N ab. Zum Vergleich dient eine Riechzelle R des Fisches. Ihr eigener Fortsatz leitet Aktionspotenziale zum Gehirn.\n\n**A · Die Spur im Wasser**\n\nDie Tabelle enthält Beispieldaten für ein vereinfachtes Modell. Schon in Ruhe sind einige Kanäle an den Fortsätzen von H offen. Durch sie strömen positive Ionen ein. Eine Auslenkung zum Kopf schließt einen Teil dieser Kanäle. Die Transmitterabgabe hängt vom Einstrom durch spannungsabhängige Calciumkanäle am anderen Ende von H ab.\n\n| Auslenkung | Spannung in H | Impulse in N je 150 ms |\n| --- | --- | --- |\n| keine | −54 mV | 9 |\n| schwach zum Schwanz | −47 mV | 13 |\n| stark zum Schwanz | −41 mV | 21 |\n| zum Kopf | −59 mV | 7 |\n\n1. Ordne H und R den beiden Sinneszelltypen zu. Vergleiche ihre Signalwege vom örtlichen Rezeptorpotenzial bis zum ersten Aktionspotenzial. Zeige mit zwei Spannungsänderungen gegenüber der Ruhe, was „abgestuft“ bedeutet.\n2. Erkläre die Impulsfolge bei Auslenkung zum Kopf im Vergleich zur Ruhe. Verfolge die Ionenströme von den Fortsätzen bis zur Synapse und beziehe die Schwelle in N ein. Was ändert sich an der Höhe eines einzelnen Impulses?\n3. Im Modell gilt für jedes Zeitfenster genau eine Tabellenzeile. Wechsel sind nur an den Grenzen möglich. Ein Gerät meldet für aufeinanderfolgende Fenster 9, 21, 21, 7, 7, 7, 9, 13, 9 Impulse. Rekonstruiere die Richtung und Dauer jeder Auslenkung. Gib auch ihre Stärke an, soweit die Daten das zulassen. Begründe deine Zuordnung und bestimme, ob und wie lange zwischen den Auslenkungen Ruhe herrscht.\n\n**B · Eine Lücke im Protokoll**\n\nBei einer weiteren Aufnahme hat das Gerät nur die Summe gespeichert. In 450 ms waren es 39 Impulse. Die Fortsätze waren in jedem Fenster entweder in Ruhe oder zum Schwanz ausgelenkt. Eine Schülerin meint, eine durchgehend schwache Auslenkung passe zur Summe. Eine starke Auslenkung sei damit ausgeschlossen.\n\n4. Prüfe beides rechnerisch und erkläre, welche Information durch das Addieren verloren geht.\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Wenn du sie in mehreren Nachrichten abgibst, sag mir bitte Bescheid, wann sie vollständig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nZuordnung:\n- H ist eine sekundäre Sinneszelle. Sie hat kein eigenes Axon und gibt an einer Synapse Transmitter an N ab.\n- R ist eine primäre Sinneszelle. Ihr eigener Fortsatz leitet die Aktionspotenziale (APs) zum Gehirn.\n\nSignalweg bei H:\n1. Die Auslenkung der Fortsätze ändert die Zahl der offenen Kationenkanäle.\n2. Dadurch ändert sich der Ioneneinstrom, und es entsteht ein Rezeptorpotenzial (die Spannung in H).\n3. Das Rezeptorpotenzial ändert, wie viele spannungsabhängige Ca²⁺-Kanäle am anderen Zellende offen sind.\n4. Der Ca²⁺-Einstrom steuert die Transmitterfreisetzung.\n5. In N entsteht ein postsynaptisches Potenzial (EPSP).\n6. Erreicht es am Axonanfang von N die Schwelle, entsteht das erste AP.\n\nSignalweg bei R:\n1. Ein Duftstoff bindet am Rezeptor im Fortsatz und öffnet Kanäle.\n2. Es entsteht ein Rezeptorpotenzial am Fortsatz.\n3. Es breitet sich zum Axonanfang derselben Zelle aus.\n4. Dort entsteht bei Erreichen der Schwelle das erste AP. Es gibt keine Synapse und keinen Transmitter dazwischen.\n\n„Abgestuft\" zeigt sich in H an der Spannungsänderung gegenüber der Ruhe von −54 mV:\n- schwach zum Schwanz: −47 mV, also +7 mV\n- stark zum Schwanz: −41 mV, also +13 mV\n\nDer stärkere Reiz gibt die größere Änderung. Das Rezeptorpotenzial ist also nicht alles oder nichts.\n\n**Teil 2**\n\nDie Auslenkung zum Kopf schließt einen Teil der in Ruhe offenen Kanäle. Es strömen weniger positive Ionen ein, und H hyperpolarisiert von −54 auf −59 mV (−5 mV). Dadurch sind weniger spannungsabhängige Ca²⁺-Kanäle offen, es strömt weniger Ca²⁺ ein, und es wird weniger Transmitter freigesetzt. Das EPSP in N ist kleiner, die Schwelle wird seltener oder langsamer erreicht, und es entstehen 7 statt 9 Impulse je 150 ms. Die Höhe eines einzelnen Impulses ändert sich nicht, denn APs folgen dem Alles-oder-nichts-Prinzip. Nur die Frequenz ändert sich.\n\n**Teil 3**\n\nZuordnung der Zahlen: 9 = Ruhe, 13 = schwach zum Schwanz, 21 = stark zum Schwanz, 7 = zum Kopf. Jede Zahl kommt nur in einer Tabellenzeile vor, die Zuordnung ist also eindeutig.\n\n| Fenster | Impulse | Zustand |\n| --- | --- | --- |\n| 1 | 9 | Ruhe (150 ms) |\n| 2–3 | 21, 21 | stark zum Schwanz (300 ms) |\n| 4–6 | 7, 7, 7 | zum Kopf (450 ms) |\n| 7 | 9 | Ruhe (150 ms) |\n| 8 | 13 | schwach zum Schwanz (150 ms) |\n| 9 | 9 | Ruhe (150 ms) |\n\nZur Stärke:\n- Die Stärke ist nur bei den Schwanz-Auslenkungen angebbar: stark (−41 mV) und schwach (−47 mV).\n- Für die Kopf-Auslenkung gibt die Tabelle nur eine Stufe (−59 mV). Ihre Stärke kann ich nicht weiter abstufen.\n\nZur Ruhe:\n- Zwischen der starken Schwanz-Auslenkung und der Kopf-Auslenkung herrscht keine Ruhe, der Wechsel erfolgt direkt an der Fenstergrenze.\n- Zwischen der Kopf-Auslenkung und der schwachen Schwanz-Auslenkung liegt genau 150 ms Ruhe.\n- Am Anfang und am Ende liegt jeweils mindestens 150 ms Ruhe. Was davor und danach war, zeigen die Daten nicht.\n- Die zwei Fenster mit 21 könnten auch zwei aufeinanderfolgende gleich starke Auslenkungen sein. Das gilt ebenso für die drei Fenster mit 7. Die Daten zeigen nur, dass der Zustand 300 ms bzw. 450 ms lang gleich war.\n\n**Teil 4**\n\n450 ms sind 3 Fenster zu je 150 ms. Mögliche Werte je Fenster sind 9 (Ruhe), 13 (schwach) und 21 (stark).\n\nDie Behauptung der Schülerin teilweise stimmt: Durchgehend schwach ergibt 3 · 13 = 39. Das passt zur Summe.\n\nDie zweite Behauptung stimmt dagegen nicht. Eine starke Auslenkung ist nicht ausgeschlossen: 21 + 9 + 9 = 39. Das ist ein Fenster stark und zwei Fenster Ruhe, in drei möglichen Reihenfolgen.\n\nIch habe alle Fälle geprüft:\n- Mit zwei starken Fenstern wäre die Summe schon 42 und damit zu groß.\n- Ohne starkes Fenster ergeben nur 13 + 13 + 13 genau 39. Die anderen Kombinationen aus 9 und 13 ergeben 27, 31 oder 35.\n\nAlso gibt es vier Lösungen: dreimal schwach oder eine Kombination aus einmal stark und zweimal Ruhe.\n\nBeim Addieren geht Folgendes verloren:\n- die zeitliche Reihenfolge,\n- die Stärke der einzelnen Auslenkungen,\n- die Dauer der einzelnen Zustände.\n\nNur der Mittelwert von 13 Impulsen je Fenster bleibt übrig, und der passt zu mehreren Verläufen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was verrät die Strömung?“ mit **12 von 12 Punkten** bestanden. Die Bestehensgrenze lag bei 10 Punkten. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Signalwege (3/3):** Du hast H als sekundäre und R als primäre Sinneszelle zugeordnet. Bei H hast du den Weg über Rezeptorpotenzial, Ca²⁺-Kanäle, Transmitter und EPSP bis zum ersten AP in N beschrieben. Bei R liegt das erste AP im eigenen Axon. Als Spannungsänderungen hast du +7 mV und +13 mV gegenüber der Ruhe angegeben und damit „abgestuft“ gezeigt.\n- **A2, Auslenkung zum Kopf (3/3):** Du hast die Kette vollständig verfolgt: weniger Kationeneinstrom, Hyperpolarisation auf −59 mV, weniger Ca²⁺, weniger Transmitter, kleineres EPSP und seltenere Schwelle in N. Du hast ausdrücklich genannt, dass die Impulshöhe gleich bleibt (Alles-oder-nichts).\n- **A3, Rückwärtsfrage (3/3):** Richtung, Stärke und Dauer jeder Auslenkung stimmen mit der Musterlösung überein. Dasselbe gilt für die 150 ms Ruhe zwischen Kopf- und Schwanz-Auslenkung. Besonders gut war dein Hinweis, dass für die Kopf-Auslenkung keine Stärkestufen unterscheidbar sind. Ebenso gut war der Hinweis, dass mehrere gleiche Fenster auch mehrere Auslenkungen sein könnten.\n- **B, Lücke im Protokoll (3/3):** 13 + 13 + 13 = 39 und 21 + 9 + 9 = 39 zeigen, dass die Summe nicht eindeutig ist. Du hast alle Kombinationen systematisch geprüft und vier Lösungen gefunden. Du hast benannt, dass Reihenfolge, Stärke und Dauer verloren gehen. Die Musterlösung nennt dafür den Unterschied zwischen einem kurzen kräftigen und einem anhaltenden schwachen Reiz.\n\nDie Musterlösung ist nur eine Referenz, und dein Weg war ihr mindestens gleichwertig.\n\n**Wie es weitergeht:** Als Nächstes steht „Hormonelle Steuerung verknüpfen“ an. Dort geht es darum, wie neuronale und hormonelle Steuerung in einem Regelkreis zusammenwirken, am Beispiel einer Stressreaktion. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:dc13a36fcaa63fba]",
+     "input": {
+      "goalId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+      "expectedStateVersion": 20,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "751fa8f5-a349-58ce-8a9e-a18b2b737fbf",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 26.3
+   }
+  }
+ ]
+}

@@ -1,0 +1,862 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "eb39b4d3-e843-546a-948c-0b4fbdc3f839",
+ "label": "the-role-of-heat-in-snakes-lives",
+ "title": "Wärme im Leben der Schlangen",
+ "taskId": "f88fec22-0349-5125-9381-ff3197f49b92",
+ "contentSha256": "sha256:e851b9662aa4774e931336c73225266b9677d0d83c6a8b2d9427c7a19efa3212",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 92,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/autopilot/walk-autopilot-transcript-92.json",
+   "finalSha256": "sha256:eb4060069e0d8b224b1c452c4d81f24322498d85fa12b16ff1971b0230c81707",
+   "sha256": "sha256:f8db92a1463d551aee20461c35d362849a8bac9f3542a287216a973ee7b5fede",
+   "bytes": 295880,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 15,
+   "firstGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+   "chosenBy": "backend",
+   "startedInTurn": 14
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+     "completed": true,
+     "turn": 17,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+     "completed": true,
+     "turn": 20,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6faa6c23-00c9-5758-bd98-01825692abb2",
+     "completed": true,
+     "turn": 22,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 18,
+   "conversation": 5,
+   "stoppedAtGoalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 19,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f88fec22-0349-5125-9381-ff3197f49b92",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2292f2486ff60f840157ad13be8bf069f112c9d9b2e0558e58b2d66eeac646bf",
+    "rubricRevision": "sha256:7b5c8c80902c437f4c79a5d104ff7cb9f2a700cbf37a1d06840e8c8e99010b44",
+    "fingerprint": "sha256:3156369e55c697f1f184f1c1f01f2d5bebca5bea19b17b1b992931fb36c06541",
+    "passedAt": "2026-12-25T09:11:51.785336Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 23,
+   "taskCoverage": 0.971,
+   "handedInTurn": 24,
+   "evaluatedInTurn": 24,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 24,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 24,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2292f2486ff60f840157ad13be8bf069f112c9d9b2e0558e58b2d66eeac646bf",
+    "rubricRevision": "sha256:7b5c8c80902c437f4c79a5d104ff7cb9f2a700cbf37a1d06840e8c8e99010b44",
+    "fingerprint": "sha256:3156369e55c697f1f184f1c1f01f2d5bebca5bea19b17b1b992931fb36c06541",
+    "passedAt": "2026-12-25T09:11:51.785336Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+   "toTitle": "Haut- und Lungenatmung",
+   "to": {
+    "block": "from-tadpole-to-frog",
+    "unitId": "49e9aa0f-1ef4-5fd1-a679-098a2d9ef81e"
+   },
+   "turn": 24,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 14,
+   "goalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 17,
+   "goalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "6faa6c23-00c9-5758-bd98-01825692abb2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "f88fec22-0349-5125-9381-ff3197f49b92",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:10:04.653Z",
+   "endedAt": "2026-12-25T09:10:34.873Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:10:35.546Z",
+   "endedAt": "2026-12-25T09:11:57.730Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2f462b79-4ebc-5ab5-9e72-91135c5252c7": "Körpertemperatur regulieren",
+  "e4791f8d-ea87-504b-979e-2f976e72e66d": "Verbreitung und Umweltfaktoren",
+  "6faa6c23-00c9-5758-bd98-01825692abb2": "Wärmesinnesorgan",
+  "f88fec22-0349-5125-9381-ff3197f49b92": "Abend im Tal der Schlangen",
+  "6e2dae03-9ea9-5466-b93e-13adcfb01245": "Haut- und Lungenatmung",
+  "c9529117-b9fd-5151-8849-74cf377a61d4": "Wer hat am Laubhügel gegraben?"
+ },
+ "cost": {
+  "coachUsd": 0.6194,
+  "learnerUsd": 0.1427,
+  "totalUsd": 0.7621
+ },
+ "startedAt": "2026-12-25T09:10:04.653Z",
+ "finishedAt": "2026-12-25T09:11:57.730Z",
+ "transcript": [
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die fehlende Szene**\n\n**Brutpflege im Vergleich:**\nDie Kohlmeise brütet die Eier selbst aus, das Weibchen sitzt darauf und wärmt sie mit der Körperwärme. Nach dem Schlüpfen füttern beide Eltern die Jungen mit Raupen. Die Jungen sind Nesthocker und brauchen diese Versorgung. Beim Buschhuhn wärmt der Laubhügel die Eier. Das Männchen kontrolliert die Temperatur mit dem Schnabel und regelt sie, indem es Laub abträgt oder nachlegt. Nach dem Schlüpfen gibt es keine Brutpflege mehr.\n\n**Woran man erkennt, dass die Küken keine Hilfe brauchen:**\nSie graben sich selbst aus dem Hügel und sind dann auf sich gestellt. Das heißt, sie sind schon fit und gut entwickelt (Nestflüchter-Typ), wenn sie schlüpfen.\n\n**Die Szene mit der Hitze:**\nDer übliche Bereich ist 33 bis 38 °C. Morgens sind es 35 °C, das liegt im Bereich. Mittags sind es 40 °C, das liegt darüber, also ist es zu heiß. Abends sind es 36 °C, das liegt wieder im Bereich. Die Szene gehört zwischen die Mittagsaufnahme und die Abendaufnahme. Direkt nach der Messung mit 40 °C trägt das Männchen Laub ab, damit die Wärme entweichen kann. Danach sinkt die Temperatur auf 36 °C.\n\n**Die Ringelnatter:**\nIm Ei liegt zuerst ein winziger Embryo auf dem großen Dotter. Er ist vom Amnion mit Fruchtwasser umgeben, das ihn feucht hält und schützt. Der Embryo wächst und ernährt sich vom Dotter. Nach und nach bilden sich Kopf, Augen und die Organe. Der Dotter wird dabei immer kleiner. Wenn der Dotter fast aufgebraucht ist, ist die Schlange fertig entwickelt und durchbricht mit dem Eizahn die pergamentartige Schale. Sie ist dann eine kleine Schlange, die schon aussieht wie eine erwachsene. Eine Verwandlung gibt es nicht. Erkennbar ist die Ähnlichkeit an der Körperform: der lange Körper ohne Beine, die Schuppenhaut und bei der Ringelnatter die gelben Flecken am Hinterkopf.\n\n**B · Der Filmkommentar**\n\nDer erste Satz stimmt. Beim Verrotten wird Wärme frei, also können die Pflanzenreste in beiden Haufen die Eier wärmen. Der zweite Satz stimmt nicht. Die Nahrung kommt nicht aus den Pflanzenresten. Bei beiden Tieren ernährt sich der Embryo im Ei vom Dotter, den die Mutter mitgegeben hat. Das Ei ist vorher schon versorgt. Während des Wachstums wird der Vorrat im Dotter immer kleiner, weil der Embryo ihn verbraucht. Erst nach dem Schlüpfen suchen Küken und Schlange ihre Nahrung selbst, das Buschhuhnküken zum Beispiel am Boden. Die Raupen der Meisen spielen hier keine Rolle, denn das Buschhuhn und die Ringelnatter füttern ihre Jungen nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist die Prüfung „Wer hat am Laubhügel gegraben?“ gemeistert und gespeichert.\n\n**A · Brutpflege (3/3):** Du hast die Pflege beider Vögel von den Eiern bis nach dem Schlüpfen verglichen. Die Meise wärmt die Eier selbst und füttert die Jungen weiter. Beim Buschhuhn regelt das Männchen die Wärme im Hügel, danach gibt es keine Pflege mehr. Dass die Küken sich selbst herausgraben, hast du als Beleg genannt.\n\n**A · Fehlende Szene (3/3):** Die Szene gehört zwischen Mittag und Abend. Du hast mit beiden Werten begründet: 40 °C liegen über dem Bereich, und 36 °C sind wieder im üblichen Bereich.\n\n**A · Ringelnatter (3/3):** Du bist vom Embryo auf dem Dotter ausgegangen. Dann hast du Hülle, Wachstum, Kopf, Augen und Organe und schließlich das Schlüpfen beschrieben. Als sichtbares Merkmal hast du den langen Körper ohne Beine genannt.\n\n**B · Filmkommentar (3/3):** Die Wärme von außen und die Nahrung im Ei hast du sauber getrennt. Der Dotter ist die Nahrung, und sein Vorrat wird beim Wachsen kleiner. Den zweiten Satz hast du als falsch erkannt.\n\nDie Musterlösung deckt sich mit deiner Abgabe. Du hast sie sogar um das Fruchtwasser ergänzt.\n\nAls Nächstes kommt „Körpertemperatur regulieren“. Dabei geht es um Strategien wechselwarmer Tiere, zum Beispiel einer Eidechse zwischen Sonne und Schatten. Passt das für dich, oder möchtest du zur Prüfung noch etwas besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Körpertemperatur regulieren\n\nWillkommen zurück! Wir machen mit Biologie weiter, im Abschnitt „Wärme im Leben der Schlangen“.\n\n**Einstiegsfrage:** Morgens liegt eine Eidechse auf einem sonnigen Stein. Mittags verschwindet sie unter demselben Stein. Warum verlässt sie ihren Sonnenplatz?\n\nSchreib mir gern deine erste Idee dazu. Dir fehlt vielleicht noch etwas, oder du bist unsicher? Dann erkläre ich dir die Zusammenhänge mit einem Beispiel.\n\nFalls du dieses Ziel schon einmal angefangen hast: Sag mir kurz, was du davon schon gelöst hast. Dann stelle ich dir eine passende neue Aufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e4791f8d-ea87-504b-979e-2f976e72e66d"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Eidechse wird mittags zu heiß. Sie ist wechselwarm und kann ihre Temperatur nicht selbst regeln, deshalb geht sie in den Schatten unter den Stein, damit sie nicht überhitzt.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast erkannt, dass die Eidechse mittags überhitzen kann und deshalb in den kühleren Schatten geht.\n\nEine Sache würde ich präzisieren. Wechselwarme Tiere regeln ihre Temperatur durchaus. Sie machen es aber nicht über den Stoffwechsel im Körper, wie wir es tun. Sie regeln sie über ihr **Verhalten**, zum Beispiel durch den Wechsel des Platzes. Genau das tut die Eidechse hier. Ihre Körpertemperatur hängt stark von der Umgebung ab. Darum kann sie diese Temperatur nur beeinflussen, indem sie sich einen passenden Ort sucht.\n\nJetzt wende das auf einen neuen Fall an:\n\n**Eine Wolke über der Wiese**\nEin wechselwarmer Schmetterling sitzt mit ausgebreiteten Flügeln in der Morgensonne. Eine Wolke verdeckt die Sonne. Die Luft bleibt zunächst gleich warm.\n\n1. Warum kann sich der Falter jetzt trotzdem langsamer aufwärmen?\n2. Die Sonne kommt wieder und am Mittag wird dem Falter sehr heiß. Beschreibe, wie er zwischen der offenen Wiese und dem kühlen Schatten einer Hecke wechseln kann, um beweglich zu bleiben.\n3. Warum wäre es ungünstig, bis zum kalten Abend im Schatten zu bleiben?\n\nAntworte gern in eigenen Worten. Du kannst auch nachfragen, wenn dir etwas unklar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Wenn die Wolke die Sonne verdeckt, bekommt der Falter weniger Strahlungswärme. Er nimmt seine Wärme hauptsächlich von außen auf, und die Luft allein wärmt ihn nur wenig. Deshalb steigt seine Körpertemperatur langsamer oder sinkt sogar ein bisschen.\n\n2. Wenn es ihm zu heiß wird, fliegt er in den Schatten der Hecke und kühlt dort ab. Wenn er wieder abgekühlt ist, kann er zurück auf die offene Wiese in die Sonne. So wechselt er hin und her und hält seine Temperatur in einem Bereich, in dem er sich gut bewegen kann. Er kann auch die Flügel anders stellen, zum Beispiel zusammenklappen, damit er weniger Sonne abbekommt.\n\n3. Am kalten Abend ist es im Schatten kühl. Dann wird der Falter zu kalt und ist steif, weil seine Körpertemperatur mit der Umgebung sinkt. Er kann sich kaum bewegen, kann nicht gut fliehen und nicht nach Nahrung suchen. Außerdem hat er dann keine Möglichkeit mehr, sich in der Sonne aufzuwärmen, weil die Sonne weg ist.",
+   "coach": [
+    "Sehr gut gemacht! Meiner Einschätzung nach hast du dieses Lernziel gemeistert, und ich habe es gespeichert.\n\nDas hast du gezeigt:\n- **Warum die Sonne wichtig ist:** Ein wechselwarmes Tier nimmt Wärme vor allem von außen auf. Wenn die Wolke die Sonnenstrahlung abschwächt, erwärmt sich der Falter langsamer.\n- **Wechsel zwischen Sonne und Schatten:** Du hast beschrieben, wie der Falter bei Hitze in den Schatten fliegt und danach zurück in die Sonne. So bleibt er in einem Temperaturbereich, in dem er beweglich ist.\n- **Eine zweite Methode:** Er kann seine Flügelstellung ändern. Das hast du selbst ergänzt.\n- **Die Gefahr beim Auskühlen:** Im Schatten am kalten Abend wird er steif. Dann kann er weder fliehen noch Nahrung suchen. Dass dann keine Sonne zum Aufwärmen mehr da ist, hast du ebenfalls erkannt.\n\nAls nächstes Thema ist **„Verbreitung und Umweltfaktoren“** vorgesehen. Dabei geht es darum, Verbreitungskarten zu lesen und zu deuten, welche Umweltfaktoren dahinterstecken.\n\nPasst es dir weiterzumachen, oder möchtest du noch bei der Körpertemperatur bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Dein Fortschritt ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verbreitung und Umweltfaktoren\n\nSchön, dass du weitermachst! Heute geht es um Biologie, Klasse 6, in der Einheit „Wärme im Leben der Schlangen“.\n\n**Einstiegsfrage:** An der Küste sonnen sich Eidechsen. Weiter oben in den Bergen hat die Wandergruppe keine gesehen. Was kannst du daraus über ihren Lebensraum erfahren?\n\nHier ist eine erfundene Verbreitungskarte. Jeder Punkt steht für einen Fund der Art. Ein Strich heißt: kein Fund.\n\n| | Küste | Berge |\n| --- | --- | --- |\n| Norden | • • | – |\n| Süden | • • • | – |\n\nAlle fünf Punkte liegen an der Küste. In den Bergen ist es kühler. Temperatur, Sonnenlicht und Bodenfeuchte heißen **abiotische Faktoren**, also Einflüsse der unbelebten Umwelt.\n\nBeweist die Karte, dass es den Eidechsen in den Bergen zu kalt ist? Nein. Dort gab es vielleicht weniger Futter, oder die Gruppe war nur kurz dort. Die Punkte zeigen nur, wo jemand Tiere entdeckt hat. Warum sie dort leben, musst du erst herausfinden.\n\n**Deine Aufgabe: Schnecken im Park**\n\nEine erfundene Parkkarte zeigt Funde einer Schneckenart. Ein Stern bedeutet Fund, ein Strich bedeutet kein Fund. Der westliche Teil liegt im Schatten, der östliche in der Sonne.\n\n| | West | Ost |\n| --- | --- | --- |\n| Nord, feucht | ★ | – |\n| Süd, trocken | ★ | – |\n\n1. Beschreibe, wo die Art gefunden wurde.\n2. Passt die Bodenfeuchte oder der Schatten besser zum Muster? Begründe das mit einem Vergleich von Feldern.\n3. Was müsstest du über die Suche wissen, bevor du die Funde vergleichst?\n\nProbier es gern zuerst allein. Wenn du eine Erklärung oder einen Tipp brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6faa6c23-00c9-5758-bd98-01825692abb2"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Schnecken wurden nur im Westen gefunden, und zwar im Norden (feucht) und im Süden (trocken). Im Osten gab es keinen Fund, weder im Norden noch im Süden.\n\n2. Der Schatten passt besser. Ich vergleiche die Felder: Nord-West (feucht, Schatten) und Süd-West (trocken, Schatten) haben beide einen Fund, obwohl die Feuchte verschieden ist. Nord-Ost (feucht, Sonne) und Süd-Ost (trocken, Sonne) haben beide keinen Fund, obwohl der Norden feucht ist. Wenn die Feuchte entscheidend wäre, müssten Nord-West und Nord-Ost gleich sein. Sie unterscheiden sich aber, und zwar nach Schatten oder Sonne. Beweisen kann ich es trotzdem nicht.\n\n3. Ich müsste wissen, wie lange und wie gründlich in jedem Feld gesucht wurde, ob in allen vier Feldern gleich lang und von gleich vielen Leuten. Auch die Tageszeit und das Wetter wären wichtig, weil Schnecken bei Sonne vielleicht versteckt sind und deshalb übersehen wurden.",
+   "coach": [
+    "Das hast du sehr gut gemacht. Nach meiner Einschätzung hast du dieses Lernziel (Verbreitung und Umweltfaktoren) gemeistert, und es ist gespeichert.\n\n- **Karte lesen:** Du hast genau beschrieben, wo es Funde gibt und wo nicht.\n- **Felder vergleichen:** Du hast Nord-West mit Nord-Ost verglichen und Süd-West mit Süd-Ost. Die Feuchte ist dabei gleich geblieben, der Fund hat sich geändert. Deshalb passt der Schatten besser als die Feuchte.\n- **Vorsichtig schließen:** Du hast gesagt, dass die Karte nichts beweist. Du hast auch erkannt, dass Suchdauer, Tageszeit und Wetter den Vergleich verzerren können. Schnecken, die sich in der Sonne verstecken, könnten übersehen worden sein.\n\nAls Nächstes wäre das Lernziel **Wärmesinnesorgan** dran. Dabei geht es um das Grubenorgan der Klapperschlange. Möchtest du damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e4791f8d-ea87-504b-979e-2f976e72e66d",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6faa6c23-00c9-5758-bd98-01825692abb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6faa6c23-00c9-5758-bd98-01825692abb2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wärmesinnesorgan\n\n**Einstiegsfrage:** Am Tag sucht eine Klapperschlange sonnige Plätze auf. Nachts kann sie eine warme Maus sogar im Dunkeln orten. Was hat die Wärme in beiden Fällen mit der Schlange zu tun?\n\nWas fällt dir spontan dazu ein? Wenn du magst, erkläre ich es dir auch kurz.\n\n**Die wichtigsten Ideen:**\n- Die Schlange ist **wechselwarm**. In der Sonne nimmt sie Wärme auf, wenn ihr Körper noch kühl ist.\n- Auch eine warme Maus gibt im Dunkeln unsichtbare **Wärmestrahlung** (Infrarotstrahlung) ab. Von ihr kommt mehr Strahlung als von einem gleich großen Stück kühlen Felsens.\n- Zwischen Auge und Nasenloch liegt auf jeder Seite des Kopfes eine kleine Grube. Sie gehört zum **Grubenorgan**, dem Sinnesorgan für Wärmestrahlung.\n- Die Strahlung fällt durch die Öffnung auf ein dünnes Häutchen. Je nachdem, wo die Maus sitzt, erwärmt sich eine andere Stelle des Häutchens stärker. Nerven melden diese Stelle ans Gehirn. So kann die Schlange ihren Kopf zur Maus drehen.\n- Die Maus leuchtet nicht rot vor den Augen der Schlange. Die Augen nehmen sichtbares Licht auf. Den Wärmeunterschied meldet das Grubenorgan.\n\n**Deine Aufgabe: Der warme Fleck an der Wand**\n\nEine Kupferkopfschlange hat Grubenorgane. In einer erfundenen Nachtszene sitzt ein kleiner Vogel vor einer kühlen Mauer. Er fliegt davon. Auf der Mauer bleibt ein Stein zurück, der von der Sonne noch warm ist.\n\n1. Welchen Weg nimmt die Wärmestrahlung des Vogels bis zum Häutchen? Wie gelangt die Nachricht darüber ins Gehirn?\n2. Warum kann die Schlange auch nach seinem Abflug noch eine warme Stelle orten?\n3. Was kann sie aus diesem Wärmesignal allein über ein Beutetier schließen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6faa6c23-00c9-5758-bd98-01825692abb2",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6faa6c23-00c9-5758-bd98-01825692abb2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Vogel ist wärmer als die kühle Mauer und gibt deshalb mehr Wärmestrahlung (Infrarot) ab. Die Strahlung geht durch die Luft und durch die Öffnung der Grube auf das dünne Häutchen im Grubenorgan. Dort erwärmt sich die Stelle stärker, die zur Richtung des Vogels passt. Nerven melden diese Stelle ans Gehirn, und die Schlange dreht den Kopf zum Vogel.\n\n2. Der Stein ist von der Sonne noch warm, also wärmer als die kühle Mauer um ihn herum. Er gibt dadurch mehr Wärmestrahlung ab als seine Umgebung. Das Grubenorgan meldet nur den Wärmeunterschied. Dass der Vogel weg ist, kann es nicht wissen. Deshalb orten die Gruben auch den warmen Stein.\n\n3. Aus dem Wärmesignal allein weiß die Schlange nur, dass an einer Stelle etwas wärmer ist als die Umgebung, und ungefähr, in welcher Richtung. Vielleicht kann sie auch grob auf Größe und Entfernung schließen. Ob es ein lebendes Tier ist, welche Art es ist und ob es essbar ist, weiß sie daraus nicht, wie der warme Stein zeigt. Dafür braucht sie noch andere Sinne wie Geruch (Zunge) oder die Augen.",
+   "coach": [
+    "Sehr stark. Nach meiner Einschätzung hast du auch dieses Lernziel (Wärmesinnesorgan) gemeistert, und es ist gespeichert.\n\n- **Weg der Strahlung:** Du hast die Wärmestrahlung vom Vogel durch die Grubenöffnung bis aufs Häutchen verfolgt. Du hast erklärt, dass sich die Stelle stärker erwärmt, die zur Richtung der Quelle passt. Die Nerven melden diese Stelle ans Gehirn, und die Schlange dreht den Kopf.\n- **Warmer Stein:** Du hast erkannt, dass das Grubenorgan nur Wärmeunterschiede meldet. Ein sonnenwarmer Stein sieht für die Schlange deshalb so aus wie ein Beutetier.\n- **Grenzen des Signals:** Ein Wärmesignal allein verrät Richtung und grob die Größe. Es verrät nicht, ob etwas lebt oder essbar ist. Dafür braucht die Schlange Geruch oder Augen.\n\nAls Nächstes folgt **„Abend im Tal der Schlangen“**. Das ist eine Prüfung, die dein Wissen aus dieser Einheit verbindet. Du bearbeitest sie allein und gibst sie am Ende einmal ab.\n\nMöchtest du damit weitermachen, oder bleibst du noch bei Fragen zum Grubenorgan?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6faa6c23-00c9-5758-bd98-01825692abb2",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6faa6c23-00c9-5758-bd98-01825692abb2",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f88fec22-0349-5125-9381-ff3197f49b92",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f88fec22-0349-5125-9381-ff3197f49b92",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abend im Tal der Schlangen\n\nDas ist eine Prüfung wie eine schriftliche Arbeit. Du bearbeitest alle Teile allein und gibst sie am Ende einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Die Höchstpunktzahl beträgt 12 Punkte.\n\n**Aufgabe**\n\nIn einem erfundenen Tal lebt eine wechselwarme Schlangenart mit Grubenorganen. Ein Team hat jedes Feld der Karte gleich lange abgesucht. Alle Messwerte sind Beispieldaten. „Fund“ heißt, dass das Team die Art dort gesehen hat. Die Karte zeigt auch, wie feucht der Boden ist.\n\n| | West | Mitte | Ost |\n| --- | --- | --- | --- |\n| Nordhang | trocken, kein Fund | feucht, Fund | feucht, kein Fund |\n| Talgrund | feucht, Fund | trocken, kein Fund | feucht, Fund |\n\n**A · Vom Tal zum Versteck**\n\n1. Gab es Funde auf feuchtem Boden, auf trockenem Boden oder auf beidem? Das Team will ein Feld mit Fund und ein Feld ohne Fund vergleichen. Beide Felder sollen die gleiche Angabe zur Bodenfeuchte haben. Welches Feld ohne Fund kommt dafür infrage? Begründe.\n\n2. Die Sonne ist untergegangen. Ein umgestürzter Baumstamm ist noch 31 °C warm. Unter einer Wurzel sind es 19 °C. Die Schlange hat eine Körpertemperatur von 24 °C. Wie kann sie sich jetzt aufwärmen und später wieder abkühlen? Erkläre dabei, wie sie nach Sonnenuntergang noch Wärme aufnehmen kann.\n\n3. Nachts hält die Schlange den Kopf waagerecht. In einem vereinfachten Modell des Grubenorgans trifft Strahlung von oben durch die kleine Öffnung vor allem auf den unteren Teil des dünnen Häutchens. Strahlung von unten trifft eher oben auf. Im Modell kann die zusätzliche Strahlung nur von einem Ast über dem Kopf oder vom Boden darunter kommen. Nun melden die Nerven unten eine stärkere Erwärmung. Woher kommt die Strahlung im Modell? Erkläre den Weg von der Wärmequelle bis zur Meldung im Gehirn. Warum geht das im Dunkeln?\n\n**B · Die nächste Suche**\n\n„Wir haben überall gleich lange gesucht“, schreibt das Team. „Wo wir keine Schlange gefunden haben, kann die Art also nicht leben.“ Prüfe beide Sätze. Nenne einen Grund, warum eine Suche erfolglos bleiben könnte, obwohl die Art dort lebt.\n\nSchick mir deine Antworten, wenn du fertig bist. Wenn du sie in mehreren Nachrichten schickst, sag mir bitte, wann alles drin ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f88fec22-0349-5125-9381-ff3197f49b92",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Tal zum Versteck**\n\n**1.** Es gab Funde auf feuchtem Boden: Nordhang-Mitte, Talgrund-West und Talgrund-Ost sind alle feucht. Auf trockenem Boden gab es keinen Fund: Nordhang-West und Talgrund-Mitte sind trocken und beide ohne Fund. Funde gab es also nur auf feuchtem Boden.\n\nFür den Vergleich muss die Bodenfeuchte gleich sein. Ein Feld mit Fund ist feucht, also muss auch das Feld ohne Fund feucht sein. Das einzige feuchte Feld ohne Fund ist Nordhang-Ost. Man könnte es zum Beispiel mit Nordhang-Mitte (feucht, Fund) vergleichen. Die trockenen Felder ohne Fund (Nordhang-West, Talgrund-Mitte) kommen nicht infrage, weil dort die Feuchte anders ist. Dann könnte man bei einem Unterschied nicht sagen, ob er von der Feuchte oder von etwas anderem kommt.\n\n**2.** Die Schlange ist wechselwarm. Ihre Körpertemperatur hängt von der Umgebung ab, sie kann sie nicht selbst hoch regeln. Sie hat 24 °C. Der Baumstamm hat 31 °C und ist wärmer. Sie kann sich auf oder an den Stamm legen. Dann geht Wärme vom warmen Stamm auf ihren Körper über, und sie wird wärmer, auch nach Sonnenuntergang. Der Stamm hat die Wärme vorher von der Sonne gespeichert. Zum Abkühlen kriecht sie unter die Wurzel. Dort sind es nur 19 °C, also kälter als ihr Körper, und sie gibt Wärme ab, bis sie sich dem Wert angleicht.\n\n**3.** Der Kopf ist waagerecht. Strahlung von oben trifft im Modell den unteren Teil des Häutchens. Die Nerven melden unten eine stärkere Erwärmung. Also kommt die zusätzliche Strahlung von oben, vom warmen Ast über dem Kopf, und nicht vom Boden.\n\nWeg: Der Ast ist wärmer als seine Umgebung und gibt mehr Wärmestrahlung (Infrarot) ab. Sie geht durch die Luft und durch die kleine Öffnung der Grube. Sie trifft den unteren Teil des dünnen Häutchens und erwärmt ihn dort stärker. Nerven melden diese Stelle ans Gehirn. Das Gehirn schließt daraus, in welcher Richtung die Wärmequelle liegt.\n\nIm Dunkeln geht das, weil Wärmestrahlung kein sichtbares Licht ist. Der warme Ast gibt sie auch nachts ab, und das Grubenorgan misst Wärmeunterschiede, nicht Licht. Die Augen werden dafür nicht gebraucht.\n\n**B · Die nächste Suche**\n\nSatz 1: „Wir haben überall gleich lange gesucht.“ Das stimmt nach der Aufgabe und ist gut, weil die Felder so vergleichbar sind.\n\nSatz 2: „Wo wir keine Schlange gefunden haben, kann die Art also nicht leben.“ Das ist falsch. Kein Fund heißt nur, dass das Team dort keine gesehen hat. Gleich lange suchen heißt nicht, dass man gleich gut findet.\n\nGrund für eine erfolglose Suche trotz Vorkommen: Die Schlange könnte versteckt gewesen sein, zum Beispiel unter einer Wurzel oder einem Stein, oder sie war zur Suchzeit nicht aktiv, weil es zu kühl war. Dann wurde sie übersehen, obwohl sie dort lebt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten**. Nach meiner Einschätzung ist dieses Lernziel gemeistert, und es ist gespeichert.\n\n**A1 (3/3): Vergleichsfeld.**\n- Du hast erkannt, dass alle Funde auf feuchtem Boden liegen.\n- Du hast Nordhang-Ost als einziges feuchtes Feld ohne Fund gewählt.\n- Du hast begründet, dass sonst nicht klar wäre, ob Feuchte oder etwas anderes den Unterschied macht.\n\n**A2 (3/3): Aufwärmen und Abkühlen.**\n- Du hast die Schlange als wechselwarm beschrieben.\n- Sie wärmt sich am noch warmen Stamm (31 °C) auf, weil dort Wärme bei Kontakt auf ihren Körper übergeht.\n- Sie kühlt sich unter der kühleren Wurzel (19 °C) wieder ab.\n\n**A3 (3/3): Richtung der Wärmequelle.**\n- Du hast die Quelle richtig bestimmt: Die Strahlung kommt von oben, also vom Ast.\n- Du hast den Weg erklärt: Wärmestrahlung, Öffnung, unterer Teil des Häutchens, Nerven, Gehirn.\n- Du hast begründet, warum das im Dunkeln geht: Wärmestrahlung ist kein sichtbares Licht, und die Augen sind nicht beteiligt.\n\n**B (3/3): Die nächste Suche.**\n- Du hast erkannt, dass „kein Fund“ nicht „kein Vorkommen“ heißt.\n- Gleich lange zu suchen heißt nicht, dass man gleich gut findet.\n- Du hast einen plausiblen Grund genannt: Die Schlange war versteckt oder wegen der Kälte nicht aktiv.\n\nDeine Antworten stimmen mit der Musterlösung überein. Als Grund für das Übersehen nennt sie ein Tier unter dichtem Laub. Dein Verstecken unter Wurzel oder Stein gilt genauso.\n\nAls Nächstes wäre **Haut- und Lungenatmung** dran. Dabei geht es um die Sauerstoffaufnahme bei Amphibien. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f88fec22-0349-5125-9381-ff3197f49b92",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f88fec22-0349-5125-9381-ff3197f49b92",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f88fec22-0349-5125-9381-ff3197f49b92",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 9.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,715 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "71201673-92be-537a-8138-e122a0b7b6a5",
+ "label": "what-happens-to-fallen-leaves",
+ "title": "Was aus gefallenem Laub wird",
+ "taskId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+ "contentSha256": "sha256:6ac008bf3a489893dc799d8965d92fd776dd64185168859c68ff9dcd4be01207",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 10,
+  "sequence": [
+   "what-happens-to-fallen-leaves",
+   "carbon-in-farmland-soils",
+   "the-menstrual-cycle-and-contraception",
+   "responsibilities-when-planning-a-family",
+   "how-the-body-regulates-blood-glucose",
+   "antibiotics-and-our-resident-microbes",
+   "how-the-immune-system-builds-protection",
+   "hiv-and-preventing-transmission",
+   "from-gene-to-trait",
+   "how-cells-copy-and-protect-their-dna"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 94,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-9/autopilot/walk-autopilot-transcript-94.json",
+   "finalSha256": "sha256:79b54e7091744df12c622dec51d6acac5e445ffd0d0d7d2f1cec0c805faf9bb7",
+   "sha256": "sha256:48ea64029c12b07317e8a9c4f11d68fd185365af754604569ca1c88e48de1168",
+   "bytes": 341831,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0842054a-1d57-53b0-b0f1-9f10374d6699",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0842054a-1d57-53b0-b0f1-9f10374d6699",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:79d8bf9b39d6be33abb7cc7cd905f6430802fc1752b5fdcfe1424157e857ec62",
+    "rubricRevision": "sha256:80772a6276b9d1ad14fb89ab3b6f53eb3a1cb796f36b1a2d512e77e33bcb2387",
+    "fingerprint": "sha256:f13ccd6dbe0260685c4f978bf63e290931a9f8d0f5083a0377f2a2a7f7c6283e",
+    "passedAt": "2026-12-25T09:28:21.962061Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:79d8bf9b39d6be33abb7cc7cd905f6430802fc1752b5fdcfe1424157e857ec62",
+    "rubricRevision": "sha256:80772a6276b9d1ad14fb89ab3b6f53eb3a1cb796f36b1a2d512e77e33bcb2387",
+    "fingerprint": "sha256:f13ccd6dbe0260685c4f978bf63e290931a9f8d0f5083a0377f2a2a7f7c6283e",
+    "passedAt": "2026-12-25T09:28:21.962061Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+   "toTitle": "Kohlenstoffkreislauf im Bodenökosystem darstellen",
+   "to": {
+    "block": "carbon-in-farmland-soils",
+    "unitId": "d8b172fe-5514-5620-98ae-9148ea8f9b31"
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0842054a-1d57-53b0-b0f1-9f10374d6699",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:26:02.349Z",
+   "endedAt": "2026-12-25T09:26:34.603Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:26:35.279Z",
+   "endedAt": "2026-12-25T09:28:28.509Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0842054a-1d57-53b0-b0f1-9f10374d6699": "Boden als Biotop und Biozönose untersuchen",
+  "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86": "Stoff- und Energiefluss im Boden darstellen",
+  "8ca7eb8b-3c1c-52de-85c6-09034639cd80": "Eine Spur unter den Pappeln",
+  "d8d365e0-8561-546d-b004-c72202ad460e": "Kohlenstoffkreislauf im Bodenökosystem darstellen",
+  "c1aea082-30c0-558f-8d0a-fb810c1dc51b": "Folgen menschlichen Handelns für Nachhaltigkeit abwägen"
+ },
+ "cost": {
+  "coachUsd": 0.5233,
+  "learnerUsd": 0.1587,
+  "totalUsd": 0.682
+ },
+ "startedAt": "2026-12-25T09:26:02.349Z",
+ "finishedAt": "2026-12-25T09:28:28.509Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Boden als Biotop und Biozönose untersuchen\n\nUnter der Hecke raschelt es, und du siehst einen Regenwurm zwischen braunen Blättern. Auf der offenen Erde daneben regt sich nichts. Ist der Boden dort unbewohnt?\n\n**Begriffe**\n- **Streu** ist die Schicht aus abgestorbenen Blättern und kleinen Zweigen. Darunter liegen der oft dunkle Oberboden und noch tiefer der Unterboden.\n- **Biotop** ist der Lebensraum mit seinen unbelebten Bedingungen, zum Beispiel Licht und Feuchtigkeit.\n- **Biozönose** umfasst alle Lebewesen, die dort zusammenleben. Eine Pflanze mit ihren Wurzeln gehört dazu, ein totes Blatt nicht.\n- Biotop und Biozönose bilden zusammen ein **Ökosystem**.\n\n**Beispiel für ein Rohprotokoll** (halte deine ersten Beobachtungen unverändert fest):\n\n| Ort | Temperatur | Tiere gesehen |\n| --- | --- | --- |\n| Hecke | 14 °C | ein Regenwurm |\n| offene Erde | 19 °C | keine |\n\nUnter der Hecke ist es 5 °C kühler. Das ist ein Unterschied im Biotop. Der Regenwurm gehört zur Biozönose unter der Hecke. „Offene Erde unbewohnt“ wäre ein falscher Eintrag, denn Tiere können tiefer im Boden sitzen. Ob die Temperatur den Unterschied erklärt, bleibt offen. Unter der Hecke gibt es auch mehr Verstecke.\n\n**Deine Aufgabe: Wie viel Boden ist bedeckt?**\nSuche im Garten, im Park oder in einem Blumenkasten zwei Stellen mit sichtbarer Erde. Lege bei Tageslicht ein Lineal neben jede Stelle. Schau jeweils 2 min lang auf einen Streifen von 20 cm Länge und 10 cm Breite. Lass alles liegen und berühre keine Tiere.\n\nSchreibe sofort eine digitale Notiz mit einer Zeile pro Stelle. Halte fest:\n- Ort, Dauer und Licht\n- Deine Schätzung, wie viel vom Streifen unter toten Blättern liegt\n- Die größte Zahl von Tieren, die du dort gleichzeitig siehst, und wie sie aussehen. Auch null ist ein Ergebnis.\n\nBeantworte danach diese Fragen:\n1. Was erfährst du so über das Biotop und die Biozönose der beiden Stellen?\n2. Warum ist es sinnvoll, gleichzeitig sichtbare Tiere zu zählen, statt jede Sichtung zu notieren?\n\nSchick mir dein Rohprotokoll und deine Antworten, sobald du so weit bist. Wenn du erst einmal nur eine Frage hast, stelle sie gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0842054a-1d57-53b0-b0f1-9f10374d6699",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1aea082-30c0-558f-8d0a-fb810c1dc51b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "0842054a-1d57-53b0-b0f1-9f10374d6699",
+      "expectedStateVersion": "7"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0842054a-1d57-53b0-b0f1-9f10374d6699",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0842054a-1d57-53b0-b0f1-9f10374d6699",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe es an zwei Stellen im Park gemacht, jeweils mit Lineal und 2 min Zeit, bei bedecktem Tageslicht.\n\n**Rohprotokoll**\n\n| Ort | Dauer | Licht | Streifen unter toten Blättern (geschätzt) | Größte Zahl gleichzeitig sichtbarer Tiere |\n| --- | --- | --- | --- | --- |\n| Unter der Hecke | 2 min | bedeckt, im Schatten | ca. 80 % | 2: eine graue Assel (ca. 1 cm, viele Beinpaare) und ein winziges weißliches Tier, vielleicht ein Springschwanz |\n| Offene Erde am Beetrand | 2 min | bedeckt, hell | ca. 5 % | 0 |\n\nBei der Hecke war die Streu feucht und lag mehrschichtig. Ich habe die Blätter nicht umgedreht und nichts angefasst. Beim Beetrand war die Erde glatt und ziemlich trocken. Mir war es dort kalt und windig.\n\n**Antworten**\n\n1. Biotop: Unter der Hecke ist es schattig und die Streu hält die Feuchtigkeit. Am Beetrand ist es heller, offener und trockener. Biozönose: Unter der Hecke habe ich mindestens zwei Tierarten gesehen, am Beetrand keine. Das heißt aber nicht, dass der Boden dort unbewohnt ist. Tiere können tiefer im Boden sitzen, und im Winter sind viele weniger aktiv. Ich kann nur sagen, dass unter der Hecke mehr Tiere sichtbar waren. Ob das an der Feuchtigkeit, am Schatten oder an den Verstecken liegt, weiß ich nicht.\n\n2. Wenn ich nur die gleichzeitig sichtbaren Tiere zähle, zähle ich kein Tier doppelt. Ein Tier, das mehrmals durchs Bild läuft, würde bei „jede Sichtung notieren“ mehrfach zählen. Die größte Zahl auf einmal ist eine sichere Mindestzahl. Außerdem kann ich die beiden Stellen so besser vergleichen.\n\nHabe ich dabei etwas übersehen?",
+   "coach": [
+    "Du hast nichts Wesentliches übersehen. Aus meiner Sicht ist das Lernziel „Boden als Biotop und Biozönose untersuchen“ gemeistert und gespeichert.\n\n**Was dein Protokoll und deine Antworten zeigen**\n- **Rohprotokoll:** Du hast für beide Stellen Ort, Dauer, Licht, Laubdecke und Tiere digital festgehalten. Die Null am Beetrand steht als echtes Ergebnis drin.\n- **Biotop und Biozönose:** Du trennst sauber zwischen den Lebensbedingungen (schattig und feucht mit Streu gegenüber hell und trocken) und den sichtbaren Lebewesen. Du schließt nicht voreilig auf „unbewohnt“ und nennst die Gründe dafür: Tiere können tiefer sitzen, und im Winter sind viele weniger aktiv. Du legst dich auch nicht auf die Ursache fest, denn Feuchtigkeit, Schatten und Verstecke bleiben offen.\n- **Gleichzeitige Zählung:** Du erklärst richtig, dass sie Doppelzählungen vermeidet, eine sichere Mindestzahl liefert und den Vergleich der Stellen erleichtert.\n\nEin kleiner Zusatz, kein Fehler: Die Streu war auch ein Teil des Biotops, denn sie speichert Feuchtigkeit und bietet Verstecke. Das hast du schon sinngemäß benannt.\n\nAls Nächstes folgt „Stoff- und Energiefluss im Boden darstellen“. Dort geht es darum, wie Laub über Regenwurm, Kot und Zersetzer zu Humus und Mineralsalzen wird. Ist es okay, damit weiterzumachen, oder möchtest du zum Boden-Thema noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0842054a-1d57-53b0-b0f1-9f10374d6699",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0842054a-1d57-53b0-b0f1-9f10374d6699",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Das Ziel „Boden als Biotop und Biozönose untersuchen“ ist gemeistert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoff- und Energiefluss im Boden darstellen\n\nJeden Herbst fällt unter einer alten Buche neues Laub auf die Reste vom Vorjahr. Trotzdem wachsen dort keine meterhohen Laubberge. Wohin verschwindet das Laub?\n\nBeginne mit deiner Idee: Was passiert mit einem Blatt, das auf den Waldboden fällt? Schreib in eigenen Worten, wie du dir den Weg der Stoffe und der Energie vorstellst. Wenn du unsicher bist, erkläre ich dir das Schritt für Schritt an einem Beispiel.\n\nDanach üben wir mit einer Aufgabe: **Der Weg aus dem Grasschnitt.**\n\nAuf einer Wiese bleibt Grasschnitt liegen. Asseln fressen davon. Zersetzer bauen auch den Kot der Asseln ab.\n\n1. Stelle in Worten oder mit Pfeilen einen Weg für Nährstoffe bis in frisches Gras dar. Wie weit folgt die im Schnitt gespeicherte Energie diesem Weg? Wo wird Wärme frei?\n2. Stell dir vor, du kannst einen Nährstoff aus dem Schnitt an einer Markierung erkennen. Im Juni sind davon 30 mg im Humus und 12 mg in gelösten Mineralsalzen. Im August sind es 38 mg im Humus und 9 mg in Salzen. Anfangs war die ganze Markierung im Schnitt. Was zeigen die Beispieldaten über Humusbildung und Mineralisierung? Berechne auch die Änderung im Humus.\n3. In diesem Modell gelangt die Markierung nur durch Mineralisierung in die gelösten Salze. Von Juni bis August hat frisches Gras 11 mg aus den markierten Salzen aufgenommen. Sonst ging kein markierter Nährstoff aus den Salzen verloren. Wie viel musste durch Mineralisierung neu dazukommen? Erkläre damit, warum ein Blick auf die Salzmenge allein täuschen kann.\n\nDu kannst direkt mit der Aufgabe starten oder zuerst Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1aea082-30c0-558f-8d0a-fb810c1dc51b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, das Blatt wird von Bodentieren wie Asseln und Regenwürmern zerkleinert und gefressen. Danach bauen Pilze und Bakterien es weiter ab, bis Mineralsalze übrig sind, die die Buche wieder aufnimmt. Die Stoffe laufen also im Kreis, die Energie aber nicht: Sie wird beim Abbau als Wärme frei.",
+   "coach": [
+    "Das ist ein guter Start. Du hast zwei Dinge richtig getrennt: Die **Stoffe laufen im Kreis**, die **Energie** wandert nur in eine Richtung und wird als **Wärme** frei. Auch die Reihenfolge stimmt: erst Zerkleinern durch Bodentiere, dann Abbau durch Pilze und Bakterien, dann Mineralsalze für die Wurzeln.\n\nZwei Punkte fehlen noch:\n\n- **Humus:** Nicht alles wird bis zu den Mineralsalzen abgebaut. Ein Teil der Reste bleibt als Humus im Boden, und aus diesem Humus kann später ebenfalls Stickstoff frei werden.\n- **Energie:** Du sagst, sie werde als Wärme frei. Aber wofür nutzen die Lebewesen die Energie davor? Außerdem muss von außen wieder neue Energie dazukommen. Woher kommt sie?\n\nProbier jetzt die Aufgabe **„Der Weg aus dem Grasschnitt\"** aus. Du kannst sie in einem Zug lösen oder Teil für Teil schicken.\n\n1. Stelle den Weg für Nährstoffe vom Grasschnitt bis zum frischen Gras dar. Wie weit folgt die im Schnitt gespeicherte Energie diesem Weg? Wo wird Wärme frei?\n2. Im Juni sind 30 mg der Markierung im Humus und 12 mg in gelösten Mineralsalzen. Im August sind es 38 mg im Humus und 9 mg in Salzen. Anfangs war die ganze Markierung im Schnitt. Was zeigen die Daten über Humusbildung und Mineralisierung? Berechne die Änderung im Humus.\n3. Frisches Gras hat von Juni bis August 11 mg aus den markierten Salzen aufgenommen. Sonst ging nichts aus den Salzen verloren, und in die Salze gelangt die Markierung nur durch Mineralisierung. Wie viel musste neu durch Mineralisierung dazukommen? Erkläre damit, warum ein Blick auf die Salzmenge allein täuschen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu deinen Fragen vorab:** Die Lebewesen nutzen die Energie für ihre Lebensvorgänge, also zum Beispiel für Wachstum, Bewegung und Stoffumbau. Sie gewinnen sie in der Zellatmung, und dabei wird Wärme frei. Neue Energie kommt von außen: Es ist das Sonnenlicht, das Pflanzen bei der Fotosynthese in chemische Energie umwandeln.\n\n**Aufgabe 1: Weg der Nährstoffe**\nGrasschnitt → Asseln fressen und zerkleinern ihn → Assel-Kot → Pilze und Bakterien bauen Schnitt und Kot ab → Humus und Mineralsalze (Mineralisierung) → Wurzeln des frischen Grases nehmen die Salze auf → neues Gras.\n\nDie Energie folgt diesem Weg nur bis zu den Tieren und Zersetzern. Sie steckt in den organischen Stoffen (Gras, Kot, Humus) und wird dort in der Zellatmung genutzt. Dabei wird Wärme frei, bei den Asseln, Pilzen und Bakterien. Mineralsalze enthalten kaum nutzbare Energie, also gelangt die Energie nicht mit ihnen ins neue Gras. Das Gras bekommt seine Energie neu vom Sonnenlicht.\n\n**Aufgabe 2: Humus und Mineralisierung**\nÄnderung im Humus: 38 mg − 30 mg = **+8 mg**.\nDie Salze: 9 mg − 12 mg = −3 mg.\nDer Humus hat also zugenommen, es wurde Humus gebildet. Außerdem müssen weiter Salze entstanden sein, sonst wären sie nicht mehr vorhanden. Die Salzmenge sinkt nur leicht, obwohl das Gras Salze aufnimmt.\n\n**Aufgabe 3: Neu durch Mineralisierung**\nSalzmenge im August = Juni + neu gebildet − aufgenommen\n9 = 12 + x − 11\nx = 9 − 12 + 11 = **8 mg**\nProbe: 12 + 8 − 11 = 9 ✓\n\nEs mussten also 8 mg durch Mineralisierung neu dazukommen. An der Salzmenge allein sieht man nur −3 mg und könnte denken, es sei kaum etwas nachgeliefert worden. Tatsächlich wurden 8 mg gebildet, aber 11 mg wurden vom Gras gleichzeitig aufgenommen. Die Salzmenge zeigt nur die Differenz aus Nachlieferung und Aufnahme, nicht die Umsätze selbst.",
+   "coach": [
+    "Das ist sehr stark. Zum Weg und zur Energie habe ich nichts auszusetzen: Du trennst sauber zwischen dem Stoffkreislauf und der Energie, die nur in eine Richtung fließt, und du nennst auch die Wärmeabgabe. Bei Aufgabe 3 stimmen Ansatz, Rechnung (8 mg) und Probe. Dein Gedanke, dass die Salzmenge nur die Differenz aus Nachlieferung und Aufnahme zeigt, trifft den Kern.\n\nEine Sache fehlt mir noch, und zwar bei Aufgabe 2. Du hast die +8 mg im Humus richtig berechnet. Die Frage war aber auch, was die Daten über Humusbildung und Mineralisierung zeigen. Dafür hast du die August-Werte und die Änderung genutzt, aber nicht die **Juni-Werte**.\n\nHier ist eine kurze Frage dazu: Anfangs steckte die ganze Markierung im Grasschnitt. Im Juni sind aber schon 30 mg im Humus und 12 mg in gelösten Salzen. Was folgt daraus für die Zeit **bis Juni**? Begründe es in zwei, drei Sätzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bis Juni war schon etwas passiert: Die Markierung war am Anfang ganz im Grasschnitt, aber im Juni sind 30 mg im Humus und 12 mg in den Salzen. Also haben Zersetzer den Schnitt schon abgebaut. Ein Teil wurde zu Humus (Humusbildung), ein anderer Teil wurde bis zu den Mineralsalzen abgebaut (Mineralisierung). Beides lief also schon vor Juni, nicht erst danach.\n\nDie Daten zeigen insgesamt: Humus nimmt von Juni bis August um 8 mg zu, es wird also mehr Humus gebildet, als aus ihm wieder abgebaut wird. Gleichzeitig entstehen weiter Salze (8 mg neu), die das Gras aufnimmt. Humusbildung und Mineralisierung laufen also gleichzeitig nebeneinander.\n\nEine Sache bleibt unklar: Die Salze im Juni (12 mg) können auch schon etwas Aufnahme durch Gras hinter sich haben. Ich kann deshalb aus den Daten nur sagen, dass mindestens 42 mg (30 + 12) der Markierung bis Juni aus dem Schnitt in Humus und Salze gelangt sind.",
+   "coach": [
+    "Das Lernziel „Stoff- und Energiefluss im Boden darstellen\" ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Stoffe und Energie:** Du trennst klar zwischen dem Stoffkreislauf und der Energie, die nur in eine Richtung fließt. Du hast die Wärmeabgabe in der Zellatmung genannt und das Sonnenlicht als neue Energiequelle.\n- **Humus und Mineralisierung:** Aus den Juni-Werten hast du geschlossen, dass beides schon vor Juni lief. Die +8 mg im Humus hast du richtig berechnet.\n- **Nachschub:** Mit 8 mg Mineralisierung hast du den Nachschub richtig bestimmt. Du hast auch erklärt, warum die Salzmenge allein täuschen kann.\n- **Vorbehalt:** Dein Vorbehalt, dass die 12 mg im Juni schon Aufnahme hinter sich haben könnten, ist ein guter Gedanke.\n\nAls Nächstes steht eine **Prüfung** an: „Eine Spur unter den Pappeln\". Sie ist wie eine schriftliche Klassenarbeit aufgebaut. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Sie enthält auch eine kleine eigene Untersuchung am Wegrand.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c824f2d9-e266-5e1b-b9aa-79ecb8eb0f86",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Eine Spur unter den Pappeln\". Du kannst insgesamt **20 Punkte** erreichen. Arbeite allein und gib alles in einer Abgabe ab. Bis dahin kann ich keinen Teil prüfen und keine Hinweise geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast.\n\n**A · Vom Blatt zur Raubmilbe.** Der Fall ist erfunden. Unter Pappeln jagen Raubmilben winzige Bodentiere, die Springschwänze. Die Springschwänze hier fressen die Fäden eines Pilzes, der tote Pappelblätter abbaut. Stelle in Worten oder mit Pfeilen dar, wie Stoffe und Energie vom Blatt bis zur Raubmilbe gelangen. Welche Lebewesen geben dabei Wärme ab? Später setzen Zersetzer Stickstoff aus den Resten der Raubmilbe in Form von Mineralsalzen frei. Eine Pappel nimmt die gelösten Salze auf. Kommt so auch die Energie aus dem alten Blatt wieder in der Pappel an? Begründe deine Antwort.\n\nIm folgenden Modell lässt sich der Stickstoff aus den Blättern wie an einer Farbmarke wiedererkennen. Stickstoff ist ein Nährstoff. Anfangs stecken die gesamten 90 mg markierten Stickstoffs in den Blattstoffen. In gelöste Mineralsalze gelangt die Markierung in diesem Modell erst, wenn solche Stoffe oder daraus entstandene Reste mineralisiert werden. Es kommt kein markierter Stickstoff dazu und keiner geht verloren. Die Tabelle zeigt alle Orte, an denen er später steckt. Zum Humus zählen wir hier nur umgebaute Reste. Die Werte sind Beispieldaten.\n\n| Zeitpunkt | Blattreste | Lebewesen | Humus | gelöste Mineralsalze |\n| --- | --- | --- | --- | --- |\n| Frühjahr | 45 mg | 7 mg | 22 mg | 16 mg |\n| Herbst | 6 mg | 18 mg | 41 mg | 25 mg |\n\nVergleiche, wie sich vom Frühjahr bis zum Herbst der markierte Stickstoff im Humus und in den gelösten Mineralsalzen verändert. Was belegt dieser Verlauf über Humusbildung und Mineralisierung? Berechne auch die Abnahme des markierten Stickstoffs in den Blattresten.\n\nIm nächsten Sommer stecken 77 mg des markierten Stickstoffs in gelösten Mineralsalzen. Wie viel davon muss im Herbst mindestens im Humus gewesen sein? Begründe in Milligramm. Gib außerdem an, wie viel markierter Stickstoff im Herbst insgesamt außerhalb des Humus steckte. Zähle die bereits gelösten Salze mit.\n\n**B · In der Nacht.** Es ist eine milde Nacht unter den Pappeln. „Jetzt fällt das Sonnenlicht aus. Also fehlt den Bodenbewohnern bis morgen die Energie für die Jagd\", meint Pia. Prüfe beide Sätze. Erkläre, wovon eine Raubmilbe nachts zehren kann.\n\n**C · Am Wegrand.** Untersuche vom Weg aus den Boden direkt am Rand und etwas weiter im Grün. Auch zwei Stellen in einem Pflanzkasten eignen sich. Schau dir bei Tageslicht je ein Quadrat mit 15 cm Seitenlänge für 75 s an. Nutze ein Lineal und eine Uhr. Lass alles unberührt.\n\nLege dein eigenes digitales Rohprotokoll vor. Trage für jede Stelle sofort Ort, Dauer, Licht, die Form der Bodenoberfläche (zum Beispiel rissig oder krümelig) und die Zahl der lebenden Pflanzentriebe ein, die dort aus der Erde kommen. Zähle hier jeden sichtbaren Stängel, der aus dem Boden kommt, als einen Trieb. Vergleiche anhand deiner Einträge das Biotop und den sichtbaren Teil der Biozönose an beiden Stellen. Siehst du keine Triebe, trage null ein. Erkläre eine Grenze deines Vergleichs.\n\nDu kannst die Auswertung mit Beispieldaten üben. Am Rand stehen 6 Triebe in der Sonne. Die Erde ist rissig. Weiter innen wachsen auf gleich großer Fläche 17 Triebe im Halbschatten. Die Erde ist dort krümelig. Die Suchzeit war gleich. Die eigene Untersuchung zählt nur mit eigenen Aufzeichnungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Eine Spur unter den Pappeln**\n\n**A · Vom Blatt zur Raubmilbe**\n\nWeg der Stoffe und der Energie:\nPappelblatt (organische Stoffe, chemische Energie aus der Fotosynthese) → Pilz baut das tote Blatt ab → Springschwänze fressen die Pilzfäden → Raubmilbe frisst Springschwänze → Reste, Kot und tote Tiere → Zersetzer → Mineralsalze → Wurzeln der Pappel.\n\nWärme geben alle Lebewesen auf dem Weg ab: Pilz, Springschwänze, Raubmilbe und die Zersetzer. Das geschieht bei der Zellatmung.\n\nDie Energie aus dem alten Blatt kommt nicht wieder in der Pappel an. Ein großer Teil ist schon als Wärme abgegeben worden. Die Mineralsalze enthalten keine nutzbare chemische Energie. Die Pappel bekommt ihre Energie neu vom Sonnenlicht. Stoffe laufen also im Kreis, Energie fließt nur in eine Richtung.\n\nTabelle (Probe: Frühjahr 45 + 7 + 22 + 16 = 90 mg, Herbst 6 + 18 + 41 + 25 = 90 mg ✓):\n- Humus: 22 → 41 mg, also +19 mg.\n- Gelöste Salze: 16 → 25 mg, also +9 mg.\n- Blattreste: 45 − 6 = **39 mg Abnahme**.\n\nDer Humus nimmt netto zu. Es wurde also mehr Humus gebildet, als aus ihm abgebaut wurde. Die Salze nehmen netto ebenfalls zu. Es wurde mehr mineralisiert, als die Pflanzen aufgenommen haben. Beides läuft gleichzeitig ab, und die Quelle ist der abgebaute Blattrest. Die Werte zeigen aber nur die Differenzen, nicht die Umsätze.\n\nSommer: 77 mg in gelösten Salzen. Im Herbst waren 25 mg schon gelöst. Es mussten also mindestens 77 − 25 = 52 mg neu mineralisiert werden. Sie können nur aus Blattresten (6 mg), Lebewesen (18 mg) oder Humus (41 mg) stammen. Aus Blattresten und Lebewesen zusammen höchstens 6 + 18 = 24 mg. Also müssen aus dem Humus **mindestens 52 − 24 = 28 mg** stammen.\nProbe: 77 − (25 + 6 + 18) = 77 − 49 = 28 ✓.\n\nAußerhalb des Humus steckten im Herbst 6 + 18 + 25 = **49 mg** (Probe: 90 − 41 = 49 ✓).\n\n**B · In der Nacht**\n\nPias erster Satz stimmt: Nachts fällt das Sonnenlicht aus. Der zweite Satz ist falsch. Die Bodenbewohner brauchen kein Licht zum Jagen, denn ihre Energie steckt in chemischer Form in der Nahrung. Die Energie stammt ursprünglich aus der Fotosynthese und ist über Pilz und Springschwänze bis zur Raubmilbe gelangt. Die Zellatmung läuft Tag und Nacht.\n\nEine Raubmilbe kann nachts zehren von:\n- Beute, die sie schon gefressen hat und noch verdaut,\n- Reservestoffen in ihrem Körper, zum Beispiel Fett.\n\nSie nutzt sie in der Zellatmung für Bewegung und Stoffumbau und gibt dabei Wärme ab.\n\n**C · Am Wegrand (mein Rohprotokoll)**\n\nQuadrat 15 cm × 15 cm (225 cm²), je 75 s, mit Lineal und Uhr, nichts berührt. Der Versuch ging auch ohne Labor am Wegrand.\n\n| Stelle | Ort | Dauer | Licht | Bodenoberfläche | Triebe |\n| --- | --- | --- | --- | --- | --- |\n| 1 | direkt am Wegrand | 75 s | Sonne | rissig, fest | 5 |\n| 2 | ca. 3 m weiter im Grün, unter einem Strauch | 75 s | Halbschatten | krümelig | 13 |\n\nDas ging dabei schief: Das Lineal verrutschte bei Stelle 1 im Wind, ich habe neu angelegt und neu gezählt. Bei Stelle 2 war ein Stängel verdeckt. Ich habe ihn erst beim zweiten Hinsehen gezählt. Ein braunes, totes Stängelstück habe ich nicht gezählt, weil es nicht lebt.\n\nVergleich:\n- **Biotop:** Stelle 1 ist sonnig und hat rissigen Boden. Stelle 2 liegt im Halbschatten und hat krümeligen Boden.\n- **Biozönose (sichtbarer Teil):** Stelle 2 hat 13 − 5 = 8 Triebe mehr, etwa 2,6-mal so viele. Tiere habe ich in den 75 s nicht gesehen.\n\nBeispieldaten (6 Triebe in der Sonne, rissig; 17 im Halbschatten, krümelig): Dort sind es 11 Triebe mehr, etwa 2,8-mal so viele. Das Muster ist dasselbe wie bei mir.\n\nGrenze des Vergleichs: Es ist nur ein Quadrat pro Stelle und nur 75 s. Außerdem zählt ein Trieb nicht eine Pflanze, denn eine Pflanze kann mehrere Triebe haben. Vor allem unterscheiden sich die Stellen in mehreren Dingen zugleich: Licht, Bodenform, wahrscheinlich Feuchte und Betreten. Deshalb kann ich nicht sagen, welcher Faktor die Unterschiede verursacht. Ich sehe nur, dass sie zusammen auftreten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 Punkten.** Die Prüfung „Eine Spur unter den Pappeln\" ist gespeichert.\n\n**A · Vom Blatt zur Raubmilbe (12 von 12 Punkten)**\n- **Weg und Energie (4/4):** Dein Weg Blatt → Pilz → Springschwänze → Raubmilbe ist richtig. Du nennst alle Wärmequellen. Auch deine Begründung stimmt: Die Salze enthalten keine nutzbare Energie, und die Pappel bekommt ihre Energie neu vom Licht. Die Musterlösung ergänzt, dass ein Teil der Energie noch in organischen Resten gespeichert sein kann.\n- **Humus und Mineralisierung (4/4):** Humus steigt um 19 mg, Salze um 9 mg, und die Blattreste nehmen um 39 mg ab. Du hast sauber geschlossen, dass beides parallel läuft. Deine Summenprobe (90 mg) war eine gute Kontrolle.\n- **Rückwärtsfrage (4/4):** Deine Untergrenze von 28 mg und die 49 mg außerhalb des Humus stimmen. Dein Rechenweg ist gleichwertig zur Musterlösung.\n\n**B · In der Nacht (4 von 4 Punkten)**\nDu hast bestätigt, dass nachts das Sonnenlicht fehlt. Dann hast du Pias zweiten Satz widerlegt: Die Energie steckt in der Nahrung und in Körperreserven und wird in der Zellatmung auch im Dunkeln genutzt.\n\n**C · Am Wegrand (4 von 4 Punkten)**\nDein eigenes Protokoll enthält Ort, Dauer, Licht, Bodenoberfläche und Triebzahl. Dein Vergleich von Biotop und sichtbarer Biozönose ist schlüssig. Die Grenze hast du gut begründet: Eine Stichprobe pro Stelle reicht nicht, ein Trieb ist nicht eine Pflanze, und mehrere Faktoren ändern sich gleichzeitig.\n\nNach meiner Einschätzung ist dieses Ziel damit gemeistert.\n\nAls Nächstes folgt **„Kohlenstoffkreislauf im Bodenökosystem darstellen\"**. Dabei verfolgst du ein Kohlenstoffatom zwischen Lebewesen, Boden und Luft. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 27.2
+   }
+  }
+ ]
+}

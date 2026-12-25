@@ -1,0 +1,764 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "46a5e8ea-3e0b-58a8-9954-1612dc519c2c",
+ "label": "how-nutrients-enter-the-body",
+ "title": "Wie Nährstoffe in den Körper gelangen",
+ "taskId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+ "contentSha256": "sha256:37dbd46ecf32b4249ad7a7b3b210acf0542c5cf8e373298c3d2da1474c82b0e5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:a2686703f0d958689bf5feab2e1b3aac0bdccfe14f69c9c456ac39f473b541bc",
+   "sha256": "sha256:bf3c8fc234ecebeb3df12d5700905b127af1bf32747a9a125138856a67a2757c",
+   "bytes": 303030,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 69,
+   "firstGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+   "chosenBy": "backend",
+   "startedInTurn": 68
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+     "completed": true,
+     "turn": 71,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+     "completed": true,
+     "turn": 75,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 72,
+   "conversation": 17,
+   "stoppedAtGoalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 73,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f82559f40e6cf2fab1d099bfa3164f4021ba3d87247ce85adb32dd0abd767285",
+    "rubricRevision": "sha256:d06b5022c6ea6c06124cd4407a218ff438daaccce67c0ad5b01ae6e76e1e3e7e",
+    "fingerprint": "sha256:bb70dccf0a9f439f9c9a6eb63eb488ded3efd861146d068aaa26922769b9bd24",
+    "passedAt": "2026-12-25T09:24:17.319544Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 76,
+   "taskCoverage": 1,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f82559f40e6cf2fab1d099bfa3164f4021ba3d87247ce85adb32dd0abd767285",
+    "rubricRevision": "sha256:d06b5022c6ea6c06124cd4407a218ff438daaccce67c0ad5b01ae6e76e1e3e7e",
+    "fingerprint": "sha256:bb70dccf0a9f439f9c9a6eb63eb488ded3efd861146d068aaa26922769b9bd24",
+    "passedAt": "2026-12-25T09:24:17.319544Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+   "toTitle": "Glucoseabbau und ATP erläutern",
+   "to": {
+    "block": "energy-for-sprinting-and-distance-running",
+    "unitId": "e221e692-a823-5a54-9a6d-7cfb0f886212"
+   },
+   "turn": 77,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 68,
+   "goalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 75,
+   "goalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:22:27.431Z",
+   "endedAt": "2026-12-25T09:23:07.701Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:23:08.380Z",
+   "endedAt": "2026-12-25T09:24:23.501Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bf2abe42-07bb-5c35-9118-d6141076c299": "Verdauungssystem und enzymatischen Abbau erklären",
+  "7e26c129-91f7-52de-8114-2361411c80f8": "Dünndarmwand und Resorption struktur-funktional erläutern",
+  "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9": "Ein Knödel im Museum",
+  "8f9dc189-e875-56dd-bd97-996c8bf0cdc4": "Glucoseabbau und ATP erläutern",
+  "b28f2467-d0ae-5d01-8a78-71a0c8e09814": "Wo reißt die Kette?"
+ },
+ "cost": {
+  "coachUsd": 0.5687,
+  "learnerUsd": 0.1571,
+  "totalUsd": 0.7258
+ },
+ "startedAt": "2026-12-25T09:22:27.431Z",
+ "finishedAt": "2026-12-25T09:24:23.501Z",
+ "transcript": [
+  {
+   "index": 68,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A – Die Modelle**\n\n**Perlenschnüre:**\n- D spaltet die erste Schnur, bei der der Zapfen genau in die Vertiefung passt.\n- Schlüssel-Schloss: Der Zapfen dockt in der Vertiefung von D an, und es entsteht ein Enzym-Eiweiß-Komplex. Weil die Form genau passt, spaltet D die Verbindung direkt rechts neben der Perle mit dem Zapfen. Die beiden Stücke lösen sich ab. D bleibt unverändert und kann die nächste Kette binden.\n- Bei der zweiten Schnur ist der Zapfen zu breit. Er passt nicht hinein, es gibt keinen Komplex, und nichts wird gespalten.\n- Ich teile die Schnur direkt rechts neben der Perle mit dem Zapfen, zwischen dieser Perle und der nächsten.\n\n**Energiemodell:**\n- Hürde = höchster Punkt − Start.\n- Rot: 39 − 12 = 27.\n- Blau: 21 − 12 = 9.\n- Zu D gehört Weg Blau, weil ein Enzym die Hürde senkt. Mit D sind es 9 statt 27.\n- Zur Kontrolle: Start 12 − Ende 7 = 5. Dieser Unterschied ist bei beiden Wegen gleich.\n\n**Erwärmen oder Enzym:**\n- Bei gleicher Temperatur haben die Teilchen gleich viel Bewegung. Mit D reicht schon eine kleine Hürde von 9, also schaffen viel mehr Zusammenstöße die Spaltung. Das Kind liegt daher falsch, denn D beschleunigt über die niedrigere Hürde.\n- Bloßes Erwärmen macht die Teilchen schneller. Sie stoßen häufiger und heftiger zusammen, und mehr davon schaffen die Hürde. Die Hürde selbst bleibt aber bei 27.\n- Ein tieferes Ziel passt nicht, weil ein Enzym nur den Weg ändert. Start (12) und Ziel (7) hängen von den Stoffen ab. Sie bleiben gleich, und es entstehen dieselben Stücke. Das Enzym wird nicht verbraucht.\n\n**Fachraum-Daten:**\n- Gespalten = 80 − Rest.\n- Grün: M 80 − 80 = 0 mg, D 80 − 11 = 69 mg.\n- Lila: M 80 − 14 = 66 mg, D 80 − 80 = 0 mg.\n- Lila war stark sauer, denn dort arbeitet M (66 mg) und D nicht. M arbeitet im Magen gut. Grün war fast neutral, denn dort arbeitet D (69 mg) und M nicht.\n- Jedes Enzym funktioniert nur in seiner Umgebung. Mit beiden Enzymen wird Eiweiß im Magen und im Dünndarm gespalten. Mit nur einem Enzym würde in einem der beiden Abschnitte fast nichts passieren.\n- Kontrollen: Ohne Enzym bleiben immer 80 mg. Das Eiweiß zerfällt also nicht von selbst durch Säure oder Wärme. Die Spaltung kommt nur von den Enzymen.\n\n**Teil B – Die Pause**\n\n- Richtig beobachtet hat der Schüler, dass nach einer Weile keine neuen Stücke mehr entstehen.\n- Seine Erklärung „D ist verbraucht“ stimmt nicht. Das frische Eiweiß wird sofort wieder gespalten, obwohl kein neues D dazukam. D war also noch da und noch aktiv. Die Kontrolle ohne D zeigt, dass die Spaltung wirklich von D kommt.\n- Ein möglicher anderer Grund: Das ursprüngliche Eiweiß ist aufgebraucht. Die kurzen Stücke passen nicht mehr in die Vertiefung von D. Es fehlt also passendes Eiweiß, und das Enzym hat nichts mehr zu spalten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Wo reißt die Kette?“ bestanden. Das Ergebnis ist gespeichert.\n\n**A1: Schlüssel-Schloss-Modell (3/3).** Nur die erste Kette passt mit ihrem Zapfen in D. Du hast das Andocken, den Komplex, die Spaltung und das Ablösen der Stücke beschrieben. D bleibt dabei unverändert. Den Schnitt hast du direkt rechts von der Perle mit dem Zapfen gesetzt. Bei der zweiten Kette ist der Zapfen zu breit, deshalb bleibt sie ganz.\n\n**A2: Energiemodell (3/3).** Du hast die Hürden richtig berechnet: Rot 39 − 12 = 27, Blau 21 − 12 = 9. D gehört zum blauen Weg, weil es die Hürde senkt. Erwärmen macht die Teilchen nur schneller, die Hürde bleibt bei 27. Ein tieferes Ziel passt nicht, weil Start und Ziel von den Stoffen abhängen und dieselben Stücke entstehen.\n\n**A3: Daten (3/3).** Lila war stark sauer, denn dort spaltet M 66 mg und D 0 mg. In Grün spaltet D 69 mg und M 0 mg. Daraus hast du abgeleitet, dass jedes Enzym zu seinem Einsatzort passt und dass man beide braucht. Die Kontrollen zeigen, dass nichts von selbst zerfällt.\n\n**B: Die Pause (3/3).** Die Beobachtung des Schülers stimmt: Es entstehen keine neuen Stücke mehr. „D ist verbraucht“ widerlegst du damit, dass das frische Eiweiß sofort wieder gespalten wird. Als anderen Grund hast du genannt, dass das passende Eiweiß aufgebraucht ist. Das deckt sich mit der Musterlösung.\n\nAls Nächstes käme das Ziel **„Verdauungssystem und enzymatischen Abbau erklären“**. Dabei geht es um den Weg des Nahrungsbreis und um den Abbau von Kohlenhydraten, Fetten und Proteinen. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei der Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 18.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verdauungssystem und enzymatischen Abbau erklären\n\nEin Stück Käsebrot ist nach dem Kauen ganz weich. Trotzdem muss der Körper es noch verdauen. Warum? Auch in einem Krümel stecken große Nährstoffmoleküle, und die kommen nicht durch die Darmwand.\n\nDas Bild zeigt den Weg des Bissens und den Abbau im Dünndarm. Du kannst es beim Antworten ansehen.\n\n**Aufgabe: „Die Soße kommt später“**\n\nIn einer erfundenen Geschichte isst Kim erst Nudeln mit viel Stärke. Später kommt eine Soße mit Protein und Fett dazu. Als die Soße den Magen erreicht, ist ein Teil der Nudeln schon im Dünndarm.\n\n1. Wie kamen die Nudeln dorthin? Erkläre, was unterwegs mit der Stärke geschieht und wo daraus Traubenzucker wird.\n2. Was macht der Magensaft mit dem Protein der Soße? Verfolge den Abbau von Protein und Fett bis zu den kleinen Spaltprodukten im Dünndarm.\n3. Ein Enzym aus der Bauchspeicheldrüse passt nur zu Fett. Könnte es auch die restliche Stärke spalten, wenn gerade kein Fett in der Nähe ist? Begründe.\n\nSchreib einfach los, auch wenn du bei einem Teil unsicher bist. Wenn du eine Erklärung oder ein Beispiel brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8f9dc189-e875-56dd-bd97-996c8bf0cdc4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die Nudeln und die Stärke**\n- Die Nudeln wurden gekaut und mit Speichel vermischt. Der Speichel enthält Amylase, die die Stärke schon im Mund ein bisschen in kleinere Stücke (Maltose) spaltet.\n- Danach rutschen sie durch die Speiseröhre in den Magen. Dort wird der Brei durchmischt und portionsweise durch den Pförtner in den Dünndarm weitergegeben. Die Nudeln waren früher dran, deshalb sind sie schon im Dünndarm, wenn die Soße den Magen erreicht.\n- Im Dünndarm kommt Amylase aus der Bauchspeicheldrüse dazu und spaltet die Stärke weiter. Enzyme der Darmwand (z. B. Maltase) machen aus den Zweifachzuckern Traubenzucker (Glucose). Der ist so klein, dass er durch die Darmwand ins Blut kann.\n\n**2. Protein und Fett der Soße**\n- Protein: Im Magen sorgt die Salzsäure dafür, dass sich die Proteine entfalten, und Pepsin spaltet sie in kürzere Ketten (Peptide). Im Dünndarm spalten Proteasen aus der Bauchspeicheldrüse und aus der Darmwand die Peptide weiter bis zu Aminosäuren.\n- Fett: Im Magen wird es vor allem durchmischt. Im Dünndarm macht die Galle (aus der Leber) aus großen Fetttropfen viele winzige Tröpfchen (Emulgieren). Dadurch haben die Fett-Enzyme (Lipase) mehr Oberfläche. Die Lipase spaltet das Fett in Fettsäuren und Glycerin. Diese kleinen Spaltprodukte werden aufgenommen.\n\n**3. Lipase und Stärke**\nNein, die Lipase kann die Stärke nicht spalten, auch wenn gerade kein Fett da ist. Ein Enzym passt nur zu einem bestimmten Stoff, so wie ein Schlüssel zu einem Schloss (Substratspezifität). Das aktive Zentrum der Lipase passt zur Form von Fettmolekülen, aber nicht zu Stärke. Stärke braucht Amylase. Dass kein Fett da ist, ändert daran nichts, die Lipase wäre dann einfach unbenutzt.\n\nIst das so richtig, vor allem bei Frage 1 mit dem Ort, wo der Traubenzucker entsteht?",
+   "coach": [
+    "Ja, das stimmt. Bei Frage 1 hast du den Ort richtig: Traubenzucker entsteht erst im Dünndarm. Dort spalten Enzyme der Darmwand die Zweifachzucker (Maltose) zu Glucose. Im Mund und im Magen entstehen nur kürzere Stärkestücke. Auch Frage 2 und 3 sind sauber begründet. Besonders gut finde ich bei Frage 3 das Schlüssel-Schloss-Argument und den Satz, dass die Lipase einfach unbenutzt bliebe.\n\nEine Lücke habe ich noch gefunden. Du schreibst, die Nudeln „rutschen“ durch die Speiseröhre und werden „weitergegeben“. Bei den Nudeln fehlt mir die Antwort auf die Frage, wie sie mit Hilfe der Muskeln durch den Körper kommen.\n\n**Kurze Nachfrage:** Erkläre in 2–3 Sätzen, wie die Muskeln den Bissen auf seinem Weg bewegen. Gehe dabei auf die Speiseröhre und auf den Dünndarm ein. Was machen die Muskeln dort jeweils, und warum ist das nötig? Beim Dünndarm kannst du auch sagen, was die Muskeln außer dem Weiterschieben noch tun."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "In der Speiseröhre ziehen sich ringförmige Muskeln hinter dem Bissen zusammen und drücken ihn so Stück für Stück zum Magen (Peristaltik). Das ist nötig, damit der Bissen auch ohne Schwerkraft transportiert wird, zum Beispiel beim Liegen. Im Dünndarm schieben die Muskeln den Brei ebenfalls durch Peristaltik weiter, und zusätzlich durchmischen sie ihn mit den Verdauungssäften. So kommen die Enzyme besser an die Nährstoffe, und die Spaltprodukte haben mehr Kontakt zur Darmwand, damit sie aufgenommen werden können.",
+   "coach": [
+    "Alle Kriterien sind gezeigt. Ich speichere jetzt.",
+    "Das Lernziel „Verdauungssystem und enzymatischen Abbau erklären“ ist gespeichert. Aus meiner Sicht hast du es gemeistert.\n\nDas hast du ohne Hilfe gezeigt:\n- **Weg der Stärke:** Die Amylase beginnt im Mund, im Dünndarm geht der Abbau weiter, und die Darmwandenzyme machen am Ende Glucose daraus.\n- **Protein und Fett:** Salzsäure und Pepsin wirken im Magen. Danach folgen die Proteasen im Dünndarm. Die Galle macht Fett fein verteilbar, die Lipase spaltet es dann.\n- **Transport:** Die Peristaltik schiebt den Brei weiter, auch im Liegen. Im Dünndarm durchmischen die Muskeln ihn zusätzlich.\n- **Enzymspezifität:** Die Lipase passt nicht zur Stärke. Das hast du mit dem Schlüssel-Schloss-Prinzip begründet.\n\nDas nächste Thema ist „Dünndarmwand und Resorption struktur-funktional erläutern“. Dort geht es darum, wie der Traubenzucker durch die Darmwand ins Blut kommt. Möchtest du damit weitermachen, oder hast du noch Fragen zum Verdauungssystem?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert. Bis zum nächsten Mal, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dünndarmwand und Resorption struktur-funktional erläutern\n\nSchön, dass du weitermachst. Eine Frage zum Einstieg: Der Traubenzucker aus dem Käsebrot ist im Dünndarm angekommen. Ist er damit schon im Blut? Wie würdest du es erklären, und was muss er dafür noch schaffen?\n\nSag mir einfach deine Idee. Wenn dir etwas unklar ist, erkläre ich es dir gern mit einem Beispiel. Danach bekommst du eine kleine Modell-Aufgabe.\n\n(Falls du an diesem Ziel schon früher gearbeitet hast: Was davon hast du allein gelöst?)"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8f9dc189-e875-56dd-bd97-996c8bf0cdc4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, der Traubenzucker ist noch nicht im Blut. Er ist im Dünndarm erst mal nur im Darminnenraum, also noch \"draußen\" vom Körper aus gesehen. Er muss erst durch die Darmwand, also durch die Zellen der Darmschleimhaut, und dann in die kleinen Blutgefäße kommen. Ich glaube, dass die Darmwand dafür eine große Oberfläche hat, aber wie das genau geht, weiß ich nicht mehr so sicher.",
+   "coach": [
+    "Genau, das stimmt. Der Darminnenraum gehört aus Sicht des Körpers noch zur Außenwelt. Der Traubenzucker muss durch die Zellschicht der Darmwand und kommt dann in die feinen Blutgefäße. Diesen Vorgang nennt man Resorption.\n\n**Wie die Oberfläche vergrößert wird.** Die Vergrößerung geschieht in drei Stufen:\n1. **Falten:** Die Darmwand liegt innen in Falten.\n2. **Zotten:** Auf den Falten stehen kleine Finger, die Zotten.\n3. **Zellfortsätze:** Die Zellen auf den Zotten tragen winzige Fortsätze, wie die Borsten einer Bürste.\n\nStell dir vor, du streichst eine Zotte an. Dann brauchst du Farbe auch für die Seiten. So ist es hier. Alle drei Stufen zusammen ergeben viel mehr Fläche als eine glatte Wand. An mehr Stellen zugleich können Stoffe hindurch.\n\n**Die Wege.** In jeder Zotte liegen feine Blutgefäße dicht unter der dünnen Zellschicht. Traubenzucker und Aminosäuren haben deshalb nur einen kurzen Weg: durch die Zelle und gleich ins Blut. Die Teile aus der Fettverdauung gehen einen anderen Weg. Sie gelangen in die Zellen, und dort werden wieder Fette daraus zusammengesetzt und verpackt. Die Pakete kommen in ein eigenes Gefäß in der Zotte, das Lymphgefäß. Darin fließt die Lymphe, die die Pakete später ins Blut bringt.\n\n**Jetzt deine Aufgabe, ein Modell aus Stoff und Fäden:**\nEine Klasse baut ein Stück Dünndarmwand. Ein gefaltetes Tuch trägt kleine Stofffinger. Auf jedem Finger sitzt außen eine Lage Perlen mit feinen Härchen. Rote Fäden stehen für Blutgefäße, gelbe für Lymphgefäße. Alle Fäden liegen bisher unter dem Tuch.\n\n1. Was stellen die Teile aus Stoff, die Perlen und die Härchen dar? Erkläre, warum die Klasse das Tuch in Falten legt.\n2. Wo im Modell sollen die roten Fäden liegen? Beschreibe den Weg einer Aminosäure von der Oberfläche bis ins Blut.\n3. Auf einer Perle liegt ein Fettpaket. An welchem Faden soll die Klasse es nach der Abgabe durch die Zelle weiterbewegen? Begründe die Wahl und die Lage des Fadens.\n\nAntworte in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das gefaltete Tuch steht für die Falten der Darmwand. Die Stofffinger sind die Zotten, die Perlen sind die Zellen auf den Zotten, und die feinen Härchen sind die Zellfortsätze. Die Klasse legt das Tuch in Falten, weil dadurch mehr Fläche auf kleinem Platz entsteht. Je größer die Fläche, desto mehr Stoffe können gleichzeitig hindurch.\n\n2. Die roten Fäden müssen in die Stofffinger hinein, also in die Zotten, direkt unter die Perlen. Sie sollen nicht unter dem Tuch bleiben, weil der Weg sonst zu lang wäre. Der Weg einer Aminosäure: Sie liegt im Darminnenraum, kommt an die Härchen und geht dann in die Perle (Zelle) hinein. Dann geht sie durch die Zelle hindurch und kommt auf der anderen Seite heraus. Direkt darunter liegt der rote Faden, also das feine Blutgefäß, und dort ist sie im Blut.\n\n3. Die Klasse soll das Fettpaket am gelben Faden weiterbewegen, also am Lymphgefäß. Die Teile der Fettverdauung werden in der Zelle wieder zu Fett zusammengesetzt und verpackt. Diese Pakete kommen nicht in die Blutgefäße, sondern ins Lymphgefäß. Der gelbe Faden muss deshalb auch in der Zotte liegen, in der Mitte des Stofffingers unter den Perlen. So kann das Paket nach der Abgabe aus der Zelle gleich hineinkommen. Die Lymphe bringt es später ins Blut.",
+   "coach": [
+    "Das hast du sehr gut gelöst. Meiner Einschätzung nach ist dieses Lernziel (Dünndarmwand und Resorption struktur-funktional erläutern) damit gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Zuordnung im Modell:** Das Tuch steht für die Falten, die Stofffinger für die Zotten, die Perlen für die Zellen und die Härchen für die Zellfortsätze. Du hast auch erklärt, dass die Falten mehr Fläche auf kleinem Platz schaffen.\n- **Weg der Aminosäure:** Du hast die roten Fäden in die Zotten direkt unter die Zellschicht gelegt. Die Aminosäure geht durch die Zelle und kommt gleich im Blutgefäß an. Dass der Weg kurz bleibt, hast du dabei begründet.\n- **Fettpaket:** Du hast den gelben Faden (Lymphgefäß) in die Mitte der Zotte gelegt. Als Grund hast du genannt, dass die Fettbausteine in der Zelle wieder zu Fett zusammengesetzt und verpackt werden und dass die Lymphe die Pakete später ins Blut bringt.\n\nAls Nächstes steht in deinem Curriculum die Prüfung **„Ein Knödel im Museum\"**. Sie ist eine schriftliche Aufgabe mit mehreren Teilen. Darin kommen Schlucken, Magen und Verdauungsenzyme, der Bau der Darmwand mit einer Rechnung und der Weg des Fetts vor. Du bearbeitest sie allein und gibst sie einmal ab.\n\nMöchtest du damit weitermachen, oder bleibst du noch für Fragen zur Dünndarmwand?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7e26c129-91f7-52de-8114-2361411c80f8",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 5
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Los geht es mit der Prüfung **„Ein Knödel im Museum\"**. Du arbeitest allein und gibst alles auf einmal ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teile. Es sind höchstens **12 Punkte** erreichbar. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\nEin erfundenes Museum zeigt die Verdauung eines gefüllten Knödels. Im Modell steht Blau für Stärke im Teig, Rot für Protein in der Füllung und Gelb für Fett im Öl.\n\n**A · Der Probelauf**\n\nDie Speiseröhre liegt im Modell waagerecht. Alle Muskelringe drücken gleichzeitig zu. Der Bissen bleibt stecken. Wie müssen sich die Ringe vom Schlucken an bewegen, damit er zum Magen kommt? Erkläre auch, wie der Magen den Brei an den Dünndarm weitergibt.\n\nAm Eingang des Dünndarms sind einige Stärkeketten und Proteinketten schon kürzer. Das Öl verteilt sich dort in feine Tropfen. Im Modell fehlt noch das Organ, das für alle Farben passende Enzyme in den Dünndarm liefert. Erkläre für jede Farbe, wie dieses Organ mit den anderen zusammenwirkt, bis aufnehmbare Teile vorliegen. Nenne das fehlende Organ in deiner Erklärung. Erkläre dabei, woher die kürzeren Ketten kommen und was die kleinen Tropfen für den Abbau bringen.\n\nFür den Dünndarm gibt es zwei gleich lange Einsätze. Einer ist innen glatt. Der andere zeigt den typischen Bau der Dünndarmwand. Das ist der einzige Unterschied. Jede gleich große Fläche nimmt in derselben Zeit gleich viel Traubenzucker auf. Jedes Zuckerplättchen bleibt im Brei oder gelangt ins Blut.\n\n| Beispieldaten nach gleicher Zeit | P | Q |\n| --- | --- | --- |\n| Plättchen zu Beginn im Brei | 54 | 54 |\n| Davon noch im Brei | 39 | 9 |\n\nWelcher Einsatz zeigt die echte Innenfläche besser? Beschreibe ihren Bau bis zu den einzelnen Zellen. Begründe deine Wahl mit der Resorption und berechne für beide Einsätze, wie viele Plättchen im Blut angekommen sind.\n\n**B · Am Ausgang**\n\nEin Besucher liest auf einer Anzeige, dass die Lymphe Fettpakete aus dem Öl transportiert. Er meint, dann seien die Fettpakete schon im Brei gewesen und als Ganzes durch die Darmwand gewandert. Was stimmt an seiner Erklärung? Prüfe seinen Schluss. Erkläre dazu, wo die Pakete entstehen und wohin sie nach der Lymphe gelangen.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch etwas folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Probelauf**\n\n**Schlucken und Magen:**\nDie Ringmuskeln dürfen nicht gleichzeitig zudrücken. Sie müssen nacheinander arbeiten (Peristaltik). Die Ringe hinter dem Bissen ziehen sich zusammen und schieben ihn. Die Ringe vor dem Bissen sind entspannt, damit Platz ist. So wandert eine Welle von oben nach unten und drückt den Bissen zum Magen. Das klappt auch im Liegen, weil es nicht von der Schwerkraft abhängt.\nIm Magen knetet die Muskulatur den Bissen mit dem Magensaft zu Brei. Am Magenausgang sitzt ein Schließmuskel, der Pförtner. Er öffnet sich immer wieder kurz und lässt den Brei in kleinen Portionen in den Dünndarm.\n\n**Das fehlende Organ:**\nEs ist die Bauchspeicheldrüse. Sie gibt Verdauungssaft mit Enzymen für alle drei Nährstoffe in den Dünndarm. Dazu kommt die Galle aus der Leber.\n- **Blau (Stärke):** Im Mund schneidet die Amylase aus dem Speichel die Ketten schon etwas kürzer. Im Dünndarm spaltet die Amylase der Bauchspeicheldrüse sie weiter in kleine Zuckerstücke. Enzyme der Dünndarmwand machen daraus Traubenzucker, der aufgenommen werden kann.\n- **Rot (Protein):** Im Magen kürzen Salzsäure und das Enzym Pepsin die Ketten. Deshalb sind sie am Dünndarmeingang schon kürzer. Die Proteasen der Bauchspeicheldrüse zerlegen sie weiter, und Enzyme der Darmwand spalten sie zu Aminosäuren.\n- **Gelb (Fett):** Die Galle verteilt das Öl zu feinen Tröpfchen (Emulgieren). Die kleinen Tropfen haben zusammen eine viel größere Oberfläche. Dadurch kann die Lipase der Bauchspeicheldrüse an viel mehr Stellen angreifen und spaltet das Fett schneller in Glycerin und Fettsäuren.\n\n**Einsätze P und Q:**\nRechenweg:\n- P: 54 − 39 = 15 Plättchen im Blut.\n- Q: 54 − 9 = 45 Plättchen im Blut.\n- Probe: P 39 + 15 = 54, Q 9 + 45 = 54. Das stimmt.\n\nQ zeigt die echte Innenfläche besser. Dort kam dreimal so viel Zucker ins Blut (45 gegenüber 15). Der Einsatz mit dem Dünndarmbau hat mehr Fläche, und jede Fläche nimmt gleich viel auf, also wird mehr resorbiert. P ist die glatte Wand.\n\nDer Bau der echten Innenfläche: Die Wand liegt in Falten. Auf den Falten stehen Zotten. Die Zotten sind von einer dünnen Zellschicht bedeckt, und jede Zelle trägt winzige Fortsätze wie die Borsten einer Bürste. Alle drei Stufen vergrößern die Fläche. In jeder Zotte liegen feine Blutgefäße dicht unter der Zellschicht und in der Mitte ein Lymphgefäß. Der Traubenzucker geht durch die Zelle und ist gleich im Blut.\n\n**B · Am Ausgang**\n\nRichtig ist, dass die Fettpakete aus dem Fett des Öls stammen und dass die Lymphe sie transportiert. Falsch ist, dass sie schon im Brei waren und als Ganzes durch die Darmwand wanderten.\nIm Brei liegen nach der Verdauung nur Glycerin und Fettsäuren, die Bausteine. Sie gelangen in die Zellen der Darmwand. Erst dort entstehen wieder Fette, die verpackt werden. Die Pakete entstehen also in den Darmzellen. Sie werden an das Lymphgefäß in der Zotte abgegeben. Die Lymphe bringt sie später ins Blut.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Ein Knödel im Museum\"** mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Teil A, Schlucken und Magen (3 von 3):** Du hast die Muskelwelle richtig beschrieben. Die Ringe hinter dem Bissen ziehen sich zusammen, und vor ihm ist Platz. Dass der Transport nicht von der Schwerkraft abhängt, hast du auch genannt. Der Magen knetet den Brei durch und gibt ihn über den Pförtner in kleinen Portionen weiter.\n\n**Teil A, Enzyme und das fehlende Organ (3 von 3):** Du hast die Bauchspeicheldrüse genannt. Für Blau, Rot und Gelb hast du jeweils den Abbauweg erklärt. Die kürzeren Ketten kommen aus dem Speichel (Stärke) und dem Magen (Protein). Die Galle bildet viele kleine Tropfen, die zusammen mehr Oberfläche haben. So greift die Lipase an mehr Stellen gleichzeitig an.\n\n**Teil A, Einsätze P und Q (3 von 3):** Du hast 54 − 39 = 15 Plättchen für P und 54 − 9 = 45 für Q berechnet. Daraus hast du richtig geschlossen, dass Q die echte Innenfläche zeigt. Q hat mehr Fläche, und jede Fläche nimmt gleich viel auf. Den Bau mit Falten, Zotten und Zellfortsätzen hast du vollständig beschrieben.\n\n**Teil B, Fettpakete (3 von 3):** Du hast anerkannt, dass die Lymphe die Pakete transportiert. Den Fehler des Besuchers hast du richtig benannt. Im Brei liegen nur Glycerin und Fettsäuren, und die Pakete entstehen erst in den Darmzellen. Danach geht es über die Lymphe ins Blut.\n\nMeiner Einschätzung nach ist die Prüfung damit bestanden und gespeichert.\n\nAls Nächstes steht **„Glucoseabbau und ATP erläutern\"** an. Dabei geht es um Redoxreaktion, Wärme und den Energieträger ATP. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+      "expectedStateVersion": 40,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "59c1bc3e-8fdb-5b5a-b013-09d85d17b4a9",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f9dc189-e875-56dd-bd97-996c8bf0cdc4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 16.1
+   }
+  }
+ ]
+}

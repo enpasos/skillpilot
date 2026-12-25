@@ -1,0 +1,1448 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "69c015fb-387f-5ddf-a25a-ceae0a9c8281",
+ "label": "how-a-gene-pool-changes",
+ "title": "Wie sich der Genpool verändert",
+ "taskId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+ "contentSha256": "sha256:64524738b7cf6595bb365224a567860d1fcdb7a79edff402a9ebceb7000ce598",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e5f97788-c2ac-5f42-b5a5-55605b563a79",
+     "completed": true,
+     "turn": 14,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c0b92e39a004f3917200f6b3936ae3f24dd7fba014cbbf46528c575d6b48f547",
+    "rubricRevision": "sha256:9cdca8baa100f48599ce09797fe1e4be13f0ba22eb179f7b33d304763d803de2",
+    "fingerprint": "sha256:c6cb74d6badc1f9d75fe3e7ad8d18473b81bb362743b516be679d3af7248aa4f",
+    "passedAt": "2026-12-25T08:27:26.144097Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 15,
+   "taskCoverage": 1,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c0b92e39a004f3917200f6b3936ae3f24dd7fba014cbbf46528c575d6b48f547",
+    "rubricRevision": "sha256:9cdca8baa100f48599ce09797fe1e4be13f0ba22eb179f7b33d304763d803de2",
+    "fingerprint": "sha256:c6cb74d6badc1f9d75fe3e7ad8d18473b81bb362743b516be679d3af7248aa4f",
+    "passedAt": "2026-12-25T08:27:26.144097Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+   "toTitle": "Tier- und Pflanzenarten bestimmen",
+   "to": {
+    "block": "identifying-species-and-testing-relatedness",
+    "unitId": "c1f6ee7b-2218-54b6-8de2-5b40ed1ef4fe"
+   },
+   "turn": 17,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "e5f97788-c2ac-5f42-b5a5-55605b563a79",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:23:09.170Z",
+   "endedAt": "2026-12-25T08:24:37.648Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:24:38.336Z",
+   "endedAt": "2026-12-25T08:27:47.754Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9f73b963-5fac-5a90-a993-d7b7c0cc8526": "Grundprinzipien der Evolution erläutern",
+  "183f3c47-ec20-5b98-8024-77ebd1c48abf": "Genetische Neukombination und Biodiversität verknüpfen",
+  "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5": "Populationsgenetik Grundlagen",
+  "05a4f839-6b10-581e-a942-ba4497e6a279": "Genetische Drift und Flaschenhälse",
+  "e5f97788-c2ac-5f42-b5a5-55605b563a79": "Genfluss und Migration",
+  "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3": "Was geschah in den Tümpeln im Steinbruch?",
+  "0db20819-ee94-54c6-8ecb-aff8c9b7419e": "Tier- und Pflanzenarten bestimmen",
+  "7008979d-7890-5f7b-ad07-27b8bb597cbe": "Evolutionsbelege bewerten"
+ },
+ "cost": {
+  "coachUsd": 1.3548,
+  "learnerUsd": 0.4242,
+  "totalUsd": 1.779
+ },
+ "startedAt": "2026-12-25T08:23:09.170Z",
+ "finishedAt": "2026-12-25T08:27:47.754Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Grundprinzipien der Evolution erläutern\n\nAuf dunkler Rinde übersieht eine Kohlmeise leicht einen dunklen Käfer. Helle Käfer fallen ihr auf. **Wie kann der Anteil dunkler Käfer in der nächsten Generation steigen, obwohl kein einziger Käfer seine Farbe wechselt?**\n\nStell dir eine erfundene Käferart vor. Die Farbe hängt davon ab, wie viel dunklen Farbstoff die Tiere bilden und wo er im Panzer sitzt. Es gibt zwei Quellen für Neues:\n\n- **Mutation:** Eine DNA-Veränderung in einem Gen, das an der Färbung mitwirkt, kann ein neues Allel erzeugen. Über eine Keimzelle kann es an Nachkommen gehen. Ob es auf dunkler Rinde nützt, bestimmt nicht, welche Änderung eintritt.\n- **Rekombination:** Bei der Meiose werden Chromosomen verteilt und Abschnitte ausgetauscht. Bei der Befruchtung treffen Allele aus zwei Keimzellen zusammen. So entstehen neue Kombinationen aus vorhandenen Allelen.\n\nDann kommt die **Selektion**. Nimm fünf dunkle und vier helle Jungtiere. Die Meise findet die hellen leichter, also erreicht von ihnen ein kleinerer Anteil die Fortpflanzung. Hinterlassen die Überlebenden beider Farben im Mittel gleich viele Nachkommen, trägt ein dunkles Jungtier im Mittel mehr zur nächsten Generation bei. Allele für dunkle Farbe können dadurch häufiger werden. Die dunkle Farbe ist also keine Reaktion auf die Meise, denn die Unterschiede waren schon vorher da.\n\n**Deine Aufgabe: „Wer blüht rechtzeitig?\"**\n\nBei einer erfundenen Wiesenblume tritt in einer Keimzelle eine bisher unbekannte DNA-Variante auf. Die Pflanze, die daraus nach der Befruchtung entsteht, blüht dadurch früh. Vom anderen Elternteil hat sie ein bekanntes Allel geerbt, das viele Blüten begünstigt.\n\n1. Wie erklärst du die beiden Neuerungen?\n2. Auf oft gemähten Wiesen vergleicht man je 40 frühe und 40 späte Pflanzen. Im Mittel bilden 32 frühe und 16 späte Pflanzen reife Samen. Nur diese tragen zum Nachwuchs bei, und jede erfolgreiche Pflanze hinterlässt im Mittel gleich viele Nachkommen. Erkläre, wie sich das auf die frühe Variante auswirken kann.\n3. Wie viele Nachkommen müsste jede erfolgreiche späte Pflanze im Mittel im Vergleich zu einer frühen haben, um den Rückstand auszugleichen?\n\nSchreib gern deine eigenen Gedanken dazu. Wenn dir etwas unklar ist, erkläre ich es dir an einem weiteren Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f73b963-5fac-5a90-a993-d7b7c0cc8526"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die beiden Neuerungen**\n- Die unbekannte DNA-Variante ist eine **Mutation**. Sie ist in einer Keimzelle entstanden, ist ein neues Allel und kann vererbt werden. Sie entsteht zufällig und nicht, weil die Wiese gemäht wird.\n- Das bekannte Allel für viele Blüten ist keine Neuerung im Gen. Neu ist nur die **Rekombination**: Bei der Befruchtung treffen das neue Allel und das bekannte Allel in einer Pflanze zusammen. Das ist eine neue Kombination aus Allelen, die es schon gab.\n\n**2. Auswirkung auf die frühe Variante**\nRechenweg:\n- Früh: 32 von 40 = 0,8, also 80 % kommen zur Samenreife.\n- Spät: 16 von 40 = 0,4, also 40 %.\n- Zusammen tragen 32 + 16 = 48 Pflanzen zum Nachwuchs bei. Davon sind 32/48 ≈ 67 % früh, vorher waren es 40/80 = 50 %.\n\nJede erfolgreiche Pflanze hinterlässt gleich viele Nachkommen. Deshalb stammen etwa 67 % der nächsten Generation von frühen Pflanzen. Das Allel für frühes Blühen kann also häufiger werden. Das ist **Selektion**. Die Variante war schon vor dem Mähen da, und die Pflanzen ändern ihre Blühzeit nicht als Reaktion auf das Mähen. Die frühen Pflanzen haben nur bessere Chancen, Samen zu bilden, bevor gemäht wird.\n\n**3. Ausgleich des Rückstands**\nAnsatz: Die Zahl der Nachkommen insgesamt soll gleich sein. Eine frühe Pflanze hat x Nachkommen, eine späte y.\n- Früh: 32 · x\n- Spät: 16 · y\n- 32x = 16y, also y = 2x\n\nProbe: 16 · 2x = 32x, das passt.\n\nJede erfolgreiche späte Pflanze müsste im Mittel **doppelt so viele Nachkommen** haben wie eine frühe, damit beide Varianten gleich viel zur nächsten Generation beitragen.",
+   "coach": [
+    "Das Lernziel „Grundprinzipien der Evolution erläutern“ ist aus meiner Sicht gemeistert und gespeichert. Du hast alle drei Teile der Aufgabe selbstständig gelöst:\n\n- **Mutation und Rekombination:** Du hast das neue Allel für frühes Blühen als Mutation in einer Keimzelle erkannt. Das Zusammentreffen mit dem bekannten Allel hast du als Rekombination bei der Befruchtung erklärt. Außerdem hast du betont, dass die Mutation zufällig ist und nicht durch das Mähen ausgelöst wird.\n- **Selektion:** Du hast die Erfolgsquoten gerechnet (80 % gegenüber 40 %) und den Anteil früher Pflanzen im Nachwuchs von 50 % auf etwa 67 % hergeleitet. Dabei hast du richtig gesagt, dass die Variante schon vorher da war und die Pflanzen ihre Blühzeit nicht als Reaktion anpassen.\n- **Ausgleich:** Aus 32x = 16y hast du y = 2x abgeleitet. Jede erfolgreiche späte Pflanze müsste also doppelt so viele Nachkommen haben wie eine frühe.\n\nAls Nächstes schlägt das System „Genetische Neukombination und Biodiversität verknüpfen“ vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "183f3c47-ec20-5b98-8024-77ebd1c48abf"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 10
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genetische Neukombination und Biodiversität verknüpfen\n\n**Ausgangsfrage:** Ein Schmetterling hat orange Flügel mit schmalem Rand, ein anderer gelbe Flügel mit breitem Rand. Unter ihren Enkeln taucht zum ersten Mal ein Falter mit orangen Flügeln und breitem Rand auf. Muss dafür ein neues Allel entstanden sein?\n\nMeist nicht. Verfolge dazu ein Chromosomenpaar bei einem Sohn dieser Falter:\n\n- **Ausgangslage:** Auf dem mütterlichen Chromosom liegen an zwei Genorten die Allele für Orange und schmalen Rand. Auf dem väterlichen liegen an denselben Stellen die Allele für Gelb und breiten Rand.\n- **Crossing-over:** Vor der Meiose wird die DNA kopiert, und jedes Chromosom besteht aus zwei Schwesterchromatiden. Zwischen den beiden Genorten können je ein mütterliches und ein väterliches Chromatid entsprechende Stücke tauschen. Eine Chromatide trägt dann Orange + breiter Rand, die andere Gelb + schmaler Rand. Die beiden übrigen behalten die elterlichen Kombinationen.\n- **Ergebnis:** Die vorhandenen Allele reichen für das neue Muster. Welche Kombination man am Nachwuchs sieht, hängt auch von den Allelen der Eizelle ab.\n\n**Biodiversität** umfasst die erblichen Unterschiede innerhalb einer Art, die Vielfalt der Arten und die Vielfalt der Lebensräume mit ihren Lebensgemeinschaften.\n\n**Verbindung zur Evolution:** Waren Falter mit breitem Rand auf dunklen Blättern besser getarnt, hinterließen sie mehr Nachkommen. Der breite Rand konnte sich dann über Generationen bei mehreren Farbvarianten ausbreiten. Auf hellen Blättern könnten künftig andere Kombinationen im Vorteil sein. Rekombination kann günstige Kombinationen auch wieder trennen. Aus einem neuen Muster darf man nicht gleich auf eine neue Art schließen, denn alle drei Muster können in derselben Population vorkommen.\n\n**Deine Aufgabe: „Samen im Wind\"**\n\nBei einem erfundenen Gras liegen die Genorte für Samenmasse und Haarlänge auf *verschiedenen* Chromosomenpaaren. Eine Pflanze hat von einem Elternteil die Allele für leichte Samen und kurze Haare geerbt, vom anderen die für schwere Samen und lange Haare.\n\n1. Welche neuen Kombinationen können ihre Keimzellen durch die Verteilung der Chromosomen erhalten?\n2. Früher erreichten vor allem leichte Samen mit langen Haaren freie Bodenstellen und wuchsen dort zu fruchtbaren Pflanzen heran. Erkläre, wie sich dadurch die Vielfalt der Kombinationen verändert haben könnte.\n3. In Zukunft könnten lange Haare häufiger im dichten Gras hängen bleiben. Was lässt sich daraus für die weitere Entwicklung ableiten, und was bleibt offen?\n\nSchreib gern deine Gedanken dazu. Wenn etwas unklar ist, erkläre ich es dir an einem weiteren Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Neue Kombinationen durch die Verteilung der Chromosomen**\nDie Genorte liegen auf verschiedenen Chromosomenpaaren. Deshalb werden die beiden Paare bei der Meiose unabhängig voneinander auf die Keimzellen verteilt.\n- Leicht + kurz (elterliche Kombination)\n- Schwer + lang (elterliche Kombination)\n- Leicht + lang (neu)\n- Schwer + kurz (neu)\n\nJede der vier Kombinationen kommt etwa gleich häufig vor, nämlich zu je 1/4, weil die Verteilung zufällig ist. Neue Allele entstehen dabei nicht, es sind nur neue Kombinationen aus vorhandenen Allelen. Crossing-over ist hier nicht nötig, würde die Vielfalt aber noch erhöhen.\n\n**2. Auswirkung früherer Selektion auf die Vielfalt**\nLeichte Samen mit langen Haaren erreichten freie Stellen und wuchsen zu fruchtbaren Pflanzen heran. Die anderen drei Kombinationen hatten schlechtere Chancen. Die Allele für leicht und lang wurden dadurch bei den Nachkommen häufiger, die für schwer und kurz seltener.\n- Die Vielfalt der Kombinationen könnte kleiner geworden sein, weil eine Kombination überwiegt.\n- Die Allele für schwer und kurz sind aber meist nicht ganz verschwunden. Sie können in der Population noch vorkommen, zum Beispiel in Pflanzen mit gemischten Allelpaaren.\n- Rekombination erzeugt aus den vorhandenen Allelen immer wieder die anderen Kombinationen.\n\nDie Pflanzen haben sich nicht angepasst, sondern die Unterschiede waren schon vorher da.\n\n**3. Zukunft bei dichtem Gras**\nAbleitung: Wenn lange Haare im dichten Gras öfter hängen bleiben, könnten Samen mit langen Haaren seltener auf freie Stellen gelangen. Dann könnten Pflanzen mit kurzen Haaren im Vorteil sein. Weil Rekombination alle Kombinationen immer wieder neu bildet, können Kombinationen mit kurzen Haaren wieder entstehen, wenn die Allele dafür noch da sind. Die Selektion könnte dann die Häufigkeit der Allele für kurze Haare erhöhen.\n\nOffen bleibt:\n- ob die Allele für kurze Haare noch in der Population vorhanden sind, denn sonst wäre dafür eine Mutation nötig\n- wie stark der Vorteil ist und wie viele Nachkommen die Pflanzen tatsächlich hinterlassen\n- ob sich auch andere Umweltfaktoren ändern, zum Beispiel Wind oder Mahd\n- ob Samenmasse und Haarlänge noch von weiteren Genen abhängen\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Genetische Neukombination und Biodiversität verknüpfen“ ist aus meiner Sicht gemeistert und gespeichert. Das hast du selbstständig gezeigt:\n\n- **Neue Kombinationen:** Du hast beide neuen Kombinationen (leicht + lang, schwer + kurz) aus der unabhängigen Verteilung der Chromosomen hergeleitet. Dass dabei keine neuen Allele entstehen, hast du ausdrücklich dazugesagt.\n- **Früherer Wandel der Vielfalt:** Du hast erklärt, dass der unterschiedliche Fortpflanzungserfolg bestimmte Allele häufiger macht und die Kombinationsvielfalt dadurch schrumpfen kann. Die anderen Allele können in der Population erhalten bleiben, und Rekombination erzeugt die übrigen Kombinationen immer wieder neu.\n- **Bedingte Prognose:** Du hast aus dem dichten Gras abgeleitet, dass kurze Haare im Vorteil sein könnten. Dabei hast du sauber getrennt, was offen bleibt: ob die Allele noch vorhanden sind, wie stark der Vorteil ist, welche Umweltfaktoren sich ändern und ob weitere Gene beteiligt sind.\n\nAls Nächstes schlägt das System „Populationsgenetik Grundlagen“ vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Populationsgenetik Grundlagen\n\n**Ausgangsfrage:** Auf einer kleinen Lichtung blühen vier Pflanzen derselben Art. Drei tragen das Allel A. Macht A jetzt drei Viertel aller Kopien dieses Gens aus?\n\nNein, denn dafür musst du Kopien zählen und nicht Pflanzen. Die Pflanzen können einander bestäuben und gemeinsame Nachkommen haben. Für unser Modell bilden sie die ganze Population, und alle ihre Allele zusammen bilden den **Genpool**. Wir betrachten ihn Genort für Genort.\n\n- Jede Pflanze hat an diesem Genort zwei Kopien, je eine von jedem Elternteil. Die Kombination der beiden Allele ist der **Genotyp**. Im Beispiel sind es AA, AA, Aa und aa.\n- Zuerst zählst du alle Kopien: 4 · 2 = 8.\n- Dann zählst du, wie oft A darunter ist: 2 + 2 + 1 + 0 = 5.\n- Der Anteil eines Allels an allen Kopien heißt **Allelfrequenz**. Für A gilt 5/8 = 62,5 %, für a gilt 3/8 = 37,5 %.\n\nDie drei Viertel geben dagegen nur den Anteil der Pflanzen mit *mindestens einem* A an. Dabei zählt AA genauso viel wie Aa, und genau das führt bei der Frage nach den Kopien in die Irre. Selbst wenn alle Pflanzen Aa hätten, wäre nur die Hälfte der Kopien A.\n\n**Deine Aufgabe: „Zwei Hecken im Vergleich\"**\n\nIn jeder von zwei weit getrennten Hecken lebt eine Population einer erfundenen Schneckenart. Die Tiere paaren sich nur innerhalb ihrer Hecke.\n\n- **Links:** Alle acht Tiere haben Bb.\n- **Rechts:** Vier Tiere haben BB und vier haben bb.\n\n1. Vergleiche die Allelfrequenzen und die Anteile der Träger von B in beiden Hecken.\n2. Warum sprechen wir trotz der Gemeinsamkeiten von getrennten Genpools?\n3. Kann rechts unter den Nachkommen der Genotyp Bb auftreten, obwohl er dort bisher fehlt? Begründe.\n\nSchreib gern deine Gedanken dazu. Wenn etwas unklar ist, erkläre ich es dir an einem weiteren Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0db20819-ee94-54c6-8ecb-aff8c9b7419e"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Zwei Lernziele hast du geschafft. „Populationsgenetik Grundlagen“ ist noch offen, und die Aufgabe „Zwei Hecken im Vergleich“ wartet dann auf dich. Wenn du wieder lernen magst, starte einfach eine neue Sitzung über „Lernen starten“ auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Populationsgenetik Grundlagen\n\nAuf einer kleinen Lichtung blühen vier Pflanzen derselben Art. Drei von ihnen tragen das Allel A. Macht A damit drei Viertel aller Kopien dieses Gens aus?\n\nSchreib mir gern deine erste Idee dazu. Wenn du unsicher bist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0db20819-ee94-54c6-8ecb-aff8c9b7419e"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht unbedingt. Die Pflanzen sind ja meistens diploid, also hat jede Pflanze zwei Kopien des Gens. Dann gäbe es acht Kopien insgesamt, und wie viele davon A sind, hängt davon ab, ob die drei Pflanzen homozygot (AA) oder heterozygot (Aa) sind.",
+   "coach": [
+    "Genau, das ist der Kern. Du hast gesehen, dass man Kopien zählen muss und nicht Pflanzen. Bei vier diploiden Pflanzen sind es 8 Kopien. Wie viele davon A sind, hängt von den Genotypen der drei Träger ab.\n\nJetzt kommt eine Aufgabe, die du allein löst. Sie ist die Übung „Zwei Hecken im Vergleich“.\n\nIn jeder von zwei weit getrennten Hecken lebt eine Population einer erfundenen Schneckenart. Die Tiere paaren sich nur innerhalb ihrer Hecke.\n- **Links** haben alle acht Tiere den Genotyp Bb.\n- **Rechts** haben vier Tiere BB und vier Tiere bb.\n\n1. Bestimme für beide Hecken die Häufigkeiten von B und b. Zähle dafür die Allelkopien.\n2. Vergleiche diese Allelfrequenzen mit den Anteilen der Tiere, die B tragen.\n3. Warum sprechen wir trotz dieser Gemeinsamkeiten von getrennten Genpools?\n4. Kann rechts unter den Nachkommen der Genotyp Bb auftreten, obwohl er dort bisher fehlt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das ist eine Übung mit mehreren Teilaufgaben, die ich allein löse.\n\n**1. Allelfrequenzen (Kopien zählen)**\n\nLinks: 8 Tiere, alle Bb, also 16 Kopien. Jedes Tier hat 1 B und 1 b, also 8 B und 8 b.\nf(B) = 8/16 = 0,5 und f(b) = 8/16 = 0,5.\n\nRechts: 8 Tiere, also 16 Kopien. 4 BB geben 8 B, 4 bb geben 8 b.\nf(B) = 8/16 = 0,5 und f(b) = 8/16 = 0,5.\n\nProbe: In beiden Hecken ergibt 0,5 + 0,5 = 1.\n\n**2. Vergleich mit dem Anteil der Tiere, die B tragen**\n\nDie Allelfrequenzen sind in beiden Hecken gleich (B = 0,5).\nLinks tragen alle 8 Tiere B (Bb), das sind 8/8 = 100 %.\nRechts tragen nur die 4 BB-Tiere B, das sind 4/8 = 50 %.\nDer Anteil der Tiere mit B ist also verschieden, obwohl die Allelfrequenz gleich ist. Allelfrequenz und Anteil der Träger sind nicht dasselbe, denn die Allelfrequenz zählt Kopien, der Trägeranteil zählt Tiere.\n\n**3. Getrennte Genpools**\n\nDie Tiere paaren sich nur innerhalb ihrer Hecke. Es gibt also keinen Genfluss zwischen den Hecken. Jede Population hat ihren eigenen Genpool, also ihre eigene Gesamtheit der Allele und deren Kombinationen. Gleiche Allelfrequenzen ändern das nicht. Die Genotypverteilung ist verschieden (links nur Bb, rechts nur BB und bb), und die Populationen können sich künftig unabhängig voneinander entwickeln, etwa durch Zufall oder unterschiedliche Selektion.\n\n**4. Bb rechts bei den Nachkommen?**\n\nJa. Rechts gibt es sowohl B als auch b in den Keimzellen. BB-Tiere geben B weiter, bb-Tiere geben b weiter. Paart sich ein BB-Tier mit einem bb-Tier, bekommt der Nachkomme von einem Elternteil B und vom anderen b, also Bb. Bei zufälliger Paarung ist das sogar häufig: Mit 0,5 B und 0,5 b in den Keimzellen wäre etwa die Hälfte der Nachkommen Bb (2 · 0,5 · 0,5 = 0,5). Dass Bb bisher fehlt, schließt es also nicht aus, weil nur die Allele vererbt werden, nicht die Genotypen als Ganzes.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe, und ich habe das Lernziel „Populationsgenetik Grundlagen“ gespeichert. Nach meiner Einschätzung hast du es gemeistert.\n\n**Was du gezeigt hast**\n- **Kopien zählen:** Du hast Allelkopien gezählt und nicht Tiere oder Pflanzen. Mit 16 Kopien pro Hecke und 8 B und 8 b erhältst du in beiden Hecken f(B) = f(b) = 0,5.\n- **Trägeranteil und Allelfrequenz:** Links tragen 100 % der Tiere B, rechts 50 %. Die Allelfrequenz ist trotzdem gleich. Du hast richtig begründet, dass die eine Größe Kopien zählt und die andere Tiere.\n- **Getrennte Genpools:** Die Tiere paaren sich nur innerhalb ihrer Hecke. Es gibt also keinen Genfluss, und die Genotypverteilungen unterscheiden sich.\n- **Neuer Genotyp:** Bb kann rechts auftreten, weil die Allele B und b vorhanden sind. Vererbt werden Allele und keine fertigen Genotypen. Bei zufälliger Paarung wäre etwa die Hälfte der Nachkommen Bb.\n\nSchon vorher hattest du die Lichtung-Frage richtig eingeordnet: 8 Kopien, und die Zahl der A-Kopien hängt davon ab, wer AA und wer Aa ist.\n\n**Wie geht es weiter?** Als Nächstes schlägt das System „Genetische Drift und Flaschenhälse“ vor. Dabei geht es darum, wie sich Allelhäufigkeiten durch Zufall verändern können. Passt das für dich, oder möchtest du noch beim jetzigen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "05a4f839-6b10-581e-a942-ba4497e6a279"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genetische Drift und Flaschenhälse\n\nAuf einer Insel haben auffallend viele Eidechsen einen roten Fleck am Hals. Auf dem Festland ist er selten. Der Fleck beeinflusst weder das Überleben noch die Zahl der Nachkommen. Woran könnte es dann liegen, dass er auf der Insel so häufig ist?\n\nSchreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich es dir zuerst an einem Beispiel mit roten und blauen Kugeln."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5f97788-c2ac-5f42-b5a5-55605b563a79"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vielleicht liegt es am Zufall. Wenn zum Beispiel nur wenige Eidechsen mit rotem Fleck auf die Insel gekommen sind, könnten ihre Nachkommen den Fleck an alle weitergegeben haben, auch ohne Vorteil. Ich bin mir aber nicht ganz sicher, ob das so funktioniert.",
+   "coach": [
+    "Ja, so funktioniert das. Deine Idee mit dem Zufall bei der Gründung stimmt im Kern. Du musst sie an einer Stelle noch schärfen.\n\n**Was stimmt:** Wenn wenige Tiere eine neue Population gründen, sind ihre Allele eine zufällige Stichprobe. Der Anteil des Allels für den Fleck kann dabei von dem auf dem Festland abweichen. Ein Vorteil ist dafür nicht nötig. Das nennt man Gründereffekt. Er ist eine Form der **genetischen Drift**, also einer Zufallsveränderung der Allelhäufigkeit.\n\n**Was du noch genauer fassen kannst:** Die Gründer müssen nicht alle einen Fleck haben. Die Gründer tragen zufällig mehr Kopien des Allels, als es dem Anteil auf dem Festland entspricht. Es geht um Kopien, nicht um Tiere, wie vorhin bei den Hecken. Dieser höhere Anteil wird dann an die Nachkommen weitergegeben.\n\n**Beispiel mit Kugeln:** Auf dem Festland sind 20 von 100 Genkopien rot (20 %). Ein Sturm trägt fünf Tiere mit zusammen zehn Kopien auf die Insel. Zufällig sind vier davon rot. Die Inselpopulation startet dann mit 4/10 = 40 % statt 20 %. Das sieht aus wie ein Vorteil, ist aber Zufall.\n\n**Flaschenhals:** Auch eine Population, die stark schrumpft, kann zufällig Allele verlieren oder anreichern. Ein Erdrutsch lässt etwa nur eine kleine Gruppe übrig. Unter deren zehn Kopien ist nur eine rot, also 10 %. Wächst der Bestand später wieder, kehrt der alte Anteil nicht automatisch zurück.\n\nJetzt bist du dran. Das ist die Übung „Mäuse im Heulager“:\n\nBeispieldaten für eine erfundene Mäuseart. Im Tal entfällt ein Viertel aller Kopien eines Gens auf das Allel F. Ein Brand lässt in einem Heulager nur wenige Mäuse übrig. Bei ihnen sind es 6 von 16 Kopien. In einer anderen Scheune gründen Mäuse aus einer zufällig ausgewählten Heuladung aus dem Tal einen Bestand ohne F. Das Allel hat weder Einfluss auf die Flucht noch auf den Transport. Die Tiere waren vorher zufällig verteilt.\n\n1. Wie erklärst du beide Abweichungen vom Tal, also das Heulager und die Scheune?\n2. Weshalb reicht eine rasche Vermehrung in der Scheune nicht aus, um F wiederzufinden?\n3. Welcher zusätzliche Befund würde später im Heulager für Selektion sprechen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erklärung der beiden Abweichungen**\n\nHeulager: Im Tal sind 25 % der Kopien F. Bei 16 Kopien würde ich also 0,25 · 16 = 4 F-Kopien erwarten. Gefunden wurden 6, das sind 6/16 = 0,375 = 37,5 %. Der Brand hat nur wenige Mäuse übrig gelassen, ihre Allele sind eine kleine Zufallsstichprobe. Das ist ein Flaschenhals und damit genetische Drift. Da F weder die Flucht noch etwas anderes beeinflusst, haben die F-Träger nicht wegen eines Vorteils überlebt.\n\nScheune: Eine zufällig ausgewählte Heuladung gründet den Bestand. Das ist der Gründereffekt, ebenfalls Drift. Die Wahrscheinlichkeit, dass in einer kleinen Stichprobe keine F-Kopie ist, ist nicht klein. Bei 10 Kopien gilt 0,75^10 ≈ 0,056, also etwa 6 %. Bei noch weniger Kopien ist sie deutlich höher, bei 4 Kopien etwa 32 %. Dass F fehlt, ist also Zufall und kein Nachteil des Allels.\n\n**2. Warum rasche Vermehrung F nicht zurückbringt**\n\nVermehrung kopiert nur Allele, die schon da sind. Ohne F-Kopie unter den Gründern kann kein Nachkomme F erben, also bleibt f(F) = 0 · beliebig viele Nachkommen = 0. Mehr Tiere machen den Bestand nur größer, sie ändern die Frequenz nicht. F käme nur durch eine neue Mutation oder durch Zuwanderung aus dem Tal (Genfluss) zurück.\n\n**3. Zusätzlicher Befund für Selektion im Heulager**\n\nFür Selektion würde sprechen, wenn F-Träger im Heulager nachweislich besser überleben oder mehr Nachkommen haben. Ebenso, wenn f(F) in den folgenden Generationen bei großem Bestand weiter in dieselbe Richtung steigt. Auch wenn F nach mehreren unabhängigen Bränden in verschiedenen Heulagern jedes Mal zunimmt, wäre das ein Hinweis. Drift würde dagegen mal nach oben und mal nach unten abweichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, ich habe das Lernziel „Genetische Drift und Flaschenhälse“ gespeichert. Nach meiner Einschätzung hast du es gemeistert.\n\n**Was du gezeigt hast**\n- **Heulager:** Du hast mit Kopien gerechnet. Erwartet waren 4 von 16 Kopien F, gefunden wurden 6 (37,5 %). Das hast du richtig als Flaschenhals und damit als Drift erklärt, weil F keinen Vorteil bringt.\n- **Scheune:** Du hast das Fehlen von F als Gründereffekt eingeordnet. Mit 0,75¹⁰ ≈ 6 % hast du auch gezeigt, wie gut möglich das bei kleiner Stichprobe ist.\n- **Vermehrung:** Vermehrung kopiert nur vorhandene Allele. F kehrt nur durch Mutation oder Genfluss aus dem Tal zurück.\n- **Selektion:** Ein Hinweis darauf wäre ein besserer Fortpflanzungserfolg der F-Träger. Dasselbe gilt für eine Zunahme von F über mehrere Generationen und in mehreren unabhängigen Heulagern. Drift würde dagegen mal nach oben und mal nach unten abweichen.\n\n**Wie geht es weiter?** Als Nächstes schlägt das System „Genfluss und Migration“ vor. Dabei geht es um die Frage, wie Zuwanderung Populationen verändert. Passt das für dich, oder möchtest du noch bei der Drift bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e5f97788-c2ac-5f42-b5a5-55605b563a79"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genfluss und Migration\n\nÜber eine Brücke krabbelt ein blauer Käfer ans andere Ufer. Dort sind die meisten Käfer seiner Art orange. Reicht dieser Spaziergang, um die Farben der nächsten Generation zu verändern?\n\nSchreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5f97788-c2ac-5f42-b5a5-55605b563a79",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5f97788-c2ac-5f42-b5a5-55605b563a79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0db20819-ee94-54c6-8ecb-aff8c9b7419e"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5f97788-c2ac-5f42-b5a5-55605b563a79",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5f97788-c2ac-5f42-b5a5-55605b563a79",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht unbedingt. Ein einzelner Käfer ist nur ein Tier, und die meisten anderen dort sind orange. Wenn er sich nicht fortpflanzt und seine Allele weitergibt, ändert sich vermutlich kaum etwas an der nächsten Generation. Ich bin mir aber nicht sicher, wie viel es ausmacht, wenn er sich doch paart.",
+   "coach": [
+    "Genau, der Spaziergang allein ändert nichts. Wirksam wird erst, wenn der Käfer sich dort paart und seine Allele in Nachkommen weitergibt. Das nennt man **Genfluss**: Erbinformation gelangt über Migration von einer Population in die andere. Wie viel das ausmacht, hängt davon ab, wie viele Nachkommen mit Allelen der Zuwanderer entstehen und wie häufig das Allel unter diesen Kopien ist.\n\n**Beispiel (erfunden):** Am Zielufer haben die Jungen zusammen 80 Genkopien am untersuchten Genort.\n- 60 Kopien stammen von einheimischen Eltern. Davon sind 6 die Blau-Variante, also 6/60 = 10 %.\n- 20 Kopien stammen von zugewanderten Eltern. Davon sind 14 Blau.\n- Im gesamten Nachwuchs sind es (6 + 14)/80 = 25 % Blau.\n\nDurch die Zuwanderer ist der Anteil im Nachwuchs also höher als unter den einheimischen Kopien allein. Das ist ein Vergleich innerhalb des Nachwuchses. War ein Allel vorher gar nicht da, kann Genfluss auch neue Allele bringen. Bei regelmäßigem Austausch nähern sich die Allelhäufigkeiten beider Ufer einander an.\n\nBlaue Käfer auf der Brücke zu zählen sagt dagegen wenig. Du weißt dann nicht, welche Allele sie weitergeben und wie viele Nachkommen sie haben.\n\nJetzt bist du dran. Das ist die Übung „Welche Vögel verbinden die Täler?“:\n\nIn einem erfundenen Beispiel überwintern viele Vögel aus dem Südtal im Nordtal. Zur Paarung kehren alle zurück. Einige Vögel aus dem Westtal brüten dagegen mit Partnern im Nordtal. Von 40 Kopien eines Gens bei den dortigen Jungvögeln stammen acht aus dem Westtal. Sowohl unter diesen acht als auch unter den übrigen Kopien entfällt jeweils die Hälfte auf T, der Rest auf t.\n\n1. Welche Wanderung belegt hier Genfluss ins Nordtal? Begründe.\n2. Berechne den Anteil von T mit und ohne den Beitrag aus dem Westtal.\n3. Könnte der Austausch an einem anderen Genort eine andere Wirkung haben? Gib ein Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5f97788-c2ac-5f42-b5a5-55605b563a79",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Wanderung belegt Genfluss?**\n\nDie Südtal-Vögel überwintern nur im Nordtal und kehren zur Paarung alle zurück. Sie geben ihre Allele also nicht im Nordtal weiter, das ist kein Genfluss. Genfluss belegen die Westtal-Vögel, die im Nordtal mit Partnern brüten. Ihre Allele gelangen in die Jungvögel des Nordtals: 8 von 40 Kopien stammen von ihnen.\n\n**2. Anteil von T**\n\nWesttal-Kopien: 8, davon die Hälfte T, also 4 T.\nÜbrige Kopien: 40 − 8 = 32, davon die Hälfte T, also 16 T.\n\nOhne den Beitrag aus dem Westtal: 16/32 = 0,5 = 50 %.\nMit dem Beitrag: (16 + 4)/40 = 20/40 = 0,5 = 50 %.\n\nProbe: Beide Gruppen haben 50 % T, also kann sich der Gesamtanteil nicht ändern. Der Genfluss verändert die Frequenz von T hier nicht.\n\n**3. Andere Wirkung an einem anderen Genort?**\n\nJa. Genfluss wirkt nur, wenn sich die Allelhäufigkeiten der Populationen unterscheiden. Beispiel (erfunden): An einem Genort mit Allel R sind im Westtal 7 von 8 Kopien R, im Nordtal nur 8 von 32 (25 %). Dann gilt für den Nachwuchs im Nordtal: (8 + 7)/40 = 15/40 = 37,5 %. Der Anteil steigt also von 25 % auf 37,5 %. Am Genort T ändert sich nichts, am Genort R schon.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Genfluss und Migration“ ist gespeichert. Nach meiner Einschätzung hast du es gemeistert.\n\n**Was du gezeigt hast**\n- **Welche Wanderung zählt:** Die Südtal-Vögel kehren zur Paarung zurück und geben im Nordtal nichts weiter. Genfluss belegen nur die Westtal-Vögel, von denen 8 der 40 Kopien stammen.\n- **Gleiche Häufigkeit trotz Genfluss:** Du hast den Anteil von T mit und ohne den Westtal-Beitrag ausgerechnet. Er liegt jeweils bei 50 %. Wenn beide Gruppen denselben Anteil haben, kann der Austausch ihn nicht verschieben.\n- **Anderer Genort:** Am Genort R ergibt dein Beispiel (8 + 7)/40 = 37,5 % statt 25 %. Das zeigt, dass Genfluss nur dort wirkt, wo sich die Allelhäufigkeiten der Populationen unterscheiden.\n\n**Wie geht es weiter?** Als Nächstes schlägt das System die Prüfung „Was geschah in den Tümpeln im Steinbruch?“ vor. Du sollst darin einen Genpool rekonstruieren und an Beispieldaten erklären, wie Zufall, Selektion, Genfluss und neue Allelkombinationen die Vielfalt beeinflussen. Sie ist wie eine schriftliche Klausur aufgebaut: Du bearbeitest sie allein und gibst sie einmal ab. Passt das für dich, oder möchtest du noch bei Genfluss bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5f97788-c2ac-5f42-b5a5-55605b563a79",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5f97788-c2ac-5f42-b5a5-55605b563a79",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was geschah in den Tümpeln im Steinbruch?\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird so bewertet, wie es vorliegt. Du kannst die Prüfung auch ohne Punktzahl verlassen. Die Höchstpunktzahl beträgt **20 Punkte**.\n\n---\n\n**Aufgabe**\n\nIn einem alten Steinbruch leben kleine Krebse. Die Art und die Daten sind erfunden. Jeder Krebs hat an jedem betrachteten Genort zwei Kopien.\n\n**A · Vom alten zum neuen Tümpel.**\nIm alten Tümpel paarten sich die Tiere untereinander. Dort entfielen 30 % der Kopien eines Gens auf das Allel R, der Rest auf r. Ein Felssturz tötete fast alle Tiere. Nur 35 überlebten. Davon trugen 23 mindestens ein R. Die Häufigkeit von R betrug nun 60 %. Alle Überlebenden konnten sich weiterhin untereinander paaren.\n\nWie viele dieser Tiere hatten jeweils RR, Rr und rr? Zeige den Weg von der Allelhäufigkeit zu den Tieren und erläutere, was sie zu einer Population verbindet.\n\nNoch vor der Fortpflanzung spülte ein Schwall Wasser 15 der Überlebenden in einen bisher unbesiedelten Tümpel. Sie gründeten dort eine Population. Sie brachten insgesamt 9 Kopien von R mit. Wen der Felssturz verschonte und wen das Wasser mitnahm, entschied jeweils der Zufall. Wie würdest du den Verlauf deuten, wenn du auch den Zwischenstand kennst? Belege mit den Häufigkeiten, was ein Vergleich von Anfang und Ende übersieht, und grenze deine Erklärung von Selektion ab.\n\nViel später untersucht ein Team an einem anderen Genort eine erbliche Variante, die eine dickere Schale bewirkt. Im Modell bewirkt die Schalendicke bei sonst gleichen Bedingungen folgende Unterschiede. Die Mittelwerte für Junge beziehen sich auf alle überlebenden Weibchen der jeweiligen Gruppe. Die Weibchen jeder Gruppe geben stets die zu ihrer Schale gehörende Variante weiter. Bei jedem Jungen stammt eine Kopie von der Mutter und eine vom Vater. Insgesamt tragen die Väter gleich viele Kopien der beiden Varianten bei.\n\n| Schale | Von je 90 jungen Weibchen erreichen die Fortpflanzung | Junge je überlebendem Weibchen |\n| --- | --- | --- |\n| dick | 72 | 11 |\n| dünn | 54 | 17 |\n\nBegründe mit den Daten, welche Schalenvariante in diesem Modell durch Selektion begünstigt wird. Berechne dazu die Zahl der Jungen beider Weibchengruppen und zeige, welche Variante im gesamten Nachwuchs häufiger ist.\n\n**B · Besuch aus der Nachbarschaft.**\nIn einem dritten Tümpel gab es an einem Genort nur das Allel w. Das Allel W fehlte. Nach der Zuwanderung tragen es dort 18 Tiere. Diese ziehen alle weiter. Unter den danach geschlüpften Jungen findet sich W bei 13 Tieren. Die Eltern sind bekannt. Jedes dieser Jungen hat W von einem Gast und w vom einheimischen Elternteil geerbt.\n\nMia meint im erfundenen Gespräch: „Am Ende sind alle Gäste wieder weg. Ihr Besuch hat die Zahl der Krebse nur vorübergehend erhöht. Also ist auch genetisch alles wie vorher.“ Was trifft für die Anwesenheit der Gäste zu? Beurteile ihre Folgerung für die Vielfalt an diesem Genort mit den Daten. Wie weit reicht der Befund zeitlich?\n\n**C · Alte Proben.**\nBei Vorfahren dieser Art kam das Allel K anfangs nur zusammen mit m auf einem Chromosom vor, M nur mit k. Später fanden sich auch Chromosomen mit K und M zusammen. Heute fehlt M in einem abgeschlossenen Tümpel völlig, die übrigen Allele sind noch da.\n\nUrsprünglich gab es am ersten Genort nur k. Wie könnten zunächst K und später durch Rekombination die Kombination mit M entstanden sein? Zeige an derselben Kombination, welche Grenze der heutigen Vielfalt auch für künftige Generationen gilt, solange keine neuen Allele hinzukommen. Nenne eine Bedingung, unter der sich die frühere Kombination damals ausbreiten konnte.\n\n---\n\nDie Antworten kannst du schreiben oder sprechen. Schick sie gern am Stück, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0db20819-ee94-54c6-8ecb-aff8c9b7419e"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom alten zum neuen Tümpel**\n\n*Vom Allel zu den Tieren:*\n35 Tiere haben 70 Kopien. Bei f(R) = 0,6 sind das 0,6 · 70 = 42 R-Kopien und 28 r-Kopien.\n23 Tiere tragen mindestens ein R, also sind 35 − 23 = 12 Tiere rr. Sie haben zusammen 24 r-Kopien.\nVon den 28 r-Kopien bleiben 28 − 24 = 4 übrig. Diese sitzen in Rr-Tieren, also gibt es 4 Rr.\nDann sind 23 − 4 = 19 Tiere RR.\nProbe: R-Kopien = 19 · 2 + 4 = 42 ✓, r-Kopien = 4 + 12 · 2 = 28 ✓, Tiere = 19 + 4 + 12 = 35 ✓.\n\n**Ergebnis:** 19 RR, 4 Rr, 12 rr.\n\n*Was sie zu einer Population verbindet:* Die Überlebenden leben am selben Ort und können sich untereinander paaren. Ihre Allele werden in jeder Generation neu kombiniert und weitergegeben. Das ist ein gemeinsamer Genpool. Eine Allelhäufigkeit gibt es nur für so eine Fortpflanzungsgemeinschaft.\n\n*Deutung mit Zwischenstand:*\nDie Häufigkeit von R ging von 0,30 (alter Tümpel) auf 0,60 (nach dem Felssturz) und dann auf 9/30 = 0,30 (neuer Tümpel). Wer überlebte und wer weggespült wurde, entschied der Zufall. Das sind zwei Zufallsstichproben, also Drift: zuerst ein Flaschenhals, dann ein Gründereffekt.\nEin Vergleich von Anfang (0,30) und Ende (0,30) sieht nach „nichts passiert“ aus. Er übersieht, dass die Häufigkeit zwischendurch auf das Doppelte stieg und dass die 15 Gründer eine ganz andere Genotypverteilung haben können als der alte Tümpel. Dass das Ende wieder bei 0,30 liegt, ist Zufall und kein Zurückkehren.\n*Abgrenzung von Selektion:* Bei Selektion würden R-Träger oder r-Träger wegen ihrer Eigenschaften besser überleben oder mehr Nachkommen haben. Hier entschied der Zufall unabhängig vom Genotyp. Außerdem ging die Häufigkeit erst hoch und dann wieder runter. Bei Selektion würde man eine gleichbleibende Richtung erwarten.\n\n*Schalendicke:*\nDick: 72 Weibchen erreichen die Fortpflanzung, 72 · 11 = 792 Junge. Anteil = 72/90 = 0,8.\nDünn: 54 Weibchen erreichen die Fortpflanzung, 54 · 17 = 918 Junge. Anteil = 54/90 = 0,6.\nGesamt: 792 + 918 = 1710 Junge.\nDie dicke Schale hat zwar die bessere Überlebensrate, aber die dünne Schale bringt mehr Nachwuchs. Entscheidend ist das Produkt: 792 gegenüber 918 Jungen je 90 jungen Weibchen.\nKopien im Nachwuchs: 1710 Junge haben 3420 Kopien. Die Mütter geben 792 Kopien dick und 918 Kopien dünn weiter. Die Väter geben je 855 Kopien jeder Variante weiter.\nDick: 792 + 855 = 1647 → 1647/3420 ≈ 48,2 %.\nDünn: 918 + 855 = 1773 → 1773/3420 ≈ 51,8 %.\n**Ergebnis:** Die dünne Schale wird in diesem Modell durch Selektion begünstigt, weil ihre Weibchen mehr Nachkommen hinterlassen, und sie ist im gesamten Nachwuchs häufiger.\n\n**B · Besuch aus der Nachbarschaft**\n\n*Was für die Gäste zutrifft:* Sie haben sich fortgepflanzt, denn 13 Junge tragen W. Weil W vorher fehlte, kommt es nur von den Gästen. Das ist Genfluss. Ein bloßes Dasein der Gäste hätte nichts verändert, aber hier haben sie ihr Allel weitergegeben.\n*Mias Folgerung:* Sie stimmt nur für die Zahl der Tiere. Genetisch ist es nicht wie vorher: Die 13 Jungen sind alle Ww. Das Allel W war vorher nicht da, jetzt gibt es es im Genpool des Tümpels, obwohl alle Gäste weg sind. Die Vielfalt an diesem Genort ist größer geworden (vorher nur w, jetzt w und W). Das bleibt auch nach dem Weiterziehen der Eltern bestehen, da die Jungen das Allel tragen.\n*Zeitliche Reichweite:* Der Befund gilt nur für die Jungen dieser einen Generation. Ob W bleibt, wissen wir nicht. Bei wenigen Trägern kann es durch Drift wieder verloren gehen, und es kann durch Selektion zunehmen oder abnehmen. Man müsste spätere Generationen untersuchen.\n\n**C · Alte Proben**\n\n*Entstehung von KM:* Am ersten Genort gab es nur k. Durch eine Mutation k → K auf einem Chromosom mit m entstand ein Chromosom Km. Daneben gab es Chromosomen kM. Ein Tier mit Km/kM kann bei der Meiose durch Crossing-over (Rekombination) die Chromosomen KM und km bilden. So entstand später KM, ohne dass ein neues Allel nötig war.\n*Grenze für die Zukunft:* Heute fehlt M im Tümpel völlig. Rekombination kann nur vorhandene Allele neu kombinieren. Ohne M kann KM (oder kM) nie wieder entstehen, es gibt nur Km, km und Kombinationen daraus. Das gilt auch für künftige Generationen, solange keine neuen Allele durch Mutation oder Genfluss hinzukommen.\n*Bedingung für die Ausbreitung der früheren Kombination:* Die Kombination KM hätte sich ausbreiten können, wenn sie einen Selektionsvorteil hatte, also ihre Träger besser überlebten oder mehr Nachkommen hatten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was geschah in den Tümpeln im Steinbruch?“ mit **20 von 20 Punkten** bestanden. Die Bestehensgrenze lag bei 17 Punkten. Das Ergebnis ist gespeichert.\n\n**Bewertung der Teile**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 · Genotypen | 4/4 | Du hast mit Kopien gerechnet: 70 Kopien, 42 davon R, 12 Tiere rr, 4 Rr und 19 RR. Die Probe hast du gleich mitgeliefert. Als Verbindung der Population nennst du den gemeinsamen Genpool einer Fortpflanzungsgemeinschaft. |\n| A2 · Flaschenhals und Gründung | 4/4 | Du hast den Verlauf 0,30 → 0,60 → 0,30 als zwei zufällige Stichproben gedeutet, also als Drift. Mit 9/30 = 0,30 hast du das auch gerechnet. Du hast gezeigt, dass der Vergleich von Anfang und Ende die Zwischenstufe übersieht. Selektion hast du sauber abgegrenzt. |\n| A3 · Schalendicke | 4/4 | Du hast 792 gegen 918 Junge berechnet und den Gleichstand bei den Vätern berücksichtigt. Damit kommst du auf etwa 48,2 % dick gegen 51,8 % dünn. Du hast erkannt, dass das Überleben allein nicht das Maß ist. |\n| B · Besuch | 4/4 | Du hast Mias Schluss mit den Daten widerlegt: W fehlte vorher, ist jetzt in den Jungen vorhanden und erhöht die Vielfalt. Die zeitliche Grenze hast du genannt. Ob W bleibt, zeigen erst spätere Generationen. |\n| C · Alte Proben | 4/4 | Du hast K durch Mutation und KM durch Crossing-over erklärt. Ohne M kann Rekombination die Kombination nicht zurückbringen, solange keine Mutation und kein Genfluss neue Allele liefern. Als Bedingung für die Ausbreitung hast du einen Selektionsvorteil genannt. |\n\n**Zur Musterlösung:** Dein Weg entspricht ihr in allen Teilen. In A1 hat die Musterlösung jedem der 23 Träger gedanklich zuerst eine R-Kopie gegeben. Du bist über die r-Kopien gegangen und kommst auf dasselbe Ergebnis. Das zählt gleichwertig.\n\n**Wie geht es weiter?** Als Nächstes schlägt das System „Tier- und Pflanzenarten bestimmen“ vor. Dabei geht es um das Bestimmen von Arten mit geeigneten Merkmalen und Bestimmungshilfen. Möchtest du damit weitermachen, oder möchtest du zuerst Fragen zur Prüfung oder zur Lösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+      "expectedStateVersion": 20,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0db20819-ee94-54c6-8ecb-aff8c9b7419e"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 28.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tier- und Pflanzenarten bestimmen\n\nAn einem Zweig hängen Eicheln. Die Blätter haben tiefe Buchten und runde Ausbuchtungen, die man Lappen nennt. Auf einem Blatt sitzt ein roter Käfer mit schwarzen Punkten. Wie weit kommst du mit diesen Beobachtungen bei der Bestimmung?\n\nSchreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7008979d-7890-5f7b-ad07-27b8bb597cbe"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.9
+   }
+  }
+ ]
+}

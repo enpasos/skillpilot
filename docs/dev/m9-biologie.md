@@ -1,0 +1,142 @@
+# Biologie bis M9
+
+*Arbeitsplan von Claude, 25. Dezember 2026. Das Ziel ist M9 für Biologie, wie im Kurs Lineare Algebra und in Chemie. Für Mathematik und Physik läuft dieselbe Arbeit nach dem [Plan für beide Fächer](m9-mathematik-physik.md).*
+
+Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleibt, steht im Plan für Mathematik und Physik und gilt hier ebenso. Aufbau und Kursgrenzen folgen dem [kanonischen Kurs](kanonischer-kurs-konzept.md), die Bedingungen für M9 dem [QS-Konzept](../concept/curriculum-quality-and-human-trial.md#sec-qa-learning-quality-m9). Den Weg hat [Chemie](m9-chemie.md) vorgemacht. Dieser Plan nennt nur, was für Biologie eigen ist.
+
+## 1. Wo wir stehen
+
+Seit dem 25. Dezember 2026 sind alle 167 Bausteine gebaut. Jedes der 410 Lernziele hat eine Lektion mit durchgearbeitetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Weg, Niveau und Abnahme sind für alle Bausteine unabhängig gelesen und bestätigt. Auch den Durchgang im Chat hat jeder Baustein bestanden, einmal mit und einmal ohne AutoPilot. Damit tragen alle 167 Bausteine M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-biologie.json`.
+
+| Kursteil | Bausteine | Lernziele |
+| --- | ---: | ---: |
+| Klassen 5 bis 10 | 60 | 159 |
+| E1 und E2 | 16 | 42 |
+| Grundkurs, Q1 bis Q3 | 36 | 90 |
+| Leistungskurs-Kern, Q1 bis Q3 | 23 | 50 |
+| Erweiterungen | 32 | 69 |
+| **Summe** | **167** | **410** |
+
+Die Abschlussaufgaben haben 12 oder 20 Punkte und sind ab 10 oder 17 Punkten bestanden.
+
+## 2. Wie der Kurs aufgebaut ist
+
+Biologie beginnt in Klasse 5 und hat je Klasse zehn Bausteine. Die Klassen 5 bis 10 und die Einführungsphase sind für alle gleich. Ab Q1 wählt man Grundkurs oder Leistungskurs. Neuer Stoff endet in Q3, Q4 gehört der Wiederholung und den Abituraufgaben.
+
+| Klasse | Themen |
+| --- | --- |
+| 5 | Kennzeichen des Lebens, Keimung, Blütenpflanzen, Bäume, Wirbeltiere, Hund und Wolf, Muskeln und Knochen |
+| 6 | Vögel, Fische, Reptilien und Amphibien, Pubertät und Schwangerschaft, Ernährung, Herz und Lunge |
+| 7 | Mikroskop und Zelle, Fotosynthese und Zellatmung, Mikroorganismen, Verdauung und Enzyme |
+| 8 | Blut und Gasaustausch, Insekten, Sinne und Verhalten, Sucht, Lebensraum Wald |
+| 9 | Boden und Kohlenstoff, Verhütung und Familienplanung, Hormone, Infektion und Immunsystem, Gen und Merkmal |
+| 10 | Zellteilung, Vererbung, Mutation, Evolution, Entwicklung des Menschen |
+
+| Halbjahr | gemeinsam oder Grundkurs | zusätzlich im Leistungskurs |
+| --- | --- | --- |
+| E1 | Zellbau, Membran und Stofftransport, Enzyme, eine eigene Untersuchung | |
+| E2 | Zellteilung und Chromosomen, Entwicklung des Menschen, Kinderwunschbehandlung | |
+| Q1 | Replikation, Proteinbiosynthese, Genmutationen, Genaktivität, Erbkrankheiten und Gentests | Epigenetik und RNA-Interferenz, Krebs, PCR und Gelelektrophorese, Gentechnik |
+| Q2 | Evolution und Artbildung, Verhalten, Nervenzelle und Synapse | Evolution des Menschen, Primaten, Sinneszellen, Hormone, Lernen, Störungen im Nervensystem |
+| Q3 | Fotosynthese, Zellatmung, Ökosysteme, Klimawandel und Naturschutz | Fotosysteme, C4-Pflanzen, Gärung, Populationen, Stickstoff, Umwelthormone, ökologischer Fußabdruck |
+
+**Über Grundkurs und Leistungskurs entscheiden die [Bildungsstandards](https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2020/2020_06_18-BildungsstandardsAHR_Biologie.pdf), nicht die Zahl der Länder.** Der Grundkurs enthält das grundlegende Niveau, der LK-Kern zusätzlich das erhöhte. PCR, Gelelektrophorese und Gentechnik stehen dort nur beim erhöhten Niveau und gehören deshalb zum LK-Kern. Alles Weitere ist eine Erweiterung.
+
+**Verhalten und Nervenzelle liegen in Q2.** So folgt das Verhalten direkt auf die Evolution, aus der es seinen Sinn bekommt. Stoffwechsel und Ökologie bilden Q3, weil Fotosynthese und Zellatmung den Kohlenstoffkreislauf tragen.
+
+### Abgleich mit den Bildungsstandards
+
+| Grundlegendes Niveau | Bausteine |
+| --- | --- |
+| Stofftransport zwischen Kompartimenten, Enzyme, Regulation des Stoffwechsels | Wasser und Salze auf dem Weg in die Wurzel · Zwiebelzellen im Salzwasser · Wie ein Enzym Milchzucker spaltet · Enzyme bei Hitze und Säure · Wenn ein Enzym ausgebremst wird · Wie Zellen den Glucoseabbau regeln |
+| Blattfarbstoffe, Chromatografie, Absorptions- und Wirkungsspektrum, Fotosyntheserate | Blattfarbstoffe und die Wirkung von Licht · Wie viel Licht ein Blatt nutzen kann |
+| Chemiosmotische ATP-Bildung, Calvin-Zyklus, Primär- und Sekundärreaktionen | Wie Licht die ATP-Bildung antreibt · Wie das Blatt Kohlenstoff bindet |
+| Bau des Mitochondriums, Bilanz der Zellatmung | Die Bilanz der Zellatmung |
+| Ruhepotenzial, Aktionspotenzial, Erregungsleitung, Potenzialmessung | Spannung an der ruhenden Nervenzelle · Nervenimpulse messen und deuten · Schnelle und langsame Nervenfasern |
+| Erregende und neuromuskuläre Synapse, Stoffeinwirkung | Vom Nervenimpuls zur Muskelbewegung |
+| Biotische und abiotische Faktoren, Toleranzkurven, Erfassung im Freiland | Temperatur und Arten auf der Wiese |
+| Beziehungen zwischen Lebewesen, ökologische Nische | Konkurrenz und ökologische Nischen |
+| Kohlenstoffkreislauf, Nahrungsnetz, Energiefluss | Kohlenstoff und Energie im Nahrungsnetz · Der Weg des Kohlenstoffs durch das Meer |
+| Treibhauseffekt, Erhaltung, Renaturierung, nachhaltige Nutzung | Klimawandel und nachhaltige Fischerei · Wie wird ein Auwald wieder artenreich? · Algenfarmen an der Küste beurteilen |
+| Bau der DNA, Replikation, Transkription und Translation, Genmutationen | Wie die Zelle ihre DNA kopiert · Transkription und Translation bei Eukaryoten · Wie Genmutationen Merkmale verändern |
+| Regulation der Genaktivität, Methylierung | Genaktivität in spezialisierten Zellen |
+| Familienstammbäume, Gentest und Beratung, Gentherapie | Erbgänge und Gentests in Familien · Welche Werte zählen beim Gentest? · Für oder gegen einen Gentest entscheiden · Genetische Beratung zur Gentherapie |
+| Stammbäume, molekularbiologische Homologien | Arten erkennen und Verwandtschaft prüfen · Verwandtschaft aus DNA ablesen |
+| Prinzipien der Evolution, Artbildung, Koevolution, Synthetische Evolutionstheorie | Wie sich der Genpool verändert · Wie Arten einander durch Auslese verändern · Erklärungen für Evolution prüfen · Wann Populationen zu Arten werden · Wie aus einer Affenart zwei werden · Evolution an Elefantendaten prüfen |
+| Adaptiver Wert von Verhalten, reproduktive Fitness | Kosten und Nutzen von Verhalten · Was sich bei der Balz auszahlt · Warum Katzen sich in Katzenminze wälzen |
+
+| Erhöhtes Niveau, zusätzlich | Bausteine |
+| --- | --- |
+| Lichtsammelkomplex, energetisches Modell der Lichtreaktionen | Zwei Fotosysteme und der Weg der Elektronen |
+| C4-Pflanzen, Tracer-Methode | Der Weg des Kohlenstoffs in Mais und Weizen |
+| Energetisches Modell der Atmungskette, Gärungen | Energiestufen der Atmungskette · Gärung in Hefezellen und Muskeln |
+| Rezeptorpotenzial, primäre und sekundäre Sinneszelle | Wie Sinneszellen Reize übersetzen |
+| Hormonwirkung, Zusammenspiel mit dem Nervensystem | Nerven und Hormone bei Stress |
+| Hemmende Synapse, Summation, zelluläre Prozesse des Lernens | Erregung und Hemmung im Zusammenspiel · Wie Lernen Verbindungen verändert |
+| Neurophysiologische Verfahren, Störungen des neuronalen Systems | Nervenaktivität messen und abbilden · Wenn sich Signale im Gehirn verändern |
+| Wachstumsmodelle, Fortpflanzungsstrategien, quantitative Erfassung | Vom Zählen zur Wachstumskurve |
+| Stickstoffkreislauf, hormonartig wirkende Stoffe, ökologischer Fußabdruck | Stickstoff zwischen Luft, Boden und Pflanze · Hormonsignale im Fluss · Der Flächenbedarf unseres Konsums |
+| Krebs, personalisierte Medizin | Krebs und personalisierte Therapie |
+| Histonmodifikation, RNA-Interferenz | Histone und RNA-Interferenz |
+| Evolution des Menschen, kulturelle Evolution | Afrikanische Wurzeln des Menschen · Werkzeuge, Sprache und Ausbreitung |
+| Sozialverhalten bei Primaten | Paarung und Konkurrenz bei Primaten |
+| PCR, Gelelektrophorese, Gentechnik | Vom Kopieren in der Zelle zur PCR · Genvarianten im Bandenmuster erkennen · Insulin aus veränderten Bakterien · Gene ergänzen oder gezielt verändern |
+
+## 3. Was sich an den Lernzielen geändert hat
+
+Vor dem Schreiben haben wir alle Lernziele gelesen und in eine Reihenfolge gebracht.
+
+- **Voraussetzungen.** Viele Lernziele verlangten gar nichts, obwohl sie auf anderen aufbauen. 260 Lernziele haben jetzt ergänzte Voraussetzungen. Jede nennt nur, was der nächste Schritt wirklich braucht.
+- **13 neue Lernziele** schließen Lücken gegenüber den Bildungsstandards, zum Beispiel die semikonservative Replikation, die chemiosmotische ATP-Bildung, die Bilanz der Zellatmung, Toleranzkurven und der Stickstoffkreislauf. Jedes ist den amtlichen Zeilen aus Bayern und Hessen zugeordnet.
+- **Kursniveau.** 17 Lernziele des grundlegenden Niveaus trugen nur die Marke des Leistungskurses und gelten jetzt für beide Kurse.
+- **Texte.** 72 Lernzieltexte sind klarer gefasst. Zwei Leser haben jeden Zieltext getrennt voneinander beurteilt. Drei Titel sind berichtigt.
+- **Lernzielbilder.** Alle 397 vorhandenen Bilder wurden einzeln angesehen. 129 sind neu gezeichnet oder berichtigt, weil etwas falsch oder irreführend war, zum Beispiel eine Spinne mit sechs Beinen oder ein falsch gerichteter DNA-Strang. Dazu kommen 13 Bilder für die neuen Lernziele. Zwei unabhängige Prüfungen haben jedes neue Bild bestätigt.
+- **Länder.** Was der Lehrplan eines Landes nicht nennt, ist dort Vorbereitung und wird gelernt, wo der Kurs es braucht. Wer ein solches Ziel schon im Plan hat, behält es. Die Länderansichten nennen diese Ziele ausdrücklich. Baden-Württemberg, Bayern und Hessen haben jetzt auch eine Ansicht für den Leistungskurs, weil ihre Lehrpläne dafür eigene Zeilen enthalten.
+
+Was sich warum geändert hat und wie es geprüft wurde, steht in der [Übersicht der Nachweise](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-biologie-20261225-v1/README.md).
+
+## 4. Reihenfolge
+
+1. **Zuschnitt, Voraussetzungen, Bilder und Texte.** Fertig seit dem 25. Dezember 2026.
+2. **Die Lesung.** Unabhängige Leser prüfen für jeden Baustein Weg, Niveau und Abnahme. Fertig seit dem 25. Dezember 2026. Alle 167 Bausteine wurden ganz gelesen, 64 davon nach Berichtigungen ganz oder in Teilen ein zweites Mal und 18 ein drittes Mal. Wo sich danach nur ein Bild, eine Bildbeschreibung oder der Wortlaut eines Zieltextes änderte, prüften die Leser diese Änderung und den Rest des Bausteins nicht noch einmal.
+3. **Der Durchlauf im Chat**, mit einer Pause in jedem Baustein, einmal mit und einmal ohne AutoPilot. Fertig seit dem 25. Dezember 2026. Coach und Lernende liefen mit Claude Sonnet 5.5. Von den 334 Durchgängen waren 312 beim ersten Mal bestätigt, 22 haben wir wiederholt, zwei davon ein zweites Mal. Gescheitert waren sie an der Gesprächsführung oder Technik: Der Coach nannte die Punktzahl nicht, vertippte sich beim Namen eines Werkzeugs oder las die Bewertung vor der Abgabe, oder die Verbindung brach ab. Kein Durchgang scheiterte am Inhalt eines Bausteins. Heimversuche und ihre Messwerte stellt sich der simulierte Lernende vor. Ob sie gelingen, zeigt erst die Erprobung mit echten Lernenden.
+4. **Die Länderansichten.** Als Nächstes ordnen wir die amtlichen Zeilen genauer zu und ergänzen die noch fehlenden Ansichten für die Oberstufe und den Leistungskurs. Was dabei ansteht, sagt Abschnitt 6.
+
+### Regeln für die Texte
+
+Zu den Regeln aus [Chemie](m9-chemie.md#was-wir-beim-schreiben-gelernt-haben) kommen für Biologie diese dazu:
+
+- **Keine Anpassung aus Absicht.** Tiere und Pflanzen passen sich nicht an, weil sie es wollen oder brauchen. Die Texte erklären Angepasstheit mit Variation, Vererbung und Auslese.
+- **Keine Leiter der Entwicklung.** Heutige Arten stammen nicht voneinander ab, sie haben gemeinsame Vorfahren.
+- **Heimversuche bleiben harmlos und tierfreundlich.** Beobachtet wird, ohne Tiere zu stören. Keime werden nicht angezüchtet, eigenes Blut wird nicht untersucht.
+- **Sexualität, Krankheit und Sucht** behandeln die Texte sachlich und ohne Beschämung. Aufgaben fragen nie nach der eigenen Gesundheit, dem eigenen Körper oder der eigenen Familie. Sie arbeiten mit erfundenen Personen und nennen Hilfsangebote.
+
+### Ein Paket einbauen
+
+Die Schritte stehen im [Plan für Mathematik und Physik](m9-mathematik-physik.md#ein-paket-einbauen). Für Biologie kommen diese Werkzeuge dazu:
+
+| Schritt | Werkzeug |
+| --- | --- |
+| Paket einbauen | `scripts/integrate_building_block_package.py --subject biologie` |
+| Ansichten ohne Land schreiben | `scripts/canonical_school_course.py` |
+| Bindungen der Lernziele und Aufgaben erneuern | `app/scripts/renewChemistryCourseBindings.ts --subject biologie --goal <id> --write` |
+| Quellen des Lernzielbuchs erneuern | `app/scripts/buildGoalBookSourceAtlasInputs.ts --config app/scripts/config/goal-books/de-gym-biology-national-atlas.inputs.json` |
+
+## 5. Womit wir das Niveau vergleichen
+
+Kriterium 3 verlangt den Vergleich mit echten Abituraufgaben. Das IQB veröffentlicht die [Poolaufgaben der Länder](https://www.iqb.hu-berlin.de/de/schule/aufgaben/sekii/abiturpr%C3%BCfungsaufgaben-biologie/) samt Erwartungshorizont. Für 2025 und 2026 sind das 55 Aufgaben auf beiden Niveaus. Wir verweisen auf sie und übernehmen keine Texte.
+
+| Halbjahr | Poolaufgaben, grundlegend | Poolaufgaben, erhöht |
+| --- | --- | --- |
+| Q1 | Eisenspeicherkrankheit · Farbblindheit · Von-Willebrand-Faktor · Werner-Syndrom | Eisenspeicherkrankheit · Farbblindheit · Quorum Sensing |
+| Q2 | Elefanten · Mauergecko · Synapsengifte · Cannabis · Chili · Trichternetzspinne | Dscheladas · Giraffe · Elefanten · Katzenminze · Narkosemittel · Parkinson · Riesenläufer |
+| Q3 | Weißklee · Tomaten · Leuchtmoose · Tödliche Höhe · Auwald · Alpenschneehase · Algenkultur | C3/C4-Pflanzen · Cyanobakterien · Mitochondrien · Mikroben-Hefe · Ostsee · Seetang-Wälder · Polardorsch |
+
+Für die Klassen 5 bis 10 gibt es keine Abituraufgaben. Dort vergleichen die Leser mit den Aufgabenbeispielen der Kultusministerkonferenz zum Mittleren Schulabschluss in Biologie.
+
+## 6. Befunde im Bestand
+
+- **Eine alte Aufgabe ist nicht lösbar.** „Sek-II-Abschlussaufgaben Biologie bearbeiten“ kündigt Material an, das nicht dabei ist. Im Kurs ohne Land fehlt sie deshalb. In den Länderansichten bleibt sie unverändert, bis über sie entschieden ist.
+- **Vier Länder führen Oberstufenziele in der Sekundarstufe I.** In Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen hängen amtliche Zeilen der Klassen 9 und 10 an Zielen der Oberstufe, zum Beispiel zur Synapse und zur Artbildung. Sie werden Zielen der Sekundarstufe I zugeordnet, wenn die Länderansichten an der Reihe sind.
+- **Für den Leistungskurs und die reine Oberstufe haben 15 Länder keine eigene Ansicht.** Dort bekommen Lernende weiter den gefilterten Fachkatalog. Der Kurs ohne Land ersetzt keine Länderansicht.
+- **Kleine Bildmängel** bleiben bei 18 Lernzielen stehen, etwa ein Fühler zu viel. Sie stören das Verständnis nicht und werden bei nächster Gelegenheit behoben.

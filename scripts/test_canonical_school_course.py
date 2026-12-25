@@ -10,7 +10,7 @@ from unittest.mock import patch
 from canonical_school_course import (CATALOG, CONFIG, LOWER, UPPER, Course, card_origins, course, deck_container, ordered, project,
                                      read, selected_cards)
 
-SUBJECTS = ('mathematik', 'physik', 'chemie')
+SUBJECTS = ('mathematik', 'physik', 'chemie', 'biologie')
 
 
 def leaves(node, path=()):
@@ -183,18 +183,19 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'jurisdiction'):
                 project({**view, 'scope': {**view['scope'], 'jurisdiction': 'state'}})
 
-    def test_chemistry_course_places_every_goal_and_closes_each_folder(self):
+    def test_science_courses_place_every_goal_and_close_each_folder(self):
         """The views show every goal of the course, so a goal forgotten in the cut would silently leave the subject."""
-        source = course('chemie')
-        ledger = read(CATALOG.parent / 'quality/goal-book-publication/chemie.semantic-kinds.json')
-        self.assertEqual({g for b in source.blocks.values() for g in b['goalIds']}, {
-            row['goalId'] for row in ledger['decisions'] if row['semanticKind'] == 'curricularAtomic'
-            and source.goals[row['goalId']].get('extendedData', {}).get('applicabilityProjection') != 'excluded'})
-        for name, folders in source.data['folders'].items():
-            for folder in folders:
-                with self.subTest(profile=name, folder=folder['title']):
-                    self.assertIn(folder['closingBlockId'], folder['children'])
-                    self.assertGreaterEqual(len(folder['children']), 2)
+        for subject in ('chemie', 'biologie'):
+            source = course(subject)
+            ledger = read(CATALOG.parent / f'quality/goal-book-publication/{subject}.semantic-kinds.json')
+            self.assertEqual({g for b in source.blocks.values() for g in b['goalIds']}, {
+                row['goalId'] for row in ledger['decisions'] if row['semanticKind'] == 'curricularAtomic'
+                and source.goals[row['goalId']].get('extendedData', {}).get('applicabilityProjection') != 'excluded'})
+            for name, folders in source.data['folders'].items():
+                for folder in folders:
+                    with self.subTest(subject=subject, profile=name, folder=folder['title']):
+                        self.assertIn(folder['closingBlockId'], folder['children'])
+                        self.assertGreaterEqual(len(folder['children']), 2)
 
     def test_supervised_practice_follows_the_closing_task(self):
         """AutoPilot takes the first open goal of a section, so an exam only a laboratory allows must not come first."""
@@ -213,24 +214,25 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'outside every block'):
             Course(data, source.goals)
 
-    def test_every_chemistry_card_of_a_course_is_in_exactly_one_of_its_decks(self):
+    def test_every_science_card_of_a_course_is_in_exactly_one_of_its_decks(self):
         """Several full decks leave cards out by their tags, so only the selected cards count."""
-        goals = course('chemie').goals
-        decks = [g for g in goals.values() if g.get('extendedData', {}).get('vocabularySource')]
-        folder = CATALOG.parent / 'memory-decks'
-        for path in sorted((CATALOG.parent / 'composition-views/chemie').glob('de-de-*.view.json')):
-            regular = {n['goalId'] for root in read(path)['rootNodes'] for n, _ in leaves(root)
-                       if n.get('projectionRole') != 'prerequisiteOnly'}
-            shown, wanted = Counter(), set()
-            for deck in decks:
-                source = Path(deck['extendedData']['vocabularySource']).name
-                cards = read(folder / source)['cards']
-                wanted |= {(source, c['id']) for c in cards if regular & set(c['originGoalIds'])}
-                if deck['id'] in regular:
-                    shown.update((source, c['id']) for c in selected_cards(deck, cards))
-            with self.subTest(view=path.name):
-                self.assertFalse(wanted - shown.keys())
-                self.assertEqual({k for k, n in shown.items() if n > 1}, set())
+        for subject in ('chemie', 'biologie'):
+            goals = course(subject).goals
+            decks = [g for g in goals.values() if g.get('extendedData', {}).get('vocabularySource')]
+            folder = CATALOG.parent / 'memory-decks'
+            for path in sorted((CATALOG.parent / 'composition-views' / subject).glob('de-de-*.view.json')):
+                regular = {n['goalId'] for root in read(path)['rootNodes'] for n, _ in leaves(root)
+                           if n.get('projectionRole') != 'prerequisiteOnly'}
+                shown, wanted = Counter(), set()
+                for deck in decks:
+                    source = Path(deck['extendedData']['vocabularySource']).name
+                    cards = read(folder / source)['cards']
+                    wanted |= {(source, c['id']) for c in cards if regular & set(c['originGoalIds'])}
+                    if deck['id'] in regular:
+                        shown.update((source, c['id']) for c in selected_cards(deck, cards))
+                with self.subTest(view=path.name):
+                    self.assertFalse(wanted - shown.keys())
+                    self.assertEqual({k for k, n in shown.items() if n > 1}, set())
 
     def test_no_artificial_chain(self):
         self.assertEqual(ordered(['a', 'b', 'c'], {'c': {'a'}}, 'lesson')[1], [('c', 'a')])

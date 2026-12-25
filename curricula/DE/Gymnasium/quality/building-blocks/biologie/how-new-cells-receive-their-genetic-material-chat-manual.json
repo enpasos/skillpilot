@@ -1,0 +1,1057 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "2cba96ad-2f00-5908-b372-3b1d193faac9",
+ "label": "how-new-cells-receive-their-genetic-material",
+ "title": "Wie neue Zellen ihr Erbgut erhalten",
+ "taskId": "a51014df-f7d6-572c-9d7d-fc53907499cb",
+ "contentSha256": "sha256:68579fb685a15ad6caf2c2661bccf66889e9798f5fa9cd6e75f54df2389cabba",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb8aea64b974a16cfe84a6bac350d04c55bf73b68c86f13e987265c9a52a2f24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 10,
+  "sequence": [
+   "how-new-cells-receive-their-genetic-material",
+   "how-gametes-generate-diversity",
+   "inheritance-in-family-pedigrees",
+   "what-a-karyogram-can-reveal",
+   "where-genetic-changes-occur",
+   "comparing-genetic-and-environmental-effects",
+   "how-inherited-traits-become-more-common",
+   "similar-animals-different-species",
+   "tracing-humans-through-geological-time",
+   "what-people-learn-from-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-10/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:3f95e41e261bc544760cda66ba7192ede51a4f14353d3814a595963164753d19",
+   "sha256": "sha256:54b2d0b9460c0aacc3876dbed6bf5706a3cf0d5e157caebf840d8efc4f8e02c4",
+   "bytes": 427779,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "36d3bf01-e68b-55be-8e20-5652ada36a51",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a51014df-f7d6-572c-9d7d-fc53907499cb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0d27302ec63739899ea9aa2cacafb691d14e59e032bfb9114baea13e3d6ab0bc",
+    "rubricRevision": "sha256:3b504d8e1664bf361ef67ac8cee0859598c4b495f2a833d1e3ecd9c907bed1cc",
+    "fingerprint": "sha256:664a95bdd0c970ed23fa655d8f2b5768e1356ac364731e756054ee49e3323ff8",
+    "passedAt": "2026-12-25T09:33:05.510271Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0d27302ec63739899ea9aa2cacafb691d14e59e032bfb9114baea13e3d6ab0bc",
+    "rubricRevision": "sha256:3b504d8e1664bf361ef67ac8cee0859598c4b495f2a833d1e3ecd9c907bed1cc",
+    "fingerprint": "sha256:664a95bdd0c970ed23fa655d8f2b5768e1356ac364731e756054ee49e3323ff8",
+    "passedAt": "2026-12-25T09:33:05.510271Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+   "toTitle": "Unabhängige Chromosomenverteilung bei der Meiose erläutern",
+   "to": {
+    "block": "how-gametes-generate-diversity",
+    "unitId": "028628f5-479e-5f5a-b4a5-ef8e8d4c8ad2"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "36d3bf01-e68b-55be-8e20-5652ada36a51",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "a51014df-f7d6-572c-9d7d-fc53907499cb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:30:27.818Z",
+   "endedAt": "2026-12-25T09:31:18.191Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:31:18.861Z",
+   "endedAt": "2026-12-25T09:33:27.882Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "05358518-f66c-5c1b-ad3f-d16211d0fc1c": "Zellzyklus und biologische Bedeutung erklären",
+  "1d2b1038-dcd5-529a-b085-9e14f1d58c76": "Mitose und Meiose",
+  "36d3bf01-e68b-55be-8e20-5652ada36a51": "Erbgleichheit durch Mitose am Chromosomenmodell begründen",
+  "a51014df-f7d6-572c-9d7d-fc53907499cb": "Was aus den Stücken im Gezeitentümpel wird",
+  "0b55e592-3335-52e4-8b4f-79c53f32400b": "Unabhängige Chromosomenverteilung bei der Meiose erläutern",
+  "74740709-fc77-5a54-88a6-bb14c3777941": "Karyogramm und Chromosomenfehler",
+  "9e459608-bdea-55a1-b9c5-214bbd741be6": "Abschnittsaustausch bei der Meiose erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.8931,
+  "learnerUsd": 0.1901,
+  "totalUsd": 1.0832
+ },
+ "startedAt": "2026-12-25T09:30:27.818Z",
+ "finishedAt": "2026-12-25T09:33:27.882Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render required next.",
+    "Dein aktives Lernziel: Zellzyklus und biologische Bedeutung erklären\n\nEin abgeschnittener Minztrieb steht im Wasserglas. Nach einiger Zeit sprießen Wurzeln, obwohl der Trieb keinen Samen gebildet hat. Wo kommen die vielen neuen Zellen her?\n\nDu kennst DNA, Gene und Chromosomen schon. Darauf bauen wir auf. Der Zellzyklus beschreibt den Weg einer Zelle von ihrer Entstehung bis zur nächsten Teilung:\n\n1. **Interphase:** Die Zelle wächst und kopiert die DNA jedes Chromosoms. Danach besteht jedes Chromosom aus zwei verbundenen Kopien, den Chromatiden. Es bleibt trotzdem *ein* Chromosom, solange die Kopien zusammenhängen.\n2. **Mitose:** Der Zellkern teilt sich. Die Chromatiden trennen sich, und jeder neue Kern bekommt wieder alle Chromosomen.\n3. **Teilung des Zellkörpers:** Es entstehen zwei Tochterzellen, die wieder wachsen und sich teilen können.\n\nDas erklärt die Minze: Durch viele Teilungen entstehen neue Zellen, aus denen die Wurzeln wachsen. So entsteht eine neue Pflanze ohne Befruchtung, also ungeschlechtlich. Dieselben Teilungen ersetzen auch verlorene Hautzellen am Rand einer Schürfwunde.\n\n**Deine Aufgabe (Ein Ausläufer der Erdbeere):**\nVon einer Erdbeerpflanze wächst ein langer Trieb über den Boden. An seinem Ende bildet sich ohne Befruchtung eine neue Pflanze. An einem jungen Blatt ist ein Stück abgerissen. Am Wundrand entstehen neue Zellen.\n\n1. Beschreibe für eine Zelle am Wundrand den Weg von ihrer Entstehung bis zu den nächsten Tochterzellen. Wann wird die DNA kopiert?\n2. Erkläre, was die neuen Zellen am Wundrand, beim Längerwerden des Triebs und an seiner Spitze jeweils leisten.\n3. Stell dir vor, am Ende des Triebs würden sich die Kerne weiter teilen, die Zellkörper aber nicht mehr. Was würdest du dort nach der nächsten Kernteilung sehen? Welche Folge hätte das für die Zahl der Zellen?\n\nSchreib einfach in eigenen Worten. Wenn du bei etwas unsicher bist, sag Bescheid, dann erkläre ich es gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "05358518-f66c-5c1b-ad3f-d16211d0fc1c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1d2b1038-dcd5-529a-b085-9e14f1d58c76"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Zelle entsteht durch eine Teilung und ist erst mal klein. In der Interphase wächst sie, und in dieser Zeit wird auch die DNA kopiert, bevor sich etwas teilt. Danach besteht jedes Chromosom aus zwei Chromatiden. Dann kommt die Mitose: Die Chromatiden trennen sich, und jeder neue Kern bekommt wieder alle Chromosomen. Zum Schluss teilt sich der Zellkörper, und es entstehen zwei Tochterzellen, die wieder wachsen und sich teilen können.\n\n**2.**\n- Am Wundrand: Die neuen Zellen ersetzen die verlorenen Zellen und verschließen die Wunde.\n- Beim Längerwerden des Triebs: Durch viele Teilungen entstehen immer mehr Zellen, die danach wachsen. So wird der Trieb länger.\n- An der Spitze: Dort entstehen durch Teilungen die Zellen für die neue Pflanze (Wurzeln, Blätter). Das geht ohne Befruchtung, also ungeschlechtlich. Die Tochterzellen haben dieselbe DNA wie die Mutterzelle, deshalb ist die neue Pflanze eine Kopie.\n\n**3.** Wenn sich nur die Kerne teilen, der Zellkörper aber nicht, sieht man nach der nächsten Kernteilung eine Zelle mit zwei Kernen, und nach weiteren Teilungen mit vier, acht und so weiter. Die Zahl der Zellen bleibt gleich, weil keine neuen Zellen entstehen. Der Trieb könnte dann nicht richtig durch neue Zellen weiterwachsen.\n\nBin ich bei Teilaufgabe 3 richtig, dass die Kerne trotzdem jeweils alle Chromosomen bekommen?",
+   "coach": [
+    "Zu deiner Frage: Ja, genau. Bei der Mitose bekommt jeder neue Kern wieder alle Chromosomen. Das gilt auch dann, wenn der Zellkörper sich danach nicht teilt. Du hättest dann eine Zelle mit mehreren Kernen, und jeder Kern hätte den vollständigen Chromosomensatz.\n\nDu hast die Aufgabe selbstständig gelöst:\n- **Ablauf:** Du hast Wachstum, DNA-Kopie in der Interphase, Mitose und Teilung des Zellkörpers richtig geordnet. Du hast auch erklärt, dass jedes Chromosom nach dem Kopieren aus zwei Chromatiden besteht.\n- **Bedeutung:** Du hast Reparatur am Wundrand, Wachstum beim Längerwerden des Triebs und ungeschlechtliche Fortpflanzung an der Spitze jeweils mit neuen Zellen begründet. Dass die Tochterzellen dieselbe DNA haben und die neue Pflanze deshalb eine Kopie ist, war ein starker Gedanke.\n- **Transfer:** Du hast richtig geschlossen, dass ohne Zellteilung mehrkernige Zellen entstehen und die Zellzahl gleich bleibt.\n\nNach meiner Einschätzung ist dieses Lernziel (Zellzyklus und biologische Bedeutung erklären) damit gemeistert und gespeichert.\n\nAls Nächstes wäre „Mitose und Meiose“ dran. Dort geht es darum, welche Teilung bei der Bildung menschlicher Keimzellen den Chromosomensatz halbiert. Passt das für dich, oder möchtest du noch beim Zellzyklus bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1d2b1038-dcd5-529a-b085-9e14f1d58c76"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mitose und Meiose\n\nEine neue Hautzelle hat 46 Chromosomen, eine reife Eizelle nur 23. Warum?\n\n**Die Grundidee:** Ein einfacher Chromosomensatz (n) umfasst beim Menschen 23 verschiedene Chromosomen. Die Hautzelle hat zwei Sätze (2n = 46). Einer stammt aus der Eizelle, der andere aus dem Spermium. Eizellen und Spermien heißen Keimzellen oder Gameten.\n\n**Ein kleines Modell:** Ein langer und ein kurzer Stab bilden einen Satz. Die Ausgangszelle hat einen roten und einen blauen Satz, also 2n = 4. Nach dem Kopieren sieht jeder Stab wie ein X aus, und die beiden Kopien heißen Schwesterchromatiden. Den Austausch von Chromosomenstücken lassen wir weg.\n\n- **Mitose:** Alle vier X ordnen sich in der Zellmitte an. Ihre Hälften trennen sich und wandern zu entgegengesetzten Seiten. Jede Tochterzelle bekommt alle vier Stäbe und damit beide Sätze. Der doppelte Satz bleibt erhalten.\n- **Meiose:** Es gibt zwei Reifeteilungen.\n  - In der ersten trennen sich die Partner jedes Paares. Eine Zelle bekommt zum Beispiel das lange rote und das kurze blaue X, die andere den Rest. So halbiert sich die Zahl der Sätze, und die Zellen sind haploid.\n  - In der zweiten trennen sich ohne neues Kopieren die Schwesterchromatiden. Bei der Spermienbildung entstehen so vier haploide Zellen.\n- **Beim Menschen:** Pro Meiose entsteht eine Eizelle. Sie beendet die zweite Teilung erst, wenn ein Spermium eindringt. Bei der Befruchtung kommen die Sätze zusammen: 23 + 23 = 46.\n\n**Deine Aufgabe (Ein Umweg zur Befruchtung):**\nBei einem erfundenen Fisch hat eine Körperzelle drei Chromosomenpaare. Die Paare sind lang, mittel oder kurz. Du hast für jede Länge ein weißes und ein graues X. Sie stellen die Chromosomen nach dem Kopieren dar.\n\n1. Beschreibe, wie du die X bei einer Mitose verteilst und welche Stäbe danach in einer Tochterzelle liegen.\n2. Spiele nun mit denselben Ausgangsfarben eine Meiose bei der Spermienbildung durch. Zeige einen möglichen Weg bis zu einem Spermium mit einem kurzen grauen Stab. Lass den Austausch von Chromosomenstücken weg.\n3. Welche Chromosomenzahl ergäbe sich bei der Befruchtung, wenn das Spermium ausnahmsweise beide vollständigen Sätze mitbrächte und die Eizelle wie üblich einen? Vergleiche mit der normalen Zahl.\n\nSchreib in eigenen Worten. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74740709-fc77-5a54-88a6-bb14c3777941"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Den Zellzyklus hast du schon geschafft. Bei „Mitose und Meiose“ machst du ein anderes Mal weiter. Bis dahin, schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mitose und Meiose\n\nEin Kratzer heilt. Eine neue menschliche Hautzelle hat 46 Chromosomen. Eine reife Eizelle hat aber nur 23. Wie kommt das?\n\nDie Hautzelle hat zwei Chromosomensätze. Einen Satz hat sie von der Eizelle und einen vom Spermium. Mitose und Meiose sind zwei verschiedene Teilungen. Nur eine von beiden halbiert den Chromosomensatz.\n\nIch habe ein Beispiel mit einem erfundenen Fisch. Seine Körperzelle hat drei Chromosomenpaare: ein langes, ein mittleres und ein kurzes. Für jede Länge hast du ein weißes und ein graues X. Diese X zeigen die Chromosomen nach dem Kopieren. Den Austausch von Chromosomenstücken lassen wir weg.\n\n**Aufgabe: Ein Umweg zur Befruchtung**\n\n1. Beschreibe, wie du die X bei einer **Mitose** verteilst. Welche Stäbe liegen danach in einer Tochterzelle?\n2. Spiele mit denselben Ausgangsfarben eine **Meiose bei der Spermienbildung** durch. Zeige einen möglichen Weg bis zu einem Spermium mit einem kurzen grauen Stab.\n3. Angenommen, ein Spermium bringt ausnahmsweise **beide** vollständigen Sätze mit und die Eizelle wie üblich einen. Wie viele Chromosomen hätte die befruchtete Zelle? Vergleiche das mit der normalen Zahl.\n\nSchreib einfach auf, was dir einfällt. Wenn du bei einem Teil unsicher bist, sag es mir. Dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74740709-fc77-5a54-88a6-bb14c3777941"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mitose:**\nJedes Chromosom ist schon kopiert, also ein X. Bei der Mitose ziehen sich die beiden Hälften jedes X auseinander, jede Tochterzelle bekommt eine Hälfte. Danach liegen in jeder Tochterzelle 6 Stäbe: je ein weißer und ein grauer Stab in lang, mittel und kurz. Sie sind jetzt einfache Stäbe, ohne X. Die Tochterzellen sind genau wie die Ausgangszelle (2 Sätze).\n\n**2. Meiose bei der Spermienbildung:**\n- Start: 6 X (lang weiß, lang grau, mittel weiß, mittel grau, kurz weiß, kurz grau).\n- Meiose I: Die gleich langen Partner (weiß und grau) legen sich zusammen und werden getrennt. Jede Zelle bekommt von jedem Paar nur ein X. Ein möglicher Weg: Zelle A bekommt lang weiß, mittel grau, kurz grau. Zelle B bekommt lang grau, mittel weiß, kurz weiß. Jetzt hat jede Zelle nur noch 3 X.\n- Meiose II: In Zelle A trennen sich die Hälften jedes X. Es entstehen 2 Spermien mit je 3 einfachen Stäben: lang weiß, mittel grau, kurz grau.\n- Ergebnis: Ein Spermium hat einen kurzen grauen Stab, dazu einen langen weißen und einen mittleren grauen. Aus einer Ausgangszelle entstehen 4 Spermien.\n\n**3. Doppelter Satz im Spermium:**\nDas Spermium hätte 2 Sätze, also bei Menschen 46 Chromosomen. Die Eizelle bringt 23 mit. Die befruchtete Zelle hätte 46 + 23 = 69 Chromosomen, also 3 Sätze. Normal sind 46 (2 Sätze). Es wären also 23 zu viel, ein Satz extra.\n\nBeim Fisch wären es 9 statt 6 Stäbe.\n\nKurze Kontrolle: 3 × 23 = 69, passt.",
+   "coach": [
+    "Das war sauber gelöst, und deine Kontrolle mit 3 × 23 = 69 stimmt.\n\n- **Mitose:** Du hast die beiden Hälften jedes X getrennt. Jede Tochterzelle bekommt danach alle sechs einfachen Stäbe, also beide Sätze, und gleicht damit der Ausgangszelle.\n- **Meiose:** In Meiose I hast du erst die Partner getrennt, also weiß von grau in jeder Länge. In Meiose II hast du dann die Schwesterchromatiden getrennt. Dein Spermium mit lang weiß, mittel grau und kurz grau hat genau einen einfachen Satz und enthält den kurzen grauen Stab.\n- **Befruchtung:** Bei einem Spermium mit zwei Sätzen kommst du auf 69 statt 46 Chromosomen, also drei Sätze. Beim Fisch ergibt dasselbe Prinzip 9 statt 6.\n\nNach meiner Einschätzung hast du das Lernziel „Mitose und Meiose“ damit gemeistert, und es ist gespeichert.\n\nAls Nächstes schlage ich „Erbgleichheit durch Mitose am Chromosomenmodell begründen“ vor. Passt das für dich, oder möchtest du noch bei Mitose und Meiose bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1d2b1038-dcd5-529a-b085-9e14f1d58c76",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "36d3bf01-e68b-55be-8e20-5652ada36a51"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erbgleichheit durch Mitose am Chromosomenmodell begründen\n\nAn der Spitze einer Bohnenwurzel teilen sich ständig Zellen. Jede neue Zelle braucht die ganze Erbinformation, obwohl jede Tochterzelle nur die Hälfte der DNA bekommt, die kurz vor der Teilung vorhanden ist. Wie geht das?\n\nDu hast bei „Mitose und Meiose“ schon gezeigt, dass du X-Chromosomen trennen kannst. Jetzt geht es um die Begründung: Warum sind die beiden Tochterzellen **erbgleich** mit der Ausgangszelle?\n\n**Aufgabe: Die Kerbe im Papierstreifen**\n\nSechs Papierstreifen stehen für die Chromosomen einer Zelle vor dem Kopieren. Jeder Streifen hat ein anderes Muster. Nur der Streifen mit den Punkten hat zusätzlich eine Kerbe. Sie steht für einen Unterschied in der DNA, der schon vor dem Kopieren da war.\n\n1. Beschreibe, wie du die Streifen kopierst, zusammenheftest und wieder trennst. Begründe am Ergebnis, warum beide Tochterzellen die vollständige Erbinformation der Ausgangszelle haben.\n2. In einem zweiten Modell lässt jemand die Kerbe an der neu angefertigten Kopie weg. Kannst du den Fehler allein durch eine andere Verteilung der vorhandenen Streifen ausgleichen? Begründe.\n\nSchreib auf, wie du es siehst. Wenn du unsicher bist, erkläre ich dir gern etwas an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "36d3bf01-e68b-55be-8e20-5652ada36a51",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36d3bf01-e68b-55be-8e20-5652ada36a51",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0b55e592-3335-52e4-8b4f-79c53f32400b"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "36d3bf01-e68b-55be-8e20-5652ada36a51",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36d3bf01-e68b-55be-8e20-5652ada36a51",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kopieren, zusammenheften, trennen:**\nVor der Teilung kopiere ich jeden der 6 Streifen. Die Kopie bekommt dasselbe Muster, beim Punkte-Streifen auch die Kerbe. Original und Kopie hefte ich zusammen, das ergibt ein X. Es sind jetzt 6 X, also 12 Streifen. Bei der Mitose ordne ich die 6 X in der Mitte an. Dann trenne ich jedes X, sodass je ein Streifen in die linke und je einer in die rechte Tochterzelle kommt.\n\nErgebnis: Jede Tochterzelle hat 6 Streifen, von jedem Muster genau einen, auch den Punkte-Streifen mit Kerbe. Die Kopie ist identisch mit dem Original. Egal, welche Hälfte nach links oder rechts geht, beide Zellen haben alles. Deshalb sind beide Tochterzellen erbgleich mit der Ausgangszelle. Zur Frage mit der Hälfte der DNA: Kurz vor der Teilung ist die DNA doppelt vorhanden (12 Streifen). Jede Tochterzelle bekommt die Hälfte davon, also wieder 6 Streifen. Das ist genau so viel wie in der Ausgangszelle vor dem Kopieren.\n\n**2. Kerbe fehlt an der Kopie:**\nNein, das kann ich durch eine andere Verteilung nicht ausgleichen. Ein Streifen hat dann die Kerbe, der andere nicht. Sie sind nicht mehr gleich. Eine Tochterzelle bekommt den Streifen mit Kerbe, die andere den ohne Kerbe. Ich kann nur ändern, welche Zelle welchen Streifen bekommt. Der Unterschied bleibt aber in einer Zelle erhalten, die dann nicht mehr erbgleich mit der Ausgangszelle ist. Die Erbgleichheit kommt also vor allem vom exakten Kopieren, und die gleichmäßige Verteilung (je eine Hälfte jedes X) sorgt nur dafür, dass jede Zelle von jedem Muster einen Streifen bekommt.\n\nKurze Kontrolle: 6 Streifen kopiert gibt 12, geteilt durch 2 Zellen gibt 6 pro Zelle, passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das hast du richtig und gut begründet gelöst:\n\n- **Kopieren und Trennen:** Jeder der sechs Streifen wird samt Muster kopiert, auch die Kerbe beim Punkte-Streifen. Beim Trennen jedes X bekommt jede Tochterzelle von jedem Muster genau einen Streifen. Damit hast du die Erbgleichheit am Ergebnis begründet.\n- **Auflösung der Frage mit der Hälfte:** Kurz vor der Teilung sind es 12 Streifen. Nach der Teilung sind es pro Zelle wieder 6, so viele wie vor dem Kopieren.\n- **Fehlende Kerbe:** Du hast erkannt, dass Umverteilen den Kopierfehler nicht ausgleicht. Die Verteilung entscheidet nur, welche Zelle welchen Streifen bekommt. Die Erbgleichheit kommt vom exakten Kopieren, und die Trennung der Paare sorgt dafür, dass jede Zelle von jedem Muster einen Streifen erhält.\n\nNach meiner Einschätzung hast du das Lernziel „Erbgleichheit durch Mitose am Chromosomenmodell begründen“ damit gemeistert, und es ist gespeichert.\n\nAls Nächstes steht die Prüfung „Was aus den Stücken im Gezeitentümpel wird“ an. Dabei rekonstruierst du Zellteilungen bei einem erfundenen Meerestier und erklärst, wie neue Zellen das Erbgut erhalten. Ist das für dich in Ordnung, oder möchtest du lieber noch bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36d3bf01-e68b-55be-8e20-5652ada36a51",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36d3bf01-e68b-55be-8e20-5652ada36a51",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a51014df-f7d6-572c-9d7d-fc53907499cb"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was aus den Stücken im Gezeitentümpel wird\n\nDas ist eine Prüfung, die wie eine schriftliche Klausur abläuft. Du bearbeitest alles allein und gibst es einmal vollständig ab. Vorher bespreche, prüfe oder bestätige ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n**Aufgabe**\n\nIn einem Gezeitentümpel lebt ein erfundenes flaches Tier. Ein Trickfilm zeigt, wie sich seine Zellen normalerweise teilen. Eine frisch entstandene Körperzelle hat 10 Chromosomen in fünf Paaren. Jedes Chromatid enthält genau ein DNA-Molekül.\n\n**A · Die Lücke im Film**\n\nDie Kamera folgt einer frisch entstandenen Körperzelle. Dann fehlt ein Stück Film. Als das Bild wiederkommt, liegen 20 DNA-Moleküle im ursprünglichen Zellkern. Am Ende sind es 10 in jeder Tochterzelle.\n\n- Beschreibe den Zellzyklus vom Entstehen der Zelle bis zu ihren Tochterzellen. Verwende die Fachbegriffe aus der Lektion. Welchen Abschnitt kannst du für den Wiedereinstieg anhand der DNA-Zahlen und der Zahl der Kerne eingrenzen?\n\nIm Modell hat jedes Chromosomenpaar eine eigene Farbe. Ein Paar ist grün. Bei jedem Paar trägt ein Partner einen Punkt und der andere einen Ring. Die DNA wird fehlerfrei kopiert. Die Zeichen stehen für Unterschiede in der DNA. In der Aufnahme ist die linke Seite verdeckt. Rechts kommt von jeder Farbe ein Stab mit Punkt und einer mit Ring an. Später teilt sich die linke Tochterzelle erneut.\n\n- Begründe am Weg der Kopien, warum beide neuen Zellen dieselbe vollständige Erbinformation wie die erste Ausgangszelle erhalten. Welche grünen Stäbe gelangen in jede dieser Zellen?\n\nEine andere Szene beginnt mit einer Zelle mit doppeltem Satz und zeigt die Bildung von Spermien. Unmittelbar nach einer Teilung zählt man pro Zelle ebenfalls 10 DNA-Moleküle, aber nur fünf Chromosomen.\n\n- Welche Teilung ist gerade zu Ende gegangen? Erkläre beide Zahlen anhand des Wegs von der Ausgangszelle bis zu den späteren Spermien. Gib die Zahl der DNA-Moleküle pro Spermienkern an.\n\n**B · Nach dem Sturm**\n\nEine Welle zerreißt ein Tier. Die Stücke leben weiter. An jedem Stück schließen sich die Wunden. Dann wachsen die fehlenden Körperteile nach. Am Ende lebt jedes Stück als vollständiges Tier weiter. Es gab keine Befruchtung.\n\nIm Filmkommentar heißt es: „Die neuen Zellen ersetzen verletztes Gewebe. Also zeigt der Film bloß Reparatur.“\n\n- Prüfe den Kommentar. Erkläre den Beitrag neuer Zellen zum Wundschluss, zum Nachwachsen fehlender Körperteile und zur Zahl der selbstständig lebenden Tiere. Welche Beobachtung am Ende entscheidet über den letzten Satz?\n\nSchreib deine Antworten zu allen Teilen auf und gib sie als eine vollständige Abgabe ab. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a51014df-f7d6-572c-9d7d-fc53907499cb",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a51014df-f7d6-572c-9d7d-fc53907499cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0b55e592-3335-52e4-8b4f-79c53f32400b"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a51014df-f7d6-572c-9d7d-fc53907499cb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Lücke im Film**\n\n**Zellzyklus (erste Frage):**\n- Die frisch entstandene Zelle hat 10 Chromosomen mit je einem Chromatid, also 10 DNA-Moleküle. Sie ist in der G1-Phase der Interphase und wächst.\n- In der S-Phase wird die DNA kopiert. Jedes Chromosom besteht dann aus zwei identischen Schwesterchromatiden. Es sind weiter 10 Chromosomen, aber 20 DNA-Moleküle.\n- In der G2-Phase bereitet sich die Zelle auf die Teilung vor. G1, S und G2 zusammen heißen Interphase.\n- Dann folgt die Mitose. In der Prophase verkürzen sich die Chromosomen und die Kernhülle löst sich auf. In der Metaphase liegen sie in der Äquatorebene. In der Anaphase werden die Schwesterchromatiden getrennt und zu den Polen gezogen. In der Telophase entstehen zwei Kerne.\n- Danach teilt sich die Zelle (Zellteilung, Cytokinese). Jede Tochterzelle hat 10 Chromosomen mit je einem Chromatid, also 10 DNA-Moleküle.\n\n**Eingrenzen:**\n- 20 DNA-Moleküle in einem Kern heißt: Die S-Phase ist fertig. Die Chromatiden sind noch nicht getrennt, und es gibt erst einen Kern.\n- Der Wiedereinstieg liegt also nach der S-Phase und vor der Telophase. Das sind G2, Prophase, Metaphase und Anaphase.\n- Weil die Aufnahme einen Zellkern zeigt (Kernhülle noch da), ist der Abschnitt am wahrscheinlichsten die G2-Phase oder der Beginn der Prophase.\n\n**Weg der Kopien:**\n- Jedes Chromosom wird fehlerfrei kopiert. Das grüne Punkt-Chromosom gibt zwei grüne Punkt-Chromatiden, das grüne Ring-Chromosom zwei grüne Ring-Chromatiden. Jedes Chromosom ist ein X.\n- In der Anaphase wird jedes X getrennt. Jede Tochterzelle bekommt von jedem X genau ein Chromatid, also von jeder Farbe einen Punkt-Stab und einen Ring-Stab. Das sind 10 Stäbe. Damit ist sie erbgleich mit der Ausgangszelle.\n- Die linke Tochterzelle teilt sich erneut. Sie kopiert wieder (2 × grün Punkt, 2 × grün Ring) und trennt die Hälften.\n- In jede der beiden neuen Zellen gelangen **ein grüner Stab mit Punkt und ein grüner Stab mit Ring**. Das gilt für alle fünf Farben. Beide neuen Zellen haben dieselbe vollständige Information wie die erste Ausgangszelle.\n- Das stimmt, weil die Kopien identisch sind und jede Zelle von jedem Paar beide Partner bekommt.\n\n**Spermienbildung:**\n- Gerade zu Ende gegangen ist **Meiose I**.\n- Die Ausgangszelle hat 10 Chromosomen und 10 DNA-Moleküle. Nach der S-Phase sind es 10 Chromosomen mit je zwei Chromatiden, also 20 DNA-Moleküle.\n- In Meiose I werden die homologen Partner getrennt. Jede Zelle bekommt 5 Chromosomen, jedes noch mit zwei Chromatiden. Das sind 5 × 2 = 10 DNA-Moleküle. Die Chromosomenzahl ist halbiert, die DNA-Menge pro Chromosom aber noch nicht.\n- In Meiose II werden die Schwesterchromatiden getrennt. Es entstehen Zellen mit 5 Chromosomen mit je einem Chromatid, also 5 DNA-Molekülen.\n- **Jeder Spermienkern hat 5 DNA-Moleküle.**\n- Kontrolle: 20 → 10 → 5, das passt zu zwei Teilungen nach einem Kopieren.\n\n**B · Nach dem Sturm**\n\n- **Wundschluss:** Neue Zellen entstehen durch Mitose und sind erbgleich. Sie ersetzen verletztes Gewebe und schließen die Wunde. Dafür stimmt der Kommentar: Das ist Reparatur.\n- **Nachwachsen fehlender Körperteile:** Durch Mitose vermehren sich Zellen weiter. Sie wachsen und spezialisieren sich zu neuen Körperteilen. Das ist mehr als Ersatz von verletztem Gewebe, nämlich Regeneration eines ganzen Körperteils.\n- **Zahl der selbstständig lebenden Tiere:** Neue Zellen allein machen keine neuen Tiere. Entscheidend ist, dass aus jedem Stück ein vollständiges Tier wird. Dadurch steigt die Zahl der Tiere von 1 auf mehrere.\n- **Entscheidende Beobachtung:** Am Ende lebt jedes Stück als vollständiges Tier weiter, und es gab keine Befruchtung. Das ist **ungeschlechtliche Fortpflanzung**, und die Tiere sind Klone, weil sie aus erbgleichen Mitose-Zellen entstanden sind.\n- Der letzte Satz „Also zeigt der Film bloß Reparatur“ ist falsch oder zumindest unvollständig. Der Film zeigt Reparatur, Regeneration und Fortpflanzung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Die Schwelle lag bei 10 Punkten.\n\n**A1 – Zellzyklus (3/3):** Du hast Interphase (G1, S, G2) mit DNA-Kopie, Mitose mit Trennung der Schwesterchromatiden und Zellteilung richtig beschrieben. Die 20 DNA-Moleküle in einem Kern hast du zu Recht nach die Kopie und vor die Verteilung auf zwei Kerne gelegt. Die Musterlösung grenzt den Zeitpunkt mit diesen Angaben nicht weiter ein. Dein Tipp „am wahrscheinlichsten G2 oder frühe Prophase“ war deshalb eine Vermutung und kein Befund. Das hat dir keine Punkte gekostet.\n\n**A2 – Erbgleichheit (3/3):** Du hast am Weg der Kopien begründet, nicht nur über die Anzahl. Jede neue Zelle bekommt von Grün einen Punkt-Stab und einen Ring-Stab. Das gilt auch nach der zweiten Teilung der linken Tochterzelle.\n\n**A3 – Spermienbildung (3/3):** Du hast die Szene als Ende von Meiose I erkannt. Die Zahlen erklärst du richtig: Nach der Trennung der Partner hat jede Zelle 5 Chromosomen mit je zwei Chromatiden, also 10 DNA-Moleküle. Pro Spermienkern sind es 5 DNA-Moleküle. Deine Kontrolle 20 → 10 → 5 passt.\n\n**B – Nach dem Sturm (3/3):** Du hast den Kommentar zu Recht als zu kurz gegriffen eingestuft. Neue Zellen tragen zu Wundschluss, Nachwachsen und Fortpflanzung bei. Die Beobachtung, dass es mehrere selbstständige Tiere gibt und keine Befruchtung, zeigt ungeschlechtliche Fortpflanzung mit erbgleichen Klonen.\n\nNach meiner Einschätzung hast du die Prüfung „Was aus den Stücken im Gezeitentümpel wird“ damit bestanden, und das Ergebnis ist gespeichert.\n\nAls Nächstes schlage ich „Unabhängige Chromosomenverteilung bei der Meiose erläutern“ vor. Möchtest du dort weitermachen, oder möchtest du vorher noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a51014df-f7d6-572c-9d7d-fc53907499cb"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a51014df-f7d6-572c-9d7d-fc53907499cb",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a51014df-f7d6-572c-9d7d-fc53907499cb",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0b55e592-3335-52e4-8b4f-79c53f32400b"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 24.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Unabhängige Chromosomenverteilung bei der Meiose erläutern\n\nEin Kaninchen hat Chromosomen von seiner Mutter und von seinem Vater geerbt. Kann es in **einem einzigen Spermium** je ein ganzes Chromosom von beiden Eltern weitergeben? Das schauen wir uns jetzt an.\n\nDein Wissen aus „Mitose und Meiose“ bringst du schon mit. Neu ist die Frage, wie die **mütterlichen und väterlichen Chromosomen verschiedener Paare** in die Keimzellen kommen. Austausch von Chromosomenstücken lassen wir weg.\n\n**Aufgabe: Ein Satz aus vier Paaren**\n\nIn einem Modell sind vier homologe Chromosomenpaare der Länge nach geordnet, vom längsten zum kürzesten. Bei jedem Paar ist das mütterliche Chromosom gelb und das väterliche grün. In der ersten Reifeteilung wandern nach links, vom längsten zum kürzesten Chromosom gelesen, **Gelb, Grün, Grün und Gelb**.\n\n1. Welche Farben findest du in den Keimzellen aus dieser Meiose? Begründe mit beiden Reifeteilungen.\n2. Wie müsste sich allein das kürzeste Paar anders ausrichten, damit links Gelb, Grün, Grün und Grün ankommen? Erkläre, warum das möglich ist.\n3. Betrachte nun über viele Meiosen alle Keimzellen, bei denen das längste Chromosom gelb ist. Die übrigen Farben sind frei. Wie viele verschiedene Farbfolgen sind möglich? Begründe.\n\nSchreib auf, was dir einfällt. Wenn du bei einem Teil unsicher bist, sag es mir. Dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e459608-bdea-55a1-b9c5-214bbd741be6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b55e592-3335-52e4-8b4f-79c53f32400b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.8
+   }
+  }
+ ]
+}

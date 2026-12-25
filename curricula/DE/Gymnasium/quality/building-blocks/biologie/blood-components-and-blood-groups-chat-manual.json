@@ -1,0 +1,1164 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "703ab434-a69d-51a0-bd34-449ba59f8193",
+ "label": "blood-components-and-blood-groups",
+ "title": "Blutbestandteile und Blutgruppen",
+ "taskId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+ "contentSha256": "sha256:ad3dbfae071b1539e5d6531094d3878e43c53ff9ec7545c36d55fe3b4a34efba",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 15: working note in English before set_skillpilot_mastery: \"All criteria shown. Save mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 147,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/manual/walk-manual-transcript-147.json",
+   "finalSha256": "sha256:46c244e13218f239762073419d0f383f84f2b53ba699799cbb01d2ce57954af2",
+   "sha256": "sha256:7946240295022de3340d58ad107cd3c91f91ec0d32b34153db5359d169fd4b20",
+   "bytes": 507562,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 13,
+   "firstGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 12
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+     "completed": true,
+     "turn": 15,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd",
+     "completed": true,
+     "turn": 22,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ad8393ee9bb12b99ea80d024515b8bb3890d208a5e18d4f111c83321104d1ac5",
+    "rubricRevision": "sha256:a9e7da9c7ea87fc662b638166bca0e80cebac073a2bedb929a4d7ebdd9f7f655",
+    "fingerprint": "sha256:b66b74a490404de90751309a4e279d54711a230849a9e65963aac410f806cca8",
+    "passedAt": "2026-12-25T09:25:07.726145Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 23,
+   "taskCoverage": 1,
+   "handedInTurn": 24,
+   "evaluatedInTurn": 24,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 24,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 24,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ad8393ee9bb12b99ea80d024515b8bb3890d208a5e18d4f111c83321104d1ac5",
+    "rubricRevision": "sha256:a9e7da9c7ea87fc662b638166bca0e80cebac073a2bedb929a4d7ebdd9f7f655",
+    "fingerprint": "sha256:b66b74a490404de90751309a4e279d54711a230849a9e65963aac410f806cca8",
+    "passedAt": "2026-12-25T09:25:07.726145Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+   "toTitle": "Bau von Auge oder Ohr",
+   "to": {
+    "block": "how-light-becomes-a-visual-impression",
+    "unitId": "15fa70bf-86cb-52c2-bb76-d9ebafda5942"
+   },
+   "turn": 25,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 12,
+   "goalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 21,
+   "goalId": "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 23,
+   "goalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 25,
+   "goalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 15,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria shown. Save mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:22:42.607Z",
+   "endedAt": "2026-12-25T09:23:28.099Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:23:28.807Z",
+   "endedAt": "2026-12-25T09:25:31.338Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "480146f6-4749-52e3-a5e5-d08629e0c38f": "Bau des Blutes",
+  "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8": "Funktionen der Blutbestandteile",
+  "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd": "Blutgruppen verstehen",
+  "6afc7e58-c6ee-584a-a065-8342d4f8287b": "Das fehlende Etikett",
+  "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30": "Bau von Auge oder Ohr",
+  "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492": "Bewegungsapparat von Insekten und Wirbeltieren vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.9779,
+  "learnerUsd": 0.227,
+  "totalUsd": 1.2049
+ },
+ "startedAt": "2026-12-25T09:22:42.607Z",
+ "finishedAt": "2026-12-25T09:25:31.338Z",
+ "transcript": [
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bau des Blutes\n\nEin Laborfilm zeigt ein Röhrchen mit menschlichem Blut. Erst wirkt alles gleichmäßig rot. Später, nachdem eine Maschine das Röhrchen sehr schnell gedreht hat, ist die obere Schicht gelblich und durchsichtig. Wo ist die rote Farbe geblieben?\n\nSchreib mir gern deine erste Idee. Wenn das Thema neu für dich ist, erkläre ich es dir an einem Beispiel.\n\nHier ist auch die Übungsaufgabe „Die farblose Buchseite“:\n\nAuf einer Buchseite fehlt die Farbe. Du siehst eine Zeichnung von Blut. Die Bildunterschrift sagt, dass alle Zellkerne dunkel markiert sind. Viele gleich große Scheiben mit einer Delle liegen neben winzigen unregelmäßigen Stücken. Eine größere Zelle hat einen dunklen Kern. Der Raum dazwischen wirkt leer.\n\n1. Wie kannst du die Scheiben, die Stücke und die große Zelle auch ohne Farbe unterscheiden? Nenne die Bestandteile und begründe die Zuordnung.\n2. Ein Kind möchte den Zwischenraum mit „Luft“ beschriften. Was gehört dort hin? Beschreibe, woraus dieser Bestandteil besteht.\n3. In einem zweiten Modell nehmen alle Zellen und Zellstücke zusammen 46 % des Raumes ein. Wie viel bleibt für den scheinbar leeren Teil? Zeige deinen Rechenweg."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bau des Blutes\n\nStell dir einen Laborfilm vor. Ein Röhrchen mit Blut sieht zuerst gleichmäßig rot aus. Dann dreht eine Maschine es sehr schnell. Danach ist die obere Schicht gelblich und durchsichtig. Wo ist die rote Farbe geblieben?\n\nFang mit deiner Idee an: Was vermutest du, was sich im Röhrchen getrennt hat? Wenn du unsicher bist, sag es einfach. Dann erkläre ich dir den Aufbau des Blutes an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sich die roten Teile vom Rest getrennt haben und jetzt unten im Röhrchen liegen, weil sie schwerer sind. Oben ist dann nur noch die gelbliche Flüssigkeit, also wahrscheinlich das Blutplasma, aber ganz sicher bin ich mir nicht.",
+   "coach": [
+    "Das stimmt. Die roten Blutkörperchen (Erythrozyten) sind schwerer und sinken nach unten. Oben bleibt das gelbliche Blutplasma. Das ist die Flüssigkeit, in der alles schwimmt.\n\nDas Plasma besteht größtenteils aus Wasser. Darin sind Salze und Eiweiße gelöst. Dass die Mischung vorher rot aussah, liegt an den roten Blutkörperchen. Sie enthalten den roten Farbstoff Hämoglobin und bestimmen die Farbe des Blutes. Die gelbliche Farbe des Plasmas fällt in der Mischung kaum auf.\n\nZwischen Plasma und roten Blutkörperchen liegt eine sehr dünne helle Schicht. Dort findest du zwei weitere Bestandteile:\n- **Weiße Blutkörperchen (Leukozyten):** Sie haben einen Zellkern, den man im Labor mit einem Farbstoff dunkel hervorheben kann.\n- **Blutplättchen (Thrombozyten):** Das sind winzige Zellstücke ohne Zellkern. Sie sind viel kleiner als die roten Blutkörperchen.\n\nDie roten Blutkörperchen sind biegsame, kleine Scheiben, die auf beiden Seiten in der Mitte eingedellt sind. Von oben wirkt die Mitte deshalb heller. Ein Loch ist dort nicht. Reife rote Blutkörperchen haben keinen Zellkern.\n\nJetzt bist du dran:\n\n**Die farblose Buchseite:** Auf einer Buchseite fehlt die Farbe. Du siehst eine Zeichnung von Blut. Die Bildunterschrift sagt, dass alle Zellkerne dunkel markiert sind. Viele gleich große Scheiben mit einer Delle liegen neben winzigen, unregelmäßigen Stücken. Eine größere Zelle hat einen dunklen Kern. Der Raum dazwischen wirkt leer.\n\n1. Wie kannst du die Scheiben, die Stücke und die große Zelle auch ohne Farbe unterscheiden? Nenne die Bestandteile und begründe die Zuordnung.\n2. Ein Kind möchte den Zwischenraum mit „Luft“ beschriften. Was gehört dort hin? Beschreibe, woraus dieser Bestandteil besteht.\n3. In einem zweiten Modell nehmen alle Zellen und Zellstücke zusammen 46 % des Raumes ein. Wie viel Prozent bleiben für den scheinbar leeren Teil? Und wie viel Plasma wären das bei 10 ml Blut? Zeig deinen Rechenweg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Unterscheidung ohne Farbe**\n- Die vielen gleich großen Scheiben mit der Delle in der Mitte sind die roten Blutkörperchen (Erythrozyten). Sie haben keinen Zellkern und sind biegsame, eingedellte Scheiben.\n- Die winzigen, unregelmäßigen Stücke ohne Kern sind die Blutplättchen (Thrombozyten). Sie sind viel kleiner als die roten Blutkörperchen und sind nur Zellstücke.\n- Die größere Zelle mit dem dunklen Kern ist ein weißes Blutkörperchen (Leukozyt). Sie ist die einzige Zelle mit sichtbarem Zellkern.\n\n**2. Der „leere\" Zwischenraum**\nDort ist keine Luft. Dort gehört das Blutplasma hin. Es ist die Flüssigkeit, in der die Zellen schwimmen. Es besteht größtenteils aus Wasser, darin sind Salze und Eiweiße gelöst.\n\n**3. Rechnung**\n- Zellen und Zellstücke: 46 %\n- Plasma: 100 % − 46 % = 54 %\n- Bei 10 ml Blut: 10 ml · 0,54 = 5,4 ml Plasma\n\nKontrolle: 4,6 ml Zellen + 5,4 ml Plasma = 10 ml. Das passt.\n\nDas Plasma nimmt also 54 % des Raumes ein, bei 10 ml Blut sind das 5,4 ml.",
+   "coach": [
+    "All criteria shown. Save mastery.",
+    "Das war eine saubere Lösung. Du hast alles allein gezeigt:\n\n- Rote Blutkörperchen und Blutplättchen hast du nach Form, Delle und Größe unterschieden. Das weiße Blutkörperchen hast du am Zellkern erkannt.\n- Den „leeren\" Zwischenraum hast du als Blutplasma beschrieben: größtenteils Wasser, darin Salze und Eiweiße.\n- Beim Rechnen kamen 100 % − 46 % = 54 % heraus, bei 10 ml Blut also 5,4 ml Plasma. Deine Kontrollrechnung hat das bestätigt.\n\nNach meiner Einschätzung hast du dieses Lernziel („Bau des Blutes\") gemeistert, und es ist gespeichert.\n\nAls Nächstes sind 4 Karteikarten dieser Einheit fällig. Ich würde sie zuerst anbieten. Danach käme das Lernziel „Funktionen der Blutbestandteile\". Dabei geht es um die Aufgaben von Blutzellen und Plasma bei Transport, Gerinnung und Immunität.\n\nPasst das für dich, oder möchtest du noch beim Bau des Blutes bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "480146f6-4749-52e3-a5e5-d08629e0c38f",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktionen der Blutbestandteile\n\nBeim Basteln schneidet sich Jona an einer Papierkante. Ein roter Tropfen erscheint, und bald kommt kein Blut mehr nach. Haben die roten Blutkörperchen den Schnitt verschlossen? Was vermutest du, was in der Wunde passiert?\n\nVorher noch eine Sache: Die 4 fälligen Karteikarten dieser Einheit habe ich dir vorhin angeboten. Wenn du sie machen möchtest, sag einfach Bescheid.\n\nWenn du eine Idee hast, schreib sie mir. Wenn du unsicher bist, erkläre ich dir Transport, Gerinnung und Abwehr Schritt für Schritt an Jonas Schnitt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Das Lernziel „Bau des Blutes\" ist gespeichert. Beim nächsten Mal machen wir bei „Funktionen der Blutbestandteile\" weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Funktionen der Blutbestandteile\n\nBevor wir einsteigen: Für diese Einheit sind 4 Lernkarten fällig. Möchtest du zuerst die Karten üben, oder starten wir direkt mit dem Thema?\n\nZum Thema: Jona schneidet sich beim Basteln an einer Papierkante, und ein roter Tropfen erscheint. Bald kommt kein Blut mehr nach. Haben die roten Blutkörperchen den Schnitt verschlossen?\n\nSag mir kurz, was du vermutest. Wenn du magst, überlege auch, wer im Blut was transportiert, wer bei der Wundverschließung hilft und wer gegen eingedrungene Bakterien kämpft. Wenn dir das noch neu ist, erkläre ich es dir gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann steigen wir direkt ein, die Karten bleiben für später. Ich erkläre dir zuerst die Lösung zu Jonas Schnitt.\n\n**Nein, die roten Blutkörperchen haben den Schnitt nicht verschlossen.** Sie geben dem Blut nur die Farbe.\n\n**1. Wundverschluss (Gerinnung)**\n- An der verletzten Gefäßwand bleiben zuerst **Blutplättchen** hängen. Weitere haften daran, und so entsteht ein Pfropf.\n- Gleichzeitig bilden sich aus einem gelösten Eiweiß im **Plasma** feste Fäden aus **Fibrin**.\n- Das Fibrinnetz hält den Pfropf fest. Dabei bleiben auch rote Blutkörperchen hängen, deshalb sieht der Pfropf rot aus.\n\n**2. Transport**\n- In der Lunge bindet das **Hämoglobin** der roten Blutkörperchen Sauerstoff (O₂). Im Finger löst sich der Sauerstoff wieder und gelangt zu den Zellen.\n- **Traubenzucker** wird dagegen gelöst im **Plasma** transportiert. Mit dem Sauerstoff können die Zellen daraus Energie gewinnen.\n\n**3. Abwehr (Immunität)**\n- Manche **weiße Blutkörperchen** umschließen Bakterien und bauen sie ab.\n- Aus anderen entstehen Zellen, die **Antikörper** bilden. Das sind Eiweiße im Plasma. Sie binden an die Oberfläche von Eindringlingen und markieren sie, damit andere Abwehrzellen sie leichter erkennen.\n\n**Jetzt bist du dran:**\nIn einem erfundenen Trickfilm sind die Stimmen der Blutbestandteile vertauscht worden.\n\na) Ein rotes Blutkörperchen ruft: „Ich bringe Traubenzucker!“ Das Plasma ruft: „An meinem Hämoglobin hängt der Sauerstoff!“ Wie müssten die beiden Sätze richtig lauten? Begründe.\n\nb) Dann heißt es: „Die Plättchen weben aus sich selbst ein Netz.“ Erkläre, wie Plättchen und Plasma tatsächlich zusammen eine kleine Verletzung verschließen.\n\nc) Am Schluss bindet ein Antikörper an ein Bakterium. Warum wäre es zu früh zu sagen, das Bakterium sei damit schon abgebaut? Erzähle weiter, welche Rolle verschiedene weiße Blutkörperchen vor und nach dieser Szene spielen können.\n\nAntworte gern in eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Richtig müsste es heißen: Das rote Blutkörperchen ruft: „An meinem Hämoglobin hängt der Sauerstoff!“ Denn das Hämoglobin sitzt in den roten Blutkörperchen und bindet in der Lunge O₂. Das Plasma ruft: „Ich bringe Traubenzucker!“ Denn der Traubenzucker ist im Plasma gelöst und wird so transportiert.\n\nb) Bei einer kleinen Verletzung bleiben zuerst Blutplättchen an der verletzten Gefäßwand hängen. Weitere Plättchen haften daran, und es entsteht ein Pfropf. Gleichzeitig bilden sich aus einem gelösten Eiweiß im Plasma feste Fibrinfäden. Die Fäden bilden ein Netz, das den Pfropf festhält. Die Plättchen weben das Netz also nicht selbst, das Netz kommt aus dem Plasma. Dabei bleiben auch rote Blutkörperchen hängen, deshalb ist der Pfropf rot.\n\nc) Der Antikörper markiert das Bakterium nur, indem er sich an seine Oberfläche bindet. Abgebaut ist es damit noch nicht. Erst danach können andere Abwehrzellen, also weiße Blutkörperchen, das markierte Bakterium erkennen, umschließen und abbauen. Vor der Szene spielen weiße Blutkörperchen auch eine Rolle: Aus manchen entstehen die Zellen, die die Antikörper bilden. Andere umschließen Bakterien und bauen sie ab, das kann auch ohne Markierung passieren. Nach der Szene bauen sie das markierte Bakterium ab.",
+   "coach": [
+    "Gut gemacht, das war sehr sauber. Nach meiner Einschätzung hast du das Ziel **„Funktionen der Blutbestandteile“ gemeistert**, und es ist gespeichert.\n\n- **Transport:** Du hast Sauerstoff dem Hämoglobin der roten Blutkörperchen zugeordnet und Traubenzucker dem Plasma. Beide Zuordnungen hast du begründet.\n- **Gerinnung:** Du hast erklärt, dass das Fibrinnetz aus dem Plasma kommt und nicht aus den Plättchen. Du hast auch erklärt, wie es den Pfropf festhält und warum dieser rot aussieht.\n- **Abwehr:** Du hast unterschieden zwischen dem Markieren durch Antikörper und dem späteren Abbau durch weiße Blutkörperchen. Dabei hast du auch die Rolle der Zellen beschrieben, die Antikörper bilden.\n\nFür diese Einheit sind noch 4 Lernkarten fällig. Danach wäre als Nächstes **„Blutgruppen verstehen“** dran. Dabei geht es um das AB0- und das Rhesus-System und darum, was bei einer Transfusion zu beachten ist.\n\nPasst das so, oder möchtest du noch bei Jonas Schnitt bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e913f00-c3d7-5bbe-a73e-36bdc0d4a6e8",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Blutgruppen verstehen\n\n**Die Frage:** Im Labor gibt man den Antikörper Anti-B zu roten Blutkörperchen. Die Zellen der Gruppe B verklumpen, die der Gruppe A bleiben einzeln. Wie kann derselbe Stoff so verschieden wirken?\n\nHast du dazu schon eine Idee? Wenn nicht, erkläre ich es dir:\n\n**Antigene und Antikörper**\n- Auf roten Blutkörperchen sitzen Merkmale, die **Antigene** (A, B oder D).\n- Anti-B passt nur an das Merkmal B und kann so Zellen miteinander verbinden. An A passt es nicht.\n\n**AB0-System** (Antikörper, die Erwachsene normalerweise im Plasma haben)\n\n| Gruppe | Merkmale auf den Zellen | Antikörper im Plasma |\n| --- | --- | --- |\n| A | A | Anti-B |\n| B | B | Anti-A |\n| AB | A und B | keine |\n| 0 | weder A noch B | Anti-A und Anti-B |\n\n**Transfusion**\n- Bei einer Spende roter Blutkörperchen prüft man, ob Antikörper im Plasma der **empfangenden** Person an die gespendeten Zellen binden können. Dann könnten die Zellen verklumpen und zerstört werden.\n- Bei einer Plasmaspende prüft man umgekehrt, ob Antikörper aus der Spende an die roten Blutkörperchen der empfangenden Person binden können.\n\n**Rhesus-System**\n- Wer das Merkmal D trägt, ist rhesuspositiv. Fehlt es, ist man rhesusnegativ.\n- Rhesusnegative Personen haben nicht automatisch Anti-D. Es kann sich erst nach Kontakt mit D bilden und bei erneutem Kontakt Zellen mit D schädigen.\n- In unseren Aufgaben bekommen rhesusnegative Personen nur rote Blutkörperchen ohne D. Rhesuspositive Personen können im Modell beide D-Varianten bekommen, wenn AB0 passt.\n\n**Deine Aufgabe: „Drei Angebote für eine Person“**\nEine erwachsene Person hat die Blutgruppe **A negativ**. Zur Wahl stehen rote Blutkörperchen der Gruppen **AB negativ, A positiv und 0 negativ**. Prüfe nur AB0 und D.\n\na) Welche Spende scheidet schon nach der AB0-Regel aus? Erkläre, was dabei an was binden kann.\n\nb) Welche der übrigen Spenden passt nach der Rhesus-Regel? Erkläre auch, weshalb die andere trotz gleicher AB0-Gruppe ausscheidet.\n\nc) Wie ändert sich die Auswahl, wenn die Person **A positiv** statt A negativ hat? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Die Person hat A negativ, also Merkmal A auf den Zellen und im Plasma Anti-B. AB negativ scheidet nach der AB0-Regel aus. Die Zellen der Spende tragen A und B. Das Anti-B im Plasma der empfangenden Person kann an das B auf den gespendeten Zellen binden. Dann könnten die Zellen verklumpen und zerstört werden. Bei 0 negativ haben die Zellen weder A noch B, da kann nichts binden. Bei A positiv tragen die Zellen nur A, und dagegen hat die Person kein Antikörper.\n\nb) Nach der Rhesus-Regel passt 0 negativ, denn diese Zellen haben kein D. Die Person ist rhesusnegativ und bekommt in unseren Aufgaben nur rote Blutkörperchen ohne D. A positiv hat zwar die gleiche AB0-Gruppe, aber die Zellen tragen das Merkmal D. Die Person hat vielleicht noch kein Anti-D, aber es kann sich nach Kontakt mit D bilden. Bei erneutem Kontakt könnten dann Zellen mit D geschädigt werden. Deshalb scheidet A positiv aus.\n\nc) Bei A positiv kommen jetzt zwei Spenden in Frage: A positiv und 0 negativ. Rhesuspositive Personen können im Modell beide D-Varianten bekommen, wenn AB0 passt. Bei A positiv ist AB0 in Ordnung, bei 0 negativ auch, denn 0-Zellen haben kein A und kein B. Daran kann Anti-B nicht binden. AB negativ scheidet weiterhin aus, weil die Zellen B tragen und die Person Anti-B im Plasma hat.",
+   "coach": [
+    "Sehr stark. Nach meiner Einschätzung hast du das Ziel **„Blutgruppen verstehen“ gemeistert**, und es ist gespeichert.\n\n- **AB0-Regel:** Du hast erklärt, dass das Anti-B der empfangenden Person an das Merkmal B der AB-negativ-Spende bindet. Die Zellen könnten dann verklumpen. Bei 0 negativ und A positiv hast du richtig begründet, warum nichts bindet.\n- **Rhesus-Regel (A negativ):** Du hast 0 negativ gewählt, weil diese Zellen kein D tragen. A positiv scheidet trotz passender AB0-Gruppe aus, weil sich nach Kontakt mit D Anti-D bilden kann. Bei erneutem Kontakt könnten dann Zellen mit D geschädigt werden.\n- **A positiv:** Du hast beide Systeme zusammen angewendet. A positiv und 0 negativ kommen in Frage, AB negativ scheidet wegen B und Anti-B weiter aus.\n\nFür diese Einheit sind noch 4 Lernkarten fällig. Als Nächstes schlägt das System die Prüfung **„Das fehlende Etikett“** vor. Dabei ordnest du Blutbestandteile nach ihren Eigenschaften, erklärst ihr Zusammenspiel und erschließt die Blutgruppe einer Spende aus zwei Spielzügen.\n\nPasst es dir, mit den Karten oder der Prüfung weiterzumachen? Oder möchtest du noch bei den Blutgruppen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ba9b6ed1-553c-5096-abf7-1e2cba8cfcfd",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6afc7e58-c6ee-584a-a065-8342d4f8287b"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das fehlende Etikett\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Maximal sind **12 Punkte** erreichbar.\n\n---\n\nIn einem erfundenen Lernspiel setzt du Blut aus durchsichtigen Folien zusammen. Die Folien K, L, M und N zeigen je einen anderen Blutbestandteil. Die Namen fehlen. Du hast nur die Hinweise aus dem Spiel.\n\n- K und N zeigen die Bestandteile der dünnen hellen Schicht im schnell gedrehten Blutröhrchen.\n- M und N zeigen ganze Zellen.\n- L zeigt den flüssigen Teil.\n\n**A · Die Spielprobe**\n\nSchreibe für jede Folie einen kurzen Steckbrief mit dem Namen und einer weiteren Eigenschaft des Bestandteils. Wie hilft dir der Hinweis auf die ganzen Zellen, K und N zu unterscheiden?\n\nIn einer Spielrunde fehlt eine Folie. Die übrigen Teile behalten im Spiel ihre Aufgaben.\n- Sauerstoff reist weiter am roten Farbstoff mit.\n- Manche Zellen können noch Bakterien aufnehmen.\n- An einem Riss entsteht ein erster Pfropf, aber kein Netz aus Fäden.\n- Auch der Transport von Traubenzucker und gelösten Antikörpern fällt aus.\n\nWelche Folie fehlt? Erkläre damit alle Beobachtungen anhand der Aufgaben der Blutbestandteile. Wie wirkt sich das auf den Halt des Pfropfs aus?\n\nNun geht es um eine Spende roter Blutkörperchen mit verdecktem Etikett. Das Spiel prüft bei Erwachsenen nur AB0 und das Rhesusmerkmal D. Dieselbe Spende passt zu einer Person mit B negativ, aber nicht zu einer Person mit A positiv. Welche Blutgruppe steht auf dem Etikett? Begründe mit den AB0-Antikörpern in beiden Spielzügen und der Regel für D. Warum schließt das Spiel D bei der ersten Person aus, selbst wenn sie noch kein Anti-D hat? Was könnte bei erneutem Kontakt mit D passieren?\n\n**B · Die Tauschkarte**\n\nAuf einer Karte steht „Von AB positiv an 0 positiv“. Eine Spielerin sagt, im Plasma der Spende gebe es weder Anti-A noch Anti-B. Deshalb passe die Karte im AB0-System für Plasma genauso gut wie für rote Blutkörperchen. Prüfe ihren Gedanken für beide Bestandteile. Erkläre für beide Fälle, auf welcher Seite du nach Antikörpern suchst und ob sie an die roten Blutkörperchen der anderen Seite binden können. Was kann den roten Blutkörperchen bei einer solchen Bindung passieren?\n\n---\n\nSchick mir deine Antworten gern schriftlich oder gesprochen. Wenn du fertig bist, gib alles zusammen ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Spielprobe**\n\nSteckbriefe:\n- K: Blutplättchen. Sie sind keine ganzen Zellen, sondern kleine Bruchstücke. Sie bleiben an verletzten Gefäßwänden hängen und bilden einen Pfropf.\n- L: Plasma. Es ist der flüssige Teil des Blutes. Darin sind Traubenzucker und Antikörper gelöst, und daraus entsteht das Fibrin.\n- M: Rote Blutkörperchen. Sie sind ganze Zellen mit Hämoglobin und transportieren Sauerstoff. Sie liegen nicht in der hellen Schicht, sondern unten im Röhrchen.\n- N: Weiße Blutkörperchen. Sie sind ganze Zellen und wehren Bakterien ab. Sie liegen in der dünnen hellen Schicht.\n\nHilfe durch den Hinweis: K und N liegen beide in der hellen Schicht. M und N sind ganze Zellen, also muss N eine Zelle sein und K keine. K ist deshalb das Blutplättchen, N das weiße Blutkörperchen. (M ist dann das rote Blutkörperchen.)\n\nWelche Folie fehlt? L, das Plasma.\n- Sauerstoff reist weiter am Hämoglobin der roten Blutkörperchen (M), das geht ohne Plasma.\n- Weiße Blutkörperchen (N) können noch Bakterien aufnehmen.\n- Die Plättchen (K) bilden den ersten Pfropf. Das Fibrin entsteht aber aus einem gelösten Eiweiß im Plasma, deshalb gibt es kein Netz.\n- Traubenzucker und gelöste Antikörper werden im Plasma transportiert, deshalb fällt das aus.\n- Wirkung auf den Pfropf: Ohne Fibrinnetz wird der Pfropf nicht festgehalten. Er ist locker und hält schlecht, die Wunde wird nicht sicher verschlossen.\n\nEtikett der Spende:\n- Person B negativ: Merkmal B, im Plasma Anti-A. Die Spende passt, also trägt sie kein A. Sie darf B oder nichts tragen.\n- Person A positiv: Merkmal A, im Plasma Anti-B. Die Spende passt nicht, obwohl A und D passen würden. Also muss die Spende B tragen, sonst gäbe es keine Bindung von Anti-B.\n- Damit trägt die Spende B, aber kein A. Das ist Gruppe B.\n- Rhesus: Die erste Person ist rhesusnegativ und bekommt in diesem Spiel nur Zellen ohne D. Die Spende hat also kein D. Etikett: **B negativ**.\n- Warum D ausgeschlossen wird, selbst ohne Anti-D: Nach Kontakt mit D kann sich Anti-D bilden. Bei erneutem Kontakt mit Zellen mit D könnte Anti-D daran binden und die Zellen schädigen, sie könnten verklumpen und zerstört werden.\n\n**B · Die Tauschkarte**\n\nVon AB positiv an 0 positiv.\n\n- Rote Blutkörperchen: Hier suche ich Antikörper im Plasma der empfangenden Person (0 positiv). Sie hat Anti-A und Anti-B. Die gespendeten Zellen tragen A und B, daran können die Antikörper binden. Die Karte passt für rote Blutkörperchen nicht.\n- Plasma: Hier suche ich Antikörper in der Spende (AB positiv). Sie hat weder Anti-A noch Anti-B. Es kann nichts an die roten Blutkörperchen der empfangenden Person (0) binden, die tragen ohnehin weder A noch B. Für Plasma passt die Karte im AB0-System.\n- Der Gedanke der Spielerin stimmt also nur für Plasma, nicht für rote Blutkörperchen, denn man muss bei roten Blutkörperchen auf der Seite der empfangenden Person suchen.\n- Bei einer Bindung können die roten Blutkörperchen verklumpen und zerstört werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast die Prüfung „Das fehlende Etikett“ mit 12 von 12 Punkten bestanden.** Nach meiner Einschätzung ist das Ziel gemeistert, und es ist gespeichert.\n\n**A · Die Spielprobe**\n\n- **Steckbriefe (3/3):** Alle vier Bestandteile sind richtig benannt und beschrieben. Du hast K und N sauber unterschieden: N ist eine ganze Zelle, K ist ein Zellbruchstück. In der Musterlösung steht zusätzlich, dass weiße Blutkörperchen einen Zellkern haben und Blutplättchen keinen. Das war für die volle Punktzahl nicht nötig.\n- **Fehlende Folie (3/3):** Du hast L (Plasma) erkannt und alle vier Beobachtungen damit erklärt. Du hast richtig festgehalten, dass das Fibrin aus einem gelösten Eiweiß im Plasma entsteht und nicht aus den Plättchen. Ohne das Netz hält der Pfropf schlechter.\n- **Etikett (3/3):** B negativ ist richtig. Du hast mit Anti-A in einem Spielzug und Anti-B im anderen argumentiert und die D-Regel richtig angewendet. Auch die Anti-D-Bildung nach Kontakt hast du richtig beschrieben. Bei erneutem Kontakt kann Anti-D Zellen mit D schädigen.\n\n**B · Die Tauschkarte (3/3)**\n\nDu hast klar getrennt: Bei Plasma suchst du die Antikörper in der Spende, bei roten Blutkörperchen im Plasma der empfangenden Person. Deshalb stimmt der Gedanke der Spielerin nur für Plasma. Als Folge bei roten Blutkörperchen hast du Verklumpung und Zerstörung genannt.\n\nFür diese Einheit sind noch 4 Lernkarten fällig. Danach schlägt das System **„Bau von Auge oder Ohr“** vor.\n\nMöchtest du mit den Karten oder dem nächsten Thema weitermachen? Oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+      "expectedStateVersion": 23,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6afc7e58-c6ee-584a-a065-8342d4f8287b",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bau von Auge oder Ohr\n\nWir nehmen das **Auge**. Auf einem Foto aus dem Garten hat Sam kleine schwarze Punkte in den Augen. Auf einem Foto aus dem dunklen Flur sind sie viel größer. Ist der schwarze Teil des Auges gewachsen?\n\nHast du eine Idee dazu? Wenn nicht, hier die Erklärung:\n\n**Der Bau von vorn nach hinten**\n- **Hornhaut:** Sie wölbt sich vorn wie ein klares Fenster nach außen. Sie schützt das Auge und lässt Licht durch.\n- **Iris und Pupille:** Dahinter liegt ein farbiger Ring, die Iris. Das Loch in seiner Mitte ist die Pupille. Sie wirkt schwarz, weil nur wenig Licht aus dem Inneren zurückkommt.\n- **Pupille bei Licht:** Bei hellem Licht verengen Muskeln in der Iris die Pupille, es fällt weniger Licht ins Auge. Im Dunkeln wird sie weiter. Der schwarze Teil ist also nicht gewachsen. Die Öffnung ist größer geworden. Die Pupille ist keine schwarze Scheibe, sondern eine Öffnung, durch die Licht ins Auge fällt.\n- **Linse:** Sie sitzt hinter der Pupille und ist durchsichtig. Zusammen mit der Hornhaut bündelt sie die Lichtstrahlen, das heißt, sie lenkt sie aufeinander zu.\n- **Glaskörper:** Eine klare, gelartige Masse füllt fast den ganzen Augapfel aus. Das Licht geht durch sie hindurch bis zur Netzhaut.\n- **Netzhaut:** Diese dünne Schicht kleidet das Auge hinten innen aus. Dort sitzen Sinneszellen, die auf Licht reagieren.\n- **Sehnerv:** Er verlässt das Auge hinten und leitet Signale der Netzhaut zum Gehirn.\n\n**Deine Aufgabe: „Der schwarze Schlitz“**\nIn einem Tierfilm schaut eine Hauskatze ins Helle. In jedem Auge siehst du einen schmalen schwarzen Schlitz in einem grünen Ring. Auf der glatten, durchsichtigen Fläche davor spiegelt sich ein Fenster. Die genannten Teile liegen im Katzenauge so wie beim Menschen.\n\na) Welche Teile des Auges erkennst du an diesen Merkmalen?\n\nb) Beschreibe den Weg des Lichts vom Schlitz bis zu den Sinneszellen.\n\nc) Ein erfundener Filmtext endet mit dem Satz „Von dort gelangt das Licht durch einen Nerv aus dem Auge.“ Wie würdest du diesen Satz verbessern? Nenne auch die Stelle, an der der Nerv austritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d8d64b6-b2d8-526a-8e24-23e8b6e9eb30",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

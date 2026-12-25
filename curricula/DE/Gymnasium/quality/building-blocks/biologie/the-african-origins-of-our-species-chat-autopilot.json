@@ -1,0 +1,719 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "386ad9d9-ce5f-5882-b591-b4ac1cdd9015",
+ "label": "the-african-origins-of-our-species",
+ "title": "Afrikanische Wurzeln des Menschen",
+ "taskId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+ "contentSha256": "sha256:c8d1bf18772560d8baa02231dc273c0c9cbbed7c4823a6ec88777492afa4b3fc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5295340fc4e67e19fc5dc7e3a36c2e6465a7f1a70703064908f92bc56e5da113"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "mating-and-competition-in-primates",
+   "the-african-origins-of-our-species",
+   "tools-language-and-dispersal",
+   "how-sensory-cells-convert-stimuli",
+   "nerves-and-hormones-under-stress",
+   "how-excitation-and-inhibition-interact",
+   "how-learning-changes-connections",
+   "recording-and-imaging-neural-activity",
+   "when-signals-in-the-brain-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-lk/autopilot/walk-autopilot-transcript-79.json",
+   "finalSha256": "sha256:64c74adcd3c8545fdbcb0ddde889f403491d9424dc9f381691782bf470487cac",
+   "sha256": "sha256:32d67cb1ed7c9bee2e29604bd8f87523ebdf44a425c778acb2da4c63c4c7d613",
+   "bytes": 317929,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 8,
+   "firstGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+   "chosenBy": "backend",
+   "startedInTurn": 7
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+     "completed": true,
+     "turn": 14,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 10,
+   "conversation": 3,
+   "stoppedAtGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 11,
+   "newLearningSession": true,
+   "resumedAtGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2378cdfdec09adfb5db9631418d13d2457391174dbce6bd69420a4f5377ef913",
+    "rubricRevision": "sha256:388aa0fe857c14e58c07ffbdb1e68e0965554c8382d84868a2d615dabf133091",
+    "fingerprint": "sha256:097aa169005c95164d5a95397fa8672759f506ae80192e7e70e82182fce0c129",
+    "passedAt": "2026-12-25T08:28:19.534798Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 15,
+   "taskCoverage": 1,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2378cdfdec09adfb5db9631418d13d2457391174dbce6bd69420a4f5377ef913",
+    "rubricRevision": "sha256:388aa0fe857c14e58c07ffbdb1e68e0965554c8382d84868a2d615dabf133091",
+    "fingerprint": "sha256:097aa169005c95164d5a95397fa8672759f506ae80192e7e70e82182fce0c129",
+    "passedAt": "2026-12-25T08:28:19.534798Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+   "toTitle": "Kulturelle Evolution analysieren",
+   "to": {
+    "block": "tools-language-and-dispersal",
+    "unitId": "8340e467-0c3f-597e-a42d-a3468c21c118"
+   },
+   "turn": 16,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 7,
+   "goalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:25:56.855Z",
+   "endedAt": "2026-12-25T08:26:35.702Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:26:36.534Z",
+   "endedAt": "2026-12-25T08:28:26.149Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "302c6d6d-bf10-5dbc-adda-65e4b5c63e49": "Evolution des Menschen nachvollziehen",
+  "ea01011c-ee1f-5c1e-aa67-ba18f659eda8": "Die Pässe ins Seebecken",
+  "0c999ebb-b4cb-5da3-90a1-69e3c6614db1": "Kulturelle Evolution analysieren",
+  "3458f275-72d0-54e4-abde-0a5ad4bb28e1": "Stimmen am Waldrand"
+ },
+ "cost": {
+  "coachUsd": 0.6349,
+  "learnerUsd": 0.2488,
+  "totalUsd": 0.8837
+ },
+ "startedAt": "2026-12-25T08:25:56.855Z",
+ "finishedAt": "2026-12-25T08:28:26.149Z",
+ "transcript": [
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1: Lautsprecherversuch**\n\nAnteile der Annäherungen:\n- Puls langsam, Kontrollruf: 7/40 = 17,5 %\n- Puls langsam, Ruf des Verbündeten: 11/40 = 27,5 %\n- Puls schnell, Kontrollruf: 9/40 = 22,5 %\n- Puls schnell, Ruf des Verbündeten: 31/40 = 77,5 %\n\nDie Reaktion lässt sich nicht allein mit dem Puls erklären. Bei gleichem Kontrollruf liegt der Unterschied zwischen schnellem und langsamem Puls nur bei 5 Prozentpunkten (22,5 % gegenüber 17,5 %). Der Ruf des Verbündeten (exogener Faktor) erhöht die Annäherung bei langsamem Puls um 10 Prozentpunkte, bei schnellem Puls aber um 55 Prozentpunkte (77,5 − 22,5). Der äußere Reiz wirkt also vor allem, wenn der innere Zustand (endogener Faktor) schon erregt ist. Die beiden Faktoren addieren sich nicht einfach, sie verstärken sich gegenseitig. Das heißt: Erregung allein führt kaum zur Annäherung, das Signal allein wenig, beide zusammen sehr viel.\n\nDer innere Zustand bleibt trotz der frühen Messung unsicher, aus mehreren Gründen:\n- Der Puls wurde nur vorher im Ruhezustand erfasst. Er zeigt nicht, was während des Rufs im Tier passiert.\n- Der Puls wurde nicht gezielt verändert, sondern nur beobachtet. Ein schneller Ruhepuls kann auch mit Alter, Rang, Hunger oder Persönlichkeit zusammenhängen, die selbst das Verhalten beeinflussen.\n- Dieselben Männchen wurden mehrfach getestet. Die Versuche sind dadurch nicht unabhängig, und wenige Tiere können das Bild stark prägen.\n- Puls ist nur ein Hinweis auf Erregung, kein direktes Maß.\n\n**A2: Vaterschaften**\n\n- Norden: 27/36 = 75 %\n- Süden: 13/36 ≈ 36 %\n- Unterschied: 27 − 13 = 14 Junge mehr im Norden (etwa 39 Prozentpunkte).\n\nDas größte Männchen kann jeweils nur bei einem Weibchen Rivalen fernhalten, und die Weibchen sind weit voneinander entfernt. Sind viele Weibchen gleichzeitig fruchtbar, kann es nur eines davon bewachen und verliert die anderen an Rivalen. Folge: Es zeugt weniger Junge. Das passt zum Süden mit nur 36 %. Im Norden sind die Weibchen nacheinander fruchtbar, das große Männchen kann sie der Reihe nach bewachen und zeugt viel (75 %). Die fruchtbaren Zeiten überschneiden sich also vermutlich im Süden stärker.\n\n**A3: Übertragung auf das Turnier**\n\nÜbertragung: Ein äußeres Signal (Unterstützung durch Verbündete) wirkt besonders, wenn der innere Zustand erregt ist.\n\nPrüfbare Vorhersage: Spielende, die vor dem Schiedsspruch einen hohen Puls haben, widersprechen häufiger, wenn ein Teammitglied kurz vorher laut sagt „das war falsch“, als bei einer neutralen Bemerkung. Bei niedrigem Puls ist der Unterschied deutlich kleiner. Prüfen würde man das mit Anteilen des Widerspruchs je Gruppe (Puls hoch/niedrig, Signal/neutral), gleich großen Gruppen und zufälliger Zuteilung der Bemerkung.\n\nEine einschränkende Regel wäre: „Nur die Kapitänin oder der Kapitän darf widersprechen“ oder „Widerspruch wird mit Strafpunkten bestraft“. Dann könnte das Signal des Teams kaum noch wirken, egal wie erregt jemand ist.\n\n**Teil B**\n\nGesamtzahlen:\n- Größere: (18 + 3)/(24 + 12) = 21/36 ≈ 58 %\n- Kleinere: (9 + 6)/(12 + 24) = 15/36 ≈ 42 %\n\nDer Reporter hat insoweit recht, dass die Größeren insgesamt öfter gewählt werden.\n\nVergleich bei gleicher Übung:\n- Mit Übung: Größere 18/24 = 75 %, Kleinere 9/12 = 75 %\n- Ohne Übung: Größere 3/12 = 25 %, Kleinere 6/24 = 25 %\n\nBei gleicher Übung gibt es keinen Unterschied durch die Größe. Dagegen macht die Übung 50 Prozentpunkte aus (75 % gegenüber 25 %). Der Gesamtunterschied entsteht, weil die Größeren meist geübt haben (24 von 36) und die Kleineren meist nicht (24 von 36). Die Aussage des Reporters ist damit nicht gestützt. Die Daten sprechen eher dafür, dass die Übung zählt und die Größe hier keine Rolle spielt.\n\nDer Affenvergleich kann hier nur eine Hypothese liefern, nämlich dass Körpergröße ein innerer Faktor für Durchsetzung sein könnte. Bei den Affen entscheiden direkte Begegnungen, beim Turnier wählt das Team. Außerdem haben die Jugendlichen schon viel gelernt. Er kann deshalb nichts beweisen, was angeboren ist. Wie die Daten zeigen, muss man die Hypothese gegen Gegenbefunde prüfen.\n\nDie Wirkung der Übung bleibt unsicher, weil die Übung nicht zufällig zugeteilt wurde. Wer übt, ist vielleicht ohnehin motivierter oder selbstbewusster, und dieser Faktor könnte die Wahl beeinflussen. Außerdem sind die Gruppen klein und ungleich groß.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Die Prüfung „Stimmen am Waldrand“ ist bestanden, und der Erfolg ist gespeichert.**\n\n**A1 (3/3):**\n- Du hast den unterschiedlich starken Anstieg richtig gelesen: +10 Prozentpunkte bei langsamem Puls und +55 bei schnellem.\n- Du hast ihn als Zusammenspiel von Signal und Erregung gedeutet.\n- Du hast begründet, warum die frühe Pulsmessung keine Ursache belegt: Der Puls wurde nur beobachtet, nicht verändert, und Störfaktoren wie Rang oder Hunger bleiben möglich. Auch die mehrfach getesteten Männchen hast du genannt.\n\n**A2 (3/3):**\n- Du schließt richtig auf den Süden, weil ein Männchen nur eine Stelle zugleich bewachen kann.\n- Du beziffst den Unterschied mit 14 Jungen (etwa 39 Prozentpunkte).\n\n**A3 (3/3):**\n- Deine Vorhersage ist prüfbar: Bei hohem Puls ist der Unterschied zwischen Zuruf und neutraler Bemerkung größer als bei niedrigem Puls.\n- Dazu nennst du ein sauberes Design mit gleich großen Gruppen und zufälliger Zuteilung.\n- Auch die einschränkende Regel (nur der Kapitän darf widersprechen) passt.\n\n**B (3/3):**\n- Du hast gezeigt, dass bei gleicher Übung kein Größenunterschied bleibt (75 % und 25 %).\n- Der Gesamtvorsprung der Größeren kommt daher, dass mehr von ihnen geübt haben.\n- Du hast die Grenze des Affenvergleichs benannt, nämlich Wahl durch andere gegenüber Rivalenvertreibung.\n- Als Grund für die unsichere Wirkung der Übung nennst du, dass sie nicht zufällig zugeteilt wurde.\n\nDie Musterlösung bringt einen zusätzlichen Gedanken zu B. Vielleicht übten vor allem Leute, die schon vorher gut verhandeln konnten. Das ist derselbe Einwand wie deine Motivation oder dein Selbstbewusstsein, nur anders formuliert.\n\nAls Nächstes schlägt das System „Evolution des Menschen nachvollziehen“ vor. Dabei geht es um Fossilien, DNA und Stammbäume bis zur Ausbreitung über die Erde. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 25.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Evolution des Menschen nachvollziehen\n\nKurz gesagt geht es um drei Dinge:\n\n- **Fossilien:** Der Schädel aus Jebel Irhoud in Marokko ist etwa 315 000 Jahre alt. Er zeigt früh Merkmale unserer Art, aber noch nicht alle heutigen zusammen.\n- **Herkunft und Ausbreitung:** Die DNA-Vielfalt ist in Afrika am größten. Zusammen mit den Fossilien spricht das für einen afrikanischen Ursprung. Von dort breiteten sich Menschen über die Erde aus. Ein datiertes Fossil belegt nur, dass die Art zu diesem Zeitpunkt am Fundort war. Sie kann früher angekommen sein.\n- **Stammbaum:** Unsere Linie trennte sich zuerst ab. Danach teilten sich die Linien der Neandertaler und der Denisova-Menschen. Die Äste bestanden zeitweise nebeneinander und tauschten teils sogar Gene aus. Man darf sie deshalb nicht wie Treppenstufen nach Alter ordnen.\n\n**Aufgabe: Ein Fund unter der Asche**\n\nIn diesem erfundenen Fall stammen die ältesten bekannten Knochen moderner Menschen an einer Küste aus der Westbucht und sind 26 000 Jahre alt. In der Ostbucht kennt man bisher nur einen 21 000 Jahre alten Kiefer. Nun liegt unter einer ungestörten, 35 000 Jahre alten Ascheschicht im Osten ein weiterer Schädel unserer Art. Alle Funde stammen von Menschen, die dort lebten. Der Schädel lag schon vor dem Aschefall dort.\n\n1. Wie ändert der Schädel die zeitliche Reihenfolge der ältesten Nachweise an der Küste? Was folgt daraus für die Vermutung, erst nach der Zeit des Westfundes seien moderne Menschen in den Osten gelangt?\n2. Beide Ostfunde zeigen im selben DNA-Stück die gleiche Veränderung. Beim Westfund fehlt sie. Die Veränderung entstand im Modell nur einmal und blieb erhalten. Das DNA-Stück wurde als Ganzes vererbt. Beschreibe einen möglichen Stammbaum dieser drei Kopien. Was kannst du damit über eine Wanderung von Ost nach West sagen?\n\nDu kannst gern mit deiner ersten Idee anfangen. Wenn du unsicher bist, erkläre ich dir einzelne Schritte noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0c999ebb-b4cb-5da3-90a1-69e3c6614db1"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee, mit kurzem Weg:\n\n**1.** Der Schädel lag schon vor dem Aschefall dort, also ist er mindestens 35 000 Jahre alt. Das ist älter als der Westfund mit 26 000 Jahren, der Unterschied beträgt mindestens 9 000 Jahre. Die Reihenfolge ist jetzt: Ostschädel (≥ 35 000), dann Westfund (26 000), dann Ostkiefer (21 000). Der älteste Nachweis an der Küste liegt damit im Osten. Die Vermutung, moderne Menschen seien erst nach der Zeit des Westfundes in den Osten gekommen, ist damit widerlegt. Sie waren dort schon früher.\n\n**2.** Mein möglicher Stammbaum: Alle drei Kopien haben einen gemeinsamen Vorfahren. Von ihm zweigt zuerst die Westlinie ab, sie hat die Veränderung nicht. In der anderen Linie entsteht die Veränderung einmal. Aus ihr gehen die beiden Ostkopien hervor, also Schädel und Kiefer. Ost-Schädel und Ost-Kiefer sind damit näher miteinander verwandt als mit dem Westfund.\n\nZur Wanderung: Die Westkopie hat die Veränderung nicht, obwohl sie erhalten blieb. Deshalb stammt der Westfund nicht aus der Ostlinie mit der Veränderung. Eine Wanderung dieser Ostlinie nach Westen kann ich für diesen Fund also ausschließen. Eine frühere Wanderung von Ost nach West, bevor die Veränderung entstand, schließen drei Kopien aber nicht aus. Auch die Richtung kann ich daraus nicht sicher bestimmen. Ich bin nicht sicher, ob ich das richtig auseinanderhalte. Stimmt das so?",
+   "coach": [
+    "Deine Antworten stimmen, und du hast die Punkte sauber auseinandergehalten.\n\n**Was du gezeigt hast (diese Aufgabe ist damit erledigt):**\n- **Teil 1:** Die Reihenfolge ist richtig: Ostschädel (mindestens 35 000 Jahre), dann Westfund (26 000), dann Ostkiefer (21 000). Die Ascheschicht gibt eine Obergrenze für die Ankunft im Osten. Die Vermutung einer späten Ankunft nach dem Westfund ist damit widerlegt. Wichtig ist auch, dass die Ankunft sogar noch früher gewesen sein kann.\n- **Teil 2:** Dein Stammbaum ist stimmig. Die Westkopie zweigt ab, ohne die Veränderung. Die Veränderung entsteht einmal auf dem gemeinsamen Ast der beiden Ostkopien. Die Westkopie stammt daher nicht aus der Ostlinie mit der Veränderung.\n- **Grenzen der Aussage:** Du hast richtig erkannt, dass aus drei Kopien keine sichere Richtung folgt. Eine ältere Wanderung, bevor die Veränderung entstand, bleibt möglich. Deine Frage, ob du das richtig auseinanderhältst, kann ich also mit Ja beantworten.\n\n**Was für dieses Lernziel noch offen ist:** Bisher ging es um Fundzeitpunkte und die Lesart eines Stammbaums für eine Wanderung. Das Lernziel umfasst aber auch den Ursprung unserer Art in Afrika und unsere Verwandtschaft zu Neandertalern und Denisova-Menschen. Dazu eine neue Aufgabe (auch erfunden):\n\nZwei frühe Menschengruppen, die *Nordleute* und die *Südleute*, teilen viele DNA-Veränderungen, die in unserer Linie fehlen. Nur unsere Linie hat eine zusätzliche Reihe eigener Veränderungen. Außerdem ist die DNA-Vielfalt heutiger Menschen in Afrika am größten, außerhalb Afrikas geringer. Die ältesten bekannten Fossilien unserer Art stammen aus Afrika.\n\n1. Zeichne oder beschreibe den vermuteten Stammbaum aus unserer Linie, den Nordleuten und den Südleuten. Begründe, warum du die Äste so anordnest, und erkläre, warum man die drei nicht wie Treppenstufen nach Alter ordnen sollte.\n2. Erkläre, wie DNA-Vielfalt und Fossilien zusammen für einen afrikanischen Ursprung unserer Art sprechen. Nutze dabei den Gründereffekt. Was lässt sich über den genauen Geburtsort daraus nicht sagen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Evolution des Menschen nachvollziehen\n\nWir steigen mit einem Rätsel ein. In Jebel Irhoud in Marokko wurden Schädel gefunden, die etwa 315 000 Jahre alt sind. Das Gesicht wirkt modern, der Teil des Schädels, der das Gehirn umschließt, ist aber noch länglich. Was sagt dir das über den Fund? Und wie passt dazu, dass die genetische Vielfalt heute in Afrika am größten ist?\n\nSchreib einfach, was dir dazu einfällt, auch wenn es nur eine erste Idee ist. Wenn dir das Thema neu ist oder du unsicher bist, erkläre ich es dir gern Schritt für Schritt an einem Beispiel.\n\nWenn du lieber direkt mit einer Aufgabe starten willst, hier ist unser Übungsfall „Ein Fund unter der Asche“:\n\nIn diesem erfundenen Fall stammen die ältesten bekannten Knochen moderner Menschen an einer Küste aus der Westbucht und sind 26 000 Jahre alt. In der Ostbucht kennt man bisher nur einen 21 000 Jahre alten Kiefer. Nun liegt unter einer ungestörten, 35 000 Jahre alten Ascheschicht im Osten ein weiterer Schädel unserer Art. Alle Funde stammen von Menschen, die dort lebten. Der Schädel lag schon vor dem Aschefall dort.\n\n1. Wie ändert der Schädel die zeitliche Reihenfolge der ältesten Nachweise an der Küste? Was folgt daraus für die Vermutung, erst nach der Zeit des Westfundes seien moderne Menschen in den Osten gelangt?\n2. Beide Ostfunde zeigen im selben DNA-Stück die gleiche Veränderung. Beim Westfund fehlt sie. Die Veränderung entstand im Modell nur einmal und blieb erhalten. Das DNA-Stück wurde als Ganzes vererbt. Beschreibe einen möglichen Stammbaum dieser drei Kopien. Was kannst du damit über eine Wanderung von Ost nach West sagen?\n\nWomit möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0c999ebb-b4cb-5da3-90a1-69e3c6614db1"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der Fund zeigt, dass sich der moderne Mensch nicht plötzlich, sondern schrittweise entwickelt hat: Das Gesicht war schon modern, die Schädelform noch nicht. Weil die genetische Vielfalt in Afrika am größten ist, könnte unsere Art dort am längsten gelebt haben. Das passt zu einem Ursprung in Afrika, aber so ganz sicher bin ich mir bei der Verbindung mit der Vielfalt nicht.",
+   "coach": [
+    "Das ist ein guter Start. Dein erster Gedanke stimmt: Die Merkmale des modernen Menschen traten nicht alle auf einmal auf. Das Gesicht war schon modern, die Schädelform noch nicht.\n\n**Zur Verbindung mit der Vielfalt:** Dein Gedanke geht in die richtige Richtung. Es fehlt noch ein Zwischenschritt, nämlich der Gründereffekt.\n\n- Wenn eine Art lange in einer Region lebt, sammelt sich dort viel genetische Vielfalt an.\n- Wenn kleine Gruppen wegziehen, nehmen sie nur einen Teil dieser Vielfalt mit.\n- Die Menschen außerhalb Afrikas stammen deshalb von Gruppen ab, die nur einen Ausschnitt der afrikanischen Vielfalt trugen.\n- Heute ist die Vielfalt in Afrika insgesamt am größten.\n\nFossilien und DNA sprechen also beide für einen Ursprung in Afrika. Beide Spuren sind unabhängig voneinander. Einen genauen Geburtsort verrät uns aber auch das nicht. Der älteste bekannte Fund ist nur der älteste erhaltene. Anderswo können ältere Knochen zerfallen sein.\n\nJetzt bist du dran. Probier das an unserem Übungsfall „Ein Fund unter der Asche“ aus:\n\nIn diesem erfundenen Fall stammen die ältesten bekannten Knochen moderner Menschen an einer Küste aus der Westbucht und sind 26 000 Jahre alt. In der Ostbucht kennt man bisher nur einen 21 000 Jahre alten Kiefer. Nun liegt unter einer ungestörten, 35 000 Jahre alten Ascheschicht im Osten ein weiterer Schädel unserer Art. Alle Funde stammen von Menschen, die dort lebten. Der Schädel lag schon vor dem Aschefall dort.\n\n1. Wie ändert der Schädel die zeitliche Reihenfolge der ältesten Nachweise an der Küste? Was folgt daraus für die Vermutung, erst nach der Zeit des Westfundes seien moderne Menschen in den Osten gelangt?\n2. Beide Ostfunde zeigen im selben DNA-Stück die gleiche Veränderung. Beim Westfund fehlt sie. Die Veränderung entstand im Modell nur einmal und blieb erhalten. Das DNA-Stück wurde als Ganzes vererbt. Beschreibe einen möglichen Stammbaum dieser drei Kopien. Was kannst du damit über eine Wanderung von Ost nach West sagen?\n\nDu kannst mit Teil 1 anfangen und Teil 2 danach bearbeiten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:**\nDer Schädel im Osten ist 35 000 Jahre alt, also 9 000 Jahre älter als der Westfund (26 000) und 14 000 Jahre älter als der Kiefer im Osten (21 000). Damit ist der Ostschädel jetzt der älteste bekannte Nachweis an der Küste. Die Reihenfolge ist nun: Ostschädel (35 000), Westfund (26 000), Ostkiefer (21 000).\n\nDie Vermutung, moderne Menschen seien erst nach der Zeit des Westfundes in den Osten gekommen, stimmt damit nicht mehr. Der Schädel lag schon vor dem Aschefall dort, die Asche ist 35 000 Jahre alt, also ist er mindestens so alt. Er war also mindestens 9 000 Jahre vor dem Westfund im Osten. Die Vermutung ist widerlegt.\n\nEinschränkung: Der Schädel sagt nur, dass sie im Osten waren, nicht, dass sie dort zuerst waren. Im Westen können ältere Knochen einfach nicht erhalten oder noch nicht gefunden sein.\n\n**Teil 2:**\nIch nenne die drei Kopien O1 (Ostschädel), O2 (Ostkiefer) und W (Westfund). Die Veränderung (V) entstand nur einmal.\n\nMöglicher Stammbaum: Es gibt eine gemeinsame Vorfahrenlinie ohne V. Daraus zweigt irgendwann eine Linie ab, in der V neu entsteht. Von dieser Linie stammen O1 und O2 ab, beide tragen V. W gehört zur Linie ohne V und zweigt davor ab. So passt es dazu, dass V nur einmal entstand und erhalten blieb: O1 und O2 sind näher miteinander verwandt, W ist die Außengruppe.\n\nWas folgt für eine Wanderung von Ost nach West? Wenn W aus dem Osten gekommen wäre, müsste die Linie von W von denen mit V abstammen oder V tragen, denn V blieb erhalten. W hat V aber nicht. Also kann W nicht von der Ost-Linie mit V abstammen. Eine Wanderung von Ost nach West durch genau diese Ost-Linie ist damit unwahrscheinlich. Ganz ausschließen kann ich eine Wanderung nicht: W könnte von einer älteren Ost-Gruppe stammen, die V noch nicht hatte, V entstand erst später im Osten. Die DNA zeigt nur die Verwandtschaft, nicht die Richtung der Wanderung. Mit den drei Kopien kann ich die Wanderung also weder belegen noch ganz widerlegen.\n\nBeim Prüfen: 35 000 − 26 000 = 9 000 und 35 000 − 21 000 = 14 000, das passt.",
+   "coach": [
+    "Das war saubere Arbeit. Du hast beide Teile selbstständig gelöst.\n\n**Teil 1:** Du hast die neue Reihenfolge richtig bestimmt: Ostschädel (35 000), Westfund (26 000), Ostkiefer (21 000). Die späte Ankunft im Osten ist damit ausgeschlossen. Die Ascheschicht gibt dir eine zeitliche Grenze: Der Schädel lag schon vorher dort. Besonders gut finde ich deine Einschränkung. Der Fund belegt, dass moderne Menschen im Osten waren. Dass sie dort zuerst waren, belegt er nicht.\n\n**Teil 2:** Dein Stammbaum ist stimmig. Die beiden Ostkopien teilen die Veränderung und haben einen gemeinsamen Ast, W zweigt davor ab. Du hast auch die Grenze der Aussage benannt: Die Verwandtschaft sagt nichts sicher über die Richtung einer Wanderung.\n\nDein Verständnis von Fundalter und Stammbaum steht damit. Es fehlt noch ein Teil des Lernziels, nämlich unser Verhältnis zu Neandertalern und Denisova-Menschen. Dazu hier die letzte Aufgabe:\n\nIn einem vereinfachten Modell vergleichst du DNA-Abschnitte von drei Gruppen: heutige Menschen (H), Neandertaler (N) und Denisova-Menschen (D). Mehrere DNA-Veränderungen findest du bei N und D, aber nicht bei H. Außerdem gibt es einige Veränderungen, die nur bei N vorkommen, und andere, die nur bei D vorkommen.\n\n1. Zeichne oder beschreibe einen möglichen Stammbaum für H, N und D. Begründe ihn mit den gemeinsamen abgeleiteten Merkmalen.\n2. Ein Mitschüler sagt: „Die Reihenfolge H, N, D im Stammbaum zeigt, dass sich der Mensch Stufe für Stufe über Neandertaler und Denisova-Menschen entwickelt hat.“ Was würdest du antworten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Teil 1:**\nIch nehme drei Gruppen: H, N und D. Die Veränderungen, die N und D gemeinsam haben, aber H nicht, sind gemeinsame abgeleitete Merkmale. Sie sprechen dafür, dass N und D einen gemeinsamen Vorfahren haben, der H nicht teilt.\n\nMöglicher Stammbaum:\n- Eine gemeinsame Ausgangslinie von H, N und D.\n- Zuerst zweigt die Linie zu H ab. Sie trägt die gemeinsamen Veränderungen von N und D nicht.\n- Die andere Linie trägt diese Veränderungen und teilt sich später in N und D.\n- Die Veränderungen, die nur bei N vorkommen, entstanden nach der Trennung in der N-Linie. Die, die nur bei D vorkommen, entstanden in der D-Linie.\n\nSchreibweise: (H, (N, D)).\n\nBegründung: Die gemeinsamen Veränderungen von N und D sind am einfachsten durch einen gemeinsamen Vorfahren zu erklären, bei dem sie einmal entstanden. Die nur bei N oder nur bei D vorkommenden Veränderungen zeigen, dass beide Linien sich danach getrennt weiterentwickelt haben. Das heißt, N und D sind enger miteinander verwandt als jede der beiden mit H.\n\n**Teil 2:**\nIch würde dem Mitschüler widersprechen. Ein Stammbaum zeigt Verzweigungen und gemeinsame Vorfahren, keine Stufenleiter. Die Reihenfolge, in der H, N und D unten aufgeschrieben sind, ist beliebig, man kann die Äste vertauschen, ohne dass sich die Verwandtschaft ändert.\n\nNeandertaler und Denisova-Menschen sind keine Vorstufen von uns. Sie sind eigene Linien, die mit uns einen gemeinsamen Vorfahren haben. Nach dem Modell leben N und D nicht \"vor\" uns in einer Linie, sondern sind Schwestergruppen zueinander und eine Seitenlinie zu unserer. Alle drei Linien haben sich seit der Trennung über ungefähr gleich lange Zeit entwickelt.\n\nEinschränkung: Das einfache Modell sagt nichts darüber, ob sich die Gruppen später vermischt haben. Dafür bräuchte man weitere Daten, zum Beispiel DNA-Stücke von N oder D in heutigen Menschen.\n\nPrüfen: Ich habe geprüft, ob der Stammbaum die drei Beobachtungen erklärt: gemeinsame Veränderungen bei N und D (gemeinsamer Ast), nur bei N (eigener Ast N), nur bei D (eigener Ast D). Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Evolution des Menschen nachvollziehen“ ist gemeistert und gespeichert.\n\n**Rückmeldung zu deiner letzten Aufgabe:**\n- **Stammbaum:** (H, (N, D)) ist richtig. Du hast ihn mit den gemeinsamen abgeleiteten Merkmalen von N und D begründet. Die Veränderungen, die nur bei N oder nur bei D vorkommen, hast du den jeweiligen Einzelästen zugeordnet.\n- **Antwort an den Mitschüler:** Auch hier hast du das Entscheidende erkannt. Ein Stammbaum ist keine Stufenleiter. Neandertaler und Denisova-Menschen sind Seitenlinien, keine Vorstufen von uns. Dass das einfache Modell eine spätere Vermischung nicht zeigt, hast du ebenfalls richtig benannt.\n\nDu hast außerdem den Fossilfund mit Altersgrenzen, die DNA-Verwandtschaft und die Grenzen dessen, was man daraus ableiten darf, selbstständig zusammengebracht.\n\nAls Nächstes steht „Die Pässe ins Seebecken“ an. Das ist eine Prüfung, die wie ein schriftlicher Test abläuft: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "302c6d6d-bf10-5dbc-adda-65e4b5c63e49",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir die Prüfung „Die Pässe ins Seebecken“. Sie hat maximal 12 Punkte. Du arbeitest allein und gibst alles auf einmal ab. Vorher prüfe oder bespreche ich keinen Teil, und Hinweise gibt es auch nicht.\n\n---\n\nEin Museum plant eine Ausstellung über die Ausbreitung des modernen Menschen nach Asien. Du prüfst die Texte dazu. Die Funde und die Landschaft sind erfunden. Alle Reste stammen von Menschen, die am jeweiligen Ort lebten. Außer beim Zahn ist die Zuordnung zum modernen Menschen sicher.\n\n| Fundort | Fund | Alter in Jahren vor heute | Veränderungen im selben Stück Erbgut |\n| --- | --- | --- | --- |\n| Seeufer im Becken | Schädel S | 32 000 | rot, blau, gelb |\n| Westasien | Kiefer W | 54 000 | grün |\n| Höhle im Becken | Zahn | 43 000 | Erbgut fehlt |\n| Tal vor dem Becken | Knochen T | 44 000 | rot, weiß |\n| Höhle im Becken | Kiefer H | 39 000 | rot, blau, violett |\n\nDie Farben stehen für Veränderungen gegenüber dem ursprünglichen Erbgut. Jede entstand im Modell nur einmal und blieb in allen folgenden Kopien erhalten. Jede Kopie wurde als Ganzes vererbt.\n\n**A · Die ersten Spuren.** Für Teil A gelten die Funde der Tabelle.\n\nBeschreibe für die Ausstellung die Fossilgeschichte im Becken in zeitlicher Reihenfolge. Wie weit reicht der sichere Nachweis unserer Art dort zurück? Gib auch an, welche Zeitspanne die sicher zugeordneten Funde im Becken umspannen.\n\nBeschreibe in Worten einen möglichen Stammbaum der DNA-Stücke von S, W, T und H. Begründe die Reihenfolge der Verzweigungen mit den Farben. Wo gehört die gelbe Veränderung hin?\n\nIm Modell kamen die ersten modernen Menschen vor 49 000 Jahren aus Afrika über Westasien ins Tal. Ins Becken gelangte man nur von diesem Tal aus über einen von zwei Pässen. Der Nordpass öffnete sich vor 46 000 Jahren und schloss sich vor 42 000 Jahren wieder. Der Südpass wurde erst vor 37 000 Jahren begehbar. Rekonstruiere vom ältesten sicheren Nachweis unserer Art im Becken aus den Weg der ersten modernen Menschen dorthin. Begründe das mögliche Zeitfenster für den Übergang. Wie viel Zeit verging zwischen dem letzten möglichen Übergang auf diesem Weg und dem ältesten sicheren Nachweis?\n\n**B · Am See geblieben?** Später kommen zwei weitere Funde hinzu. Die beiden Menschen lebten am See, einer kurz vor der Schließung des Nordpasses, der andere lange nach Öffnung des Südpasses. Beide trugen dieselbe Veränderung in einem anderen Stück DNA. Auch sie entstand nur einmal.\n\n„Diese Kopien gehen auf eine gemeinsame Kopie zurück“, heißt es im Entwurf. „Also lebten ununterbrochen Menschen mit dieser Veränderung am See.“\n\nPrüfe, ob die einmalige Entstehung der Veränderung beide Schlüsse trägt. Gib für einen Schluss, der nicht zwingend folgt, ein Gegenbeispiel, das zu den Öffnungszeiten der Pässe passt. Wo könnte die Veränderung dabei entstanden sein?\n\n---\n\nSchick deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Fossilgeschichte im Becken (zeitliche Reihenfolge):**\n1. Zahn, Höhle, 43 000 Jahre. Die Zuordnung zum modernen Menschen ist nicht sicher, und es gibt kein Erbgut.\n2. Kiefer H, Höhle, 39 000 Jahre. Sicher modern.\n3. Schädel S, Seeufer, 32 000 Jahre. Sicher modern.\n\nKnochen T (44 000 Jahre) stammt aus dem Tal und W aus Westasien. Beide gehören nicht zur Fossilgeschichte im Becken.\n\nDer sichere Nachweis unserer Art im Becken reicht bis 39 000 Jahre zurück (Kiefer H). Der Zahn kann das Bild vielleicht noch auf 43 000 Jahre vorverlegen, aber das ist unsicher.\n\nDie sicher zugeordneten Funde im Becken (H und S) umspannen 39 000 − 32 000 = 7 000 Jahre.\n\n**Stammbaum der DNA-Stücke von S, W, T und H:**\n- W trägt nur grün und kein rot. Rot haben T, H und S gemeinsam. W zweigt deshalb zuerst ab, und grün entstand in der W-Linie.\n- Die Linie mit rot teilt sich danach. T trägt rot und weiß, aber kein blau. T zweigt also vor H und S ab, und weiß ist sein eigener Ast.\n- Blau haben nur H und S. Sie sind deshalb Schwestern mit einem gemeinsamen Vorfahren, der rot und blau trug.\n- Violett trägt nur H, das ist H's eigener Ast.\n- Gelb trägt nur S. Es entstand erst nach der Trennung von H, im Ast von S. Auf die Reihenfolge der Verzweigungen hat gelb keinen Einfluss.\n\nSchreibweise: (W, (T, (H, S))).\n\n**Weg ins Becken:**\n- Die ersten modernen Menschen gingen von Afrika über Westasien ins Tal (vor 49 000 Jahren). Von dort führte der Weg über einen Pass ins Becken.\n- Der älteste sichere Nachweis ist H mit 39 000 Jahren. Der Südpass wurde erst vor 37 000 Jahren begehbar, also 2 000 Jahre nach H. H kann nicht über den Südpass gekommen sein.\n- Es bleibt der Nordpass. Er war von 46 000 bis 42 000 Jahren offen. Das Zeitfenster für den Übergang ist daher 46 000 bis 42 000 Jahre vor heute, also 4 000 Jahre. Es liegt nach der Ankunft im Tal (49 000).\n- Der Zahn (43 000) liegt in diesem Fenster. Das passt, ist aber nicht sicher.\n- Zwischen dem letzten möglichen Übergang (42 000) und dem ältesten sicheren Nachweis (39 000) liegen 42 000 − 39 000 = 3 000 Jahre.\n\nPrüfung: 39 000 − 32 000 = 7 000 und 42 000 − 39 000 = 3 000 stimmen.\n\n**Teil B**\n\n**Schluss 1: „Die Kopien gehen auf eine gemeinsame Kopie zurück.“** Das folgt. Die Veränderung entstand nur einmal und blieb in allen Nachkommen erhalten. Wer sie trägt, stammt deshalb von der Kopie ab, in der sie zuerst auftrat.\n\n**Schluss 2: „Also lebten ununterbrochen Menschen mit dieser Veränderung am See.“** Das folgt nicht. Die einmalige Entstehung sagt nur, dass es eine gemeinsame Vorfahrenlinie gab. Sie sagt nicht, wo diese Linie die ganze Zeit lebte.\n\n**Gegenbeispiel:** Die Veränderung entstand vor 42 000 Jahren oder früher. Der Mensch am See lebte kurz vor der Schließung des Nordpasses. Danach zog seine Gruppe oder ein Teil von ihr über den Nordpass zurück ins Tal, solange er noch offen war. Zwischen 42 000 und 37 000 Jahren waren beide Pässe zu. In diesen mindestens 5 000 Jahren (42 000 − 37 000) konnte niemand ins Becken oder heraus, und am See muss niemand mit der Veränderung gelebt haben. Nachfahren der Rückkehrer im Tal gingen nach 37 000 Jahren über den Südpass wieder ins Becken. Der spätere Mensch am See, der lange nach der Südpass-Öffnung lebte, kann so von ihnen abstammen. Beide tragen dieselbe Veränderung, obwohl es dazwischen eine Lücke gab.\n\n**Wo könnte die Veränderung entstanden sein?** Entweder im Becken am See, vor der Schließung des Nordpasses. Dann müssen Träger den See wieder verlassen haben. Oder schon im Tal, in einer Linie, deren Mitglieder zweimal ins Becken kamen, zuerst über den Nordpass und später über den Südpass. Beides passt zu den Daten, die DNA allein entscheidet das nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Pässe ins Seebecken“ mit **12 von 12 Punkten** bestanden. Aus meiner Bewertung folgt: Das Ziel ist gemeistert und gespeichert.\n\n**A1 – Fossilgeschichte (3/3):** Du hast die Reihenfolge Zahn, H, S richtig beschrieben und den Zahn als unsicher eingeordnet. Der sichere Nachweis reicht bis 39 000 Jahre zurück, und die sicheren Funde umspannen 7 000 Jahre. T und W hast du zu Recht aus der Fossilgeschichte des Beckens herausgehalten.\n\n**A2 – Stammbaum (3/3):** (W, (T, (H, S))) ist richtig. W zweigt zuerst ab, weil nur T, H und S Rot teilen. H und S sind das engste Paar, weil nur sie Blau teilen. Gelb gehört auf den eigenen Ast zu S.\n\n**A3 – Weg ins Becken (3/3):** Du hast den Südpass für H ausgeschlossen, weil er erst 2 000 Jahre nach H begehbar wurde. Der Weg führt von Afrika über Westasien und das Tal durch den Nordpass. Das Zeitfenster ist 46 000 bis 42 000 Jahre vor heute, und bis zu H vergingen 3 000 Jahre.\n\n**B – Ansatzprüfung (3/3):** Du hast beide Schlüsse getrennt geprüft. Die gemeinsame Abstammung folgt, die ununterbrochene Anwesenheit am See folgt nicht. Dein Gegenbeispiel passt zu den Öffnungszeiten: Rückkehr durch den Nordpass, danach mindestens 5 000 Jahre mit geschlossenen Pässen und Wiederkehr über den Südpass. Dazu hast du mögliche Entstehungsorte der Veränderung genannt.\n\nDie Musterlösung geht in die gleiche Richtung. Als Alternative nennt sie, dass die Veränderung im Tal entstand und die Gruppe am See ausstarb. Das ist gleichwertig zu deinem Gegenbeispiel.\n\nAls Nächstes steht „Kulturelle Evolution analysieren“ an. Dabei geht es um die Bedeutung von Werkzeuggebrauch und Sprache. Passt es dir weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 26.1
+   }
+  }
+ ]
+}

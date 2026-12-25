@@ -1,0 +1,1076 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6ddf8de8-8fe7-539d-8483-2107bcf12918",
+ "label": "responsibilities-when-planning-a-family",
+ "title": "Verantwortung bei einem Kinderwunsch",
+ "taskId": "05540083-266f-5d71-a817-3af147e29004",
+ "contentSha256": "sha256:bb6710b2040e09bc3c35ba957c5d6ce6bcf41955ee19ecb1018ffde426fd1cb0",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 10,
+  "sequence": [
+   "what-happens-to-fallen-leaves",
+   "carbon-in-farmland-soils",
+   "the-menstrual-cycle-and-contraception",
+   "responsibilities-when-planning-a-family",
+   "how-the-body-regulates-blood-glucose",
+   "antibiotics-and-our-resident-microbes",
+   "how-the-immune-system-builds-protection",
+   "hiv-and-preventing-transmission",
+   "from-gene-to-trait",
+   "how-cells-copy-and-protect-their-dna"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 111,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-9/manual/walk-manual-transcript-111.json",
+   "finalSha256": "sha256:b7bb1cbddf99f354f0bc24d41d43769133a23207face54c6bdd2235cdb65bc4e",
+   "sha256": "sha256:390fe550a924893432a8a48a4e0875d598b480a5577f17dd98e616b51c924e07",
+   "bytes": 430867,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 32
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+     "completed": true,
+     "turn": 35,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+     "completed": true,
+     "turn": 39,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dd923eeb-eef0-5796-b372-a5d4f5be21f7",
+     "completed": true,
+     "turn": 41,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 7,
+   "stoppedAtGoalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "05540083-266f-5d71-a817-3af147e29004",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:72f6d91c64676f8828f025c679c4d85040bfb451d4b99094a7b9199b00b6b83b",
+    "rubricRevision": "sha256:f40bac080a7c372b4d66fd5ed90bcd442ba13e36b563e8ddd7495e8a3b1fd963",
+    "fingerprint": "sha256:d27cca0d33143ff35f3366b3282510f6266c12c8203f85a137a13ba9f5b11537",
+    "passedAt": "2026-12-25T09:36:34.004499Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 42,
+   "taskCoverage": 1,
+   "handedInTurn": 43,
+   "evaluatedInTurn": 43,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 43,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 43,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:72f6d91c64676f8828f025c679c4d85040bfb451d4b99094a7b9199b00b6b83b",
+    "rubricRevision": "sha256:f40bac080a7c372b4d66fd5ed90bcd442ba13e36b563e8ddd7495e8a3b1fd963",
+    "fingerprint": "sha256:d27cca0d33143ff35f3366b3282510f6266c12c8203f85a137a13ba9f5b11537",
+    "passedAt": "2026-12-25T09:36:34.004499Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+   "toTitle": "Regelkreismodelle anwenden",
+   "to": {
+    "block": "how-the-body-regulates-blood-glucose",
+    "unitId": "aad88112-bf79-5a00-9c1b-e0622dcc5284"
+   },
+   "turn": 44,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 32,
+   "goalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 40,
+   "goalId": "dd923eeb-eef0-5796-b372-a5d4f5be21f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 42,
+   "goalId": "05540083-266f-5d71-a817-3af147e29004",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:34:19.819Z",
+   "endedAt": "2026-12-25T09:35:00.701Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:35:01.308Z",
+   "endedAt": "2026-12-25T09:36:56.315Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4b7fdc2c-9dbe-5439-8d84-295abc240eec": "Sexualverhalten reflektieren",
+  "17dc9671-3280-566c-b9ec-27437864e0ab": "Verhalten vor und während der Schwangerschaft bewerten",
+  "dd923eeb-eef0-5796-b372-a5d4f5be21f7": "Verantwortliche Elternschaft reflektieren",
+  "05540083-266f-5d71-a817-3af147e29004": "Bevor die Kita schließt",
+  "f7fd8d03-aea2-530a-a384-0f63d270f5f6": "Regelkreismodelle anwenden",
+  "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0": "Mikrobiom und Gesundheit erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8517,
+  "learnerUsd": 0.2048,
+  "totalUsd": 1.0565
+ },
+ "startedAt": "2026-12-25T09:34:19.819Z",
+ "finishedAt": "2026-12-25T09:36:56.315Z",
+ "transcript": [
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sexualverhalten reflektieren\n\nHier geht es darum, Fragen rund um Sexualität unter **sozialen** und **ethischen** Gesichtspunkten zu diskutieren. Die Voraussetzung „Respektvoll über Sexualität kommunizieren“ hast du schon.\n\n**Beispiel:** Nele und Milan wünschen sich ein Kind. Milan möchte aber noch bis nach der Ausbildung weiter verhüten, und Nele ist enttäuscht. Dabei lohnt es sich, drei Ebenen zu trennen:\n- **Was wurde gesagt?** Milan möchte warten. Das ist nicht dasselbe wie „kein Kind“.\n- **Soziale Seite:** Wie andere leben, etwa Neles Freundinnen mit ihren Babys, prägt manchmal, was jemand erwartet.\n- **Ethische Seite:** Was ist fair? Beide dürfen ihre Wünsche äußern. Für Sex müssen beide freiwillig zustimmen. Einverstanden mit Verhütung zu sein heißt nicht, Sex ohne Verhütung zuzustimmen. Und beide dürfen ihre Meinung jederzeit ändern.\n\n**Aufgabe: Was darf die Freundin wissen?**\n\nElif denkt beim Sex ständig daran, dass sie sich ein Baby wünscht. Darüber würde sie gern mit ihrer besten Freundin reden. Ihre Partnerin Bea fürchtet, dass die Freundin dann auch erfährt, was Bea beim Sex mag. Das möchte Bea für sich behalten.\n\n1. Wie könnte ein Gespräch Elif helfen, und was könnte Bea daran belasten?\n2. Diskutiere, wie Elif Unterstützung finden und zugleich Beas Grenze achten kann.\n3. Die Freundin fragt direkt: „Was macht Bea denn, wenn du so abgelenkt bist?“ Formuliere eine Antwort, mit der Elif das Gespräch fortsetzen kann.\n\nSchreib in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "17dc9671-3280-566c-b9ec-27437864e0ab"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sexualverhalten reflektieren\n\nHier geht es darum, ein Thema wie Kinderwunsch und Sexualität aus zwei Blickwinkeln zu betrachten. Der soziale Blickwinkel fragt, was von außen Erwartungen prägt. Der ethische fragt, was fair ist und wie Zustimmung und Grenzen respektiert werden.\n\n**Aufgabe: Was darf die Freundin wissen?**\n\nElif denkt beim Sex ständig daran, dass sie sich ein Baby wünscht. Darüber würde sie gern mit ihrer besten Freundin reden. Ihre Partnerin Bea fürchtet, dass die Freundin dann auch erfährt, was Bea beim Sex mag. Das möchte Bea für sich behalten.\n\n1. Wie könnte ein Gespräch mit der Freundin Elif helfen? Was könnte Bea daran belasten?\n2. Wie kann Elif Unterstützung finden und zugleich Beas Grenze achten? Begründe deinen Vorschlag.\n3. Die Freundin fragt direkt: „Was macht Bea denn, wenn du so abgelenkt bist?“ Formuliere eine Antwort, mit der Elif das Gespräch fortsetzen kann.\n\nWenn du magst, fang mit deiner ersten Idee an. Du kannst auch sagen, wenn du Hilfe beim Einstieg möchtest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "17dc9671-3280-566c-b9ec-27437864e0ab"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ein Gespräch mit der Freundin könnte Elif entlasten, weil sie ihren Babywunsch aussprechen kann und Tipps bekommt. Bea könnte es belasten, wenn private Dinge von ihr weitererzählt werden, deshalb sollte Elif vorher mit Bea klären, worüber sie reden darf und worüber nicht.",
+   "coach": [
+    "Das ist ein guter Anfang.\n\n- **Rückhalt und Sorge:** Du nennst beide Seiten. Elif wird entlastet, weil sie ihren Wunsch aussprechen kann und Tipps bekommt. Bea belastet, dass Privates weitererzählt werden könnte.\n- **Unterstützung mit Respekt:** Dein Vorschlag ist, vorher mit Bea zu klären, worüber Elif reden darf. Damit achtest du Beas Recht auf Privatsphäre. Du könntest noch ergänzen, warum das fair ist. Elif darf ihren Gesprächsbedarf haben, und Bea darf trotzdem Grenzen setzen. Beides gilt gleichzeitig.\n\n**Jetzt fehlt noch der dritte Teil.** Die Freundin fragt direkt: „Was macht Bea denn, wenn du so abgelenkt bist?“\n\nFormuliere eine Antwort, die Elif geben kann. Sie soll bei Elifs eigenen Gefühlen bleiben, Beas Privates nicht verraten und das Gespräch offenhalten. Schreib sie gern wörtlich auf, so wie Elif sie sagen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 4
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Antwort, so wie Elif sie sagen würde:\n\n„Was Bea macht, möchte ich dir gar nicht erzählen, das ist ihre Sache und gehört nur uns beiden. Ich kann dir aber sagen, wie es mir geht: Ich merke, dass ich beim Sex oft an unseren Babywunsch denken muss, und das lenkt mich ab. Ich wünsche mir gerade jemanden, mit dem ich darüber reden kann. Hast du das auch mal erlebt, dass dich ein großer Wunsch so beschäftigt hat?\"\n\nBegründung: Elif bleibt bei ihren eigenen Gefühlen und schützt Beas Privates. Sie sagt freundlich, wo ihre Grenze ist, und mit der Frage am Ende bleibt das Gespräch offen. Das ist auch fair, weil Elif Unterstützung bekommt und Bea trotzdem selbst bestimmt, was andere über sie erfahren.",
+   "coach": [
+    "Das hast du sehr gut gelöst. In meiner Einschätzung ist das Lernziel „Sexualverhalten reflektieren“ damit gemeistert und gespeichert.\n\n- **Rückhalt und Sorge:** Du hast beide Seiten genannt. Die Freundin kann Elif entlasten. Bea fürchtet, dass Privates weitergegeben wird.\n- **Begründung:** Du bringst Elifs Gesprächsbedarf und Beas Recht auf Privatsphäre zusammen. Außerdem klärst du vorher mit Bea, worüber Elif sprechen darf.\n- **Antwort an die Freundin:** Elif bleibt bei ihren eigenen Gefühlen und schützt Beas Privates, ohne das Gespräch abzubrechen. Die Rückfrage am Ende hält es offen.\n\nAls Nächstes schlage ich „Verhalten vor und während der Schwangerschaft bewerten“ vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "17dc9671-3280-566c-b9ec-27437864e0ab"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhalten vor und während der Schwangerschaft bewerten\n\nEs geht darum, Verhalten vor und in der Schwangerschaft danach zu beurteilen, wie es die Gesundheit des Kindes beeinflussen kann. Ein Beispiel: Lotte stößt bei der Hochzeit mit Apfelsaft an, obwohl sie noch nicht weiß, ob sie schwanger ist. Frühe Entwicklungsphasen laufen vielleicht schon, bevor ein Test positiv ist. Aussagen über Risiken beschreiben außerdem, wie wahrscheinlich ein Schaden ist, und sagen nichts über einen einzelnen Fall.\n\n**Aufgabe: Rauch im Wohnzimmer**\n\nJo möchte schwanger werden. Jo und Kim rauchen beide nicht. Wenn Gäste im Wohnzimmer rauchen, atmet Jo aber Tabakrauch mit ein (Passivrauchen). Wer in der Schwangerschaft häufig Tabakrauch mit einatmet, hat ein erhöhtes Risiko, ein Kind mit niedrigem Geburtsgewicht zu bekommen.\n\n1. Kim möchte den Gästen schon jetzt sagen, dass die Wohnung rauchfrei bleibt. Jo würde das erst nach einem positiven Schwangerschaftstest ansprechen. Welchen Plan hältst du mit Blick auf die Zeit vor dem Test und die weitere Schwangerschaft für besser? Begründe.\n2. Später erzählt ein Gast, sein Kind habe trotz Rauch in der Wohnung ein normales Geburtsgewicht gehabt. Was zeigt dieses Beispiel und wie verändert es dein Urteil?\n3. Formuliere eine Bitte an die Gäste, mit der Kim die Entscheidung umsetzen kann, ohne vom Kinderwunsch zu erzählen.\n\nFang gern mit deiner ersten Idee an. Wenn du beim Einstieg Hilfe möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dd923eeb-eef0-5796-b372-a5d4f5be21f7"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. „Sexualverhalten reflektieren“ ist gespeichert. Die Aufgabe „Rauch im Wohnzimmer“ bleibt offen, du kannst sie später neu angehen. Starte dazu einfach wieder über skillpilot.com."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verhalten vor und während der Schwangerschaft bewerten\n\nLotte stößt auf der Hochzeit ihrer Schwester mit Apfelsaft an. Sie und ihr Partner versuchen gerade, ein Kind zu bekommen. Warum kann die Wahl des Getränks schon *vor* einem positiven Schwangerschaftstest eine Rolle spielen?\n\nHier ist eine Aufgabe dazu, die du allein bearbeitest. Sie heißt **„Rauch im Wohnzimmer“**.\n\nJo möchte schwanger werden. Jo und Kim rauchen beide nicht. Wenn Gäste im Wohnzimmer rauchen, atmet Jo aber Tabakrauch mit ein. Das heißt Passivrauchen. Wer in der Schwangerschaft häufig Tabakrauch mit einatmet, hat ein erhöhtes Risiko, ein Kind mit niedrigem Geburtsgewicht zu bekommen.\n\n1. Kim möchte den Gästen schon jetzt sagen, dass die Wohnung rauchfrei bleibt. Jo würde das erst nach einem positiven Schwangerschaftstest ansprechen. Welchen Plan hältst du mit Blick auf die Zeit vor dem Test und die weitere Schwangerschaft für besser? Begründe.\n2. Später erzählt ein Gast, sein Kind habe trotz Rauch in der Wohnung ein normales Geburtsgewicht gehabt. Was zeigt dieses Beispiel und wie verändert es dein Urteil?\n3. Formuliere eine Bitte an die Gäste, mit der Kim die Entscheidung umsetzen kann, ohne vom Kinderwunsch zu erzählen.\n\nWenn du dir bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir zuerst die Grundidee, zum Beispiel mit Lottes Alkohol-Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dd923eeb-eef0-5796-b372-a5d4f5be21f7"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich finde Kims Plan besser: Gästen jetzt schon sagen, dass die Wohnung rauchfrei bleibt. Begründung: Jo will schwanger werden, und man merkt die Schwangerschaft oft erst nach einigen Wochen. In dieser Zeit entwickelt sich das Kind schon, und Jo würde bis zum Test weiter Rauch einatmen. Außerdem gilt das Risiko für die ganze Schwangerschaft, nicht nur für die Zeit nach dem Test. Wenn die Regel schon gilt, muss man später nichts mehr umstellen. Nachteile hat der Plan kaum, außer dass er den Gästen vielleicht etwas unangenehm ist.\n\n**2.** Das Beispiel zeigt nur einen Einzelfall. Ein erhöhtes Risiko heißt nicht, dass es immer passiert, sondern dass es bei mehr Kindern passiert als ohne Rauch. Ein Kind mit normalem Gewicht widerlegt das also nicht. Mein Urteil bleibt gleich, denn eine einzelne Ausnahme sagt nichts über die Wahrscheinlichkeit bei vielen Fällen. Vielleicht hat das Kind auch andere Einflüsse gehabt oder es hatte einfach Glück.\n\n**3.** Bitte an die Gäste: „Wir haben beschlossen, dass bei uns in der Wohnung nicht mehr geraucht wird. Wenn ihr rauchen wollt, geht dafür bitte kurz auf den Balkon oder vor die Tür. Danke, dass ihr darauf Rücksicht nehmt!“\n\nKurze Kontrolle: Ich habe in 1. mit der Zeit vor dem Test und der ganzen Schwangerschaft begründet, in 2. Einzelfall gegen Risiko abgegrenzt, und in 3. den Kinderwunsch nicht erwähnt.",
+   "coach": [
+    "Das Lernziel „Verhalten vor und während der Schwangerschaft bewerten“ ist gemeistert und gespeichert.\n\nDu hast alle drei Teile der Aufgabe allein gelöst:\n- **Plan vergleichen:** Du hast Kims Plan gewählt. Als Gründe hast du genannt, dass man eine Schwangerschaft oft erst nach einigen Wochen bemerkt und dass sich das Kind in dieser Zeit schon entwickelt. Außerdem gilt das Risiko für die ganze Schwangerschaft.\n- **Einzelfall und Häufigkeit unterscheiden:** Du hast erkannt, dass ein einzelnes Kind mit normalem Gewicht das erhöhte Risiko nicht widerlegt. Dein Urteil hast du deshalb zu Recht nicht geändert.\n- **Bitte formulieren:** Deine Bitte an die Gäste ist freundlich und konkret. Sie kommt ohne Hinweis auf den Kinderwunsch aus.\n\nAls Nächstes schlägt SkillPilot das Ziel „Verantwortliche Elternschaft reflektieren“ vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17dc9671-3280-566c-b9ec-27437864e0ab",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dd923eeb-eef0-5796-b372-a5d4f5be21f7"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verantwortliche Elternschaft reflektieren\n\nTarek möchte sich später um sein Baby kümmern und denkt: „Wenn das Baby da ist, hilft meine Schwester.“ Reicht so ein Satz schon als Plan? Verantwortung heißt hier vor allem, dass das Baby verlässlich versorgt ist und jemand auf sein Weinen reagiert. Dazu gehören auch Absprachen und Vorbereitung. Hilfe zu organisieren gehört dazu, und dabei zählen auch die Kräfte und Wünsche der Helfenden.\n\nHier ist deine Aufgabe, **„Wenn die Nacht kurz war“**:\n\nLin und Kai möchten ein Kind. Sie überlegen, ob sie sich nachts bei der Betreuung abwechseln können. Beide könnten das Baby füttern und beruhigen. Lin müsste montags und dienstags schon früh zur Arbeit fahren. Kai hätte an diesen Tagen frei, müsste aber mittwochs und donnerstags früh los. Dann hätte Lin frei.\n\n1. Was spricht für einen festen Wechsel nach jeder Nacht? Welcher Nachteil könnte sich bei diesen Arbeitszeiten ergeben?\n2. Mach einen Vorschlag für die Nächte vor den genannten Arbeitstagen. Begründe ihn mit den Bedürfnissen des Babys und der Eltern.\n3. Stell dir vor, das Baby war in der Nacht zum Montag fast durchgehend wach. Woran könnten die beiden am Morgen merken, dass ihr Plan für diesen Tag nicht reicht? Wie könnten sie darauf reagieren?\n\nWenn du zuerst etwas erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd923eeb-eef0-5796-b372-a5d4f5be21f7",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd923eeb-eef0-5796-b372-a5d4f5be21f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f7fd8d03-aea2-530a-a384-0f63d270f5f6"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd923eeb-eef0-5796-b372-a5d4f5be21f7",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd923eeb-eef0-5796-b372-a5d4f5be21f7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Für einen festen Wechsel nach jeder Nacht spricht, dass es fair ist und beide sich sicher erholen können. Jeder weiß, wann er dran ist, und das Baby wird verlässlich versorgt. Ein Nachteil bei diesen Arbeitszeiten: Wenn der Wechsel starr ist, kann es passieren, dass jemand genau vor einem frühen Arbeitstag Nachtdienst hat. Dann ist Lin oder Kai am Morgen müde und muss trotzdem früh zur Arbeit.\n\n**2.** Mein Vorschlag: Die Person, die am nächsten Morgen früh los muss, hat in der Nacht davor frei. In der Nacht zu Montag und zu Dienstag übernimmt Kai, weil Lin dann früh zur Arbeit fährt und Kai frei hat. In der Nacht zu Mittwoch und zu Donnerstag übernimmt Lin, weil Kai dann früh los muss und Lin frei hat. Begründung: Das Baby wird in jeder Nacht von einer ausgeschlafenen Person beruhigt, die nicht früh raus muss, und wer arbeiten geht, kann sich erholen. Für die Nächte zu Freitag, Samstag und Sonntag kann man abwechseln. Das Baby braucht außerdem nachts Nähe und Füttern, das geht auch so verlässlich.\n\n**3.** Am Morgen könnten sie merken, dass der Plan nicht reicht, wenn Kai nach der fast durchgehend wachen Nacht sehr erschöpft ist, zum Beispiel sich kaum konzentrieren kann, gereizt ist oder sogar einschläft, und wenn das Baby weiter unruhig ist. Lin muss ja früh los. Sie könnten reagieren, indem sie darüber sprechen und den Plan ändern: Kai schläft tagsüber, wenn das Baby schläft, oder Lin nimmt, wenn möglich, später Feierabend oder Urlaub. Sie könnten auch jemanden um Hilfe bitten, zum Beispiel Oma oder Opa, aber vorher absprechen, ob die Person wirklich Zeit und Kraft hat. Wenn das Baby weiter sehr unruhig ist oder Fieber hat, sollten sie die Kinderarztpraxis anrufen.",
+   "coach": [
+    "Das Lernziel „Verantwortliche Elternschaft reflektieren“ ist gemeistert und gespeichert.\n\nDu hast alle drei Teile überzeugend gelöst:\n- **Fester Wechsel:** Du hast den Vorteil genannt, dass der Wechsel einfach und fair ist und alle wissen, wann sie dran sind. Den Nachteil hast du an den Arbeitszeiten festgemacht. Wer vor einem frühen Arbeitstag Nachtdienst hat, ist am Morgen müde.\n- **Nachtplan:** Dein Plan lässt die Person ausschlafen, die am nächsten Morgen früh los muss. Das Baby wird nachts von einer ausgeschlafenen Person versorgt. Das hast du mit den Bedürfnissen von Baby und Eltern begründet.\n- **Überlastung erkennen und reagieren:** Du hast Erschöpfung, Gereiztheit und Konzentrationsprobleme als Warnzeichen genannt. Als Reaktion hast du vorgeschlagen, die Betreuung neu abzusprechen. Bei einer Hilfsperson wolltest du vorher klären, ob sie Zeit und Kraft hat. Bei anhaltender Unruhe oder Fieber hast du die Kinderarztpraxis genannt.\n\nAls Nächstes schlägt SkillPilot die Prüfung „Bevor die Kita schließt“ vor. Sie verbindet die Themen dieser Einheit: Gruppeneinfluss auf sexuelle Entscheidungen, Infektionsrisiko vor und während der Schwangerschaft und die Aufteilung der Betreuung. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen? Du kannst auch ein anderes Thema wählen, zum Beispiel „Regelkreismodelle anwenden“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd923eeb-eef0-5796-b372-a5d4f5be21f7",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd923eeb-eef0-5796-b372-a5d4f5be21f7",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "05540083-266f-5d71-a817-3af147e29004"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bevor die Kita schließt\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kommentiere oder bestätige ich keinen Teil und gebe keine Hinweise. Es gibt maximal **12 Punkte**.\n\n---\n\nIm folgenden erfundenen Fall wünschen sich Ada und Robin ein Kind. In einer Chatgruppe erzählen Paare, wie sie mit dem Warten auf eine Schwangerschaft umgehen. Robin fühlt sich dadurch weniger allein.\n\n**A · Pläne für die nächste Zeit**\n\nDie Gruppe startet eine Aktion. Für jeden Tag, an dem ein Paar Sex hatte, darf es einen Stern eintragen. Robin möchte mitmachen. Ada sagt: „Seit ich die Sterne sehe, habe ich das Gefühl, wir müssen heute noch Sex haben. Dabei möchte ich das heute gar nicht.“\n\nDiskutiere, was der Austausch den beiden bringt und wo er ihre Entscheidung über Sex beeinflusst. Welche Antwort könnte Robin geben? Begründe, was für heute den Ausschlag gibt.\n\nAda weiß nicht, ob sie gegen Röteln geschützt ist. Röteln werden durch Viren ausgelöst. Diese Erreger können sich nur in lebenden Zellen vermehren. Eine Impfung bereitet die Körperabwehr auf das Rötelnvirus vor. Eine Ansteckung kann unbemerkt bleiben. Während einer Schwangerschaft können die Viren über die Plazenta zum Kind gelangen und vor allem zu Beginn der Schwangerschaft sein Gehör schädigen. Eine fehlende Rötelnimpfung lässt sich vor der Schwangerschaft nachholen. Nach der Impfung soll Ada mindestens einen Monat lang verhüten, damit sie in dieser Zeit nicht schwanger wird. Während der Schwangerschaft wird diese Impfung vermieden.\n\nAda überlegt, ob sie den Schutz schon vor einer Schwangerschaft in der Arztpraxis klären lässt. Falls sie während einer Schwangerschaft ungeschützt ist, würde sie auch Besuche bei Menschen mit Röteln verschieben. Die Alternative wäre, in beiden Fällen erst bei eigenen Beschwerden zu reagieren. Beurteile die Pläne für beide Zeiträume. Erkläre, wann Ada sich impfen lassen kann und wie lange sie danach verhüten soll. Berücksichtige das Risiko einer Ansteckung und eine mögliche Folge für das Kind. Erkläre auch, wie verlässlich eigene Beschwerden als Warnzeichen sind.\n\nDie beiden überlegen auch, wie sie später ein Kind von der Kita abholen könnten. Am Donnerstag kann nur Robin hin. Die Kita schließt um \\(16{:}15\\) Uhr. Bis dahin muss Robin zum Abholen dort sein. Der Weg von der Arbeit bis zur Kita dauert \\(35\\,\\mathrm{min}\\). Robin arbeitet bisher bis \\(16{:}00\\) Uhr und kann das Arbeitsende verschieben.\n\nWann müsste Robin spätestens Feierabend machen, um pünktlich da zu sein? Zeige deinen Rechenweg. Robin meint: „Ich höre genau dann auf. Das reicht für das Kind.“ Beurteile, ob der Plan die Betreuung des Kindes verlässlich sichert. Begründe dein Urteil und schlage eine Absicherung vor.\n\n**B · Wer denkt an den Ausflug?**\n\nAda und Robin wollen das Kind gleich oft abholen. Das Abholen dauert für beide gleich lang. Ada soll außerdem alle Nachrichten der Kita lesen, Termine im Blick behalten und für Ausflüge packen. Dafür braucht sie jede Woche zusätzlich Zeit. Alle übrigen Aufgaben teilen sie gleich.\n\nRobin meint: „Wenn wir gleich oft abholen, hat jeder einen festen Anteil an der Betreuung. Also ist die ganze Arbeit gleich verteilt.“ Was stimmt daran? Prüfe den Schluss und schlage eine konkrete Änderung vor, die auch die Vorbereitung berücksichtigt.\n\n---\n\nSchick mir deine Antworten, wenn du fertig bist. Du kannst sie in einer Nachricht abgeben. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "05540083-266f-5d71-a817-3af147e29004",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05540083-266f-5d71-a817-3af147e29004",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f7fd8d03-aea2-530a-a384-0f63d270f5f6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05540083-266f-5d71-a817-3af147e29004",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Pläne für die nächste Zeit**\n\n**Sterne-Aktion:**\nWas der Austausch bringt: Robin fühlt sich weniger allein, die Paare tauschen Erfahrungen aus und merken, dass andere in der gleichen Lage sind. Das kann entlasten.\nWo er die Entscheidung beeinflusst: Die Sterne erzeugen Gruppendruck. Ada fühlt sich verpflichtet, heute Sex zu haben, obwohl sie nicht will. Der Vergleich mit anderen Paaren setzt sie unter Druck.\nMögliche Antwort von Robin: „Danke, dass du es sagst. Wir müssen nichts eintragen, und ich möchte nur Sex, wenn du auch willst. Die Sterne sind nicht wichtig. Wir können ja auch einfach etwas anderes machen, was uns guttut.“\nWas heute den Ausschlag gibt: Adas eigener Wunsch. Sex muss freiwillig sein und beide müssen einverstanden sein. Ein Stern in einer Gruppe ist kein Grund. Wenn Ada heute nicht will, gibt es heute keinen Sex. Robin könnte auch aus der Aktion aussteigen.\n\n**Röteln:**\nPlan 1 (vor der Schwangerschaft in der Arztpraxis klären lassen): Das ist besser. Eine Ansteckung kann unbemerkt bleiben, und in der Schwangerschaft kann man nicht mehr impfen. Wenn Ada vor der Schwangerschaft erfährt, dass sie nicht geschützt ist, kann sie sich impfen lassen. Danach muss sie mindestens einen Monat verhüten, damit sie in dieser Zeit nicht schwanger wird. Danach kann sie versuchen, schwanger zu werden. Dann sind die Viren für sie und das Kind kein Risiko mehr.\nPlan 2 (in der Schwangerschaft Besuche bei Menschen mit Röteln verschieben, falls ungeschützt): Das ist sinnvoll als zusätzlicher Schutz, aber nur, wenn man weiß, dass man Kontakt hatte oder wer erkrankt ist. Es ist weniger sicher als Impfen, weil man sich auch anstecken kann, ohne es zu wissen.\nAlternative (erst bei Beschwerden reagieren, in beiden Zeiträumen): Das ist schlecht. Eine Ansteckung kann unbemerkt bleiben, es gibt dann vielleicht keine Beschwerden, die warnen. Und wenn sie Beschwerden hat, kann das Virus schon über die Plazenta zum Kind gelangt sein. Vor allem zu Beginn der Schwangerschaft kann es sein Gehör schädigen. Impfen geht dann auch nicht mehr, weil die Impfung in der Schwangerschaft vermieden wird. Beschwerden sind also kein verlässliches Warnzeichen.\nFazit: Ada lässt den Schutz vor der Schwangerschaft klären, impft sich bei Bedarf, verhütet danach mindestens einen Monat und verschiebt in der Schwangerschaft, falls sie ungeschützt ist, Besuche bei Erkrankten.\n\n**Kita-Rechnung:**\nRechenweg: Kita schließt 16:15 Uhr. Weg 35 min. 16:15 Uhr minus 35 min = 15:40 Uhr (16:15 minus 15 min = 16:00, minus weitere 20 min = 15:40).\nProbe: 15:40 plus 35 min = 16:15. Das stimmt.\nRobin müsste also spätestens um 15:40 Uhr Feierabend machen.\nBeurteilung: Der Plan „genau dann aufhören“ ist nicht verlässlich. Wenn der Bus Verspätung hat, es Stau gibt oder die Arbeit länger dauert, kommt Robin zu spät und niemand holt das Kind ab. Es gibt keine Reserve.\nAbsicherung: Robin geht zum Beispiel schon um 15:25 Uhr, also mit etwa 15 min Puffer. Außerdem sollte es eine zweite Person als Notfall geben, zum Beispiel Ada, Oma oder Opa, die man anrufen kann und die vorher zugesagt hat. Auch sollte Robin die Kita anrufen, wenn es knapp wird.\n\n**B · Wer denkt an den Ausflug?**\n\nWas stimmt: Das Abholen ist gleich verteilt, jeder hat gleich oft diese Aufgabe, und es dauert gleich lang. Das ist ein fairer Teil.\nPrüfung des Schlusses: Der Schluss „die ganze Arbeit ist gleich verteilt“ stimmt nicht. Ada macht zusätzlich das Lesen der Nachrichten, die Terminübersicht und das Packen für Ausflüge. Das ist Planungs- und Vorbereitungsarbeit, die jede Woche Zeit kostet und oft unsichtbar bleibt. Ada hat dadurch insgesamt mehr Arbeit und auch mehr Verantwortung im Kopf, weil sie immer daran denken muss.\nKonkrete Änderung: Sie teilen die Vorbereitung auch auf. Zum Beispiel liest Robin die Kita-Nachrichten und trägt die Termine in einen gemeinsamen Kalender ein, Ada packt für die Ausflüge. Oder sie wechseln sich wochenweise ab. Dann besprechen sie alle paar Wochen, ob es noch fair ist, und Robin nimmt sich ein, dass er auch ohne Aufforderung daran denkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Bevor die Kita schließt“ mit **12 von 12 Punkten** bestanden. In meiner Bewertung ist sie damit gemeistert und gespeichert.\n\n**A · Sterne-Aktion (3/3):**\n- Du hast beide Seiten des Austauschs gesehen: Der Chat entlastet Robin, die Sterne setzen Ada aber unter Druck.\n- Du hast klar festgehalten, dass Adas Wunsch heute entscheidet und beide einverstanden sein müssen.\n- Robins Antwort ist druckfrei formuliert.\n\n**A · Röteln (3/3):**\n- Du hast Adas ersten Plan für beide Zeiträume begründet vorgezogen. Vor der Schwangerschaft kann man noch impfen, danach nicht mehr.\n- Du hast den Monat Verhütung nach der Impfung genannt.\n- Du hast erklärt, warum Beschwerden kein verlässliches Warnzeichen sind: Eine Ansteckung kann unbemerkt bleiben, und das Virus kann das Gehör des Kindes schon geschädigt haben.\n\n**A · Kita-Rechnung (3/3):**\n- Dein Rechenweg ist nachvollziehbar: 16:15 Uhr minus 35 min ergibt 15:40 Uhr. Die Probe hast du auch gemacht.\n- Du hast begründet, dass ein Plan ohne Puffer nicht verlässlich ist, und eine Absicherung vorgeschlagen. Dazu gehören ein früherer Feierabend, eine zweite Person als Notfall und ein Anruf in der Kita.\n\n**B · Ausflug (3/3):**\n- Du hast gesehen, dass Robins Schluss nur für das Abholen stimmt. Die Vorbereitung bleibt bei Ada, und das ist zusätzliche, oft unsichtbare Arbeit.\n- Dein Änderungsvorschlag teilt auch die Vorbereitung auf, zum Beispiel mit einem gemeinsamen Kalender oder einem Wechsel nach Wochen.\n\nDie Musterlösung weicht nur in Kleinigkeiten ab. Sie rechnet zum Beispiel in zwei Schritten (15 min + 20 min), kommt aber auf dieselben 15:40 Uhr.\n\nAls Nächstes schlägt SkillPilot „Regelkreismodelle anwenden“ vor. Passt das für dich, oder möchtest du noch bei dieser Prüfung bleiben und Fragen zur Lösung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "05540083-266f-5d71-a817-3af147e29004",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05540083-266f-5d71-a817-3af147e29004",
+      "expectedStateVersion": 35,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05540083-266f-5d71-a817-3af147e29004",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f7fd8d03-aea2-530a-a384-0f63d270f5f6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regelkreismodelle anwenden\n\nEin Thermostat am Heizkörper drosselt die Heizung, wenn die Sonne den Raum zusätzlich wärmt. Der Körper regelt Hormone ähnlich. Ein Beispiel ist die Schilddrüse:\n\nWeniger T₄ im Blut → die Hirnanhangdrüse gibt mehr TSH ab → die Schilddrüse gibt mehr T₄ ab → der T₄-Spiegel steigt wieder → die TSH-Abgabe lässt nach.\n\nDer veränderte Wert wird selbst zum Signal. Die Reaktion wirkt der Änderung entgegen. Das nennt man **negative Rückkopplung**. So ein Modell baust du auf, indem du Einzelheiten weglässt, mit einer Änderung beginnst und an jedem Schritt notierst, was mehr oder weniger wird. Jeder Pfeil bedeutet „bewirkt“.\n\nHier ist deine Aufgabe, **„Ein Vorrat im Knochen“**:\n\nCalcium ist ein Mineralstoff. Ein großer Teil davon steckt in den Knochen. Sinkt der Calciumgehalt im Blut, geben kleine Drüsen am Hals mehr Parathormon ab. Dieses Hormon fördert die Freisetzung von Calcium aus den Knochen. Steigt der Calciumgehalt im Blut wieder, geben die Drüsen weniger Parathormon ab.\n\n1. Stell diesen Regelkreis in Worten oder mit Pfeilen dar. Beginne mit einem Abfall und zeige, wie sich die Hormonabgabe danach zweimal ändert.\n2. In einem vereinfachten Modell gelangt Calcium nur aus den Knochen ins Blut. Die Drüsen geben viel Parathormon ab, der Calciumgehalt bleibt aber niedrig. Welchen Schritt würdest du überprüfen? Begründe, warum die starke Hormonabgabe zu dem niedrigen Wert passt.\n\nWenn du zuerst etwas genauer erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.9
+   }
+  }
+ ]
+}

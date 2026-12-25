@@ -1,0 +1,1147 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "de0cd8ac-5660-5c49-abdc-56194eae56ef",
+ "label": "how-bees-find-flowers",
+ "title": "Wie Bienen Blüten finden",
+ "taskId": "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8",
+ "contentSha256": "sha256:4a3f5592f38ee88ad0972b52d25f5769ad52e19af8aec3fbf4ebde4aab0e5bd6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 69: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 69: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. The correct one is below.\"",
+  "turn 77: working note in English before set_skillpilot_mastery: \"All criteria shown; save.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 147,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/manual/walk-manual-transcript-147.json",
+   "finalSha256": "sha256:46c244e13218f239762073419d0f383f84f2b53ba699799cbb01d2ce57954af2",
+   "sha256": "sha256:7946240295022de3340d58ad107cd3c91f91ec0d32b34153db5359d169fd4b20",
+   "bytes": 507562,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 69,
+   "firstGoalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 68
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+     "completed": true,
+     "turn": 70,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+     "completed": true,
+     "turn": 75,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "62893858-64fb-5789-ad98-51b88e0de133",
+     "completed": true,
+     "turn": 77,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 72,
+   "conversation": 11,
+   "stoppedAtGoalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 73,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:43e0ccbf1797a4aed1371262617b91091f884dd934bc652cf77844d1010f4c38",
+    "rubricRevision": "sha256:f6df10c6537a0117f57a1098ff8b52ae695ab753e91ac1e7a636597ee0405c44",
+    "fingerprint": "sha256:b6aab97dfb50a2baa85b5f74ecef9276220c90d99d70648bfe190b38c49676aa",
+    "passedAt": "2026-12-25T09:37:58.838206Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 78,
+   "taskCoverage": 0.989,
+   "handedInTurn": 79,
+   "evaluatedInTurn": 79,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 79,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 79,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:43e0ccbf1797a4aed1371262617b91091f884dd934bc652cf77844d1010f4c38",
+    "rubricRevision": "sha256:f6df10c6537a0117f57a1098ff8b52ae695ab753e91ac1e7a636597ee0405c44",
+    "fingerprint": "sha256:b6aab97dfb50a2baa85b5f74ecef9276220c90d99d70648bfe190b38c49676aa",
+    "passedAt": "2026-12-25T09:37:58.838206Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+   "toTitle": "Verhalten mit Attrappenversuchen untersuchen",
+   "to": {
+    "block": "innate-and-learned-behaviour",
+    "unitId": "5235b494-6a0b-5db7-a8fa-57c32f045e86"
+   },
+   "turn": 80,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 68,
+   "goalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 71,
+   "goalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 76,
+   "goalId": "62893858-64fb-5789-ad98-51b88e0de133",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 78,
+   "goalId": "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 80,
+   "goalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 69,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. The correct one is below."
+  },
+  {
+   "turn": 77,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria shown; save."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:35:23.699Z",
+   "endedAt": "2026-12-25T09:36:16.125Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:36:16.797Z",
+   "endedAt": "2026-12-25T09:38:21.320Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "eee09949-587f-51d2-8f51-aa6c40c71bbf": "Wahrnehmung und Unterschiede",
+  "d74b252b-217f-563c-8263-8062a1442d2e": "Nervensystem von Insekten und Wirbeltieren vergleichen",
+  "62893858-64fb-5789-ad98-51b88e0de133": "Kommunikationssignale bei Insekten erklären",
+  "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8": "Ein Klicken in der Nacht",
+  "3d822550-c14a-52ee-9908-6bcb873afdd6": "Verhalten mit Attrappenversuchen untersuchen",
+  "5dd66bfd-616f-5a2a-be7c-49aaf12581a0": "Genetische und erworbene Verhaltensanteile beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.9488,
+  "learnerUsd": 0.2276,
+  "totalUsd": 1.1764
+ },
+ "startedAt": "2026-12-25T09:35:23.699Z",
+ "finishedAt": "2026-12-25T09:38:21.320Z",
+ "transcript": [
+  {
+   "index": 68,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wahrnehmung und Unterschiede\n\n**Einstieg:** Eine Blüte wirkt für dich gleichmäßig rosa. Eine Honigbiene kann auf denselben Blütenblättern Streifen erkennen, die zur Mitte führen. Woher kommen die Streifen?\n\nWas vermutest du? Wenn dir das neu ist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+      "expectedStateVersion": 50
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d74b252b-217f-563c-8263-8062a1442d2e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. The correct one is below.",
+    "Dein aktives Lernziel: Wahrnehmung und Unterschiede\n\nBevor wir einsteigen: Für diese Einheit sind 4 Lernkarten fällig. Möchtest du zuerst die Karten üben oder gleich mit dem Lernziel weitermachen?\n\nHier ist der Einstieg ins Lernziel. Eine Blüte wirkt für dich gleichmäßig rosa. Eine Honigbiene erkennt auf denselben Blütenblättern Streifen, die zur Mitte führen. Woher kommen diese Streifen?\n\nDie Blüte wirft auch ultraviolettes Licht (UV) zurück, das wir nicht sehen. Die Augen der Biene haben Sinneszellen, die auf UV reagieren. Im Modell vergleichen wir nur das Licht, das von verschiedenen Stellen zurückkommt:\n\n| Stelle | Sichtbares Licht | UV-Licht |\n| --- | --- | --- |\n| Streifen | rosa | wenig |\n| Neben dem Streifen | dasselbe Rosa | viel |\n\nIm sichtbaren Licht sehen beide Flächen für dich gleich aus. Im UV-Licht unterscheiden sie sich, und deshalb kann sich der Streifen für die Biene abheben. Du könntest ihn im Modell dunkelviolett malen. Das heißt aber nicht, dass die Biene genau dieses Violett sieht. Die Farbe im Modell zeigt nur, dass es einen Unterschied gibt. Wie er für die Biene aussieht, sagt sie nicht.\n\n**Deine erste Aufgabe: „Das verschwundene Kreuz“**\n\nStell dir farbige Karten im Tageslicht vor. Jede Karte trägt ein breites Kreuz auf einem Hintergrund. Gleiche Farbwörter stehen für genau das gleiche sichtbare Licht.\n\n| Karte | Kreuz | Hintergrund |\n| --- | --- | --- |\n| K | gelb, viel UV | gelb, wenig UV |\n| L | blau, wenig UV | gelb, wenig UV |\n\nHonigbienen können Blau und Gelb unterscheiden. Ein klarer Deckel hält das gesamte UV-Licht ab und lässt das sichtbare Licht unverändert durch.\n\n1. Welche Kreuze heben sich ohne Deckel für Mensch und Honigbiene ab?\n2. Welche verschwinden unter dem Deckel, und für wen?\n3. Jemand malt alle UV-reichen Flächen rot. Was bedeutet dieses Rot im Modell, und was bleibt über die Wahrnehmung der Biene offen?\n\nSchreib mir gern deine Gedanken. Wenn du unsicher bist, erkläre ich es dir auch noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d74b252b-217f-563c-8263-8062a1442d2e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+      "expectedStateVersion": "51"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Gedankengang: Bei Karte K sind Kreuz und Hintergrund im sichtbaren Licht beide gelb, nur das UV ist verschieden. Bei Karte L sind sie im sichtbaren Licht verschieden (blau und gelb), und das UV ist bei beiden wenig.\n\n1. Ohne Deckel hebt sich das Kreuz auf Karte L für Mensch und Biene ab, weil Blau und Gelb sichtbar verschieden sind. Das Kreuz auf Karte K hebt sich nur für die Biene ab. Sie sieht den UV-Unterschied, wir sehen nur gleiches Gelb.\n\n2. Unter dem Deckel verschwindet das Kreuz auf Karte K für die Biene. Dann gibt es kein UV mehr und beide Flächen sind im sichtbaren Licht gleich, also auch für die Biene kein Unterschied. Für den Menschen war es schon vorher nicht zu sehen, da ändert sich nichts. Das Kreuz auf Karte L bleibt für beide, weil der Deckel das sichtbare Licht nicht verändert.\n\n3. Das Rot im Modell bedeutet nur: Hier kommt viel UV-Licht zurück, und das unterscheidet sich von anderen Stellen. Offen bleibt, wie die Biene diese Flächen wahrnimmt, also ob es für sie eine Farbe ist, welche, oder ob es sich ganz anders anfühlt. Das Modell zeigt nur, dass es einen Unterschied gibt.\n\nPrüfung: Der Deckel entfernt nur den UV-Unterschied. Deshalb kann nur dort etwas verschwinden, wo der Unterschied allein im UV lag, und das ist bei K der Fall. Das passt.\n\nIst das so richtig?",
+   "coach": [
+    "Ja, das ist richtig. Deine Antworten tragen alle drei Teile der Aufgabe:\n\n- **Vergleich ohne Deckel:** Du hast sauber getrennt, dass sich das Kreuz auf L für Mensch und Biene abhebt, weil Blau und Gelb sichtbar verschieden sind. Auf K hebt es sich nur für die Biene ab, weil der Unterschied allein im UV liegt.\n- **Wirkung des Deckels:** Auf K verschwindet das Kreuz für die Biene, weil der einzige Unterschied wegfällt. Auf L bleibt es für beide, weil das sichtbare Licht unverändert bleibt.\n- **Bedeutung von Rot:** Du hast gesehen, dass Rot im Modell nur „viel UV, anderer Wert als die Umgebung“ markiert. Wie die Biene das wahrnimmt, bleibt offen.\n\nDeine Gegenprobe, dass der Deckel nur den UV-Unterschied entfernt, zeigt, dass du das Prinzip verstanden hast. Dieses Lernziel „Wahrnehmung und Unterschiede“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes sind 4 Lernkarten dieser Einheit fällig. Danach wäre das vorgeschlagene nächste Thema „Nervensystem von Insekten und Wirbeltieren vergleichen“.\n\nPasst das für dich? Willst du mit den Karten weitermachen, oder bleibst du noch bei diesem Thema und hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eee09949-587f-51d2-8f51-aa6c40c71bbf",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d74b252b-217f-563c-8263-8062a1442d2e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nervensystem von Insekten und Wirbeltieren vergleichen\n\nBeim Sprung ziehen die Muskeln der Heuschrecke am Außenskelett, die des Kaninchens an Knochen. Wie steuert die Heuschrecke ihre Beine ohne Wirbelsäule? Dafür lohnt sich der Blick darauf, wo im Rumpf die Signale für die Muskeln verarbeitet werden.\n\n**Heuschrecke:**\n- Das Gehirn ist mit einer Kette von Nervenknoten auf der Bauchseite verbunden. Ein Nervenknoten ist eine Gruppe von Nervenzellen, die Signale verarbeitet.\n- Nervenstränge, also Bündel langer Fortsätze von Nervenzellen, verbinden die Knoten. Zusammen bilden sie das Bauchmark.\n- Alle sechs Beine sitzen an der Brust, und dort liegen auch die Knoten, die die Beinmuskeln steuern.\n- Sinneszellen melden zum Beispiel, wie stark ein Bein gebeugt ist. Nervenzellen im Brustabschnitt können daraufhin die Signale an die Muskeln ändern. So wird die Bewegung gleich vor Ort geregelt.\n- Die Muskeln ziehen von innen an der festen Außenhülle.\n\n**Kaninchen:**\n- An das Gehirn schließt sich das Rückenmark an. Es liegt auf der Rückenseite, geschützt in der Wirbelsäule.\n- Auch das Rückenmark kann Signale aus den Beinen verarbeiten. Über Nerven steuert es Muskeln, die an den Knochen ziehen.\n\nEs wäre falsch, jede Einzelheit des Sprungs allein dem Gehirn zuzuschreiben. Bei beiden Tieren wirken Gehirn und Nervenzellen im Rumpf zusammen. Beim Insekt liegen die Knoten für die Beine im selben Körperabschnitt wie die Beine, das sind kurze Wege für Korrekturen. Beim Wirbeltier schützt die Wirbelsäule das Rückenmark.\n\n**Deine Aufgabe: „Ein Schritt auf losem Grund“**\n\nEin Käfer und eine Eidechse laufen über lockeren Kies. Unter einem Vorderbein rollt ein Stein weg. Sinneszellen im Bein melden, dass der feste Halt fehlt. Die Eidechse ist ein Wirbeltier.\n\n1. Vergleiche, wo im Rumpf beider Tiere die Meldung verarbeitet werden kann und wie von dort ein Signal zum Bein gelangt.\n2. Erkläre für jedes Tier, wie die Muskeln das Bein bewegen.\n3. Ein Kind meint, der Käfer müsse vor jedem weiteren Schritt auf einen Befehl aus dem Kopf warten. Was übersieht es?\n\nSchreib mir gern deine Gedanken. Wenn du etwas erklärt haben möchtest, sag Bescheid. Die 4 fälligen Lernkarten kannst du jederzeit zwischendurch üben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+      "expectedStateVersion": 52
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d822550-c14a-52ee-9908-6bcb873afdd6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+      "expectedStateVersion": 53
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Das Lernziel „Wahrnehmung und Unterschiede“ hast du gemeistert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nervensystem von Insekten und Wirbeltieren vergleichen\n\nVorab: In dieser Einheit sind 4 Lernkarten fällig. Möchtest du zuerst die Karten üben? Sonst machen wir gleich mit dem Lernziel weiter.\n\n**Einstieg:** Beim Sprung ziehen die Muskeln der Heuschrecke am Außenskelett. Beim Kaninchen ziehen sie an Knochen. Die Heuschrecke hat aber keine Wirbelsäule. Wie steuert sie ihre Beine?\n\nWo im Körper werden die Signale für die Beinmuskeln deiner Meinung nach verarbeitet, bei der Heuschrecke und beim Kaninchen? Schreib mir deine erste Idee. Wenn du unsicher bist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d822550-c14a-52ee-9908-6bcb873afdd6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, beim Kaninchen werden die Signale im Gehirn und im Rückenmark verarbeitet. Bei der Heuschrecke vielleicht auch in einem kleinen Gehirn im Kopf, aber ich bin nicht sicher, ob es noch etwas anderes im Körper gibt, das die Beine steuert.",
+   "coach": [
+    "Das Kaninchen hast du richtig. Gehirn und Rückenmark arbeiten zusammen. Das Rückenmark verläuft geschützt in der Wirbelsäule und kann Signale aus den Beinen selbst verarbeiten.\n\nBei der Heuschrecke gibt es tatsächlich noch etwas anderes im Körper:\n\n- Vom Gehirn im Kopf läuft eine Kette von **Nervenknoten** auf der **Bauchseite** durch den Körper. Ein Nervenknoten ist eine Gruppe von Nervenzellen, die Signale verarbeitet. Nervenstränge verbinden die Knoten. Zusammen bilden sie das **Bauchmark**.\n- Alle sechs Beine sitzen an der Brust. Dort liegen auch die Nervenknoten, die die Beinmuskeln steuern.\n- Sinneszellen melden zum Beispiel, wie stark ein Bein gebeugt ist. Nervenzellen in der Brust können daraufhin die Signale an die Muskeln ändern. Die Bewegung wird also vor Ort geregelt und braucht nicht jedes Mal einen Befehl vom Kopf.\n- Die Muskeln der Heuschrecke ziehen von innen am Außenskelett. Beim Kaninchen ziehen sie an Knochen.\n\n**Aufgabe: Ein Schritt auf losem Grund**\nEin Käfer und eine Eidechse laufen über lockeren Kies. Unter einem Vorderbein rollt ein Stein weg. Sinneszellen im Bein melden, dass der feste Halt fehlt. Die Eidechse ist ein Wirbeltier.\n\n1. Vergleiche, wo im Rumpf beider Tiere die Meldung verarbeitet werden kann und wie von dort ein Signal zum Bein gelangt.\n2. Erkläre für jedes Tier, wie die Muskeln das Bein bewegen.\n3. Ein Kind meint, der Käfer müsse vor jedem weiteren Schritt auf einen Befehl aus dem Kopf warten. Was übersieht es?\n\nVersuche es in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Beim Käfer kann die Meldung in den Nervenknoten der Brust verarbeitet werden, denn dort sitzen die Beine. Die Knoten gehören zum Bauchmark auf der Bauchseite. Von dort geht das Signal über Nerven direkt zu den Beinmuskeln. Bei der Eidechse kann das Rückenmark in der Wirbelsäule die Meldung verarbeiten, und das Gehirn kann auch beteiligt sein. Das Signal läuft dann über Nerven aus dem Rückenmark zum Bein.\n\n2. Beim Käfer ziehen die Muskeln von innen am Außenskelett, und dadurch bewegt sich das Bein. Bei der Eidechse ziehen die Muskeln an den Knochen im Inneren des Körpers, und so bewegt sich das Bein.\n\n3. Das Kind übersieht, dass die Nervenknoten in der Brust die Meldung selbst verarbeiten und die Muskeln steuern können. Der Käfer braucht also nicht bei jedem Schritt einen Befehl vom Kopf.\n\nIst das so richtig? Beim Rückenmark der Eidechse bin ich mir nicht ganz sicher, ob es genauso vor Ort regeln kann wie die Knoten beim Käfer.",
+   "coach": [
+    "Ja, das ist richtig. Das Lernziel „Nervensystem von Insekten und Wirbeltieren vergleichen“ ist für mich gemeistert, und ich habe es gespeichert.\n\n- **Verarbeitung:** Beim Käfer sitzen die Nervenknoten des Bauchmarks auf der Bauchseite, und die für die Beine liegen in der Brust. Bei der Eidechse verarbeitet das Rückenmark in der Wirbelsäule die Meldung, und das Gehirn kann beteiligt sein. In beiden Fällen laufen die Signale über Nerven zu den Beinmuskeln.\n- **Muskeln:** Beim Käfer ziehen sie von innen am Außenskelett, bei der Eidechse an Knochen.\n- **Das Kind:** Es übersieht, dass die Nervenknoten in der Brust die Meldung selbst verarbeiten können. Der Käfer muss deshalb nicht bei jedem Schritt auf einen Befehl aus dem Kopf warten.\n\nZu deiner Unsicherheit: Das Rückenmark kann Signale aus den Beinen auch selbst verarbeiten und die Muskeln darüber steuern. Es regelt also ebenfalls vor Ort, nur sitzt es auf der Rückenseite in der Wirbelsäule. Dein Vergleich passt.\n\nAls Nächstes sind 4 Lernkarten dieser Einheit fällig. Danach wäre „Kommunikationssignale bei Insekten erklären“ dran. Möchtest du erst die Karten üben und dann weitermachen, oder bleibst du noch bei Fragen zum Nervensystem?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d74b252b-217f-563c-8263-8062a1442d2e",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "62893858-64fb-5789-ad98-51b88e0de133"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kommunikationssignale bei Insekten erklären\n\nEine Honigbiene bringt Nektar von einer Blüte in den Stock. Wie finden andere Bienen von dort den Weg zum Nektar?\n\nDas sagt die Biologie dazu:\n\n- **Schwänzeltanz:** Auf der senkrechten Wabe läuft die Sammlerin ein Stück geradeaus und wackelt dabei mit dem Hinterleib. Im Bogen kehrt sie zurück und wiederholt den Lauf. Andere Bienen folgen ihr dicht und spüren die Bewegungen.\n- **Richtung:** Beim geraden Lauf steht „oben“ für die Richtung zur Sonne. Läuft die Biene schräg nach links oben, liegt das Ziel links von der Sonnenrichtung.\n- **Entfernung:** Je länger der gerade Lauf dauert, desto weiter ist bei ähnlichem Gelände meist der Weg.\n- **Am Ziel:** Der Tanz verrät nur das Gebiet. Dort können Blütenduft und UV-Streifen auf der Blüte die Bienen zum Nektar führen.\n- **Signal:** Ein Signal ist ein Zeichen, das bei einem Empfänger eine Reaktion auslösen kann.\n- **Innerartliche Kommunikation:** Senderin und Empfängerin gehören zur selben Art. Beispiele sind der Tanz, die Duftspur vieler Ameisen und das Zirpen eines Grillenmännchens.\n- **Zwischenartliche Kommunikation:** Zwei Arten sind beteiligt, zum Beispiel Blüte und Biene. Die Blüte plant dabei nichts.\n\n**Aufgabe: Wohin fliegt die Sammlerin?**\nAm selben Stock tanzen fast gleichzeitig zwei Honigbienen. Das Gelände ist ähnlich, die Zahlen sind Beispieldaten.\n\n- Die erste schwänzelt bei jedem geraden Lauf 0,6 s lang senkrecht nach oben.\n- Die zweite schwänzelt 1,2 s lang schräg nach rechts oben.\n\nEin blühender Garten liegt in Sonnenrichtung. Eine weiter entfernte Wiese liegt schräg rechts davon.\n\n1. Welche Sammlerin weist auf welches Ziel hin? Begründe mit Richtung und Dauer.\n2. Auf der Wiese weicht ein Vogel einer schwarz-gelben Wespe aus. Er hat schon einmal einen Wespenstich abbekommen. Erkläre, wie die Färbung sein Verhalten beeinflussen kann.\n3. Vergleiche die Wespenfärbung mit dem Tanz: Wer gibt jeweils das Signal, wer empfängt es, und zu welcher Form der Kommunikation gehört es?\n\nAntworte gern in deinen eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "62893858-64fb-5789-ad98-51b88e0de133",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62893858-64fb-5789-ad98-51b88e0de133",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d822550-c14a-52ee-9908-6bcb873afdd6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "62893858-64fb-5789-ad98-51b88e0de133",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62893858-64fb-5789-ad98-51b88e0de133",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die erste Biene schwänzelt senkrecht nach oben, also zeigt sie in Richtung der Sonne. Ihr Lauf dauert nur 0,6 s, das Ziel ist also näher. Das passt zum blühenden Garten. Die zweite Biene läuft schräg nach rechts oben, das Ziel liegt also rechts von der Sonnenrichtung. Ihr Lauf dauert 1,2 s, also ist der Weg weiter. Das passt zur Wiese. Kurz geprüft: Richtung und Dauer passen bei beiden zusammen.\n\n2. Die schwarz-gelbe Färbung ist ein Signal, das der Vogel sehen kann. Er hat schon einmal einen Stich bekommen und verbindet die Färbung mit dem schlechten Erlebnis. Beim nächsten Mal löst die Färbung bei ihm die Reaktion aus, dass er der Wespe ausweicht. So schützt die Färbung die Wespe.\n\n3. Beim Tanz ist die Sammlerin die Senderin. Die anderen Bienen im Stock sind die Empfängerinnen. Das ist innerartliche Kommunikation, denn alle gehören zur selben Art. Bei der Wespenfärbung ist die Wespe die Senderin, auch wenn sie nichts plant. Der Vogel ist der Empfänger. Das ist zwischenartliche Kommunikation, weil zwei verschiedene Arten beteiligt sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All criteria shown; save.",
+    "Das Lernziel „Kommunikationssignale bei Insekten erklären“ ist nach meiner Einschätzung gemeistert, und ich habe es gespeichert.\n\n- **Tanz:** Du hast beide Ziele mit Richtung und Dauer begründet. Die erste Biene (senkrecht nach oben, 0,6 s) weist auf den Garten in Sonnenrichtung. Die zweite (schräg rechts oben, 1,2 s) weist auf die weitere Wiese.\n- **Wespenfärbung:** Du hast sie mit der Erfahrung des Vogels erklärt. Er verbindet Schwarz-Gelb mit dem Stich und weicht deshalb aus.\n- **Vergleich:** Beim Tanz sind Sammlerin und Stockbienen Senderin und Empfängerinnen, das ist innerartlich. Bei der Färbung sind Wespe und Vogel beteiligt, das ist zwischenartlich. Dass die Wespe dabei nichts plant, hast du auch richtig bemerkt.\n\nAls Nächstes sind 4 Lernkarten dieser Einheit fällig. Danach wäre „Ein Klicken in der Nacht“ dran. Das ist eine Prüfung zu den Klicklauten von Fledermaus und Falter. Ist das in Ordnung, oder möchtest du noch bei Fragen zu den Insektensignalen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "62893858-64fb-5789-ad98-51b88e0de133",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "62893858-64fb-5789-ad98-51b88e0de133",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Klicken in der Nacht\n\nDas ist eine Prüfung. Du arbeitest allein an allen Teilen und gibst einmal komplett ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\nStell dir vor, eine Fledermaus jagt einen Nachtfalter der Art *Cycnia tenera*. Beide hören Ultraschall, also Töne, die für uns zu hoch sind. Die Fledermaus ruft. Der Falter wirft einen Teil des Schalls als Echo zurück.\n\n**A · Auf der Jagd**\n\nEin Modell greift für jedes Tier einen Hinweis heraus. Je früher die Fledermaus nach ihrem Ruf das Echo hört, desto näher ist die Beute. Der Falter hört die Rufe. Kürzere Abstände zwischen den Rufen stehen im Modell für eine spätere Phase des Angriffs.\n\nDie Tabelle zeigt erfundene Beispiele. Die Zeiten stehen in Millisekunden, also Tausendsteln einer Sekunde.\n\n| Szene | Von Ruf zu Ruf beim Falter | Vom Ruf zum Echo bei der Fledermaus |\n| --- | --- | --- |\n| P | 60 ms | 14 ms |\n| Q | 60 ms | 8 ms |\n| R | 30 ms | 14 ms |\n| S | 30 ms | 8 ms |\n| T | 90 ms | 14 ms |\n\n1. Vergleiche P und T. Erkläre anhand der Zeiten, für welches Tier sich im Modell etwas ändert und was sich ändert. Warum bleibt offen, ob die Fledermaus die beiden Szenen in der Natur unterscheiden kann?\n2. Zu einer Aufnahme fehlt der Buchstabe. Verglichen mit Q zeigt das Modell für den Falter eine spätere Angriffsphase und für die Fledermaus eine weiter entfernte Beute. Welche Szene passt? Begründe. Schließe auch eine Szene aus, die zu nur einem der beiden Hinweise passt.\n3. Der Falter und die Fledermaus geraten in eine Windböe. Sinneszellen melden eine Änderung der Flügelstellung. Beim Falter sitzen die Flügel an der Brust. Bei der Fledermaus, einem Wirbeltier, sind sie umgebildete Vorderbeine. Vergleiche, wie die Steuerung der Flugmuskeln zum Körperbau beider Tiere passt. Geh darauf ein, wo im Rumpf Signale verlaufen und verarbeitet werden können und was diese Lage leistet. Beschreibe auch, wo die Flugmuskeln jeweils am Skelett ziehen.\n\n**B · Wer hört zu?**\n\nDer Falter schmeckt Fledermäusen schlecht. Wenn eine Fledermaus ihn angreift, erzeugt er mit dünnen Platten an der Brust Ultraschallklicks. Fledermäuse, die schon solche Falter im Maul hatten, können daraufhin abdrehen. Auch bei der Partnersuche klicken Männchen in der Nähe eines Weibchens derselben Art. In einem Versuch begünstigten die Klicks die Paarung, wenn der Duft des Männchens fehlte.\n\n„Die Klicks warnen vor schlecht schmeckender Beute“, sagt eine Stimme in einem erfundenen Hörspiel. „Also warnt das Männchen auch das Weibchen.“\n\n4. Prüfe diese Deutung. Erkläre die Bedeutung der Klicks für beide Empfänger und ordne die Fälle der innerartlichen und der zwischenartlichen Kommunikation zu. Beziehe die Erfahrung der Fledermaus in deine Erklärung ein.\n\n---\n\nSchick mir deine Antworten, wenn du fertig bist. Gib sie bitte als eine vollständige Abgabe ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3d822550-c14a-52ee-9908-6bcb873afdd6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1:** P und T haben bei der Fledermaus gleiche Zeiten (14 ms). Beim Falter dagegen sind die Rufabstände verschieden, 60 ms bei P und 90 ms bei T. Für den Falter ändert sich im Modell also etwas: Bei T sind die Abstände länger, was für eine frühere Phase des Angriffs steht. Die Fledermaus bekommt in beiden Szenen denselben Echo-Hinweis, also die gleiche Entfernung. Ob sie P und T in der Natur unterscheiden kann, bleibt offen. Das Modell greift nur einen Hinweis heraus, und die Zahlen sind erfundene Beispiele. Ob die Fledermaus noch andere Hinweise nutzt, zeigt die Tabelle nicht.\n\n**A2:** Q hat 60 ms und 8 ms. Eine spätere Phase heißt für den Falter kürzere Abstände, also weniger als 60 ms (30 ms). Eine weiter entfernte Beute heißt für die Fledermaus ein späteres Echo, also mehr als 8 ms (14 ms). Das passt nur zu R (30 ms und 14 ms). Ausgeschlossen ist S (30 ms und 8 ms): Der Falter-Hinweis passt, aber das Echo kommt gleich früh wie bei Q, die Beute ist also nicht weiter weg. Auch P (60 ms und 14 ms) passt nur zu einem Hinweis. Die Fledermaus-Seite stimmt, aber beim Falter ändert sich nichts.\n\n**A3:**\n- **Falter:** Die Flügel sitzen an der Brust. Dort liegen auch die Nervenknoten des Bauchmarks auf der Bauchseite. Die Meldung der Sinneszellen kann direkt dort verarbeitet werden, und Nerven leiten das Signal zu den Flugmuskeln. Das geht schnell, weil nicht jedes Mal ein Befehl vom Kopf nötig ist. Die Flugmuskeln ziehen von innen am Außenskelett.\n- **Fledermaus:** Das Rückenmark verläuft geschützt in der Wirbelsäule auf der Rückenseite. Es kann die Meldung aus den Flügeln vor Ort verarbeiten, und das Gehirn kann beteiligt sein. Nerven führen zu den Flugmuskeln. Diese ziehen an Knochen des Innenskeletts, also an den umgebildeten Vorderbeinen.\n- **Vergleich:** Bei beiden liegt die Verarbeitung nah an den Flügeln. Die Wege sind kurz, und die Flügelstellung kann bei einer Böe schnell angepasst werden. Der Aufbau ist aber verschieden: Bauchmark mit Knoten und Außenskelett beim Falter, Rückenmark und Knochen bei der Fledermaus.\n\n**B4:** Die Deutung stimmt nicht ganz, denn dasselbe Signal hat für die beiden Empfänger verschiedene Bedeutungen.\n- **Fledermaus:** Die Klicks können als Warnung wirken. Eine Fledermaus, die schon einmal einen schlecht schmeckenden Falter im Maul hatte, verbindet die Klicks mit dieser Erfahrung und dreht ab. Das ist zwischenartliche Kommunikation, weil zwei Arten beteiligt sind. Der Falter plant dabei nichts. Eine Fledermaus ohne diese Erfahrung kennt die Bedeutung vielleicht nicht.\n- **Weibchen:** Die Klicks des Männchens begünstigen die Paarung, vor allem wenn der Duft fehlt. Sie warnen das Weibchen nicht, sondern helfen bei der Partnersuche. Das ist innerartliche Kommunikation, weil Männchen und Weibchen zur selben Art gehören.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Ein Klicken in der Nacht“ ist bestanden und gespeichert.\n\n**Auswertung nach Aufgabenteilen**\n- **A1 (3/3):** Du hast P und T richtig verglichen. Der Falter hört in P kürzere Rufabstände (60 statt 90 ms), das steht im Modell für eine spätere Angriffsphase. Die Fledermaus hört in beiden Szenen das Echo nach 14 ms, die Entfernung ist im Modell also gleich. Dass offen bleibt, ob sie die Szenen in der Natur unterscheiden kann, hast du mit weiteren möglichen Hinweisen begründet. Die Musterlösung nennt als Beispiel die Richtung des Echos.\n- **A2 (3/3):** Die Szene R passt. Der Rufabstand sinkt auf 30 ms, das Echo kommt erst nach 14 ms. S und P hast du richtig ausgeschlossen, weil sie jeweils nur einen Hinweis erfüllen.\n- **A3 (3/3):** Beim Falter verarbeiten die bauchseitigen Nervenknoten in der Brust die Meldung auf kurzem Weg, und die Flugmuskeln ziehen innen am Außenskelett. Bei der Fledermaus liegt das Rückenmark geschützt in der Wirbelsäule, und die Muskeln ziehen an Knochen. Den Vergleich der kurzen Wege bei einer Böe hast du auch richtig gezogen.\n- **B (3/3):** Die Klicks haben für beide Empfänger eine andere Bedeutung. Für die Fledermaus sind sie ein zwischenartliches Warnsignal, das auf ihrer Erfahrung mit schlecht schmeckender Beute beruht. Für das Weibchen sind sie ein innerartliches Balzsignal. Deshalb stimmt die Deutung des Hörspiels nicht.\n\nAls Nächstes sind 4 Lernkarten dieser Einheit fällig. Danach wäre „Verhalten mit Attrappenversuchen untersuchen“ dran. Ist das in Ordnung, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8",
+      "expectedStateVersion": 57,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "411e9e14-a44d-5fad-b1f0-0d5882bbb7c8",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3d822550-c14a-52ee-9908-6bcb873afdd6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 16.2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhalten mit Attrappenversuchen untersuchen\n\nEin Stichling schießt in einem Film auf einen Pappfisch zu. Kurz darauf zieht eine fast gleiche Pappfigur vorbei, und er bleibt beim Nest. Was hat sich geändert?\n\n**Attrappen:** Das sind Nachbildungen, an denen du gezielt ein Merkmal änderst. Hier hat eine Attrappe einen roten Bauch, die andere einen hellen. Größe, Abstand und Bewegung bleiben gleich. Die helle Attrappe ist die Kontrolle. An ihr siehst du, wie der Fisch auch ohne das Rot reagiert.\n\n**Zählen:** Ein Vorstoß zählt, wenn der Fisch rasch auf die Attrappe zuschwimmt, bis die Schnauze fast an der Scheibe ist. Erst nach dem Abdrehen kann ein neuer Vorstoß zählen. „Er ist wütend“ kannst du im Film nicht direkt beobachten.\n\n**Beispiel:** Ein Männchen, das sein Nest verteidigt, macht 6 Vorstöße auf die rote und 1 auf die helle Attrappe. Ein Männchen außerhalb der Fortpflanzungszeit macht bei jeder 1 Vorstoß.\n\n**Deutung:** Das Rot am Bauch ist ein Reiz, der einen Vorstoß auslösen kann. Die Bereitschaft, das Nest zu verteidigen, ist ein innerer Faktor, der dabei mitwirken kann. „Rot wirkt bei jedem Stichling gleich“ passt schon zu diesen Strichlisten nicht. Sicherer wäre ein Vergleich derselben Männchen in beiden Phasen, und zwar bei vielen Tieren.\n\n**Aufgabe: Ein Streifen vor der Kröte**\n\nTeil 1: Beobachte, wenn möglich, vom Fenster aus 5 Minuten lang einen Vogel am Boden. Bleib auf Abstand. Notiere für jedes Senken des Kopfes, ob der Schnabel den Boden berührt. Wie viele Kontakte hättest du zu viel gezählt, wenn jedes Senken zählen würde? Falls kein Vogel zu sehen ist, nutze diese Beispielfolge:\n\n- Der Kopf geht hinunter, der Schnabel berührt den Boden.\n- Der Kopf geht hoch, dann wieder hinunter und ohne Berührung hoch.\n- Beim nächsten Senken berührt der Schnabel den Boden.\n\nTeil 2: Bei einer Kröte kommt es darauf an, wann sie wirklich nach einer Wurmattrappe schnappt. In diesen erfundenen Filmfolgen steht D für eine Drehung zum Streifen und M für das Öffnen des Mauls mit vorschnellender Zunge. Ein Schrägstrich trennt die Durchgänge. Der schwarze Streifen steht still oder bewegt sich der Länge nach. Die Durchgänge sind gleich lang.\n\n| Zeitpunkt | Bewegt | Still |\n| --- | --- | --- |\n| Vor der üblichen Fütterung | DM / DM / D / DM / DM | D / D / DM / D / D |\n| Nach dem Fressen | D / DM / D / D / D | D / D / D / D / D |\n\n1. Notiere für jeden Film die Zahl der Schnappbewegungen.\n2. Was spricht für ein Zusammenspiel von Bewegung und Hunger?\n3. Warum könnte auch die Zeit seit Beginn der Beobachtung eine Rolle spielen?\n4. Vor und nach dem Fressen kam jeweils zuerst der bewegte Streifen. Welche andere Erklärung ist dadurch möglich, und wie würdest du sie prüfen?\n\nAntworte gern in deinen eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5dd66bfd-616f-5a2a-be7c-49aaf12581a0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 2
+   }
+  }
+ ]
+}

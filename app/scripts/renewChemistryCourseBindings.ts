@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Renews the digests that bind the Chemistry catalog after reviewed edits of goals and closing tasks: the semantic-kind
+ * Renews the digests that bind the Chemistry or Biology catalog after reviewed edits of goals and closing tasks: the semantic-kind
  * ledger and the current offer receipt of the Physics arrow check, which lists every catalog. It changes no decision and
  * no text.
  *
- *   npx tsx scripts/renewChemistryCourseBindings.ts --goal <goalId> [--goal <goalId> ...] [--write]
+ *   npx tsx scripts/renewChemistryCourseBindings.ts [--subject biologie] --goal <goalId> [--goal <goalId> ...] [--write]
  *
  * Name every goal whose catalog entry changed. An entry that was not named stays as it is, and the graph check reports it.
  */
@@ -20,17 +20,19 @@ const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf
 const args = process.argv.slice(2)
 const named: string[] = []
 let write = false
+let subject = 'chemie'
 while (args.length) {
   const arg = args.shift()
   if (arg === '--write') write = true
   else if (arg === '--goal' && args[0]) named.push(args.shift()!)
-  else throw new Error('Usage: renewChemistryCourseBindings.ts --goal <goalId> [--goal <goalId> ...] [--write]')
+  else if (arg === '--subject' && ['chemie', 'biologie'].includes(args[0])) subject = args.shift()!
+  else throw new Error('Usage: renewChemistryCourseBindings.ts [--subject biologie] --goal <goalId> [--goal <goalId> ...] [--write]')
 }
 if (!named.length) throw new Error('Name the changed goals')
 
-const catalog: SkillLandscape = read(gymnasium + 'canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json')
+const catalog: SkillLandscape = read(gymnasium + `canonical/DE_DEU_S_GYM_CANONICAL_${subject.toUpperCase()}.de.json`)
 const goals = new Map(catalog.goals.map(goal => [goal.id, goal]))
-const ledgerPath = gymnasium + 'quality/goal-book-publication/chemie.semantic-kinds.json'
+const ledgerPath = gymnasium + `quality/goal-book-publication/${subject}.semantic-kinds.json`
 const ledger = read(ledgerPath) as {
   counts: Record<string, number>; decisions: ({ goalId: string; sourceFingerprint: string } & Record<string, string>)[]
 }

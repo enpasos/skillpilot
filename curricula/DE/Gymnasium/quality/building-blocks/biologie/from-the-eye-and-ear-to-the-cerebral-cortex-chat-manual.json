@@ -1,0 +1,1126 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "ad9138d7-aa15-51d2-86d8-365604e39819",
+ "label": "from-the-eye-and-ear-to-the-cerebral-cortex",
+ "title": "Vom Auge und Ohr zur Hirnrinde",
+ "taskId": "05658738-2faf-5de8-bb62-a460af8fb068",
+ "contentSha256": "sha256:7478636865118c31a075cfe1c1d1c3ab89c09d887d1b23c1593c2680a766cec5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 10: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 14: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 10: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll call it again with the correct one.\"",
+  "turn 14: working note in German before render_skillpilot_goal_visualization: \"Ich habe den Namen falsch geschrieben. Ich rufe das Tool mit dem richtigen Namen auf.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:58e5473741702d9a7bf8bbcfc6f549715c0cc8a54cc5a3698b7b3ddf467a171e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-78854a74",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "the-fruit-fly-as-a-model-for-development",
+   "from-the-eye-and-ear-to-the-cerebral-cortex",
+   "learning-in-models-and-experiments"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 33,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-78854a74/manual/walk-manual-transcript-33.json",
+   "finalSha256": "sha256:44b400cec0b305713e331e8f5e59a1deeae78362bc80b4c3c80dcb69e82af437",
+   "sha256": "sha256:d9bc69ce42e1a7705c09aafa89691326cf60d7615fec3eb60fed0840f0084221",
+   "bytes": 132786,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+     "completed": true,
+     "turn": 11,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+     "completed": true,
+     "turn": 15,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "97a15c19-c345-589e-8b3c-9f2b97a60095",
+     "completed": true,
+     "turn": 17,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 13,
+   "conversation": 3,
+   "stoppedAtGoalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 14,
+   "newLearningSession": true,
+   "resumedAtGoalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "05658738-2faf-5de8-bb62-a460af8fb068",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f87b152eedffedc1ae4a82480489fc93e7f2a73dbe8a6ebd838e7360743ffb7",
+    "rubricRevision": "sha256:e8faab27e8532443db92fa4d3f0e43efab8b96411bf96effe449d877229049ae",
+    "fingerprint": "sha256:beea32be45e73d5c815a842780267418c858e34597ef54eebb3c34feddbee2da",
+    "passedAt": "2026-12-25T10:27:30.143143Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 18,
+   "taskCoverage": 0.892,
+   "handedInTurn": 19,
+   "evaluatedInTurn": 19,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 19,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 19,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f87b152eedffedc1ae4a82480489fc93e7f2a73dbe8a6ebd838e7360743ffb7",
+    "rubricRevision": "sha256:e8faab27e8532443db92fa4d3f0e43efab8b96411bf96effe449d877229049ae",
+    "fingerprint": "sha256:beea32be45e73d5c815a842780267418c858e34597ef54eebb3c34feddbee2da",
+    "passedAt": "2026-12-25T10:27:30.143143Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+   "toTitle": "LTP und LTD an gegebenen Befunden einordnen",
+   "to": {
+    "block": "learning-in-models-and-experiments",
+    "unitId": "30d751c8-7d9c-5585-a52b-09e34ac3357c"
+   },
+   "turn": 20,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "97a15c19-c345-589e-8b3c-9f2b97a60095",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "05658738-2faf-5de8-bb62-a460af8fb068",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 10,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll call it again with the correct one."
+  },
+  {
+   "turn": 14,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Ich habe den Namen falsch geschrieben. Ich rufe das Tool mit dem richtigen Namen auf."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:24:20.355Z",
+   "endedAt": "2026-12-25T10:25:15.225Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:25:16.017Z",
+   "endedAt": "2026-12-25T10:27:57.183Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9499943f-89b7-54e3-9fe2-e90404beaa4a": "Sinnesorgane untersuchen",
+  "146d70e0-b494-59fa-b8b6-29da18b36893": "Sehbahn und Verarbeitung",
+  "97a15c19-c345-589e-8b3c-9f2b97a60095": "Hörbahn und Schallverarbeitung",
+  "05658738-2faf-5de8-bb62-a460af8fb068": "Die Zeichen der Raumkapsel",
+  "c9a06264-cce2-54dd-9604-46dd5949f02e": "LTP und LTD an gegebenen Befunden einordnen",
+  "4f631f78-e13a-58e5-9092-f4db0b8d377a": "Hebb-Regel als gegebenes Lernmodell anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.9911,
+  "learnerUsd": 0.2924,
+  "totalUsd": 1.2835
+ },
+ "startedAt": "2026-12-25T10:24:20.355Z",
+ "finishedAt": "2026-12-25T10:27:57.183Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sinnesorgane untersuchen\n\nStell dir vor, auf dem Tisch liegt ein Handy. Mal leuchtet das Display auf, mal klingelt es. In beiden Fällen leiten Nerven elektrische Signale. Woran erkennt dein Gehirn dann, was gerade passiert?\n\nHier ist ein Beispiel, an dem du das selbst durchdenken kannst:\n\n**Hinter dem Vorhang**\n\nIn einem Schattentheater steht eine klappernde Holzfigur hinter einem dünnen weißen Tuch. Das Tuch lässt Licht durch. Aus jedem kleinen Lichtpunkt wird dabei ein verwaschener Fleck. Der Umriss der Figur ist unscharf. Das Klappern ist gut zu hören.\n\n1. Erkläre, warum selbst ein scharf auf das Tuch eingestelltes Auge die feinen Kerben am Rand der Figur kaum erkennt.\n2. Verfolge das Klappern von der Luft bis zu den Haarzellen.\n3. Nun hält die Figur still. Eine Lampe hinter dem Tuch flackert lautlos. Wie ändert sich dadurch die Signalübertragung in den beleuchteten Stellen der Netzhaut beim Hellwerden? Was erwartest du gleichzeitig an den Haarzellen?\n\nSchreib mir gern deine erste Idee. Wenn dir etwas davon neu ist, erkläre ich dir die Wege von Licht und Schall zuerst Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "146d70e0-b494-59fa-b8b6-29da18b36893"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll call it again with the correct one.",
+    "Dein aktives Lernziel: Sinnesorgane untersuchen\n\nDu kannst schon erklären, wie ein Bild auf der Netzhaut entsteht und wie Reize aufgenommen werden. Jetzt geht es darum, Auge und Ohr gemeinsam zu betrachten. Nerven leiten in beiden Fällen elektrische Signale. Woher weiß das Gehirn dann, ob das Handy aufleuchtet oder klingelt?\n\n**Aufgabe: Hinter dem Vorhang**\n\nIn einem Schattentheater steht eine klappernde Holzfigur hinter einem dünnen weißen Tuch. Das Tuch lässt Licht durch. Aus jedem kleinen Lichtpunkt wird dabei ein verwaschener Fleck. Der Umriss der Figur ist unscharf. Das Klappern ist gut zu hören.\n\n1. Erkläre, warum selbst ein scharf auf das Tuch eingestelltes Auge die feinen Kerben am Rand der Figur kaum erkennt.\n2. Verfolge das Klappern von der Luft bis zu den Haarzellen.\n3. Nun hält die Figur still. Eine Lampe hinter dem Tuch flackert lautlos. Wie ändert sich dadurch die Signalübertragung in den beleuchteten Stellen der Netzhaut beim Hellwerden? Was erwartest du gleichzeitig an den Haarzellen?\n\nSchreib einfach auf, was du dazu weißt. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich dir den fehlenden Zusammenhang."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "146d70e0-b494-59fa-b8b6-29da18b36893"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+      "expectedStateVersion": "16"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Das Tuch streut das Licht, daher ist das Bild schon auf dem Tuch unscharf. Mein Auge kann zwar scharf auf das Tuch stellen, aber auf der Netzhaut entsteht nur ein scharfes Bild von dem, was auf dem Tuch ist, und das ist schon verwaschen. Die feinen Kerben gehen im Tuch verloren, bevor das Licht ins Auge kommt. Benachbarte Lichtpunkte überlappen sich, und der Kontrast zwischen Figur und Hintergrund wird kleiner. Die Zapfen können dann den Rand kaum noch unterscheiden. Die Optik des Auges kann diese Information nicht zurückholen.\n\n**Zu 2:** Mein Weg des Klapperns:\n- Schallwellen (Druckschwankungen der Luft) gelangen über Ohrmuschel und Gehörgang zum Trommelfell, das schwingt.\n- Hammer, Amboss und Steigbügel übertragen die Schwingung und verstärken sie, weil sie als Hebel wirken und die Fläche des Trommelfells viel größer ist als die des ovalen Fensters.\n- Der Steigbügel drückt aufs ovale Fenster. Dadurch schwingt die Flüssigkeit (Perilymphe) in der Schnecke. Das runde Fenster gleicht den Druck aus.\n- Die Flüssigkeitswelle lässt die Basilarmembran schwingen. Hohe Töne wirken eher nahe dem ovalen Fenster, tiefe eher an der Spitze.\n- Im Corti-Organ werden die Haarzellen gegen die Tektorialmembran bewegt. Dadurch knicken ihre Sinneshärchen (Stereozilien) ab.\n- Das öffnet Ionenkanäle (Kalium strömt ein), die Haarzelle depolarisiert und gibt Transmitter ab. Die Fasern des Hörnervs bilden daraufhin Aktionspotenziale.\n\n**Zu 3:** Beim Hellwerden werden Stäbchen und Zapfen hyperpolarisiert, nicht depolarisiert. Im Dunkeln sind die Natriumkanäle durch cGMP offen, die Zelle ist leicht depolarisiert und setzt dauernd Glutamat frei. Bei Licht ändert sich das Retinal im Sehfarbstoff, und eine Signalkette senkt die cGMP-Konzentration. Die Natriumkanäle schließen sich, die Zelle hyperpolarisiert, und sie gibt weniger Glutamat ab. Die Signalübertragung an den beleuchteten Stellen nimmt also ab, obwohl es heller wird.\n\nAn den Haarzellen erwarte ich dabei keine Änderung. Die Figur klappert nicht, also werden die Stereozilien nicht ausgelenkt, und die Haarzellen bleiben beim Ruhewert mit geringer Grundaktivität. Licht ist für sie kein adäquater Reiz.\n\nUnsicher bin ich bei der Frage, woher das Gehirn weiß, ob es Licht oder Schall ist. Ich vermute, dass es daran liegt, welche Nervenbahn und welches Hirnareal das Signal erreicht, weil die Aktionspotenziale selbst gleich aussehen. Stimmt das, und wie hängt es mit den Bipolarzellen zusammen, die nach den Stäbchen kommen?",
+   "coach": [
+    "Das Lernziel **Sinnesorgane untersuchen** ist nach meiner Einschätzung gemeistert und gespeichert. Das war eine sehr starke Antwort.\n\n- **Unscharfer Rand:** Das Tuch streut das Licht schon vor dem Auge. Das scharfe Netzhautbild zeigt deshalb nur das verwaschene Bild vom Tuch. Die Information über die Kerben fehlt dann, und die Optik kann sie nicht zurückholen. Das hast du richtig erklärt.\n- **Schallweg:** Du hast ihn lückenlos verfolgt, vom Trommelfell über die Gehörknöchelchen und das ovale Fenster bis zu den Haarzellen. Auch die Verstärkung über die Flächen und der Ionenstrom (Kalium) durch die Kanäle stimmen.\n- **Hellwerden:** Hyperpolarisation, weniger Glutamat im Licht und keine Änderung an den Haarzellen sind richtig. Das flackernde Licht ist für die Haarzellen kein adäquater Reiz.\n\nDeine Vermutung zu deiner Unsicherheit stimmt. Die Aktionspotenziale sehen in beiden Nerven gleich aus. Entscheidend ist, über welche Bahn sie ankommen. Die Sehbahn führt zur Sehrinde und die Hörbahn zur Hörrinde.\n\nDeine Frage zu den Bipolarzellen ist der Einstieg ins nächste Thema, **Sehbahn und Verarbeitung**. Die Bipolarzellen geben die Signale der Stäbchen und Zapfen weiter, und dort wird auch geklärt, wie sie das tun.\n\nPasst es, dass wir mit der Sehbahn weitermachen? Oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "146d70e0-b494-59fa-b8b6-29da18b36893"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sehbahn und Verarbeitung\n\nDeine Frage vom Ende passt hier genau. Die Bipolarzellen sind die Schaltzellen zwischen den Lichtsinneszellen und den Ganglienzellen. Sie verrechnen die Signale benachbarter Stellen miteinander. Dadurch kann eine Ganglienzelle auf einen Unterschied zwischen Mitte und Umfeld ihres Bereichs reagieren, statt nur auf die Helligkeit.\n\nDieses Ziel hat zwei Teile:\n\n- **Verrechnung in der Netzhaut:** Eine Ganglienzelle kann zum Beispiel auf eine dunkle Mitte mit hellem Umfeld besonders stark antworten. Sind Mitte und Umfeld beide dunkel, antwortet sie schwächer. Am Rand eines schwarzen Strichs antwortet sie deshalb stärker als in seinem Inneren.\n- **Weg ins Gehirn:** Die Fasern der Ganglienzellen bilden den Sehnerv. An der Sehnervenkreuzung wechseln nur die Fasern der nasenseitigen Netzhauthälften die Seite. Von dort geht es über den Thalamus zur Sehrinde. Entscheidend ist, auf welche Netzhauthälfte das Bild fällt. Der Satz „Das linke Auge meldet alles nach rechts“ ist falsch.\n\n**Aufgabe: Der Pfeil auf der Anzeigetafel**\n\nIn einem Modell blickt ein Auge auf die Mitte einer Anzeigetafel. Das andere Auge ist abgedeckt. Knapp rechts von der Mitte erscheint ein schwarzer Pfeil auf weißem Grund. Seine Signale erreichen die Sehrinde, ohne an der Sehnervenkreuzung die Seite zu wechseln.\n\n1. Welches Auge ist offen?\n2. Verfolge den Weg vom Bild des Pfeils auf der Netzhaut bis zur Sehrinde.\n3. Vergleiche dabei die Antwort einer Ganglienzelle, deren Mitte am Rand noch auf dem schwarzen Pfeil liegt, mit der Antwort einer gleichartigen Zelle, deren Mitte und Umfeld ganz im Pfeil liegen. Nimm dafür den Zelltyp aus der Lektion, also dunkle Mitte mit hellem Umfeld.\n4. Dann wird bei gleicher Blickrichtung die Abdeckung getauscht. Welche Strecke des Weges ändert sich, und was bleibt gleich?\n\nSchreib auf, was du weißt. Wenn dir ein Teil unklar ist, sag es, dann erkläre ich dir die fehlende Verbindung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97a15c19-c345-589e-8b3c-9f2b97a60095"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Die Aufgabe „Der Pfeil auf der Anzeigetafel“ bleibt für dich bereit."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben. Ich rufe das Tool mit dem richtigen Namen auf.",
+    "Dein aktives Lernziel: Sehbahn und Verarbeitung\n\nSchön, dass du weiterlernst! Dieses Ziel baut auf „Gehirnprozesse deuten“ auf, das du schon nachgewiesen hast.\n\n**Die Frage:** Du schaust auf das Wort „Eis“. Knapp links davon steht ein dickes Ausrufezeichen, und beide Augen sehen es. Wie kommen die Signale aus beiden Augen auf dieselbe Gehirnhälfte?\n\n**Kurz erklärt:**\n1. **Gesichtsfeld und Netzhaut:** Licht von links trifft nach der Brechung im Auge auf die rechte Hälfte jeder Netzhaut. Im linken Auge ist das die nasenseitige Hälfte, im rechten Auge die schläfenseitige.\n2. **Verarbeitung in der Netzhaut:** Schaltzellen lassen benachbarte Stellen einander beeinflussen. Eine Ganglienzelle kann zum Beispiel auf eine dunkle Mitte mit hellem Umfeld besonders stark antworten. Deshalb antwortet sie am Rand eines schwarzen Strichs stärker als in seinem Inneren.\n3. **Sehnervenkreuzung:** Nur die Fasern der nasenseitigen Hälften kreuzen. Die schläfenseitigen bleiben auf ihrer Seite.\n4. **Weg ins Gehirn:** Die Signale laufen zum Thalamus und von dort zur Sehrinde derselben Seite. Dort reagieren manche Nervenzellen besonders stark auf senkrechte Kanten.\n\nDer Merksatz dazu: Die Hälfte des Gesichtsfelds bestimmt, welche Seite der Sehrinde die Signale erhält. Entscheidend ist also, auf welche Netzhauthälfte das Bild fällt, und nicht, welches Auge es sieht.\n\n**Deine Aufgabe: „Der Pfeil auf der Anzeigetafel“**\nIn einem Modell blickt ein Auge auf die Mitte einer Anzeigetafel. Das andere Auge ist abgedeckt. Knapp rechts von der Mitte erscheint ein schwarzer Pfeil auf weißem Grund. Seine Signale erreichen die Sehrinde, ohne an der Sehnervenkreuzung die Seite zu wechseln.\n\n1. Welches Auge ist offen?\n2. Verfolge den Weg vom Bild des Pfeils auf der Netzhaut bis zur Sehrinde.\n3. Vergleiche die Antwort einer Ganglienzelle, deren Mitte am Rand noch auf dem schwarzen Pfeil liegt, mit der einer gleichartigen Zelle, deren Mitte und Umfeld ganz im Pfeil liegen. Nimm dafür den Zelltyp aus der Erklärung.\n4. Dann wird bei gleicher Blickrichtung die Abdeckung getauscht. Welche Strecke des Weges ändert sich, und was bleibt gleich?\n\nSchreib mir gern deine Gedanken dazu. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich dir diesen Teil nochmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97a15c19-c345-589e-8b3c-9f2b97a60095"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+      "expectedStateVersion": "18"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Offenes Auge:** Der Pfeil liegt rechts vom Blickpunkt, also im rechten Gesichtsfeld. Sein Bild fällt nach der Brechung auf die linke Netzhauthälfte. Nur beim linken Auge ist das die schläfenseitige Hälfte, deren Fasern an der Kreuzung nicht die Seite wechseln. Also ist das linke Auge offen. Die Sehrinde ist dann links, denn rechtes Gesichtsfeld bedeutet linke Sehrinde.\n\n**2. Weg:** Pfeil (rechtes Gesichtsfeld) → Linse und Brechung → Bild auf der linken, schläfenseitigen Netzhauthälfte des linken Auges → Fotorezeptoren → Schaltzellen → Ganglienzellen → Sehnerv → Sehnervenkreuzung, keine Kreuzung, weil die Fasern schläfenseitig sind → linker Tractus opticus → linker Thalamus → linke Sehrinde. Dort reagieren manche Zellen auf die senkrechten Kanten des Pfeils.\n\n**3. Ganglienzellen:** Der Zelltyp aus der Erklärung hat eine dunkle Mitte und ein helles Umfeld. Das ist eine Off-Zentrum-Zelle.\n- Zelle A (Mitte noch auf dem Pfeil, Umfeld zum Teil auf Weiß): Die dunkle Mitte erregt die Zelle, und das helle Umfeld hemmt sie nicht, weil es nur zum Teil dunkel ist. Die Antwort ist stark.\n- Zelle B (Mitte und Umfeld ganz im Pfeil): Die dunkle Mitte erregt, aber das ebenfalls dunkle Umfeld wirkt dagegen. Die Wirkungen gleichen sich weitgehend aus, die Antwort ist schwach.\n\nAlso antwortet A stärker als B. Das passt dazu, dass die Zellen am Rand eines Strichs stärker antworten als in seinem Inneren.\n\n**4. Abdeckung getauscht:** Jetzt ist das rechte Auge offen. Das Bild fällt wieder auf die linke Netzhauthälfte, die beim rechten Auge aber die nasenseitige ist.\n- Das ändert sich: Das Auge und die Netzhauthälfte (nasenseitig statt schläfenseitig) sind andere. Die Fasern kreuzen jetzt an der Sehnervenkreuzung zur linken Seite. Geändert ist also die Strecke vom Auge über den Sehnerv bis zur Kreuzung.\n- Das bleibt gleich: Der Pfeil liegt im rechten Gesichtsfeld, das Bild fällt auf die linke Netzhauthälfte, und die Verarbeitung in der Netzhaut ist dieselbe. Die Strecke ab der Kreuzung über den linken Tractus opticus und den linken Thalamus bis zur linken Sehrinde bleibt ebenfalls gleich.\n\nDas passt zum Merksatz: Entscheidend ist die Netzhauthälfte, nicht das Auge. Habe ich das richtig verstanden?",
+   "coach": [
+    "Ja, das hast du richtig verstanden. Ich habe „Sehbahn und Verarbeitung“ als gemeistert gespeichert.\n\n**Was du gezeigt hast:**\n- **Welches Auge offen ist:** Der Pfeil liegt im rechten Gesichtsfeld, sein Bild fällt also auf die linke Netzhauthälfte. Nur beim linken Auge ist das die schläfenseitige Hälfte, deren Fasern nicht kreuzen. Dein Schluss auf das linke Auge stimmt.\n- **Der Weg:** Du hast ihn lückenlos nachgezeichnet, von der Netzhaut über Sehnerv, Kreuzung, linken Tractus opticus und linken Thalamus bis zur linken Sehrinde.\n- **Die Ganglienzellen:** Dein Ergebnis stimmt. Zelle A am Pfeilrand antwortet stärker als Zelle B im Inneren des Pfeils. Eine kleine Präzisierung: Bei einer Zelle mit dunkler Mitte sorgt ein helles Umfeld nicht nur für „keine Hemmung“. Es verstärkt die Antwort sogar. Deshalb ist der Kontrast am Rand entscheidend.\n- **Der Tausch der Abdeckung:** Du hast sauber getrennt, dass sich der Abschnitt bis zur Kreuzung ändert. Danach bleibt der Weg gleich. Das zeigt, dass du das Prinzip „Netzhauthälfte statt Auge“ wirklich anwenden kannst.\n\nAls Nächstes schlage ich **„Hörbahn und Schallverarbeitung“** vor. Dabei geht es darum, Schalltransduktion und Verarbeitung bis zum auditorischen Cortex zu erklären. Alternativ stehen „LTP und LTD an gegebenen Befunden einordnen“ und „Hebb-Regel als gegebenes Lernmodell anwenden“ zur Wahl.\n\nPasst es dir, mit der Hörbahn weiterzumachen? Oder möchtest du noch bei der Sehbahn bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "146d70e0-b494-59fa-b8b6-29da18b36893",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "97a15c19-c345-589e-8b3c-9f2b97a60095"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 15
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hörbahn und Schallverarbeitung\n\n**Die Frage:** Eine Flöte und eine Tuba spielen gleichzeitig. Du hörst einen hohen und einen tiefen Ton. Wie kann ein einziges Trommelfell beides zugleich übertragen?\n\n**Kurz erklärt:**\n1. **Überlagerung:** Beide Schwingungen überlagern sich am Trommelfell. Über die Gehörknöchelchen setzen sie die Flüssigkeit der Hörschnecke in Bewegung.\n2. **Basilarmembran:** Dieses dünne Band in der Schnecke ist am Eingang steif und gibt zur Spitze hin leichter nach. Wo es am stärksten schwingt, hängt von der Frequenz ab. Der hohe Flötenton bewegt es nahe dem Eingang am stärksten. Der tiefe Tubaton bewegt es weiter zur Spitze hin am stärksten. Deshalb sprechen an verschiedenen Stellen gleichzeitig verschiedene Haarzellen an.\n3. **Transduktion in den inneren Haarzellen:**\n   - Die Bewegung biegt die Härchen.\n   - Biegen sie sich zu den längsten hin, öffnen sich Kanäle in der Membran.\n   - Positive Ionen, vor allem Kalium, strömen ein, und das Zellinnere wird weniger negativ.\n   - Dadurch öffnen sich Calciumkanäle. Calcium strömt ein und löst die Abgabe von Botenstoff aus.\n   - Die angeschlossene Nervenfaser sendet häufiger Impulse. Beim Biegen in die Gegenrichtung sinkt die Abgabe.\n4. **Impulse:** Die Aktionspotenziale sind immer gleich groß. Die Information steckt darin, welche Fasern aktiv sind und wie oft sie feuern. Ein hoher Ton erzeugt also keine größeren Impulse.\n5. **Weg ins Gehirn:** Der Hörnerv führt zum Hirnstamm. Dort können Nervenzellen schon die Ankunftszeiten der Signale beider Ohren vergleichen. Über weitere Stationen und den Thalamus erreichen die Signale aus jedem Ohr die Hörrinde auf beiden Seiten. Auch dort reagieren verschiedene Zellgruppen auf verschiedene Frequenzen.\n\n**Deine Aufgabe: „Ein Ton im Kopfhörer“**\nIn einer Simulation spielt ein Kopfhörer einen tiefen Ton nur am rechten Ohr ab. Kein Schall gelangt zum linken Ohr. Trotzdem reagieren Zellen in der linken Hörrinde.\n\n1. Erkläre diesen Befund von der Basilarmembran bis zur Hörrinde. Beschreibe dabei auch, wie aus der Bewegung der Härchen eine Änderung der Impulsfolge wird.\n2. In einer zweiten Runde schwingt die Basilarmembran wie zuvor. Nun bleiben aber die Calciumkanäle der inneren Haarzellen rechts geschlossen. Welche Antwort auf den Ton erwartest du im rechten Hörnerv und in der linken Hörrinde? Begründe.\n\nSchreib mir gern deine Gedanken dazu. Wenn dir etwas unklar ist, erkläre ich es dir nochmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "97a15c19-c345-589e-8b3c-9f2b97a60095",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97a15c19-c345-589e-8b3c-9f2b97a60095",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c9a06264-cce2-54dd-9604-46dd5949f02e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "97a15c19-c345-589e-8b3c-9f2b97a60095",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97a15c19-c345-589e-8b3c-9f2b97a60095",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erklärung des Befunds:**\nDer tiefe Ton setzt über Trommelfell und Gehörknöchelchen die Flüssigkeit in der rechten Hörschnecke in Bewegung. Die Basilarmembran schwingt dann weit zur Spitze hin am stärksten, weil sie dort leichter nachgibt. Dort werden die inneren Haarzellen gereizt. Ihre Härchen biegen sich zu den längsten hin, und es öffnen sich Kanäle. Kalium strömt ein, das Zellinnere wird weniger negativ, und Calciumkanäle öffnen sich. Calcium strömt ein, und die Zelle gibt mehr Botenstoff ab. Die angeschlossene Nervenfaser feuert dadurch häufiger. Die Impulse sind gleich groß, nur die Frequenz der Impulse steigt. Dass es gerade ein tiefer Ton ist, steckt darin, welche Fasern aktiv sind, nämlich die von der Spitzenregion.\nDer Hörnerv führt zum Hirnstamm. Von dort laufen die Signale über weitere Stationen und den Thalamus zur Hörrinde auf beiden Seiten, nicht nur auf einer. Deshalb reagieren auch in der linken Hörrinde Zellen, obwohl nur das rechte Ohr den Ton bekommt. Dort sind es Zellgruppen, die auf tiefe Frequenzen ansprechen.\n\n**2. Calciumkanäle rechts geschlossen:**\nDie Basilarmembran schwingt wie zuvor, und die Härchen biegen sich auch. Die Kanäle in der Membran öffnen sich, Kalium strömt ein, und die Zelle wird weniger negativ. Aber ohne offene Calciumkanäle strömt kein Calcium ein, also wird kein Botenstoff abgegeben. Die Nervenfaser bekommt kein Signal und feuert nicht häufiger als in Ruhe.\nIm rechten Hörnerv erwarte ich deshalb keine Änderung der Impulsfolge auf den Ton, nur die Grundaktivität. Das gilt für die ganze rechte Seite, weil der Ton nur rechts ankommt. Das linke Ohr bekommt keinen Schall. In der linken Hörrinde erwarte ich daher auch keine Antwort auf den Ton, denn es kommt keine Information an, die weitergeleitet werden kann.\n\nHabe ich das richtig verstanden?",
+   "coach": [
+    "Ja, das hast du richtig verstanden. Ich habe „Hörbahn und Schallverarbeitung“ als gemeistert gespeichert.\n\n**Was du gezeigt hast:**\n- **Ort und Frequenz:** Du hast den tiefen Ton der Schwingung nahe der Schneckenspitze zugeordnet. Außerdem hast du gesehen, dass die Tonhöhe darin steckt, welche Fasern aktiv sind, und nicht in der Impulsgröße.\n- **Transduktion:** Du hast die Kette sauber beschrieben: Härchen biegen sich, Kanäle öffnen sich, Kalium strömt ein, Calciumkanäle öffnen sich, Botenstoff wird abgegeben, und die Impulsrate steigt.\n- **Der Befund:** Du hast erklärt, warum die linke Hörrinde reagiert, obwohl nur das rechte Ohr den Ton bekommt. Der Grund ist die Verschaltung über Hirnstamm und Thalamus zu beiden Seiten.\n- **Geschlossene Calciumkanäle:** Dein Schluss stimmt. Es gibt keine Botenstoffabgabe und keine veränderte Impulsrate im rechten Hörnerv, deshalb auch keine Antwort in der linken Hörrinde. Dass die Härchen sich trotzdem biegen und Kalium einströmt, hast du dabei korrekt eingeordnet.\n\nAls Nächstes schlägt das System **„Die Zeichen der Raumkapsel“** vor. Das ist eine Prüfung zu Reizaufnahme in Auge und Ohr, zur Unterbrechung der Sehbahn und zu Tonfolgen bis zur Hörrinde. Dein Stoff aus den letzten beiden Zielen passt dazu. Alternativ kannst du „LTP und LTD an gegebenen Befunden einordnen“ oder „Hebb-Regel als gegebenes Lernmodell anwenden“ wählen.\n\nMöchtest du mit der Prüfung weitermachen, oder bleibst du noch für Fragen zur Hörbahn?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "97a15c19-c345-589e-8b3c-9f2b97a60095",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "97a15c19-c345-589e-8b3c-9f2b97a60095",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "05658738-2faf-5de8-bb62-a460af8fb068"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Zeichen der Raumkapsel\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher prüfe oder kommentiere ich keine Teile und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Raumfahrtspiel meldet sich eine Kapsel mit schmalen Lichtbalken und kurzen Tönen. Ein Modell zeigt, wie Menschen die Zeichen verarbeiten. Vor jeder Runde wird das Modell zurückgesetzt.\n\n**A · Drei Runden**\n\n**Runde 1:** Die Linse ist zu stark gekrümmt. Die Strahlen von einem Punkt des Balkens treffen sich schon vor der Netzhaut. Im Ohr bewegen sich die Gehörknöchelchen beim gleichen Ton weniger als im unveränderten Modell. Vergleiche, wie die beiden Änderungen den Reiz an den Sinneszellen beeinflussen. Erkläre den Unterschied am Bau von Auge und Ohr. Beginne bei Hornhaut und Trommelfell.\n\n**Runde 2:** Das Modell schaut geradeaus. Ein heller Balken erscheint auf dunklem Grund knapp links oder rechts vom Blickpunkt. Jedes Auge kann beide Stellen erfassen. Nun gibt es genau eine der unten genannten Unterbrechungen. Die Tabelle zeigt, ob die Sehrinde noch auf den Balken reagiert.\n\n| Offenes Auge | Balken links | Balken rechts |\n| --- | --- | --- |\n| links | nein | ja |\n| rechts | ja | nein |\n\nZur Wahl stehen:\n- ein ganzer Sehnerv,\n- alle Fasern, die an der Kreuzung die Seite wechseln,\n- die gesamte rechte Sehbahn hinter der Kreuzung.\n\nWelche Unterbrechung erklärt das Muster? Belege deine Wahl, indem du den normalen Weg der Signale für beide Balken aus beiden Augen von der Netzhaut bis zur Sehrinde in Worten nachzeichnest. Erkläre dabei, wie die Netzhaut die Ränder eines Balkens hervorheben kann.\n\n**Runde 3:** Auf einen hohen Ton folgt ein tiefer. Bei der Rückkehr der Kapsel ist die Reihenfolge umgekehrt. Erkläre von der Bewegung in der Hörschnecke bis zur Hörrinde, woran sich die beiden Meldungen unterscheiden lassen. Beschreibe dabei auch, was beim Biegen der Härchen in der erregenden Richtung geschieht.\n\n**B · Ein Ausdruck ohne Beschriftung**\n\nZwei Zeilen zeigen Impulse aus je einer Nervenfaser. Eine stammt aus dem Sehnerv, eine aus dem Hörnerv. Für jeden Impuls ist nur der Zeitpunkt markiert. Alle Striche in beiden Zeilen stehen genau übereinander.\n\nIm erfundenen Spielprotokoll steht dazu: „An den Zeiten kann ich die Zeilen nicht auseinanderhalten. Also muss auch das Gehirn die beiden Meldungen verwechseln.“\n\nPrüfe beide Sätze. Welche Angabe ging beim Ausdruck verloren, und warum ist sie entscheidend?\n\n---\n\nSchick mir deine Lösung gern in einer Nachricht, geschrieben oder gesprochen. Wenn du nur einen Teil schickst, bestätige ich nur den Erhalt und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "05658738-2faf-5de8-bb62-a460af8fb068",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05658738-2faf-5de8-bb62-a460af8fb068",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c9a06264-cce2-54dd-9604-46dd5949f02e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05658738-2faf-5de8-bb62-a460af8fb068",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A, Runde 1: Linse und Gehörknöchelchen**\n\nAuge: Hornhaut und Linse brechen das Licht und bündeln die Strahlen eines Punktes auf der Netzhaut. Ist die Linse zu stark gekrümmt, liegt der Treffpunkt vor der Netzhaut (wie bei Kurzsichtigkeit). Auf der Netzhaut wird der Punkt dann zu einem kleinen Fleck. Dadurch werden mehrere benachbarte Fotorezeptoren gleichzeitig und jeweils schwächer gereizt, und die Ränder des Balkens verschwimmen. Es ändert sich also die räumliche Verteilung des Reizes, also die Schärfe.\n\nOhr: Das Trommelfell nimmt den Schall auf. Hammer, Amboss und Steigbügel übertragen die Schwingung auf das ovale Fenster und damit auf die Flüssigkeit der Schnecke. Wegen der kleinen Fläche des ovalen Fensters wird sie dabei verstärkt. Bewegen sich die Gehörknöchelchen weniger, kommt weniger Schwingung in der Schnecke an. Die Basilarmembran schwingt schwächer, die Härchen biegen sich weniger, und die Haarzellen werden schwächer gereizt. Der Ort der stärksten Schwingung und damit die Tonhöhe bleiben gleich.\n\nVergleich: Beim Auge leidet die räumliche Genauigkeit des Reizes, beim Ohr die Stärke des Reizes.\n\n**Runde 2: Sehbahn**\n\nNormaler Weg: Ein Balken links vom Blickpunkt liegt im linken Gesichtsfeld. Sein Bild fällt in beiden Augen auf die rechte Netzhauthälfte.\n- Im linken Auge ist das die nasenseitige Hälfte. Ihre Fasern kreuzen an der Sehnervenkreuzung.\n- Im rechten Auge ist es die schläfenseitige Hälfte. Ihre Fasern kreuzen nicht.\n- Beide Wege laufen über den rechten Tractus opticus und den rechten Thalamus zur rechten Sehrinde.\n\nEin Balken rechts liegt im rechten Gesichtsfeld und fällt auf die linken Netzhauthälften.\n- Im linken Auge ist das die schläfenseitige Hälfte, ohne Kreuzung.\n- Im rechten Auge ist es die nasenseitige Hälfte, mit Kreuzung.\n- Beide Wege laufen zur linken Sehrinde.\n\nZur Tabelle: Beim linken Auge fehlt \"Balken links\". Das ist der nasenseitige, gekreuzte Weg. Beim rechten Auge fehlt \"Balken rechts\". Das ist ebenfalls der nasenseitige, gekreuzte Weg. Es fallen also genau die Fasern aus, die an der Kreuzung die Seite wechseln. Meine Wahl ist: **alle Fasern, die an der Kreuzung die Seite wechseln**.\n\nDie anderen Möglichkeiten passen nicht:\n- Ein ganzer Sehnerv würde beide Balken für dieses Auge löschen. In der Tabelle sieht jedes Auge aber einen der beiden Balken.\n- Die gesamte rechte Sehbahn hinter der Kreuzung würde \"Balken links\" für beide Augen löschen. Das rechte Auge sieht ihn aber.\n\nRänder hervorheben: Die Netzhaut hat Schaltzellen, die benachbarte Stellen gegeneinander beeinflussen (laterale Hemmung). Dadurch haben Ganglienzellen Zentrum-Umfeld-Felder. Nimm eine Zelle mit heller Mitte und dunklem Umfeld. Liegt ihre Mitte am Rand des hellen Balkens, ist die Mitte erregt und das Umfeld teils dunkel. Es hemmt dann wenig, die Antwort ist stark. Liegt die Zelle mitten im Balken, ist auch das Umfeld hell und hemmt stark, die Antwort ist schwach. Deshalb werden die Ränder betont.\n\n**Runde 3: Tonfolge**\n\nDer hohe Ton lässt die Basilarmembran nahe dem Eingang am stärksten schwingen, wo sie steif ist. Der tiefe Ton lässt sie weiter zur Spitze hin am stärksten schwingen. An diesen Orten werden verschiedene innere Haarzellen gereizt, und sie sind an verschiedene Nervenfasern angeschlossen. Die Zuordnung bleibt über Hörnerv, Hirnstamm und Thalamus bis zur Hörrinde erhalten. Dort reagieren verschiedene Zellgruppen auf hohe und tiefe Töne.\n\nDie beiden Meldungen unterscheiden sich also in der zeitlichen Reihenfolge der aktiven Fasern und Zellgruppen. Zuerst Eingangsregion, dann Spitzenregion, und bei der Rückkehr umgekehrt.\n\nBeim Biegen der Härchen in erregender Richtung (zu den längsten hin) passiert Folgendes:\n1. Kanäle in der Membran öffnen sich.\n2. Kalium strömt ein, und das Zellinnere wird weniger negativ.\n3. Calciumkanäle öffnen sich, und Calcium strömt ein.\n4. Die Zelle gibt Botenstoff ab.\n5. Die Nervenfaser feuert häufiger. Die Aktionspotenziale bleiben dabei gleich groß.\n\n**Teil B: Ausdruck ohne Beschriftung**\n\nDer erste Satz stimmt als Beobachtung: Allein an den Zeitpunkten kann man die beiden Zeilen nicht unterscheiden, denn Aktionspotenziale sind überall gleich groß und gleich geformt.\n\nDer zweite Satz ist falsch. Das Gehirn muss die Meldungen nicht verwechseln, weil es nicht nur die Zeiten kennt. Verloren ging die Angabe, aus welcher Faser und welcher Bahn die Impulse stammen (Sehnerv oder Hörnerv). Diese Angabe ist entscheidend, denn die Information steckt darin, welche Fasern aktiv sind und wie oft sie feuern. Die Fasern enden in verschiedenen Bereichen, der Sehnerv in der Sehrinde und der Hörnerv in der Hörrinde. So ordnet das Gehirn die Impulse der richtigen Sinnesart zu, auch wenn die Impulsmuster gleich aussehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Zeichen der Raumkapsel“ mit **12 von 12 Punkten** bestanden. Ich habe das Ergebnis gespeichert, das Ziel gilt damit als gemeistert.\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| A · Runde 1 | 3 / 3 | Du hast den Unterschied am Bau von Auge und Ohr erklärt. Im Auge liegt der Treffpunkt vor der Netzhaut, das Licht eines Punktes verteilt sich auf mehr Rezeptoren, und die Ränder verschwimmen. Im Ohr kommt weniger Schwingung in der Schnecke an, die Härchen biegen sich weniger. Du hast auch die Brechung an der Hornhaut und die Übertragung vom Trommelfell genannt. |\n| A · Runde 2 | 3 / 3 | Du hast für beide Balken und beide Augen die Netzhauthälfte bestimmt und den Weg mit oder ohne Seitenwechsel verfolgt. Daraus hast du richtig abgeleitet, dass genau die kreuzenden Fasern ausfallen. Die beiden anderen Optionen hast du am Tabellenmuster widerlegt. Die Randbetonung hast du mit einer Zentrum-Umfeld-Zelle erklärt. Dass du dafür eine Zelle mit heller Mitte gewählt hast, ist gleichwertig zur Musterlösung. |\n| A · Runde 3 | 3 / 3 | Du hast die Tonhöhe den Orten auf der Basilarmembran und den jeweils aktiven Fasern und Zellgruppen zugeordnet. Die umgekehrte Reihenfolge hast du daraus abgeleitet. Die Transduktion beim Biegen zu den längsten Härchen hast du vollständig beschrieben, einschließlich Kaliumeinstrom und gleich großer Aktionspotenziale. |\n| B | 3 / 3 | Du hast den ersten Satz als Beobachtung bestätigt. Den zweiten hast du widerlegt: Es ging die Angabe verloren, aus welcher Faser und Bahn die Impulse stammen. Sehnerv und Hörnerv enden in verschiedenen Rindenbereichen, deshalb muss das Gehirn nichts verwechseln. |\n\nDas passt zur Musterlösung. Sie argumentiert für Teil B genauso, mit der fehlenden Zuordnung zur Bahn.\n\nAls Nächstes schlägt das System **„LTP und LTD an gegebenen Befunden einordnen“** vor. Dabei geht es um Versuchsbefunde zu langfristiger Verstärkung und Abschwächung synaptischer Wirksamkeit als Modelle zellulärer Lernprozesse. Alternativ kannst du „Hebb-Regel als gegebenes Lernmodell anwenden“ wählen.\n\nMöchtest du mit LTP und LTD weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "05658738-2faf-5de8-bb62-a460af8fb068",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05658738-2faf-5de8-bb62-a460af8fb068",
+      "expectedStateVersion": 22,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05658738-2faf-5de8-bb62-a460af8fb068",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c9a06264-cce2-54dd-9604-46dd5949f02e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 28.2
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: LTP und LTD an gegebenen Befunden einordnen\n\n**Die Frage:** Nach ein paar Proben gelingt der Einsatz im Orchester schon beim ersten Ton der Flöte. Der Ton ist derselbe geblieben. Was könnte sich an den Nervenzellen geändert haben, die das Signal weitergeben?\n\n**Kurz erklärt:**\n1. **Der Test:** Stell dir eine erregende Synapse vor. Zelle A gibt ein Signal an Zelle B weiter. Du löst in A jeweils ein einzelnes Aktionspotenzial aus und misst, um wie viel das Membranpotenzial von B kurz ansteigt. Dasselbe machst du vor und nach einer Übungsphase.\n2. **Beispieldaten:** Vor der Übung steigt B um 1,0 mV. Während der Übung feuern A und kurz darauf B wiederholt. Danach steigt B um 1,6 mV, und das bleibt auch nach 60 min so. In einer Kontrollreihe feuern beide Zellen gleich oft, aber zeitlich weit getrennt. Dort bleibt die Antwort bei 1,0 mV. Die Impulszahl ist also nicht der Unterschied, es kommt auf den zeitlichen Abstand an.\n3. **LTP und LTD:** Eine anhaltende Verstärkung heißt Langzeitpotenzierung (LTP). Eine anhaltende Abschwächung heißt Langzeitdepression (LTD). Das wäre zum Beispiel ein Absinken von 1,0 mV auf 0,6 mV, das dort bleibt. Eine Änderung, die nach kurzer Pause wieder verschwindet, spricht dagegen für einen vorübergehenden Effekt.\n4. **Bedeutung:** Dadurch kann derselbe Eingang später mehr oder weniger dazu beitragen, dass B die Schwelle für ein Aktionspotenzial erreicht.\n5. **Grenzen:** Der Versuch zeigt nur, wie wirksam eine Verbindung ist. Er zeigt nicht, dass ein Flötenton gespeichert ist oder dass jemand beim richtigen Ton einsetzt.\n\n**Deine Aufgabe: „Was nach einer Pause bleibt“**\nEin Labor prüft in getrennten Versuchsreihen, wie sich verschiedene Impulsfolgen auf erregende Synapsen auswirken. Die Kontrolle bekommt nur die Tests. Bei jedem Test startet die Zielzelle beim gleichen Membranpotenzial. Ein einzelnes Aktionspotenzial am getesteten Eingang lässt ihr Membranpotenzial kurz ansteigen. Die Werte sind Mittelwerte aus Beispieldaten.\n\n| Reihe | vorher | sofort danach | nach 30 min | nach 75 min |\n| --- | --- | --- | --- | --- |\n| P | 1,2 mV | 0,5 mV | 1,2 mV | 1,2 mV |\n| Q | 1,2 mV | 0,9 mV | 0,9 mV | 0,9 mV |\n| Kontrolle | 1,2 mV | 1,2 mV | 1,2 mV | 1,2 mV |\n\n1. Welche Reihe spricht eher für LTD? Begründe mit dem Verlauf und der Kontrolle.\n2. In welcher Reihe könnte die Zielzelle bei der letzten Messung mehr Erregung von anderen Eingängen brauchen als vor der Übung, um zu feuern? Erkläre, was das mit Lernen zu tun hat.\n3. Ein Mitschüler meint, die stärkste Abnahme direkt nach der Übung zeige, wo am meisten vergessen wurde. Was übersieht er?\n\nSchreib mir gern deine Gedanken dazu. Wenn dir etwas unklar ist, erkläre ich es dir nochmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4f631f78-e13a-58e5-9092-f4db0b8d377a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9a06264-cce2-54dd-9604-46dd5949f02e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 2.1
+   }
+  }
+ ]
+}

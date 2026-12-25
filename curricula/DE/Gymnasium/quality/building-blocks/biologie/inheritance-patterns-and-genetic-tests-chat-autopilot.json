@@ -1,0 +1,856 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "09bec40e-24c8-56be-9611-e0a048efc469",
+ "label": "inheritance-patterns-and-genetic-tests",
+ "title": "Erbgänge und Gentests in Familien",
+ "taskId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+ "contentSha256": "sha256:bd42ee3e2340f13038fc95d6990964b430bf5e8a65b58db7962f11810e8b4ebc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback inheritance-patterns-and-genetic-tests: 11.5 of 12 points",
+  "connector: turn 43: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5af96a18dcb57ac55e07f0549e9e24704a9230e07648b2bf3ee5e9e2f1c9a21e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 8,
+  "sequence": [
+   "how-cells-copy-their-dna",
+   "transcription-and-translation-in-eukaryotes",
+   "how-gene-mutations-change-traits",
+   "gene-activity-in-specialised-cells",
+   "inheritance-patterns-and-genetic-tests",
+   "which-values-matter-in-genetic-testing",
+   "deciding-whether-to-take-a-genetic-test",
+   "genetic-counselling-about-gene-therapy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-gk/autopilot/walk-autopilot-transcript-79.json",
+   "finalSha256": "sha256:d3648a33d2ad6707f592d667c69e3c8131ca83a644790d621386740238e3e5a6",
+   "sha256": "sha256:d41dd4c7e5a739d45300fcbce48e2983863f8f5102d85e98e2273b6e6eecbef9",
+   "bytes": 297649,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 37,
+   "firstGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+   "chosenBy": "backend",
+   "startedInTurn": 36
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+     "completed": true,
+     "turn": 39,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+     "completed": true,
+     "turn": 42,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "73b66ead-e44a-5486-98e3-1fb3f99620a6",
+     "completed": true,
+     "turn": 44,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 40,
+   "conversation": 9,
+   "stoppedAtGoalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 41,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:86da9c95cc9e4371650098da0b94d2911f65a903054f8b39ad524e81e15d0157",
+    "rubricRevision": "sha256:bd76b090e09587696a8f291a7da2e359302d67263d66d444ff3f8dd3f5d6821f",
+    "fingerprint": "sha256:e5f4078c7fe27fd0fd61217c3d2c315d48cabdca6e3032298cf59a09bb383b50",
+    "passedAt": "2026-12-25T08:35:19.154352Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 46,
+   "evaluatedInTurn": 46,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 46,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 46,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:86da9c95cc9e4371650098da0b94d2911f65a903054f8b39ad524e81e15d0157",
+    "rubricRevision": "sha256:bd76b090e09587696a8f291a7da2e359302d67263d66d444ff3f8dd3f5d6821f",
+    "fingerprint": "sha256:e5f4078c7fe27fd0fd61217c3d2c315d48cabdca6e3032298cf59a09bb383b50",
+    "passedAt": "2026-12-25T08:35:19.154352Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+   "toTitle": "Bewertungsrelevanz und Perspektiven analysieren",
+   "to": {
+    "block": "which-values-matter-in-genetic-testing",
+    "unitId": "b4dc8b02-64f8-50bd-a48d-22e6892ea5ad"
+   },
+   "turn": 46,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 36,
+   "goalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "73b66ead-e44a-5486-98e3-1fb3f99620a6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:32:58.386Z",
+   "endedAt": "2026-12-25T08:33:35.420Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:33:36.154Z",
+   "endedAt": "2026-12-25T08:35:26.651Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "440854be-7f06-5678-91cb-ba8dcab56959": "Stammbäume analysieren",
+  "e36bebef-d7e3-57d0-bf01-236799d41cb7": "Genetische Diagnostik erläutern",
+  "73b66ead-e44a-5486-98e3-1fb3f99620a6": "Gentests beurteilen",
+  "a975a783-fb44-5cd8-8d14-1bc6148d23fe": "Die Tochter und der Laborbericht",
+  "bc68d606-799a-5bb7-b55d-ded2bdd61791": "Bewertungsrelevanz und Perspektiven analysieren",
+  "0c82b702-3747-5373-809d-ef2a3154b87d": "Wenn das Eisen im Wasser knapp wird"
+ },
+ "cost": {
+  "coachUsd": 0.6753,
+  "learnerUsd": 0.2161,
+  "totalUsd": 0.8914
+ },
+ "startedAt": "2026-12-25T08:32:58.386Z",
+ "finishedAt": "2026-12-25T08:35:26.651Z",
+ "transcript": [
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Wenn das Eisen im Wasser knapp wird**\n\n**A1: P und Q**\n\nP und Q haben dieselbe Markierung und dasselbe H. Sie unterscheiden sich nur im Eisenangebot.\n- P (gut): F ist inaktiv. Es entstehen 7 neue mRNAs.\n- Q (knapp): F wird aktiv, bindet an seine Stelle im Gen T und hilft der Polymerase beim Start. Es entstehen 63 neue mRNAs.\n\nDie Zahl der neuen Abschriften ändert sich um den Faktor 9 (63 : 7 = 9).\n\n**A2: Wo sitzt die Markierung?**\n\nDie Markierung sitzt an der Bindungsstelle von H.\n- Ohne H bleibt die Zahl gleich, ob markiert oder nicht: S (nicht markiert) und U (markiert) haben beide 63. Wäre die F-Stelle markiert, würde F schlechter binden, und U müsste weniger als S haben. Das ist nicht der Fall. Gegen die F-Stelle spricht also U = S.\n- Mit H gibt es bei Eisenmangel einen Unterschied: R (unmarkiert) hat 9, Q (markiert) hat 63. Bei R bindet H gut und verhindert die Wirkung von F. Bei Q bindet H wegen der Markierung schlecht, und F kann ungehindert wirken. Das passt zu 63.\n\n**A3: Spezialisierung am Rand**\n\nAlle Zellen haben dieselben Gene und dieselbe Basenfolge. Nur die Randzellen erhalten während der Entwicklung die Markierung an der H-Stelle von L und T. Diese Markierung bleibt bei wechselndem Eisenangebot erhalten und ist ein stabiles Muster. Dadurch sind die Randzellen auf die Eisenaufnahme spezialisiert.\n- Bei Eisenmangel wird F in allen Zellen aktiv. Am Rand kann H wegen der Markierung kaum binden, daher wirkt F stark. L und T werden viel abgelesen, wie bei Q mit etwa 63 statt 9 neuen Abschriften (Faktor 7). Das ist die Anpassung an die Umwelt.\n- Innenzellen ohne Markierung werden durch H gebremst (wie R mit 9). Sie nehmen weniger Eisen auf.\n\nBei wieder reichlich Eisen wird F inaktiv. Die Zahl neuer Abschriften sinkt am Rand auf etwa 7 (wie bei P), also auf ein Neuntel. Die Mengen von L und T sinken aber nicht sofort. Vorhandene mRNA und vorhandenes Protein werden erst allmählich mit gleichbleibender Geschwindigkeit abgebaut. Die Mengen gehen dadurch mit Verzögerung zurück. Die Markierung bleibt bestehen, die Randzellen bleiben also Randzellen.\n\n**B: Andere Alge**\n\n*Erster Teil der Schülerin:* Er stimmt. Der Basenaustausch liegt im Gen für F und nicht in den Genen L und T. Deren Basenfolge und damit die Aminosäurefolgen von L und T bleiben gleich.\n\n*Zweiter Teil:* Er stimmt nicht. Gleiche Aminosäurefolgen heißen nicht, dass gleich viel Protein entsteht.\n\nDer Weg sieht so aus:\n1. Der Basenaustausch führt zu einer anderen Aminosäure in der Kontaktfläche von F.\n2. Die Kontaktfläche passt nicht mehr zur DNA. F erreicht bei Eisenmangel den Kern, bindet aber nicht an die Stellen in den Genen L und T.\n3. Die Polymerase bekommt keine Hilfe beim Start. Es entstehen nur wenige neue mRNAs, auch wenn H durch die Markierung schlecht bindet.\n4. Mit gleichem mRNA-Abbau und gleicher Proteinmenge pro mRNA entsteht wenig L und T.\n5. Es wird wenig Eisen gelöst und wenig in die Zelle transportiert. Die Alge nimmt bei knappem Angebot zu wenig Eisen auf.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Bewertung ist die Prüfung „Wenn das Eisen im Wasser knapp wird“ gemeistert und gespeichert.\n\n**A1 – P und Q (3 von 3):** Du hast erklärt, dass bei Eisenmangel F aktiv wird, an seine Stelle bindet und der Polymerase beim Start hilft. Den Anstieg auf das Neunfache (63 : 7) hast du richtig genannt.\n\n**A2 – Wo sitzt die Markierung? (3 von 3):** Du hast sie an der H-Stelle verortet, und die Herleitung war schlüssig:\n- Ohne H sind S und U gleich (63). Läge die Markierung an der F-Stelle, müsste U niedriger sein als S.\n- Mit H hat R (unmarkiert) 9 und Q (markiert) 63. Die Markierung schwächt also die Bindung von H.\n\n**A3 – Spezialisierung am Rand (3 von 3):**\n- Du hast die Entwicklungsmarkierung an der H-Stelle mit dem bei Eisenmangel aktiven F verknüpft.\n- Du hast gezeigt, dass die Zellen keine verschiedenen Gene haben.\n- Bei reichlich Eisen hast du richtig vorhergesagt: weniger neue Abschriften, die Markierung bleibt, und L und T sinken nur verzögert durch den Abbau.\n\n**B – Andere Alge (3 von 3):** Du hast beide Teile der Schülerin geprüft.\n- Die Aminosäurefolgen von L und T bleiben gleich. Das hast du damit begründet, dass nur das Gen für F verändert ist.\n- Daraus folgt aber nicht gleich viel Protein. Du hast den ganzen Weg beschrieben, von der veränderten Kontaktfläche über die fehlende Bindung von F und weniger mRNA bis zu weniger L und T und zu wenig Eisenaufnahme.\n\nDie Musterlösung deckt sich mit deiner Argumentation. Zusätzliche Punkte hättest du nicht gebraucht.\n\nAls Nächstes steht „Stammbäume analysieren“ an. Dabei geht es darum, aus der Verteilung eines Merkmals in einer Familie plausible Erbgänge abzuleiten. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 20.9
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stammbäume analysieren\n\nSchön, dass du weitermachst! Kurz zum Einstieg: In einem erfundenen Stammbaum zeigen zwei nicht betroffene Eltern drei Kinder, einen Sohn und zwei Töchter. Nur eine Tochter hat ein bestimmtes Hautmerkmal. Kann das Merkmal trotzdem vererbt sein?\n\nWir arbeiten mit dem einfachen Modell: ein Gen, zwei Allele, keine neuen Mutationen, und das Merkmal zeigt sich bei passendem Genotyp immer.\n\n**Was ist deine erste Idee?** Welche Erbgänge würdest du prüfen und welche ausschließen? Wenn du unsicher bist, sag es einfach. Dann erkläre ich es dir an einem Beispiel Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e36bebef-d7e3-57d0-bf01-236799d41cb7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, ja: Wenn beide Eltern nicht betroffen sind, aber die Tochter das Merkmal hat, könnte es rezessiv vererbt sein, und beide Eltern wären dann Träger (Aa). Dominant würde ich ausschließen, weil dann mindestens ein Elternteil das Merkmal zeigen müsste. X-chromosomal rezessiv würde ich auch ausschließen, weil der Vater dann betroffen sein müsste, wenn die Tochter betroffen ist.",
+   "coach": [
+    "Genau, das ist sauber begründet:\n\n- **Dominant** scheidet aus, weil mindestens ein Elternteil das Merkmal zeigen müsste.\n- **X-chromosomal rezessiv** scheidet aus, weil eine betroffene Tochter zwei X mit dem Allel braucht. Ihr Vater müsste es auf seinem einzigen X tragen und betroffen sein.\n- **Autosomal-rezessiv** bleibt übrig, und beide Eltern sind Aa.\n\nJetzt wendest du das selbst an einer neuen Familie an:\n\n**Das Merkmal der Töchter**\nIn einer erfundenen Familie zeigen ein Vater und seine beiden Töchter ein Merkmal. Die Mutter und der Sohn zeigen es nicht. Betrachte zunächst nur **dominante** Erbgänge. Es gelten die Annahmen des einfachen Modells.\n\n1. Erkläre, wie sowohl ein X-chromosomaler als auch ein autosomaler Erbgang zur Familie passt. Welche Genotypen hätten die Eltern jeweils?\n2. Wie wahrscheinlich wäre unter jedem der beiden Modelle ein weiteres Kind mit Merkmal, wenn schon feststeht, dass es eine Tochter ist? Welche Beobachtung an dieser Tochter könnte zwischen den Modellen entscheiden?\n3. Betrachte nun zwei weitere Töchter im autosomalen Modell. Berechne die Wahrscheinlichkeit, dass **beide** das Merkmal zeigen **oder beide** es nicht zeigen. Was die eine Tochter erbt, beeinflusst die andere nicht. Multipliziere die Wahrscheinlichkeiten entlang jedes Wegs und addiere die Ergebnisse, wenn sich die Wege ausschließen.\n\nLass dir Zeit. Schreib auf, was du schaffst, und wenn du bei einem Teil hängst, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Wie beide Erbgänge zur Familie passen**\n\n- **X-chromosomal dominant:** Der Vater ist X^A Y, die Mutter X^a X^a. Jede Tochter bekommt das X^A vom Vater und das X^a von der Mutter, ist also X^A X^a und betroffen. Der Sohn bekommt das Y vom Vater und ein X^a von der Mutter, ist also X^a Y und nicht betroffen. Das passt.\n- **Autosomal dominant:** Der Vater ist Aa, die Mutter aa. Der Vater muss Aa sein und nicht AA, weil der gesunde Sohn (aa) sein a vom Vater haben muss. Die Töchter sind Aa und betroffen, der Sohn ist aa und gesund. Das passt auch.\n\n**Zu 2: Wahrscheinlichkeit für ein weiteres Kind, das eine Tochter ist**\n\n- **X-dominant:** Eine Tochter bekommt immer das X^A vom Vater, die Wahrscheinlichkeit für das Merkmal ist also 100 % (1).\n- **Autosomal dominant:** Aa × aa ergibt zu 1/2 Aa und zu 1/2 aa, die Wahrscheinlichkeit ist also 50 % (1/2).\n\nEntscheidend wäre eine weitere Tochter, die das Merkmal **nicht** zeigt. Das wäre mit X-dominant unmöglich, weil dort jede Tochter betroffen sein muss. Es spräche also für autosomal dominant. Eine betroffene Tochter würde dagegen nichts entscheiden, denn sie passt zu beiden Modellen.\n\n**Zu 3: Zwei weitere Töchter im autosomalen Modell**\n\nJede Tochter ist mit p = 1/2 betroffen und mit 1/2 nicht betroffen, und die beiden beeinflussen sich nicht.\n\n- Beide betroffen: 1/2 · 1/2 = 1/4\n- Beide nicht betroffen: 1/2 · 1/2 = 1/4\n\nDie beiden Wege schließen sich aus, also addiere ich: 1/4 + 1/4 = **1/2 (50 %)**.\n\nKurzer Check: Die übrigen Fälle sind \"eine betroffen, eine nicht\" (2 · 1/4 = 1/2). Zusammen mit den 1/2 ergibt das 1, das stimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe. Aus meiner Sicht ist **„Stammbäume analysieren“ damit gemeistert** und gespeichert.\n\n- **Beide Modelle mit Genotypen:** X^A Y × X^a X^a und Aa × aa passen beide zur Familie. Dass der Vater Aa sein muss, weil der gesunde Sohn sein a von ihm hat, hast du selbst begründet.\n- **Vergleich der Chancen:** 1 gegen 1/2 stimmt. Du hast außerdem erkannt, dass nur eine *nicht* betroffene Tochter zwischen den Modellen entscheidet. Eine betroffene Tochter passt zu beiden. Das ist genau die Grenze der Deutung.\n- **Rechnung:** 1/4 + 1/4 = 1/2 ist richtig, und deinen Kontrollcheck über die Gegenfälle fand ich besonders gut.\n- **Vorher:** Dein dominant/rezessiv- und autosomal/X-chromosomal-Ausschluss bei der einzelnen betroffenen Tochter war ebenfalls korrekt.\n\nAls Nächstes steht **„Genetische Diagnostik erläutern“** an. Dabei geht es um Bluttest (NIPT), Fruchtwasseruntersuchung und Sequenzierung. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei Stammbäumen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! „Stammbäume analysieren“ ist gespeichert. Wenn du weitermachen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Genetische Diagnostik erläutern\n\nSchön, dass du weitermachst! Es geht um eine Frage, die in der Praxis oft vorkommt: Was sagt ein Testergebnis wirklich aus, und was nicht? Bei Chromosom 21 zeigt ein Bluttest zum Beispiel nur einen Hinweis. Erst die Untersuchung kindlicher Zellen kann das klären.\n\nZuerst eine Frage: Hast du zu diesem Thema schon etwas gemacht, zum Beispiel NIPT, Fruchtwasseruntersuchung oder Sequenzierung? Wenn ja, was hast du schon gelöst? Wenn nicht, ist das auch in Ordnung. Dann erkläre ich dir die Grundidee kurz, bevor du loslegst.\n\nHier ist die Aufgabe **„Was steht in den beiden Berichten?“**\n\nIn einem erfundenen Fall hat ein Labor vor der Geburt zwei Proben untersucht. Im Blut der Schwangeren war der Anteil an DNA-Stücken von Chromosom 18 erhöht. In allen untersuchten kindlichen Zellen aus dem Fruchtwasser fand das Labor je zwei Exemplare dieses Chromosoms.\n\n1. Erkläre für beide Befunde, was das Labor untersucht hat. Wie könnten beide Befunde stimmen, wenn manche Zellen der Plazenta ein zusätzliches Chromosom 18 enthalten?\n2. An weiteren kindlichen Zellen aus der Probe untersucht das Labor außerdem einen kurzen Abschnitt eines Gens auf Chromosom 18. An der fraglichen Stelle findet es auf einer Genkopie die Base C, auf der anderen die Base T. In der Vergleichsfolge steht C. Was zeigt diese Untersuchung zusätzlich? Erkläre, warum sich die Befunde vertragen.\n\nAntworte gern in eigenen Worten. Schreib einfach los, auch wenn du dir nicht sicher bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bc68d606-799a-5bb7-b55d-ded2bdd61791"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe zu diesem Thema noch nichts gemacht, aber ich versuche es mal in eigenen Worten.\n\n**1.** Beim Bluttest hat das Labor freie DNA-Stücke im Blut der Schwangeren untersucht und gezählt, wie viele davon von Chromosom 18 stammen. Diese Stücke kommen zum großen Teil aus der Plazenta, nicht direkt vom Kind. Ein erhöhter Anteil ist nur ein Hinweis auf eine Extra-Kopie. Bei der Fruchtwasseruntersuchung hat das Labor kindliche Zellen selbst angeschaut und die Chromosomen gezählt. Dort waren es je zwei Chromosomen 18, also normal.\n\nBeide Befunde können stimmen, wenn nur ein Teil der Plazentazellen ein zusätzliches Chromosom 18 hat und die Zellen des Kindes normal sind. Dann liefert die Plazenta im Blut zu viel Chromosom-18-DNA, das Kind hat aber trotzdem zwei Kopien. Ich glaube, das nennt man Plazentamosaik.\n\n**2.** Die Untersuchung des Genabschnitts schaut auf die Basenfolge und nicht auf die Chromosomenzahl. Sie zeigt, dass das Kind an dieser Stelle auf einer Genkopie C und auf der anderen T hat, also heterozygot ist. Auf einer Kopie weicht es von der Vergleichsfolge ab (T statt C). Das ist eine Variante, vielleicht eine Punktmutation. Ob sie krank macht, kann ich aus der Angabe nicht sagen.\n\nDie Befunde vertragen sich, weil sie verschiedene Ebenen betreffen. Die Chromosomenzahl ist normal (zwei Kopien), und auf diesen zwei Kopien steht an einer Stelle je eine andere Base. Zwei verschiedene Basen passen sogar gut zu zwei Kopien. Die Variante sagt nichts darüber, ob das Chromosom doppelt oder dreifach vorliegt.",
+   "coach": [
+    "Das hast du gut gelöst. Ich habe das Lernziel „Genetische Diagnostik erläutern“ als gemeistert gespeichert.\n\nDas hat überzeugt:\n- **Bluttest:** Du hast erklärt, dass freie DNA-Stücke gezählt werden und viele davon aus der Plazenta stammen. Der erhöhte Anteil ist deshalb nur ein Hinweis und keine Diagnose.\n- **Fruchtwasseruntersuchung:** Du hast sie klar vom Bluttest abgegrenzt. Hier zählt das Labor die Chromosomen in kindlichen Zellen.\n- **Plazentamosaik:** Mit deiner Erklärung passen beide Befunde zusammen. Du hast den Begriff richtig verwendet, obwohl du dir unsicher warst.\n- **Basenvergleich:** Du hast korrekt gesehen, dass die Sequenzierung die Basenfolge prüft und nicht die Chromosomenzahl. C und T auf den zwei Kopien passen zu zwei Chromosomen 18, also zu normaler Chromosomenzahl. Dass du offen gelassen hast, ob die Variante krank macht, war ebenfalls richtig.\n\nAls Nächstes wäre „Gentests beurteilen“ dran. Dabei geht es darum, wie aussagekräftig ein Gentest-Befund für eine konkrete Beratungsfrage ist und wo seine Grenzen liegen. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum eben Gelernten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e36bebef-d7e3-57d0-bf01-236799d41cb7",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73b66ead-e44a-5486-98e3-1fb3f99620a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b66ead-e44a-5486-98e3-1fb3f99620a6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gentests beurteilen\n\nHier geht es um eine Frage aus der Beratung. Was darf man aus einem Gentest-Befund schließen, und was nicht? Die Fragen und Grundlagen aus dem letzten Ziel brauchst du dafür wieder: Stammbäume, Basenvergleiche und die Frage, wessen DNA untersucht wurde.\n\nEin kurzes Beispiel: Ein Paar hat ein Kind mit einer autosomal-rezessiven Erkrankung. Beide Eltern tragen die Variante auf je einer Genkopie. Dann beträgt die Wahrscheinlichkeit für ein weiteres betroffenes Kind ½ · ½ = ¼ = 25 %. Das gilt bei jeder Schwangerschaft neu. Es heißt nicht, dass von vier Kindern genau eines betroffen ist. Ein Test an einer bekannten Stelle sagt außerdem nichts über andere Stellen im Erbgut.\n\nJetzt bist du dran, mit der Aufgabe **„Ein unauffälliger Befund“**:\n\nIn einem erfundenen Fall möchte eine erwachsene Person wissen, ob sie eine erbliche Hörstörung an ihre Kinder weitergeben könnte. Bei einem betroffenen Bruder sind zwei verschiedene krankheitsverursachende Varianten desselben Gens bekannt. Er hat die Variante R vom Vater und die Variante S von der Mutter. Die Eltern tragen jeweils nur die genannte Variante auf einer Genkopie. Das Gen liegt auf einem Autosom. Die Hörstörung tritt im Modell genau dann auf, wenn beide Genkopien eine krankheitsverursachende Variante tragen.\n\nDie ratsuchende Person hört gut. Ein Test nur auf R fällt negativ aus. Im Modell erkennt der Test R sicher.\n\n1. Beurteile, warum der Test trotz guten Hörens sinnvoll war und wie weit der Befund die Frage beantwortet.\n2. Welche Untersuchung könnte die offene Frage nach den Varianten der Familie klären?\n3. Welche Angabe würde selbst dann noch fehlen, um bei Nachweis von S die Wahrscheinlichkeit für ein betroffenes Kind zu berechnen?\n\nSchreib gern in eigenen Worten, so wie eben."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "73b66ead-e44a-5486-98e3-1fb3f99620a6",
+      "expectedStateVersion": "27",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73b66ead-e44a-5486-98e3-1fb3f99620a6",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b66ead-e44a-5486-98e3-1fb3f99620a6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Der Test war sinnvoll, weil die Person gut hört, aber trotzdem Überträgerin sein kann. Bei einer rezessiven Erkrankung tritt die Hörstörung nur auf, wenn beide Genkopien eine krankheitsverursachende Variante tragen. Wer nur eine Kopie hat, hört normal und kann die Variante trotzdem weitergeben.\n\nDie Eltern tragen jeweils nur R bzw. S auf einer Genkopie, also sind sie heterozygot. Die ratsuchende Person hat von jedem Elternteil mit je ½ Wahrscheinlichkeit die Variante bekommen. Der Test auf R ist negativ und erkennt R sicher. Also hat sie R nicht und hat vom Vater die normale Kopie. Das beantwortet die Frage nur zur Hälfte. Es bleibt offen, ob sie S von der Mutter geerbt hat. Sie könnte also noch Überträgerin von S sein. Der Befund sagt auch nichts über andere Varianten in dem Gen oder in anderen Genen. Er ist deshalb kein Freispruch, sondern verringert nur das Risiko.\n\n**2.** Man könnte die Person auf S testen, also gezielt diese Stelle im Gen untersuchen (Sequenzierung). Wenn man das ganze Gen sequenziert, würde man auch andere Varianten finden. Dafür müsste man vorher bei der Familie sicher klären, welche Varianten es gibt, zum Beispiel durch Sequenzierung beim betroffenen Bruder.\n\n**3.** Es fehlt der Genotyp bzw. die Variante der Partnerin oder des Partners. Man müsste wissen, ob diese Person auch Überträgerin einer krankheitsverursachenden Variante in diesem Gen ist. Erst dann kann man rechnen, zum Beispiel ½ · ½ = ¼, wenn beide Überträger sind. Bei Nachweis von S ist die Chance, dass die ratsuchende Person S weitergibt, ½. Das Risiko für ein betroffenes Kind hängt dann noch von der Wahrscheinlichkeit ab, dass der andere Elternteil auch eine Variante weitergibt.",
+   "coach": [
+    "Auch dieses Ziel ist gemeistert und gespeichert: „Gentests beurteilen“.\n\nDas hat überzeugt:\n- **Anlass:** Du hast begründet, warum der Test trotz gutem Hören sinnvoll war. Wer nur eine Kopie der Variante trägt, hört normal und kann die Variante trotzdem weitergeben.\n- **Grenze des Befunds:** Der negative Test auf R schließt nur R aus. Ob S von der Mutter geerbt wurde, bleibt offen. Du hast auch gesehen, dass der Befund kein Freispruch ist.\n- **Offene Frage:** Du hast sie mit einem passenden Test verbunden, nämlich einer gezielten Untersuchung auf S.\n- **Risiko:** Du hast erklärt, dass die Allele des anderen Elternteils für das Risiko des Kindes mitentscheiden.\n\nAls Nächstes steht die Prüfung „Die Tochter und der Laborbericht“ an. Das ist eine schriftliche Prüfung mit 12 Punkten. Du bearbeitest sie allein und gibst sie einmal komplett ab, und währenddessen gibt es keine Hilfen. Sie behandelt Erbgänge im Stammbaum, Wahrscheinlichkeitsrechnung und die Frage, was ein vorgeburtlicher Test aussagt.\n\nMöchtest du direkt damit weitermachen, oder willst du vorher noch etwas zum eben Gelernten fragen oder pausieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73b66ead-e44a-5486-98e3-1fb3f99620a6",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73b66ead-e44a-5486-98e3-1fb3f99620a6",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Tochter und der Laborbericht\n\nDas ist eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst auch ohne Wertung aussteigen. Es gibt höchstens 12 Punkte. Antworten kannst du schriftlich oder gesprochen.\n\n---\n\n**Aufgabe**\n\nIn einer erfundenen Familie haben Vater und Mutter von Geburt an ein besonderes Muster in der Iris, dem farbigen Teil des Auges. Das Muster geht mit deutlich eingeschränktem Sehen einher. Ihr Sohn hat das Muster, ihre Tochter nicht.\n\nIm Modell bestimmt ein Gen mit zwei Allelen das Merkmal eindeutig. Es entstehen keine neuen Varianten. Prüfe dominante und rezessive Vererbung auf einem Autosom und auf dem X-Chromosom. Die Mutter und die Tochter haben je zwei X-Chromosomen, Vater und Sohn je ein X und ein Y. Betrachte ein Gen auf dem X ohne Genkopie auf dem Y.\n\n**A · Die Familie.**\n\nWelcher Erbgang bleibt nach dem Vergleich aller vier Modelle übrig? Begründe mit dem Stammbaum. Leite für das passende Modell die Genotypen der Eltern her.\n\nSpäter bekommt der Sohn mit einer Partnerin ohne das Muster Kinder. Berechne für jeden möglichen Genotyp des Sohnes, wie wahrscheinlich genau eines von drei Kindern das Muster hätte. Zeige im Rechenweg, welche Geburtsreihenfolgen du zählst. Lässt sich aus dem Stammbaum entscheiden, welcher der genotypabhängigen Werte für dieses Paar gilt? Nimm unabhängige Befruchtungen an.\n\nBei einer weiteren Schwangerschaft der Eltern des Sohnes hat eine Ärztin bereits eine Fruchtwasserprobe entnommen. In dieser Familie unterscheidet sich die Variante für das Muster an einer bekannten Stelle durch einen einzigen DNA-Baustein von der anderen Variante. Das Labor kann entweder einen langen Abschnitt direkt neben dieser Stelle lesen oder einen kurzen Abschnitt, der sie einschließt. Wie lässt sich vor der Geburt gezielt prüfen, ob das Kind die Variante trägt? Erkläre den Weg von der Probe bis zum Vergleich. Welchen Abschnitt wählst du und warum? Weshalb reicht es nicht, die Chromosomen zu zählen?\n\n**B · Eine Notiz zum Befund.**\n\nDie Eltern des Sohnes tragen dieselbe Variante für das Muster. Sie möchten wissen, ob ihr ungeborenes Kind sie von der Mutter geerbt hat. Der Test meldet zuverlässig, ob die Variante vorhanden ist. Mehr steht im Bericht nicht.\n\n„Die Variante wurde beim Kind gefunden. Der Test war also für unsere Frage sinnvoll. Jetzt wissen wir, dass die Mutter sie weitergegeben hat.“\n\nBeurteile in einer Antwort an die Eltern, wie gut der Test zu ihrer Frage passt. Was hätte ein negativer Befund geklärt? Erkläre, was an der Notiz stimmt und wo der Schluss zu weit geht. Belege die Grenze mit zwei verschiedenen Vererbungswegen, die zum Befund passen.\n\n---\n\nSchick mir deine komplette Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Tochter und der Laborbericht**\n\n**A · Die Familie**\n\n*Vergleich der vier Modelle* (A/a, Merkmal = Muster, Eltern beide betroffen, Sohn betroffen, Tochter gesund):\n- **Autosomal rezessiv:** Beide Eltern wären aa und könnten nur a weitergeben. Dann wären alle Kinder betroffen, auch die Tochter. Das passt nicht.\n- **X-chromosomal rezessiv:** Die Mutter wäre XᵃXᵃ, der Vater XᵃY. Die Tochter bekäme vom Vater Xᵃ und von der Mutter Xᵃ, wäre also betroffen. Das passt nicht.\n- **X-chromosomal dominant:** Der Vater ist XᴬY und gibt seiner Tochter immer sein Xᴬ. Die Tochter wäre dann betroffen. Das passt nicht.\n- **Autosomal dominant:** Das passt. Die gesunde Tochter hat den Genotyp aa. Sie muss von jedem Elternteil ein a bekommen haben, obwohl beide betroffen sind.\n\nEs bleibt also **autosomal dominant**. Die Eltern sind beide **Aa**, also heterozygot. Jeder trägt A, weil er betroffen ist, und a, weil er es an die Tochter weitergegeben hat. Der Sohn ist A_, also AA oder Aa. Die Tochter ist aa.\n\n*Kinder des Sohnes* (Partnerin gesund, also aa):\n- **Sohn AA:** Alle Kinder sind Aa und damit betroffen, also p = 1 pro Kind. Genau eines von drei Kindern betroffen ist unmöglich, die Wahrscheinlichkeit ist **0**.\n- **Sohn Aa:** p = ½ pro Kind. Ich zähle die Reihenfolgen mit genau einem betroffenen Kind (B = betroffen, N = nicht betroffen): BNN, NBN, NNB. Jede hat die Wahrscheinlichkeit ½ · ½ · ½ = 1/8. Zusammen sind das 3 · 1/8 = **3/8** (37,5 %).\n\nAus dem Stammbaum lässt sich nicht entscheiden, welcher Wert gilt. Der Sohn ist betroffen, aber ob er AA oder Aa ist, sieht man nicht. Aus Aa × Aa wäre er mit 1/3 AA und mit 2/3 Aa zu erwarten. Gemischt wäre das 2/3 · 3/8 = 1/4. Diesen Wert würde ich aber nur als Schätzung ohne Test nennen. Ein Gentest beim Sohn würde es klären.\n\n*Pränatale Prüfung der Variante:*\n1. Aus der Fruchtwasserprobe werden kindliche Zellen gewonnen.\n2. Aus den Zellen wird die DNA isoliert.\n3. Der gewünschte Abschnitt wird gezielt vervielfältigt (PCR).\n4. Die Basenfolge wird gelesen (Sequenzierung).\n5. Die Folge wird mit der Vergleichsfolge und der bekannten Variante an der Stelle verglichen. Daran sieht man, ob das Kind A, a oder beides trägt.\n\nIch wähle den **kurzen Abschnitt, der die Stelle einschließt**. Der Unterschied liegt nur in einem einzigen Baustein. Ein langer Abschnitt direkt daneben enthält die Stelle nicht und würde den Unterschied nicht zeigen. Ein kurzer Abschnitt mit der Stelle liest genau diesen Baustein.\n\nChromosomenzählen reicht nicht, weil die Variante eine Punktmutation ist. Das Kind hat dann trotzdem zwei Exemplare dieses Chromosoms, die Zahl ist also normal. Die Variante sieht man nur an der Basenfolge.\n\n**B · Antwort an die Eltern**\n\nDer Test passt gut zur Frage, ob das Kind die Variante trägt, denn er meldet das zuverlässig. Die Frage, ob das Kind sie *von der Mutter* geerbt hat, beantwortet er nicht. Der Bericht sagt nur „vorhanden oder nicht\", nicht von wem.\n\nEin **negativer Befund** hätte viel geklärt. Das Kind hätte dann weder von der Mutter noch vom Vater die Variante bekommen. Es wäre aa und hätte das Muster nicht.\n\nAn der Notiz stimmt: Die Variante wurde gefunden, und der Test war für die Frage „Trägt das Kind sie?\" sinnvoll. Zu weit geht der Schluss „die Mutter hat sie weitergegeben\". Beide Eltern tragen die Variante, und zwei Wege passen zum Befund:\n- **Weg 1:** Die Mutter gibt A, der Vater gibt a. Das Kind ist Aa.\n- **Weg 2:** Der Vater gibt A, die Mutter gibt a. Das Kind ist ebenfalls Aa.\n\nBeide Wege liefern denselben Befund „Variante vorhanden\". Dazu kommt noch, dass beide A geben könnten (AA). Die Herkunft ließe sich nur klären, wenn man zusätzlich Merkmale der Eltern-DNA vergleicht. Das steht nicht im Bericht.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Tochter und der Laborbericht“ mit **11,5 von 12 Punkten** bestanden. Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A1 · Erbgang | 3 / 3 | Du hast die drei anderen Modelle sauber ausgeschlossen. Als Ergebnis blieb autosomal dominant mit den Elterngenotypen Aa × Aa und der Tochter aa. |\n| A2 · Wahrscheinlichkeit | 3 / 3 | Du hast beide Genotypen des Sohnes durchgerechnet: AA ergibt 0 und Aa ergibt 3 · ⅛ = 3/8. Die drei Geburtsreihenfolgen standen im Rechenweg. Du hast auch erkannt, dass der Stammbaum nicht entscheidet, welcher Wert gilt. |\n| A3 · Pränatale Prüfung | 3 / 3 | Der Weg von der Fruchtwasserprobe über DNA, PCR und Sequenzierung bis zum Vergleich stimmte. Den kurzen Abschnitt, der die Stelle einschließt, hast du richtig begründet. Dass die Chromosomenzahl bei einem einzelnen Baustein gleich bleibt, hast du ebenfalls erklärt. |\n| B · Notiz zum Befund | 2,5 / 3 | Du hast gezeigt, dass zwei Vererbungswege denselben positiven Befund ergeben. Deshalb geht der Schluss „die Mutter hat sie weitergegeben“ zu weit. Dein Hinweis auf den negativen Befund war richtig. |\n\nDen halben Punkt hat die Antwort an die Eltern bei B gekostet. Du hast den negativen Befund als „weder von Mutter noch Vater geerbt“ beschrieben. Für die Eltern wäre der Kern noch klarer gewesen: Ein negativer Befund hätte eine Weitergabe durch die Mutter ausgeschlossen. Außerdem hast du am Ende offengelassen, wie sich die Herkunft klären ließe. In der Musterlösung bleibt das offen.\n\nDein Zusatz „gemischt 1/4“ war richtig gerechnet. Ohne Gentest beim Sohn ist es aber nur eine Schätzung, und das hast du auch so gesagt.\n\nAls Nächstes ist „Bewertungsrelevanz und Perspektiven analysieren“ dran. Dabei geht es darum, dass derselbe Gentest für verschiedene Menschen unterschiedlich wichtig sein kann. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+      "expectedStateVersion": 28,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a975a783-fb44-5cd8-8d14-1bc6148d23fe",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc68d606-799a-5bb7-b55d-ded2bdd61791",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 22.9
+   }
+  }
+ ]
+}

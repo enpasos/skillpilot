@@ -129,12 +129,24 @@ const scopeMatches = (viewScope: Record<string, string | undefined>, requestedSc
   return true
 }
 
+// Courses that serve only a learner without a Land, as in COURSES_ONLY_WITHOUT_A_LAND of the backend's
+// CompositionViewService. Every request here names a Land, so they offer nothing.
+const COURSES_ONLY_WITHOUT_A_LAND = new Set([
+  'de-de-gym-biology-lk',
+  'de-de-gym-sekii-biology-gk',
+  'de-de-gym-sekii-biology-lk',
+])
+
 const hasRuntimeView = (
   compositionViews: CompositionViewSummary[],
   subject: string,
   requestedScope: Record<string, string>,
 ) => {
-  return compositionViews.some((view) => view.subject === subject && scopeMatches(view.scope, requestedScope))
+  return compositionViews.some((view) => (
+    view.subject === subject
+    && !COURSES_ONLY_WITHOUT_A_LAND.has(view.viewId)
+    && scopeMatches(view.scope, requestedScope)
+  ))
 }
 
 const loadGymnasiumJurisdictions = () => {

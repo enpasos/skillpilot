@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+  "exercises": [
+    {
+      "goalId": "3accc03b-3daf-5119-9f33-93af6f709919",
+      "de": {
+        "title": "Eine Handvoll Samen",
+        "prompt": "Von einer erfundenen Wiesenpflanze liegen Samen in einem Beutel. Die Tabelle gibt den Genotyp der jungen Pflanze im Samen an. Für eine neue Wiese werden zufällig Samen gezogen.\n\n| Gruppe | $\\mathrm{AA}$ | $\\mathrm{Aa}$ | $\\mathrm{aa}$ |\n| --- | --- | --- | --- |\n| ganzer Beutel vor der Ziehung | $490$ | $420$ | $90$ |\n| gezogene Samen | $32$ | $56$ | $12$ |\n\nWie häufig sind beide Allele im ganzen Beutel und in der Stichprobe? Berechne mit den Allelhäufigkeiten der Stichprobe die nach Hardy-Weinberg erwarteten Anzahlen. Gib an, um wie viele Samen jede gezählte Anzahl höher oder niedriger liegt.\n\nAus allen gezogenen Samen wachsen Pflanzen heran. Bei jedem Genotyp gelangen die vorhandenen Allele gleich häufig in die Keimzellen. Jede Pflanze trägt gleich viel zum Pollen und gleich viele Eizellen bei. Welche Genotypanteile erwartest du bei den Nachkommen unmittelbar nach zufälliger Befruchtung? Erkläre, ob eine zufällige Verschiebung der Allelhäufigkeiten zwangsläufig zu einer Abweichung vom Hardy-Weinberg-Verhältnis bei den Nachkommen führt.",
+        "hint": "Stell dir in jeder Zeile für jeden Samen zwei leere Felder vor. Wie viele davon füllt jede der drei Gruppen mit $\\mathrm{a}$?",
+        "solution": "Im Beutel liegen $1\\,000$ Samen. Für $\\mathrm{a}$ erhalte ich $q=(420+2\\cdot90)/2\\,000=0{,}3$, also $p=0{,}7$. Bei den $100$ gezogenen Samen ist $q=(56+2\\cdot12)/200=0{,}4$ und $p=0{,}6$.\n\nBei diesen neuen Häufigkeiten erwarte ich für $\\mathrm{AA}$, $\\mathrm{Aa}$ und $\\mathrm{aa}$ die Anzahlen $100\\cdot0{,}6^2=36$, $100\\cdot2\\cdot0{,}6\\cdot0{,}4=48$ und $100\\cdot0{,}4^2=16$. Die Stichprobe enthält $8$ mehr mit verschiedenen Allelen und je $4$ weniger mit gleichen Allelen. Das kann bei der Ziehung zufällig geschehen.\n\nBei der Befruchtung kommen die Allele neu zusammen. Im Pollen und in den Eizellen liegt der Anteil von $\\mathrm{a}$ jeweils bei $0{,}4$. Ich erwarte deshalb $36\\,\\%$, $48\\,\\%$ und $16\\,\\%$. Die zufällige Verschiebung der Allelhäufigkeiten, die man genetische Drift nennt, verändert hier die Erwartungswerte. Die Nachkommen können trotzdem genau die neuen Anteile zeigen.",
+        "evidenceCriteria": [
+          "Beide Allelhäufigkeiten für den ganzen Beutel und die Stichprobe aus den Genkopien berechnen.",
+          "Für die Stichprobe die drei erwarteten Anzahlen bestimmen und die Abweichungen mit Richtung und Größe angeben.",
+          "Die Anteile der nächsten Generation aus zufälliger Befruchtung ableiten und erklären, warum Drift allein keine Abweichung erzwingt."
+        ]
+      },
+      "en": {
+        "title": "A handful of seeds",
+        "prompt": "A bag holds seeds of a fictional meadow plant. The table gives the genotype of the young plant inside each seed. Seeds are drawn at random for a new meadow.\n\n| Group | $\\mathrm{AA}$ | $\\mathrm{Aa}$ | $\\mathrm{aa}$ |\n| --- | --- | --- | --- |\n| whole bag before the draw | $490$ | $420$ | $90$ |\n| seeds drawn | $32$ | $56$ | $12$ |\n\nHow common is each allele in the whole bag and in the sample? Use the allele frequencies of the sample to calculate the counts expected under Hardy–Weinberg. State how many more or fewer seeds were drawn for each genotype.\n\nPlants grow to maturity from all the seeds drawn. For each genotype, the alleles present are passed on equally often to the sex cells. Each plant contributes equally to the pollen and egg pools. What genotype proportions do you expect among the offspring immediately after random fertilisation? Explain whether a chance shift in allele frequencies must cause the offspring to deviate from Hardy–Weinberg proportions.",
+        "hint": "For each row, imagine two empty slots per seed. How many slots does each of the three groups fill with $\\mathrm{a}$?",
+        "solution": "The bag holds $1\\,000$ seeds. For $\\mathrm{a}$ I get $q=(420+2\\cdot90)/2\\,000=0{.}3$, so $p=0{.}7$. In the $100$ seeds drawn, $q=(56+2\\cdot12)/200=0{.}4$ and $p=0{.}6$.\n\nAt these new frequencies I expect counts of $100\\cdot0{.}6^2=36$, $100\\cdot2\\cdot0{.}6\\cdot0{.}4=48$ and $100\\cdot0{.}4^2=16$ for $\\mathrm{AA}$, $\\mathrm{Aa}$ and $\\mathrm{aa}$. The sample has $8$ more with different alleles and $4$ fewer in each group with identical alleles. This can happen by chance in the draw.\n\nAt fertilisation the alleles combine afresh. The proportion of $\\mathrm{a}$ is $0{.}4$ in both pollen and eggs. So I expect $36\\,\\%$, $48\\,\\%$ and $16\\,\\%$. The chance shift in allele frequencies, called genetic drift, changes the expected values here. It does not force the offspring to differ from these new values.",
+        "evidenceCriteria": [
+          "Calculate both allele frequencies for the whole bag and the sample from gene copies.",
+          "Find the three expected counts for the sample and give the size and direction of the deviations.",
+          "Derive the proportions in the next generation from random fertilisation and explain why drift alone need not cause a deviation."
+        ]
+      }
+    },
+    {
+      "goalId": "ee686aee-43d3-50df-a60a-e47ac845586c",
+      "de": {
+        "title": "Was verrät der Stammbaum von Jona?",
+        "prompt": "In einer erfundenen Familie hat Jona eine betroffene Schwester. Beide haben dieselben leiblichen Eltern. Jona und die Eltern sind nicht betroffen. Die Krankheit tritt von Geburt an genau bei $\\mathrm{aa}$ auf. Das Gen liegt auf keinem Geschlechtschromosom. Es gibt nur zwei Allele und keine neuen Mutationen. Alle Genotypen haben bis zur Geburt dieselbe Überlebenschance. Unter den nicht Betroffenen ändern sich die Genotypanteile mit dem Alter nicht. Das gilt auch innerhalb von Jonas Familie.\n\nWie wahrscheinlich ist es, dass Jona eine Kopie von $\\mathrm{a}$ trägt? Begründe, welche Möglichkeiten nach dem Blick in den Stammbaum bleiben.\n\nJonas Partnerin ist nicht mit ihm verwandt. Sie steht für eine zufällig ausgewählte nicht betroffene Person aus einer Bevölkerung im Hardy-Weinberg-Gleichgewicht. Dort kommt ein Kind von $361$ mit der Krankheit zur Welt. Wie hoch ist das Risiko für das erste gemeinsame Kind?\n\nAngenommen, dieses Kind kommt mit der Krankheit zur Welt. Wie ändert diese Information deine Schätzung für ein weiteres gemeinsames Kind? Begründe.",
+        "hint": "Schreib die vier gleich wahrscheinlichen Kombinationen auf, die Jonas Eltern weitergeben können. Streiche nur die Kombinationen, die für Jona ausscheiden.",
+        "solution": "Die Schwester hat $\\mathrm{aa}$. Beide Eltern haben ein $\\mathrm{a}$ weitergegeben und sind selbst nicht betroffen. Sie haben also beide $\\mathrm{Aa}$. Bei ihren Kindern sind $\\mathrm{AA}$, $\\mathrm{Aa}$, $\\mathrm{aA}$ und $\\mathrm{aa}$ gleich wahrscheinlich, wenn ich das Allel der Mutter zuerst schreibe. Für Jona fällt $\\mathrm{aa}$ weg. Zwei der drei übrigen Möglichkeiten enthalten ein $\\mathrm{a}$. Seine Trägerwahrscheinlichkeit ist $\\frac23$.\n\nAus $q^2=1/361$ folgt $q=1/19$ und $p=18/19$. Der Trägeranteil ist $2pq=36/361$. Unter den nicht Betroffenen sind es $36/360=1/10$. Damit ergibt sich für das Kind $\\frac23\\cdot\\frac1{10}\\cdot\\frac12\\cdot\\frac12=\\frac1{60}$.\n\nEin betroffenes Kind zeigt, dass beide Eltern ein $\\mathrm{a}$ tragen. Die Unsicherheit über ihre Genotypen entfällt. Bei jeder weiteren Befruchtung geben sie ihre Allele unabhängig voneinander weiter. Das Risiko beträgt nun nach unserem Kenntnisstand $\\frac12\\cdot\\frac12=\\frac14$. Die Geburt hat unser Wissen geändert, die Genotypen der Eltern sind gleich geblieben.",
+        "evidenceCriteria": [
+          "Aus dem Stammbaum die möglichen Allelkombinationen für Jona und ihre Gewichtung herleiten.",
+          "Aus der Krankheitshäufigkeit die Trägerwahrscheinlichkeit der Partnerin unter den nicht Betroffenen berechnen und mit Jonas Wahrscheinlichkeit zum Risiko für das erste Kind verbinden.",
+          "Die neue Schätzung für das weitere Kind aus den nun bekannten Genotypen beider Eltern begründen."
+        ]
+      },
+      "en": {
+        "title": "What does Jona's pedigree tell us?",
+        "prompt": "In a fictional family Jona has an affected sister. They have the same biological parents. Jona and the parents are unaffected. The condition is present from birth in everyone with $\\mathrm{aa}$ and nobody else. The gene is on a non-sex chromosome. There are only two alleles and no new mutations. All genotypes have the same chance of surviving to birth. Among unaffected people, genotype proportions do not change with age. This also applies within Jona's family.\n\nHow likely is Jona to carry one copy of $\\mathrm{a}$? Explain which possibilities remain in the light of the pedigree.\n\nJona's partner is unrelated to him. She represents a randomly chosen unaffected person from a population in Hardy–Weinberg equilibrium. One child in $361$ is born with the condition there. What is the risk for their first child?\n\nSuppose this child is born with the condition. How does that information change your estimate for another child of the same couple? Explain.",
+        "hint": "Write down the four equally likely combinations that Jona's parents can pass on. Cross out only those that are impossible for Jona.",
+        "solution": "The sister has $\\mathrm{aa}$. Both parents passed on an $\\mathrm{a}$ and are unaffected themselves. So both have $\\mathrm{Aa}$. For their children, $\\mathrm{AA}$, $\\mathrm{Aa}$, $\\mathrm{aA}$ and $\\mathrm{aa}$ are equally likely if I write the mother's allele first. For Jona, $\\mathrm{aa}$ is ruled out. Two of the three remaining possibilities contain an $\\mathrm{a}$. His probability of being a carrier is $\\frac23$.\n\nFrom $q^2=1/361$ I get $q=1/19$ and $p=18/19$. The carrier proportion is $2pq=36/361$. Among unaffected people it is $36/360=1/10$. So the risk for the child is $\\frac23\\cdot\\frac1{10}\\cdot\\frac12\\cdot\\frac12=\\frac1{60}$.\n\nAn affected child shows that both parents carry an $\\mathrm{a}$. There is no longer any uncertainty about their genotypes. At each subsequent fertilisation the two parents pass on their alleles independently. Given what we now know, the risk is $\\frac12\\cdot\\frac12=\\frac14$. The birth changed what we know. The parents' genotypes stayed the same.",
+        "evidenceCriteria": [
+          "Use the pedigree to derive the possible allele combinations for Jona and their relative probabilities.",
+          "Calculate the partner's carrier probability among unaffected people from the frequency of the condition and combine it with Jona's probability to find the risk for the first child.",
+          "Explain the new estimate for another child using the now known genotypes of both parents."
+        ]
+      }
+    },
+    {
+      "goalId": "9dff0360-c2e9-5e43-af8b-87e264281cf7",
+      "de": {
+        "title": "Muscheln im Schaukasten",
+        "prompt": "In einer erfundenen Sammlung liegen die Muschelarten P, Q und R. Früher sortierte man die Schalen zuerst nach ihrer Oberfläche. P und Q sind glatt, R hat Rippen. Die gemeinsamen Vorfahren aller Arten hatten glatte Schalen. Nur Q und R tragen an der Stelle, wo die Schalenhälften ineinandergreifen, einen neu entstandenen Haken. Viele unabhängig vererbte DNA-Abschnitte stützen eine enge Verwandtschaft von Q und R.\n\nVergleiche die frühere Sortierung mit einer Einteilung nach Abstammung. Welche Frage beantwortet jede besonders gut?\n\nEin fossiles Schalenstück ist glatt. Die Stelle für den Haken fehlt, DNA ist nicht erhalten. Beurteile, wie weit du mit beiden Verfahren bei diesem Fund kommst. Welcher zusätzliche Fund von derselben Schale wäre besonders hilfreich und warum?",
+        "hint": "Überlege für jede Gemeinsamkeit, wie weit sie in der Geschichte der Muscheln zurückreicht.",
+        "solution": "Nach der Oberfläche finde ich P und Q zusammen. Das hilft mir, glatte Schalen auszusuchen. Aber die glatte Schale gab es schon vor der ersten Aufspaltung. Auch die Vorfahren von R hatten sie. Für die Frage nach den nächsten Verwandten wiegt der Haken schwerer. Er könnte bei den gemeinsamen Vorfahren von Q und R entstanden sein. Unabhängige DNA-Befunde stützen diese Einteilung.\n\nIch kann das Stück zu den glatten Schalen legen. Es könnte aber auch aus der Zeit vor den Rippen von R stammen. Seine Verwandtschaft bleibt offen. Fände ich das abgebrochene Gegenstück mit dem Haken, spräche das für die Gruppe von Q und R. Auch dann wäre die genaue Art noch unklar.",
+        "evidenceCriteria": [
+          "Die frühere Gruppe aus P und Q mit dem Nutzen der Oberflächensortierung begründen.",
+          "Die Gruppe aus Q und R mit Haken und DNA gegenüber der alten Gemeinsamkeit abwägen.",
+          "Die Grenze der Zuordnung des Fossils erklären und einen hilfreichen Zusatzbefund begründen."
+        ]
+      },
+      "en": {
+        "title": "Shells in a display case",
+        "prompt": "A fictional collection holds three species of bivalve, P, Q and R. Their shells used to be sorted first by surface texture. P and Q are smooth, R has ridges. The common ancestors of all the species had smooth shells. Only Q and R have a newly evolved hook where the two halves of the shell interlock. Many independently inherited DNA regions support a close relationship between Q and R.\n\nCompare the old arrangement with a classification by ancestry. Which question does each answer particularly well?\n\nA fossil shell fragment is smooth. The area where the hook might be is missing and no DNA survives. Assess how far each method takes you with this fossil. What additional find on the same shell would be particularly helpful and why?",
+        "hint": "For each shared feature, consider how far back it goes in the history of the bivalves.",
+        "solution": "Sorting by surface texture groups P with Q. This helps me pick out smooth shells. But smooth shells existed before the first split. Even the ancestors of R had them. The hook carries more weight when looking for the closest relatives. It could have evolved in the common ancestors of Q and R. Independent DNA evidence supports this grouping.\n\nI can put the fragment with the smooth shells. But it might even date from before R acquired ridges. Its relationships remain uncertain. If I found the missing piece with a hook, that would favour the group containing Q and R. Even then the exact species would remain uncertain.",
+        "evidenceCriteria": [
+          "Justify the old grouping of P and Q in terms of the use of sorting by texture.",
+          "Weigh the hook and DNA evidence for grouping Q and R against the older shared feature.",
+          "Explain the limits of classifying the fossil and justify a useful additional finding."
+        ]
+      }
+    },
+    {
+      "goalId": "c5ffd083-2596-5726-ac1c-a8e2c06c1139",
+      "de": {
+        "title": "Als die Seen wieder zusammenliefen",
+        "prompt": "In einem erfundenen Fall leben zwei Fischgruppen im selben See. Die Weibchen wählen fast immer Männchen mit dem Balzmuster ihrer eigenen Gruppe. So heißt die Folge von Bewegungen, mit der Männchen um Partner werben.\n\nWie könnten die Unterschiede allopatrisch, wie sympatrisch entstanden sein? Vergleiche beide Wege am Genfluss.\n\nAlte Aufzeichnungen belegen, dass der See zeitweise in getrennte Becken zerfiel. Reicht das, um zwischen deinen Erklärungen zu entscheiden? Nenne einen Befund, der die Entscheidung erleichtern würde.\n\nHeute stammen einige Jungfische von Eltern aus verschiedenen Gruppen ab. Von diesen Nachkommen waren alle unfruchtbar, die man bisher untersucht hat. Vergleiche diese Kreuzungen mit den beiden Wegen der Artbildung. Kann eine erbliche Variante so auf Dauer in die andere Gruppe gelangen?",
+        "hint": "Unterscheide die Zeit, in der die Balzmuster entstanden, von der Zeit, in der du die Fische heute beobachtest.",
+        "solution": "In getrennten Becken konnte der Genfluss aussetzen. Unterschiedliche erbliche Balzmuster und Vorlieben konnten sich unabhängig ausbreiten. Blieben die Vorlieben nach dem Zusammenfließen bestehen, wäre das ein allopatrischer Weg. Im selben See könnten Weibchen von Anfang an bestimmte Muster bevorzugt haben. Wenn sich so getrennte Paarungsgruppen bildeten, nahm der Genfluss ohne räumliche Trennung ab. Das wäre der sympatrische Weg.\n\nDie Trennung der Becken belegt noch nicht, wann die Unterschiede entstanden. Wären vor der Trennung dieselben Muster in beiden Gebieten belegt und beim Wiederkontakt schon verschiedene, spräche das für den allopatrischen Weg.\n\nBei beiden Wegen nimmt der Genfluss ab. Die Hybridisierung bringt Erbgut der Gruppen wieder zusammen. Die untersuchten Jungfische können es aber nicht weitergeben. Für einen dauerhaften Übergang müsste es auch fruchtbare Nachkommen geben, die sich mit der anderen Gruppe fortpflanzen. Ob es solche Tiere gibt, ist offen.",
+        "evidenceCriteria": [
+          "Einen allopatrischen und einen sympatrischen Weg über die Änderung des Genflusses vergleichen.",
+          "Den Belegwert der getrennten Becken anhand eines zeitlich passenden Zusatzbefunds einschätzen.",
+          "Die Hybridisierung beiden Wegen gegenüberstellen und die Folgen der Unfruchtbarkeit für die Weitergabe erklären."
+        ]
+      },
+      "en": {
+        "title": "When the lakes rejoined",
+        "prompt": "In a fictional case, two groups of fish live in the same lake. Females almost always choose males with the courtship display of their own group. This is the sequence of movements males use to attract a mate.\n\nHow could the differences have arisen through allopatric or sympatric speciation? Compare the routes in terms of gene flow.\n\nOld records show that the lake split into separate basins for a time. Is that enough to decide between your explanations? Name one finding that would help you decide.\n\nToday some young fish have parents from different groups. All such offspring examined so far are infertile. Compare these crosses with the two routes to speciation. Could an inherited variant become established in the other group this way?",
+        "hint": "Distinguish the period when the displays evolved from the time when you observe the fish today.",
+        "solution": "Gene flow could have stopped in separate basins. Different inherited displays and preferences could have spread independently. If the preferences persisted when the waters rejoined, this would be an allopatric route. Within a single lake, females might have favoured particular displays from the start. If this led to separate mating groups, gene flow declined without geographical separation. That would be the sympatric route.\n\nThe separation of the basins does not establish when the differences arose. Evidence of matching displays in both areas before separation but different displays by the time contact resumed would favour the allopatric route.\n\nGene flow declines along both routes. Hybridisation brings genetic material from the groups together again. But the young fish examined cannot pass it on. Lasting transfer would also require fertile offspring that breed with the other group. Whether such fish exist remains open.",
+        "evidenceCriteria": [
+          "Compare an allopatric and a sympatric route in terms of changes in gene flow.",
+          "Assess the evidence from the separate basins using an additional finding from a relevant time.",
+          "Contrast hybridisation with both routes and explain how infertility affects transmission."
+        ]
+      }
+    },
+    {
+      "goalId": "e3167331-f855-5030-9673-29f55a7b4230",
+      "de": {
+        "title": "Ein Blatt im Geröll",
+        "prompt": "Ein Bach hat ein Stück Sandstein aus einer alten Felswand gelöst. In dem Stück steckt ein fossiles Blatt. Der Bach hat den Stein später in Kies abgelagert. Der Fall und die Altersangaben sind erfunden. Die Einheit $\\mathrm{Ma}$ steht für eine Million Jahre.\n\nDirekt unter dem Kies liegt eine ungestörte Ascheschicht. Kristalle aus dem Ausbruch ergeben ein Alter von $22\\,\\mathrm{Ma}$. Weit entfernt findet man noch ein solches Blatt in einer Schicht, die sich nachweislich vor $28\\,\\mathrm{Ma}$ bildete. Dieses Blatt wurde frisch eingebettet. Beide Blätter haben eine besondere Blattader, die erst nach der Trennung der Pflanzenlinien P und Q in P entstand.\n\nWelche Altersaussage erlaubt die Asche für den Kies und welche für das Blatt im Stein? Erkläre den Unterschied zwischen der Messung an den Kristallen und der Datierung nach der Lage.\n\nWelcher Fund liefert eine brauchbare Altersgrenze für die Trennung von P und Q? Begründe auch, ob du das Blatt im Stein für älter halten darfst als das andere Blatt.",
+        "hint": "Verfolge zuerst den Weg des Sandsteins. Wann kam das Blatt hinein und wann der Stein in den Kies?",
+        "solution": "Die radiometrische Messung datiert über den Zerfall von Atomkernen die Abkühlung der Kristalle beim Ausbruch. Nach der Lage ist der Kies jünger als die Asche, also jünger als $22\\,\\mathrm{Ma}$. Das Blatt steckte schon im Sandstein, als der Bach ihn mitriss. Der Sandstein könnte sogar älter als die Asche sein. Die Grenze für den Kies gilt daher nicht für das Blatt.\n\nDie Blattader ordnet beide Funde der Linie P nach der Trennung zu. Das frisch eingebettete Blatt belegt, dass die Trennung mindestens $28\\,\\mathrm{Ma}$ zurückliegt. Dem Blatt im Stein fehlt eine solche Zeitangabe. Es könnte älter sein als das andere Blatt, aber auch jünger. Entscheiden lässt sich das nicht.",
+        "evidenceCriteria": [
+          "Die Messung an den Kristallen von der relativen Einordnung des Kieses unterscheiden.",
+          "Die unbekannte Altersfolge der Blätter mit der Umlagerung des Sandsteins begründen.",
+          "Das Mindestalter der Trennung mit der Blattader und dem sicher datierten Blatt begründen."
+        ]
+      },
+      "en": {
+        "title": "A leaf in the gravel",
+        "prompt": "A stream dislodged a piece of sandstone from an old cliff. The rock contains a fossil leaf. Later the stream deposited the rock in gravel. The case and the ages are fictional. The unit $\\mathrm{Ma}$ denotes a million years.\n\nAn undisturbed ash layer lies directly below the gravel. Crystals from the eruption give an age of $22\\,\\mathrm{Ma}$. Far away, another such leaf turns up in a layer known to have formed $28\\,\\mathrm{Ma}$ ago. This leaf was buried while fresh. Both leaves have a distinctive vein that evolved in P only after plant lineages P and Q split.\n\nWhat does the ash tell you about the age of the gravel and the age of the leaf in the rock? Explain the difference between measuring the crystals and dating by position.\n\nWhich find gives a useful age limit for the split between P and Q? Also explain whether you can conclude that the leaf in the rock is older than the other leaf.",
+        "hint": "Trace the journey of the sandstone first. When did the leaf enter it and when did the rock enter the gravel?",
+        "solution": "Radiometric measurement uses the decay of atomic nuclei to date the cooling of the crystals during the eruption. By its position the gravel is younger than the ash, so less than $22\\,\\mathrm{Ma}$ old. The leaf was already in the sandstone when the stream carried it away. The sandstone could even be older than the ash. The limit for the gravel therefore does not apply to the leaf.\n\nThe vein places both finds in lineage P after the split. The leaf buried while fresh shows that the split dates back at least $28\\,\\mathrm{Ma}$. We lack such a date for the leaf in the rock. It could be older than the other leaf, but it could also be younger. We cannot decide.",
+        "evidenceCriteria": [
+          "Distinguish the measurement on the crystals from the relative dating of the gravel.",
+          "Explain why the movement of the sandstone leaves the order of the leaves uncertain.",
+          "Justify the minimum age of the split using the vein and the securely dated leaf."
+        ]
+      }
+    },
+    {
+      "goalId": "80b42b5f-4b20-5035-907f-974a4a88618b",
+      "de": {
+        "title": "Zwei Äste mit verschiedenem Tempo",
+        "prompt": "Du vergleichst zwei erfundene Käferlinien. Betrachte zunächst $4\\,000$ DNA-Stellen. In einer Million Jahren ($1\\,\\mathrm{Ma}$) ändern sich im Mittel in der einen Linie $1{,}5$ Stellen und in der anderen $2{,}5$. Die Rate je Stelle ist innerhalb jeder Linie gleich. Bei der Trennung waren die verglichenen Abschnitte gleich. Seitdem hat sich jede Stelle über beide Äste hinweg höchstens einmal geändert.\n\nHeute zählst du auf $8\\,000$ Stellen insgesamt $88$ Unterschiede. Wie lange liegt die Trennung ungefähr zurück? Erkläre, wie du die Länge und die beiden Raten berücksichtigst.\n\nFür die schnellere Linie wird die Rate neu geschätzt. Welche Rate müsste sie auf $4\\,000$ Stellen haben, wenn die Trennung schon vor $20\\,\\mathrm{Ma}$ stattgefunden hätte und die andere Rate gleich bliebe? Passt dann die Bezeichnung „schnellere Linie“ noch?",
+        "hint": "Rechne zuerst alle Angaben auf dieselbe Länge um. Wie viele Unterschiede stammen im Mittel von jedem Ast?",
+        "solution": "Auf der doppelten Länge erwarte ich doppelt so viele Änderungen. Pro Million Jahre sind es $2\\cdot1{,}5=3$ auf dem einen Ast und $2\\cdot2{,}5=5$ auf dem anderen. Zusammen ergibt das $3+5=8$ Unterschiede. Die Uhr liefert $88:8=11$, also etwa $11\\,\\mathrm{Ma}$.\n\nFür $20\\,\\mathrm{Ma}$ wären auf der gesamten Länge $88:20=4{,}4$ Unterschiede pro Million Jahre nötig. Die Linie mit der unveränderten Rate trägt schon $3$ bei. Es bleiben $4{,}4-3=1{,}4$ für den anderen Ast. Auf $4\\,000$ Stellen sind das $1{,}4:2=0{,}7$ Änderungen pro Million Jahre. Damit wäre die bisher schnellere Linie jetzt die langsamere. Die geschätzte Zeit hängt also davon ab, welche Raten du ansetzt.",
+        "evidenceCriteria": [
+          "Die beiden Raten auf die verglichene Länge umrechnen und zusammenführen.",
+          "Die Trennungszeit aus den Unterschieden und der gemeinsamen Rate abschätzen.",
+          "Die veränderte Rate aus der angenommenen Zeit erschließen und das Tempo der Linien neu vergleichen."
+        ]
+      },
+      "en": {
+        "title": "Two branches at different speeds",
+        "prompt": "You are comparing two fictional beetle lineages. Start with $4\\,000$ DNA sites. In a million years ($1\\,\\mathrm{Ma}$), an average of $1{.}5$ sites change in one lineage and $2{.}5$ in the other. The rate per site is uniform within each lineage. The regions compared were identical at the split. Since then, each site has changed at most once across the two branches combined.\n\nToday you count a total of $88$ differences across $8\\,000$ sites. Roughly how long ago did the lineages split? Explain how you account for the length and the two rates.\n\nThe rate for the faster lineage is being revised. What rate would it need across $4\\,000$ sites if the split had taken place $20\\,\\mathrm{Ma}$ ago and the other rate stayed the same? Would the label “faster lineage” still fit?",
+        "hint": "First convert all the figures to the same length. How many differences does each branch contribute on average?",
+        "solution": "Across twice the length I expect twice as many changes. Per million years this gives $2\\cdot1{.}5=3$ on one branch and $2\\cdot2{.}5=5$ on the other. Together that gives $3+5=8$ differences. The clock gives $88:8=11$, or about $11\\,\\mathrm{Ma}$.\n\nFor $20\\,\\mathrm{Ma}$ we would need $88:20=4{.}4$ differences per million years across the full length. The lineage with the unchanged rate already contributes $3$. That leaves $4{.}4-3=1{.}4$ for the other branch. Across $4\\,000$ sites that is $1{.}4:2=0{.}7$ changes per million years. The previously faster lineage would now be the slower one. So the time estimate depends on the rates you assume.",
+        "evidenceCriteria": [
+          "Scale both rates to the length compared and combine them.",
+          "Estimate the time since the split from the differences and the combined rate.",
+          "Infer the revised rate from the assumed time and compare the speeds of the lineages again."
+        ]
+      }
+    },
+    {
+      "goalId": "9b40dae5-6d89-5714-ac96-373e72a7045e",
+      "de": {
+        "title": "Borsten am Hinterleib",
+        "prompt": "Bei einem erfundenen Insekt können auf dem Hinterleib lange Borsten wachsen. Dazu muss ein Hox-Protein zusammen mit einem zweiten Faktor das Gen für ein Wachstumsprotein aktivieren. Bei den beiden Formen in der Tabelle ist der zweite Faktor nur in der frühen Phase vorhanden. Nur wenn die Zellen schon in dieser Phase das Wachstumsprotein bilden, werden die Borsten lang. Sonst bleiben sie kurz.\n\nDie Tabelle zeigt Modelldaten. Bei der Variante ist nur ein erblicher Schalter des Hox-Gens verändert.\n\n| Form | Hox-Protein früh | Hox-Protein spät |\n| --- | --- | --- |\n| Ausgangsform | fehlt | vorhanden |\n| Variante | vorhanden | fehlt |\n\nWelche Borsten erwartest du jeweils? Begründe mit der Genaktivität in der entscheidenden Phase.\n\nIn einer weiteren Linie ist das Hox-Protein in beiden Phasen vorhanden. Trotzdem bleiben die Borsten kurz. Das Zielgen ist unverändert. Welche Verschiebung im Auftreten des zweiten Faktors könnte das erklären? Begründe.\n\nBei der Ausgangsform kann auch Wärme das Auftreten des Hox-Proteins vorverlegen. Der zweite Faktor bleibt auf die frühe Phase beschränkt. Im warmen Sommer ist der Anteil der Tiere mit langen Borsten höher. Reicht das als Beleg dafür, dass sich die erbliche Schaltervariante ausgebreitet hat? Begründe und nenne einen passenden Vergleich.",
+        "hint": "Gehe für jede Form die frühe Phase durch. Was muss dann an der DNA zusammentreffen?",
+        "solution": "Bei der Ausgangsform kommt das Hox-Protein zu spät. Wenn es da ist, fehlt der zweite Faktor schon. Das Gen für das Wachstumsprotein bleibt in der frühen Phase inaktiv und die Borsten bleiben kurz. Bei der Variante treffen beide Faktoren früh zusammen. Die Zellen bilden das Wachstumsprotein und die Borsten werden lang.\n\nDer zweite Faktor könnte erst in der späten Phase auftreten. Dann wären zwar beide Faktoren gemeinsam vorhanden, aber das Zielgen für das Wachstumsprotein würde zu spät aktiv.\n\nDie Wärme kann bei der Ausgangsform denselben Effekt auf die Borsten haben wie der veränderte Schalter. Ich würde in vergleichbaren Stichproben derselben Population vor und nach dem Sommer direkt an der DNA prüfen, wie häufig die Schaltervariante ist. Die Borsten allein zeigen das nicht.",
+        "evidenceCriteria": [
+          "Die Borstenlängen beider Formen mit dem zeitlichen Zusammentreffen der Faktoren erklären.",
+          "Die kurzen Borsten trotz vorhandenem Hox-Protein mit dem Zeitpunkt erklären, zu dem der zweite Faktor auftritt.",
+          "Die Wirkung der Wärme von einer erblichen Veränderung unterscheiden und einen Vergleich zur Häufigkeit der Schaltervariante nennen."
+        ]
+      },
+      "en": {
+        "title": "Bristles on the abdomen",
+        "prompt": "A fictional insect can grow long bristles on its abdomen. For this to happen, a Hox protein must act together with a second factor to activate the gene for a growth protein. In the two forms in the table the second factor is present only in the early phase. The bristles grow long only if the cells make the growth protein in this phase. Otherwise they stay short.\n\nThe table gives model data. The variant differs only in a heritable switch of the Hox gene.\n\n| Form | Hox protein early | Hox protein late |\n| --- | --- | --- |\n| Original form | absent | present |\n| Variant | present | absent |\n\nHow long do you expect the bristles to be in each case? Use gene activity in the critical phase to explain your answer.\n\nIn another line the Hox protein is present in both phases. Yet the bristles stay short. The target gene is unchanged. What shift in the timing of the second factor could explain this? Give a reason.\n\nIn the original form warmth can also bring forward the appearance of the Hox protein. The second factor is still present only in the early phase. In a warm summer a greater proportion of insects have long bristles. Is that enough to show that the inherited switch variant has spread? Give a reason and suggest a suitable comparison.",
+        "hint": "Go through the early phase for each form. What needs to come together at the DNA then?",
+        "solution": "In the original form the Hox protein arrives too late. By then the second factor is gone. The gene for the growth protein stays inactive in the early phase and the bristles stay short. In the variant both factors are present together early on. The cells make the growth protein and the bristles grow long.\n\nThe second factor might only appear in the late phase. Both factors would then be present together, but the target gene for the growth protein would become active too late.\n\nWarmth can have the same effect on the bristles in the original form as the altered switch. I would compare similar samples from the same population before and after the summer, checking the frequency of the switch variant directly in the DNA. The bristles alone cannot tell me this.",
+        "evidenceCriteria": [
+          "Explain bristle length in both forms in terms of when the factors occur together.",
+          "Explain short bristles despite the presence of Hox protein in terms of when the second factor appears.",
+          "Distinguish the effect of warmth from an inherited change and suggest a comparison of switch variant frequencies."
+        ]
+      }
+    },
+    {
+      "goalId": "28b4ae51-e3f7-5abc-a363-022114f50f0f",
+      "de": {
+        "title": "Verzweigte Wege bei Eidechsen",
+        "prompt": "Ein Modell für eine erfundene Eidechsenart unterscheidet erbliche Formen der Zehen. Von S aus kann eine Mutation zu L oder M führen. L ist außerdem mit P verbunden, M mit T und T mit Z. Alle Verbindungen gelten in beide Richtungen. Weitere gibt es nicht.\n\n| Form | S | L | M | P | T | Z |\n| --- | --- | --- | --- | --- | --- | --- |\n| Mittlere Zahl erwachsener Nachkommen | $1{,}2$ | $2{,}6$ | $1{,}8$ | $2{,}9$ | $2{,}4$ | $3{,}6$ |\n\nVerfolge von S aus alle streng ansteigenden Pfade bis zu ihren Gipfeln. Warum sind die Endpunkte lokale Optima?\n\nEin Schüler wählt bei jedem Schritt den größten sofortigen Vorteil. Erreicht er so den höchsten Gipfel? Begründe mit den Werten.\n\nNach einem Wechsel der Umwelt hat T dieselbe Fitness wie M. Alle anderen Werte bleiben gleich. Wie weit reicht nun der adaptive Pfad über M? Prüfe, ob das Ende dieses Pfads höher liegt als alle seine Nachbarn.",
+        "hint": "Schreib neben jeden Buchstaben nur seine direkten Nachbarn. Vergleiche an jeder Verzweigung die Höhen neu.",
+        "solution": "Über L führt der Pfad $\\mathrm{S}\\rightarrow\\mathrm{L}\\rightarrow\\mathrm{P}$ von $1{,}2$ über $2{,}6$ auf $2{,}9$. Der andere Pfad $\\mathrm{S}\\rightarrow\\mathrm{M}\\rightarrow\\mathrm{T}\\rightarrow\\mathrm{Z}$ steigt von $1{,}2$ über $1{,}8$ und $2{,}4$ auf $3{,}6$. P und Z haben jeweils nur einen Nachbarn. L liegt unter P und T unter Z. Damit sind beide Endpunkte lokale Optima.\n\nDer Schüler wählt L, denn $2{,}6$ liegt über $1{,}8$. So erreicht er P. Zum höchsten Gipfel Z führt aber der kleinere erste Anstieg über M.\n\nNach dem Wechsel endet der streng ansteigende Pfad über M schon dort. T liegt nun mit $1{,}8$ genauso hoch wie M. Ein Schritt dorthin bringt keinen Vorteil. M liegt also auch nicht höher als alle Nachbarn. Hier endet ein Anstieg auf einer ebenen Stelle.",
+        "evidenceCriteria": [
+          "Beide ansteigenden Pfade angeben und die lokalen Optima mit ihren Nachbarn begründen.",
+          "Die Folgen der Wahl des größten ersten Vorteils mit den erreichbaren Gipfeln vergleichen.",
+          "Mit dem Gleichstand erklären, wo der Pfad nach dem Umweltwechsel endet und weshalb dort kein lokales Optimum im Sinne des Modells liegt."
+        ]
+      },
+      "en": {
+        "title": "Branching paths in lizards",
+        "prompt": "A model of a fictional lizard species distinguishes inherited toe shapes. From S a mutation can lead to L or M. L is also connected to P, M to T and T to Z. All connections work in both directions. There are no others.\n\n| Form | S | L | M | P | T | Z |\n| --- | --- | --- | --- | --- | --- | --- |\n| Mean number of adult offspring | $1{.}2$ | $2{.}6$ | $1{.}8$ | $2{.}9$ | $2{.}4$ | $3{.}6$ |\n\nFollow every strictly uphill path from S to its peak. Why are the endpoints local optima?\n\nA pupil chooses the greatest immediate advantage at each step. Does this take him to the highest peak? Use the values to explain.\n\nAfter an environmental change T has the same fitness as M. All other values stay the same. How far does the adaptive path via M now go? Check whether the end of this path is higher than all its neighbours.",
+        "hint": "Write only the immediate neighbours next to each letter. Compare the heights afresh at each branch.",
+        "solution": "Via L the path $\\mathrm{S}\\rightarrow\\mathrm{L}\\rightarrow\\mathrm{P}$ rises from $1{.}2$ through $2{.}6$ to $2{.}9$. The other path $\\mathrm{S}\\rightarrow\\mathrm{M}\\rightarrow\\mathrm{T}\\rightarrow\\mathrm{Z}$ rises from $1{.}2$ through $1{.}8$ and $2{.}4$ to $3{.}6$. P and Z each have only one neighbour. L is below P and T is below Z. So both endpoints are local optima.\n\nThe pupil chooses L because $2{.}6$ is higher than $1{.}8$. This takes him to P. Yet it is the smaller first rise via M that leads to the highest peak Z.\n\nAfter the change, the strictly uphill path via M ends at M itself. T is now level with M at $1{.}8$. A step to T brings no advantage. So M is not higher than all its neighbours either. Here the climb ends on level ground.",
+        "evidenceCriteria": [
+          "Give both uphill paths and justify the local optima by comparing them with their neighbours.",
+          "Compare the outcome of choosing the greatest initial advantage with the peaks that can be reached.",
+          "Use the tie after the environmental change to explain where the path ends and why that endpoint is not a local optimum in this model."
+        ]
+      }
+    },
+    {
+      "goalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
+      "de": {
+        "title": "Wer bewacht das Nest?",
+        "prompt": "In einer Radiosendung geht es um eine erfundene Vogelart. Bei manchen Paaren bewacht ein Elternteil das Nest, während der andere Futter sucht. Bei anderen Paaren gehen beide gleichzeitig auf Futtersuche. In den beobachteten Nestern mit Wache wurden mehr Junge flügge, konnten also das Nest verlassen und fliegen. Dort gab es auch mehr Nahrung.\n\n„Vielleicht hat sich das Wachen im Lauf der Evolution ausgebreitet, weil so mehr Junge überleben“, sagt ein Gast. „Ich passe auf meinen Sohn auf, weil er mir wichtig ist“, entgegnet eine Hörerin. „Sie behaupten also, dass niemand aus Zuneigung hilft.“\n\nErkläre beiden, welche Frage die jeweils andere Person beantworten will. Widersprechen sich ihre Erklärungen?\n\nSchlage einen Vergleich vor und nenne ein Ergebnis, das für einen Nutzen der Wache spräche. Was müsste man zusätzlich über das Verhalten wissen, um seine Ausbreitung durch natürliche Selektion zu erklären?",
+        "hint": "Überlege, auf welchen Zeitraum sich jede Aussage bezieht. Was unterscheidet die Nester außer der Wache?",
+        "solution": "Der Gast fragt, wie ein Verhalten über Generationen häufiger geworden sein könnte. Die Hörerin erklärt, was sie in einer bestimmten Situation zum Helfen bewegt. Ein persönlicher Beweggrund und die Geschichte eines Verhaltens schließen einander nicht aus. Über menschliche Gefühle hat der Gast gar keine Aussage gemacht.\n\nIch würde viele Nester mit und ohne Wache bei gleichem Nahrungsangebot und gleicher Zahl geschlüpfter Jungvögel vergleichen. Werden mit Wache mehr Junge flügge, spricht das für einen Nutzen. Der bisherige Unterschied könnte auch am Futter liegen.\n\nFür natürliche Selektion müsste die Neigung zum Wachen zumindest teilweise erblich sein. Es wäre zu prüfen, ob Paare mit dieser Neigung über ihr ganzes Leben mehr Junge haben, die später selbst Nachwuchs bekommen. Flügge zu werden ist erst ein Schritt dorthin.",
+        "evidenceCriteria": [
+          "Die Frage nach der Ausbreitung des Verhaltens von der Frage nach einem persönlichen Beweggrund unterscheiden und das Missverständnis erklären.",
+          "Nester mit und ohne Wache bei vergleichbarem Futterangebot vergleichen und einen passenden Befund nennen.",
+          "Die Vererbbarkeit der Neigung und den Fortpflanzungserfolg der Eltern als Bedingungen für eine Erklärung durch Selektion nennen."
+        ]
+      },
+      "en": {
+        "title": "Who guards the nest?",
+        "prompt": "A radio programme discusses a fictional bird species. In some pairs one parent guards the nest while the other looks for food. In other pairs both look for food at the same time. In the nests observed with a guard, more chicks fledged, meaning they were able to leave the nest and fly. There was also more food there.\n\n“Perhaps guarding spread during evolution because it helped more chicks survive,” says a guest. A listener replies, “I look after my son because I care about him. So you're saying that nobody helps out of affection.”\n\nExplain to each speaker what question the other is trying to answer. Do their explanations contradict each other?\n\nSuggest a comparison and state a result that would support a benefit of guarding. What else would you need to know about the behaviour to explain its spread by natural selection?",
+        "hint": "Think about the timescale of each statement. What differs between the nests apart from the guard?",
+        "solution": "The guest asks how a behaviour might have become more common over generations. The listener explains what prompts her to help in a particular situation. A personal motive and the evolutionary history of a behaviour can coexist. The guest made no claim about human feelings.\n\nI would compare many nests with and without guards, matching them for food supply and the number of chicks hatched. If more chicks fledged with a guard, that would support a benefit. The difference observed so far might also be due to food.\n\nFor natural selection to act, the tendency to guard would have to be at least partly inherited. We would need to check whether pairs with this tendency have more young over their lifetime that go on to reproduce. Fledging is just one step towards this.",
+        "evidenceCriteria": [
+          "Distinguish the question about how the behaviour spread from the question about a personal motive and explain the misunderstanding.",
+          "Compare nests with and without guards with similar food supplies and state a relevant finding.",
+          "Identify heritability of the tendency and the parents' reproductive success as conditions for an explanation by selection."
+        ]
+      }
+    },
+    {
+      "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
+      "de": {
+        "title": "Ein Preis auf dem Jahrmarkt",
+        "prompt": "In den USA fanden in den 1920er Jahren Wettbewerbe für Familien statt. Sie hießen „Fitter Family Contests“. Familien machten Angaben über Merkmale ihrer Angehörigen. Ärzte untersuchten die Teilnehmenden und ließen sie auch psychologische Tests machen. Die Jury wollte so feststellen, welche Familien nach ihren Maßstäben die besten Erbanlagen hätten.\n\n„Die Preisverleihung zeigt, welche Familien im Sinn der Evolution am erfolgreichsten waren“, heißt es in einer erfundenen Bildunterschrift.\n\nPrüfe die Bildunterschrift an den Angaben zum Wettbewerb. Erkläre an einem Beispiel, warum ähnliche Testergebnisse in einer Familie noch keinen Erbgang belegen, also keine bestimmte Art der Vererbung.\n\nVergleiche die Rolle der Eugenik bei der Preisvergabe und bei den Zwangssterilisationen im Nationalsozialismus. Welche Wertung verbindet beide Fälle? Worin unterscheiden sich die Folgen für die Betroffenen?",
+        "hint": "Überlege, was du über eine Familie nach der Siegerehrung weißt. Welche Angaben bräuchtest du, um ihren Beitrag zur nächsten Generation zu untersuchen?",
+        "solution": "Der Preis sagt, wer die Maßstäbe der Jury erfüllte. Aus den Testergebnissen geht nicht hervor, wie viele Nachkommen die Teilnehmenden hinterließen. Vielleicht kannten mehrere Geschwister ähnliche Aufgaben schon aus der Schule. So könnten sie im Test ähnlich gut abschneiden, ohne dass man daraus auf eine bestimmte Vererbung schließen könnte.\n\nIn beiden Fällen bewerteten die Verantwortlichen Menschen nach ihren vermeintlichen Erbanlagen und erklärten den Nachwuchs mancher Menschen für erwünschter als den anderer. Der Wettbewerb zeichnete Familien öffentlich als Vorbilder aus und konnte andere herabsetzen. Im Nationalsozialismus setzte der Staat seine Wertung mit körperlicher Gewalt durch. Er nahm Menschen gegen ihren Willen die Möglichkeit, eigene Kinder zu zeugen oder zu bekommen.",
+        "evidenceCriteria": [
+          "Die Auswahl nach den Maßstäben der Jury vom biologischen Fortpflanzungserfolg unterscheiden.",
+          "An einem Beispiel einen gemeinsamen Umwelteinfluss auf Testergebnisse erläutern.",
+          "Die eugenische Wertung in beiden Fällen erkennen und öffentliche Auszeichnung mit staatlichem Zwang vergleichen."
+        ]
+      },
+      "en": {
+        "title": "A prize at the fair",
+        "prompt": "In the United States in the 1920s, families took part in competitions called “Fitter Family Contests”. Families gave information about their relatives' traits. Doctors examined the participants and also gave them psychological tests. The judges wanted to use the results to decide which families supposedly had the best inherited traits by their standards.\n\nA fictional caption reads, “The prize ceremony shows which families were most successful in evolutionary terms.”\n\nAssess the caption using the information about the contest. Give an example to explain why similar test results within a family do not establish a particular pattern of inheritance.\n\nCompare the role of eugenics in the award of prizes and in forced sterilisation under Nazi rule. What value judgement links the cases? How did the consequences for those involved differ?",
+        "hint": "Think about what you know about a family after the prize ceremony. What information would you need to investigate its contribution to the next generation?",
+        "solution": "The prize tells us who met the judges' standards. The test results do not tell us how many offspring the participants left. Several siblings might already have met similar tasks at school. This could explain similar scores without allowing us to infer a particular pattern of inheritance.\n\nIn both cases the people in charge judged people by their supposed inherited traits and treated it as more desirable for some people to have children than for others. The contest publicly honoured families as role models and could belittle others. Under Nazi rule the state imposed its judgement by physical force. People were forced to undergo operations that left them unable to have biological children.",
+        "evidenceCriteria": [
+          "Distinguish selection by the judges' standards from biological reproductive success.",
+          "Give an example to explain a shared environmental influence on test results.",
+          "Identify the eugenic judgement in both cases and compare public recognition with state coercion."
+        ]
+      }
+    }
+  ]
+}

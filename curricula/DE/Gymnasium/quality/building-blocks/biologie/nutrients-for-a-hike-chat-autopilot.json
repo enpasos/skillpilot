@@ -1,0 +1,743 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "1193db32-2c53-5d8e-b9d7-932643ae9815",
+ "label": "nutrients-for-a-hike",
+ "title": "Nährstoffe für eine Wanderung",
+ "taskId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+ "contentSha256": "sha256:8250d3e923e93707e323e85c33861aa1feb4185ef97a8a97d021f63c24da6ef5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 58: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:a2686703f0d958689bf5feab2e1b3aac0bdccfe14f69c9c456ac39f473b541bc",
+   "sha256": "sha256:bf3c8fc234ecebeb3df12d5700905b127af1bf32747a9a125138856a67a2757c",
+   "bytes": 303030,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 55,
+   "firstGoalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+   "chosenBy": "backend",
+   "startedInTurn": 54
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+     "completed": true,
+     "turn": 56,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+     "completed": true,
+     "turn": 59,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 57,
+   "conversation": 13,
+   "stoppedAtGoalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 58,
+   "newLearningSession": true,
+   "resumedAtGoalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8140ca3120894648366ee1c795df1e35291f232b0a463ccb592a81db55af2b0e",
+    "rubricRevision": "sha256:e7364a8c9ccef83b506be5ae55a6b7b01cb26cf6dbd0a46e86d8cfd28f82314f",
+    "fingerprint": "sha256:dc21d7df22c16193ea2da40c2c7f861d4f7092bd159fa881a1ab5da6c9d92502",
+    "passedAt": "2026-12-25T09:20:32.107261Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 0.914,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8140ca3120894648366ee1c795df1e35291f232b0a463ccb592a81db55af2b0e",
+    "rubricRevision": "sha256:e7364a8c9ccef83b506be5ae55a6b7b01cb26cf6dbd0a46e86d8cfd28f82314f",
+    "fingerprint": "sha256:dc21d7df22c16193ea2da40c2c7f861d4f7092bd159fa881a1ab5da6c9d92502",
+    "passedAt": "2026-12-25T09:20:32.107261Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+   "toTitle": "Verdauungsenzyme mit Energie- und Schlüssel-Schloss-Modell erklären",
+   "to": {
+    "block": "why-bread-tastes-sweet-as-you-chew",
+    "unitId": "8c280008-a57c-5148-adf8-ce733c852255"
+   },
+   "turn": 61,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 54,
+   "goalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:19:10.110Z",
+   "endedAt": "2026-12-25T09:19:34.437Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:19:35.149Z",
+   "endedAt": "2026-12-25T09:20:37.320Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bb6fb806-ee15-5881-8529-2425cadfb5a1": "Nahrungsbestandteile molekular zuordnen",
+  "73624d0c-bc6f-5b5d-baf5-099ca62fab79": "Ausgewogenes Ernährungskonzept ableiten",
+  "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7": "Was gab es beim Schulzirkus?",
+  "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb": "Verdauungsenzyme mit Energie- und Schlüssel-Schloss-Modell erklären",
+  "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c": "Käse und Pflaumen auf dem Schulfest",
+  "8f9dc189-e875-56dd-bd97-996c8bf0cdc4": "Glucoseabbau und ATP erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.5582,
+  "learnerUsd": 0.1181,
+  "totalUsd": 0.6763
+ },
+ "startedAt": "2026-12-25T09:19:10.110Z",
+ "finishedAt": "2026-12-25T09:20:37.320Z",
+ "transcript": [
+  {
+   "index": 54,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Löcher und Blasen**\n\n*Text zur Käserei:*\nDie Käserei gibt wenige Propionsäurebakterien in den Käse. Jede Zelle ist ein einzelliger Organismus ohne Zellkern, mit Zellwand und Zellmembran. Das Erbgut liegt frei im Zellplasma, und es gibt Enzyme für den Stoffwechsel. Die Zellen bauen die Milchsäure im Käse ab und erhalten dadurch Energie. Dabei entstehen Säuren und Kohlenstoffdioxid.\n\nDie Zellen vermehren sich durch Teilung: Aus einer Zelle werden zwei, dann vier, acht und so weiter. Aus wenigen Zellen werden so viele, besonders bei passender Wärme beim Reifen. Je mehr Zellen es sind, desto mehr Gas entsteht. Das Gas sammelt sich in winzigen Hohlräumen und drückt gegen den weichen Käse. Die Hohlräume werden größer und bleiben als Löcher im Käse.\n\nWenn das Gas entweicht und die Säuren im Käse bleiben, werden die Löcher nicht groß oder fehlen. Der Käse wäre dichter. Der Geschmack bliebe, weil die Säuren im Käse sind, er könnte sogar kräftig säuerlich sein.\n\n*Pflaumenmus:*\nVermutung: X kam über die Kelle ins Mus. Im Mus vor dem Verteilen war X nicht nachweisbar, aber am unteren Rand der Kelle war es da. Mit der Kelle kamen also einzelne Zellen in die Schale. Dort haben sie sich geteilt: zuerst wenig X, später viel X. Weil X Zucker abbaut und dabei Gas bildet, entstanden dann Blasen. Die Vergleichsschale stützt das: Sie stammt aus demselben Topf und wurde gleich gelagert, aber mit sauberer Kelle. Dort war X nicht nachweisbar und es gab keine Blasen. Der einzige Unterschied war die Kelle.\n\n*Regel für die Kelle:* Jede Kelle wird vor dem Benutzen gründlich mit heißem Wasser und Spülmittel gereinigt und trocken gelagert, und für jede Schale nimmt man eine saubere Kelle. Das unterbricht den Weg, weil keine Zellen mehr an der Kelle sind, die ins Mus gelangen können. Fehlende Blasen reichen nicht als Zeichen, denn am Anfang sind nur wenige Zellen da, die man nicht sieht (in der Tabelle: zuerst wenig X). Auch ohne Blasen kann die Kelle schon Zellen übertragen. Außerdem machen manche Mikroorganismen krank, ohne dass sich Aussehen oder Geruch ändern.\n\n**B · Die Pflaumenkarte**\n\n*Überarbeitete Karte:*\nDer Satz des Schülers stimmt nur zum Teil. Beide Verfahren verlängern die Haltbarkeit, aber auf verschiedene Weise, und nicht in beiden Fällen verdampft Wasser.\n\nGetrocknete Pflaumen: Ihnen wird Wasser entzogen, daher sind sie deutlich leichter. Ohne genügend Wasser können sich viele Mikroorganismen kaum vermehren, der Verderb wird gebremst. Weil das Wasser fehlt, geben sie beim Kauen wenig Saft ab. Sie sind zäh und fest und lassen sich schlecht mit dem Löffel teilen.\n\nErhitzte Pflaumen im Glas: Die Hitze tötet viele Mikroorganismen ab, und das dichte Glas hält neue fern. Das Wasser bleibt in den Früchten, deshalb ist die Saftmenge fast gleich geblieben. Die Früchte werden durch die Hitze weich, lassen sich leicht mit dem Löffel teilen und geben Saft ab. Ob wirklich alle Mikroorganismen sterben, hängt von Temperatur und Dauer ab.\n\nFür einen weichen, saftigen Nachtisch passt die Portion im Glas besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden (Grenze: 10).** Die Prüfung „Käse und Pflaumen auf dem Schulfest“ ist gemeistert und gespeichert.\n\n**A · Löcher und Blasen (9 von 9)**\n- **Löcher im Käse (3 von 3):** Du bist vom Bau der Zelle (einzellig, Wand und Membran, kein Zellkern, frei liegendes Erbgut) über die Teilung bis zum Gas gekommen, das die Hohlräume weitet. Du hast auch richtig vorhergesagt, dass die Löcher ausbleiben und die Säuren den Geschmack weiter prägen, wenn das Gas entweicht.\n- **Pflaumenmus (3 von 3):** Du hast den Weg über die Kelle, die Vermehrung von X und die Gasbildung beim Zuckerabbau schlüssig hergeleitet. Die Vergleichsschale mit sauberer Kelle hast du als Beleg genutzt. Die Musterlösung betont zusätzlich, dass das die Kelle als Quelle nahelegt, aber nicht beweist.\n- **Regel für die Kelle (3 von 3):** Du hast eine wirksame Regel formuliert. Du hast begründet, dass am Anfang wenige, unsichtbare Zellen reichen und dass manche Mikroorganismen auch ohne Blasen krank machen.\n\n**B · Pflaumenkarte (3 von 3)**\nDu hast die Behauptung des Schülers berichtigt. Getrocknete Pflaumen sind zäh, weil ihnen Wasser entzogen wurde, und das bremst die Mikroorganismen. Beim Erhitzen sterben viele ab, das Glas hält neue fern, und das Wasser bleibt in den Früchten. Für den weichen, saftigen Nachtisch hast du die passende Portion gewählt.\n\nAls Nächstes steht „Nahrungsbestandteile molekular zuordnen“ an. Dabei ordnen wir Stärke, Fette und Eiweiße über ihren molekularen Bau den Nährstoffgruppen zu.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 10
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nahrungsbestandteile molekular zuordnen\n\nDu hast schon 21 von 33 Zielen in diesem Bereich geschafft. Heute geht es darum, Nährstoffe am Bau ihrer Moleküle zu erkennen.\n\nStell dir Moleküle als Perlenketten vor:\n- **Kohlenhydrate:** Die Kette besteht aus lauter gleichen Zuckerbausteinen, zum Beispiel bei Stärke. Auch ein einzelner Zucker oder zwei verbundene Zuckerbausteine gehören dazu.\n- **Proteine (Eiweiße):** Die Kette besteht aus vielen verschiedenen Aminosäuren, im Modell also aus verschiedenfarbigen Perlen.\n- **Fette:** Das Molekül sieht aus wie ein Kamm. An einem kurzen Stück hängen drei lange Fettsäuren.\n\nEine lange Kette allein sagt dir also noch nicht, was es ist. Du musst auf die Bausteine achten.\n\n**Aufgabe: Milch im Perlenmodell**\n\nEine Klasse baut Modelle von Stoffen aus Milch:\n- Bei **Modell P** hängen drei lange Bausteine aus Fettsäuren an einem kurzen Stück.\n- **Modell Q** besteht aus zwei verbundenen Zuckerbausteinen.\n- **Modell R** ist eine lange Kette aus vielen verschiedenen Aminosäuren.\n\n1. Zu welcher Nährstoffgruppe gehört jeder Stoff? Begründe deine Wahl.\n2. Die Klasse nimmt R auseinander und fädelt die gleichen Perlen in anderer Reihenfolge auf. Ein Kind gibt der neuen Kette das Schild „Kohlenhydrat“. Passt das Schild? Was müsste die Klasse für ein Modell von Stärke ändern?\n\nProbier es gern zuerst mit deinen eigenen Worten. Wenn du etwas unsicher bist, erkläre ich dir gern noch mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8f9dc189-e875-56dd-bd97-996c8bf0cdc4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. \n- P: Fette, weil drei lange Fettsäuren an einem kurzen Stück hängen, wie ein Kamm.\n- Q: Kohlenhydrat, weil es aus zwei verbundenen Zuckerbausteinen besteht (ein Zweifachzucker).\n- R: Protein, weil die Kette aus vielen verschiedenen Aminosäuren besteht.\n\n2. Das Schild passt nicht. Die Perlen sind immer noch Aminosäuren, nur in anderer Reihenfolge, also ist es weiterhin ein Protein (nur ein anderes). Entscheidend sind die Bausteine, nicht die Reihenfolge. Für ein Modell von Stärke müsste die Klasse die Aminosäuren durch Zuckerbausteine ersetzen und eine lange Kette aus lauter gleichen Zuckerbausteinen bauen.",
+   "coach": [
+    "Das war eine saubere Lösung. Du hast alle drei Modelle am Bau erkannt:\n\n- **P** ist ein Fett, weil drei lange Fettsäuren an einem kurzen Stück hängen.\n- **Q** gehört zu den Kohlenhydraten, weil es aus Zuckerbausteinen besteht.\n- **R** ist ein Protein, weil die Kette aus vielen verschiedenen Aminosäuren besteht.\n\nBesonders gut gefällt mir deine Antwort auf die Frage mit dem Schild. Beim Umfädeln bleiben es dieselben Aminosäuren, also bleibt es ein Protein. Für Stärke braucht man dagegen eine lange Kette aus lauter gleichen Zuckerbausteinen.\n\nNach meiner Einschätzung hast du das Lernziel „Nahrungsbestandteile molekular zuordnen“ gemeistert, und es ist gespeichert.\n\nAls Nächstes steht „Ausgewogenes Ernährungskonzept ableiten“ an. Dabei geht es darum, aus Nährstoffen ein passendes Essen zusammenzustellen. Ist es für dich okay, damit weiterzumachen? Oder möchtest du vorher noch etwas zum letzten Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Mitarbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, startest du auf skillpilot.com einfach eine neue Lernsitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ausgewogenes Ernährungskonzept ableiten\n\nDu lernst heute weiter an einem Ziel, das schon läuft. Falls du schon etwas dazu gelöst hast, sag mir kurz, was. Dann knüpfe ich daran an.\n\n**Einstieg: Miras Wanderproviant**\nMira wandert morgen den ganzen Tag bergauf und packt Brot, Nüsse und eine Orange ein.\n- **Makronährstoffe** (Kohlenhydrate, Fette, Eiweiße) braucht der Körper in größeren Mengen. Stärke im Brot und Fett in den Nüssen liefern Energie. Eiweiß liefert Bausteine, zum Beispiel für Muskeln.\n- **Mikronährstoffe** (Vitamine, Mineralstoffe) braucht er nur in kleinen Mengen. Sie liefern keine Energie, sind aber wichtig. Calcium macht die Knochen hart, und Vitamin C hilft bei der Wundheilung.\n- Die Orange liefert Vitamin C und Wasser. Das Wasser braucht Mira, weil sie beim Schwitzen welches verliert.\n\n**Aufgabe: Frühstück vor der Schwimmstunde**\nEine Klasse bekommt vor einem langen Vormittag im Schwimmbad Haferflocken und Wasser zum Frühstück. Die Flocken liefern Stärke und 9 g Eiweiß pro Portion. Dazu darf die Klasse einen Becher wählen. Die Werte gelten pro Becher:\n\n| Becher | Eiweiß | Vitamin C |\n| --- | --- | --- |\n| Skyr mit Erdbeeren | 10 g | 28 mg |\n| Fruchtsalat | 1 g | 46 mg |\n| Quark pur | 17 g | 0 mg |\n\n1. Der Becher soll Vitamin C liefern. Welcher der passenden Becher enthält am meisten Eiweiß? Rechne für jeden Becher aus, wie viel Eiweiß das ganze Frühstück ergibt.\n2. Wie hilft Stärke beim Schwimmen und Eiweiß beim Wachsen? Welche Aufgabe hat Vitamin C im Körper?\n3. Dein Becher ist ausverkauft. Nun gibt es zusätzlich frische Erdbeeren mit reichlich Vitamin C. Wie kannst du damit das Frühstück mit dem meisten Eiweiß aus der Tabelle ergänzen?\n\nSchreib deine Lösung gern in eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+      "expectedStateVersion": "33"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Passende Becher (mit Vitamin C): Skyr mit Erdbeeren und Fruchtsalat. Quark pur hat 0 mg Vitamin C, der fällt raus.\nGesamt-Eiweiß mit Haferflocken (9 g):\n- Skyr mit Erdbeeren: 9 + 10 = 19 g\n- Fruchtsalat: 9 + 1 = 10 g\n- Quark pur: 9 + 17 = 26 g (hat aber kein Vitamin C)\n\nVon den passenden Bechern hat der Skyr mit Erdbeeren am meisten Eiweiß, nämlich 19 g insgesamt. Kontrolle: 9 + 10 = 19, stimmt.\n\n**2.** Stärke ist ein Kohlenhydrat und liefert Energie für die Muskeln beim Schwimmen. Eiweiß liefert Bausteine, damit der Körper wachsen kann, zum Beispiel für Muskeln. Vitamin C ist ein Mikronährstoff. Es liefert keine Energie, hilft aber zum Beispiel bei der Wundheilung.\n\n**3.** Das Frühstück mit dem meisten Eiweiß aus der Tabelle ist Haferflocken mit Quark pur (26 g). Quark hat aber kein Vitamin C. Wenn ich frische Erdbeeren dazugebe, bekomme ich trotzdem das Eiweiß (26 g) und zusätzlich Vitamin C aus den Erdbeeren. So ist das Frühstück ausgewogener als mit Quark allein.",
+   "coach": [
+    "Das hast du gut gelöst, und dieses Lernziel („Ausgewogenes Ernährungskonzept ableiten“) ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Rechnen:** Du hast für alle drei Becher das Gesamt-Eiweiß mit den 9 g der Haferflocken berechnet: 19 g, 10 g und 26 g. Den Quark hast du richtig aussortiert, weil er kein Vitamin C hat. Beim Skyr mit Erdbeeren bist du richtig auf 19 g gekommen.\n- **Funktionen:** Du hast Stärke als Energielieferant für die Muskeln, Eiweiß als Baustoff fürs Wachstum und Vitamin C als Mikronährstoff für die Wundheilung beschrieben.\n- **Transfer:** Du hast Quark mit Erdbeeren kombiniert. So bekommst du 26 g Eiweiß und zusätzlich Vitamin C.\n\nAls Nächstes steht bei dir eine Prüfung an: „Was gab es beim Schulzirkus?“ Sie hat mehrere Teilaufgaben und wird am Stück bearbeitet, ohne Hilfen und ohne Zwischenfeedback. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73624d0c-bc6f-5b5d-baf5-099ca62fab79",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was gab es beim Schulzirkus?\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich keinen Teil prüfen oder besprechen und gebe auch keine Hinweise. Du kannst maximal **12 Punkte** erreichen. Schreib deine Antworten gern in einer Nachricht.\n\n---\n\nBeim Schulzirkus bekommt jede Person eine Portion Hirsepfanne oder Nudelauflauf, eine Portion Beilage und Wasser. Die Tabelle zeigt erfundene Werte pro Portion. Die Mengen stehen in Gramm (g), bei Calcium in Milligramm (mg).\n\n| Gericht | X | Y | Z | Calcium |\n| --- | --- | --- | --- | --- |\n| Hirsepfanne | 14 g | 38 g | 11 g | 65 mg |\n| Nudelauflauf | 18 g | 54 g | 13 g | 90 mg |\n| Joghurtspeise | 8 g | 16 g | 6 g | 180 mg |\n| Kürbissalat | 4 g | 32 g | 5 g | 45 mg |\n\n**A · Die Küche plant.**\nDie Spalten X, Y und Z stehen für verschiedene Nährstoffgruppen.\n- Auf den Etiketten für X und Y sieht man jeweils eine lange Kette. Laut Etikett besteht sie bei X aus Aminosäuren und bei Y aus Zuckerbausteinen.\n- Das Etikett für Z zeigt ein kurzes Stück mit Bausteinen aus Fettsäuren, je einem an den Enden und einem in der Mitte.\n\n1. Wie heißen die Gruppen? Begründe jede Zuordnung mit dem Bau. Was an den Bildern könnte dazu verleiten, X und Y in dieselbe Gruppe zu stecken?\n2. Am Tag der Kostümprobe lieferte das Essen 22 g aus Spalte X und 54 g aus Spalte Y. Was gab es? Zeige deinen Rechenweg. Welches andere Menü passt auch zum Wert für X?\n3. Beim nächsten Gastspiel baut die Gruppe das schwere Zelt auf. Die Küche plant dafür mehr Kohlenhydrate ein als bei der Kostümprobe. Dabei soll die Calciummenge mindestens so hoch bleiben. Welches Menü passt? Begründe deinen Plan mit den Mengen und den Aufgaben beider Nährstoffe. Wie viel Calcium kommt dazu?\n\n**B · Am Getränkestand.**\nZwei Flaschen enthalten Wasser und gleich viel Vitamin C. Nur eine enthält zusätzlich Traubenzucker. Weitere Zutaten gibt es keine. Ein Helfer sagt: „Vitamin C hilft dem Körper, Wunden zu heilen. Deshalb liefern beide Getränke Energie für die Arbeit.“\n\n1. Prüfe seine Aussage zur Wundheilung.\n2. Aus welchem Getränk kann der Körper Energie gewinnen?\n3. Erkläre dem Helfer, was er verwechselt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 Gruppen**\n- X sind **Eiweiße (Proteine)**. Sie sind lange Ketten aus Aminosäuren.\n- Y sind **Kohlenhydrate**, hier wie Stärke. Sie sind lange Ketten aus Zuckerbausteinen.\n- Z sind **Fette**. Ein Fettmolekül besteht aus Glycerin mit drei Fettsäuren, je eine an den Enden und eine in der Mitte. Das passt zum Etikett.\n- Verwechslung: Auf den Bildern sehen X und Y beide wie lange Ketten aus. Man könnte sie deshalb in eine Gruppe stecken. Die Bausteine sind aber verschieden: Aminosäuren bei X, Zuckerbausteine bei Y. Also sind es zwei Gruppen.\n\n**A2 Kostümprobe** (ein Hauptgericht plus eine Beilage)\nX = 22 g, Y = 54 g. Ich probiere die Kombinationen für X durch:\n- Hirsepfanne + Joghurtspeise: X = 14 + 8 = 22, Y = 38 + 16 = 54. Das passt.\n- Nudelauflauf + Kürbissalat: X = 18 + 4 = 22, Y = 54 + 32 = 86. Y passt nicht.\n- Hirsepfanne + Kürbissalat: X = 14 + 4 = 18. Passt nicht.\n- Nudelauflauf + Joghurtspeise: X = 18 + 8 = 26. Passt nicht.\n\nEs gab also **Hirsepfanne mit Joghurtspeise**.\nDas andere Menü, das zum Wert für X passt, ist **Nudelauflauf mit Kürbissalat** (22 g). Dort ist Y aber 86 g und damit falsch.\nCalcium bei der Kostümprobe: 65 + 180 = 245 mg.\n\n**A3 Zeltaufbau**\nGesucht: Y größer als 54 g und Calcium mindestens 245 mg.\n- Hirsepfanne + Kürbissalat: Y = 70 g, Ca = 65 + 45 = 110 mg. Zu wenig Calcium.\n- Nudelauflauf + Kürbissalat: Y = 86 g, Ca = 90 + 45 = 135 mg. Zu wenig Calcium.\n- Nudelauflauf + Joghurtspeise: Y = 54 + 16 = 70 g, Ca = 90 + 180 = 270 mg. Das passt.\n\nMein Plan ist **Nudelauflauf mit Joghurtspeise**. Er liefert 70 g Kohlenhydrate statt 54 g, also 16 g mehr. Kohlenhydrate liefern Energie für die Muskeln beim Zeltaufbau. Das Calcium macht die Knochen hart und stabil, deshalb soll es nicht weniger werden. Das Menü liefert insgesamt **270 mg Calcium**. Das sind 25 mg mehr als bei der Kostümprobe (270 − 245 = 25). Kontrolle: 90 + 180 = 270, stimmt.\n\n**Teil B**\n\n**B1** Die Aussage zur Wundheilung stimmt. Vitamin C hilft bei der Wundheilung.\n\n**B2** Energie kann der Körper nur aus dem Getränk mit **Traubenzucker** gewinnen. Traubenzucker ist ein Kohlenhydrat und liefert Energie.\n\n**B3** Der Helfer verwechselt Nährstoffe, die eine Aufgabe im Körper haben, mit Nährstoffen, die Energie liefern. Vitamin C ist ein Mikronährstoff. Der Körper braucht nur kleine Mengen davon, und es liefert keine Energie. Beide Flaschen enthalten gleich viel Vitamin C. Deshalb unterscheiden sie sich nur durch den Traubenzucker. Nur die Flasche mit Traubenzucker liefert Energie für die Arbeit. Die andere enthält nur Wasser und Vitamin C.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Was gab es beim Schulzirkus?“ ist bestanden und nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1 | 3 / 3 | Du hast X als Eiweiß, Y als Kohlenhydrate und Z als Fett über die Bausteine zugeordnet. Du hast auch erkannt, dass die gemeinsame Kettenform zur Verwechslung verleitet. |\n| A2 | 3 / 3 | Du hast die Kombinationen systematisch durchgerechnet und die Hirsepfanne mit Joghurtspeise gefunden. Auch den Nudelauflauf mit Kürbissalat hast du als zweite Möglichkeit für X genannt. Er scheitert bei Y mit 86 g. |\n| A3 | 3 / 3 | Du hast Nudelauflauf mit Joghurtspeise gewählt. Das Menü hat 70 g Kohlenhydrate statt 54 g und 270 mg Calcium. Die Aufgaben der beiden Nährstoffe hast du richtig begründet, und auch die 25 mg mehr Calcium stimmen. |\n| B | 3 / 3 | Du hast die Wundheilung bestätigt. Du hast klargestellt, dass nur der Traubenzucker Energie liefert und Vitamin C als Mikronährstoff nicht. |\n\nDein Lösungsweg und die Musterlösung stimmen in allen Punkten überein.\n\nAls Nächstes steht das Lernziel „Verdauungsenzyme mit Energie- und Schlüssel-Schloss-Modell erklären“ an. Dabei geht es darum, warum Brot beim Kauen süßer wird. Ist weiterzumachen für dich in Ordnung, oder möchtest du noch bei der Prüfung bleiben und Fragen zu einzelnen Punkten stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 14.5
+   }
+  }
+ ]
+}

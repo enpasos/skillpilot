@@ -1,0 +1,1048 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "92620ddc-3a05-5cdb-b234-4161dc50723a",
+ "label": "recording-and-imaging-neural-activity",
+ "title": "Nervenaktivität messen und abbilden",
+ "taskId": "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd",
+ "contentSha256": "sha256:2cb2082dbce6121575aaabf92f04ed58ef8148b6bfd08da93fa73810814cd1bc",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order recording-and-imaging-neural-activity: goals outside the block became active before its closing task: e8caebd4-57bc-5c2f-881d-0b1693777c64",
+  "connector: turn 72: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 80: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5295340fc4e67e19fc5dc7e3a36c2e6465a7f1a70703064908f92bc56e5da113"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "mating-and-competition-in-primates",
+   "the-african-origins-of-our-species",
+   "tools-language-and-dispersal",
+   "how-sensory-cells-convert-stimuli",
+   "nerves-and-hormones-under-stress",
+   "how-excitation-and-inhibition-interact",
+   "how-learning-changes-connections",
+   "recording-and-imaging-neural-activity",
+   "when-signals-in-the-brain-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 96,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-lk/manual/walk-manual-transcript-96.json",
+   "finalSha256": "sha256:cad2c3d4789c1300c7f79867c47b0015b78f46280e4644bc70b19045befe86b3",
+   "sha256": "sha256:33bd15e680139936be19c62a117e0fac0ba0d9eac7dab30d8805621a8fc6ce17",
+   "bytes": 406916,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 72,
+   "firstGoalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 71
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+     "completed": true,
+     "turn": 73,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+     "completed": true,
+     "turn": 77,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "e8caebd4-57bc-5c2f-881d-0b1693777c64"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 75,
+   "conversation": 15,
+   "stoppedAtGoalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 76,
+   "newLearningSession": true,
+   "resumedAtGoalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d782257011b77af2453334c438a6f0dbc8e18ec192a3a2a572b216e3d9451341",
+    "rubricRevision": "sha256:339172daea5ce08eb9afd6469e585da3280d1f4b4b1d918e40664f23fc905815",
+    "fingerprint": "sha256:4bbc31112474ac53b7891acf779a1b91c225d2a06fa77c5950852bc295e87179",
+    "passedAt": "2026-12-25T08:46:38.617Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 80,
+   "taskCoverage": 0.989,
+   "handedInTurn": 81,
+   "evaluatedInTurn": 81,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 81,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 81,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d782257011b77af2453334c438a6f0dbc8e18ec192a3a2a572b216e3d9451341",
+    "rubricRevision": "sha256:339172daea5ce08eb9afd6469e585da3280d1f4b4b1d918e40664f23fc905815",
+    "fingerprint": "sha256:4bbc31112474ac53b7891acf779a1b91c225d2a06fa77c5950852bc295e87179",
+    "passedAt": "2026-12-25T08:46:38.617Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+   "toTitle": "Gehirnprozesse deuten",
+   "to": {
+    "block": "when-signals-in-the-brain-change",
+    "unitId": "e925335f-20d3-5088-9524-868561a0ab1f"
+   },
+   "turn": 82,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 71,
+   "goalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "e8caebd4-57bc-5c2f-881d-0b1693777c64",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 80,
+   "goalId": "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 82,
+   "goalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:43:32.140Z",
+   "endedAt": "2026-12-25T08:44:22.981Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:44:23.953Z",
+   "endedAt": "2026-12-25T08:46:59.653Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "afde0001-d7d7-5ed3-8a60-383e8da5620e": "Neurophysiologische Verfahren",
+  "11675f1a-5de2-5926-be78-1e8275f19f5b": "Elektrische Summensignale bei ENG und EKG erklären",
+  "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd": "Ein Brummen unter dem Fuß",
+  "e8caebd4-57bc-5c2f-881d-0b1693777c64": "ENG und EKG in begrenzten Modellen vergleichen",
+  "2706c28e-1c21-50de-8a63-c450f5fe8b07": "Gehirnprozesse deuten",
+  "9b966664-906b-5a5d-8008-cae18de043aa": "Neurotransmitter-Verfügbarkeit an einem Beispiel erklären"
+ },
+ "cost": {
+  "coachUsd": 0.9589,
+  "learnerUsd": 0.2665,
+  "totalUsd": 1.2254
+ },
+ "startedAt": "2026-12-25T08:43:32.140Z",
+ "finishedAt": "2026-12-25T08:46:59.653Z",
+ "transcript": [
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neurophysiologische Verfahren\n\nHeute geht es um ein bildgebendes Verfahren der Hirnforschung, die **funktionelle Magnetresonanztomografie (fMRT)**.\n\n**Einstieg:** Eine Pianistin tippt im Takt eines blinkenden Punkts mit den Fingern auf eine Unterlage. In der Vergleichsaufgabe schaut sie nur dem Blinken zu und hält die Hand still. Das Team will wissen, welche Hirnregionen beim Tippen stärker aktiv sind. Die fMRT misst das nicht direkt, sondern über einen Umweg.\n\n- Im starken Magnetfeld senden die Wasserstoffkerne im Gewebe nach Radiowellen-Impulsen Signale aus.\n- Hämoglobin ohne gebundenen Sauerstoff stört das Magnetfeld ein wenig. Das Signal klingt dadurch schneller ab und ist schwächer.\n- Arbeiten Nervenzellen stärker, steigt der Sauerstoffverbrauch. Meist fließt aber so viel mehr Blut durch die Region, dass der Anteil des Hämoglobins ohne Sauerstoff sinkt. Das Signal steigt dann einige Sekunden später.\n- Das Team vergleicht für jeden Ort die Messwerte beider Aufgaben. Steigt der Wert zuverlässig, etwa von 500 auf 512, wird der Ort auf der Hirnkarte farbig markiert.\n\nDu siehst in der Karte also Unterschiede im blutabhängigen Signal. Einzelne Aktionspotenziale oder den genauen Moment der Bewegung siehst du nicht.\n\n**Deine Aufgabe: „Wörter im Kopfhörer“**\n\nIn einer erfundenen Studie hört eine Gruppe abwechselnd gesprochene Wörter und gleich laute Geräusche. Alle liegen still. Eine fMRT-Karte markiert nur Orte, an denen das Signal bei Wörtern zuverlässig stärker ist. In Gebiet H liegen die Mittelwerte bei 426 für Wörter und 431 für Geräusche. In Gebiet J sind es 419 und 411. Die Unterschiede zeigen sich bei jeder Wiederholung.\n\n1. Wie entstehen die Signale, und welches Gebiet erhält Farbe?\n2. Was würde sich ändern, wenn die Gruppe für eine zweite Karte die Vergleichsrichtung umkehrt?\n3. Beurteile die Aussage, das farbige Gebiet auf der ersten Karte sei allein für das Verstehen der Wörter zuständig.\n\nVersuch es gern zuerst allein. Wenn du eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "11675f1a-5de2-5926-be78-1e8275f19f5b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Neurophysiologische Verfahren\n\nHeute geht es um die fMRT. Damit untersucht man die Hirnaktivität indirekt, nämlich über den Sauerstoffgehalt des Blutes. Du kennst das Prinzip schon aus der Verarbeitung im Nervensystem. Jetzt wenden wir es an einer erfundenen Studie an.\n\n**Aufgabe: „Wörter im Kopfhörer“**\n\nEine Gruppe hört abwechselnd gesprochene Wörter und gleich laute Geräusche. Alle liegen still. Eine fMRT-Karte markiert nur Orte, an denen das Signal bei Wörtern zuverlässig stärker ist.\n\n- Gebiet H: Mittelwert 426 bei Wörtern, 431 bei Geräuschen.\n- Gebiet J: Mittelwert 419 bei Wörtern, 411 bei Geräuschen.\n- Die Unterschiede zeigen sich bei jeder Wiederholung.\n\nFragen:\n1. Wie entstehen die fMRT-Signale? Verbinde dabei Aktivität, Durchblutung und Sauerstoffbindung.\n2. Welches Gebiet erhält auf der ersten Karte Farbe?\n3. Was würde sich ändern, wenn die Gruppe für eine zweite Karte die Vergleichsrichtung umkehrt?\n4. Beurteile die Aussage: „Das farbige Gebiet auf der ersten Karte ist allein für das Verstehen der Wörter zuständig.“\n\nAntworte so, wie du es verstehst. Wenn dir etwas unklar ist, erkläre ich dir gern zuerst das Prinzip an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "11675f1a-5de2-5926-be78-1e8275f19f5b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+      "expectedStateVersion": 52
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Entstehung des Signals:** Aktive Nervenzellen verbrauchen mehr Energie und damit mehr Sauerstoff. Daraufhin wird die Durchblutung in diesem Bereich stark erhöht, sogar mehr, als die Zellen verbrauchen. Dadurch steigt der Anteil an sauerstoffreichem Hämoglobin, und der Anteil an sauerstoffarmem Hämoglobin sinkt. Sauerstoffarmes Hämoglobin ist paramagnetisch und stört das Magnetfeld, sauerstoffreiches nicht. Weniger Störung bedeutet ein stärkeres MRT-Signal. Gemessen wird also nicht die Nervenaktivität selbst, sondern der Sauerstoffgehalt des Blutes (BOLD-Effekt). Das ist ein indirektes Maß.\n\n**2. Farbe auf der ersten Karte:** Ich rechne Wörter minus Geräusche.\n- H: 426 − 431 = −5. Das Signal ist bei Wörtern schwächer, also keine Farbe.\n- J: 419 − 411 = +8. Das Signal ist bei Wörtern stärker, und der Unterschied zeigt sich bei jeder Wiederholung.\n\nGebiet J bekommt also Farbe. Ich prüfe noch einmal: Die Karte markiert nur Orte mit stärkerem Signal bei Wörtern, und das trifft nur auf J zu.\n\n**3. Umgekehrte Vergleichsrichtung (Geräusche minus Wörter):**\n- H: 431 − 426 = +5, also Farbe, sofern der Unterschied zuverlässig ist. Das sagt die Aufgabe für die Unterschiede insgesamt.\n- J: 411 − 419 = −8, also keine Farbe.\n\nDie Färbung würde sich also umdrehen, und H würde statt J markiert.\n\n**4. Beurteilung der Aussage:** Die Aussage ist zu stark.\n- Die Karte zeigt nur, wo das Signal bei Wörtern stärker ist als bei Geräuschen. Gebiete, die bei beiden Reizen gleich aktiv sind, etwa die Hörrinde für alles Gehörte, fallen durch den Vergleich heraus. Sie können trotzdem am Verstehen beteiligt sein.\n- Sprachverstehen läuft vermutlich über ein Netzwerk aus mehreren Gebieten, nicht über einen einzelnen Ort.\n- Die fMRT zeigt nur einen Zusammenhang (Korrelation) und keine Ursache. Ob J nötig fürs Verstehen ist, wüsste man erst z. B. durch Ausfälle bei Schädigung dieses Gebiets.\n- Außerdem ist das Signal indirekt, denn es misst den Sauerstoffgehalt des Blutes und ist zeitlich ungenau.\n\nRichtiger wäre also: J ist bei Wörtern stärker aktiv als bei Geräuschen und deshalb vermutlich am Verarbeiten der Wörter beteiligt.",
+   "coach": [
+    "Das hast du sauber gelöst, und ich habe das Lernziel „Neurophysiologische Verfahren\" als gemeistert gespeichert.\n\n- **Signalentstehung:** Du hast die Kette richtig verbunden. Aktive Zellen verbrauchen mehr Sauerstoff, die Durchblutung steigt noch stärker, und das sauerstoffarme Hämoglobin nimmt ab. Dadurch stört es das Magnetfeld weniger und das Signal wird stärker. Du hast auch betont, dass das ein indirektes Maß ist.\n- **Karten:** Bei Wörtern minus Geräusche bekommt J (+8) Farbe und H (−5) nicht. Bei umgekehrter Richtung bekommt H Farbe und J nicht. Das hast du jeweils sauber gerechnet.\n- **Beurteilung der Aussage:** Du hast erkannt, dass der Kontrast gemeinsam aktive Gebiete ausblendet und Sprachverstehen ein Netzwerk braucht. Außerdem hast du gesehen, dass die fMRT einen Zusammenhang zeigt und keine Ursache.\n\nAls Nächstes schlägt das System **„Elektrische Summensignale bei ENG und EKG erklären\"** vor. Dort geht es darum, wie Oberflächenelektroden Summensignale ableiten und was man daraus nicht schließen darf. Alternativ stehen „Gehirnprozesse deuten\" und „Neurotransmitter-Verfügbarkeit an einem Beispiel erklären\" zur Wahl.\n\nPasst es dir, mit dem ENG/EKG-Ziel weiterzumachen, oder möchtest du noch bei fMRT bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "afde0001-d7d7-5ed3-8a60-383e8da5620e",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "11675f1a-5de2-5926-be78-1e8275f19f5b"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Summensignale bei ENG und EKG erklären\n\nBei ENG und EKG sitzen die Elektroden auf der Haut, also außerhalb der Zellen. Sie messen deshalb keine Membranpotenziale einzelner Zellen. Sie messen die Spannung zwischen zwei Kontakten, und die setzt sich aus den Beiträgen vieler Zellen zusammen. Hier ist die Aufgabe dazu.\n\n**Aufgabe: „Ein später Start der Anzeige“**\n\nEin Lernprogramm zeigt ein ENG (Antwort eines Hautnervs auf getrennte Reize) und ein EKG (Erregung der Herzkammern). Beide Geräte messen zwischen zwei Hautkontakten. Die Daten sind erfunden. 1 µV ist ein Millionstel Volt.\n\n**Teil 1:** Im ENG liegt der Pluskontakt zu einem Zeitpunkt bei 24 µV und der Minuskontakt bei 9 µV, jeweils gegen denselben Bezugspunkt. Im EKG sind es 680 µV und 230 µV.\n- Wie kommen die Anzeigen in beiden Fällen zustande? Berechne sie.\n- Erkläre, warum auch ein großer Ausschlag kein Maß für die genaue Zellzahl ist.\n\n**Teil 2:** Beim ENG bleiben Messort, Temperatur und sonstige Verzögerungen gleich. Bei 72 mm zusätzlichem Weg beginnt die ENG-Antwort nach 3,8 ms statt nach 2,2 ms. Im EKG liegen aufeinanderfolgende Spitzen bei 140 ms, 920 ms und 1700 ms.\n- Welche Aussagen über Leitung und Rhythmus bleiben gültig, wenn das Programm zu allen Zeiten beider Kurven versehentlich 0,4 ms addiert? Rechne nach.\n\n**Teil 3:** Im Programm soll als Ergebnis „Gehirn und Herz gesund\" erscheinen. Wie beurteilst du das?\n\nSchreib einfach auf, was du dazu denkst. Wenn dir etwas unklar ist, erkläre ich dir zuerst das Prinzip an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2706c28e-1c21-50de-8a63-c450f5fe8b07"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+      "expectedStateVersion": 54
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Lernrunde heute! Das Ziel „Neurophysiologische Verfahren\" ist gespeichert. Das ENG/EKG-Ziel bleibt dein aktives Ziel, du kannst jederzeit dort weitermachen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Summensignale bei ENG und EKG erklären\n\nSchön, dass du weiterlernst! Das Ziel verbindet zwei Messverfahren, die beide Spannungen zwischen Hautkontakten aufzeichnen. Du kennst schon die Potenzialmessungen und die Erregungsleitung an Nervenfasern.\n\nHier ist deine Aufgabe, **„Ein später Start der Anzeige“**. Die Daten sind erfunden.\n\nEin Lernprogramm zeigt die Antwort eines Hautnervs auf getrennte Reize (ENG). Es zeigt außerdem die Erregung der Herzkammern (EKG). Beide Geräte messen zwischen zwei Hautkontakten. Die Potenziale erscheinen in Mikrovolt (1 µV = ein Millionstel Volt).\n\n**Teil 1:** Im ENG liegt der Pluskontakt zu einem Zeitpunkt bei 24 µV und der Minuskontakt bei 9 µV gegen denselben Bezugspunkt. Im EKG sind es 680 µV und 230 µV.\n- Wie kommen die Anzeigen in beiden Fällen zustande? Berechne sie.\n- Erkläre, warum auch ein großer Ausschlag kein Maß für die genaue Zellzahl ist.\n\n**Teil 2:** Beim ENG bleiben Messort, Temperatur und sonstige Verzögerungen gleich. Bei 72 mm zusätzlichem Weg beginnt die Antwort nach 3,8 ms statt nach 2,2 ms. Im EKG liegen aufeinanderfolgende Spitzen bei 140 ms, 920 ms und 1700 ms. Das Programm addiert nun versehentlich zu allen Zeiten beider Kurven 0,4 ms. Welche Aussagen über Leitung und Rhythmus bleiben gültig? Rechne nach.\n\n**Teil 3:** Im Programm soll als Ergebnis „Gehirn und Herz gesund“ erscheinen. Wie beurteilst du das?\n\nDu kannst mit deiner ersten Idee starten. Wenn dir etwas unklar ist, erkläre ich es gern erst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2706c28e-1c21-50de-8a63-c450f5fe8b07"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nRechenweg: Die Anzeige ist die Differenz zwischen Plus- und Minuskontakt, also U = φ(+) − φ(−).\n- ENG: 24 µV − 9 µV = **15 µV**\n- EKG: 680 µV − 230 µV = **450 µV**\n\nKontrolle: Beide Werte sind positiv, weil der Pluskontakt höher liegt. Ein gemeinsamer Bezugspunkt fällt in der Differenz weg.\n\nWarum der Ausschlag kein Maß für die Zellzahl ist: Der Ausschlag ist ein Summensignal. Er hängt nicht nur davon ab, wie viele Zellen erregt sind. Auch diese Faktoren spielen eine Rolle:\n- Abstand der Zellen zu den Kontakten\n- Richtung der Erregungsausbreitung\n- Gleichzeitigkeit der Erregung\n- Gewebe dazwischen\n\nGegenläufige Anteile können sich teilweise aufheben. Außerdem können wenige nahe Zellen denselben Ausschlag erzeugen wie mehr entfernte Zellen. Ein großer Ausschlag sagt also nicht, wie viele Zellen beteiligt sind.\n\n**Teil 2**\nENG: Der zusätzliche Weg ist s = 72 mm = 0,072 m. Der Zeitunterschied ist Δt = 3,8 ms − 2,2 ms = 1,6 ms = 0,0016 s.\nv = 0,072 m / 0,0016 s = **45 m/s**\n\nMit +0,4 ms: 2,6 ms und 4,2 ms, also Δt = 4,2 − 2,6 = 1,6 ms. Damit bleibt v = 45 m/s. Die Leitgeschwindigkeit bleibt gültig, weil sie nur aus der Zeitdifferenz berechnet wird. Die absolute Latenz (2,2 ms) ist dagegen verfälscht (2,6 ms). Eine Geschwindigkeit aus nur einer Latenz wäre daher falsch.\n\nEKG: Die Abstände sind 920 − 140 = 780 ms und 1700 − 920 = 780 ms. Mit +0,4 ms sind die Spitzen bei 140,4, 920,4 und 1700,4 ms. Die Abstände sind weiterhin 780 ms.\nHerzfrequenz: 60000 ms / 780 ms ≈ **77 pro Minute**, regelmäßiger Rhythmus. Rhythmus und Frequenz bleiben gültig. Ungültig werden absolute Zeitpunkte, zum Beispiel der Abstand zu einem externen Startsignal.\n\nKontrolle: Eine konstante Verschiebung kürzt sich bei jeder Differenz heraus.\n\n**Teil 3**\nIch beurteile die Ausgabe „Gehirn und Herz gesund“ als nicht vertretbar:\n- Das ENG misst einen peripheren Hautnerv, nicht das Gehirn. Dafür wäre z. B. ein EEG nötig.\n- Das EKG zeigt die elektrische Erregung der Kammern. Es sagt nicht sicher etwas über Pumpleistung, Herzklappen oder Durchblutung aus.\n- Aus einer Geschwindigkeit (45 m/s) und einem regelmäßigen Rhythmus kann man nicht „gesund“ ableiten. Dazu bräuchte man Normwerte, mehrere Ableitungen, Alter und Befund.\n\nBesser wäre: „Nervenleitgeschwindigkeit und Herzrhythmus in diesen Messungen unauffällig, keine Aussage über Gehirn oder Gesamtgesundheit.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe. Nach meiner Einschätzung ist **dieses Lernziel** („Elektrische Summensignale bei ENG und EKG erklären“) gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Spannung als Differenz:** Du hast sie richtig berechnet (15 µV beim ENG, 450 µV beim EKG). Dass der gemeinsame Bezugspunkt wegfällt, hast du ebenfalls erkannt.\n- **Summensignal:** Du hast Abstand, Richtung, Gleichzeitigkeit und Gewebe als Einflüsse genannt. Du hast auch erklärt, dass sich gegenläufige Anteile aufheben können. Damit hast du schlüssig begründet, warum der Ausschlag nichts über die genaue Zellzahl sagt.\n- **Zeitverschiebung:** Die Leitgeschwindigkeit (45 m/s) und der Rhythmus (780 ms Abstand, etwa 77 pro Minute) bleiben gültig, weil sich eine konstante Verschiebung in jeder Differenz herauskürzt. Absolute Latenzen und Zeitpunkte werden dagegen verfälscht.\n- **„Gehirn und Herz gesund“:** Du hast die Aussage begründet abgelehnt. Das ENG misst keinen Hirnbefund, das EKG zeigt nur die Erregung. Aus einzelnen Werten folgt keine Diagnose. Dein Formulierungsvorschlag war genau richtig begrenzt.\n\nAls Nächstes schlägt das System **„ENG und EKG in begrenzten Modellen vergleichen“** vor. Das ist eine Prüfung (Exam) zum gleichen Themenfeld. Alternativ kannst du ein anderes Ziel wählen:\n- „Ein Brummen unter dem Fuß“ (ebenfalls eine Prüfung)\n- „Gehirnprozesse deuten“\n- „Neurotransmitter-Verfügbarkeit an einem Beispiel erklären“\n\nPasst es für dich, mit dem vorgeschlagenen Ziel weiterzumachen? Oder möchtest du noch bei Fragen zu diesem Ziel bleiben oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "11675f1a-5de2-5926-be78-1e8275f19f5b",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e8caebd4-57bc-5c2f-881d-0b1693777c64"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: ENG und EKG in begrenzten Modellen vergleichen\n\nDas ist eine **Prüfung**, die wie eine schriftliche Klausur abläuft. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher prüfe ich keine Teile und gebe keine Hinweise. Die Höchstpunktzahl beträgt **24 BE**. Du kannst auch abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n**Rahmen:** Bayern, Biologie auf erhöhtem Anforderungsniveau (Projektionsmarker LK). Es gelten nur die gegebenen vereinfachten ENG- und EKG-Modelle. Es gibt keine echte Untersuchung, keine Krankheitsdiagnose und kein Hirnbild. Alle Zahlen sind didaktische Modellwerte.\n\n**Material und Fall ENG**\nGegeben ist ein ausdrücklich vereinfachtes Modell einer sensorischen ENG-Ableitung. Zwei Elektroden bleiben auf der Haut über einem peripheren Nerv. Das Gerät zeigt ihre Spannungsdifferenz. Viele gleichzeitig erregte Nervenfasern tragen mit lage- und zeitabhängigen Gewichten zum extrazellulären Summensignal bei. Keine Elektrode liegt im Zellinneren.\n\nDer Nerv wird nacheinander an zwei Stellen gereizt. Die Wege zum gleichen Ableitungsort sind 60 mm und 120 mm lang.\n- **Vergleich A:** Der gleiche definierte Beginn der Antwort erscheint nach 1,4 ms bzw. 2,6 ms.\n- **Frischer Vergleich B:** Er erscheint nach 2,0 ms bzw. 4,4 ms.\n\nIn diesem Modell sind Elektrodenlage, Temperatur und alle sonstigen Verzögerungen innerhalb eines Vergleichs gleich. Nutze v = Wegdifferenz/Zeitdifferenz.\n\nErkläre die Messmöglichkeit, berechne und vergleiche die modellierten Leitungsgeschwindigkeiten und nenne einen begrenzten medizinischen Nutzen. Beurteile diese Behauptungen:\n- „Die Kurve ist das Membranpotenzial einer einzelnen Zelle.“\n- „B beweist Multiple Sklerose.“\n\n**Material und frischer Transferfall EKG**\nEin neues EKG-Modell erfasst an zwei Hautstellen Beiträge der räumlich verteilten elektrischen Erregung des Herzgewebes. Zu einem Zeitpunkt sind die Elektrodenpotenziale gegen dieselbe Modellreferenz U_A = 1,2 mV und U_B = 0,5 mV. Das Gerät zeigt U_A − U_B. Nach Vertauschen der Messleitungen bleibt die Herzerregung gleich.\n\nGleichartige QRS-Hauptausschläge liegen in Modell C bei 0,0; 1,0; 2,0 s und in Modell D bei 0,0; 0,8; 1,6 s. Im gegebenen Modell steht jeder Hauptausschlag für die elektrische Aktivierung der Herzkammern. Berechne bei regelmäßigem Abstand die Frequenz pro Minute = 60 s/Abstand.\n\nErkläre Signalquelle und Messprinzip. Bestimme das Signal vor und nach dem Leitungswechsel sowie die beiden Frequenzen. Erläutere einen medizinischen Nutzen der Rhythmusaufzeichnung und beurteile diese Behauptungen:\n- „Das Minuszeichen beweist ein krankes Herz.“\n- „75 pro Minute beweist Gesundheit.“\n\nVergleiche die EKG-Ableitung mit dem peripheren ENG-Modell.\n\n**Bewertete Teilaufgaben**\n1. Erkläre für beide Fälle Oberflächenableitung, Spannungsdifferenz und räumlich sowie zeitlich gewichtete Beiträge vieler Zellen. Grenze ein Einzelzell-Membranpotenzial ab. **(6 BE)**\n2. Berechne und vergleiche die beiden ENG-Leitungsgeschwindigkeiten aus den kontrollierten Weg- und Zeitdifferenzen. Ordne den langsameren Modellvergleich als begrenzten Funktionshinweis ein. **(7 BE)**\n3. Berechne die EKG-Spannung vor und nach dem Leitungswechsel sowie beide Frequenzen. Unterscheide die unveränderte Herzerregung von der geänderten Polung. Vergleiche Signalquelle und Auswertung mit dem ENG. **(7 BE)**\n4. Nenne für ENG und EKG jeweils einen begrenzten medizinischen Nutzen. Begründe, warum die vier genannten Behauptungen über Einzelzellpotenzial, MS, krankes Herz und sichere Gesundheit nicht folgen. Leite aus der Amplitude keine genaue Zellzahl ab. **(4 BE)**\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e8caebd4-57bc-5c2f-881d-0b1693777c64",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e8caebd4-57bc-5c2f-881d-0b1693777c64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8caebd4-57bc-5c2f-881d-0b1693777c64",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Brummen unter dem Fuß\n\nDas ist wieder eine **Prüfung**. Du arbeitest alleine und gibst einmal komplett ab. Vorher prüfe oder bespreche ich keine Teile. Die Höchstpunktzahl beträgt **12 BE**.\n\nFür eine Ausstellung entsteht eine Simulation. Eine Fußstütze kann vibrieren. Über Kopfhörer lässt sich dazu ein Brummen einspielen. Alle Daten sind erfundene Modellwerte.\n\n**A · Vom Fuß zum Gehirn**\n\nDer Fuß ruht auf der Stütze. In der Simulation ändert sich zwischen den beiden Durchgängen mit Ton nur die Vibration. Die Tabelle zeigt mittlere fMRT-Signale in beliebigen Einheiten. Bei Wiederholungen bleiben die Werte gleich.\n\n| Hirnregion | Stille, keine Vibration | nur Brummen | Brummen und Vibration |\n| --- | --- | --- | --- |\n| P | 730 | 748 | 748 |\n| Q | 615 | 618 | 632 |\n\n1. Beschreibe vom Vorgang im Gewebe bis zur Farbkarte, wie man mit der fMRT nach einer zusätzlichen Reaktion auf die Vibration sucht. Welche Region würdest du dafür markieren? Belege deine Wahl mit beiden Zeilen.\n\n2. Zwei weitere Stationen zeigen ein ENG über einem Hautnerv im Bein und ein EKG am Brustkorb. Jede Station hat einen Pluskontakt und einen Minuskontakt auf der Haut. In einem Moment liegen an beiden ENG-Kontakten je 17 µV an, an beiden EKG-Kontakten je 360 µV, jeweils gegen denselben Bezugspunkt der Station. In beiden Geweben sind gerade Zellen erregt. Erkläre für beide Stationen, wie aus der Aktivität im Gewebe der angezeigte Wert entsteht. Gib die Werte mit Einheit an und grenze die Messung von der an einer einzelnen Zelle ab.\n\n3. Beim ENG liegen die Reizorte K, L und M in dieser Reihenfolge entlang des Nervs, jeweils 84 mm auseinander. Die Messstelle bleibt jenseits von K, von L aus gesehen. Nach getrennten Reizen beginnt die Antwort bei K nach 1,8 ms, bei L nach 3,3 ms und bei M nach 5,4 ms. Dieselben schnellen Fasern bestimmen den Beginn. Temperatur und zusätzliche Verzögerungen bleiben gleich. Auf welchem der beiden Abschnitte läuft die Erregung langsamer? Berechne dazu die Geschwindigkeit auf jedem Abschnitt. Begründe, warum du die Strecke von K bis zur Messstelle nicht kennen musst.\n\n**B · Der Text für die Ausstellung**\n\nIm EKG steht jede hohe Spitze für eine Erregung der Herzkammern. Die aufeinanderfolgenden Abstände betragen im ersten Ausschnitt 820 ms und 820 ms, im zweiten 710 ms und 930 ms.\n\nIm Entwurf steht: „Im Mittel bleibt der Abstand gleich. Trotzdem beweist der zweite Ausschnitt eine Erkrankung. Wenn wir die Ausschläge von ENG und EKG farbig eintragen, sehen wir sogar, wo im Gehirn die Ursache liegt.“\n\nPrüfe den Text. Berechne die Mittelwerte. Begründe anhand der Zahlen, was der Vergleich über den Rhythmus aussagt und wo die Grenzen von ENG und EKG für Diagnose und Hirnkarte liegen.\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2706c28e-1c21-50de-8a63-c450f5fe8b07"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1: fMRT-Suche nach zusätzlicher Reaktion auf die Vibration**\n\nVorgang: Aktive Neurone verbrauchen mehr Sauerstoff. Daraufhin steigt die Durchblutung lokal stärker an, als der Verbrauch wächst. Das Blut enthält dann relativ mehr Oxyhämoglobin und weniger Desoxyhämoglobin. Desoxyhämoglobin ist paramagnetisch und stört das Magnetfeld, Oxyhämoglobin weniger. Das MR-Signal (BOLD) wird dadurch in aktiven Regionen etwas stärker. Das fMRT misst also indirekt die Durchblutungsantwort, nicht die elektrische Aktivität selbst. Für die Karte vergleicht man die Signale pro Voxel zwischen Bedingungen, rechnet statistisch aus, wo der Unterschied über dem Rauschen liegt, und färbt diese Voxel ein.\n\nEntscheidend ist der Vergleich „Brummen und Vibration\" mit „nur Brummen\", weil sich dort nur die Vibration ändert. Das Brummen kürzt sich heraus.\n- P: 748 − 748 = 0. P reagiert auf das Brummen (730 → 748, +18), aber nicht zusätzlich auf die Vibration.\n- Q: 632 − 618 = +14. Q reagiert zusätzlich auf die Vibration. Gegenüber Stille ist es nur +3 (615 → 618) durch das Brummen allein.\n\nIch markiere **Q**. Belege: Zeile P ändert sich durch Vibration nicht, Zeile Q steigt um 14. Die Werte bleiben bei Wiederholungen gleich, der Unterschied ist also nicht zufällig.\n\n**A2: ENG und EKG, Werte aus der Aktivität im Gewebe**\n\nBeide Stationen zeigen die Differenz U = φ(+) − φ(−).\n- ENG: 17 µV − 17 µV = **0 µV**\n- EKG: 360 µV − 360 µV = **0 µV**\n\nKontrolle: Der gemeinsame Bezugspunkt spielt keine Rolle, nur die Differenz zählt.\n\nEntstehung: Erregte Zellen (Nervenfasern bzw. Herzmuskelzellen) erzeugen im umgebenden Gewebe extrazelluläre Ströme und Potenziale. Diese Potenziale vieler Zellen überlagern sich zu einem Summensignal. Der Beitrag jeder Zelle hängt von Abstand, Richtung und Zeitpunkt ab. An beiden Kontakten liegt gerade dasselbe Potenzial an. Trotz erregter Zellen zeigt das Gerät deshalb 0 µV. Null heißt nicht, dass nichts erregt ist, sondern nur, dass beide Kontakte gleich beeinflusst werden oder sich Anteile aufheben.\n\nAbgrenzung: Bei einer einzelnen Zelle misst man das Membranpotenzial als Spannung zwischen Zellinnerem und Zelläußerem mit einer Elektrode in der Zelle. Hier liegen beide Elektroden außen auf der Haut. Die Kurve ist eine extrazelluläre Summe vieler Zellen und hat andere Form und Größe als ein Einzelzell-Aktionspotenzial.\n\n**A3: Leitgeschwindigkeit auf den Abschnitten**\n\nAbschnitt K→L: s = 84 mm = 0,084 m, Δt = 3,3 − 1,8 = 1,5 ms = 0,0015 s.\nv = 0,084 / 0,0015 = **56 m/s**\n\nAbschnitt L→M: s = 84 mm = 0,084 m, Δt = 5,4 − 3,3 = 2,1 ms = 0,0021 s.\nv = 0,084 / 0,0021 = **40 m/s**\n\nKontrolle: 56 · 0,0015 = 0,084 ✓. 40 · 0,0021 = 0,084 ✓.\n\nAuf dem Abschnitt **L→M** läuft die Erregung langsamer (40 m/s gegenüber 56 m/s).\n\nWarum man die Strecke K bis zur Messstelle nicht kennen muss: Die Messstelle liegt jenseits von K, also läuft die Erregung von jedem Reizort durch dieselbe Reststrecke bis zur Messstelle. Jede Latenz besteht aus der Laufzeit bis K (bzw. von L und M bis K) plus dieser gemeinsamen Reststrecke und den gleichen sonstigen Verzögerungen. Beim Bilden der Differenz zweier Latenzen kürzen sich Reststrecke, Temperatureffekt und Verzögerungen heraus. Übrig bleibt die Laufzeit über den zusätzlichen Abschnitt. Wichtig ist, dass dieselben schnellen Fasern den Beginn bestimmen.\n\n**B: Prüfung des Textes**\n\nMittelwerte:\n- Erster Ausschnitt: (820 + 820) / 2 = **820 ms**\n- Zweiter Ausschnitt: (710 + 930) / 2 = 1640 / 2 = **820 ms**\n\nKontrolle: 710 + 930 = 1640 ✓.\n\nFrequenz im Mittel: 60000 / 820 ≈ 73 pro Minute, in beiden Ausschnitten.\n\nAussage über den Rhythmus: Der Mittelwert ist gleich, aber der erste Ausschnitt ist regelmäßig (820 und 820). Der zweite schwankt (710 und 930, Unterschied 220 ms). Der Mittelwert allein verdeckt also die Unregelmäßigkeit. Man muss die einzelnen Abstände ansehen. Der zweite Ausschnitt zeigt einen unregelmäßigen Rhythmus.\n\nPrüfung des Entwurfs:\n- „Im Mittel bleibt der Abstand gleich.\" Das stimmt (820 ms).\n- „Trotzdem beweist der zweite Ausschnitt eine Erkrankung.\" Das folgt nicht. Ein unregelmäßiger Abstand in einem kurzen Ausschnitt ist ein Hinweis, aber kein Beweis. Er kann auch andere Ursachen haben, etwa normale Schwankungen. Eine Diagnose braucht längere Aufzeichnung, mehrere Ableitungen, Klinik und weitere Befunde.\n- „Wenn wir die Ausschläge von ENG und EKG farbig eintragen, sehen wir, wo im Gehirn die Ursache liegt.\" Das ist falsch. ENG und EKG messen Spannungsdifferenzen an der Haut (peripherer Nerv bzw. Herz) und liefern kein Bild des Gehirns. Eine Hirnkarte entsteht mit bildgebenden Verfahren wie fMRT, und auch die zeigt nur die indirekte Durchblutungsantwort, keine Ursache.\n\nBesserer Text: „Im Mittel bleibt der Abstand gleich (820 ms, etwa 73 pro Minute). Der zweite Ausschnitt ist aber unregelmäßig und sollte weiter abgeklärt werden. ENG und EKG erlauben keine Diagnose allein und zeigen keine Hirnregion.\"\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Brummen unter dem Fuß“ mit **12 von 12 BE** bestanden (Bestehensgrenze: 10 BE). Nach meiner Einschätzung ist **dieses Lernziel** gemeistert und gespeichert.\n\n**Bewertung nach Teilaufgaben**\n\n- **A1, fMRT (3/3 BE):**\n  - Du hast die Kette von der Aktivität über den Sauerstoffverbrauch und die stärkere Durchblutung bis zum Hämoglobin-Effekt (BOLD) beschrieben.\n  - Du hast betont, dass das fMRT die Durchblutungsantwort indirekt misst und nicht die elektrische Aktivität selbst.\n  - Du hast die Spalten „Brummen und Vibration“ und „nur Brummen“ verglichen, damit das Brummen herausfällt. Q (+14) hast du markiert, P (±0) nicht.\n- **A2, ENG und EKG (3/3 BE):**\n  - Beide Anzeigen betragen 0 µV (17 − 17 bzw. 360 − 360).\n  - Du hast erklärt, dass erregte Zellen ein Summensignal erzeugen und „0“ nicht „Ruhe“ bedeuten muss.\n  - Die Abgrenzung zum Einzelzell-Membranpotenzial war klar.\n- **A3, Leitgeschwindigkeit (3/3 BE):** K→L 56 m/s, L→M 40 m/s. Dein Schluss, dass L→M langsamer ist, stimmt. Du hast auch begründet, warum sich die gemeinsame Reststrecke und die festen Verzögerungen herauskürzen.\n- **B, Text prüfen (3/3 BE):**\n  - Beide Mittelwerte betragen 820 ms.\n  - Du hast erkannt, dass der Mittelwert die Unregelmäßigkeit im zweiten Ausschnitt verdeckt.\n  - Du hast die Behauptungen „beweist Erkrankung“ und „Ursache im Gehirn sichtbar“ begründet zurückgewiesen. Dein Ersatztext war fachlich passend.\n\nZur Musterlösung gibt es keinen sachlichen Unterschied.\n\nAls Nächstes schlägt das System **„Gehirnprozesse deuten“** vor. Alternativ gibt es „Neurotransmitter-Verfügbarkeit an einem Beispiel erklären“.\n\nPasst es für dich, mit dem Vorschlag weiterzumachen? Oder möchtest du noch Fragen zur Prüfung besprechen oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd",
+      "expectedStateVersion": 58,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "890d12ce-74a4-52dd-b3f5-e5ef5e6b37fd",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2706c28e-1c21-50de-8a63-c450f5fe8b07"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 16.8
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gehirnprozesse deuten\n\nHier geht es darum, wie Hirnareale Signale verarbeiten und was ein Fehlgriff über mögliche Störungen aussagt.\n\nZum Einstieg ein Gedanke: Ein Kind zeigt auf den Henkel einer gelben Tasse und nennt die Farbe. Als es die Tasse nehmen will, greift es daneben. Wie kann es den Henkel sehen und ihn trotzdem verfehlen?\n\nKurz die Grundidee: Vom Auge laufen Signale in die Sehrinde am Hinterkopf. Von dort führen mehrere Wege weiter.\n- **Schläfenlappen:** Dort wird erkannt, *was* ein Gegenstand ist.\n- **Scheitellappen:** Dort wird verarbeitet, *wo* er im Verhältnis zur Hand liegt. Hier treffen auch Signale über die Armstellung aus Muskeln und Gelenken ein.\n- **Bewegungsplanung und motorische Rinde:** Sie nutzen das Ergebnis, und über das Rückenmark erreichen die Signale die Muskeln.\n\nWird die Tasse kurz vor dem Griff verschoben und die neue Ortsangabe erreicht die Planungsgebiete zu spät, geht die Hand zum alten Ort. Der Erkennungsweg kann trotzdem funktionieren. Deshalb wäre es voreilig, aus einem Fehlgriff auf schlechtes Sehen zu schließen. Auch eine verspätete Nachricht zwischen zwei Arealen könnte ihn erklären.\n\n**Aufgabe „Stopp beim Pfiff“** (erfundenes Modell): Ein Pfeil über ein Sehgebiet löst einen Schritt aus. Bei einem Pfiff soll der Schritt ausbleiben. Ein Hörgebiet aktiviert dazu eine hemmende Zelle. Erreicht ihre Wirkung das Gebiet für die Schrittplanung spätestens **140 ms** nach dem Pfeil, verhindert sie den Start. Trifft sie später ein, beginnt der Schritt.\n\nNach dem Üben mit Pfeil und Pfiff kommt die Hemmung bei gleichzeitigem Beginn nach **135 ms** an. Eine zweite Gruppe hat in derselben Zeit eine andere Aufgabe ohne Pfeil und Pfiff geübt. Bei ihr braucht die Hemmung im selben Test **148 ms**. Beide Gruppen nehmen den Pfiff zuverlässig wahr. Es fehlen Messungen vor dem Üben.\n\n1. Erkläre die Reaktionen beider Gruppen.\n2. Was geschieht in der ersten Gruppe, wenn der Pfiff erst 10 ms nach dem Pfeil ertönt und sich die Laufzeit des Signals nicht ändert?\n3. Belegt der Vergleich, dass die Hemmung in der ersten Gruppe schneller geworden ist?\n4. Welche Messungen könnten das klären?\n\nStarte gern mit deiner ersten Idee. Wenn dir etwas unklar ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b966664-906b-5a5d-8008-cae18de043aa"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2
+   }
+  }
+ ]
+}

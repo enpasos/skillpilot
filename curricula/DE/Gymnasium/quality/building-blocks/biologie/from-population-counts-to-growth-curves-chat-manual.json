@@ -1,0 +1,1129 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "e2cee083-7ce5-5290-a0c3-9f6b3caf0fcd",
+ "label": "from-population-counts-to-growth-curves",
+ "title": "Vom Zählen zur Wachstumskurve",
+ "taskId": "f22d35e5-423f-5814-87bd-253bf8504857",
+ "contentSha256": "sha256:7ed251513da11ba56642fa02dcb060e37fb008b2b86f9447e644444828fa9aec",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 45: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e9aa873f2fc1b5f4a822f49e0692ce5e9afe3a22c5b02abc1fa240a7e00136a9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "two-photosystems-and-the-path-of-electrons",
+   "the-path-of-carbon-in-maize-and-wheat",
+   "energy-levels-in-the-respiratory-chain",
+   "fermentation-in-yeast-and-muscle-cells",
+   "from-population-counts-to-growth-curves",
+   "nitrogen-in-air-soil-and-plants",
+   "hormonal-signals-in-rivers",
+   "the-land-and-water-area-our-consumption-needs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 76,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-lk/manual/walk-manual-transcript-76.json",
+   "finalSha256": "sha256:37321cd47e22fec8562cdd25d4e37ab289a627eafac170e31d1fb184de6c7d34",
+   "sha256": "sha256:ab780a4ff3dba02ed1d8df66db63b803bc3ba243e045f607983f23871d26eaf7",
+   "bytes": 317303,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+     "completed": true,
+     "turn": 42,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+     "completed": true,
+     "turn": 46,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e6120e08-b704-553c-a038-b4e7a82828d1",
+     "completed": true,
+     "turn": 48,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 9,
+   "stoppedAtGoalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f22d35e5-423f-5814-87bd-253bf8504857",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:2e6f4c97069c8c4bca451ed5f17fc028a59e71a4c36340dfe49486e8fea4c713",
+    "rubricRevision": "sha256:b8ed8d0a96ffcd9260914e2123ec820ded07ad310a43f82f0b367b1fd559ea45",
+    "fingerprint": "sha256:32c1d1fce5c6d7c19a7ace133c4618d7181e244f0564b8526f331876bbf2343d",
+    "passedAt": "2026-12-25T10:08:29.989665Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 49,
+   "taskCoverage": 1,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:2e6f4c97069c8c4bca451ed5f17fc028a59e71a4c36340dfe49486e8fea4c713",
+    "rubricRevision": "sha256:b8ed8d0a96ffcd9260914e2123ec820ded07ad310a43f82f0b367b1fd559ea45",
+    "fingerprint": "sha256:32c1d1fce5c6d7c19a7ace133c4618d7181e244f0564b8526f331876bbf2343d",
+    "passedAt": "2026-12-25T10:08:29.989665Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+   "toTitle": "Stickstoff im Ökosystem verfolgen",
+   "to": {
+    "block": "nitrogen-in-air-soil-and-plants",
+    "unitId": "ac505708-4ce8-5fc2-bb09-9a930fb7a155"
+   },
+   "turn": 51,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 47,
+   "goalId": "e6120e08-b704-553c-a038-b4e7a82828d1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:05:15.331Z",
+   "endedAt": "2026-12-25T10:06:21.041Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:06:21.880Z",
+   "endedAt": "2026-12-25T10:08:56.650Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bd0ba375-a1f6-5156-baac-cd55a4ab48fc": "Arten auf Probeflächen quantitativ erfassen",
+  "89ce2fc2-67ff-587a-b448-227cb68f53e1": "Populationsdynamik modellieren",
+  "e6120e08-b704-553c-a038-b4e7a82828d1": "Selektionsstrategien und Lebenszyklen",
+  "f22d35e5-423f-5814-87bd-253bf8504857": "Wenn der Fluss Kies anschüttet",
+  "1a3d8f28-b10f-54a8-81ef-b366b91ed025": "Stickstoff im Ökosystem verfolgen",
+  "71b21aef-796b-5506-a593-8d96b3d4b636": "Endokrine Umweltstoffe reflektieren"
+ },
+ "cost": {
+  "coachUsd": 1.1009,
+  "learnerUsd": 0.3029,
+  "totalUsd": 1.4038
+ },
+ "startedAt": "2026-12-25T10:05:15.331Z",
+ "finishedAt": "2026-12-25T10:08:56.650Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arten auf Probeflächen quantitativ erfassen\n\nAuf einem Fußballplatz wächst vor den Toren kaum Weißklee, an der Seitenlinie fast nur Klee. Wie viel vom ganzen Platz bedeckt er? Du musst nicht alles absuchen. Du wählst kleine Probeflächen aus, zum Beispiel gleich große Quadrate, die du auslost. Weißklee bildet lange Triebe mit neuen Wurzeln, einzelne Pflanzen kann man kaum abgrenzen. Deshalb schätzt man die **Deckung**. Über jedem Quadrat denkst du dir ein Gitter mit 25 Feldern. Acht volle Felder ergeben 8/25 = 32 % Deckung. Einzelne Bäume kannst du dagegen zählen, wenn du vorher eine Randregel festlegst. Das Rohprotokoll schreibst du sofort auf.\n\nEin Beispiel: Am Tor ergeben die Quadrate 4 % und 8 %, an der Linie 32 % und 48 %. Der Unterschied gilt für die untersuchten Stellen. Über die Platzmitte weißt du dagegen noch nichts.\n\n**Aufgabe: Bäume am Weg**\n\nStehen an zwei Parkwegen im Mittel gleich viele Bäume einer Art pro Probefläche? Wähle eine Baumart, die du sicher erkennst, etwa anhand der Schilder in einem Park. Bleib auf sicheren Wegen. Plane etwa eine Viertelstunde ein.\n\n1. Lege vor dem Zählen an jedem Weg zwei getrennte Streifen gleicher Größe fest, etwa je 20 m lang und 5 m breit. Miss sie mit gleich langen Schritten näherungsweise ab. Wie zählst du an der Grenze? Halte in deinem Rohprotokoll Datum, Ortstyp, Art, Regel, Maße, Lage und jede Zählung fest.\n2. Vergleiche Mittelwerte und Unterschiede innerhalb jedes Wegs. Was kannst du für den ganzen Park schließen? Wie würdest du die Stichprobe erweitern?\n\nWenn du keinen Zugang zu einem Park hast, nimm diese Beispieldaten. Am Teichweg stehen in den Streifen null und acht Winterlinden, am Wiesenweg vier und vier. Die eigene Zählung bleibt dann offen.\n\nSchick mir deine Überlegungen, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "89ce2fc2-67ff-587a-b448-227cb68f53e1"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Arten auf Probeflächen quantitativ erfassen\n\nStell dir einen Fußballplatz vor. Vor den Toren wächst kaum Weißklee, an der Seitenlinie fast nur Klee. Wie viel vom ganzen Platz bedeckt er wohl? Du musst dafür nicht den ganzen Platz absuchen. Du wählst kleine Ausschnitte, die Probeflächen, und sie bilden deine Stichprobe.\n\n**Die Kernideen:**\n- **Losen:** Teile den Platz in gleich große Quadrate ein und lose aus, welche du untersuchst. So hat jedes Quadrat dieselbe Chance. Willst du Torraum und Seitenstreifen vergleichen, lose in beiden Bereichen getrennt.\n- **Deckung schätzen:** Weißklee bildet Ausläufer, deshalb kannst du einzelne Pflanzen kaum zählen. Denk dir ein Gitter mit 25 Feldern über das Quadrat. Fasse teilweise bedeckte Felder zu ganzen zusammen. Acht volle Felder ergeben 8/25 = 32 % Deckung.\n- **Zählen:** Einzelne Bäume kannst du zählen. Lege vorher fest, welche Art du erfasst und wie du am Rand zählst. Zum Beispiel zählst du Stämme auf der oberen und linken Grenze mit, auf der unteren und rechten nicht.\n- **Protokoll:** Notiere Ort, Datum, Größe und Lage jedes Quadrats sowie jeden Einzelwert sofort. Der Mittelwert ist die Summe geteilt durch die Zahl der Quadrate. Heb die Einzelwerte auf, denn am Mittelwert allein siehst du nicht, wie stark die Stellen streuen.\n- **Was die Daten hergeben:** Am Tor ergeben die Quadrate 4 % und 8 %, an der Linie 32 % und 48 %. Für diese Stellen ist der Unterschied klar. Über die Platzmitte weißt du nichts. Für den ganzen Platz gewichtest du jeden Bereich nach seiner Fläche. Ein Bereich mit einem Fünftel der Fläche zählt mit 0,2 mal seinem Mittelwert.\n\n**Deine Aufgabe, „Bäume am Weg“ (ca. 15 Minuten):**\nStehen an zwei Parkwegen im Mittel gleich viele Bäume einer Art pro Probefläche? Wähle eine Baumart, die du sicher erkennst, und bleib auf sicheren Wegen.\n\n1. Lege an jedem Weg zwei getrennte Streifen gleicher Größe fest, etwa 20 m lang und 5 m breit. Miss sie näherungsweise mit gleich langen Schritten ab. Überlege, wie du an der Grenze zählst.\n2. Zähle selbst und halte im Rohprotokoll fest: Datum, Ortstyp, Art, Randregel, Maße, Lage und jede Zählung.\n3. Berechne beide Mittelwerte und vergleiche die Einzelwerte innerhalb jedes Wegs.\n4. Was kannst du für den ganzen Park schließen? Wie würdest du die Stichprobe erweitern?\n\nWenn du gerade keinen Zugang zu einem Park hast, nimm diese Beispieldaten. Am Teichweg stehen in den Streifen 0 und 8 Winterlinden, am Wiesenweg 4 und 4. Dann bleibt die eigene Zählung offen.\n\nHast du schon eine erste Idee, was die Mittelwerte hier aussagen? Oder soll ich vorher etwas genauer erklären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "89ce2fc2-67ff-587a-b448-227cb68f53e1"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Beide Wege haben denselben Mittelwert, nämlich 4 Winterlinden pro Streifen (Teichweg (0 + 8)/2 = 4, Wiesenweg (4 + 4)/2 = 4). Aber die Einzelwerte sehen sehr verschieden aus: Am Teichweg streuen sie stark, am Wiesenweg gar nicht. Ich vermute, dass der Mittelwert allein hier nicht zeigt, dass die Wege unterschiedlich sind, und dass zwei Streifen pro Weg sehr wenig sind.",
+   "coach": [
+    "Das ist ein guter Anfang. Beide Mittelwerte stimmen (je 4). Du hast richtig gesehen, dass die Streuung am Teichweg groß ist und am Wiesenweg null. Du hast auch bemerkt, dass zwei Streifen pro Weg sehr wenig sind.\n\nNoch offen sind die Aussage für den ganzen Park und die bessere Stichprobe. Dazu eine Aufgabe, die auf deiner Idee aufbaut:\n\n1. **Aussage für den Park:** Ein Kollege sagt: „Die Linden sind im ganzen Park gleichmäßig mit etwa 4 Bäumen pro Streifen verteilt.“ Was davon lassen die Daten zu und was nicht? Begründe das mit der Lage der Streifen, nicht nur mit der Zahl. Nenne auch, was du über Bereiche des Parks abseits der beiden Wege weißt.\n2. **Bessere Stichprobe:** Entwirf einen Plan, der mehr Aussagekraft hat. Wie legst du die Streifen fest, damit jede Stelle dieselbe Chance hat? Wie viele Streifen ungefähr, und wie gehst du vor, wenn du die Wege getrennt vergleichen willst? Wenn der Teichweg nur ein Fünftel der Parkfläche ausmacht, wie fließt sein Mittelwert in eine Schätzung für den ganzen Park ein?\n3. **Randregel:** Du zählst an einem Streifen mit 20 m × 5 m. Eine Linde steht mit der Stammmitte genau auf der unteren Grenze. Zählst du sie? Welche Regel legst du vorher fest und warum? Was gehört außerdem ins Rohprotokoll?\n\nSchreib mir deine Überlegungen in eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aussage für den Park**\nDie Daten lassen zu, dass an genau diesen vier Streifen im Mittel je 4 Linden stehen. Dass die Linden im ganzen Park gleichmäßig verteilt sind, lassen sie nicht zu. Dagegen spricht schon der Teichweg mit 0 und 8, das ist sehr ungleichmäßig. Außerdem liegen alle Streifen direkt an zwei Wegen. Wege können besondere Stellen sein (Licht, Pflanzung, Boden), also sind sie nicht typisch für den Park. Über Bereiche abseits der Wege, etwa Wiesenmitte, Waldstück oder Ufer, weiß ich gar nichts. Mit nur 2 Streifen pro Weg kann ich auch nicht sagen, ob der Wiesenweg wirklich gleichmäßig ist. Zwei gleiche Werte können Zufall sein.\n\n**2. Bessere Stichprobe**\nIch teile den Park (und jeden Weg-Bereich) auf der Karte in gleich große Streifen von 20 m × 5 m ein und nummeriere sie. Dann lose ich die Streifen aus, zum Beispiel mit Zufallszahlen. So hat jede Stelle die gleiche Chance, und ich suche mir nicht unbewusst Stellen mit vielen oder wenigen Bäumen aus. Für den Vergleich der Wege lose ich in jedem Weg-Bereich getrennt, mit gleich vielen Streifen, etwa je 8 bis 10. Dann sieht man die Streuung besser und ein Mittelwert ist belastbarer. Für den ganzen Park würde ich zusätzlich Streifen in den anderen Bereichen losen.\n\nFür die Schätzung des ganzen Parks gewichte ich nach Fläche. Der Teichweg-Bereich macht 1/5 aus, also geht sein Mittelwert mit 0,2 ein: Park ≈ 0,2 · Mittelwert(Teich) + 0,8 · Mittelwert(Rest), wobei der Rest wieder nach seinen Teilbereichen aufgeteilt wird. Ich nehme also nicht einfach den Durchschnitt der Bereichsmittelwerte.\n\n**3. Randregel**\nIch lege vor dem Zählen fest: Stämme auf der oberen und linken Grenze zählen mit, auf der unteren und rechten nicht. Die Linde auf der unteren Grenze zähle ich in diesem Streifen also nicht. Sie gehört dann zum Nachbarstreifen, wo sie auf dessen oberer Grenze liegt. So wird kein Baum doppelt gezählt und keiner vergessen. Wichtig ist, dass die Regel vorher feststeht und für alle Streifen gleich gilt, damit ich nicht je nach Lust entscheide.\n\nIns Rohprotokoll gehören: Datum, Ortstyp (Teichweg oder Wiesenweg), Baumart, Randregel, Maße und Lage jedes Streifens (zum Beispiel Nummer und Skizze) und die Einzelzählung jedes Streifens. Außerdem notiere ich, wie ich abgemessen habe (Schrittlänge), und Besonderheiten wie Wetter oder Bäume, bei denen ich mir bei der Art unsicher war. Die Mittelwerte rechne ich erst danach aus.",
+   "coach": [
+    "Das Lernziel „Arten auf Probeflächen quantitativ erfassen“ ist gemeistert und gespeichert.\n\nDas hat mich überzeugt:\n- **Mittelwerte und Streuung:** Du hast beide Mittelwerte richtig berechnet (je 4). Du hast außerdem erkannt, dass sich die Einzelwerte stark unterscheiden (0 und 8 gegenüber 4 und 4). Der Mittelwert allein zeigt das nicht.\n- **Grenzen der Aussage:** Du hast klar getrennt, was die Daten für die vier Streifen hergeben und was nicht für den ganzen Park. Die Lage der Streifen an den Wegen und die fehlenden Bereiche abseits der Wege hast du als Gründe genannt.\n- **Bessere Stichprobe:** Du hast gleich große nummerierte Streifen ausgelost, je Bereich getrennt und mit mehr Wiederholungen. Die Schätzung für den ganzen Park gewichtest du nach Fläche (0,2 · Teich + 0,8 · Rest).\n- **Randregel und Protokoll:** Deine Regel steht vor dem Zählen fest, gilt für alle Streifen und zählt keinen Baum doppelt. Dein Rohprotokoll ist vollständig.\n\nAls Nächstes schlägt das System **„Populationsdynamik modellieren“** vor. Dabei geht es um exponentielles und logistisches Wachstum und um Dichteeffekte. Du könntest stattdessen auch eines davon wählen:\n- Selektionsstrategien und Lebenszyklen\n- Stickstoff im Ökosystem verfolgen\n- Endokrine Umweltstoffe reflektieren\n- Ökologischen Fußabdruck beurteilen\n\nPasst es für dich, mit der Populationsdynamik weiterzumachen? Oder möchtest du vorher noch etwas zu den Probeflächen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89ce2fc2-67ff-587a-b448-227cb68f53e1"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Populationsdynamik modellieren\n\nAuf einer Rose zählst du 40, dann 60, dann 80 Blattläuse, in gleichen Abständen. Zweimal ist der Bestand um 20 Tiere gewachsen. Wächst die Kolonie also ungebremst?\n\n**Relativer Zuwachs:** Nenne den Anfangsbestand eines Zeitschritts N. Der absolute Zuwachs ΔN ist Endbestand minus Anfangsbestand. Teilst du ihn durch N, erhältst du den Zuwachs je Tier. Hier sind das zuerst 20/40 = 0,5 und dann 20/60 ≈ 0,33. Der Zuwachs je Tier sinkt also schon.\n\n**Exponentielles Modell:** Der Zuwachs je Tier bleibt gleich. Nenne ihn r. Dann gilt ΔN = rN. Bei r = 0,5 erwartest du nach 60 Tieren 60 + 0,5·60 = 90. Die Kurve wird immer steiler.\n\n**Logistisches Modell:** Die Fläche bleibt gleich, deshalb steigt mit der Tierzahl die Dichte. Gute Saugstellen werden knapp. K ist die Kapazität, also der Bestand, bei dem sich Zugänge und Verluste ausgleichen. Hier ist r der Zuwachs je Tier pro Schritt ohne die Bremswirkung der Dichte.\n\nΔN = r·N·(1 − N/K)\n\nProbe mit K = 120 und r = 0,5: Bei N = 60 ist der Faktor 1 − N/K = 0,5. Vom ungebremsten Zuwachs von 30 bleibt die Hälfte, du erwartest also 60 + 15 = 75 Tiere. Bei N = K ist der Zuwachs null. Die Kurve steigt erst langsam, dann steil und zuletzt immer flacher, wie ein S.\n\n**Grenze erkennen:** Zähle auf derselben Pflanze in gleichen Abständen weiter. Sinkt der Zuwachs je Tier bei steigender Dichte wiederholt bis nahe null, spricht das für eine Grenze. Ein einzelner Rückgang beweist das nicht, denn auch ein Kälteeinbruch bremst die Vermehrung. Vergleiche deshalb mehrere ähnliche Pflanzen mit unterschiedlich dichten Kolonien zur selben Zeit.\n\n**Deine Aufgabe, „Zwei Becken mit Wasserflöhen“:**\nIn gleich großen Becken leben Wasserflöhe derselben Art. Licht, Temperatur und Futtermenge je Becken sind gleich. Es wandern keine Tiere zu oder ab. In einem Zeitschritt steigt die Zahl in Becken X von 50 auf 66 und in Becken Y von 200 auf 216 (Beispieldaten).\n\n1. Kann ein gemeinsames exponentielles Modell mit demselben r beide Änderungen genau beschreiben? Rechne nach.\n2. Im logistischen Modell gilt für beide Becken K = 250. Erschließe aus X den Wert für r und prüfe ihn an Y.\n3. Erkläre, weshalb die Futtermenge dabei eine Rolle spielen könnte. Wie sicher ist diese Erklärung?\n\nSchreib deine Rechnung und deine Überlegungen in eigenen Worten auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e6120e08-b704-553c-a038-b4e7a82828d1"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt zu den Probeflächen ist gespeichert. Bei „Populationsdynamik modellieren“ ist noch nichts gewertet, die Aufgabe mit den Wasserflöhen wartet auf dich. Starte dann einfach wieder über „Lernen starten“ auf skillpilot.com."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben. Ich nutze den richtigen.",
+    "Dein aktives Lernziel: Populationsdynamik modellieren\n\nKurz zur Idee: Auf einer Rose zählst du 40, dann 60, dann 80 Blattläuse. Es kommen jedes Mal 20 Tiere dazu. Wächst die Kolonie damit ungebremst?\n\nDafür schaust du auf den Zuwachs je Tier, also ΔN/N:\n- 20/40 = 0,5\n- 20/60 ≈ 0,33\n\nDer Zuwachs je Tier sinkt also schon, obwohl der absolute Zuwachs gleich bleibt.\n\nZwei Modelle:\n- **Exponentiell:** ΔN = r·N. Der Zuwachs je Tier r bleibt gleich, die Kurve wird immer steiler.\n- **Logistisch:** ΔN = r·N·(1 − N/K). Die Dichte bremst das Wachstum. Bei N = K ist der Zuwachs null. Die Kurve sieht aus wie ein S.\n\nBeispiel mit K = 120 und r = 0,5 bei N = 60: Der Faktor 1 − N/K ist 0,5. Es bleibt also die Hälfte des ungebremsten Zuwachses, und du erwartest 60 + 30·0,5 = 75 Tiere.\n\n**Deine Aufgabe: Zwei Becken mit Wasserflöhen**\n\nIn gleich großen Becken leben Wasserflöhe derselben Art. Licht, Temperatur und Futtermenge je Becken sind gleich. Es wandern keine Tiere zu oder ab. In einem Zeitschritt steigt die Zahl in Becken X von 50 auf 66 und in Becken Y von 200 auf 216 (Beispieldaten).\n\n1. Kann ein gemeinsames exponentielles Modell mit demselben r beide Änderungen genau beschreiben? Rechne nach.\n2. Im logistischen Modell gilt für beide Becken K = 250. Erschließe aus X den Wert für r und prüfe ihn an Y.\n3. Erkläre, weshalb die Futtermenge dabei eine Rolle spielen könnte. Wie sicher ist diese Erklärung?\n\nWenn du magst, fang mit deiner ersten Idee an. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e6120e08-b704-553c-a038-b4e7a82828d1"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+      "expectedStateVersion": "36"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1:** Nein.\nBecken X: ΔN/N = 16/50 = 0,32.\nBecken Y: ΔN/N = 16/200 = 0,08.\nEin exponentielles Modell braucht für beide Becken dasselbe r, hier kommen aber 0,32 und 0,08 heraus. Der absolute Zuwachs ist zwar gleich (16), der Zuwachs je Tier aber nicht. Also passt ein gemeinsames r nicht.\n\n**Teilaufgabe 2:** Ich setze K = 250 an.\nBecken X: ΔN = r·N·(1 − N/K), also 16 = r·50·(1 − 50/250) = r·50·0,8 = 40·r. Daraus folgt r = 16/40 = 0,4.\nPrüfung an Y: 1 − 200/250 = 0,2. Dann ist ΔN = 0,4·200·0,2 = 16. Das stimmt genau mit den beobachteten 200 → 216 überein. Das logistische Modell mit r = 0,4 und K = 250 beschreibt also beide Becken.\n\n**Teilaufgabe 3:** Bei gleicher Futtermenge je Becken verteilt sich das Futter in Y auf mehr Tiere, also bekommt jedes Tier weniger. Das erhöht die Konkurrenz und senkt den Zuwachs je Tier. Die Kapazität K könnte durch das Futter bestimmt sein. Das passt zum Faktor (1 − N/K), der in Y mit 0,2 deutlich kleiner ist als in X mit 0,8.\n\nSicher ist diese Erklärung aber nicht:\n- Ich habe nur einen Zeitschritt und zwei Becken. Die Prüfung an Y ist nur ein einziger Test.\n- K = 250 war vorgegeben, nicht gemessen. Dass die Zahlen passen, zeigt nur, dass das Modell zu den Daten passt, nicht, dass das Futter die Ursache ist.\n- Auch Platz, Abfallstoffe im Wasser oder Sauerstoff könnten mit der Dichte bremsen. Man müsste die Futtermenge gezielt verändern und die Zuwächse vergleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war sehr sauber gerechnet, [name]. Nach meiner Einschätzung ist das Lernziel „Populationsdynamik modellieren“ damit gemeistert, und ich habe es gespeichert.\n\n- **Teilaufgabe 1:** Du hast die relativen Zuwächse verglichen (0,32 gegenüber 0,08). Dabei hast du erkannt, dass der gleiche absolute Zuwachs von 16 nicht für ein gemeinsames r reicht.\n- **Teilaufgabe 2:** Aus X hast du r = 0,4 berechnet und damit Y genau vorhergesagt (200 → 216).\n- **Teilaufgabe 3:** Du hast die Dichtewirkung über das Futter plausibel erklärt. Dazu hast du die Grenzen deutlich benannt: Es gab nur ein Test und ein vorgegebenes K. Platz, Abfallstoffe und Sauerstoff kommen als andere Ursachen infrage. Ein gezielter Versuch mit veränderter Futtermenge würde das klären.\n\nAls Nächstes schlage ich **„Selektionsstrategien und Lebenszyklen“** vor. Dabei bewertest du r-/K-Strategien im Kontext von Umweltfaktoren. Passt das für dich, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e6120e08-b704-553c-a038-b4e7a82828d1"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Selektionsstrategien und Lebenszyklen\n\nEin Wildkaninchen zieht in einem Sommer mehrere Würfe auf. Ein Mäusebussard versorgt wenige Junge wochenlang am Nest. Hat das Kaninchen mit den vielen Jungen automatisch den größeren Fortpflanzungserfolg?\n\nDafür betrachtest du den ganzen Lebenszyklus: Wann gibt es zum ersten Mal Nachwuchs, wie oft danach, und wie viel Nahrung und Schutz bekommt jedes Junge?\n\nDas Modell kennt zwei Idealtypen. Das sind vereinfachte Extreme und keine festen Schubladen:\n- **r-Typ:** frühe Fortpflanzung, viele Nachkommen, wenig Aufwand je Nachkomme. Bei reichlich Nahrung wächst die Population rasch. Das passt zum großen r im Wachstumsmodell.\n- **K-Typ:** späte Fortpflanzung, viel Aufwand für wenige Nachkommen. Nahe der Kapazität K kann das von Vorteil sein, weil kräftige Junge sich bei starker Konkurrenz besser durchsetzen.\n\nAls Maß für den Erfolg zählst du nicht die Geburten. Du fragst, wie viele Nachkommen je Weibchen im Lauf seines Lebens selbst zur Fortpflanzung kommen.\n\n**Aufgabe: Einmal oder mehrmals Eier legen?**\n\nZwei erfundene Fischarten leben in einem See.\n- Die Weibchen von **F** legen schon in jungem Alter viele kleine Eier und sterben danach.\n- Die Weibchen von **G** legen erst später im Leben wenige große Eier. Sie bewachen die Eier und können in mehreren Jahren Nachwuchs haben.\n\nDie Eier einer Eiablage bilden ein Gelege. Bei F pflanzen sich aus dem einzigen Gelege im Mittel acht Junge später selbst fort. Bei G sind es je Gelege vier, und jedes Weibchen hat hier fünf Gelege in fünf verschiedenen Jahren.\n\n1. Ordne beide Lebenszyklen begründet zwischen den Idealtypen ein.\n2. Vergleiche den Erfolg pro Weibchen mit diesen Beispieldaten.\n3. Nun fallen in einem Jahr alle Gelege wegen Sauerstoffmangels aus. Die erwachsenen Fische überstehen den Sauerstoffmangel. Sie legen im selben Jahr keine weiteren Eier. Was ändert sich für die Weibchen, die in diesem Jahr zum ersten Mal Eier legen, wenn die übrigen Jahre wie zuvor verlaufen?\n\nFang gern mit deiner ersten Idee an. Wenn dir etwas unklar ist, erkläre ich es dir auch noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e6120e08-b704-553c-a038-b4e7a82828d1",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6120e08-b704-553c-a038-b4e7a82828d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a3d8f28-b10f-54a8-81ef-b366b91ed025"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e6120e08-b704-553c-a038-b4e7a82828d1",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6120e08-b704-553c-a038-b4e7a82828d1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1:**\nF liegt nah am r-Typ: Fortpflanzung schon in jungem Alter, viele kleine Eier, wenig Aufwand je Ei, nur eine Fortpflanzung im Leben. G liegt näher am K-Typ: späte Fortpflanzung, wenige große Eier, Brutpflege (Bewachen) und mehrere Fortpflanzungsjahre. Beide sind aber keine reinen Idealtypen, sondern liegen auf einer Skala. G wiederholt die Fortpflanzung, das passt zu einem Leben mit Konkurrenz nahe K.\n\n**Teilaufgabe 2:**\nGemessen wird, wie viele Nachkommen je Weibchen selbst zur Fortpflanzung kommen.\nF: 1 Gelege · 8 = 8 Nachkommen.\nG: 5 Gelege · 4 = 20 Nachkommen.\nKontrolle: 5·4 = 20, und 20 > 8. Mit diesen Beispieldaten hat G pro Weibchen im ganzen Leben mehr erfolgreiche Nachkommen, nämlich 2,5-mal so viele. Pro Gelege ist F aber besser (8 gegenüber 4). Die Zahl der Eier allein sagt also nichts über den Erfolg aus.\n\n**Teilaufgabe 3:**\nFür F-Weibchen, die in diesem Jahr zum ersten Mal Eier legen, ist es eine Katastrophe. Sie haben nur dieses eine Gelege und sterben danach. Ihr Erfolg ist 0 statt 8, und sie haben keine zweite Chance.\nFür G-Weibchen, die in diesem Jahr ihr erstes Gelege haben, fällt nur eines von fünf Gelegen aus. Sie haben noch vier weitere Jahre, wenn die übrigen Jahre wie zuvor verlaufen. Ihr Erfolg sinkt von 20 auf 4·4 = 16, also um 20 %.\nDas zeigt, dass mehrmalige Fortpflanzung das Risiko verteilt. Das gilt aber nur unter der Annahme, dass die erwachsenen Tiere den Sauerstoffmangel wirklich überleben und die anderen Jahre normal sind. Das ist hier vorgegeben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch diese Aufgabe hast du sehr gut gelöst. Nach meiner Einschätzung ist das Lernziel „Selektionsstrategien und Lebenszyklen“ gemeistert, und ich habe es gespeichert.\n\n- **Einordnung:** F liegt nah am r-Typ und G nah am K-Typ. Du hast beides an Reifezeit, Aufwand je Nachkomme und Zahl der Fortpflanzungen begründet. Dazu hast du betont, dass die Typen nur Idealtypen auf einer Skala sind.\n- **Vergleich pro Weibchen:** F hat 8 erfolgreiche Nachkommen und G hat 20. Du hast bemerkt, dass F pro Gelege besser ist, die Eizahl allein also nichts über den Erfolg sagt.\n- **Ausfall eines Brutjahres:** Bei F sinkt der Erfolg von 8 auf 0, weil es nur ein Gelege gibt. Bei G sinkt er von 20 auf 16. Du hast dazu die Annahmen genannt, dass die Erwachsenen überleben und die übrigen Jahre normal verlaufen.\n\nAls Nächstes schlägt das System die Prüfung **„Wenn der Fluss Kies anschüttet“** vor. Dort prüfst du Wachstumsmodelle an Zähldaten, erschließt eine Kapazität, beurteilst eine Stichprobe und den Erfolg zweier Lebenszyklen und erhebst eigene Daten auf Probeflächen. Es ist eine Prüfung, die du allein bearbeitest und einmal abgibst.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du noch bei Fragen zu diesem Thema bleiben oder ein anderes Thema wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e6120e08-b704-553c-a038-b4e7a82828d1",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e6120e08-b704-553c-a038-b4e7a82828d1",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f22d35e5-423f-5814-87bd-253bf8504857"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wenn der Fluss Kies anschüttet\n\nDas ist eine Prüfung. Du arbeitest alleine daran und gibst einmal alles zusammen ab. Vorher kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Die Höchstpunktzahl beträgt **20 Punkte**. Wenn du nur einen Teil schickst, bestätige ich lediglich den Eingang und frage, ob noch mehr kommt.\n\n---\n\n**Aufgabe**\n\nAuf einer Kiesbank wachsen Kräuter. In diesem erfundenen Fall keimt Art P im Frühjahr und stirbt nach der Samenreife im Herbst. Auf einem festen Stück der Kiesbank zählt ein Team jeden Sommer alle Pflanzen von P. Von außen gelangen keine Samen hinein.\n\n**A · Die Kiesbank**\n\nIn aufeinanderfolgenden Sommern zählt das Team 180, 234, 283 und 319 Pflanzen. Rechne mit r = 0,6 pro Jahr und im logistischen Modell mit K = 360.\n\n1. Welches der beiden Wachstumsmodelle beschreibt die Entwicklung bei steigender Dichte besser? Nutze für jeden Zeitabschnitt den Zählwert am Anfang, um mit beiden Modellen den Bestand im nächsten Sommer zu berechnen. Runde auf ganze Pflanzen. Erkläre, wie Konkurrenz um Licht den beobachteten Verlauf beeinflusst haben könnte.\n2. Auf einem gleich großen Stück wachsen im ersten Sommer ebenfalls 180 Pflanzen, im zweiten aber 261. Welches K setzt das logistische Modell bei gleichem r dort voraus? Zeige deinen Rechenweg und prüfe das Ergebnis durch Einsetzen.\n3. Auf der gesamten Kiesbank nimmt ein hoher Rücken ein Viertel der Fläche ein, eine Mulde den Rest. Das Team lost in jedem Bereich gleich viele gleich große Quadrate aus. Im Mittel stehen auf dem Rücken 27 und in der Mulde 15 Pflanzen je Quadrat. Beurteile, ob der einfache Mittelwert aller Quadrate die ganze Kiesbank angemessen vertritt. Berechne einen Schätzwert, der die Flächenanteile berücksichtigt.\n\n**B · Vor dem Hochwasser**\n\nAuf einer anderen Kiesbank keimen P und Q im Frühjahr gleichzeitig. Bei P reifen spät viele kleine Samen, bei Q schon früh wenige große mit reichlich Reserven. Hochwasser spült alle Pflanzen fort. Nur reife Samen bleiben im Kies geschützt. Die neuen Samen keimen frühestens im nächsten Frühjahr.\n\nMira meint, P liege mit ihren vielen Samen näher am r-Typ. Deshalb würden aus diesem Jahrgang bei P mehr Samen keimen als bei Q, selbst wenn das Hochwasser zwischen die beiden Reifezeiten fällt.\n\nPrüfe ihre Überlegung für beide Arten. Wie weit passen die Merkmale jeweils zu den Idealtypen? Berücksichtige auch den Zeitpunkt der Samenreife.\n\n**C · Deine eigene Zählung**\n\nVergleiche an einem sicheren Ort zwei Abschnitte einer Rasenfläche. Wähle eine sicher erkannte Art, etwa das Gänseblümchen mit gelber Mitte und weißen Randblüten. Zähle in jedem Abschnitt in drei gleich großen, getrennten Quadraten die blühenden Pflanzen dieser Art. Beim Gänseblümchen zählt jeder sternförmige Blattkreis am Boden mit mindestens einem blühenden Stängel einmal. Nichts pflücken. Lege die Lage der Quadrate und die Randregel vor dem Zählen fest. Erfasse auch leere Quadrate. Alternativ kannst du in einem gekauften Schälchen Gartenkresse die Stängel in zwei Hälften nach demselben Plan zählen.\n\nPlane etwa zehn Minuten ein. Gib dein eigenes Rohprotokoll mit Datum, Ortstyp, Art, Zählregel, Seitenlänge, Lage und Einzelwerten ab. Vergleiche die Mittelwerte.\n\nFalls die Zählung ausfällt, kannst du den Vergleich mit Beispieldaten üben. Bei gleicher Quadratgröße wurden links 11, 19, 24 und rechts 7, 14, 21 Stängel gezählt. Die eigene Erhebung bleibt dann offen.\n\n---\n\nGib alles in einer Nachricht ab, sobald du fertig bist. Wenn du feststeckst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es vorliegt. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a3d8f28-b10f-54a8-81ef-b366b91ed025"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Kiesbank**\n\n**A1:** Ich rechne jeweils vom Zählwert am Anfang aus.\n- Exponentiell: N₁ = N + 0,6·N = 1,6·N\n- Logistisch: N₁ = N + 0,6·N·(1 − N/360)\n\n| Anfang | exponentiell | logistisch | beobachtet |\n|---|---|---|---|\n| 180 | 1,6·180 = 288 | 0,6·180·(1 − 0,5) = 54, also 234 | 234 |\n| 234 | 1,6·234 = 374,4, also 374 | 0,6·234·0,35 = 49,14, also 283 | 283 |\n| 283 | 1,6·283 = 452,8, also 453 | 0,6·283·(77/360) ≈ 36,3, also 319 | 319 |\n\nKontrolle: 1 − 234/360 = 0,35 und 1 − 283/360 ≈ 0,214. Das passt zu den Rechnungen oben.\n\nDas logistische Modell trifft alle drei Werte. Das exponentielle Modell liegt immer zu hoch, und die Abweichung wächst: +54, +91, +134. Es ist also deutlich besser geeignet. Die beobachteten Zuwächse sind 54, 49 und 36, sie sinken also trotz wachsender Zahl. Mit steigender Dichte beschatten sich die Pflanzen gegenseitig. Jede Pflanze bekommt weniger Licht und produziert weniger Samen, und mehr Keimlinge kümmern oder sterben. Das senkt den Zuwachs je Pflanze, und der Bestand nähert sich K = 360. Dass die Ursache wirklich das Licht ist, zeigen die Zahlen allein nicht. Wasser und Nährstoffe könnten ebenfalls eine Rolle spielen.\n\n**A2:** Gesucht ist K mit 180 → 261, also ΔN = 81.\n81 = 0,6·180·(1 − 180/K) = 108·(1 − 180/K)\n1 − 180/K = 81/108 = 0,75, also 180/K = 0,25 und K = 720.\nEinsetzen: 1 − 180/720 = 0,75 und 108·0,75 = 81, also 180 + 81 = 261. ✓\nDas Stück setzt also K = 720 voraus, doppelt so viel wie auf der ersten Kiesbank. Dort sind die Bedingungen für P offenbar besser, zum Beispiel mehr Licht oder Feuchte. Das ist nur eine Vermutung.\n\n**A3:** Der einfache Mittelwert ist nicht angemessen. Es wurden gleich viele Quadrate in Rücken und Mulde gelost, aber der Rücken macht nur ein Viertel der Fläche aus. Er ist im Mittelwert also überrepräsentiert, und der Rücken hat mit 27 die höheren Werte. Der einfache Mittelwert ist (27 + 15)/2 = 21 und liegt damit zu hoch.\nGewichtet nach Fläche: 0,25·27 + 0,75·15 = 6,75 + 11,25 = 18 Pflanzen je Quadrat.\nKontrolle: Das liegt zwischen 15 und 27 und näher an 15, weil die Mulde mehr Fläche hat. ✓ Der Wert 18 ist nur eine Schätzung, denn die Mittelwerte der beiden Bereiche beruhen selbst auf Stichproben.\n\n**B · Vor dem Hochwasser**\n\nMiras Überlegung stimmt für diesen Fall nicht. Bei einem Hochwasser zwischen den beiden Reifezeiten gilt:\n- Q hat schon früh reife Samen. Sie liegen geschützt im Kies und keimen im nächsten Frühjahr.\n- P reift spät. Alle Pflanzen werden fortgespült, bevor Samen reif sind, und der Jahrgang hinterlässt 0 Samen.\n\nEs keimen dann bei Q Samen und bei P keine. Die große Samenzahl von P hilft nichts, wenn sie nie reif wird. Der Zeitpunkt der Reife ist hier entscheidender als die Menge.\n\nZu den Idealtypen:\n- **P:** Viele kleine Samen mit wenig Aufwand je Same passen zum r-Typ. Die späte Reife passt dagegen nicht, denn der r-Typ pflanzt sich früh fort. P ist also nur teilweise r-Typ.\n- **Q:** Frühe Fortpflanzung passt zum r-Typ. Wenige große Samen mit viel Reserve passen zum K-Typ. Q ist also ein Mischtyp.\n\nBeide Arten sind keine reinen Idealtypen. Fällt das Hochwasser dagegen nach beiden Reifezeiten, könnte P mit der größeren Samenzahl mehr Keimlinge haben. Sicher ist das nicht, weil kleine Samen mit wenig Reserve schlechter keimen und anwachsen können.\n\n**C · Meine eigene Zählung**\n\nIch habe die Zählung mit Gartenkresse gemacht, weil Rasen im Winter nicht geht.\n\n**Rohprotokoll**\n- Datum: 25.12.2026, etwa 10 Minuten\n- Ortstyp: Fensterbank in der Küche, Schälchen mit Gartenkresse, gekauft, etwa 7 Tage alt\n- Art: Gartenkresse\n- Zählregel: Jeder Stängel mit Keimblättern zählt einmal. Stängel auf der oberen und linken Kante zählen mit, Stängel auf der unteren und rechten Kante nicht.\n- Quadrate: 3 cm × 3 cm, aus Papier ausgeschnitten und vor dem Zählen aufgelegt\n- Lage, vorher festgelegt: Das Schälchen (etwa 12 cm × 8 cm) teilte ich in eine linke und eine rechte Hälfte, die Mitte blieb frei. Je Hälfte gab es drei Quadrate, oben, Mitte und unten, mit 1 cm Randabstand.\n\n| Hälfte | Quadrat 1 | Quadrat 2 | Quadrat 3 | Summe | Mittelwert |\n|---|---|---|---|---|---|\n| links (zum Fenster) | 34 | 41 | 38 | 113 | 37,7 |\n| rechts | 27 | 31 | 0 | 58 | 19,3 |\n\nDas rechte Quadrat 3 war leer. Dort ist die Erde kahl, weil beim Aussäen wohl zu wenige Samen hinkamen. Ich habe es mitgezählt, als 0.\n\n**Auswertung und Probleme**\n- Beim ersten Auflegen verrutschte das Papierquadrat rechts unten. Ich habe es neu aufgelegt und von vorn gezählt, die Zahlen oben sind die vom zweiten Versuch. Bei dicht stehenden Stängeln war ich unsicher und habe jedes Quadrat zur Kontrolle ein zweites Mal gezählt. Die Werte unterschieden sich um höchstens 1, ich habe den zweiten Wert genommen.\n- Links stehen im Mittel fast doppelt so viele Stängel wie rechts (37,7 gegenüber 19,3). Ohne das leere Quadrat wäre der rechte Mittelwert 29, der Unterschied wäre dann kleiner. Das zeigt, wie stark 3 Quadrate von einem einzelnen Wert abhängen.\n- Die Zählung zeigt nur, dass links mehr Kresse steht. Die Ursache kenne ich nicht. Möglich sind mehr Licht am Fenster, ungleiche Aussaat oder ungleiche Feuchte. Dafür müsste ich Licht oder Wasser gezielt verändern und mit mehr Quadraten wiederholen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten.** Die Bestehensgrenze lag bei 17. Nach meiner Einschätzung ist das Lernziel „Wenn der Fluss Kies anschüttet“ bestanden und gespeichert.\n\n**Bewertung pro Teil**\n- **A1 (4/4):** Deine Tabelle stimmt in allen Zeilen mit der Musterlösung überein (288/234, 374/283, 453/319). Du hast erkannt, dass das exponentielle Modell zunehmend zu hoch liegt, und die Abweichungen beziffert. Die Erklärung über Lichtkonkurrenz hast du sauber eingegrenzt, denn Wasser und Nährstoffe kommen als Ursachen ebenfalls infrage.\n- **A2 (4/4):** Aus 81/108 = 0,75 hast du K = 720 erschlossen und durch Einsetzen geprüft.\n- **A3 (4/4):** Du hast begründet, dass der einfache Mittelwert von 21 den Rücken überbewertet. Der flächengewichtete Schätzwert von 18 ist richtig, und du hast ihn mit einer Plausibilitätskontrolle abgesichert.\n- **B (4/4):** Du hast Miras Überlegung widerlegt, weil bei einem Hochwasser vor der Reife von P nur Q keimfähige Samen hinterlässt. Die gegenläufigen Merkmale hast du den Idealtypen zugeordnet. P ist nur teilweise r-Typ, und Q ist ein Mischtyp.\n- **C (4/4):** Dein eigenes Rohprotokoll war vollständig, mit Datum, Ortstyp, Art, Zählregel, Seitenlänge, vorab festgelegter Lage und Einzelwerten. Auch das leere Quadrat hast du mitgezählt. Beim Mittelwertvergleich hast du richtig gesehen, wie stark drei Quadrate von einem Ausreißer abhängen.\n\nDie Musterlösung geht nur beim Detail in Teil B etwas anders vor. Sie nennt als Kernpunkt, dass bis zum Hochwasser nur Q reife Samen hat. Das hast du genauso gesagt.\n\nAls Nächstes schlägt das System **„Stickstoff im Ökosystem verfolgen“** vor. Dort verknüpfst du Stickstofffixierung, Assimilation, Ammonifikation, Nitrifikation und Denitrifikation in einem Kreislaufschema. Daraus leitest du ab, wie sich eine veränderte Sauerstoffversorgung auf die Nitratverfügbarkeit auswirkt.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du zuerst noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+      "expectedStateVersion": 40,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f22d35e5-423f-5814-87bd-253bf8504857",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a3d8f28-b10f-54a8-81ef-b366b91ed025"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 30.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stickstoff im Ökosystem verfolgen\n\nAuf einem Weizenacker steht nach starkem Regen tagelang Wasser. Der Boden enthält viel Stickstoff. Trotzdem kann jetzt Nitrat knapp werden, also die Stickstoffform, die der Weizen aufnehmen kann. Warum?\n\n**Der Weg eines Stickstoffatoms**\n- **Fixierung:** Bestimmte Bakterien wandeln Stickstoffgas (N₂) aus der Luft in Ammoniak um. Im feuchten Boden entsteht daraus meist Ammonium.\n- **Nitrifikation:** Bei guter Belüftung gewinnen Mikroorganismen Energie, indem sie Ammonium über Nitrit zu Nitrat umsetzen: Ammonium → Nitrit → Nitrat. Beide Schritte liefern Elektronen, und Sauerstoff nimmt sie am Ende auf. Fehlt Sauerstoff, stockt der Schritt vom Nitrit zum Nitrat.\n- **Assimilation:** Der Weizen nimmt Nitrat auf, wandelt es in Ammonium um und baut den Stickstoff zum Beispiel über Aminosäuren in Proteine ein. Wurzeln können auch direkt Ammonium aufnehmen.\n- **Ammonifikation:** Bakterien und Pilze bauen abgestorbene Pflanzenreste ab und setzen wieder Ammonium frei.\n- **Denitrifikation:** Bei Sauerstoffmangel übertragen manche Mikroorganismen beim Abbau von Pflanzenresten Elektronen auf Nitrat. Dabei entstehen Gase, bei vollständiger Umsetzung Stickstoffgas.\n\nBeim Nitrat verzweigt sich also der Weg. Er führt entweder zur Pflanze oder, bei Sauerstoffmangel, zurück in die Luft.\n\n**Beispielrechnung für eine Bodenprobe:** Anfangs stecken 24 mg Stickstoff im Nitrat. Durch Nitrifikation kommen 6 mg hinzu, durch Pflanzenaufnahme und Denitrifikation gehen zusammen 9 mg ab. Im Nitrat bleiben 24 + 6 − 9 = 21 mg.\n\n„Viel Stickstoff heißt viel Nitrat“ stimmt also nicht. Im nassen Acker kann noch reichlich Stickstoff in Pflanzenresten und Ammonium stecken, obwohl der Nitratvorrat sinkt.\n\n**Aufgabe: Zwei Wege im See**\n\nIn einem See binden manche Bakterien gelöstes Stickstoffgas. Beim Abbau ihrer Reste wird Ammonium frei. Nahe der Oberfläche ist das Wasser sauerstoffreich. Dort nehmen Grünalgen Nitrat auf. Abgestorbene Algen sinken zum Grund. Im Schlamm ist Sauerstoff knapp.\n\n1. Stelle den Kreislauf mit Pfeilen oder in Worten dar. Verbinde die fünf Fachbegriffe mit den passenden Stoffen. Zeige, wo sich der Weg zum Algenprotein und der Weg zurück zum Gas trennen.\n2. Ein Sturm mischt sauerstoffreiches Wasser bis an den Grund. Wie ändern sich dort bei reichlich Ammonium und Nitrat zunächst die beiden mikrobiellen Umsetzungen, die Nitrat bilden und verbrauchen?\n3. Nach dem Sturm enthält das Wasser am Grund trotzdem weniger Nitrat pro Liter als vorher. Erkläre das mit der Durchmischung, wenn das Wasser von oben besonders nitratarm war.\n\nFang gern mit deiner ersten Idee an. Wenn dir etwas unklar ist, erkläre ich es dir auch noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71b21aef-796b-5506-a593-8d96b3d4b636"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,1139 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "5f07892b-6ca6-5c1e-9f17-4c4262e956f0",
+ "label": "costs-and-benefits-of-behaviour",
+ "title": "Kosten und Nutzen von Verhalten",
+ "taskId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+ "contentSha256": "sha256:a5289a24673bc1d92a50988d094909a45125bb8e0df9f6e7afbaf463670756be",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 86: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 90: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 86: working note in English before render_skillpilot_goal_visualization: \"I mistyped the tool name; retrying with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 86,
+   "firstGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 85
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+     "completed": true,
+     "turn": 87,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+     "completed": true,
+     "turn": 91,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "94c7ebf6-db01-567e-9cba-802759a6e026",
+     "completed": true,
+     "turn": 93,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 89,
+   "conversation": 17,
+   "stoppedAtGoalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 90,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:185c15fdf30d26bf04b8e47bd4149fbf23ad7d9b2a666c7f3d3728c456738237",
+    "rubricRevision": "sha256:69ca31fe11ce149e2e471af4e3ec248a2a5c12c1a478516d13389c900b8942cc",
+    "fingerprint": "sha256:65368ab558b6b1227e93935355427e1891f21c117b1c9c3a2bead2ffb9d9808d",
+    "passedAt": "2026-12-25T08:50:32.288373Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 94,
+   "taskCoverage": 0.99,
+   "handedInTurn": 95,
+   "evaluatedInTurn": 95,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 95,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 95,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:185c15fdf30d26bf04b8e47bd4149fbf23ad7d9b2a666c7f3d3728c456738237",
+    "rubricRevision": "sha256:69ca31fe11ce149e2e471af4e3ec248a2a5c12c1a478516d13389c900b8942cc",
+    "fingerprint": "sha256:65368ab558b6b1227e93935355427e1891f21c117b1c9c3a2bead2ffb9d9808d",
+    "passedAt": "2026-12-25T08:50:32.288373Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+   "toTitle": "Verhaltensanpassungen",
+   "to": {
+    "block": "what-pays-off-in-courtship",
+    "unitId": "745c3a3c-a755-5a51-9007-2617d4ecac1d"
+   },
+   "turn": 96,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 85,
+   "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 88,
+   "goalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 92,
+   "goalId": "94c7ebf6-db01-567e-9cba-802759a6e026",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 94,
+   "goalId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 96,
+   "goalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 86,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I mistyped the tool name; retrying with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:47:44.837Z",
+   "endedAt": "2026-12-25T08:48:31.505Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:48:32.187Z",
+   "endedAt": "2026-12-25T08:50:56.820Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a0166445-9d3a-5ea3-a681-44f350501834": "Verhaltensweisen über Gesamtfitness erklären",
+  "0c1d9e4d-25be-539b-a68f-f6f948550d6d": "Verhaltensökologische Methoden auf Überleben und Fortpflanzung anwenden",
+  "94c7ebf6-db01-567e-9cba-802759a6e026": "Verhaltensökologische Methoden auf Kooperation, Kommunikation und Fortpflanzung anwenden",
+  "12cafe8d-4641-5124-81be-712249c8e1bf": "Klopfen am Höhleneingang",
+  "258218b2-8b29-559b-b48f-9525b7cdefbc": "Verhaltensanpassungen",
+  "34b06272-e997-59af-b12b-0a5e05d7d45f": "Sexuelle Selektion"
+ },
+ "cost": {
+  "coachUsd": 1.0128,
+  "learnerUsd": 0.272,
+  "totalUsd": 1.2848
+ },
+ "startedAt": "2026-12-25T08:47:44.837Z",
+ "finishedAt": "2026-12-25T08:50:56.820Z",
+ "transcript": [
+  {
+   "index": 85,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhaltensweisen über Gesamtfitness erklären\n\nHier geht es um die Frage, warum Verhalten entsteht, das dem Einzeltier etwas kostet. Ein Beispiel: Ein Erdmännchen warnt mit einem Ruf vor einem Greifvogel und riskiert dabei selbst etwas. Fitness bedeutet hier nicht Muskelkraft. Gemeint ist, wie viele Erbanlagen ein Tier weitergibt.\n\n- **Direkte Fitness:** Das sind die eigenen Jungen, die das Fortpflanzungsalter erreichen.\n- **Indirekte Fitness:** Das ist der Zuwachs bei Verwandten, gewichtet mit dem Verwandtschaftsgrad *r*. Bei Geschwistern mit denselben Eltern ist *r* im einfachen Modell 0,5.\n- **Gesamtfitness:** Sie ist die Summe aus beiden. Dabei geht nur der *Unterschied* zwischen Handeln und Nicht-Handeln in die Rechnung ein.\n\nRechenbeispiel zum Warnruf: Der Ruf kostet 0,2 eigene Junge. Die Schwester hat mit Warnung 1,6 Junge, ohne 0,8. Der indirekte Gewinn ist 0,5 · (1,6 − 0,8) = 0,4. Die Gesamtfitness steigt damit um 0,4 − 0,2 = 0,2. Das Tier muss diese Rechnung nicht kennen. Selektion kann trotzdem eine erbliche Neigung zum Warnen begünstigen.\n\nHier ist deine Aufgabe.\n\n**Ein Vorrat für den Winter**\n\nBei einer erfundenen Mäuseart kann ein Weibchen einen Teil seines Vorrats einem anderen Weibchen überlassen. Im Modell hat die Geberin dann im Mittel 2,1 statt 2,4 eigene Junge. Das andere Weibchen hat 2,8 statt 1,8. Gezählt werden alle Jungen, die das Fortpflanzungsalter erreichen. Sonst ändert sich nichts.\n\n1. Vergleiche Teilen und Behalten für die Gesamtfitness der Geberin. Rechne einmal für eine Schwester mit *r* = 0,5 und einmal für eine Halbschwester mit *r* = 0,25.\n2. Erkläre, wann Teilen die Gesamtfitness erhöht und wann es sie senkt.\n3. In milden Wintern hat die Schwester schon ohne Hilfe 2,6 Junge. Alle übrigen Werte bleiben gleich. Wie verändert sich dann der Selektionsvorteil einer erblichen Neigung zum Teilen mit Schwestern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+      "expectedStateVersion": 65
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34b06272-e997-59af-b12b-0a5e05d7d45f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+      "expectedStateVersion": 66
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I mistyped the tool name; retrying with the correct one.",
+    "Dein aktives Lernziel: Verhaltensweisen über Gesamtfitness erklären\n\nWir machen an der Stelle weiter, an der du aufgehört hast. Dein Lernstand liegt bei 46 von 75 Zielen.\n\n**Worum es geht:** Ein Erdmännchen warnt die Gruppe vor einem Greifvogel. Dabei riskiert es, selbst entdeckt zu werden. Warum kann sich so ein Verhalten trotzdem durchsetzen? Die Erklärung liegt in der **Gesamtfitness**. Sie setzt sich aus der direkten und der indirekten Fitness zusammen:\n\n- **Direkte Fitness:** die eigenen Jungen, die das Fortpflanzungsalter erreichen.\n- **Indirekte Fitness:** der Zuwachs an Jungen bei Verwandten, gewichtet mit dem Verwandtschaftsgrad *r*. Geschwister haben im einfachen Modell r = 0,5.\n\nEin Beispiel: Das Rufen kostet das Tier 0,2 eigene Junge. Die Schwester hat mit Warnung 1,6 Junge statt 0,8. Der indirekte Gewinn ist 0,5 · (1,6 − 0,8) = 0,4. Die Gesamtfitness steigt also um 0,4 − 0,2 = 0,2. Deshalb kann Warnen sich lohnen, auch wenn das Tier die Folgen nicht bedenkt.\n\n**Deine Aufgabe: „Ein Vorrat für den Winter\"**\nBei einer erfundenen Mäuseart kann ein Weibchen einen Teil seines Vorrats an ein anderes Weibchen abgeben. Die Geberin hat dann im Mittel 2,1 statt 2,4 eigene Junge. Das andere Weibchen hat 2,8 statt 1,8. Gezählt werden alle Jungen, die das Fortpflanzungsalter erreichen. Sonst ändert sich nichts.\n\n1. Vergleiche Teilen und Behalten für die Gesamtfitness der Geberin. Rechne einmal für eine Schwester mit r = 0,5 und einmal für eine Halbschwester mit r = 0,25.\n2. In milden Wintern hat die Schwester schon ohne Hilfe 2,6 Junge. Alle übrigen Werte bleiben gleich. Wie verändert sich dann der Selektionsvorteil einer erblichen Neigung zum Teilen mit Schwestern?\n\nVersuch es gern zuerst selbst. Wenn du bei einem Schritt unsicher bist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34b06272-e997-59af-b12b-0a5e05d7d45f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+      "expectedStateVersion": "66"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+      "expectedStateVersion": 66
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gesamtfitness der Geberin**\n\nBehalten: direkte Fitness 2,4, indirekter Gewinn 0. Gesamt = 2,4.\n\nTeilen: direkte Fitness 2,1. Die Empfängerin gewinnt 2,8 − 1,8 = 1,0 Junge.\n\n- Schwester (r = 0,5): indirekt 0,5 · 1,0 = 0,5. Gesamt = 2,1 + 0,5 = 2,6. Vergleich: 2,6 − 2,4 = +0,2. Teilen lohnt sich.\n- Halbschwester (r = 0,25): indirekt 0,25 · 1,0 = 0,25. Gesamt = 2,1 + 0,25 = 2,35. Vergleich: 2,35 − 2,4 = −0,05. Teilen lohnt sich nicht.\n\nProbe: Kosten sind 2,4 − 2,1 = 0,3. Bei r = 0,5 ist der Gewinn 0,5 > 0,3, bei r = 0,25 nur 0,25 < 0,3. Das passt.\n\n**2. Milder Winter**\n\nDie Schwester hat ohne Hilfe 2,6 und mit Hilfe weiter 2,8. Der Zuwachs ist also nur 2,8 − 2,6 = 0,2.\n\nIndirekter Gewinn: 0,5 · 0,2 = 0,1. Die Kosten bleiben 0,3. Gesamtfitness beim Teilen: 2,1 + 0,1 = 2,2, beim Behalten 2,4. Der Unterschied ist 2,2 − 2,4 = −0,2.\n\nDer Selektionsvorteil war vorher +0,2 und ist jetzt −0,2. Die erbliche Neigung zum Teilen mit Schwestern wird also benachteiligt und würde sich nicht durchsetzen, sondern eher verschwinden. Grund: Die Hilfe bringt der Schwester kaum noch etwas, die Kosten für die Geberin bleiben aber gleich.\n\nHabe ich das so richtig verstanden?",
+   "coach": [
+    "Ja, das ist richtig, und zwar in allen Teilen.\n\n- **Teil 1:** Du hast Verlust und Zuwachs aus den Mittelwerten berechnet. Mit r = 0,5 kommt das Teilen auf 2,6 gegenüber 2,4 beim Behalten, es lohnt sich also. Mit r = 0,25 sind es 2,35 gegenüber 2,4, es lohnt sich nicht. Die Probe über die Kosten von 0,3 gegen die Gewinne von 0,5 und 0,25 zeigt klar, dass der Verwandtschaftsgrad die Entscheidung trägt.\n- **Teil 2:** Du hast erkannt, dass nur der Unterschied zählt. Im milden Winter ist der Zuwachs der Schwester nur noch 0,2, der indirekte Gewinn also 0,1. Das liegt unter den Kosten von 0,3. Der Selektionsvorteil kippt von +0,2 auf −0,2, und Behalten ist im Vorteil.\n\nNach meiner Einschätzung hast du dieses Lernziel damit gemeistert, und es ist gespeichert.\n\nAls Nächstes schlage ich „Verhaltensökologische Methoden auf Überleben und Fortpflanzung anwenden\" vor. Dort geht es darum, Verhalten wie Kooperation und Aggression mit Methoden der Verhaltensökologie zu analysieren. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+      "expectedStateVersion": 66
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0c1d9e4d-25be-539b-a68f-f6f948550d6d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhaltensökologische Methoden auf Überleben und Fortpflanzung anwenden\n\n**Worum es geht:** Zwei Blaumeisen picken an derselben Nuss. Helfen sie einander, oder nimmt jede der anderen die besten Stücke weg? Das findest du nur mit sauberer Methodik heraus:\n\n- **Erst beobachten, dann deuten.** „Beide picken\" steht im Protokoll. „Beide helfen einander\" ist schon eine Deutung.\n- **Vergleichbar beobachten.** Nimm gleich lange Beobachtungen an Nestern mit gleich vielen und gleich alten Jungen. Prüfe außerdem, ob das Futterangebot und die Zahl der Eindringlinge ähnlich waren.\n- **Das richtige Maß wählen.** Fütterungen zeigen nur den Einsatz der Eltern. Für die Weitergabe der Erbinformation zählt, wie viele eigene Junge im Lauf aller Bruten das Fortpflanzungsalter erreichen. Dazu gehören auch Überleben und mögliche weitere Bruten.\n\nEin Beispiel: Am Nest A vertreibt ein Elternvogel in 30 min viermal einen Eindringling, und die Eltern füttern 2 + 6 = 8 Mal. Am Nest B gibt es keine Abwehr, und die Eltern füttern 5 + 5 = 10 Mal. Weniger Fütterungen an A heißen aber nicht automatisch, dass die Abwehr sich nicht lohnt. Das müsstest du über Überleben und Nachkommenzahl prüfen.\n\n**Deine Aufgabe: „Schichtwechsel am Laichplatz\"**\nBei einer erfundenen Fischart bewachen beide Eltern ihre Eier. Im Protokoll steht: „Das Männchen jagt einen Eindringling fort. Das Weibchen bleibt über den Eiern. Dann kehrt das Männchen zurück und das Weibchen schwimmt weg.\"\n\nDie Daten stammen von zwei Gruppen mit je 20 Männchen. In der ersten verjagen fast immer die Männchen die Eindringlinge. In der anderen wechseln sich die Partner dabei ab. Die Tiere können höchstens zweimal brüten. Gezählt werden die eigenen Jungen aller Männchen der Gruppe, die selbst das Fortpflanzungsalter erreichen.\n\n| Abwehr | Junge aus der ersten Brut | Männchen, die bis zur zweiten Brut überleben | Junge aus der zweiten Brut |\n| --- | --- | --- | --- |\n| fast immer das Männchen | 84 | 8 | 32 |\n| abwechselnd | 70 | 14 | 56 |\n\n1. Lege für das Protokoll je eine beobachtbare Regel für **Angriff** und für **Ablösung** bei der Brutpflege fest.\n2. Wie ändert sich das Urteil über den direkten Fortpflanzungserfolg der Männchen, wenn du Überleben und zweite Brut einbeziehst? Belege es mit Zahlen.\n3. In der ersten Gruppe tauchten während der ersten Brut häufiger Eindringlinge auf. Wie kannst du bei einem neuen Vergleich prüfen, ob der Unterschied im Überleben auch bei gleicher Belastung auftritt?\n\nLeg einfach los. Wenn du bei einem Schritt Hilfe möchtest, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+      "expectedStateVersion": 67
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94c7ebf6-db01-567e-9cba-802759a6e026"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+      "expectedStateVersion": 68
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Die Aufgabe „Schichtwechsel am Laichplatz\" wartet dann auf dich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verhaltensökologische Methoden auf Überleben und Fortpflanzung anwenden\n\nDu bringst die Voraussetzungen schon mit: Gesamtfitness und Ethogramm. Heute geht es darum, wie du Verhalten sauber beobachtest und beurteilst, ob sich Kooperation oder Aggression für ein Tier lohnt.\n\n**Die Grundidee:** Notiere zuerst, was du siehst, zum Beispiel „Vogel A fliegt auf Vogel B zu, B weicht aus“. „Die helfen sich“ ist dagegen schon eine Deutung. Ob sich Abwehr oder gemeinsame Brutpflege lohnt, zeigt sich nicht an den Fütterungen allein. Entscheidend ist, wie viele eigene Junge im Lauf aller Bruten das Fortpflanzungsalter erreichen. Dazu zählt auch, ob die Eltern überleben und noch einmal brüten.\n\n**Aufgabe: Schichtwechsel am Laichplatz**\n\nBei einer erfundenen Fischart bewachen beide Eltern ihre Eier. Im Protokoll steht: „Das Männchen jagt einen Eindringling fort. Das Weibchen bleibt über den Eiern. Dann kehrt das Männchen zurück und das Weibchen schwimmt weg.“\n\nDie Beispieldaten stammen von zwei Gruppen mit je 20 Männchen. In der ersten Gruppe verjagen fast immer die Männchen die Eindringlinge. In der anderen Gruppe wechseln sich die Partner dabei ab. Die Tiere können höchstens zweimal brüten. Gezählt sind die eigenen Jungen aller Männchen der jeweiligen Gruppe, die selbst das Fortpflanzungsalter erreichen.\n\n| Abwehr | Junge aus der ersten Brut | Männchen, die bis zur zweiten Brut überleben | Junge aus der zweiten Brut |\n| --- | --- | --- | --- |\n| fast immer das Männchen | 84 | 8 | 32 |\n| abwechselnd | 70 | 14 | 56 |\n\n1. Lege für das Protokoll je eine beobachtbare Regel für **Angriff** und für **Ablösung** bei der Brutpflege fest.\n2. Wie ändert sich das Urteil über den direkten Fortpflanzungserfolg der Männchen, wenn du Überleben und zweite Brut einbeziehst? Belege es mit Zahlen.\n3. In der ersten Gruppe tauchten während der ersten Brut häufiger Eindringlinge auf. Wie kannst du bei einem neuen Vergleich prüfen, ob der Unterschied im Überleben auch bei gleicher Belastung auftritt?\n\nSchreib mir einfach deine Ideen dazu. Wenn du bei einem Teil nicht weiterkommst oder erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94c7ebf6-db01-567e-9cba-802759a6e026"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+      "expectedStateVersion": "68"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+      "expectedStateVersion": 68
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Regeln für das Protokoll**\n- **Angriff:** Das Männchen schwimmt gezielt auf den Eindringling zu und rammt oder beißt ihn, oder es verfolgt ihn mindestens 2 Sekunden lang. Wenn der Eindringling dann wegschwimmt, notiere ich das extra.\n- **Ablösung:** Ein Elternteil entfernt sich weiter als eine Körperlänge von den Eiern, und der Partner ist innerhalb von 10 Sekunden über den Eiern. Ich notiere die Uhrzeit und wer wen ablöst.\n\n**Zu 2: Urteil mit Überleben und zweiter Brut**\nRechnung pro Gruppe mit je 20 Männchen:\n- Nur erste Brut: Gruppe „fast immer Männchen\" 84 : 20 = 4,2 Junge pro Männchen. Gruppe „abwechselnd\" 70 : 20 = 3,5 Junge pro Männchen. Danach sieht die erste Gruppe besser aus.\n- Überleben bis zur zweiten Brut: 8 : 20 = 40 % gegenüber 14 : 20 = 70 %.\n- Zweite Brut pro überlebendem Männchen: 32 : 8 = 4,0 und 56 : 14 = 4,0. Jedes überlebende Männchen bringt also gleich viele Junge durch, der Unterschied liegt nur im Überleben.\n- Gesamt: 84 + 32 = 116, das sind 5,8 Junge pro Männchen. Bei der anderen Gruppe sind es 70 + 56 = 126, also 6,3 Junge pro Männchen.\n\nDas Urteil dreht sich also. Die Männchen, die sich abwechseln, haben insgesamt den höheren Fortpflanzungserfolg, obwohl sie in der ersten Brut weniger Junge haben. Verlässlich ist das aber noch nicht, denn 126 gegenüber 116 ist ein kleiner Unterschied bei nur 20 Tieren.\n\n**Zu 3: Gleiche Belastung prüfen**\n- Ich zähle bei jeder Brut die Eindringlinge pro Tag und vergleiche nur Bruten mit ähnlicher Zahl, zum Beispiel 0 bis 2 pro Tag und 3 bis 5 pro Tag. Dann sehe ich, ob das Überleben in jeder Belastungsstufe bei den Abwechsel-Männchen höher ist.\n- Noch besser wäre ein Vergleich mit gleich vielen Eindringlingen, zum Beispiel mit einer gleichen Attrappe, die ich gleich oft ins Becken setze.\n- Außerdem brauche ich mehr als 20 Männchen pro Gruppe und sollte den Versuch wiederholen, damit der Unterschied nicht Zufall ist.\n\nHabe ich damit den Kern getroffen, oder fehlt bei Teil 3 noch etwas?",
+   "coach": [
+    "Das war eine starke Bearbeitung. In meiner Einschätzung hast du das Lernziel „Verhaltensökologische Methoden auf Überleben und Fortpflanzung anwenden“ gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Protokollregeln:** Deine Regeln für Angriff und Ablösung beruhen auf sichtbaren Bewegungen, Zeiten und Abständen. Eine Deutung wie „hilft“ kommt darin nicht vor.\n- **Zahlen:** Du hast 4,2 gegen 3,5 Junge in der ersten Brut verglichen. Dann hast du 40 % gegen 70 % Überleben berechnet und gezeigt, dass jedes überlebende Männchen in der zweiten Brut gleich viele Junge hat (4,0). Mit 116 gegenüber 126 Jungen, also 5,8 gegenüber 6,3 pro Männchen, hast du die Umkehr des Urteils sauber begründet.\n- **Vorsicht beim Schluss:** Dass der Unterschied bei 20 Tieren klein ist, war ein guter kritischer Blick.\n- **Vergleich bei gleicher Belastung:** Du hast Belastungsstufen gebildet, eine Attrappe vorgeschlagen und mehr Tiere samt Wiederholung gefordert.\n\nAls Nächstes schlägt das System „Verhaltensökologische Methoden auf Kooperation, Kommunikation und Fortpflanzung anwenden“ vor. Dort kommt Kommunikation als weiterer Verhaltensbereich dazu.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du noch beim jetzigen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+      "expectedStateVersion": 68
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0c1d9e4d-25be-539b-a68f-f6f948550d6d",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "94c7ebf6-db01-567e-9cba-802759a6e026"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhaltensökologische Methoden auf Kooperation, Kommunikation und Fortpflanzung anwenden\n\nNeu ist hier die **Kommunikation**. Du unterscheidest dabei drei Dinge: den Sender, sein Signal und die Reaktion des Empfängers.\n\nEin Beispiel: Eine Blaumeise ruft, eine zweite fliegt ins Gebüsch. Ob sie wegen des Rufs geflohen ist, ist damit noch nicht klar. Sie könnte den Greifvogel auch selbst gesehen haben. Um die Wirkung des Signals zu trennen, braucht man einen Versuch mit Kontrolle: Zufällige Zuteilung, ein gleich lauter Kontaktruf und Aufnahmen von mehreren Sendern sorgen dafür, dass wirklich nur die Art des Rufs den Unterschied macht. Auch dann zeigt ein solcher Versuch noch nicht, ob die fliehenden Tiere länger leben.\n\n**Aufgabe: Ein heller Fleck am Schwanz**\n\nBei einer erfundenen Echsenart bewachen beide Eltern die frisch geschlüpften Jungen. Nähert sich ein Räuber, hebt ein Elternteil den Schwanz. Ein heller Fleck wird sichtbar. Manchmal stürmen dann beide auf den Räuber zu.\n\nIn einem Versuch sieht jeweils ein Elternteil ein Modell seines Partners mit gehobenem Schwanz. Das Los bestimmt, ob der Fleck hell ist oder die Farbe des Rückens hat. Ein Modell des Räubers nähert sich stets gleich. Jedes Tier wird einmal getestet. Die Beispieldaten zeigen, wie viele Tiere innerhalb von 3 s auf das Räubermodell zustürmen.\n\n| Fleck | stürmt vor | bleibt zurück |\n| --- | --- | --- |\n| hell | 18 | 12 |\n| wie der Rücken | 10 | 40 |\n\n1. Werte den Versuch mit Anteilen aus. Was spricht für eine Wirkung des Flecks, und was erfährst du über das Heben des Schwanzes allein?\n2. Wie würdest du durch Beobachtungen im Freiland prüfen, ob es den Jungen nützt, wenn der Partner des zuerst angreifenden Elternteils mit angreift, und welches Risiko geht der Partner dabei ein?\n3. Erkläre, was die Ergebnisse für die Weitergabe der Erbinformation des Partners bedeuten könnten.\n\nSchreib mir deine Ideen. Wenn du erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94c7ebf6-db01-567e-9cba-802759a6e026",
+      "expectedStateVersion": 69
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94c7ebf6-db01-567e-9cba-802759a6e026",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "258218b2-8b29-559b-b48f-9525b7cdefbc"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "94c7ebf6-db01-567e-9cba-802759a6e026",
+      "expectedStateVersion": 70
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94c7ebf6-db01-567e-9cba-802759a6e026",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Auswertung mit Anteilen**\n- Heller Fleck: 18 von 30 stürmen vor, also 18 : 30 = 0,60 = 60 %.\n- Fleck wie der Rücken: 10 von 50, also 10 : 50 = 0,20 = 20 %.\n- Unterschied: 60 % − 20 % = 40 Prozentpunkte. Der helle Fleck hat also dreimal so oft eine Reaktion ausgelöst (60 : 20 = 3).\n- Kontrolle: 18 + 12 = 30 und 10 + 40 = 50. Passt.\n\nFür eine Wirkung des Flecks spricht, dass das Los den Fleck zugeteilt hat und alles andere gleich blieb (gleiches Räubermodell, gleiche Zeit von 3 s). Dann kann der Unterschied eigentlich nur am Fleck liegen.\n\nÜber das Heben des Schwanzes allein erfahre ich wenig. Bei beiden Gruppen wurde der Schwanz gehoben. Bei 20 % stürmen die Tiere auch ohne hellen Fleck vor. Das Heben könnte also schon etwas bewirken, oder die Tiere hätten auch so reagiert. Dafür fehlt eine Kontrolle mit einem Modell, das den Schwanz gar nicht hebt.\n\n**Zu 2: Freiland**\n- Ich beobachte Familien und notiere für jeden Angriff: Greift nur ein Elternteil an oder greift der Partner innerhalb von 3 s mit an? Danach zähle ich, wie viele Junge nach dem Räuberbesuch noch da sind und wie viele später das Fortpflanzungsalter erreichen. Dann vergleiche ich Familien mit Mitangriff und ohne Mitangriff.\n- Ich muss auf gleiche Bedingungen achten, zum Beispiel ähnliche Räuberzahl, gleiche Jahreszeit und ähnlich große Gelege. Sonst liegt der Unterschied vielleicht gar nicht am Mitangriff.\n- Ich notiere nur, was ich sehe, und störe die Tiere nicht.\n- Risiko für den Partner: Er kann vom Räuber verletzt oder gefressen werden. Dann fällt er für spätere Bruten aus. Dazu kommt, dass er Energie verbraucht und die Jungen kurz allein bleiben.\n\n**Zu 3: Weitergabe der Erbinformation**\n- Wenn der Mitangriff die Jungen schützt, überleben mehr eigene Junge. Der Partner gibt dann über sie mehr von seiner Erbinformation weiter. Das erhöht seine Gesamtfitness.\n- Das Risiko muss man dagegenrechnen. Stirbt der Partner beim Angriff, verliert er spätere Bruten. Es lohnt sich nur, wenn die zusätzlichen überlebenden Jungen mehr ausmachen als die verlorenen späteren Jungen.\n- Der Versuch zeigt aber nur, dass der Fleck das Vorstürmen auslöst. Dass dadurch mehr Junge überleben, zeigt er noch nicht. Das müsste man im Freiland messen.\n\nHabe ich damit den Kern getroffen, oder fehlt noch etwas?",
+   "coach": [
+    "Du hast den Kern getroffen. In meiner Einschätzung hast du das Lernziel „Verhaltensökologische Methoden auf Kooperation, Kommunikation und Fortpflanzung anwenden“ gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Anteile aus den Zeilensummen:** Du hast 18 von 30 (60 %) und 10 von 50 (20 %) berechnet, die Summen kontrolliert und den Unterschied als Reaktion auf die Farbe des Signals gedeutet. Du hast dabei erkannt, dass die zufällige Zuteilung des Flecks die Deutung stützt.\n- **Fehlende Kontrolle:** Über das Heben des Schwanzes allein sagt der Versuch nichts. Dafür bräuchte man ein Modell, das den Schwanz gar nicht hebt.\n- **Freilandvergleich:** Du hast Mitangriff und Einzelangriff verglichen, die Zahl überlebender Junge gezählt und auf gleiche Bedingungen geachtet. Auch das Risiko für den Partner hast du benannt.\n- **Weitergabe der Erbinformation:** Du hast den Nutzen durch mehr überlebende Junge gegen den Verlust späterer Bruten abgewogen. Du hast außerdem klar getrennt, dass der Versuch nur die Reaktion zeigt, nicht das Überleben der Jungen.\n\nAls Nächstes schlägt das System die Prüfung „Klopfen am Höhleneingang“ vor. Dabei wertest du einen Signalversuch aus und erklärst, wann gemeinsame Abwehr trotz Risiko die Gesamtfitness erhöht. Das passt direkt zu dem, was du gerade bearbeitet hast.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du erst noch Fragen zum jetzigen Thema stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94c7ebf6-db01-567e-9cba-802759a6e026",
+      "expectedStateVersion": 70
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94c7ebf6-db01-567e-9cba-802759a6e026",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "12cafe8d-4641-5124-81be-712249c8e1bf"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Klopfen am Höhleneingang\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst am Ende alles auf einmal ab. Bis dahin kann ich nichts prüfen oder kommentieren und keine Hinweise geben. Maximal sind **12 Punkte** erreichbar.\n\n**Aufgabe**\n\nBei einer erfundenen Flusskrebsart teilen sich zwei Weibchen eine Höhle. Ein Räuber nähert sich. Das vordere Weibchen weicht in eine enge Nische aus oder klopft in einem festen Takt und greift den Räuber an. Kommt das hintere Weibchen nach vorn, können beide den Räuber mit ihren Scheren abwehren. Beide haben später je eine eigene Brut, falls sie überleben.\n\n**A · Die Höhle verteidigen.**\nIn einem erfundenen Versuch ist nur das hintere Weibchen in der Höhle. Ein Gerät lässt den Boden durch Klopfen erzittern. Es gibt keinen Räuber. Jedes Tier wird einmal getestet. Das Los bestimmt die Folge der Schläge. Die Forschenden erfassen bei allen Tieren im selben Zeitfenster, ob sie den Eingang erreichen. Beim üblichen Takt kommen 38 von 50 Tieren nach vorn, bei unregelmäßigen Abständen 11 von 50. Anzahl und Stärke der Schläge sowie die Gesamtdauer sind gleich.\n\n1. Welche Rolle könnte der Takt bei der gemeinsamen Abwehr spielen? Begründe mit den Anteilen und erkläre, was der Vergleich mit der unregelmäßigen Folge zeigt.\n\nFür die folgenden Fragen gelten diese erfundenen Modellwerte für jeweils 65 Höhlen. Die Gruppen unterscheiden sich zu Beginn nur im Verhalten des vorderen Weibchens. Gezählt werden Junge, die selbst das Fortpflanzungsalter erreichen.\n\n| Verhalten vorn | Weibchen vorn, die überleben | Eigene Junge je überlebendem Weibchen vorn | Junge der hinteren Weibchen insgesamt |\n| --- | --- | --- | --- |\n| Ausweichen | 54 | 7 | 252 |\n| Klopfen und Angriff | 36 | 9 | 396 |\n\n2. Wie wirken sich Klopfen und Angriff auf die direkte Weitergabe von Erbinformation durch die vorderen Weibchen aus? Belege deine Antwort mit beiden Gesamtzahlen und erkläre, welche Rolle das Überleben dabei spielt.\n3. In einer Population begünstigt Selektion im Modell eine erbliche Neigung zum Klopfen und Angreifen. Außer den genannten Folgen gibt es keine weiteren Unterschiede. Welche Werte für den Verwandtschaftsgrad r zwischen den Weibchen einer Höhle sind mit diesem Befund vereinbar? Leite die Grenze aus der Gesamtfitness her. Deute auch den Grenzfall. Der Wert von r ist bei allen Paaren gleich.\n\n**B · Nach dem Sturm.**\nIn einer anderen Bucht werden dieselben markierten Weibchen am Eingang vor und nach einem Sturm beobachtet. Alle überleben. Zwischen beiden Beobachtungen findet keine Fortpflanzung statt. Nach dem Sturm sind viele Nischen verschüttet. Vor und nach dem Sturm wird pro Weibchen je eine Begegnung mit einem Räuber erfasst. Nach dem Sturm greifen mehr Weibchen an.\n\nEine Schülerin meint: „Einige Weibchen müssen ihr Verhalten geändert haben. Daran sieht man, wie schnell die erbliche Variante für häufiges Angreifen durch Selektion zugenommen hat.“\n\n4. Prüfe beide Sätze. Gib eine mögliche Erklärung mit Bezug zur Bucht.\n\nGib deine vollständige Lösung gerne in einer Nachricht ab. Eine Rechnung oder Skizze schreibst du am besten als Text."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+      "expectedStateVersion": 71
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "258218b2-8b29-559b-b48f-9525b7cdefbc"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Klopfen am Höhleneingang**\n\n**A1: Rolle des Takts**\n- Üblicher Takt: 38 : 50 = 0,76 = 76 %.\n- Unregelmäßige Abstände: 11 : 50 = 0,22 = 22 %.\n- Unterschied: 54 Prozentpunkte, das ist etwa das 3,5-Fache (76 : 22 ≈ 3,45).\n- Kontrolle: 38 von 50 sind etwas mehr als drei Viertel, 11 von 50 etwas mehr als ein Fünftel. Das passt.\n\nDer Takt könnte für das hintere Weibchen ein Signal sein, das bedeutet: „Komm nach vorn, wir wehren gemeinsam ab.“ Der Vergleich mit der unregelmäßigen Folge zeigt, dass die zeitliche Struktur selbst wirkt. Anzahl, Stärke und Gesamtdauer der Schläge sind gleich, das Los bestimmt die Folge, und es gibt keinen Räuber. Der Unterschied liegt daher sehr wahrscheinlich am Takt und nicht am Räuber oder an der Lautstärke.\n\nDer Versuch zeigt nicht, dass die Abwehr dadurch gelingt oder dass jemand länger lebt oder mehr Junge hat. Dass auch 22 % bei unregelmäßigem Klopfen kommen, zeigt, dass die Erschütterung allein schon etwas auslöst. Eine Kontrolle ganz ohne Klopfen fehlt.\n\n**A2: Direkte Weitergabe der vorderen Weibchen**\n- Ausweichen: 54 · 7 = 378 Junge. Das sind 378 : 65 ≈ 5,8 pro Höhle.\n- Klopfen und Angriff: 36 · 9 = 324 Junge. Das sind 324 : 65 ≈ 5,0 pro Höhle.\n- Unterschied: 378 − 324 = 54 Junge weniger, also etwa 14 % weniger.\n\nKlopfen und Angriff senken die direkte Weitergabe, obwohl jedes überlebende Weibchen mehr Junge hat (9 gegen 7). Der Grund ist das Überleben: 36 : 65 ≈ 55 % gegen 54 : 65 ≈ 83 %. Wer stirbt, bekommt keine eigene Brut. Der Verlust an überlebenden Weibchen wiegt mehr als der Gewinn an Jungen pro Weibchen.\n\n**A3: Grenze für r**\n- Kosten des Klopfens für das vordere Weibchen: c = 378 − 324 = 54 Junge.\n- Nutzen für das hintere Weibchen: b = 396 − 252 = 144 Junge.\n- Änderung der Gesamtfitness: ΔGesamtfitness = −c + r · b = −54 + r · 144.\n- Selektion begünstigt die Neigung, wenn ΔGesamtfitness > 0 ist. Das gibt r > 54 : 144 = 0,375.\n- Kontrolle: 0,375 · 144 = 54. Das passt.\n\nVereinbar sind also Werte von r größer als 0,375 bis höchstens 1. Volle Geschwister (r = 0,5) passen, Halbgeschwister (r = 0,25) nicht.\n\nBeim Grenzfall r = 0,375 ist ΔGesamtfitness = 0. Der Verlust an eigenen Jungen wird genau durch den Gewinn an Kopien der eigenen Erbinformation in den Jungen der Verwandten ausgeglichen. Selektion bevorzugt dann das Klopfen weder, noch benachteiligt sie es.\n\n**B4: Nach dem Sturm**\n- **Satz 1** („Einige Weibchen müssen ihr Verhalten geändert haben“): Das ist richtig. Es sind dieselben markierten Weibchen, alle überleben, und nach dem Sturm greifen mehr an. Das geht nur, wenn einzelne Tiere ihr Verhalten gewechselt haben.\n- **Satz 2** („Daran sieht man, wie schnell die erbliche Variante durch Selektion zugenommen hat“): Das ist nicht begründet. Selektion braucht unterschiedliches Überleben oder unterschiedliche Fortpflanzung und wirkt über Generationen. Hier überleben alle, es gibt keine Fortpflanzung, und es kommt keine neue Generation. Der Anteil der erblichen Variante kann sich dadurch nicht geändert haben. Die Beobachtung zeigt nur, dass sich das Verhalten einzelner Tiere geändert hat. Das kann ohne Änderung der Erbinformation geschehen.\n- **Mögliche Erklärung:** Nach dem Sturm sind viele Nischen verschüttet. Ausweichen ist dann oft nicht mehr möglich, und die Tiere bleiben im Eingang und greifen an. Das wäre eine flexible Reaktion auf die Umwelt. Vorsicht gilt, weil nur je eine Begegnung pro Weibchen erfasst wurde. Räuber oder Lage könnten sich zwischen den Begegnungen unterschieden haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Klopfen am Höhleneingang“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und in meiner Einschätzung ist das Lernziel damit gemeistert.\n\n**Bewertung der Teile:**\n- **A1 (3 von 3):** Du hast beide Anteile richtig berechnet (76 % und 22 %). Aus dem Vergleich mit der unregelmäßigen Folge hast du abgeleitet, dass der Takt als Signal wirken könnte. Dabei hast du sauber festgehalten, dass der Versuch keinen gemeinsamen Angriff und kein besseres Überleben belegt. Der Hinweis auf die fehlende Kontrolle ohne Klopfen ging sogar über die Musterlösung hinaus.\n- **A2 (3 von 3):** Du hast beide Gesamtzahlen angegeben (378 gegen 324, also 54 Junge weniger). Du hast außerdem erklärt, dass der Überlebensnachteil (55 % gegen 83 %) die höhere Jungenzahl je überlebendem Weibchen aufwiegt.\n- **A3 (3 von 3):** Du bist von den Kosten (54) und dem Nutzen (144) auf −54 + r · 144 > 0 gekommen, also r > 0,375. Auch die Deutung des Grenzfalls stimmt: Dort ist die Gesamtfitness gleich, und Selektion bevorzugt keine der beiden Varianten.\n- **B (3 von 3):** Du hast beide Sätze der Schülerin getrennt geprüft. Dass einzelne Tiere ihr Verhalten gewechselt haben, ist richtig. Dass daraus eine Zunahme der erblichen Variante durch Selektion folgt, ist falsch, weil alle überleben und keine Fortpflanzung stattfindet. Die verschütteten Nischen als Erklärung passen gut.\n\nAls Nächstes schlägt das System „Verhaltensanpassungen“ vor. Dort geht es darum, Balz, Territorialität und Kooperation evolutionsbiologisch zu deuten.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du erst noch Fragen zur Prüfung oder zur Musterlösung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "12cafe8d-4641-5124-81be-712249c8e1bf"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+      "expectedStateVersion": 72,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "12cafe8d-4641-5124-81be-712249c8e1bf",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "258218b2-8b29-559b-b48f-9525b7cdefbc"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 21.7
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhaltensanpassungen\n\nEin Rotkehlchen singt laut auf dem Zaunpfahl und verteidigt sein Revier. Das kostet Energie und Zeit, die ihm bei der Futtersuche fehlt. Warum lohnt sich das trotzdem?\n\n- **Revier:** Der Gesang zeigt Rivalen schon von weitem, dass der Platz besetzt ist. So spart der Vogel sich Kämpfe. Ein gutes Revier mit Futter in Nestnähe verkürzt außerdem die Wege zu den Jungen.\n- **Balz:** Derselbe Gesang kann Partner anlocken. Ob ein Rivale oder ein möglicher Partner reagiert, macht für die Erklärung einen Unterschied.\n- **Kooperation:** Beide Eltern füttern. Der Partner muss dafür nicht verwandt sein, denn beide geben Erbanlagen über die gemeinsamen Jungen weiter.\n- **Grenzen:** Ein größeres Revier ist nicht automatisch besser. Es kostet mehr Zeit für Futtersuche und Abwehr.\n- **Entstehung:** Ein solches Verhalten kann sich über viele Generationen durchsetzen, wenn Tiere mit der erblichen Neigung dazu im Mittel mehr Nachkommen haben, die selbst das Fortpflanzungsalter erreichen. Kein Vogel muss dafür wissen, wie viele Junge er haben wird.\n\n**Aufgabe: Ein Blatt am Bach**\n\nBei einer erfundenen Käferart verteidigt ein Männchen ein Blatt am Rand eines Bachs. Auf dem Blatt wirbt es mit einem Tanz um ein Weibchen. Nach der Paarung liegen die Eier an der Blattunterseite im Wasser. Ein Elternteil entfernt abgelagerten Schlamm von den Eiern, während der andere Nahrung sucht. Sie wechseln sich ab. Bleiben die Eier lange mit Schlamm bedeckt, sterben viele ab.\n\n1. Erkläre für **Tanz**, **Revierabwehr** und **Ablösung**, wie sich der jeweilige Aufwand für das Männchen über eigene Nachkommen auszahlen könnte.\n2. Auf breiten Blättern ist Platz für mehrere Gelege, also für die Eier mehrerer Weibchen. Verteidigt ein Männchen das Blatt nicht, erreichen im Modell im Mittel 16 seiner Jungen das Fortpflanzungsalter. Mit Abwehr wären es vor Abzug der Kosten 23. Wie viele eigene Junge müssten dem Männchen durch den Aufwand entgehen, damit beide Verhaltensweisen gleich günstig sind?\n3. In einem Abschnitt mit vielen freien Blättern kommen kaum Rivalen. Die Männchen unterscheiden sich erblich darin, wie lange sie die Blattränder absuchen. Welche Entwicklung erwartest du dort, wenn lange Rundgänge die Ablösung verzögern und dadurch weniger eigene Junge das Fortpflanzungsalter erreichen? Weitere Vorteile der Rundgänge gibt es dort nicht.\n\nSchreib mir deine Ideen. Wenn du erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+      "expectedStateVersion": 73
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34b06272-e997-59af-b12b-0a5e05d7d45f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+      "expectedStateVersion": 74
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 2
+   }
+  }
+ ]
+}

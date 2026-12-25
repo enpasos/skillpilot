@@ -1,0 +1,1026 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "64df2bf1-3963-52f3-9d5d-b7ac7483f9da",
+ "label": "adding-or-editing-genes",
+ "title": "Gene ergänzen oder gezielt verändern",
+ "taskId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+ "contentSha256": "sha256:c8ee0f852fe34e8457904435492a4508e9421126f6b9405689926b330fc58dc2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:86537a7b08f6187f5851454c748a43dfa5766a9f89d21280aa9b8a2d50c581be"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0fe97d76",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "adding-or-editing-genes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-0fe97d76/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:30b5728438b20f57151f19131a477bf199d675d97323fcd866eac5ea01d80a87",
+   "sha256": "sha256:fae9c6da89fa9a16d999bb3892b1cb35ad800cbdf6ec84c8e1a7b6f02d86512a",
+   "bytes": 46607,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 16,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8406d7fef883509cc25ae781196fe5a9db04e6a0ae86e46df4e10fa7dd823290",
+    "rubricRevision": "sha256:5bd8813eb56fcff38c1e4fb22a6f3ad2a6a5f57dd776f1598f3f1dc43d00db53",
+    "fingerprint": "sha256:60214868563de472d17d3089d50a2da9c4f9bd1dcdf22db23684dccf8c6f83c8",
+    "passedAt": "2026-12-25T10:20:48.590760Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8406d7fef883509cc25ae781196fe5a9db04e6a0ae86e46df4e10fa7dd823290",
+    "rubricRevision": "sha256:5bd8813eb56fcff38c1e4fb22a6f3ad2a6a5f57dd776f1598f3f1dc43d00db53",
+    "fingerprint": "sha256:60214868563de472d17d3089d50a2da9c4f9bd1dcdf22db23684dccf8c6f83c8",
+    "passedAt": "2026-12-25T10:20:48.590760Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+   "toTitle": "PCR einsetzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:18:19.112Z",
+   "endedAt": "2026-12-25T10:19:16.348Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:19:17.182Z",
+   "endedAt": "2026-12-25T10:21:36.613Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b": "CRISPR/Cas erläutern",
+  "96547bdb-554d-5266-a28c-fc16e708216d": "Gentherapeutische Verfahren bewerten",
+  "9b10fe75-5b50-5f94-a590-0b38d262f93d": "Wie viel Zug hält die Haut aus?",
+  "a3f483ce-126e-595c-999c-aa4d95106221": "PCR einsetzen",
+  "73a3419c-09a9-5415-a3c6-d56a3cdf5a29": "Sequenzspezifische DNA-Spaltung erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8256,
+  "learnerUsd": 0.2581,
+  "totalUsd": 1.0837
+ },
+ "startedAt": "2026-12-25T10:18:19.112Z",
+ "finishedAt": "2026-12-25T10:21:36.613Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: CRISPR/Cas erläutern\n\nLos geht's mit einer kleinen Denkaufgabe. Im Schulgarten blüht eine Pflanze weiß, während die anderen derselben Art violett blühen. In der weißen Pflanze hat ein Gen eine andere Basenfolge. Wie könnte man mit CRISPR/Cas9 prüfen, ob genau diese Veränderung die Blütenfarbe verursacht?\n\nSchreib mir gern deine erste Idee, auch unvollständig. Du kannst auch sagen, dass du dazu zuerst eine Erklärung möchtest. Dann erkläre ich dir Schritt für Schritt, wie Cas9 und die Leit-RNA die DNA finden und schneiden. Danach geht es an eine Aufgabe, in der du das selbst anwendest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96547bdb-554d-5266-a28c-fc16e708216d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Man könnte mit CRISPR/Cas9 bei einer violetten Pflanze genau diese Base im Gen verändern und schauen, ob sie dann weiß blüht. Umgekehrt könnte man bei der weißen Pflanze die ursprüngliche Basenfolge wiederherstellen und prüfen, ob sie wieder violett wird. Wie Cas9 und die Leit-RNA die richtige Stelle finden, weiß ich aber nicht genau, das würde ich gern erklärt bekommen.",
+   "coach": [
+    "Deine Idee ist gut. Du hast beide Richtungen genannt: die Base bei der violetten Pflanze verändern und bei der weißen zurückverändern. So prüft man Ursache und Wirkung. Dazu brauchst du jeweils Vergleichspflanzen, die du nicht veränderst. Jetzt zur Frage, wie Cas9 die richtige Stelle findet.\n\n**Die Bausteine**\n- **Cas9** ist ein Protein, das DNA schneiden kann.\n- **Leit-RNA (guide-RNA)** ist eine kurze RNA, die an Cas9 gebunden ist. Ein Abschnitt von ihr passt zur Zielsequenz. Sie ist wie eine Adresse.\n- **PAM** ist eine kurze Basenfolge direkt neben der Zielstelle auf der DNA. Cas9 erkennt sie zuerst.\n\n**Der Weg bis zum Schnitt**\n1. Cas9 mit Leit-RNA gleitet an der DNA entlang und sucht nach einer PAM. Ohne PAM passiert nichts, auch wenn die Zielfolge daneben perfekt passen würde.\n2. Wo eine PAM sitzt, öffnet sich die Doppelhelix ein Stück.\n3. Ein Abschnitt der Leit-RNA paart sich mit den passenden Basen eines DNA-Strangs. Das ist die Prüfung, ob es die richtige Stelle ist.\n4. Passt die Paarung ausreichend gut, schneidet Cas9 beide DNA-Stränge. Das Bild oben zeigt genau diese Situation.\n\n**Was nach dem Schnitt passiert**\nDen Bruch repariert die Zelle selbst, und je nach Reparatur ist das Ergebnis verschieden:\n- Die Enden werden wieder verbunden. Dann entsteht oft die alte Folge wieder. Manchmal gehen dabei aber einzelne Basen verloren, und das kann ein Gen ausschalten.\n- Gibt man eine passende DNA-Vorlage dazu, kann die Zelle eine bestimmte Basenfolge übernehmen. Damit könntest du bei der weißen Pflanze die violette Variante einbauen.\n\n**Grenzen**\nCas9 kann auch eine ähnliche Stelle treffen (Off-Target). Deshalb prüft man das Ergebnis an der DNA und am Merkmal. Man muss auch bedenken, dass weitere Veränderungen die Erklärung sein könnten.\n\n**Deine Aufgabe**\nIn einem erfundenen Hefe-Modell untersucht ein Team mit CRISPR/Cas9, ob ein Gen für ein zuckerspaltendes Protein nötig ist.\n- An Stelle P passt die Leit-RNA genau, aber die für dieses Cas9 nötige PAM fehlt.\n- An Stelle Q im Gen passen beide. Dort wurde ein Schnitt nachgewiesen.\n- In den Zellgruppen Rot und Blau wurde die DNA an Q geschnitten. In Rot entspricht die DNA nach der Reparatur wieder der ursprünglichen Folge. In Blau fehlt eine Base im ersten Teil des codierenden Abschnitts.\n- Rot und die unbehandelte Kontrolle spalten den Zucker, Blau nicht.\n\nBitte beantworte in eigenen Worten:\n1. Warum kann Cas9 an Q schneiden und an P nicht? Erkläre den Weg bis zum Schnitt.\n2. Wie können trotz des Schnitts verschiedene Ergebnisse (Rot und Blau) entstehen?\n3. Wie deutest du den Zuckertest mit Blick auf die Forschungsfrage? Nenne auch eine Grenze des Schlusses."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum schneidet Cas9 an Q und nicht an P?**\nCas9 mit Leit-RNA wandert an der DNA entlang und sucht zuerst eine PAM. An Stelle P fehlt die nötige PAM. Deshalb öffnet sich die Doppelhelix dort nicht, die Leit-RNA kann sich nicht mit dem DNA-Strang paaren, und es gibt keinen Schnitt, obwohl die Zielfolge genau passt. An Q ist die PAM da. Cas9 erkennt sie, die Doppelhelix öffnet sich ein Stück, die Leit-RNA paart sich mit den passenden Basen eines Strangs, und weil die Paarung gut passt, schneidet Cas9 beide Stränge.\n\n**2. Warum gibt es trotz Schnitt verschiedene Ergebnisse (Rot und Blau)?**\nDen Bruch repariert die Zelle selbst, und die Reparatur ist nicht immer gleich. In Rot wurden die Enden so verbunden, dass wieder die ursprüngliche Folge entstand. In Blau ging bei der Reparatur eine Base verloren. Weil das im ersten Teil des codierenden Abschnitts liegt, verschiebt sich vermutlich das Leseraster. Dann werden ab dieser Stelle falsche Aminosäuren eingebaut oder es entsteht früh ein Stoppcodon. Das Protein ist dann wahrscheinlich nicht mehr funktionsfähig.\n\n**3. Deutung des Zuckertests und eine Grenze**\nRot und die unbehandelte Kontrolle spalten den Zucker. Das zeigt, dass der Schnitt selbst und die Behandlung die Zuckerspaltung nicht stören. Blau spaltet nicht, und bei Blau fehlt eine Base im Gen. Das spricht dafür, dass das Gen für die Zuckerspaltung nötig ist, weil der Unterschied zwischen Rot und Blau nur in der Basenfolge am Gen liegt.\nEine Grenze: Man kann nicht ganz ausschließen, dass in Blau noch andere Veränderungen entstanden sind, etwa durch Off-Target-Schnitte an ähnlichen Stellen, die die Spaltung stören. Deshalb sollte man das gesamte Erbgut oder mögliche Off-Target-Stellen prüfen. Besser wäre auch, mehrere unabhängige Blau-Zellgruppen zu testen oder die Funktion zurückzubringen, indem man die ursprüngliche Folge wieder einbaut.",
+   "coach": [
+    "Das Lernziel „CRISPR/Cas erläutern“ ist nach meiner Einschätzung gemeistert und gespeichert. Deine Antworten haben alle drei Teile abgedeckt:\n\n- **PAM und Leit-RNA:** Du hast richtig unterschieden, dass an P die PAM fehlt, sodass sich die Helix nicht öffnet und keine Paarung stattfindet. An Q sind PAM und Paarung vorhanden, deshalb schneidet Cas9 beide Stränge.\n- **Schnitt und Reparatur:** Du hast den Schnitt klar von den verschiedenen Reparaturergebnissen getrennt. Die fehlende Base in Blau erklärst du über die Verschiebung des Leserasters, die das Protein vermutlich unbrauchbar macht.\n- **Auswertung:** Du hast die Vergleichsgruppen sauber genutzt. Rot und die Kontrolle zeigen, dass die Behandlung allein nichts stört. Als Grenze nennst du mögliche Off-Target-Veränderungen und schlägst passende Gegenproben vor, etwa mehrere unabhängige Gruppen oder das Wiedereinbauen der ursprünglichen Folge.\n\nAls Nächstes schlägt das System **„Gentherapeutische Verfahren bewerten“** vor. Möchtest du damit weitermachen, oder bleibst du noch bei CRISPR und hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "96547bdb-554d-5266-a28c-fc16e708216d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gentherapeutische Verfahren bewerten\n\nHier geht es darum, ein gentherapeutisches Verfahren zu beschreiben und seine Chancen und Risiken zu beurteilen. Zum Einstieg ein Gedankenexperiment. Nach einer Gentherapie erkennt jemand auf einem schwach beleuchteten Weg eine Stufe besser, die ursprüngliche Genvariante lässt sich aber noch nachweisen. Wie kann das zusammenpassen? Was könnte die Therapie gemacht haben, wenn sie das Gen nicht repariert hat?\n\nSchreib gern deine erste Idee, auch wenn sie unvollständig ist. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid. Dann erkläre ich dir den Unterschied zwischen Genaddition und gezielter Korrektur an einem Beispiel. Danach bekommst du eine Aufgabe, in der du ein Verfahren selbst beurteilst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute! „CRISPR/Cas erläutern“ ist gespeichert. Beim nächsten Mal machst du mit „Gentherapeutische Verfahren bewerten“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gentherapeutische Verfahren bewerten\n\nHeute geht es darum, ein gentherapeutisches Verfahren zu beschreiben und seine Chancen und Risiken zu beurteilen. Die beiden Vorstufen („Gentherapie prinzipiell erklären“ und „DNA gezielt verändern“) hast du schon gemeistert.\n\n**Kurzer Denkanstoß:** Nach einer Gentherapie erkennt jemand auf einem schwach beleuchteten Weg eine Stufe besser, aber die ursprüngliche Genvariante lässt sich weiterhin nachweisen. Wie passt das zusammen? Schreib gern deine erste Idee dazu. Wenn dir das Thema noch neu ist, erkläre ich es dir auch direkt an einem Beispiel.\n\n**Aufgabe: Ein Stoff sammelt sich in der Leber an**\n\nIn einem erfundenen Modell fehlt Leberzellen wegen einer Genvariante ein Protein, das einen Stoff abbaut. In größeren Mengen schädigt der Stoff die Zellen. Ein Vektor bringt direkt in der Leber eine funktionsfähige Genkopie in einen Teil der Zellen. Diese bauen den Stoff wieder ab. Das Abwehrsystem des Körpers kann allerdings auf den Vektor reagieren und eine Entzündung der Leber auslösen.\n\nVon jeweils 90 untersuchten Zellen enthalten vor der Behandlung 72 eine schädliche Menge des Stoffes, danach 27. In einer unbehandelten Vergleichsgruppe sind es zu Beginn 72 und später 69 von 90. Über Entzündungen liegen noch keine Daten vor.\n\n1. Wie erklärt die Genaddition die Befunde, und was erwartest du am ursprünglichen Genort?\n2. Beurteile mit beiden Gruppen, ob die Ergebnisse für eine weitere Prüfung des Verfahrens sprechen.\n3. Wäge den möglichen Nutzen gegen das Risiko ab und nenne eine dafür wichtige fehlende Angabe.\n\nNimm dir die Zeit, die du brauchst. Ich gebe dir dann Rückmeldung zu deinen Antworten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Denkanstoß vorab:** Bei der Genaddition kommt eine funktionsfähige Genkopie dazu, die defekte Variante bleibt im Genom. Deshalb lässt sich die ursprüngliche Variante weiter nachweisen, während die neue Kopie das fehlende Protein liefert. Der Weg ist dann besser beleuchtet, obwohl die alte Lampe weiter kaputt ist.\n\n**1. Erklärung und Erwartung am Genort**\nDer Vektor bringt die funktionsfähige Kopie in einen Teil der Leberzellen. Diese bilden das Protein und bauen den Stoff ab, daher enthalten weniger Zellen eine schädliche Menge.\nRechnung: vorher 72/90 = 80 %, nachher 27/90 = 30 %. Das sind 50 Prozentpunkte weniger bzw. 45 Zellen weniger.\nAm ursprünglichen Genort erwarte ich keine Veränderung. Die Genvariante bleibt unverändert, weil nur etwas hinzugefügt und nichts repariert wurde. Die Zellen ohne neue Kopie bauen den Stoff weiter nicht ab, was vermutlich die übrigen 30 % erklärt.\n\n**2. Beurteilung mit beiden Gruppen**\nKontrollgruppe: 72/90 = 80 % vorher, 69/90 ≈ 76,7 % nachher. Das sind nur 3 Zellen weniger (ca. 3,3 Prozentpunkte). Ohne Behandlung ändert sich also kaum etwas, und der Rückgang in der behandelten Gruppe (50 Prozentpunkte) ist viel größer. Der Unterschied beträgt ca. 47 Prozentpunkte (30 % gegenüber 76,7 % nachher).\nDas spricht für eine weitere Prüfung. Einschränkungen: Es sind nur 90 Zellen pro Gruppe, es gibt keine Angabe zu Wiederholungen, und es gibt keine Aussagen zur Dauer oder zur Sicherheit. Es ist also ein Hinweis auf Wirksamkeit, kein Beweis für eine Therapie.\n\n**3. Nutzen und Risiko**\nNutzen: Weniger Zellen sammeln den schädlichen Stoff an, die Leber wird wahrscheinlich weniger geschädigt. Das ist bei einer Erkrankung ohne andere Therapie ein großer Vorteil.\nRisiko: Das Abwehrsystem kann auf den Vektor reagieren und eine Entzündung der Leber auslösen. Das könnte den Nutzen teilweise aufheben oder die Leber zusätzlich schädigen.\nWichtige fehlende Angabe: Wie häufig und wie schwer treten Entzündungen auf, und wie lange hält die Wirkung an? Ohne diese Daten lässt sich das Verhältnis von Nutzen und Risiko nicht abschließend bewerten. Mein vorläufiges Urteil: weiter prüfen, aber zuerst Sicherheitsdaten sammeln.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Gentherapeutische Verfahren bewerten ist gemeistert und gespeichert. Das war eine sehr gute Abgabe.\n\n**Was überzeugt hat:**\n- **Genaddition erklärt:** Die zusätzliche Kopie in den erreichten Leberzellen liefert das Protein und baut den Stoff ab. Die Variante bleibt am ursprünglichen Genort unverändert, weil nur etwas hinzugefügt und nichts repariert wurde. Den Denkanstoß mit der Lampe hast du treffend gelöst.\n- **Beide Gruppen verglichen:** Die behandelte Gruppe sank von 80 % auf 30 %. Die Kontrollgruppe ging nur von 80 % auf etwa 76,7 % zurück. Du hast auch die Grenzen genannt: kleine Stichprobe, keine Angaben zu Dauer und Sicherheit.\n- **Abgewogen und Lücke benannt:** Du hast den möglichen Nutzen gegen die Entzündungsgefahr gestellt. Als fehlende Angabe hast du Häufigkeit und Schwere der Entzündungen sowie die Wirkdauer genannt. Das vorläufige Urteil „weiter prüfen, aber zuerst Sicherheitsdaten sammeln“ ist gut begründet.\n\n**Wie es weitergeht:** Als Nächstes schlägt das System die Prüfung „Wie viel Zug hält die Haut aus?“ vor. Dabei weist du eine Genvariante nach, erklärst zwei gentherapeutische Ansätze und beurteilst anhand von Gewebeproben, was für und gegen eine Genkopie spricht. Sie wird wie eine Klausur bearbeitet: Du gibst einmal ab, und vorher gibt es keine Hilfen.\n\nMöchtest du direkt weitermachen, oder bleibst du noch bei Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "96547bdb-554d-5266-a28c-fc16e708216d",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9b10fe75-5b50-5f94-a590-0b38d262f93d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 13.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Zug hält die Haut aus?\n\nDas ist eine Prüfung. Sie läuft wie eine Klausur: Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Du kannst auch abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. **Maximal erreichbar: 20 Punkte.**\n\n---\n\nIn einem erfundenen Hautmodell hält das Protein H benachbarte Zellen zusammen. Die Genform F liefert wirksames H. H bindet an bestimmte Stellen auf der Nachbarzelle. Die Variante V liefert ein Protein, das diese Plätze besetzt, aber keinen Halt gibt. Bei U endet die Proteinbildung vorzeitig. Im Modell entsteht dabei kein Protein, das diese Plätze besetzt. Jede Zelle hat ursprünglich zwei Kopien des Gens.\n\n**A · Die unbekannte Probe**\n\nIm Labor wurden beide Kopien getrennt abgelesen. Die Tabelle zeigt für jede Kopie denselben Abschnitt des codierenden DNA-Strangs. Die Basentripletts sind im Leseraster des Gens angegeben. Im Modell kommen nur die aufgeführten Genformen vor.\n\n| Herkunft | Basenfolge |\n| --- | --- |\n| F | 5'-GAC TTC CAA-3' |\n| V | 5'-GAC TCC CAA-3' |\n| U | 5'-GAC TTC TAA-3' |\n| Probe X, erste Kopie | 5'-GAC TTC TAA-3' |\n| Probe X, zweite Kopie | 5'-GAC TCC CAA-3' |\n\nWelche Genformen liegen in X vor? Belege jede Zuordnung durch die Abweichung von F. Erkläre, weshalb ein Vergleich nur der Länge nicht genügt.\n\nAus jeweils gleich vielen Zellen von X und Zellen mit zwei U-Kopien entstehen vergleichbare Hautstücke. Ein viraler Vektor bringt außerhalb des Körpers eine zusätzliche Kopie von F in jede behandelte Zelle. Alle Zellen mit Zusatzkopie bilden im Modell gleich viel wirksames H. Die Kontrolle erhält denselben Vektor ohne F. Die Werte zeigen die Zugkraft, bei der ein Hautstück reißt. Je höher der Wert, desto fester der Zusammenhalt. Die Einheit der Kraft ist Newton. Haut mit zwei F-Kopien reißt im selben Test bei 48 N.\n\n| Herkunft | Kontrolle | mit Zusatzkopie |\n| --- | --- | --- |\n| X | 8 N | 26 N |\n| nur U | 8 N | 48 N |\n\n- Wie könnte aus Zellen von X ein stabileres Hautstück zum Abdecken einer Wunde entstehen? Beschreibe die Gentherapie vom entnommenen Gewebe bis zur Rückgabe. Was sollte mit dem fertigen Hautstück vor der Rückgabe geschehen?\n- Um wie viel steigt die Reißkraft in jeder der beiden Gruppen gegenüber der jeweiligen Kontrolle? Erkläre mit den Werten beider Zeilen und den Bindungsplätzen, wie weit die Zusatzkopie den Verlust in X ausgleicht.\n- Eine weitere Probe Y enthält zwei V-Kopien. Beschreibe, wie CRISPR/Cas9 beide Kopien in die Form F überführen könnte. Nimm eine geeignete PAM und eine passende DNA-Vorlage als gegeben an. Wie ließe sich am ursprünglichen Genort prüfen, ob die gewünschte Korrektur gelungen ist?\n\n**B · Ein Bericht über weitere Proben**\n\nDas Team prüft die Genaddition auch an Hautstücken aus einer weiteren Zellprobe. Von 40 Hautstücken mit Zusatzkopie halten 32 der geforderten Zugkraft stand. Bei 6 dieser 32 teilen sich Zellen ungewöhnlich häufig. Das kann später das Gewebe schädigen. In der Kontrolle mit leerem Vektor halten 10 von 40 Stücken der Kraft stand. Dort beobachtet das Team keine auffälligen Zellteilungen. Der Test dauerte nur wenige Tage.\n\nEine Forscherin schreibt im erfundenen Bericht, mit Zusatzkopie hielten mehr Stücke der Kraft stand. Deshalb seien alle belastbaren Stücke dieser Gruppe für eine Übertragung sicher genug. Prüfe diese Schlussfolgerung mit den Zahlen beider Gruppen. Wie viele Stücke mit Zusatzkopie erfüllen beide bisherigen Kriterien? Wäge die Chance auf belastbare Haut gegen das Risiko für das Gewebe ab. Begründe, welches Kriterium du stärker gewichtest und welche spätere Beobachtung für dein Urteil wichtig wäre.\n\n---\n\nViel Erfolg! Schick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Genformen in Probe X**\nIch vergleiche jede Kopie mit F (GAC TTC CAA).\n- Erste Kopie (GAC TTC TAA): Nur das dritte Triplett weicht ab. CAA wird zu TAA, also C→T an Position 7. TAA ist ein Stoppcodon, die Proteinbildung endet vorzeitig. Das ist die Form **U**.\n- Zweite Kopie (GAC TCC CAA): Nur das zweite Triplett weicht ab. TTC wird zu TCC, also T→C an Position 5. Das ist ein Basenaustausch, der Aminosäure Phe zu Ser verändert, die Länge bleibt gleich. Das ist die Form **V**.\n- X ist also **U/V**.\n\nEin Längenvergleich genügt nicht, weil alle drei Abschnitte gleich lang sind (9 Basen). F, V und U unterscheiden sich nur durch je einen Basenaustausch. Entscheidend ist, was der Austausch im Leseraster bewirkt: V verändert eine Aminosäure, U erzeugt ein Stoppcodon. Das sieht man nur am Vergleich der Basen und Codons.\n\n**2. Gentherapie für X**\n- Ablauf: Ich entnehme eine Hautprobe von der Person mit X und isoliere die Hautzellen. Außerhalb des Körpers kultiviere ich sie und schleuse mit dem viralen Vektor eine zusätzliche F-Kopie ein (Genaddition, ex vivo). Dann prüfe ich, welche Zellen die Kopie aufgenommen haben, und vermehre diese. Daraus züchte ich ein Hautstück, das ich auf die Wunde gebe. Danach folgt eine Nachkontrolle.\n- Prüfung vor der Rückgabe: Ich teste, ob wirksames H gebildet wird und ob die Reißkraft ausreicht. Ich prüfe außerdem, ob die Zellen sich ungewöhnlich häufig teilen, wo und wie oft der Vektor eingebaut ist und ob das Stück frei von Keimen und vermehrungsfähigen Viren ist. Auffällige Stücke werden nicht zurückgegeben.\n\n**3. Zunahme der Reißkraft**\n- X: 26 − 8 = **18 N** mehr, also von 8 auf 26 N (+225 %).\n- Nur U: 48 − 8 = **40 N** mehr, also von 8 auf 48 N (+500 %).\n- Der Zielwert ist 48 N bei zwei F-Kopien. In „nur U“ fehlt der Zusammenhalt ganz, weil kein Protein entsteht. Mit Zusatzkopie wird der Wert voll erreicht (40 von 40 N, 100 %).\n- In X werden nur 18 von 40 N ausgeglichen (45 %), das Hautstück erreicht 26 von 48 N (ca. 54 %). Beide Kontrollen liegen bei 8 N, X hat also vor der Therapie keinen Halt. Beide Gruppen bilden gleich viel wirksames H. Der Unterschied kommt daher, dass in X das V-Protein die Bindungsplätze besetzt, ohne Halt zu geben. Das H aus der Zusatzkopie findet weniger freie Plätze. In „nur U“ ist kein Konkurrent da, alle Plätze sind frei. Die Zusatzkopie gleicht den Verlust in X also nur teilweise aus.\n\n**4. Probe Y (V/V) mit CRISPR/Cas9**\n- Eine Guide-RNA, komplementär zur Sequenz um die Stelle TCC, führt Cas9 an den Genort. Neben der Zielsequenz liegt die PAM. Cas9 schneidet dort den DNA-Doppelstrang. Da beide Kopien V sind, passt dieselbe Guide-RNA zu beiden.\n- Zusammen mit Cas9 gebe ich die DNA-Vorlage mit der F-Sequenz (TTC) in die Zelle. Die Zelle repariert den Bruch homologiegerichtet (HDR) anhand der Vorlage, aus TCC wird TTC. Das muss an beiden Kopien passieren.\n- Ohne Vorlage würde die Zelle den Bruch ungenau verbinden (NHEJ), das kann Basen hinzufügen oder entfernen und neue Schäden machen.\n- Kontrolle am Genort: Ich amplifiziere den Abschnitt per PCR und sequenziere beide Kopien. Erwartet wird zweimal GAC TTC CAA, ohne Einfügungen oder Verluste. Zusätzlich prüfe ich mögliche Off-Target-Stellen und messe die Reißkraft des Hautstücks.\n\n**Teil B**\n\n**Prüfung der Schlussfolgerung**\n- Mit Zusatzkopie halten 32/40 = **80 %** stand, in der Kontrolle 10/40 = **25 %**. Das sind 55 Prozentpunkte mehr, der erste Teil der Aussage stimmt also.\n- Der Schluss „sicher genug“ stimmt nicht. Bei 6 der 32 belastbaren Stücke teilen sich Zellen ungewöhnlich häufig (6/32 ≈ 19 %, bzw. 15 % aller 40). In der Kontrolle mit leerem Vektor tritt das nicht auf. Die Auffälligkeit hängt also wohl nicht allein am Vektor, sondern an der Zusatzkopie oder ihrem Einbau.\n- Der Test dauerte nur wenige Tage. Über spätere Schäden sagt er daher wenig.\n- Beide Kriterien erfüllen 32 − 6 = **26 von 40** Stücken (65 %).\n\n**Abwägung**\n- Chance: Die Genaddition macht 80 % der Stücke belastbar statt 25 %. Das ist ein großer Nutzen für Wundabdeckung.\n- Risiko: Gewebeschäden durch ungewöhnliche Zellteilung könnten dauerhaft sein und sich schlecht rückgängig machen lassen.\n- Ich gewichte die **Sicherheit stärker**, weil das Stück im Körper bleibt. Nur Stücke, die beide Kriterien erfüllen, kämen für eine Übertragung infrage (65 %). Auch sie müssten vorher auf auffällige Teilungen geprüft werden.\n- Wichtige spätere Beobachtung: Langzeitbeobachtung über Wochen bis Jahre. Entscheidend wäre, ob auch zunächst unauffällige Stücke später auffällige Teilungen zeigen oder Tumoren bilden. Dazu kommt, ob die Reißkraft dauerhaft bleibt und an welchen Stellen der Vektor eingebaut wurde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden.** Die Prüfung „Wie viel Zug hält die Haut aus?“ ist gemeistert und gespeichert.\n\n**Bewertung pro Teil**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Genformen | 4/4 | Du hast U (C→T, Stoppcodon TAA) und V (T→C, Phe→Ser) über den Basenaustausch gegenüber F zugeordnet. Du hast begründet, dass alle Abschnitte gleich lang sind, sodass ein Längenvergleich nicht reicht. |\n| A2 Gentherapie | 4/4 | Du hast den Ablauf vollständig beschrieben: Entnahme, Vektor mit F-Kopie, Vermehrung, Hautstück, Rückgabe. Du hast ihn als Genaddition ex vivo und nicht als Korrektur eingeordnet. Dazu kommt die Prüfung vor der Rückgabe auf H-Bildung, Reißkraft, Teilungsverhalten, Vektoreinbau und Keimfreiheit. |\n| A3 Teilausgleich | 4/4 | Die Zunahmen von 18 N (X) und 40 N (nur U) stimmen. Du hast erklärt, dass die V-Kopie erhalten bleibt und ihr Protein Bindungsplätze besetzt, sodass X nur teilweise ausgeglichen wird. |\n| A4 CRISPR/Cas9 | 4/4 | Du hast Guide-RNA, PAM, Doppelstrangschnitt und Reparatur über die Vorlage (HDR) beschrieben. Du hast NHEJ abgegrenzt. Die Prüfung am Genort per Sequenzierung beider Kopien auf GAC TTC CAA ist richtig. |\n| B Bericht | 4/4 | Die Zahlen sind korrekt: 80 % gegenüber 25 %, und 32 − 6 = 26 Stücke erfüllen beide Kriterien. Du hast den Schluss „sicher genug“ zu Recht zurückgewiesen. Die Gewichtung auf die Sicherheit ist gut begründet, und du hast die Langzeitbeobachtung als entscheidende spätere Beobachtung genannt. |\n\nZur Musterlösung: Deine Antworten decken sich inhaltlich mit ihr. Du bist an mehreren Stellen darüber hinausgegangen, etwa mit der Off-Target-Prüfung und den Prozentwerten zum Ausgleich.\n\nDer Fachbereich „Gene ergänzen oder gezielt verändern“ hat jetzt kein offenes Lernziel mehr. Wenn du weitermachen möchtest, schaue ich mir mit dir die verfügbaren Lernbereiche an und du wählst den nächsten aus. Möchtest du direkt weiter, oder bleibst du noch bei Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 30.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Zur Prüfung habe ich keine offene Frage. Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die verfügbaren Lernbereiche, dann wähle ich den nächsten aus.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **DNA untersuchen und gezielt verändern**: Das ist der Bereich, in dem du gerade gearbeitet hast.\n2. **Halbjahr Q1**: Das ist das ganze erste Halbjahr der Oberstufe.\n3. **Sekundarstufe II**: Das ist die gesamte Oberstufe im Leistungskurs.\n4. **Biologie** (Gymnasium Deutschland): Das ist die gemeinsame Wurzel für das gesamte Fach, also der breiteste Bereich.\n5. **Biologie** (Leistungskurs-Ansicht): Das ist die Wurzel deines Personal Curriculums.\n\nJe weiter oben in der Liste, desto enger ist der Bereich. Die Bereiche 3 bis 5 sind sehr breit gefasst.\n\nWelchen möchtest du als Nächstes wählen? Nenn mir einfach die Nummer oder den Titel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle den ersten Bereich: **DNA untersuchen und gezielt verändern**.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **DNA untersuchen und gezielt verändern**. Du hast hier 4 von 16 Lernzielen gemeistert. Diese Ziele kannst du als Nächstes angehen:\n\n1. **PCR einsetzen** (Vorschlag): Du beschreibst Prinzip und Anwendungen der Polymerase-Kettenreaktion.\n2. **Sequenzspezifische DNA-Spaltung erklären**: Du erklärst, wie ein Restriktionsenzym DNA an seiner Erkennungssequenz spaltet, und leitest die Fragmente in einem DNA-Modell begründet ab.\n3. **Gelelektrophorese auswerten**: Du erklärst die Trennung von DNA-Fragmenten und wertest Bandenmuster mithilfe eines Größenmarkers begründet aus.\n4. **Passende Bedingungen für rekombinante Proteinexpression erklären**: Du erklärst an einem Vektor-Wirt-Modell, welche Expressionssignale und Wirtsfunktionen nötig sind. Außerdem erklärst du, warum die Anwesenheit der DNA allein die Proteinbildung nicht belegt.\n\nIch empfehle mit **PCR einsetzen** zu beginnen. Sag mir einfach „weiter“ oder nenn mir die Nummer des Ziels, das du wählen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-lk:structure:004b739c-4eb8-5d45-8d12-89b5538b6310"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3f483ce-126e-595c-999c-aa4d95106221"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **PCR einsetzen**, so wie du es empfiehlst. Ich kenne das Prinzip nur grob aus der Schule: DNA wird in Zyklen vervielfältigt. Ich bin gespannt, wie du es mir zeigst.",
+   "coach": [
+    "Dein aktives Lernziel: PCR einsetzen\n\nDu kennst das Prinzip grob: DNA wird in Zyklen vervielfältigt. Wir bauen das Schritt für Schritt aus.\n\n**Die Ausgangsfrage:** Von zwei Giraffen liegt je eine winzige Gewebeprobe vor. Du willst bei beiden dieselbe Stelle vergleichen. Dafür brauchst du viel mehr DNA von genau diesem Abschnitt. Die Basenfolgen an den Rändern des Abschnitts sind bei beiden Tieren gleich und bekannt.\n\n**Ein Zyklus in drei Schritten**\n1. **Trennen:** Beim Erhitzen lösen sich die Wasserstoffbrücken zwischen den Basen. Die beiden Stränge trennen sich, jeder bleibt dabei ganz.\n2. **Primer anlagern:** Beim Abkühlen binden zwei Sorten kurzer DNA-Stücke, die Primer. Der eine passt links an den einen Einzelstrang, der andere rechts an den Gegenstrang. Ihre freien 3'-Enden zeigen aufeinander zu. Sie sind der Startpunkt, den die Polymerase wie in der Zelle braucht.\n3. **Verlängern:** Eine hitzestabile DNA-Polymerase hängt an jeden Primer freie Nukleotide an, passend zur Vorlage.\n\nIm nächsten Zyklus dienen auch die neuen Stränge als Vorlagen. Im Idealfall verdoppelt sich die Zahl der Kopien in jedem Zyklus: 1, 2, 4, 8, … Nach zehn Zyklen sind es 2¹⁰ = 1 024.\n\nWichtig ist: Die PCR liefert nur genug Material. Ob die Giraffen an dieser Stelle dieselbe Basenfolge haben, weißt du damit noch nicht. Das klärt erst die Sequenzierung. Manchmal reicht aber schon die Frage, ob ein bestimmter Abschnitt überhaupt vorhanden ist. Dann prüft man, ob das erwartete DNA-Stück entsteht.\n\n**Aufgabe: Was steckt im Kräutertee?**\n\nEine Teemischung soll Minze enthalten. Im Modell kommen mehrere Kräuter infrage. Nur bei Minze passen beide Primer so, dass das gesuchte DNA-Stück entsteht. Die Tabelle zeigt Beispieldaten aus einem Labor.\n\n| Probe | Gesuchtes Stück nach der PCR |\n| --- | --- |\n| reine Minze | vorhanden |\n| Mischung | vorhanden |\n| Wasser ohne DNA | fehlt |\n\n1. Beschreibe an der Mischung einen PCR-Zyklus und erkläre, warum die Menge des gesuchten Stücks über viele Zyklen stark wächst.\n2. Welche Aussage über den Tee stützen die Ergebnisse? Erkläre dabei, wozu die beiden Vergleichsproben dienen.\n3. Wie weit käme man mit denselben Ergebnissen, wenn auch Zitronenmelisse das gesuchte Stück liefern könnte?\n\nSchreib deine Antworten in eigenen Worten. Ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73a3419c-09a9-5415-a3c6-d56a3cdf5a29"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2.4
+   }
+  }
+ ]
+}

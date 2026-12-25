@@ -1,0 +1,866 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "bbac906a-108a-50c4-9b5e-1ed13a9e4680",
+ "label": "fast-and-slow-nerve-fibres",
+ "title": "Schnelle und langsame Nervenfasern",
+ "taskId": "6d96963c-6edf-54db-8e2e-26a2f43226c9",
+ "contentSha256": "sha256:2ccbe017b84c55aa04c641d8df0ee8ff9fec478090e0d3517cbdfd8c8bc93274",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 139: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 139: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll call the registered one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 139,
+   "firstGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 138
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+     "completed": true,
+     "turn": 144,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 141,
+   "conversation": 27,
+   "stoppedAtGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 142,
+   "newLearningSession": true,
+   "resumedAtGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6d96963c-6edf-54db-8e2e-26a2f43226c9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d83c973066909874537ba225f8fb19b92d42911fd96e15d534d525995918c791",
+    "rubricRevision": "sha256:967a3de73efe621023deb7dbb29ffe0c227bdaf5d71e96de806ad7aeb89f4e85",
+    "fingerprint": "sha256:fa0fc3d7c1ccb37c22911c236c72160f754d9f5c8a8fbc343b1854404a478b07",
+    "passedAt": "2026-12-25T09:03:34.120207Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 145,
+   "taskCoverage": 0.987,
+   "handedInTurn": 146,
+   "evaluatedInTurn": 146,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 146,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 146,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d83c973066909874537ba225f8fb19b92d42911fd96e15d534d525995918c791",
+    "rubricRevision": "sha256:967a3de73efe621023deb7dbb29ffe0c227bdaf5d71e96de806ad7aeb89f4e85",
+    "fingerprint": "sha256:fa0fc3d7c1ccb37c22911c236c72160f754d9f5c8a8fbc343b1854404a478b07",
+    "passedAt": "2026-12-25T09:03:34.120207Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+   "toTitle": "Erregende chemische Synapsen erklären",
+   "to": {
+    "block": "from-nerve-impulse-to-muscle-movement",
+    "unitId": "3bb774aa-d40b-5a05-bb64-c594ef1adb7a"
+   },
+   "turn": 147,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 138,
+   "goalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 145,
+   "goalId": "6d96963c-6edf-54db-8e2e-26a2f43226c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 147,
+   "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 139,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll call the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:01:51.684Z",
+   "endedAt": "2026-12-25T09:02:13.089Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:02:13.781Z",
+   "endedAt": "2026-12-25T09:03:53.206Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "080b10c7-f308-57ff-b067-3bd189e37fea": "Erregungsleitung an Nervenfasern vergleichen",
+  "6d96963c-6edf-54db-8e2e-26a2f43226c9": "Ein Schlag mit beiden Flossen",
+  "ff1bf88f-2413-5668-a071-ce9fc499cba3": "Erregende chemische Synapsen erklären",
+  "5c7f0085-7ca8-5a67-bc87-57319acec749": "Homo sapiens systematisch einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.6758,
+  "learnerUsd": 0.1665,
+  "totalUsd": 0.8423
+ },
+ "startedAt": "2026-12-25T09:01:51.684Z",
+ "finishedAt": "2026-12-25T09:03:53.206Z",
+ "transcript": [
+  {
+   "index": 138,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erregungsleitung an Nervenfasern vergleichen\n\n**Einstieg:** Beim Nähen gerät ein Finger unter die Nadel. Erst spürst du einen kurzen, stechenden Schmerz, dann brennt die Stelle. Warum kann ein einziger Stich zweimal wehtun?\n\n**Zwei Leitungsarten**\n- **C-Faser, kontinuierlich:** Sie hat keine Myelinscheide. Wo Na⁺ einströmt, fließt Strom zum Nachbarabschnitt. Erreicht der Nachbarabschnitt die Schwelle, entsteht dort ein neues Aktionspotenzial. So geht es Abschnitt für Abschnitt weiter. Direkt hinter der Erregungsfront sind die Natriumkanäle kurz nicht wieder öffnbar.\n- **A-Delta-Faser, saltatorisch:** Das Myelin isoliert das Axon. Die Schnürringe sind schmale Lücken dazwischen. Unter dem Myelin breitet sich die Potenzialänderung passiv aus, dort entsteht kein neues Aktionspotenzial. Erst am nächsten Ring öffnen sich viele Natriumkanäle. Das spart Zeit. Es passiert aber nicht „nichts“ unter der Hülle, denn ohne den Strom im Axon käme der nächste Ring nicht bis zur Schwelle.\n- **Laufzeit:** Strecke durch Geschwindigkeit ergibt die Laufzeit. Beispiel: 600 mm bei 20 mm/ms sind 30 ms. 600 mm bei 1,2 mm/ms sind 500 ms. Deshalb spürst du den Stich oft erst stechend und dann brennend.\n- **Dicke zählt auch:** Ein dickeres Axon hat längs weniger Widerstand. Das Riesenaxon des Kalmars leitet daher auch ohne Myelin schnell. Dünne Axone mit Myelin können beim Wirbeltier ebenso schnell sein. Die Geschwindigkeit allein verrät also nicht, ob Myelin vorhanden ist. Vergleiche dafür auch die Durchmesser.\n\n**Deine Aufgabe, „Zwei Messstellen auf dem Fluchtweg“:**\nIn einem Modell löst ein Schatten bei zwei erfundenen Tieren die Flucht aus. Eine Nervenfaser leitet das Signal zum Bein. Die Uhr läuft ab dem Auftauchen des Schattens. Die Messstellen liegen auf jeder Faser 100 mm auseinander.\n\n| Faser | Ankunft an der ersten Stelle | Ankunft an der zweiten Stelle |\n| --- | --- | --- |\n| Wirbelloser, sehr dickes Axon ohne Myelin | 59 ms | 64 ms |\n| Wirbeltier, dünnes Axon mit Myelin | 52 ms | 62 ms |\n\n1. Bei welchem Tier kommt der Impuls an der zweiten Stelle früher an? Welche Faser leitet zwischen den Messstellen schneller? Rechne nach und erkläre, wie die beiden Ergebnisse zusammenpassen.\n2. Vergleiche, wo auf dem Messabschnitt neue Aktionspotenziale entstehen. Wie kann das Axon ohne Myelin so schnell leiten?\n3. Im Modell des Wirbeltiers liegen die Schnürringe nun so weit auseinander, dass der Strom vom ersten Ring am nächsten nur noch eine Potenzialänderung unterhalb der Schwelle bewirkt. Was misst man dort und was bedeutet das für die Flucht über diesen Weg?\n\nSchreib mir gern zuerst deine eigene Idee. Wenn etwas unklar ist, erkläre ich es dir direkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+      "expectedStateVersion": 99
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 100
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ff1bf88f-2413-5668-a071-ce9fc499cba3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+      "expectedStateVersion": 100
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll call the registered one.",
+    "Dein aktives Lernziel: Erregungsleitung an Nervenfasern vergleichen\n\nWillkommen zurück! Du hast das Vorwissen „Aktionspotential und Codierung erklären“ schon gesichert. Darauf bauen wir jetzt auf.\n\nZum Einstieg: Beim Nähen sticht dich die Nadel. Erst spürst du einen kurzen, stechenden Schmerz, dann ein Brennen. Warum kann ein einziger Stich zweimal wehtun? Hast du dazu eine erste Idee, oder soll ich es dir kurz erklären?\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir in einem Satz, was du bereits gelöst hast. Dann knüpfe ich daran an.\n\nDanach folgt eine Aufgabe zu zwei Messstellen auf dem Fluchtweg. Du rechnest dort nach und vergleichst eine dicke Faser ohne Myelin mit einer dünnen Faser mit Myelin."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ff1bf88f-2413-5668-a071-ce9fc499cba3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+      "expectedStateVersion": "100"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+      "expectedStateVersion": 100
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass es zwei verschiedene Nervenfasern gibt: Eine schnelle, dünne Faser mit Myelin leitet den ersten, stechenden Schmerz, und eine langsamere Faser ohne Myelin leitet das Brennen. Dadurch kommen die beiden Signale zu unterschiedlichen Zeiten im Gehirn an.",
+   "coach": [
+    "Genau, das trifft es. Zwei Fasertypen leiten gleichzeitig, aber unterschiedlich schnell. Die A-Delta-Faser mit Myelin meldet den ersten, stechenden Schmerz. Die C-Faser ohne Myelin meldet das Brennen. Die Laufzeiten zeigen den Unterschied: Auf 600 mm braucht die A-Delta-Faser etwa 30 ms, die C-Faser etwa 500 ms.\n\nDein Satz erklärt aber noch nicht, *warum* Myelin schneller macht. Das fehlende Stück:\n\n- **Ohne Myelin (C-Faser):** In jedem Abschnitt der Membran entsteht ein neues Aktionspotenzial. Die Leitung ist kontinuierlich.\n- **Mit Myelin (A-Delta-Faser):** Unter der Hülle geht kaum Strom verloren. Die Potenzialänderung breitet sich passiv bis zum nächsten Schnürring aus. Erst dort entsteht wieder ein Aktionspotenzial. Das ist saltatorische Leitung, die „springt“.\n- **Achtung:** Unter dem Myelin ist nicht „nichts los“. Ohne den Strom im Axon käme der nächste Ring nicht über die Schwelle.\n\nJetzt kommt eine Aufgabe, die auch die Dicke des Axons einbezieht. Rechne selbst und begründe:\n\n**Zwei Messstellen auf dem Fluchtweg.** Ein Schatten löst bei zwei erfundenen Tieren die Flucht aus. Eine Nervenfaser leitet das Signal zum Bein. Die Uhr läuft ab dem Auftauchen des Schattens. Die beiden Messstellen liegen auf jeder Faser 100 mm auseinander.\n\n| Faser | Ankunft an der ersten Stelle | Ankunft an der zweiten Stelle |\n| --- | --- | --- |\n| Wirbelloser, sehr dickes Axon ohne Myelin | 59 ms | 64 ms |\n| Wirbeltier, dünnes Axon mit Myelin | 52 ms | 62 ms |\n\n1. Bei welchem Tier kommt der Impuls an der zweiten Stelle früher an? Welche Faser leitet zwischen den Messstellen schneller? Rechne nach und erkläre, wie beide Ergebnisse zusammenpassen.\n2. Vergleiche, wo auf dem Messabschnitt neue Aktionspotenziale entstehen. Wie kann das Axon ohne Myelin so schnell leiten?\n3. Beim Wirbeltier liegen die Schnürringe nun so weit auseinander, dass der Strom vom ersten Ring am nächsten Ring nur noch eine Potenzialänderung unterhalb der Schwelle bewirkt. Was misst man dort, und was bedeutet das für die Flucht über diesen Weg?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast den Unterschied zwischen den beiden Fasertypen schon gut erkannt. Beim nächsten Mal rechnen wir die Aufgabe zu den beiden Messstellen gemeinsam durch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erregungsleitung an Nervenfasern vergleichen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDu hast gerade Aktionspotenziale und ihre Codierung abgeschlossen. Jetzt geht es darum, wie sich Signale entlang von Nervenfasern ausbreiten und warum manche Fasern schneller leiten als andere.\n\n**Einstieg:** Beim Nähen gerät dein Finger unter die Nadel. Erst spürst du einen kurzen, stechenden Schmerz, dann brennt die Stelle. Warum kann ein einziger Stich zweimal wehtun?\n\nHast du schon eine Idee? Dann schreib sie auf, auch wenn sie nur halb fertig ist. Wenn dir das Thema neu ist, erkläre ich es dir an einem Beispiel.\n\nDanach kommt eine Aufgabe: **Zwei Messstellen auf dem Fluchtweg**. Dabei vergleichst du zwei erfundene Tiere. Das eine hat ein sehr dickes Axon ohne Myelin, das andere ein dünnes Axon mit Myelin."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ff1bf88f-2413-5668-a071-ce9fc499cba3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+      "expectedStateVersion": 100
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass es zwei verschiedene Arten von Nervenfasern gibt: schnelle, die den ersten stechenden Schmerz melden, und langsame, die später das Brennen weitergeben. Vielleicht sind die schnellen dicker oder haben Myelin, aber da bin ich nicht sicher.",
+   "coach": [
+    "Ja, deine Vermutung stimmt im Kern. Die schnellen A-Delta-Fasern melden den ersten, stechenden Schmerz. Die langsamen C-Fasern melden das spätere Brennen.\n\n**Myelin: du liegst richtig.** A-Delta-Fasern haben Myelin, C-Fasern haben keins. Myelin sind viele Lagen Biomembran, die das Axon isolieren. Zwischen den isolierten Abschnitten liegen schmale Lücken, die Ranvier-Schnürringe.\n\n- **C-Faser (kontinuierliche Leitung):** Natrium strömt ein und das Innere wird positiver. Der Strom fließt zum Nachbarabschnitt. Dort wird die Schwelle erreicht, spannungsabhängige Natriumkanäle öffnen sich und ein neues Aktionspotenzial entsteht. Das wiederholt sich Abschnitt für Abschnitt, also entlang der ganzen Faser.\n- **A-Delta-Faser (saltatorische Leitung):** Unter dem Myelin geht kaum Strom verloren. Die Potenzialänderung breitet sich passiv bis zum nächsten Schnürring aus. Erst dort entsteht ein neues Aktionspotenzial. Die Erregung „springt“ von Ring zu Ring und spart dadurch Zeit.\n- **Wichtig:** „Unter der Hülle passiert nichts“ wäre falsch. Ohne den Strom im Axon würde der nächste Ring die Schwelle nicht erreichen.\n\n**Zahlenbeispiel:** Der Weg ist 600 mm lang. Die A-Delta-Faser leitet mit 20 mm/ms und braucht 600/20 = 30 ms. Die C-Faser leitet mit 1,2 mm/ms und braucht 600/1,2 = 500 ms. Deshalb spürst du erst den Stich und dann das Brennen.\n\n**Dicke: dein „vielleicht dicker“ stimmt auch, aber es ist ein zweiter Faktor.** In einem dickeren Axon ist der Widerstand für den Strom längs der Faser kleiner. Das Riesenaxon des Kalmars (ein Wirbelloser) leitet deshalb auch ohne Myelin schnell. Dünne, myelinisierte Axone der Maus (ein Wirbeltier) können ebenso schnell sein. Aus der Geschwindigkeit allein kannst du also nicht schließen, ob eine Faser Myelin hat. Du musst auch den Durchmesser vergleichen.\n\n**Jetzt bist du dran: Zwei Messstellen auf dem Fluchtweg**\n\nBei zwei erfundenen Tieren löst ein Schatten die Flucht aus. Eine Nervenfaser leitet das Signal zum Bein. Die Uhr läuft ab dem Auftauchen des Schattens. Die beiden Messstellen liegen auf jeder Faser 100 mm auseinander.\n\n| Faser | Ankunft an der ersten Stelle | Ankunft an der zweiten Stelle |\n| --- | --- | --- |\n| Wirbelloser, sehr dickes Axon ohne Myelin | 59 ms | 64 ms |\n| Wirbeltier, dünnes Axon mit Myelin | 52 ms | 62 ms |\n\n1. Bei welchem Tier kommt der Impuls an der zweiten Stelle früher an? Welche Faser leitet zwischen den Messstellen schneller? Rechne nach und erkläre, wie die beiden Ergebnisse zusammenpassen.\n2. Vergleiche, wo auf dem Messabschnitt neue Aktionspotenziale entstehen. Wie kann das Axon ohne Myelin so schnell leiten?\n3. Im Modell des Wirbeltiers liegen die Schnürringe nun so weit auseinander, dass der Strom vom ersten Ring am nächsten nur noch eine Potenzialänderung unterhalb der Schwelle bewirkt. Was misst man dort und was bedeutet das für die Flucht über diesen Weg?\n\nNimm dir Zeit und schreib deine Lösung mit Rechenweg auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ankunft und Geschwindigkeit**\n\nZweite Stelle: Das Wirbeltier (mit Myelin) kommt mit 62 ms früher an als der Wirbellose mit 64 ms.\n\nGeschwindigkeit zwischen den Messstellen (Strecke 100 mm):\n- Wirbelloser: Zeitdifferenz 64 − 59 = 5 ms, also v = 100 mm / 5 ms = 20 mm/ms.\n- Wirbeltier: Zeitdifferenz 62 − 52 = 10 ms, also v = 100 mm / 10 ms = 10 mm/ms.\n\nDie dicke Faser ohne Myelin leitet also zwischen den Messstellen schneller (20 gegenüber 10 mm/ms). Trotzdem kommt das Wirbeltier an der zweiten Stelle zuerst an, weil es schon an der ersten Stelle 7 ms früher war (52 gegenüber 59 ms). Es hatte einen Vorsprung, den der Wirbellose auf dem Messabschnitt nur teilweise aufholt: 7 ms Vorsprung − 5 ms Aufholen = 2 ms Vorsprung bleiben. Kontrolle: 64 − 62 = 2 ms. Das passt.\n\n**2. Wo entstehen neue Aktionspotenziale?**\n\n- Wirbeltier mit Myelin: Neue Aktionspotenziale entstehen nur an den Ranvier-Schnürringen. Dazwischen breitet sich die Potenzialänderung passiv unter dem Myelin aus (saltatorische Leitung).\n- Wirbelloser ohne Myelin: Neue Aktionspotenziale entstehen Abschnitt für Abschnitt entlang der ganzen Faser (kontinuierliche Leitung).\n\nDas dicke Axon kann trotzdem schnell leiten, weil sein Innenraum einen kleinen Längswiderstand hat. Der Strom fließt weit und leicht zum Nachbarabschnitt, sodass dort schnell die Schwelle erreicht wird. Die Geschwindigkeit hängt also vom Durchmesser und von Myelin ab. Deshalb kann man aus der Geschwindigkeit allein nicht auf Myelin schließen.\n\n**3. Schnürringe zu weit auseinander**\n\nAm nächsten Ring misst man nur eine kleine Potenzialänderung, die unter der Schwelle bleibt. Es öffnen sich dort nicht genug spannungsabhängige Natriumkanäle, also entsteht kein neues Aktionspotenzial (Alles-oder-nichts). Das Signal erlischt an dieser Stelle. Für die Flucht heißt das: Der Impuls erreicht das Bein auf diesem Weg nicht, das Tier flieht nicht (oder zumindest nicht über diese Faser). Das passt zur Aussage vom Coach: Ohne genug Strom erreicht der nächste Ring die Schwelle nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine saubere Lösung, und deine Rechnung stimmt.\n\n- **Teil 1:** Du hast beide Geschwindigkeiten richtig berechnet (20 mm/ms und 10 mm/ms). Dann hast du gezeigt, warum das Wirbeltier trotzdem zuerst ankommt. Es hatte 7 ms Vorsprung, davon holt der Wirbellose 5 ms auf, und die restlichen 2 ms hast du am Messwert nachgeprüft.\n- **Teil 2:** Du hast die Orte der Aktionspotenziale richtig verglichen. Bei der saltatorischen Leitung entstehen sie nur an den Schnürringen, bei der kontinuierlichen Leitung Abschnitt für Abschnitt. Die Leistung des dicken Axons hast du mit dem kleinen Längswiderstand begründet. Deshalb lässt sich aus der Geschwindigkeit allein nicht auf Myelin schließen.\n- **Teil 3:** Du hast die unterschwellige Potenzialänderung vom Aktionspotenzial unterschieden (Alles-oder-nichts). Du hast auch die Folge angegeben: Das Signal erlischt, und die Flucht über diesen Weg bleibt aus.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nAls Nächstes schlägt SkillPilot die Prüfung **„Ein Schlag mit beiden Flossen“** vor. Dort wendest du die Erregungsleitung an. Alternativ kannst du zum Beispiel „Erregende chemische Synapsen erklären“ wählen.\n\nPasst es für dich, mit dem Vorschlag weiterzumachen? Oder möchtest du noch bei der Erregungsleitung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+      "savedMastery": 1,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6d96963c-6edf-54db-8e2e-26a2f43226c9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Schlag mit beiden Flossen\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Bevor du abgibst, kann ich keine Teile prüfen oder besprechen und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nZwei erfundene Wassertiere steuern je eine vordere und eine hintere Flosse. Beim Wenden starten die Impulse für beide Flossen gleichzeitig. Die Flossen schlagen gut zusammen, wenn zwischen den Ankunftszeiten an den Nervenenden höchstens 7 ms liegen. Alles Weitere dauert bei beiden Flossen gleich lang.\n\nDie Faser nach vorn ist jeweils 54 mm lang, die nach hinten 126 mm. In ihrem Bau unterscheiden sich die Fasern im Modell sonst nur durch die Myelinscheide. Alle vier Axone sind gleich dick. Die Beispieldaten gelten für beide Fasern des jeweiligen Tiers.\n\n| Tier | Hülle des Axons | Geschwindigkeit |\n| --- | --- | --- |\n| Wirbelloser R | kein Myelin | 3 mm/ms |\n| Wirbeltier S | Myelin mit regelmäßigen Lücken | 18 mm/ms |\n\n**A · Die Wende**\n\n1. Vergleiche, wie die Potenzialänderung bei R und S vom Start bis zum Nervenende weiterläuft. Erkläre dabei, wo neue Aktionspotenziale entstehen und warum direkt hinter der Erregungsfront kein neues Aktionspotenzial entsteht.\n2. Bei welchem Tier schlagen die Flossen nach dem angegebenen Kriterium gut zusammen? Berechne die Zeitabstände und erkläre den Unterschied mit der Leitungsweise. Gib auch an, wie viel Spielraum bis zur Grenze bleibt, wenn die Flossen gut zusammenschlagen.\n3. In einer Variante von R kommen beide Impulse exakt gleichzeitig an. Nur der Durchmesser des hinteren Axons hat sich geändert. Welche Änderung am Axon passt zum Ergebnis? Berechne die dafür nötige Geschwindigkeit und begründe die Änderung mit dem Stromfluss im Axon.\n\n**B · Platz im Nerv**\n\nIn einem weiteren Modell lassen sich einzelne Abschnitte einer breiten Flosse getrennt bewegen. Dafür stehen zwei Arten von Fasern zur Wahl. Beide leiten gleich schnell. In denselben Nervenquerschnitt passen entweder 15 sehr dicke Fasern ohne Myelin oder 60 dünnere mit Myelin, die Hüllen schon mitgerechnet. Jede Faser kann unabhängig von den anderen ein Signal leiten.\n\nEin Schüler vergleicht die Bündel: „Bei gleichzeitigem Start kommt ein Impuls über dieselbe Strecke in beiden Bündeln gleich früh an. Also können beide auch gleich viele Abschnitte gleichzeitig und unabhängig voneinander steuern.“\n\nPrüfe beide Sätze. Jeder Abschnitt braucht eine eigene Faser. In welchem Verhältnis stehen die Höchstzahlen der steuerbaren Abschnitte?\n\n---\n\nSchreib deine Lösung mit Rechenwegen und Begründungen auf und schick sie mir als eine komplette Abgabe. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6d96963c-6edf-54db-8e2e-26a2f43226c9",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 102
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d96963c-6edf-54db-8e2e-26a2f43226c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ff1bf88f-2413-5668-a071-ce9fc499cba3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d96963c-6edf-54db-8e2e-26a2f43226c9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Wende**\n\n**1. Weg der Potenzialänderung**\n\n- **R (kein Myelin):** Die Leitung ist kontinuierlich. Natrium strömt ein, der Strom fließt zum Nachbarabschnitt, dort wird die Schwelle erreicht und es entsteht ein neues Aktionspotenzial. Das wiederholt sich Abschnitt für Abschnitt entlang der ganzen Faser bis zum Nervenende.\n- **S (Myelin mit Lücken):** Die Leitung ist saltatorisch. Neue Aktionspotenziale entstehen nur an den Ranvier-Schnürringen. Unter dem Myelin breitet sich die Potenzialänderung passiv aus, weil dort kaum Strom verloren geht. Die Erregung springt von Ring zu Ring.\n- **Hinter der Erregungsfront:** Dort entsteht kein neues Aktionspotenzial, weil die spannungsabhängigen Natriumkanäle nach dem Aktionspotenzial kurz inaktiviert sind (Refraktärzeit). Die Stelle ist vorübergehend nicht erregbar. Deshalb läuft die Erregung nur in eine Richtung, vom Start zum Nervenende.\n\n**2. Zeitabstände**\n\nRechenweg mit t = s / v:\n\n- **R (3 mm/ms):**\n  - vorn: 54 / 3 = 18 ms\n  - hinten: 126 / 3 = 42 ms\n  - Abstand: 42 − 18 = 24 ms. Das ist mehr als 7 ms, also schlagen die Flossen nicht gut zusammen.\n- **S (18 mm/ms):**\n  - vorn: 54 / 18 = 3 ms\n  - hinten: 126 / 18 = 7 ms\n  - Abstand: 7 − 3 = 4 ms. Das ist höchstens 7 ms, also schlagen die Flossen gut zusammen.\n- **Spielraum bei S:** 7 − 4 = 3 ms bis zur Grenze.\n\nErklärung: Der Abstand ist der Wegunterschied geteilt durch die Geschwindigkeit. Der Wegunterschied beträgt 126 − 54 = 72 mm. Kontrolle: 72 / 3 = 24 ms und 72 / 18 = 4 ms, das passt. Die saltatorische Leitung ist bei gleicher Dicke sechsmal schneller, deshalb schrumpft auch der Zeitunterschied auf ein Sechstel.\n\n**3. Variante von R mit gleichzeitiger Ankunft**\n\nDie vordere Faser braucht 18 ms. Das hintere Axon muss die 126 mm ebenfalls in 18 ms schaffen: v = 126 / 18 = 7 mm/ms. Das ist mehr als 3 mm/ms.\n\nDazu passt ein größerer Durchmesser des hinteren Axons, weil es ohne Myelin nur so schneller werden kann. Ein dickeres Axon hat einen kleineren Längswiderstand. Der Strom fließt dann leichter und weiter im Axon zum Nachbarabschnitt. Dort wird die Schwelle schneller erreicht, und das Aktionspotenzial läuft rascher weiter.\n\n**B · Platz im Nerv**\n\n- **Satz 1 stimmt.** Beide Fasertypen leiten gleich schnell, die Strecke und der Start sind gleich, also kommt der Impuls gleich früh an.\n- **Satz 2 stimmt nicht.** Die Geschwindigkeit sagt nichts darüber, wie viele Signale gleichzeitig und unabhängig laufen können. Dafür zählt die Anzahl der Fasern, denn jeder Abschnitt braucht eine eigene Faser. Der Schluss von Satz 1 auf Satz 2 ist also falsch.\n- **Höchstzahlen:** Das dicke Bündel ohne Myelin steuert höchstens 15 Abschnitte, das Bündel mit Myelin höchstens 60. Das Verhältnis ist 15 : 60 = 1 : 4. Mit Myelin lassen sich also viermal so viele Abschnitte steuern, weil die dünneren Fasern mehr Platz sparen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Nach meiner Einschätzung ist dieses Lernziel damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1 | 3 / 3 | Du hast die kontinuierliche Leitung bei R und die saltatorische Leitung bei S richtig verglichen. Der Stromfluss unter dem Myelin kam bei dir vor. Das fehlende neue Aktionspotenzial hinter der Front hast du mit der kurzen Unerregbarkeit der Natriumkanäle erklärt. |\n| A2 | 3 / 3 | Die Zeitabstände stimmen: 24 ms bei R (nicht gut) und 4 ms bei S (gut), also 3 ms Spielraum. Deine Kontrolle über den Wegunterschied von 72 mm entspricht dem Weg der Musterlösung. |\n| A3 | 3 / 3 | Du hast v = 126 mm / 18 ms = 7 mm/ms berechnet. Du hast auf ein dickeres hinteres Axon geschlossen und das mit dem kleineren Längswiderstand begründet. |\n| B | 3 / 3 | Satz 1 hast du bestätigt. Satz 2 hast du widerlegt: Es zählt die Zahl der Fasern pro Querschnitt, nicht die Geschwindigkeit. Das Verhältnis 15 : 60 = 1 : 4 ist richtig. |\n\nAls Nächstes schlägt SkillPilot **„Erregende chemische Synapsen erklären“** vor. Dort geht es darum, wie ein Signal am Acetylcholin-Beispiel von einer Nervenzelle zur nächsten kommt.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6d96963c-6edf-54db-8e2e-26a2f43226c9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d96963c-6edf-54db-8e2e-26a2f43226c9",
+      "expectedStateVersion": 102,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d96963c-6edf-54db-8e2e-26a2f43226c9",
+      "savedMastery": 1,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ff1bf88f-2413-5668-a071-ce9fc499cba3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erregende chemische Synapsen erklären\n\nBeim Klavierspielen trifft ein Finger die Taste und hebt sich gleich wieder. Zwischen Nervenende und Muskelzelle liegt eine schmale Lücke. Wie kommt das Signal darüber, und warum wirkt es nur kurz?\n\nDu kennst die Weiterleitung von Aktionspotenzialen schon. Jetzt geht es um den Schritt vom Nervenende zur Muskelfaser. Das ist die neuromuskuläre Synapse, und die Stelle gegenüber heißt motorische Endplatte.\n\nHast du schon eine Idee, was beim Eintreffen des Impulses im Nervenende passiert? Schreib auf, was du dazu weißt, auch wenn es nur Bruchstücke sind. Wenn dir der Ablauf neu ist, erkläre ich ihn dir an einem Beispiel.\n\nDanach kommt die Aufgabe **„Ein Lichtblitz setzt ACh frei“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 104
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+      "expectedStateVersion": 104
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

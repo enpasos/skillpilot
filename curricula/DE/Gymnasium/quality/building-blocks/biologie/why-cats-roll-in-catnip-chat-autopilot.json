@@ -1,0 +1,723 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "a05c5e1c-9c0a-5d14-a932-10b09880f196",
+ "label": "why-cats-roll-in-catnip",
+ "title": "Warum Katzen sich in Katzenminze wälzen",
+ "taskId": "257e99e2-3ce4-5c4c-b828-40edfec6f98e",
+ "contentSha256": "sha256:00b3a0fb47f04a58820b840f90cdd4c7bbcf050e92a9e5595573c858860a7524",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:52056be757548a6de25998a1ac10882bfc6d8d22ab67a092b516b6ec3e34bbb5",
+   "sha256": "sha256:b824814fae2b0e35ee0ff6f61dd06129cabd2697a129862e6be4d61982455a69",
+   "bytes": 502806,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 93,
+   "firstGoalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+   "chosenBy": "backend",
+   "startedInTurn": 92
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+     "completed": true,
+     "turn": 94,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+     "completed": true,
+     "turn": 97,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 95,
+   "conversation": 21,
+   "stoppedAtGoalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 96,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "257e99e2-3ce4-5c4c-b828-40edfec6f98e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f0c32ee043b6b58d44a298547a18f5a36d5a76fcacc221f6ed1d78df53316b0b",
+    "rubricRevision": "sha256:ea6d4950914a20684b71331e6c5cf3aca540351c66bd520be3e0064a96234ff3",
+    "fingerprint": "sha256:01367410c7d20e92eaa545c1ef9dc8f1a197e5418e66be6a0e0041b4dd11e3d4",
+    "passedAt": "2026-12-25T08:50:33.929771Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 98,
+   "taskCoverage": 1,
+   "handedInTurn": 99,
+   "evaluatedInTurn": 99,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 99,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 99,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f0c32ee043b6b58d44a298547a18f5a36d5a76fcacc221f6ed1d78df53316b0b",
+    "rubricRevision": "sha256:ea6d4950914a20684b71331e6c5cf3aca540351c66bd520be3e0064a96234ff3",
+    "fingerprint": "sha256:01367410c7d20e92eaa545c1ef9dc8f1a197e5418e66be6a0e0041b4dd11e3d4",
+    "passedAt": "2026-12-25T08:50:33.929771Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+   "toTitle": "Neuronaler Aufbau",
+   "to": {
+    "block": "voltage-across-a-resting-neuron-s-membrane",
+    "unitId": "e4c63814-49a0-51f4-9674-b35bc7abce91"
+   },
+   "turn": 99,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 92,
+   "goalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 94,
+   "goalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 97,
+   "goalId": "257e99e2-3ce4-5c4c-b828-40edfec6f98e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 99,
+   "goalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:48:36.280Z",
+   "endedAt": "2026-12-25T08:49:11.530Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:49:12.236Z",
+   "endedAt": "2026-12-25T08:50:40.745Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a": "Biologische Sachverhalte mit Basiskonzepten erschließen",
+  "1407c8fe-c13c-5847-aeb3-1fe0885926eb": "Biologische Erklärsprache differenzieren",
+  "257e99e2-3ce4-5c4c-b828-40edfec6f98e": "Strömung über dem Nest",
+  "ce19b80f-d392-5851-ac92-750c85adfb3e": "Neuronaler Aufbau",
+  "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf": "Die Tümpel auf dem Hochplateau"
+ },
+ "cost": {
+  "coachUsd": 0.5872,
+  "learnerUsd": 0.1704,
+  "totalUsd": 0.7576
+ },
+ "startedAt": "2026-12-25T08:48:36.280Z",
+ "finishedAt": "2026-12-25T08:50:40.745Z",
+ "transcript": [
+  {
+   "index": 92,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Tümpel auf dem Hochplateau**\n\n**A · Die Wahl am Wasser**\n\n*Teil 1: Weg der sexuellen Selektion*\n- Hier wirkt die intersexuelle Selektion, also die Partnerwahl durch das Weibchen. Es entscheidet sich bei gleichwertigen Tümpeln für den Ruf.\n- Zahlenverhältnis: 57 + 19 = 76 Durchgänge. 57/76 = 0,75, also 75 % für den verlängerten Ruf. Bei reinem Zufall wären es etwa 38 von 76, also 50 %.\n- Die Abweichung beträgt 57 − 38 = 19. Die Standardabweichung ist √(76 · 0,5 · 0,5) ≈ 4,4. Der Unterschied liegt also bei etwa 4 Standardabweichungen und ist kaum Zufall.\n- Weil das Los den verlängerten Ruf bestimmt, und Lautstärke, Tonhöhe und Tümpel gleich sind, ist die Ruflänge der einzige Unterschied.\n- Ausgeschieden ist die Konkurrenz zwischen den Männchen (intrasexuelle Selektion), also Kampf, Drohen oder Einschüchtern durch den Ruf. Die Männchen sind getrennt, können sich weder sehen noch hören, und das Weibchen wählt allein.\n\n*Teil 2: Revierverteidigung*\n- Allein: 15 von 48 Männchen halten ihren Tümpel (15/48 ≈ 31 %). Insgesamt entstehen 15 · 12 = 180 Junge, das sind 180/48 = 3,75 Junge je Männchen zu Beginn.\n- Zu zweit: 24 Tümpel mit je 2 Männchen. Davon halten 21 Tümpel (21/24 = 87,5 %). Insgesamt entstehen 21 · 10 = 210 Junge. Das sind 210/48 = 4,375 Junge je Männchen zu Beginn.\n- Teilen: Von den 10 Jungen je Tümpel bekommt jeder Vater im Mittel 5. Das ist weniger als die 12 des Einzelverteidigers. Aber 0,875 · 5 = 4,375 ist mehr als 0,3125 · 12 = 3,75.\n- Die gemeinsame Verteidigung kann daher begünstigt werden (4,375 > 3,75). Die Partner sind nicht verwandt, deshalb kommt der Vorteil über die direkte Fitness. Er entsteht, weil das Halten des Tümpels viel wahrscheinlicher wird. Die Neigung ist teilweise erblich, also kann sie sich ausbreiten.\n\n*Teil 3: Zweites Plateau*\n- Die Einzelverteidiger brauchen mehr als 4,375 Junge je Männchen: x · 12/48 > 4,375, also x · 12 > 210 und x > 17,5. Es müssen mindestens **18 Tümpel** sein.\n- Probe: 18 · 12 = 216, und 216/48 = 4,5 liegt über 4,375.\n- Bei 17 Tümpeln sind es 17 · 12 = 204, also 204/48 = 4,25. Das liegt unter 4,375, die gemeinsame Verteidigung wäre weiter besser. Ein Tümpel weniger reicht also nicht.\n\n**B · Am Unterlauf**\n\n- Paarungen: lang 98, kurz 77. Die Gruppen sind gleich groß, deshalb sind die Zahlen direkt vergleichbar.\n- Junge, die das Fortpflanzungsalter erreichen: lang 147, kurz 154. Je Paarung sind das lang 147/98 = 1,5 und kurz 154/77 = 2,0.\n- Der Schüler irrt. Fitness zählt die Nachkommen, die selbst fortpflanzungsfähig werden, nicht die Paarungen. Mehr Paarungen sind nur dann ein Vorteil, wenn daraus auch mehr überlebende Junge folgen.\n- Die indirekte Fitness ist gleich. Die Gesamtfitness ist also nur von den eigenen Jungen abhängig: 154 (kurz) > 147 (lang). Rechnerisch ist hier sogar die kurze Ruflänge im Vorteil.\n- Bedingung für Selektion: Die Ruflänge muss erblich sein (sie ist es teilweise). Der Fitnessunterschied muss außerdem nicht zufällig sein und von der Ruflänge verursacht werden. Die Differenz von 7 Jungen ist klein, es bräuchte also wiederholte Messungen oder einen Test. Alter oder Körperzustand der Männchen dürfen sie nicht erklären.\n- Treffen diese Bedingungen zu, würde Selektion die kurzen Rufe begünstigen. Ein möglicher Grund wären die Kosten langer Rufe, etwa Energie oder Feinde. Wäre der Unterschied nur Zufall, gäbe es keine Selektion in eine der beiden Richtungen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Die Prüfung „Die Tümpel auf dem Hochplateau“ ist in meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterium**\n- **A1, Partnerwahl (3/3):** Du hast die intersexuelle Selektion erkannt und mit 57 von 76 Durchgängen (75 %, das Dreifache des anderen Falls) belegt. Dass die Männchen sich nicht sehen oder hören, schließt Konkurrenz zwischen ihnen aus. Deine Abschätzung mit der Standardabweichung war sogar mehr, als verlangt war.\n- **A2, gemeinsame Revierabwehr (3/3):** Du hast je Männchen zu Beginn gerechnet. Allein ergeben sich 180/48 = 3,75 Junge, zu zweit 210/48 = 4,375. Dazu hast du die Anteile gehaltener Tümpel genannt (31 % gegenüber 87,5 %). Dass jeder Vater nur 5 statt 12 Junge bekommt, wird davon mehr als aufgewogen. Auch die Einordnung als direkte Fitness bei nicht verwandten Partnern stimmt.\n- **A3, Rückwärtsfrage (3/3):** x · 12 > 210 ergibt x > 17,5, also mindestens 18 Tümpel. Deine Probe mit 216 gegenüber 204 für 17 Tümpel zeigt, warum einer weniger nicht reicht.\n- **B, Prüfung des Schülerarguments (3/3):** Du hast gezeigt, dass Paarungen nicht mit Fitness gleichzusetzen sind. 154 gegenüber 147 überlebende Junge sprechen sogar für die kurzen Rufe. Als Bedingung hast du Erblichkeit, einen ursächlichen und nicht zufälligen Unterschied und Kosten langer Rufe genannt.\n\nDie Musterlösung deckt sich mit deinem Vorgehen. Du hast auch wie dort gefordert die Männchen ohne Tümpel in die Rechnung einbezogen.\n\nDanach geht es mit dem Lernziel **„Biologische Sachverhalte mit Basiskonzepten erschließen“** weiter. Dabei geht es um Spaltöffnungen, Diffusion und Basiskonzepte. Passt das für dich, oder möchtest du zuerst noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 23.9
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biologische Sachverhalte mit Basiskonzepten erschließen\n\nSchön, dass du weiterlernst! Das Ziel ist neu für dich. Hast du schon eine Idee zur Tüte am Zweig? Wie kommt das Wasser aus dem Blatt an die Folie?\n\nKurz erklärt:\n\n- **Struktur und Funktion:** Auf der Blattunterseite liegen Spaltöffnungen. Je zwei Schließzellen begrenzen einen Spalt und verändern seine Weite. Ist er offen, kann Kohlenstoffdioxid ins Blatt gelangen. Gleichzeitig entweicht Wasserdampf.\n- **Diffusion:** Im Blatt ist die Luft meist feuchter als außen. Deshalb gehen im Mittel mehr Wassermoleküle nach außen als nach innen. Bei einem weiteren Spalt ist das mehr Wasserdampf. An der kühleren Folie kondensiert er zu Tropfen.\n- **Stoff- und Energieumwandlung:** Bei der Fotosynthese wird Kohlenstoffdioxid verbraucht. Dadurch sinkt sein Gehalt im Blatt unter den der Außenluft, und es diffundiert weiteres nach.\n- **Abwägung:** Ein ganz geschlossener Spalt spart Wasser, verhindert aber die Aufnahme von Kohlenstoffdioxid.\n\n**Aufgabe: Warme Ohren in der Abendluft**\n\nBei einer erfundenen Säugetierart fließt nach einem Lauf mehr warmes Blut durch die dünnen Ohrmuscheln. Die Luft ist kühler als das Blut. Je größer die Fläche, desto mehr Wärme kann bei sonst gleichen Bedingungen in derselben Zeit an die Luft übergehen.\n\nEin Team baut zwei Modelle mit gleichem Volumen aus demselben Material. Gleich viel warmes Wasser fließt in gleicher Zeit durch eine breite, dünne Platte und durch einen kompakten Block. Die Platte hat die größere Außenfläche. Beide Modelle stehen in gleich kühler, gleich bewegter Luft und geben Wärme nur über ihre Außenflächen ab. Nach längerem Betrieb ändern sich die Messwerte nicht mehr. Die Beispieldaten zeigen am Eingang jeweils 38 °C, am Ausgang der Platte 31 °C und am Ausgang des Blocks 34 °C.\n\n1. Beschreibe mit Zahlen, wie stark sich das Wasser in jedem Modell abkühlt.\n2. Erkläre den Unterschied mit dem Basiskonzept „Struktur und Funktion“ und übertrage ihn auf die Ohren.\n3. Welche Form eignet sich für einen Kühler an einem Gerät? Begründe mit dem Energieaustausch.\n4. Sage voraus, was passiert, wenn die Luft genauso warm ist wie das einströmende Wasser.\n\nSchreib mir gern deine Antworten. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce19b80f-d392-5851-ac92-750c85adfb3e"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zur Tüte am Zweig: Ich vermute, dass das Wasser als Dampf durch die offenen Spaltöffnungen aus dem Blatt kommt und an der kühleren Folie zu Tropfen kondensiert.\n\n**1. Abkühlung**\n- Platte: 38 °C − 31 °C = 7 K, das sind etwa 18 % von 38 °C (7 : 38 ≈ 0,18).\n- Block: 38 °C − 34 °C = 4 K, das sind etwa 10,5 % (4 : 38 ≈ 0,105).\n- Weil Wassermenge und Zeit gleich sind, gibt die Platte etwa 7 : 4 ≈ 1,75-mal so viel Wärme ab wie der Block.\n- Kontrolle: 38 − 7 = 31 und 38 − 4 = 34, das passt.\n\n**2. Struktur und Funktion**\n- Die Platte hat bei gleichem Volumen die größere Außenfläche. Über diese Fläche kann das Wasser mehr Wärme an die kühlere Luft abgeben, deshalb kühlt es stärker ab.\n- Der Block hat eine kleinere Fläche im Verhältnis zum Volumen, also geht weniger Wärme über.\n- Übertragung auf die Ohren: Dünne, flache Ohrmuscheln haben viel Oberfläche und sind gut durchblutet. Das warme Blut gibt dort mehr Wärme an die Luft ab und kühlt ab. Die Struktur (flach, dünn, große Fläche) passt also zur Funktion (Wärmeabgabe).\n\n**3. Kühler am Gerät**\n- Die Platte eignet sich besser, am besten sogar mit Rippen. Eine große Fläche ermöglicht mehr Energieaustausch mit der Luft, sodass in derselben Zeit mehr Wärme vom Gerät abgeführt wird.\n- Beim Block bleibt mehr Wärme im Wasser, und das Gerät würde heißer.\n\n**4. Luft so warm wie das einströmende Wasser (38 °C)**\n- Wärme geht nur bei einem Temperaturunterschied von warm nach kalt über. Ist die Luft genauso warm, fließt netto keine Wärme mehr an die Luft.\n- Das Wasser würde in beiden Modellen kaum abkühlen und am Ausgang bei etwa 38 °C ankommen. Der Unterschied zwischen Platte und Block würde verschwinden.\n- Für die Ohren heißt das: Bei sehr warmer Luft helfen große Ohren kaum beim Abkühlen. Das Tier müsste auf andere Wege wie Verdunstung ausweichen.",
+   "coach": [
+    "Das Ziel „Biologische Sachverhalte mit Basiskonzepten erschließen“ ist aus meiner Sicht gemeistert und gespeichert. Das hast du sauber gezeigt:\n\n- **Abkühlung:** Du hast beide Werte richtig berechnet (7 K bei der Platte, 4 K beim Block) und mit der Gegenrechnung kontrolliert.\n- **Struktur und Funktion:** Du hast den Zusammenhang von Oberfläche und Wärmeabgabe klar erklärt und auf die Ohren übertragen.\n- **Kühlerform:** Du hast die Platte mit dem Energieaustausch begründet. Rippen als Erweiterung waren ein guter Einfall.\n- **Grenzfall:** Ohne Temperaturunterschied fließt netto keine Wärme. Auch dein Schluss auf Verdunstung als Ausweg passt.\n- **Tüte am Zweig:** Deine Vermutung, dass Wasserdampf durch die offenen Spaltöffnungen entweicht und an der kühleren Folie kondensiert, stimmt.\n\nAls Nächstes steht „Biologische Erklärsprache differenzieren“ an. Dabei geht es um proximate und ultimate Erklärungen und darum, finale Begründungen zu vermeiden. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zum bisherigen Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Bis zum nächsten Mal! Wenn du weitermachst, starte auf skillpilot.com einfach wieder mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biologische Erklärsprache differenzieren\n\nBei diesem Ziel geht es darum, ein Verhalten aus drei Blickwinkeln zu erklären, ohne in „damit“-Sätze zu rutschen:\n- **Proximat:** Was löst es hier und jetzt aus?\n- **Funktional:** Was leistet es?\n- **Ultimat:** Wie könnte sich die erbliche Neigung dazu in der Population ausgebreitet haben?\n\nAls Beispiel dient die Katze, die sich in Katzenminze wälzt. „Sie parfümiert sich gegen Mücken“ ist schon eine Deutung. Beobachten kannst du nur, dass sie schnuppert, reibt und sich wälzt.\n\nHier ist eine Aufgabe, die du allein bearbeitest („Ein Ruf aus dem Nest“):\n\nEin Besucher sagt: „Die Jungen bestellen ihr Abendessen.“ Bei einer erfundenen Vogelart sperren die Jungen den Schnabel auf, wenn ein Elternteil ruft. In einem Versuch hören dieselben Jungen aus einem Lautsprecher einen Elternruf und einen gleich langen, gleich lauten fremden Ton. Die Reihenfolge wechselt nach dem Zufall. Es ist kein Altvogel zu sehen. Beim Elternruf öffnen 24 von 30 Jungen den Schnabel, beim fremden Ton 6 von 30. Die Zahlen sind Beispieldaten.\n\n1. Übersetze die Bemerkung des Besuchers in eine Beobachtung. Leite aus dem Vergleich eine mögliche proximate Erklärung ab.\n2. Die Eltern geben Futter in offene Schnäbel. Erkläre die Funktion des Aufsperrens. Formuliere außerdem eine ultimate Erklärung dafür, dass sich eine erbliche Neigung zur genauen Unterscheidung der Laute ausbreiten könnte. Nimm dabei an, dass das Aufsperren die Jungen für Räuber auffälliger macht.\n3. Welche Gruppen würdest du nach der Genauigkeit ihrer Lautunterscheidung bilden? Welche Größe würdest du über die gesamte Lebenszeit aller Jungen vergleichen?\n\nWenn dir etwas unklar ist, sag Bescheid. Ich erkläre dir dann gern zuerst etwas an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce19b80f-d392-5851-ac92-750c85adfb3e"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+      "expectedStateVersion": 45
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nBeobachtung: Beim Elternruf öffnen 24 von 30 Jungen den Schnabel (80 %), beim fremden Ton nur 6 von 30 (20 %). Es sind dieselben Jungen, die Töne sind gleich lang und gleich laut, die Reihenfolge ist zufällig, und es ist kein Altvogel zu sehen. „Bestellen\" ist dagegen schon eine Deutung.\n\nRechnung: 24/30 = 0,8 und 6/30 = 0,2. Der Unterschied beträgt 60 Prozentpunkte.\n\nMögliche proximate Erklärung: Der Klang des Elternrufs löst das Aufsperren aus. Länge, Lautstärke und der Anblick eines Altvogels spielen dafür keine Rolle, weil sie kontrolliert bzw. nicht vorhanden sind. Vermutlich erkennt das Nervensystem der Jungen das Lautmuster des Rufs und löst daraufhin die Bewegung aus. Das ist aber eine Vermutung, die Daten zeigen nur den Zusammenhang zwischen Ruf und Reaktion. Außerdem reagieren 6 Junge auch auf den fremden Ton. Die Unterscheidung ist also nicht perfekt.\n\n**Zu 2:**\nFunktion: Ein offener Schnabel ist das Ziel, in das die Eltern das Futter stecken. Wer aufsperrt, wird gefüttert. Das Aufsperren leistet also, dass Futter beim Jungen ankommt.\n\nUltimate Erklärung: Angenommen, die Neigung zur genauen Unterscheidung ist erblich und die Jungen unterscheiden sich darin. Junge, die auch bei fremden Tönen aufsperren, sind für Räuber auffällig, ohne dass es Futter gibt. Junge mit genauer Unterscheidung sperren seltener grundlos auf, werden seltener entdeckt und überleben im Mittel eher bis zum Flüggewerden. Sie können dann mehr Nachkommen haben und geben ihre erbliche Neigung weiter. Dadurch kann die Neigung über Generationen in der Population häufiger werden. Dafür müssen die Unterschiede erblich sein und im Mittel zu unterschiedlich vielen Nachkommen führen.\n\n**Zu 3:**\nGruppen: Ich würde die Jungen nach ihrer Fehlreaktionsrate beim fremden Ton einteilen, zum Beispiel in eine Gruppe mit genauer Unterscheidung (öffnet fast nur beim Elternruf) und eine mit ungenauer Unterscheidung (öffnet auch oft beim fremden Ton). Vor der Einteilung würde ich jedes Junge mehrfach testen, damit Zufall weniger ausmacht.\n\nGröße über die Lebenszeit: Ich würde die Zahl der Nachkommen vergleichen, die selbst das Alter der Fortpflanzung erreichen, im Mittel pro Jungvogel pro Gruppe. Das Überleben bis zum Flüggewerden wäre nur eine Zwischengröße. Zusätzlich müsste man prüfen, ob die Neigung erblich ist, zum Beispiel durch den Vergleich von Eltern und Nachkommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Biologische Erklärsprache differenzieren“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Beobachtung statt Deutung:** Du hast „bestellen“ als Deutung erkannt. Du hast 80 % gegen 20 % als Beobachtung formuliert und die Kontrollen (gleiche Länge und Lautstärke, zufällige Reihenfolge, kein Altvogel) genutzt. Als proximate Erklärung hast du den Lautklang als Auslöser genannt. Dabei hast du den Zusammenhang richtig von der vermuteten Verarbeitung im Nervensystem getrennt.\n- **Funktion und Selektion getrennt:** Die Funktion (Futter kommt im Schnabel an) hast du sauber von der ultimaten Erklärung abgegrenzt. Diese hast du ohne finale Begründung formuliert: erbliche Unterschiede, unterschiedliches Überleben, mehr Nachkommen, die Neigung wird häufiger.\n- **Vergleich über die ganze Lebenszeit:** Du hast die Zahl der Nachkommen vorgeschlagen, die selbst das Fortpflanzungsalter erreichen. Das erfasst auch früh gestorbene Tiere. Dazu hast du die Prüfung der Erblichkeit genannt.\n\nAls Nächstes steht eine Prüfung an, „Strömung über dem Nest“. Sie ist ein schriftlicher Test, den du allein bearbeitest und einmal abgibst. Danach gibt es keine Hinweise mehr. Passt das für dich, oder möchtest du vorher noch Fragen zum gerade Gelernten klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+      "expectedStateVersion": 45
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1407c8fe-c13c-5847-aeb3-1fe0885926eb",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "257e99e2-3ce4-5c4c-b828-40edfec6f98e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "257e99e2-3ce4-5c4c-b828-40edfec6f98e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 17.1
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Strömung über dem Nest“. Du kannst höchstens 12 Punkte erreichen. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder dir Hinweise geben.\n\n---\n\nBei einer erfundenen Fischart fächelt das Männchen mit den Brustflossen Wasser über seine Eier. Die Jungen in den Eiern verbrauchen Sauerstoff. Direkt an der Eihülle sinkt deshalb der Sauerstoffgehalt des Wassers. Sauerstoff gelangt durch die Eihülle ins Ei. Je größer der Unterschied zwischen dem höheren Sauerstoffgehalt außen und dem niedrigeren innen, desto schneller läuft diese Diffusion ab.\n\n**A · Am Nest.**\n\nIn einer Brutstation soll ein Paddel die Flosse ersetzen. Ein breites Paddelblatt bewegt bei gleichem Schlag mehr Wasser als ein schmales. Neben dem Nest ist das Wasser sauerstoffreich. Wie würdest du das Paddel formen und den Wasserstrom richten? Erkläre deinen Entwurf mit dem Basiskonzept „Struktur und Funktion“. Unterscheide dabei den Transport durch die Strömung von der Diffusion durch die Eihülle.\n\nWas löst beim Fisch schnelleres Fächeln aus? Im Versuch lassen sich die Strömung einer Pumpe und der Sauerstoffgehalt am Kopf unabhängig einstellen. Sinneszellen am Kopf melden beides an das Gehirn. Über Nerven kann es die Flossenmuskeln ansteuern. Dieselben Männchen durchlaufen alle Kombinationen in zufälliger Reihenfolge mit Pausen dazwischen. Die Tabelle zeigt mittlere Schlagzahlen in gleich langen Zeitabschnitten. Alle Daten sind erfunden.\n\n| Strömung der Pumpe | viel Sauerstoff | wenig Sauerstoff |\n| --- | --- | --- |\n| schwach | 17 | 46 |\n| stark | 18 | 47 |\n\nErschließe aus passenden Vergleichen eine proximate Erklärung für den großen Anstieg. Beschreibe den Weg bis zur Bewegung. Wie gut passt die andere mögliche Ursache? Beziffere dazu ihren Effekt.\n\nManche Männchen fächeln bei Sauerstoffmangel besonders ausdauernd. Das kostet Kraft und lässt weniger Zeit für weitere Paarungen. Die Neigung dazu ist teilweise erblich. Im Modell befruchtet ein ausdauerndes Männchen im Lauf seines Lebens im Mittel 150 Eier, ein weniger ausdauerndes 210. Aus 3 % der von ausdauernden Männchen befruchteten Eier gehen Junge hervor, die das fortpflanzungsfähige Alter erreichen. Bei den weniger ausdauernden Männchen sind es 2 %. Ab diesem Alter haben die Nachkommen beider Gruppen im Mittel gleich viele eigene Junge.\n\nErkläre aus ultimater Sicht, welche Neigung sich unter diesen Bedingungen trotz der Kosten ausbreiten könnte. Berechne für beide Gruppen die mittlere Zahl der Nachkommen, die sich später fortpflanzen können, und die Differenz.\n\n**B · Am Nestrand.**\n\nDie Männchen tragen auch Steinchen aus dem Nesteingang fort. Danach kann mehr Wasser durch den Eingang strömen. „Der Fisch räumt den Eingang frei“, sagt Jule. „So kommt mehr Wasser durch. Jetzt ist auch klar, was ihn beim ersten Stein antreibt. Er weiß schon vorher, wie viel Wasser er später braucht.“\n\nPrüfe Jules Erklärung. Formuliere den brauchbaren Teil fachsprachlich als Funktion. Erkläre, wo sie aus der Funktion eine Ursache macht, und nenne einen beobachtbaren Reiz, den man als Auslöser prüfen könnte.\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Du kannst sie schriftlich oder gesprochen abgeben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "257e99e2-3ce4-5c4c-b828-40edfec6f98e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Am Nest**\n\n**Paddel (Struktur und Funktion):**\n- Ich würde ein breites Paddelblatt nehmen. Bei gleichem Schlag bewegt es mehr Wasser, die Struktur (große Fläche) passt also zur Funktion (viel Wasser transportieren).\n- Ich würde den Strom so richten, dass das sauerstoffreiche Wasser von neben dem Nest über die Eier geführt wird und das sauerstoffärmere Wasser von der Eihülle weggetragen wird. Der Schlag sollte kräftig, aber nicht so stark sein, dass er die Eier wegspült.\n- Transport und Diffusion sind zwei getrennte Vorgänge. Die Strömung transportiert Wasser mit viel Sauerstoff heran und Wasser mit wenig Sauerstoff weg. Der Sauerstoff geht dann durch Diffusion durch die Eihülle ins Ei, getrieben vom Unterschied zwischen außen (hoch) und innen (niedrig). Die Strömung treibt die Diffusion nicht selbst an. Sie hält nur den Sauerstoffgehalt direkt an der Eihülle hoch und damit den Unterschied groß.\n\n**Proximate Erklärung (Tabelle):**\n- Vergleich Sauerstoff, Pumpe schwach: 17 (viel O₂) gegen 46 (wenig O₂), also +29 Schläge.\n- Vergleich Sauerstoff, Pumpe stark: 18 gegen 47, ebenfalls +29.\n- Vergleich Strömung, viel O₂: 17 gegen 18, also +1 (etwa 6 %).\n- Vergleich Strömung, wenig O₂: 46 gegen 47, also +1 (etwa 2 %).\n- Der große Anstieg tritt also bei wenig Sauerstoff auf (etwa das 2,7-Fache), unabhängig von der Strömung. Die Strömung passt als Ursache kaum: Ihr Effekt beträgt nur etwa +1 Schlag, der des Sauerstoffs +29.\n- Mögliche proximate Erklärung: Wenig Sauerstoff am Kopf löst das schnellere Fächeln aus. Der Weg: Sinneszellen am Kopf messen den Sauerstoffgehalt, melden das über Nerven an das Gehirn, das Gehirn verarbeitet das, und Nerven steuern die Flossenmuskeln an. Die Muskeln schlagen die Brustflossen häufiger. Die Daten zeigen den Zusammenhang. Den Weg über Sinneszellen und Gehirn habe ich aus der Beschreibung übernommen, die Tabelle belegt ihn nicht.\n\n**Ultimate Erklärung und Rechnung:**\n- Ausdauernd: 150 · 0,03 = 4,5 Nachkommen, die sich später fortpflanzen können.\n- Weniger ausdauernd: 210 · 0,02 = 4,2 Nachkommen.\n- Differenz: 4,5 − 4,2 = 0,3 zugunsten der ausdauernden Männchen (etwa 7 % mehr).\n- Obwohl ausdauernde Männchen weniger Eier befruchten, kommen von ihren Eiern mehr durch. Sie haben im Mittel mehr Nachkommen, die sich selbst fortpflanzen. Die Neigung ist teilweise erblich, also geben sie sie häufiger weiter, und die Neigung zu ausdauerndem Fächeln bei Sauerstoffmangel könnte sich über Generationen ausbreiten.\n- Voraussetzungen sind die Erblichkeit und die Annahme, dass die Nachkommen später gleich viele Junge haben. Der Vorteil ist im Modell klein (0,3), die Ausbreitung wäre also langsam.\n\n**Teil B · Am Nestrand**\n\n- **Brauchbarer Teil (Funktion):** Das Entfernen der Steinchen vergrößert den Durchfluss durch den Eingang. Dadurch kommt mehr sauerstoffreiches Wasser zu den Eiern, und die Sauerstoffversorgung der Eier wird besser.\n- **Wo Jule Funktion zur Ursache macht:** „Er weiß schon vorher, wie viel Wasser er später braucht“ und „was ihn antreibt“ erklären das Verhalten mit seinem späteren Nutzen. Eine spätere Wirkung kann aber nicht die Ursache für eine Handlung jetzt sein. Zudem unterstellt Jule dem Fisch Planung und Wissen, was sich nicht beobachten lässt. Was den Fisch auslöst, sagt die Funktion nicht.\n- **Beobachtbarer Auslöser:** Möglich wären Steinchen im Eingang (sichtbar oder fühlbar) oder eine schwache Strömung beziehungsweise wenig Sauerstoff am Eingang.\n- **Prüfung:** Dieselben Männchen bekommen in zufälliger Reihenfolge mit Pausen Nester mit Steinchen im Eingang oder ohne, gleich viele und gleich große. Ich zähle, wie oft sie Steinchen forttragen. Man könnte auch Strömung und Sauerstoff am Eingang getrennt einstellen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Strömung über dem Nest“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Paddel (3/3):** Du hast die Struktur (breites Blatt, mehr bewegtes Wasser) mit der Funktion verbunden. Du hast den Strom von der sauerstoffreichen Seite über die Eier gerichtet. Transport und Diffusion hast du sauber getrennt: Die Strömung hält das Gefälle an der Eihülle groß, die Diffusion läuft durch die Hülle.\n- **A2, Auslöser (3/3):** Du hast beide passenden Vergleiche gezogen. Sauerstoff bringt jeweils +29 Schläge, Strömung nur +1. Als Weg hast du Sinneszellen, Gehirn, Nerven und Flossenmuskeln genannt. Dabei hast du ehrlich angemerkt, dass die Tabelle nur den Zusammenhang belegt und nicht den Weg.\n- **A3, Selektion (3/3):** Du hast 150 · 0,03 = 4,5 und 210 · 0,02 = 4,2 berechnet, die Differenz ist 0,3. Entscheidend ist, dass du mit den Nachkommen argumentiert hast, die sich selbst fortpflanzen können, und nicht mit der Zahl befruchteter Eier. Die Voraussetzungen (Erblichkeit, gleiche Fortpflanzung der Nachkommen) und die langsame Ausbreitung hast du ebenfalls genannt.\n- **B, Jules Erklärung (3/3):** Du hast die Funktion fachsprachlich formuliert. Du hast erkannt, dass der spätere Nutzen nicht die Ursache der Handlung jetzt sein kann und dass „weiß vorher“ eine nicht beobachtbare Absicht unterstellt. Als Auslöser hast du Steinchen im Eingang oder die Strömung am Eingang genannt. Dazu hast du ein sauberes Testdesign mit denselben Männchen, zufälliger Reihenfolge und Pausen vorgeschlagen.\n\n**Zur Musterlösung:** Sie stimmt in allen Kernpunkten mit deiner Lösung überein. Sie schlägt bei B die Berührung eines Steins mit der Schnauze als Reiz vor. Dein Vorschlag mit Steinchen im Eingang oder veränderter Strömung ist ebenso plausibel und zählt voll.\n\nAls Nächstes steht „Neuronaler Aufbau“ an. Dabei geht es um den Aufbau einer Nervenzelle und die Funktion ihrer Strukturen. Passt das für dich, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "257e99e2-3ce4-5c4c-b828-40edfec6f98e"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "257e99e2-3ce4-5c4c-b828-40edfec6f98e",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "257e99e2-3ce4-5c4c-b828-40edfec6f98e",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce19b80f-d392-5851-ac92-750c85adfb3e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 21.6
+   }
+  }
+ ]
+}

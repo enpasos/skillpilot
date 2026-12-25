@@ -1,0 +1,1143 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "3b7709ff-75cf-5660-a816-8685641638fb",
+ "label": "how-does-a-floodplain-forest-regain-its-species",
+ "title": "Wie wird ein Auwald wieder artenreich?",
+ "taskId": "0fab9178-e3ec-5605-b411-663509eb01b9",
+ "contentSha256": "sha256:30514f8f389d7ab2e1652089eac1a904d68b04c3278bd7047544d60f1369bfa7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 110: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 110: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll retry with the registered one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 146,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/manual/walk-manual-transcript-146.json",
+   "finalSha256": "sha256:23aefd3951133c3ae9c1766c0c71dcf211eabc6c53e912e8d703a596d355136a",
+   "sha256": "sha256:5dd864e1f4999f74fff83962423750e1edecf8942e36572f7403958fa8d675a4",
+   "bytes": 672724,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 106,
+   "firstGoalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 105
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+     "completed": true,
+     "turn": 107,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+     "completed": true,
+     "turn": 113,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5",
+     "completed": true,
+     "turn": 115,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 109,
+   "conversation": 21,
+   "stoppedAtGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 110,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0fab9178-e3ec-5605-b411-663509eb01b9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e248ba2ab2f8b2fb71828a5014ef51343f6d02c939a23e99651677aa99bbd50f",
+    "rubricRevision": "sha256:7eefc10bdac6ece567c62e7af53579429ea79e15742dd9dc15c7a254b761b356",
+    "fingerprint": "sha256:e5bfd0497c6836c7c92623c50ab5ab79e70d4fa02ff5c655c9664d411bb12987",
+    "passedAt": "2026-12-25T08:57:10.872107Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 116,
+   "taskCoverage": 1,
+   "handedInTurn": 117,
+   "evaluatedInTurn": 117,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 117,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 117,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e248ba2ab2f8b2fb71828a5014ef51343f6d02c939a23e99651677aa99bbd50f",
+    "rubricRevision": "sha256:7eefc10bdac6ece567c62e7af53579429ea79e15742dd9dc15c7a254b761b356",
+    "fingerprint": "sha256:e5bfd0497c6836c7c92623c50ab5ab79e70d4fa02ff5c655c9664d411bb12987",
+    "passedAt": "2026-12-25T08:57:10.872107Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "52eda3e1-4d0c-5c41-b177-a749e068e5a7",
+   "toTitle": "Wiedervernaessung eines Niedermoors",
+   "to": {
+    "outside": true
+   },
+   "turn": 118,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 105,
+   "goalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 108,
+   "goalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 114,
+   "goalId": "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 116,
+   "goalId": "0fab9178-e3ec-5605-b411-663509eb01b9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 118,
+   "goalId": "52eda3e1-4d0c-5c41-b177-a749e068e5a7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 110,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll retry with the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:53:43.973Z",
+   "endedAt": "2026-12-25T08:54:31.590Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:54:32.287Z",
+   "endedAt": "2026-12-25T08:57:29.855Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "05ff76d0-5850-5984-9855-45e77f06a94e": "Biodiversität schützen",
+  "7749de90-68f4-53a6-b474-b6414f16f09e": "Renaturierung und Wiederansiedlung",
+  "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5": "Schutz- und Managementstrategien",
+  "0fab9178-e3ec-5605-b411-663509eb01b9": "Ein Sommer an der Flussgabelung",
+  "52eda3e1-4d0c-5c41-b177-a749e068e5a7": "Wiedervernaessung eines Niedermoors",
+  "788cda1f-8ca3-5241-8d73-50d9952e9da3": "Untersuchungsbefunde fachübergreifend deuten"
+ },
+ "cost": {
+  "coachUsd": 1.014,
+  "learnerUsd": 0.38,
+  "totalUsd": 1.394
+ },
+ "startedAt": "2026-12-25T08:53:43.973Z",
+ "finishedAt": "2026-12-25T08:57:29.855Z",
+ "transcript": [
+  {
+   "index": 105,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biodiversität schützen\n\nUnter einer alten Stieleiche im Auwald wachsen junge Rotbuchen. Kleine Eichen findest du kaum, obwohl überall Eicheln liegen. Würde es helfen, die Lücken zwischen den Buchen mit jungen Eichen zu bepflanzen?\n\n**Die Idee:**\n- **Was der Deich ändert:** Ein Auwald wächst dort, wo ein Fluss immer wieder über die Ufer tritt. Hält ein Deich das Hochwasser fern, fällt der Vorteil der Eichen weg. Junge Stieleichen vertragen Staunässe zeitweise besser als junge Rotbuchen, weil dann wenig Sauerstoff an die Wurzeln kommt. Nach einer Überflutung haben die Eichen so oft weniger Konkurrenz. Hinter dem Deich wachsen im Schatten die Buchen gut weiter, und den Eichen fehlt unter dem dichten Blätterdach das Licht.\n- **Warum der Nachwuchs zählt:** Der Blaue Eichen-Zipfelfalter legt seine Eier an Eichenknospen ab. Seine Raupen fressen Knospen, Blüten und junge Blätter von Eichen, und ein Buchenwald bietet ihnen das nicht. Fällt die letzte blühende Eiche, kann ein frisch gepflanzter Baum sie im nächsten Frühjahr nicht ersetzen.\n- **Ebenen der Biodiversität:** Hier geht es vor allem um die Artenvielfalt. Dazu kommen die erblichen Unterschiede innerhalb einer Art und die Vielfalt der Ökosysteme.\n- **Schutzstrategie:** Alte Eichen bleiben stehen, in hellen Lücken können junge Eichen nachwachsen, und der Fluss sollte den Wald wo möglich wieder zeitweise überfluten. Über Jahre prüft man, ob die jungen Eichen über die Sträucher hinauswachsen und ob der Falter weiter Eier ablegt. Junge Eichen zu pflanzen reicht allein nicht.\n\n**Deine Aufgabe: Ein Streifen quer durch den Obstgarten**\nIn einem Obstgarten frisst eine Laufkäferart nachts die Raupen, die an den Früchten nagen. Die Käfer überwintern unter dem Laub einer Hecke. Im Frühjahr laufen sie nur dort weit in den Garten hinein, wo der Boden dicht bewachsen ist. Das Beispiel ist erfunden.\n\nFür die Erntewagen muss ein Teil des Gartens kurz gemäht sein. Der Betrieb hat zwei Möglichkeiten:\n- die Hecke verbreitern und die ganze Wiese kurz halten, oder\n- die Hecke so lassen und von dort hohe Grasstreifen bis zwischen die Obstbäume stehen lassen.\n\n1. Was könnte ein Verlust der Käfer für die Ernte bedeuten?\n2. Begründe, welchen Plan du zum Schutz der Käfer vorziehst.\n3. Wie könntest du im Frühjahr prüfen, ob die Käfer auch in der Mitte des Gartens vorkommen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7749de90-68f4-53a6-b474-b6414f16f09e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biodiversität schützen\n\nDu hast hier schon einiges geschafft: 44 von 62 Zielen in diesem Halbjahr sind gemeistert. Heute geht es um die Frage, warum Biodiversität wichtig ist und wie man sie schützt.\n\n**Der Auwald als Beispiel:** Unter einer alten Stieleiche wachsen junge Rotbuchen, kleine Eichen fehlen fast. Ein Deich hält das Hochwasser seit Langem vom Wald fern. Im Schatten kommen junge Buchen gut zurecht. Die jungen Eichen bekommen unter dem dichten Blätterdach zu wenig Licht. Bei Überflutung ist es umgekehrt. Dann haben die Eichen weniger Konkurrenz, weil sie zeitweise Nässe besser vertragen als Buchen. Der Blaue Eichen-Zipfelfalter lebt von Eichenknospen, Blüten und jungen Blättern. Verschwinden die Eichen, verschwindet auch der Falter. Eine neu gepflanzte Eiche ersetzt eine alte nicht sofort.\n\n**Ein Schutzansatz:** Alte Eichen bleiben stehen. In hellen Lücken können junge Eichen nachwachsen. Wo es möglich ist, darf der Fluss den Wald wieder zeitweise überfluten. Über Jahre prüft man dann, ob die jungen Eichen wachsen und der Falter weiter Eier ablegt.\n\nJetzt bist du dran. Hier ist eine neue Aufgabe zum Üben, in der du das selbst anwendest:\n\n**Ein Streifen quer durch den Obstgarten**\nIn einem Obstgarten frisst eine Laufkäferart nachts die Raupen, die an den Früchten nagen. Die Käfer überwintern unter dem Laub einer Hecke. Im Frühjahr laufen sie nur dort weit in den Garten hinein, wo der Boden dicht bewachsen ist. Das Beispiel ist erfunden.\n\nFür die Erntewagen muss ein Teil des Gartens kurz gemäht sein. Der Betrieb kann entweder\n- **Plan A:** die Hecke verbreitern und die ganze Wiese kurz halten, oder\n- **Plan B:** die Hecke so lassen und von dort hohe Grasstreifen bis zwischen die Obstbäume stehen lassen.\n\n1. Was könnte ein Verlust der Käfer für die Ernte bedeuten?\n2. Begründe, welchen Plan du zum Schutz der Käfer vorziehst.\n3. Wie könntest du im Frühjahr prüfen, ob die Käfer auch in der Mitte des Gartens vorkommen?\n\nSchreib mir gern deine Ideen. Wenn du unsicher bist, erkläre ich dir auch einzelne Punkte noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7749de90-68f4-53a6-b474-b6414f16f09e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Käfer fressen nachts die Raupen, die an den Früchten nagen. Wenn sie verschwinden, gibt es wahrscheinlich mehr Raupen und mehr Fraßschäden an den Früchten. Die Ernte könnte also kleiner oder schlechter werden, und der Betrieb müsste vielleicht mehr Insektizide einsetzen.\n\n**2.** Ich würde Plan B nehmen. Die Käfer überwintern in der Hecke und laufen im Frühjahr nur dort weit in den Garten, wo der Boden dicht bewachsen ist. Bei Plan A ist die ganze Wiese kurz, also gibt es keinen dichten Bewuchs. Eine breitere Hecke hilft beim Überwintern, aber die Käfer kämen dann nicht bis zu den Obstbäumen. Bei Plan B bleiben die hohen Grasstreifen als Wege von der Hecke zwischen die Bäume. So können die Käfer dorthin, wo die Raupen sind. Die Erntewagen brauchen nur einen Teil kurz gemäht, das geht auch bei B.\n\n**3.** Ich würde im Frühjahr Bodenfallen aufstellen, zum Beispiel eingegrabene Becher, deren Rand auf Bodenhöhe liegt. Ein paar stelle ich in der Mitte des Gartens auf, ein paar in der Nähe der Hecke zum Vergleich, und zwar jeweils gleich viele und über dieselben Nächte. Am Morgen zähle ich, wie viele Laufkäfer der Art in jedem Becher sind, und lasse sie danach wieder frei. Wenn in der Mitte auch Käfer drin sind, kommen sie dort vor. Weil die Käfer nachts aktiv sind, ist die Fangzeit über Nacht sinnvoll. Ich würde das mehrmals wiederholen, damit ein einzelner Zufall nicht das Ergebnis bestimmt. Ich würde außerdem auch Becher in einem kurz gemähten Bereich aufstellen und vergleichen, ob dort weniger Käfer ankommen als in den Grasstreifen.",
+   "coach": [
+    "Dein Ziel „Biodiversität schützen“ ist gemeistert und gespeichert. Du hast alle drei Punkte der Aufgabe sauber und selbstständig gelöst.\n\n- **Folgen für die Ernte:** Du hast die Kette richtig hergeleitet. Ohne Käfer gibt es mehr Raupen, mehr Fraßschäden und damit weniger oder schlechtere Ernte. Auch dass dann mehr Insektizide nötig werden könnten, ist ein guter Gedanke.\n- **Planvergleich:** Du hast Winterquartier und Jagdgebiet gemeinsam betrachtet. Plan A sichert nur das Überwintern in der Hecke. Plan B hält zusätzlich über die Grasstreifen den Weg zu den Raupen frei. Dass die Erntewagen auch bei B genug kurz gemähte Fläche haben, hast du ebenfalls bedacht.\n- **Prüfung im Frühjahr:** Das war besonders stark. Du schlägst Bodenfallen vor, eine gleiche Zahl an Fallen in der Gartenmitte und nahe der Hecke und dieselben Nächte für alle. Du berücksichtigst, dass die Käfer nachts aktiv sind. Du wiederholst die Fänge mehrmals und lässt die Käfer wieder frei. Der Vergleich mit einem kurz gemähten Bereich passt gut zu deiner Begründung für Plan B.\n\nAls Nächstes schlägt SkillPilot **„Renaturierung und Wiederansiedlung“** vor. Dort planst und bewertest du Strategien, die beides verbinden. Passt das für dich, oder möchtest du vorher noch etwas zum Thema Biodiversität klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7749de90-68f4-53a6-b474-b6414f16f09e"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Renaturierung und Wiederansiedlung\n\nHier geht es darum, für ein Gebiet Strategien zu planen und zu bewerten, die Renaturierung und Wiederansiedlung verbinden. Ein Beispiel dazu:\n\n**Der begradigte Bach:** Früher schlängelte sich ein Bach durch die Wiese. Heute fließt er schnurgerade zwischen Steinplatten. Eine Fischart ist verschwunden, im Nachbarbach lebt sie noch. Setzt man dort einfach Fische ein, sieht man bald große Tiere. Die Jungfische werden aber von der schnellen Strömung abgetrieben, denn die ruhigen Buchten hinter umgestürzten Stämmen fehlen. Der nächste Jahrgang geht verloren.\n\n- **Renaturierung** stellt Bedingungen wieder her, unter denen natürliche Vorgänge erneut ablaufen können. Hier könnten Steinplatten streckenweise entfernt werden, damit der Bach seitlich Platz bekommt und sich hinter Holz wieder Buchten bilden.\n- **Wiederansiedlung** bringt eine Art gezielt an einen Ort zurück, an dem sie verschwunden ist. Das lohnt sich vor allem dann, wenn die Fische nicht selbst zurückwandern können, zum Beispiel wegen eines hohen Wasserfalls. Vorher wird geprüft, ob die Tiere geeignet sind und ob die Entnahme den Bestand im Nachbarbach gefährden würde.\n- **Monitoring** ist die regelmäßige Beobachtung. Dieselben Stellen werden mehrere Jahre lang gleich untersucht. Wenn im Bach geschlüpfte Fische später selbst Junge haben, hält sich der Bestand aus eigener Kraft.\n\nJetzt wendest du das selbst an:\n\n**Samen im Sand**\nAuf einer Binnendüne, einem Sandhügel fern der Küste, hielten Wind und weidende Schafe früher Sandflächen offen. Seit die Schafe weg sind, bedeckt dichtes Gras die Düne. Ein einjähriges Kraut ist verschwunden. Es keimt nur auf offenem Sand und stirbt nach der Samenreife ab. Seine Samen können viele Jahre im Boden überdauern. Der Fall ist erfunden.\n\nEin Team könnte sofort Samen aus einem kleinen Bestand auf der Nachbardüne aussäen. Es könnte auch zuerst wieder einzelne Stellen durch Schafe freihalten. Fressen die Schafe die Blüten, entstehen dort keine Samen.\n\n1. Bewerte die sofortige Aussaat.\n2. Plane, wann und wo Schafe weiden sollen und unter welcher Bedingung du später eine Aussaat empfehlen würdest.\n3. Im nächsten Frühjahr wachsen auf den freigelegten Stellen ohne Aussaat zahlreiche Pflanzen des Krauts. Erkläre, wie du deinen Plan änderst.\n4. Wie könntest du prüfen, ob aus den Samen dieser Pflanzen neue Pflanzen wachsen können?\n\nSchreib mir deine Ideen. Wenn etwas unklar ist, erkläre ich es gern noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt bei „Biodiversität schützen“ ist gespeichert. Wenn du wiederkommst, starte auf skillpilot.com einfach neu mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll retry with the registered one.",
+    "Dein aktives Lernziel: Renaturierung und Wiederansiedlung\n\nWillkommen zurück! Du stehst mitten in diesem Ziel. Ich sehe nicht, was du in früheren Sitzungen schon gelöst hast. Deshalb zuerst eine Frage: Welche Aufgaben oder Teile dieses Ziels hast du schon bearbeitet?\n\n**Worum es geht:** Ein Bach wurde begradigt, und eine Fischart ist verschwunden. Im Nachbarbach lebt sie noch. Soll man gleich Fische umsiedeln? Meist nicht. Zuerst muss man klären, ob die Jungfische im Bach überhaupt Bedingungen zum Aufwachsen finden, zum Beispiel ruhige Buchten hinter Totholz. Das ist **Renaturierung**: Man stellt Bedingungen wieder her, damit natürliche Vorgänge erneut ablaufen. Eine **Wiederansiedlung** kommt infrage, wenn die Art selbst nicht zurückkommen kann, etwa wegen eines hohen Wasserfalls. Vorher prüft man, ob die Spendertiere geeignet sind und ob die Entnahme den dortigen Bestand gefährdet. Ob der Plan aufgeht, zeigt das **Monitoring**: Man untersucht über Jahre dieselben Stellen auf die gleiche Weise.\n\n**Aufgabe: Samen im Sand**\n\nAuf einer Binnendüne, einem Sandhügel fern der Küste, hielten Wind und weidende Schafe früher Sandflächen offen. Seit die Schafe weg sind, bedeckt dichtes Gras die Düne. Ein einjähriges Kraut ist verschwunden. Es keimt nur auf offenem Sand und stirbt nach der Samenreife ab. Seine Samen können viele Jahre im Boden überdauern. Der Fall ist erfunden.\n\nEin Team könnte sofort Samen aus einem kleinen Bestand auf der Nachbardüne aussäen. Es könnte auch zuerst wieder einzelne Stellen durch Schafe freihalten. Fressen die Schafe die Blüten, entstehen dort keine Samen.\n\n1. Bewerte die sofortige Aussaat.\n2. Plane, wann und wo Schafe weiden sollen und unter welcher Bedingung du später eine Aussaat empfehlen würdest.\n3. Im nächsten Frühjahr wachsen auf den freigelegten Stellen ohne Aussaat zahlreiche Pflanzen des Krauts. Erkläre, wie du deinen Plan änderst. Wie könntest du prüfen, ob aus den Samen dieser Pflanzen neue Pflanzen wachsen können?\n\nSchreib gern deine ersten Ideen. Wenn dir ein Teil unklar ist, erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+      "expectedStateVersion": "76"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+      "expectedStateVersion": 76
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe von diesem Ziel noch nichts bearbeitet, die Aufgabe ist neu für mich. Meine erste Idee: Sofort aussäen bringt wohl wenig, weil die Samen im dichten Gras nicht keimen können. Man sollte zuerst Sandstellen mit Schafen offenhalten und prüfen, ob dort vielleicht noch Samen im Boden liegen.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast zwei Dinge erkannt: Die Samen brauchen offenen Sand zum Keimen, und im Boden kann noch eine Samenbank liegen. Es fehlen noch drei Punkte.\n\n**Was an deiner Idee schon stimmt**\n- Dichtes Gras verhindert die Keimung. Die sofortige Aussaat würde also wahrscheinlich verpuffen.\n- Erst den Lebensraum wiederherstellen und dann prüfen, ob eine Wiederansiedlung überhaupt nötig ist, ist genau die Reihenfolge der Renaturierung.\n\n**Was noch fehlt**\n1. **Risiko für den Nachbarbestand:** Der Bestand auf der Nachbardüne ist klein. Überleg, was passiert, wenn man dort Samen entnimmt. Das Kraut stirbt nach der Samenreife ab, und die Samen sind seine einzige Fortpflanzung.\n2. **Wann und wo die Schafe weiden:** Du hast gesagt, dass man Stellen offenhält. Das Kraut keimt nur auf offenem Sand, und die Schafe fressen die Blüten. Wann im Jahr sollten sie also auf einer Fläche weiden, und was heißt das für andere Flächen?\n3. **Bedingung für eine spätere Aussaat:** Wovon würdest du abhängig machen, ob man doch noch aussät? Woran würdest du erkennen, dass die Samenbank leer ist?\n\nDer Teil mit dem nächsten Frühjahr ist noch offen: Auf den offenen Stellen wachsen ohne Aussaat viele Pflanzen. Wie änderst du deinen Plan? Und wie prüfst du, ob diese Pflanzen selbst wieder Nachwuchs hervorbringen?\n\nDu kannst die Punkte einzeln oder zusammen beantworten. Wenn du bei einem Teil unsicher bist, sag es mir. Dann erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich versuche, die drei fehlenden Punkte und den Teil mit dem Frühjahr zu beantworten.\n\n**1. Risiko für den Nachbarbestand:** Das Kraut ist einjährig und stirbt nach der Samenreife ab. Die Samen sind also seine einzige Fortpflanzung. Nehmen wir dort viele Samen weg, fehlt im nächsten Jahr der Nachwuchs, und der kleine Bestand könnte zusammenbrechen. Deshalb würde ich dort höchstens sehr wenige Samen entnehmen, und erst, wenn sicher ist, dass es anders nicht geht.\n\n**2. Schafe:** Ich würde nur Teilflächen beweiden, damit der Sand offen wird und das Gras kurz bleibt. Die Schafe sollen dort nicht während der Blüte- und Samenreifezeit weiden, also nicht im Sommer. Besser wäre das Frühjahr vor der Blüte oder der Herbst nach der Samenreife. Andere Flächen lasse ich im Sommer ungeweidet (eingezäunt), damit die Pflanzen blühen und Samen bilden können. Die Flächen wechseln sich von Jahr zu Jahr ab.\n\n**3. Bedingung für eine Aussaat:** Ich würde erst nach einigen Jahren mit offenem Sand entscheiden, zum Beispiel nach 2 bis 3 Jahren. Wenn auf den offenen Stellen immer noch kein Keimling auftaucht, kann ich Bodenproben nehmen und im Keimtest prüfen, ob daraus etwas wächst. Wächst nichts, ist die Samenbank wohl leer. Dann würde ich eine kleine Menge Samen von der Nachbardüne aussäen, aber nur, wenn die Entnahme den dortigen Bestand nicht gefährdet.\n\n**Nächstes Frühjahr (viele Pflanzen ohne Aussaat):** Dann war die Samenbank doch noch da, und eine Aussaat ist nicht nötig. Ich würde sie ganz streichen und die Samen von der Nachbardüne in Ruhe lassen. Stattdessen würde ich die Stellen mit den Pflanzen im Sommer vor Schafen schützen, damit sie blühen und Samen bilden. Beweidet wird erst danach.\n\n**Prüfen, ob die neuen Pflanzen Nachwuchs bringen:** Ich würde im Sommer zählen, wie viele Pflanzen blühen und Früchte ansetzen. Im Jahr danach zähle ich auf denselben Stellen und auf dieselbe Weise die Keimlinge. Sind es wieder Pflanzen auf offenem Sand, hat sich das Kraut selbst fortgepflanzt. Zusätzlich könnte ich ein paar Samen einsammeln und auf Sand keimen lassen. Das wäre ein Keimtest, der zeigt, ob die Samen keimfähig sind.\n\nIst das so richtig, oder fehlt noch etwas Wichtiges?",
+   "coach": [
+    "Das ist stark. Deine Punkte 1 bis 3 reichen mir als Nachweis. Du hast die Aussaat bewertet, die Beweidung auf Keimung und Samenreife abgestimmt und die Aussaat von einem Ergebnis abhängig gemacht. Dass du im Frühjahr die Aussaat streichst und die Pflanzen im Sommer schützt, ist gut begründet. Der Keimtest an eingesammelten Samen ist ein sinnvoller Prüfschritt.\n\nEine Lücke bleibt bei der letzten Teilaufgabe, nämlich bei der Unterscheidung von **neuem Nachwuchs** und **Keimlingen aus alten Samen**. Du schreibst: Wenn im Folgejahr auf denselben Stellen wieder Keimlinge stehen, hat sich das Kraut selbst fortgepflanzt. Das gilt nicht sicher. Dort liegt ja noch die alte Samenbank, die schon die ersten Pflanzen hervorgebracht hat. Keimlinge im Folgejahr könnten also auch aus alten Samen stammen.\n\n**Nachfrage:** Wie könntest du so prüfen, dass sich die beiden Quellen trennen lassen? Du kannst zum Beispiel überlegen, was man mit den Samen der blühenden Pflanzen oder mit einer Vergleichsfläche machen könnte. Und woran würdest du erkennen, dass sich ein Bestand wirklich aus eigener Kraft hält?\n\nWenn du magst, erkläre ich dir die Idee der Samenbank noch einmal an einem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Stimmt, das habe ich übersehen: Die alte Samenbank liefert im Folgejahr ja weiter Keimlinge, auch wenn die neuen Pflanzen gar keine Samen gebildet haben.\n\n**Samen der Pflanzen von den alten trennen:**\n- Ich würde einige blühende Pflanzen im Sommer mit einem feinen Netz oder Gazebeutel umhüllen und andere frei lassen. So sehe ich, ob Samen gebildet werden. Reife Samen einzelner Pflanzen sammle ich und zähle sie.\n- Dann mache ich eine Vergleichsfläche: Auf einer Probefläche nehme ich vor der Samenreife alle Blüten ab, sodass dort kein neuer Samen entsteht. Im Folgejahr keimen dort nur Samen aus der alten Samenbank. Auf einer Fläche, wo die Pflanzen ungestört Samen bilden, keimen alte und neue Samen zusammen. Ist die Keimlingszahl auf der ungestörten Fläche deutlich höher als auf der Vergleichsfläche, stammt der Unterschied aus dem neuen Nachwuchs.\n- Die Flächen müssen gleich sein (gleicher Sand, gleiche Größe, gleiche Beweidung), sonst vergleiche ich Unterschiedliches.\n\n**Woran ich erkenne, dass sich der Bestand selbst hält:** Die Zahl der Pflanzen bleibt über mehrere Jahre gleich oder steigt, und zwar auch dann, wenn die alte Samenbank weitgehend aufgebraucht ist. Dazu zähle ich jedes Jahr auf denselben Stellen und auf dieselbe Weise (Monitoring). Außerdem sollten die Samen im Keimtest keimen, und es sollten auch auf neu freigelegten Stellen Pflanzen auftauchen, ein Zeichen, dass Samen verbreitet werden.\n\nIst das so richtig, oder fehlt noch etwas?",
+   "coach": [
+    "Ja, das ist richtig. Dein Ergebnis ist gespeichert: **„Renaturierung und Wiederansiedlung“ ist gemeistert.**\n\nDas hast du allein gezeigt:\n- Du hast die sofortige Aussaat bewertet. Dichtes Gras verhindert die Keimung, und die Entnahme würde den kleinen Nachbarbestand gefährden.\n- Du hast die Beweidung auf Keimung und Samenreife abgestimmt. Dazu gehören Teilflächen, wechselnde Zeiten und ungeweidete Sommerflächen. Eine Aussaat machst du von Keimtest und Monitoring abhängig.\n- Du hast den Plan nach dem Fund begründet geändert und neuen Nachwuchs von Keimlingen aus der alten Samenbank getrennt. Dafür hast du Gazebeutel, eine Vergleichsfläche ohne neue Samen und gleiche Bedingungen auf allen Flächen vorgeschlagen.\n- Du hast Monitoring als Kriterium dafür genannt, dass sich ein Bestand selbst hält.\n\nEin kleiner Zusatz: Samenverbreitung auf neu freigelegte Stellen ist ein guter Hinweis darauf, dass der Bestand sich selbst hält. Auch eine Altersstruktur, also Pflanzen aus mehreren Jahrgängen, spräche dafür.\n\nAls Nächstes schlage ich **„Schutz- und Managementstrategien“** vor. Dabei beurteilst du Maßnahmen, die Lebensgemeinschaften stabilisieren. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+      "expectedStateVersion": 76
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7749de90-68f4-53a6-b474-b6414f16f09e",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schutz- und Managementstrategien\n\nBei diesem Ziel beurteilst du Maßnahmen, die eine Lebensgemeinschaft stabil halten. Hast du dazu schon etwas bearbeitet? Falls ja, sag mir kurz, was. Sonst starten wir neu.\n\n**Ein Beispiel zum Einstieg:** Am Fluss ist nach einem Hochwasser ein Fußweg weggebrochen. Man könnte ihn mit einer Mauer sichern oder weiter hinten neu bauen. Wenn die Mauer das flache, bewachsene Ufer ersetzt, verlieren Libellenlarven ihren Lebensraum. Sie jagen dort zwischen Pflanzen und klettern zum Schlüpfen an Halmen hoch. Eine Maßnahme beurteilt man danach, was sie kostet (hier Nutzung, Geld oder Heu) und was sie für die Lebensgemeinschaft bedeutet. Wenn man die Folgen nicht genau kennt, rechnet man mit Untergrenzen oder Schätzungen. Außerdem muss man später prüfen, ob die Maßnahme wirkt, zum Beispiel durch regelmäßiges Zählen an denselben Stellen.\n\n**Aufgabe: Wie viel Heu bleibt für den Hof?**\n\nIn einer Auenwiese überwintern die Eier einer Heuschreckenart in trockenen Halmen. Im Sommer jagen Vögel auf der Wiese nach den Heuschrecken. Ein Hof mäht die Wiese im Herbst für Heu und entfernt dabei die Halme samt Eiern. Der Fall und die Daten sind erfunden.\n\n| Teil der Wiese | Fläche | Eier je Quadratmeter im Mittel |\n| --- | --- | --- |\n| Hang | 400 m² | 6 |\n| Senke | 800 m² | 4 |\n\nFür den Winter soll ein Teil der Wiese ungemäht bleiben. Der Hof könnte auf das Heu vom Hang verzichten. Lässt er stattdessen das Gras in der Senke stehen, verliert er doppelt so viel Heu. In nassen Wintern steht die Senke so lange unter Wasser, dass dort nur ein Viertel der Eier überlebt. Am Hang überleben in solchen Wintern drei Viertel.\n\n1. Schätze für jeden Teil der Wiese ab, wie viele Eier dort einen nassen Winter überleben, wenn er ungemäht bleibt.\n2. Beurteile die Pläne für den Hof und für die Lebensgemeinschaft.\n3. Welche Angaben fehlen dir für trockene Winter, und wie könnten sie deine Entscheidung ändern?\n\nSchreib gern deinen Rechenweg dazu. Wenn du bei einem Teil nicht weiterkommst, erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5",
+      "expectedStateVersion": 77
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "788cda1f-8ca3-5241-8d73-50d9952e9da3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5",
+      "expectedStateVersion": 78
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu diesem Ziel habe ich noch nichts bearbeitet, wir starten neu.\n\n**1. Überlebende Eier im nassen Winter (ungemäht)**\n- Hang: 400 m² · 6 Eier/m² = 2400 Eier. Davon überleben 3/4: 2400 · 0,75 = 1800 Eier.\n- Senke: 800 m² · 4 Eier/m² = 3200 Eier. Davon überlebt 1/4: 3200 · 0,25 = 800 Eier.\n- Probe: 1800 ist drei Viertel von 2400, und 800 ist ein Viertel von 3200. Das stimmt.\n- Das sind Schätzungen, denn die Eier sind nur als Mittelwert pro m² angegeben.\n\n**2. Beurteilung der Pläne**\nIch nenne den Heuverlust vom Hang 1 Einheit. Die Senke kostet dann 2 Einheiten.\n- Plan A: Hang ungemäht lassen. Der Hof verliert 1 Einheit Heu, und 1800 Eier überleben. Das sind 1800 Eier pro Einheit Heu.\n- Plan B: Senke ungemäht lassen. Der Hof verliert 2 Einheiten, und 800 Eier überleben. Das sind 400 Eier pro Einheit Heu.\n- Plan C: Beides ungemäht lassen. Der Hof verliert 3 Einheiten, und 2600 Eier überleben. Gegenüber Plan A kämen nur 800 Eier dazu, aber 2 Einheiten Heu mehr gingen verloren.\n\nPlan A ist für beide Seiten am besten. Der Hof verliert am wenigsten Heu, und die Lebensgemeinschaft behält die meisten überlebenden Eier, nämlich 1800 statt 800. Die Senke lohnt sich in nassen Wintern nicht, weil sie teuer ist und die Eier dort meist absterben. Plan C schützt die Eier am besten, kostet den Hof aber am meisten. Man könnte ihn nur nehmen, wenn die Vögel sehr knapp an Nahrung wären.\n\n**3. Was für trockene Winter fehlt**\n- Das Überleben der Eier in trockenen Winter, besonders in der Senke und am Hang.\n- Wie oft die Winter nass und wie oft sie trocken sind.\n- Wie viele Heuschrecken aus den Eiern schlüpfen und wie viele Vögel davon abhängen. Ob 1800 Eier für die Vögel genug sind, weiß ich nicht.\n- Wie viel Heu eine Einheit in Kilogramm oder Euro ist und wie viel der Hof mindestens braucht.\n\nWie das die Entscheidung ändern könnte: Die Senke hat 3200 Eier und kostet 2 Einheiten, also 1600 Eier pro Einheit bei 100 % Überleben. Der Hang hat 2400 Eier pro Einheit, multipliziert mit seiner Überlebensrate. Die Senke lohnt sich pro Heu nur, wenn ihre Überlebensrate mehr als das 1,5-Fache der Hangrate beträgt. Bei einer Hangrate über 67 % geht das gar nicht, weil die Senke über 100 % bräuchte. Wenn die Eier am Hang in trockenen Wintern aber sehr schlecht überleben, zum Beispiel nur 30 %, und in der Senke 90 %, würde die Senke besser. Dann wäre ein Wechsel zwischen Hang und Senke je nach Winter oder ein jährlich wechselnder Streifen sinnvoll.\n\nZur Kontrolle würde ich jedes Jahr an denselben Stellen und auf dieselbe Weise Eier und Heuschrecken zählen, außerdem die Vögel im Sommer.",
+   "coach": [
+    "Deine Lösung passt, und **„Schutz- und Managementstrategien“ ist gemeistert und gespeichert.**\n\nDas hast du allein gezeigt:\n- **Abschätzung:** Hang 2400 Eier und davon 1800 überlebend, Senke 3200 Eier und davon 800 überlebend. Dazu hast du eine Probe gerechnet und gesagt, dass es Schätzungen aus Mittelwerten sind.\n- **Beurteilung:** Du hast die Pläne über „Eier pro Einheit Heu“ verglichen. Plan A (Hang ungemäht) ist für den Hof und für die Lebensgemeinschaft am besten. Dass du auch die Folge für das Nahrungsnetz (die Vögel) einbezogen hast, hat gut gepasst.\n- **Fehlende Angaben für trockene Winter:** Du hast Überlebensraten, die Häufigkeit nasser und trockener Winter und den Heubedarf genannt. Mit deiner Schwelle „Die Senke lohnt sich erst bei mehr als dem 1,5-Fachen der Hangrate“ hast du gezeigt, wie sich die Entscheidung ändern könnte. Diese Rechnung stimmt: 2400 gegenüber 1600 Eiern pro Einheit Heu.\n- **Kontrolle:** Du würdest jedes Jahr an denselben Stellen und auf dieselbe Weise zählen.\n\nAls Nächstes schlägt das System **„Ein Sommer an der Flussgabelung“** vor. Das ist eine Prüfung, in der du eine längere Aufgabe selbstständig bearbeitest. Soll ich damit weitermachen, oder möchtest du vorher noch etwas zu diesem Ziel fragen? Du kannst auch ein anderes der angebotenen Ziele wählen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5",
+      "expectedStateVersion": 78
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "914fb22b-e19e-5f5e-adfd-eff27bf5f1f5",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0fab9178-e3ec-5605-b411-663509eb01b9"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Sommer an der Flussgabelung\n\nDas ist eine **Prüfung** und funktioniert wie eine Klausur. Du bearbeitest alle Teile allein und gibst sie einmal komplett ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Du kannst höchstens **12 Punkte** erreichen. Schreib deinen Rechenweg mit auf.\n\n---\n\nEin Fluss teilt sich im Auwald. Seit ein Damm den Südarm absperrt, fließt das ganze Wasser durch den Nordarm. Noch bevor sich der Fluss teilt, pumpen die Bauern Wasser auf ihre Gemüsefelder. Die Sommer werden trockener. Der Fall und die Arten mit Buchstaben sind erfunden. Alle Messwerte und Durchflussangaben sind Beispieldaten.\n\n**A · Wasser für Wald und Felder**\n\nIm Nordarm zerkleinern nur der Flohkrebs F und die Wasserassel W die ins Wasser gefallenen Blätter. Von den kleinen Stücken leben andere Tiere. Für einen Abschnitt des Nordarms ist für zwei Nächte bekannt, wie viel Laub die Tiere jeder Art jeweils höchstens zerkleinern konnten. Rechts steht, wie viel sie gemeinsam tatsächlich zerkleinert haben.\n\n| Nacht | höchstens durch F | höchstens durch W | insgesamt beobachtet |\n| --- | --- | --- | --- |\n| kühl | 86 g | 24 g | 79 g |\n| warm | 31 g | 82 g | 73 g |\n\nPrüfe für jede Nacht, welche Art für die beobachtete Laubmenge unverzichtbar war. Begründe damit, warum es für die Nahrungsversorgung der anderen Tiere wichtig sein kann, beide Arten zu erhalten. Berechne für jede Nacht den Mindestbeitrag der unverzichtbaren Art.\n\nIm Südarm lebte früher die Wasserschnecke S. Ein regelbarer Durchlass im Damm könnte den Arm wieder mit Wasser versorgen. Der Durchfluss gibt an, wie viele Liter Wasser pro Sekunde an einer Stelle vorbeifließen. Im Nordarm bleiben die Stellen mit Laub erst ab 49 l/s unter Wasser. Im Südarm bleiben die früheren Eiablageplätze von S ab 18 l/s unter Wasser. Die Eier vertragen keine Trockenheit. Für die trockensten Wochen künftiger Sommer rechnet man mit 76 l/s vor der Wasserentnahme. Was die Höfe nicht abpumpen, verteilt sich vollständig auf die beiden Arme.\n\nDie Höfe können wie bisher 22 l/s entnehmen. Sie könnten die Pumpe auch so regeln, dass sie bei geringerem Zufluss weniger entnimmt. Weniger Wasser bedeutet weniger Ertrag. Welche Pumpregel empfiehlst du für die Wiederherstellung des Südarms mit anschließender Wiederansiedlung von S? Wäge bei deiner Empfehlung den Schutz der Lebensgemeinschaft in beiden Armen gegen den Ertrag ab. Berechne auch, wie viel die Höfe in den trockensten Wochen höchstens entnehmen dürfen, wenn beide Arme genug Wasser führen sollen.\n\nS heftet ihre Eier nur an freiliegende Steine unter Wasser. Inzwischen bedeckt eine dicke Schlammschicht die Steine. S kann nicht von selbst zurückkehren. Ein Fachteam züchtet außerhalb des Flusses Nachkommen des früheren Bestands. Plane, wie das Team den Südarm für S wiederherstellen kann und wann es die Schnecken aus der Zucht einsetzen sollte. Woran könnte es später erkennen, dass sich der Bestand von selbst hält?\n\n**B · Platz für Boote**\n\nIn einer Bucht am Nordarm verstecken sich Jungtiere von F und W unter Ästen im Wasser vor Räubern. Nur dort überstehen sie in dieser Bucht die ersten Lebenstage. Für eine Bootsgasse wurden Äste entfernt. Vorher bedeckten die Äste 36 m² des Grundes, danach 15 m². Das Team zählte vor und nach dem Eingriff zur gleichen Jahreszeit alle Jungtiere unter den Ästen. Vorher waren es im Mittel 14 Jungtiere je m² bedeckter Fläche, danach 28.\n\n„Jetzt gibt es pro Quadratmeter doppelt so viele Jungtiere“, sagt ein Bootsverleiher. „Das Freiräumen stärkt also die Lebensgemeinschaft. Wir können die Gasse verbreitern.“ Was stimmt an seiner Aussage? Beurteile anhand der Gesamtzahlen und einer möglichen Folge für das Nahrungsnetz, ob sein Vorschlag zur Verbreiterung begründet ist.\n\n---\n\nGib deine Lösung ein, wenn du fertig bist. Wenn du nur einen Teil hast, kannst du ihn abgeben. Er wird dann so bewertet, wie er ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0fab9178-e3ec-5605-b411-663509eb01b9",
+      "expectedStateVersion": 79
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0fab9178-e3ec-5605-b411-663509eb01b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "788cda1f-8ca3-5241-8d73-50d9952e9da3"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0fab9178-e3ec-5605-b411-663509eb01b9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Sommer an der Flussgabelung**\n\n**A · Wasser für Wald und Felder**\n\n**Unverzichtbare Art und Mindestbeitrag**\n- Kühle Nacht: W schafft höchstens 24 g, beobachtet wurden 79 g. Also muss F dabei gewesen sein. F ist unverzichtbar. Mindestbeitrag von F: 79 − 24 = 55 g.\n- Warme Nacht: F schafft höchstens 31 g, beobachtet wurden 73 g. Also ist W unverzichtbar. Mindestbeitrag von W: 73 − 31 = 42 g.\n- Probe: 55 + 24 = 79 und 42 + 31 = 73. Das stimmt.\n\n**Warum beide Arten erhalten?** Je nach Bedingungen (hier kühl oder warm) leistet eine andere Art den Hauptteil. Fällt eine Art aus, würde in manchen Nächten zu wenig Laub zerkleinert. Dann fehlt den Tieren, die von den kleinen Stücken leben, das Futter. Zwei Arten sichern die Versorgung auch bei wechselnden Bedingungen.\n\n**Wasser im Sommer**\n- Bedarf: Nordarm 49 l/s + Südarm 18 l/s = 67 l/s.\n- Zufluss in den trockensten Wochen: 76 l/s. Höchstentnahme: 76 − 67 = **9 l/s**.\n- Probe mit der bisherigen Entnahme: 76 − 22 = 54 l/s. Das sind 13 l/s zu wenig. Entweder bekäme der Südarm nur 54 − 49 = 5 l/s und die Eier würden trocken fallen, oder der Nordarm fiele unter 49 l/s und die Laubstellen trockneten. Mit der bisherigen Entnahme geht die Wiederherstellung nicht.\n- **Empfohlene Pumpregel:** Die Entnahme richtet sich nach dem Zufluss: Entnahme = Zufluss − 67 l/s, höchstens 22 l/s. In den trockensten Wochen darf sie also nur 9 l/s betragen, und unter 67 l/s Zufluss wird nicht gepumpt. Am besten plant man einen kleinen Sicherheitspuffer ein, weil die Werte Schätzungen sind. Der Durchlass wird so eingestellt, dass der Südarm mindestens 18 l/s und der Nordarm mindestens 49 l/s bekommt.\n- **Abwägung:** Der Ertrag sinkt nur in den trockensten Wochen, dort um 13 von 22 l/s (etwa 59 %). In normalen Wochen bleibt die volle Entnahme möglich. Dafür bleiben beide Arme und ihre Lebensgemeinschaften erhalten, auch die Laubzerkleinerer im Nordarm. Eine feste Kürzung das ganze Jahr wäre unnötig teuer für die Höfe. Die bisherige Entnahme würde einen der beiden Arme gefährden.\n\n**Wiederherstellung für S und Wiederansiedlung**\n1. Zuerst den Lebensraum herrichten: Den Durchlass öffnen und mit Spülungen den Schlamm von den Steinen entfernen. Den Schlamm kann man auch von Hand abspülen. Danach prüfen, ob Steine freiliegen, ob das Wasser dauerhaft bleibt (mindestens 18 l/s) und ob Futter und Wasserqualität passen.\n2. Warum S nicht von selbst zurückkommt: Die Steine sind verschlammt, und der Arm war abgesperrt. Deshalb ist eine Wiederansiedlung nötig.\n3. Zeitpunkt: Die Schnecken aus der Zucht erst einsetzen, wenn die Steine frei sind und der Südarm einen Sommer lang mit der Pumpregel genug Wasser geführt hat. Eingesetzt wird vor der Eiablagezeit, zuerst eine kleine Menge. Das Team prüft, ob die Tiere überleben und Eier an die Steine legen.\n4. Woran erkennt man, dass sich der Bestand selbst hält? Das Team zählt jedes Jahr an denselben Stellen und auf dieselbe Weise Eier, Jungschnecken und erwachsene Tiere, auch nach einem trockenen Sommer. Der Bestand hält sich selbst, wenn Gelege und Jungschnecken auftreten, mehrere Jahrgänge vorhanden sind und die Zahl über mehrere Jahre stabil bleibt oder steigt, ohne dass Tiere aus der Zucht nachgesetzt werden.\n\n**B · Platz für Boote**\n\n- Gesamtzahl vorher: 36 m² · 14 = 504 Jungtiere.\n- Gesamtzahl nachher: 15 m² · 28 = 420 Jungtiere.\n- Veränderung: 420 − 504 = −84, also etwa 17 % weniger (84 : 504 ≈ 0,17).\n\n**Was stimmt:** Pro Quadratmeter sind es doppelt so viele Jungtiere. Das ist richtig gezählt. Aber die Tiere drängen sich auf der kleineren Fläche zusammen, weil sie nur unter den Ästen überleben. Das heißt nicht, dass es der Lebensgemeinschaft besser geht. Insgesamt gibt es weniger Jungtiere von F und W.\n\n**Folge für das Nahrungsnetz:** Weniger Jungtiere bedeuten später weniger Flohkrebse und Wasserasseln. Dann wird weniger Laub zerkleinert, und die Tiere, die von den kleinen Stücken leben, haben weniger Futter. Auch Räuber, die F und W fressen, finden weniger Beute. Dazu kommt, dass die Enge vermutlich Konkurrenz und Fraß verstärkt.\n\n**Beurteilung:** Die Verbreiterung ist nicht begründet. Würde man noch mehr Äste entfernen, sänke die Gesamtzahl weiter. Besser wäre es, die Gasse so zu legen, dass die Äste bleiben, oder Ersatzäste in einer anderen Bucht einzubringen. Danach sollte man vor und nach dem Eingriff zur gleichen Jahreszeit weiter alle Jungtiere zählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Bewertung ist „Ein Sommer an der Flussgabelung“ damit gemeistert und gespeichert.\n\n**A1 (3/3):** Die Mindestbeiträge stimmen. In der kühlen Nacht liefert F mindestens 79 − 24 = 55 g, in der warmen Nacht W mindestens 73 − 31 = 42 g. Deine Begründung passt auch: Je nach Bedingungen trägt eine andere Art wesentlich bei, deshalb sichern beide Arten das Futter der anderen Tiere.\n\n**A2 (3/3):** Du hast die Höchstentnahme richtig mit 76 − 49 − 18 = 9 l/s berechnet. Dass die bisherigen 22 l/s nur 54 l/s übrig lassen und der Südarm dann nur 5 l/s bekäme, hast du mit gezeigt. Deine Pumpregel richtet sich nach dem Zufluss. Die Abwägung zwischen dem Ertrag nur in den trockensten Wochen und dem Schutz beider Arme war schlüssig.\n\n**A3 (3/3):** Du setzt die Schnecken erst ein, wenn die Steine frei sind und der Südarm unter der Pumpregel genug Wasser geführt hat. Als Zeichen für einen sich selbst haltenden Bestand hast du Gelege, Jungschnecken, mehrere Jahrgänge und eine stabile Zahl ohne Nachsetzen genannt. Das entspricht der Musterlösung.\n\n**B (3/3):** Die Verdopplung pro Quadratmeter hast du als zutreffend benannt. Die Gesamtzahlen (504 gegenüber 420) zeigen aber einen Rückgang um etwa 17 %. Auch die Folge für das Nahrungsnetz hast du richtig abgeleitet und die Verbreiterung abgelehnt.\n\n**Zur Musterlösung:** Sie kommt zum gleichen Ergebnis. Zwei Ergänzungen von dir gehen darüber hinaus: den Sicherheitspuffer wegen der Schätzwerte und die Ersatzäste in einer anderen Bucht. Die Musterlösung betont zusätzlich, dass die Zählungen allein nicht zeigen, *wodurch* sich die Zahlen verändert haben.\n\nAls Nächstes schlägt das System **„Wiedervernaessung eines Niedermoors“** vor. Das ist eine weitere Prüfung, diesmal zu Biodiversität, Eingriffen, Kohlenstoffbilanz und Managemententscheidungen. Ist das okay, oder möchtest du vorher noch etwas zu dieser Prüfung besprechen? Du kannst auch ein anderes angebotenes Ziel wählen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0fab9178-e3ec-5605-b411-663509eb01b9"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0fab9178-e3ec-5605-b411-663509eb01b9",
+      "expectedStateVersion": 80,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0fab9178-e3ec-5605-b411-663509eb01b9",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "788cda1f-8ca3-5241-8d73-50d9952e9da3"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 25.2
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wiedervernaessung eines Niedermoors\n\nDas ist wieder eine **Prüfung** und funktioniert wie eine Klausur. Du bearbeitest alle Aufgaben allein und gibst sie einmal komplett ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Du kannst höchstens **30 Punkte** erreichen.\n\n---\n\n**Kontext:** Ein Landkreis diskutiert über die Wiedervernässung eines entwässerten Niedermoors. Ein runder Tisch vergleicht Biodiversitätsdaten, Treibhausgasbilanzen und drei Nutzungsoptionen.\n\n**Material 1 (Beobachtungen nach langjähriger Entwässerung):**\n- geringe Torfmoosdeckung\n- häufige Gräser und wenige spezialisierte Moorarten\n- tiefer Grundwasserstand im Sommer\n\n**Material 2 (Vergleich 5 Jahre nach Wiedervernässung eines Teilbereichs):**\n- Torfmoosdeckung: 8 % → 34 %\n- Anzahl nachgewiesener Moorpflanzenarten: 3 → 11\n- Brutpaare eines typischen Wiesenbrüters: 12 → 6\n- Brutpaare einer moortypischen Entenart: 1 → 5\n\n**Material 3 (jährliche Klimabilanz in t CO₂-Äquivalent pro ha):**\n- weiter entwässertes Grünland: +18\n- wiedervernässter Bereich mit Schilfnutzung: +4\n- naturnahes Referenzmoor: −1\n\n**Material 4 (drei Managementoptionen):**\n- A. Entwässerung beibehalten und intensive Grünlandnutzung fortsetzen\n- B. Wiedervernässung mit extensiver Schilfnutzung als Paludikultur\n- C. Vollständiger Schutz ohne wirtschaftliche Nutzung\n\n**Aufgaben:**\n1. Analysieren Sie die Folgen der Entwässerung für abiotische Faktoren und Artenzusammensetzung anhand von Material 1. (7 BE)\n2. Werten Sie Material 2 aus. Beurteilen Sie, inwiefern die Wiedervernässung die Biodiversität verändert hat. (8 BE)\n3. Erklären Sie mithilfe von Material 3, warum sich die Klimabilanz nach einer Wiedervernässung deutlich verbessert. (7 BE)\n4. Bewerten Sie die Optionen A bis C aus Material 4 im Spannungsfeld von Biodiversität, Klimaschutz und Nutzung durch den Menschen. (8 BE)\n\n---\n\nGib deine Lösung ein, wenn du fertig bist. Wenn du nur einen Teil hast, kannst du ihn abgeben. Er wird dann so bewertet, wie er ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "52eda3e1-4d0c-5c41-b177-a749e068e5a7",
+      "expectedStateVersion": 81
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52eda3e1-4d0c-5c41-b177-a749e068e5a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "788cda1f-8ca3-5241-8d73-50d9952e9da3"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52eda3e1-4d0c-5c41-b177-a749e068e5a7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

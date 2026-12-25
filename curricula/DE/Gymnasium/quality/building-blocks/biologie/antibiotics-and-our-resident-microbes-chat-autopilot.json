@@ -1,0 +1,828 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "b9d2101b-393a-5b43-82c3-31a6a6235eff",
+ "label": "antibiotics-and-our-resident-microbes",
+ "title": "Antibiotika und unsere Mitbewohner",
+ "taskId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+ "contentSha256": "sha256:a8099e85e04db9034ac44b517a8dbda70b86e880b65a10cb95745243104e3d28",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 10,
+  "sequence": [
+   "what-happens-to-fallen-leaves",
+   "carbon-in-farmland-soils",
+   "the-menstrual-cycle-and-contraception",
+   "responsibilities-when-planning-a-family",
+   "how-the-body-regulates-blood-glucose",
+   "antibiotics-and-our-resident-microbes",
+   "how-the-immune-system-builds-protection",
+   "hiv-and-preventing-transmission",
+   "from-gene-to-trait",
+   "how-cells-copy-and-protect-their-dna"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 94,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-9/autopilot/walk-autopilot-transcript-94.json",
+   "finalSha256": "sha256:79b54e7091744df12c622dec51d6acac5e445ffd0d0d7d2f1cec0c805faf9bb7",
+   "sha256": "sha256:48ea64029c12b07317e8a9c4f11d68fd185365af754604569ca1c88e48de1168",
+   "bytes": 341831,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 44,
+   "firstGoalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+   "chosenBy": "backend",
+   "startedInTurn": 43
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+     "completed": true,
+     "turn": 45,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+     "completed": true,
+     "turn": 48,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bd5e675f-61cc-593d-913e-383e1d3f8783",
+     "completed": true,
+     "turn": 50,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 46,
+   "conversation": 11,
+   "stoppedAtGoalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 47,
+   "newLearningSession": true,
+   "resumedAtGoalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2216c39170ad03d8f8214fb4e6665c73a3b90a4b40f34d983f21874ad3b92e58",
+    "rubricRevision": "sha256:85a0b9200df59f96fd4642c0943832150b10faf9fb1e057b69ea1f81b1ddb1a5",
+    "fingerprint": "sha256:fcf36f710914712405bb367c09f3703c5b061252b450752bcc58d773dfa3fd31",
+    "passedAt": "2026-12-25T09:38:48.987120Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 51,
+   "taskCoverage": 1,
+   "handedInTurn": 52,
+   "evaluatedInTurn": 52,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 52,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 52,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2216c39170ad03d8f8214fb4e6665c73a3b90a4b40f34d983f21874ad3b92e58",
+    "rubricRevision": "sha256:85a0b9200df59f96fd4642c0943832150b10faf9fb1e057b69ea1f81b1ddb1a5",
+    "fingerprint": "sha256:fcf36f710914712405bb367c09f3703c5b061252b450752bcc58d773dfa3fd31",
+    "passedAt": "2026-12-25T09:38:48.987120Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+   "toTitle": "Immunabwehr beschreiben",
+   "to": {
+    "block": "how-the-immune-system-builds-protection",
+    "unitId": "7df24833-70b2-5ddc-b149-324e793c5c5c"
+   },
+   "turn": 52,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 43,
+   "goalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 45,
+   "goalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "bd5e675f-61cc-593d-913e-383e1d3f8783",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:36:34.441Z",
+   "endedAt": "2026-12-25T09:37:07.980Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:37:08.617Z",
+   "endedAt": "2026-12-25T09:38:55.480Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0": "Mikrobiom und Gesundheit erklären",
+  "41467314-3611-5ee3-98c5-f1e8eca2efc2": "Bakterielle und virale Infektionen unterscheiden",
+  "bd5e675f-61cc-593d-913e-383e1d3f8783": "Antibiotika im Ökosystem Mensch beurteilen",
+  "77be95d7-df27-5b9f-ba95-27aea1b03a37": "Am schwarzen Brett der Jugendherberge",
+  "dcc9d2e5-16f4-5813-ab66-7095c8a165a6": "Immunabwehr beschreiben",
+  "f79bb352-f9b8-545b-bdb5-ecd40e30798e": "Spielsteine im Blut"
+ },
+ "cost": {
+  "coachUsd": 0.6401,
+  "learnerUsd": 0.2028,
+  "totalUsd": 0.8429
+ },
+ "startedAt": "2026-12-25T09:36:34.441Z",
+ "finishedAt": "2026-12-25T09:38:55.480Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Regelkreis:**\nIm Blut liegen 18 + 11 = 29 Steine, also 11 mehr als vorher. Die Anzeige zeigt den Anstieg, und die Bauchspeicheldrüse verschickt häufiger die Insulinkarte (Beta-Zellen).\n\nPfeile: Steine im Blut ↑ → Bauchspeicheldrüse → mehr Insulinkarten → Muskel und Leber ziehen. Der Muskel nimmt Steine aus dem Blut auf. Die Leber nimmt ebenfalls Steine auf und baut sie zu Speicherstoff um. → Steine im Blut ↓ (zurück Richtung 18) → weniger Insulinkarten.\n\nDas ist eine negative Rückkopplung. Die Leber speichert den Traubenzucker als Glykogen.\n\n**Fehlersuche:**\nDer Stand sinkt wieder auf 18 Steine, und der Darm liefert nichts nach. Also müssen die Empfänger gezogen haben, denn nur ihre Züge ändern den Stand. Die Empfänger reagieren also auf die Karten. Der Fehler muss die Anzeige sein, die beim Höchststand hängt. Deshalb verschickt die Bauchspeicheldrüse weiter viele Karten.\n\nBeim anderen Fehler (Empfänger reagieren nicht) würden die 29 Steine im Blut bleiben. Es kämen ja keine Steine nach und keine würden entnommen.\n\n**Neue Partie:**\nDer Darm liefert 0 Steine, und der Muskel entnimmt 7 pro Runde. Der Stand im Blut sinkt zuerst. Dann verschickt die Bauchspeicheldrüse weniger Insulinkarten und mehr Glukagonkarten (Alpha-Zellen). Die Leber baut Glykogen ab und gibt Steine ins Blut ab.\n\nDamit der Stand von Runde zu Runde gleich bleibt, gilt: Zufuhr = Entnahme. Die Leber muss also 7 Steine pro Runde ins Blut bewegen (Rechnung: 0 + 7 − 7 = 0 Änderung).\n\n**Teil B**\n\n**Erster Satz:**\n- Wenig Bewegung: 16 (stärker) > 8 (geringer). Das stimmt.\n- Regelmäßige Bewegung: 6 (stärker) > 3 (geringer). Das stimmt auch.\n\n**Schluss:**\nDas passende Zahlenpaar ist stärkere Veranlagung mit regelmäßiger Bewegung (6) gegen geringere Veranlagung mit wenig Bewegung (8). 6 < 8, also erkranken in der Gruppe mit Bewegung weniger. Der Schluss „immer mehr\" ist falsch. Der erste Satz gilt nur beim Vergleich bei gleicher Bewegung.\n\n**Wirkung von Bewegung:**\nRegelmäßige Bewegung kann die Muskelzellen empfindlicher für Insulin machen. Bei gleichem Insulinspiegel nehmen sie dann mehr Traubenzucker auf, vermutlich weil mehr Transporter in der Zellmembran sind. Der Körper braucht weniger Insulin, und die Bauchspeicheldrüse wird weniger belastet. In der Tabelle sinkt das Risiko bei gleicher Veranlagung von 8 auf 3 und von 16 auf 6. Das ist jeweils etwas mehr als die Hälfte weniger. Eine Garantie ist das nicht, denn die Veranlagung bleibt.\n\n**Typ 2 und Typ 1:**\nBei Typ 2 ist Insulin oft noch da, aber die Zellen reagieren schlechter darauf (Insulinresistenz). Die Empfänger ziehen zu wenig, und es wird zu wenig Traubenzucker aus dem Blut aufgenommen. Der Blutzucker bleibt hoch, obwohl die Karten verschickt werden. Die Bauchspeicheldrüse schickt dann oft noch mehr Karten. Der Fehler liegt also bei der Wirkung am Empfänger.\n\nBei Typ 1 werden die Beta-Zellen zerstört (Autoimmunreaktion). Es gibt kein oder kaum Insulin, die Karte fehlt also. Die Empfänger könnten ziehen, bekommen aber das Signal nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht. Damit ist die Prüfung „Spielsteine im Blut\" bestanden und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A · Regelkreis | 4/4 | Der Kreis war geschlossen: Mehr Insulinkarten führen zur Aufnahme in Muskel und Leber, der Blutzucker sinkt, und es werden weniger Karten verschickt. Du hast Glykogen als Speicherform genannt. |\n| A · Fehlersuche | 4/4 | Du hast richtig geschlossen, dass die Anzeige festhängt, weil nur die Züge der Empfänger den Stand ändern können. Beim Ausfall beider Empfänger hast du die 29 Steine richtig berechnet. |\n| A · Neue Partie | 4/4 | Bei sinkendem Blutzucker kommen mehr Glukagonkarten, und die Leber gibt Glykogen ab. Du hast beziffert, dass sie 7 Steine pro Runde ins Blut legt. |\n| B · Tabelle | 4/4 | Du hast den ersten Satz mit 16 zu 8 und 6 zu 3 bestätigt. Den Schluss hast du mit 6 zu 8 widerlegt und erkannt, dass die Spielerin dabei auch die Spalte wechselt. |\n| B · Typ 2 und Typ 1 | 4/4 | Du hast Typ 2 über die schwächere Reaktion der Zellen auf Insulin erklärt und daraus abgeleitet, wie Bewegung das Risiko senken kann. Typ 1 hast du mit dem Insulinmangel nach Zerstörung der Beta-Zellen abgegrenzt. |\n\nAls kleine Ergänzung nach der Wertung: Die Musterlösung weist darauf hin, dass die Tabelle allein nicht zeigt, wie viel des Unterschieds wirklich an der Bewegung liegt. Deine Formulierung „Eine Garantie ist das nicht\" geht schon in diese Richtung.\n\nAls Nächstes schlägt das System „Mikrobiom und Gesundheit erklären\" vor. Dabei geht es um die Mitbewohner auf der Haut und im Darm und darum, was Haferflocken damit zu tun haben.\n\nPasst es für dich weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung fragen, zum Beispiel zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 16
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mikrobiom und Gesundheit erklären\n\nWillkommen zurück! Falls du an diesem Ziel schon gearbeitet hast: Was hast du bisher dazu gelöst oder verstanden? Die Aufgabe unten ist neu und verbindet mehrere Fähigkeiten.\n\n**Kurz zur Idee:** Wer Haferflocken isst, füttert damit auch Darmbakterien. Das Mikrobiom ist die Gemeinschaft aller Mikroben auf und in uns. Manche davon nützen uns, manche können schaden, zum Beispiel die Bakterien im Zahnbelag, die aus Zucker Säuren bilden.\n\n**Aufgabe: Was fehlt im Apfelsaft?**\n\nIn der Schulküche werden Äpfel verarbeitet. Im Fruchtfleisch steckt ein Ballaststoff, den bestimmte Darmbakterien abbauen können. Beim Apfelmus bleibt das Fruchtfleisch erhalten. Für klaren Saft wird es fast ganz entfernt. Für beide Portionen nimmt die Küche gleich viel von denselben Äpfeln.\n\n1. Die Küche möchte diesen Darmbakterien Nahrung bieten. Welche der beiden Möglichkeiten passt besser zu diesem Ziel? Verfolge den Weg vom Fruchtfleisch bis zum Nutzen für die Darmwand.\n2. Auf der Haut leben Bakterien, die Hautfett nutzen. Ein neu hinzukommender Erreger braucht dort dieselben Nährstoffe. Vergleiche mit dem Darm: Was liefert der Mensch in beiden Fällen, und wie kann ihm die Anwesenheit der Hautbakterien helfen?\n3. Jemand sagt: „Dann ist Apfelmus auch Nahrung für die Hautbakterien.“ Was müsste man zeigen, um diese Aussage für die Haut zu stützen?\n\nSchreib einfach in eigenen Worten, wie du es dir erklärst. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den fehlenden Zusammenhang."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "41467314-3611-5ee3-98c5-f1e8eca2efc2"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe an diesem Ziel noch nichts gelöst, das ist für mich neu. Hier meine Antworten:\n\n**1.** Apfelmus passt besser, weil dort das Fruchtfleisch mit dem Ballaststoff erhalten bleibt. Den Ballaststoff kann unser Körper selbst kaum verdauen. Er kommt deshalb bis in den Dickdarm, und dort bauen ihn die Darmbakterien ab. Dabei entstehen Stoffe wie kurzkettige Fettsäuren. Die Zellen der Darmwand nutzen sie als Energie, und sie helfen, die Darmschleimhaut gesund zu halten. Im klaren Saft fehlt der Ballaststoff fast ganz, die Bakterien bekommen also kaum Nahrung und die Darmwand kaum etwas davon.\n\n**2.** In beiden Fällen liefert der Mensch Nährstoffe und einen Lebensraum. Im Darm sind das Nahrungsreste (zum Beispiel Ballaststoffe) und Schleim, auf der Haut sind es Hautfett, Schweiß und abgestorbene Hautzellen. Die Hautbakterien sind schon da und verbrauchen diese Nährstoffe. Sie besetzen außerdem den Platz. Ein neuer Erreger hat deshalb weniger zu fressen und weniger Platz, er muss mit ihnen konkurrieren. Das hilft dem Menschen. Vielleicht hemmen die Hautbakterien Erreger auch durch eigene Stoffe, da bin ich mir aber nicht sicher.\n\n**3.** Man müsste zwei Dinge zeigen. Erstens, dass Stoffe aus dem Apfelmus überhaupt auf die Haut gelangen, denn gegessen landet es ja im Darm. Zweitens, dass Hautbakterien diese Stoffe wirklich als Nahrung nutzen können. Das könnte man mit einem Versuch prüfen. Man züchtet Hautbakterien einmal mit Apfelbestandteilen und einmal ohne und vergleicht das Wachstum, sonst bleiben die Bedingungen gleich. Ohne diesen Nachweis ist die Aussage nur eine Vermutung.",
+   "coach": [
+    "Alle drei Aspekte sind gezeigt, also speichere ich jetzt.",
+    "Das war eine sehr gute Antwort. Nach meiner Einschätzung ist das Lernziel „Mikrobiom und Gesundheit erklären“ damit gemeistert und gespeichert.\n\n- **Darm:** Du hast den ganzen Weg erklärt. Der Ballaststoff im Apfelmus kommt unverdaut im Dickdarm an. Die Darmbakterien bauen ihn ab, und dabei entstehen Fettsäuren. Die Zellen der Darmwand nutzen diese als Energie. Beim klaren Saft fehlt dieser Nachschub.\n- **Haut und Darm im Vergleich:** Du hast erkannt, dass der Mensch in beiden Fällen Nährstoffe und Lebensraum liefert. Die Hautbakterien sind schon da und besetzen den Platz. Ein neuer Erreger muss also mit ihnen konkurrieren. Dass sie Erreger vielleicht auch mit eigenen Stoffen hemmen, hast du vorsichtig als Vermutung benannt. Das ist ein gutes wissenschaftliches Vorgehen.\n- **Die Aussage zum Apfelmus:** Du hast genau benannt, was fehlt. Man müsste zeigen, dass Apfelbestandteile die Haut erreichen und dass Hautbakterien sie wirklich nutzen. Dein Versuch mit und ohne Apfelbestandteile bei sonst gleichen Bedingungen ist ein sauberer Vergleich.\n\nAls Nächstes käme das Lernziel **„Bakterielle und virale Infektionen unterscheiden“**. Dabei geht es darum, warum ein Antibiotikum bei einer Erkältung nichts bringt, bei Keuchhusten aber wirken kann. Passt es dir weiterzumachen, oder möchtest du noch beim Mikrobiom bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die gute Mitarbeit! Dein Fortschritt bei „Mikrobiom und Gesundheit erklären“ ist gespeichert. Beim nächsten Mal machst du mit „Bakterielle und virale Infektionen unterscheiden“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bakterielle und virale Infektionen unterscheiden\n\nSchön, dass du weiterlernst! Zum Einstieg eine Frage: Du hast eine Erkältung und jemand mit Keuchhusten. Warum kann ein Antibiotikum nur bei einer der beiden Krankheiten die Erreger treffen? Sag mir, was du schon dazu weißt. Wenn dir das noch unklar ist, erkläre ich es dir gern an einem Beispiel.\n\nWenn du schon Vorwissen hast, kannst du gleich mit dieser Aufgabe starten:\n\n**Rote Augen im Schwimmverein**\n\nZwei erfundene Fälle aus einem Schwimmverein. Bei Kim rötet sich erst ein Auge und tränt. Später ist auch das andere rot. Nach und nach lassen die Beschwerden nach. Kims Erreger besteht aus Erbinformation in einer Hülle. Eine Körperzelle stellt alle neuen Erregerteile her.\n\nBei Lou sind morgens die Lider verklebt. Das Auge bleibt zunächst rot, dann klingt die Rötung ab. Lous Erreger wächst als einzelne Zelle und teilt sich. Beide Erreger können mit der Tränenflüssigkeit auf Hände und Handtücher gelangen. Bei beiden Infektionen können die Beschwerden auch von selbst abklingen.\n\n1. Ordne die Infektionen den Bakterien und den Viren zu. Vergleiche dabei die Verläufe. Was verrät mehr über die Ursache als die Rötung?\n2. Der Verein plant, jedem Gast ein eigenes Handtuch zu geben. Welchen Weg der Ansteckung erschwert das, welcher bleibt offen?\n3. Bei wem könnte ein Antibiotikum den Erreger treffen? Erkläre auch, warum das allein noch kein Grund für eine solche Behandlung ist.\n\nSchreib einfach in deinen eigenen Worten, wie du es siehst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dcc9d2e5-16f4-5813-ab66-7095c8a165a6"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zur Eingangsfrage: Bakterien sind einzelne Zellen mit eigenem Stoffwechsel, zum Beispiel mit einer Zellwand. Genau dort setzen Antibiotika an. Viren haben keinen eigenen Stoffwechsel, sie lassen sich in Körperzellen vermehren. Deshalb trifft ein Antibiotikum bei Keuchhusten (Bakterien) den Erreger, bei der Erkältung (Viren) nicht.\n\n**1. Zuordnung**\n- Kim: Der Erreger besteht aus Erbinformation in einer Hülle, und eine Körperzelle stellt seine Teile her. Das ist ein Virus. Dazu passt, dass erst ein Auge und dann das andere rot wird und die Beschwerden langsam nachlassen.\n- Lou: Der Erreger ist eine einzelne Zelle, die sich teilt. Das ist ein Bakterium. Dazu passt das verklebte Lid am Morgen, vermutlich durch Sekret.\n- Die Rötung verrät kaum etwas, denn sie tritt bei beiden auf. Mehr verraten der Bau des Erregers, wie er sich vermehrt, und der Verlauf, zum Beispiel das verklebte Lid.\n\n**2. Eigenes Handtuch**\n- Erschwert wird die Ansteckung über gemeinsam benutzte Handtücher, weil die Tränenflüssigkeit dort nicht von einer Person zur nächsten kommt.\n- Offen bleibt der Weg über die Hände: Man fasst ins Auge, dann an Türklinken, Geländer oder gibt jemandem die Hand, und der andere fasst sich danach ans Auge. Händewaschen wäre deshalb ebenfalls wichtig.\n\n**3. Antibiotikum**\n- Ein Antibiotikum könnte nur bei Lou den Erreger treffen, weil es gegen Bakterien wirkt. Bei Kim wirkt es nicht, weil Viren keine Zellwand und keinen eigenen Stoffwechsel haben.\n- Trotzdem ist das allein kein Grund, es zu nehmen. Die Beschwerden können auch von selbst abklingen. Antibiotika können Nebenwirkungen haben, und wenn man sie unnötig nimmt, können Bakterien resistent werden. Ob eines nötig ist, sollte eine Ärztin oder ein Arzt entscheiden.\n\nStimmt das so, oder habe ich bei Lou etwas übersehen?",
+   "coach": [
+    "Ja, das stimmt, und bei Lou hast du nichts übersehen. Deine Antworten zeigen, dass du Bakterien und Viren sicher unterscheidest. Das Ziel „Bakterielle und virale Infektionen unterscheiden“ ist damit gemeistert und gespeichert.\n\n- **Eingangsfrage und Zuordnung:** Du hast die Erreger an ihrem Bau und an der Art der Vermehrung erkannt. Du hast auch gemerkt, dass die Rötung allein nichts verrät.\n- **Eigenes Handtuch:** Du hast den erschwerten Weg und den offenen Weg über die Hände richtig benannt.\n- **Antibiotikum:** Es kann nur bei Lou den Erreger treffen. Dass das allein noch kein Grund für eine Behandlung ist, hast du gut begründet.\n\nEine Anmerkung: Dass erst ein Auge und dann das andere rot wird, spricht nicht verlässlich für ein Virus. Auch bei Bakterien kann das passieren. Entscheidend sind der Bau des Erregers und die Art seiner Vermehrung.\n\nAls Nächstes steht das Ziel „Antibiotika im Ökosystem Mensch beurteilen“ an. Es geht darum, wie ein Antibiotikum gegen eine Infektion hilft und trotzdem die Darmbakterien stört, und was Resistenzen damit zu tun haben. Passt es dir, damit weiterzumachen? Oder möchtest du vorher noch etwas zu den Infektionen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "41467314-3611-5ee3-98c5-f1e8eca2efc2",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd5e675f-61cc-593d-913e-383e1d3f8783",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd5e675f-61cc-593d-913e-383e1d3f8783",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Antibiotika im Ökosystem Mensch beurteilen\n\nStell dir vor, eine bakterielle Lungenentzündung bessert sich unter einem Antibiotikum. Gleichzeitig bekommt die Person Durchfall. Wie kann dasselbe Mittel bei der Infektion helfen und zugleich die Verdauung stören? Was denkst du? Wenn dir ein Teil davon noch unklar ist, erkläre ich es dir gern.\n\nDu kannst auch gleich mit dieser Aufgabe starten:\n\n**Ein Mittel aus dem letzten Winter**\n\nIn einer erfundenen Geschichte hat Sam eine Grippe. Laut Arztpraxis sind ausschließlich Viren die Ursache. Im Schrank liegt noch ein Antibiotikum aus dem letzten Winter. Eine Figur schlägt vor, es gegen die Grippe zu verwenden.\n\n1. Beurteile den Vorschlag. Stelle dem möglichen Nutzen gegen den Erreger eine Folge für die Verdauung gegenüber.\n2. In einem Modell für Sams Darm sind anfangs 27 Bakterien empfindlich und 3 gegen das Mittel resistent. Nach dem Einsatz des Mittels sind noch 3 empfindliche und dieselben 3 resistenten da. Welcher Anteil ist vorher und nachher resistent? Erkläre, wie sich dieser Anteil schon vor der nächsten Zellteilung ändern kann.\n3. Später verursacht ein Nachkomme eines der resistenten Bakterien eine Infektion. Er hat die Resistenz geerbt. Was bedeutet das für die Wirkung desselben Mittels?\n\nSchreib einfach in deinen eigenen Worten, wie du es siehst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bd5e675f-61cc-593d-913e-383e1d3f8783",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd5e675f-61cc-593d-913e-383e1d3f8783",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich fange mit der Eingangsfrage an: Das Antibiotikum wirkt nicht nur auf die Bakterien, die die Lungenentzündung auslösen, sondern auch auf viele nützliche Bakterien im Darm. Die helfen bei der Verdauung. Wenn sie absterben, kann der Darm aus dem Gleichgewicht geraten, und es kommt zu Durchfall.\n\n**1. Vorschlag beurteilen**\n- Nutzen gegen den Erreger: keiner. Die Grippe wird von Viren verursacht, und ein Antibiotikum trifft nur Bakterien. Viren haben keine Zellwand und keinen eigenen Stoffwechsel.\n- Folge für die Verdauung: Das Mittel würde trotzdem Darmbakterien abtöten und könnte Durchfall auslösen.\n- Der Vorschlag ist also schlecht: kein Nutzen, aber ein Risiko. Außerdem sollte man Reste vom letzten Winter nicht einfach nehmen. Das entscheidet eine Ärztin oder ein Arzt.\n\n**2. Modell für Sams Darm**\n- Vorher: 3 von 30 Bakterien sind resistent, also 3/30 = 1/10 = 10 %.\n- Nachher: 3 resistente und 3 empfindliche, also 3 von 6 = 50 %. Probe: 3/6 = 0,5.\n- Erklärung: Das Mittel tötet fast nur die empfindlichen Bakterien (27 → 3). Die resistenten überleben, und ihre Zahl bleibt gleich. Der Anteil steigt also allein dadurch, dass die anderen wegfallen, noch bevor sich irgendein Bakterium teilt. Danach haben die resistenten Bakterien mehr Platz und Nährstoffe und können sich leichter vermehren.\n\n**3. Der resistente Nachkomme**\n- Er hat die Resistenz geerbt. Dasselbe Mittel würde ihn nicht abtöten oder hemmen und wäre bei dieser Infektion wirkungslos. Die Infektion wäre schwerer zu behandeln. Man bräuchte ein anderes Antibiotikum, und das hätte wieder Nebenwirkungen.\n- Deshalb sollte man Antibiotika nur einsetzen, wenn sie wirklich nötig sind.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt. Das Ziel „Antibiotika im Ökosystem Mensch beurteilen“ ist gemeistert und gespeichert.\n\n- **Eingangsfrage:** Du hast erklärt, dass das Mittel auch nützliche Darmbakterien trifft und dadurch den Durchfall begünstigt.\n- **Vorschlag beurteilen:** Gegen Grippeviren hilft das Antibiotikum nicht, die Verdauung kann es trotzdem stören. Das hast du klar gegenübergestellt.\n- **Anteile:** Vorher sind es 3 von 30, also 10 %. Nachher sind es 3 von 6, also 50 %. Der Anteil steigt, weil die empfindlichen Bakterien wegfallen. Dazu muss sich noch kein Bakterium teilen.\n- **Vererbte Resistenz:** Dasselbe Mittel würde bei der späteren Infektion versagen. Das hast du richtig begründet.\n\nAls Nächstes steht eine **Prüfung** an: „Am schwarzen Brett der Jugendherberge“. Sie ist wie eine schriftliche Arbeit aufgebaut, mit mehreren Teilen. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Insgesamt sind maximal 12 Punkte möglich.\n\nMöchtest du direkt damit weitermachen? Oder willst du vorher noch etwas zu Antibiotika und Resistenzen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd5e675f-61cc-593d-913e-383e1d3f8783",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd5e675f-61cc-593d-913e-383e1d3f8783",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Am schwarzen Brett der Jugendherberge\n\n**Prüfung** (maximal 12 Punkte). Bearbeite alles allein und gib es einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\nFür einen Aushang in einer Jugendherberge sammelt eine Klasse erfundene Fälle. Zwei Gäste hatten Durchfall, einer durch Bakterien, der andere durch Viren. Bei beiden konnten Erreger über Hände auf Brot und so in den Mund anderer Gäste gelangen.\n\n| Fall | Beschwerden | Übertragung über die Hände möglich |\n| --- | --- | --- |\n| Pia | Montag Bauchweh, Dienstag Durchfall, ab Mittwoch beschwerdefrei | Montag bis Donnerstag |\n| Ravi | Dienstag Durchfall, ab Mittwoch auch Fieber, ab Freitag beschwerdefrei | Montag bis Freitag |\n\n**A · Was gehört auf den Aushang?**\n\nIm Laborbericht fehlt der Name. Dort steht: „Die Zeit, in der diese Person den Erreger weitergeben konnte, endete einen Tag früher als im anderen Fall. In befallenen Zellen entstanden aus einzelnen Bauteilen neue Erreger. Die Erreger selbst teilten sich nie.“\n\nErschließe aus beiden Spuren, bei welchem Gast ein Antibiotikum den Erreger nicht treffen konnte. Begründe das mit der Art der Infektion. Unter welcher Voraussetzung könnte ein Antibiotikum den Erreger des anderen Gastes treffen?\n\n„Nach jedem Toilettengang die Hände gründlich mit Seife waschen, solange man Beschwerden hat.“ Beurteile diese Zeitangabe. Beschreibe dazu beide Verläufe vom ersten Anzeichen bis zur Besserung und zeige für jeden Gast eine Lücke im Schutz. Wie würde das Waschen die Übertragung über das Brot erschweren?\n\nFür die Gemeinschaftsdusche plant die Klasse einen Hinweis zum Schutz vor Fußpilz. Die Erreger nutzen Bestandteile der obersten Hautschicht und wachsen besonders gut, wo die Haut länger feucht bleibt. Ein Entwurf empfiehlt frische Socken nach dem Duschen. Im anderen steht zusätzlich, auch zwischen den Zehen abzutrocknen. Begründe mit der Wechselwirkung zwischen Haut und Pilz, was der Zusatz bewirken kann. Warum ist er auch bei frischen Socken sinnvoll?\n\n**B · Mehr hilft mehr?**\n\nFür eine andere, ärztlich bestätigte bakterielle Infektion vergleicht die Klasse zwei Behandlungen in einem Modell. Beide beseitigen den Erreger gleich gut. Bei der ersten wirkt ein Antibiotikum allein. Bei der zweiten kommt ein weiteres Antibiotikum dazu. Die Tabelle zählt zwei Gruppen anderer Darmbakterien in gleich großen Proben. Beide Behandlungen starten mit denselben Beständen.\n\n| Darmbakterien | vorher | danach, ohne Zusatz | danach, mit Zusatz |\n| --- | --- | --- | --- |\n| nützliche Konkurrenten | \\(96\\) | \\(72\\) | \\(12\\) |\n| gegen beide Mittel resistent | \\(5\\) | \\(5\\) | \\(5\\) |\n\nEin Entwurf lautet: „Von den gezählten Bakterien bleiben mit Zusatz weniger übrig. Das ist besser, denn die Zahl der resistenten Bakterien ist ja gleich geblieben.“ Prüfe die Beobachtungen und das Urteil am Nutzen gegen den Erreger und am Risiko für die Darmgemeinschaft. Belege mit den Zahlen, wie sich die Konkurrenz für die resistenten Bakterien unterscheidet. Was könnte das für ihre weitere Vermehrung bedeuten?\n\nSchreib deine Lösung in den Chat und sag am Ende, dass du abgibst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was gehört auf den Aushang?**\n\n*Welcher Gast, welche Infektion?*\n- Spur 1: Die Übertragung endete einen Tag früher als im anderen Fall. Pia kann bis Donnerstag übertragen, Ravi bis Freitag. Das passt zu Pia.\n- Spur 2: In befallenen Zellen entstehen aus einzelnen Bauteilen neue Erreger, und die Erreger teilen sich nie. So vermehren sich Viren.\n- Beide Spuren passen zu Pia, also ist ihre Infektion viral. Ravi hat dann die bakterielle Infektion.\n- Bei Pia konnte ein Antibiotikum den Erreger nicht treffen. Viren haben keinen eigenen Stoffwechsel und keine Zellwand, sie nutzen die Körperzellen. Ein Antibiotikum setzt aber an Strukturen und Vorgängen von Bakterienzellen an.\n- Bei Ravi könnte es den Erreger treffen, wenn dieser ein empfindliches Bakterium ist, also nicht resistent gegen das Mittel. Eine Ärztin oder ein Arzt müsste es außerdem für nötig halten und verordnen.\n\n*Zeitangabe „solange man Beschwerden hat“*\n- Pia: Montag Bauchweh, Dienstag Durchfall, ab Mittwoch beschwerdefrei. Sie kann aber bis Donnerstag übertragen. Lücke: Mittwoch und Donnerstag. Sie hat keine Beschwerden mehr, gibt den Erreger aber noch weiter.\n- Ravi: Er kann schon ab Montag übertragen, hat aber erst Dienstag Durchfall. Lücke: Montag, vor dem ersten Anzeichen. Auch am Freitag ist er beschwerdefrei und könnte noch übertragen.\n- Urteil: Die Zeitangabe ist zu kurz. Die Hände sollten auch noch einige Tage nach der Besserung gründlich gewaschen werden. Bei Verdacht und in Gruppen sollte man ohnehin immer vorsichtig sein.\n- Wirkung des Waschens: Seife und Wasser lösen die Erreger von der Haut und spülen sie weg. Dann sind weniger Erreger an den Händen, und es gelangen weniger aufs Brot und in den Mund anderer Gäste. Die Übertragung wird dadurch erschwert, aber nicht ganz verhindert.\n\n*Fußpilz*\n- Der Pilz nutzt Bestandteile der obersten Hautschicht als Nahrung und wächst bei Feuchtigkeit besonders gut. Bleibt die Haut zwischen den Zehen nass, findet er also Nahrung und Feuchte.\n- Der Zusatz, auch zwischen den Zehen abzutrocknen, entzieht dem Pilz die Feuchtigkeit. Er wächst dann schlechter und vermehrt sich weniger.\n- Auch bei frischen Socken ist das sinnvoll. Die Haut zwischen den Zehen wäre sonst noch nass, und die Socken würden die Feuchtigkeit einschließen. Die Socken selbst werden außerdem schnell wieder feucht.\n\n**B · Mehr hilft mehr?**\n\n*Zahlen*\n- Nützliche Konkurrenten ohne Zusatz: 96 → 72, das sind 24 weniger, also 24/96 = 25 %.\n- Nützliche Konkurrenten mit Zusatz: 96 → 12, das sind 84 weniger, also 84/96 = 87,5 %.\n- Resistente: jeweils 5.\n- Gesamtzahl ohne Zusatz: 72 + 5 = 77. Mit Zusatz: 12 + 5 = 17. Die Beobachtung „mit Zusatz bleiben weniger übrig“ stimmt also.\n- Anteil der Resistenten ohne Zusatz: 5/77 ≈ 6,5 %. Mit Zusatz: 5/17 ≈ 29 %. Vorher waren es 5/101 ≈ 5 %.\n- Konkurrenten pro resistentem Bakterium: ohne Zusatz 72/5 ≈ 14, mit Zusatz 12/5 ≈ 2.\n\n*Urteil*\n- Nutzen gegen den Erreger: Beide Behandlungen beseitigen ihn gleich gut. Der Zusatz bringt also keinen Vorteil.\n- Risiko für die Darmgemeinschaft: Mit Zusatz sterben fast alle nützlichen Konkurrenten, nämlich 87,5 % statt 25 %. Das Gleichgewicht im Darm wird stark gestört, und Durchfall ist wahrscheinlicher.\n- Der Entwurf ist falsch. Dass die Gesamtzahl sinkt, ist kein Vorteil, denn sie sinkt, weil nützliche Bakterien wegfallen. Dass die Zahl der Resistenten gleich bleibt, sagt wenig aus. Wichtig ist, wie viel Konkurrenz sie noch haben, und die ist stark gesunken.\n- Folge für die Vermehrung: Mit Zusatz haben die 5 resistenten Bakterien kaum noch Konkurrenz und mehr Platz und Nährstoffe. Sie können sich leichter vermehren, und ihr Anteil kann weiter steigen. Eine spätere Infektion durch ihre Nachkommen wäre dann schwerer zu behandeln.\n- Mehr hilft hier also nicht mehr. Der Zusatz ist nicht besser, sondern bringt nur zusätzliches Risiko.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast die Prüfung bestanden: 12 von 12 Punkten.** Das Ergebnis ist gespeichert, „Am schwarzen Brett der Jugendherberge“ gilt als gemeistert.\n\n**A1 · Welcher Gast, welche Infektion (3/3):** Du hast beide Spuren richtig gedeutet. Der Unterschied von einem Tag passt zu Pia, und der Zusammenbau neuer Erreger in Zellen ohne Teilung spricht für Viren. Ein Antibiotikum konnte Pias Erreger also nicht treffen. Bei Ravi kommt es nur bei empfindlichen Bakterien in Frage. Dass Ärztin oder Arzt es für nötig halten müssen, hast du ebenfalls genannt.\n\n**A2 · Waschregel (3/3):** Die Lücken hast du mit den Zeiten belegt. Bei Pia sind es Mittwoch und Donnerstag. Bei Ravi sind es der Montag vor dem ersten Anzeichen und der Freitag. Auch die Erklärung, wie Seife und Wasser die Übertragung aufs Brot erschweren, stimmt.\n\n**A3 · Fußpilz (3/3):** Du hast den Nutzen des Abtrocknens aus Nahrung und Feuchtigkeit abgeleitet. Du hast auch erklärt, warum der Zusatz bei frischen Socken sinnvoll bleibt. Die Haut zwischen den Zehen kann dort feucht bleiben.\n\n**B · Mehr hilft mehr? (3/3):** Du hast die Zahlen sauber belegt: 72 + 5 gegenüber 12 + 5. Du hast auch die Verluste an Konkurrenten verglichen, 25 % gegenüber 87,5 %. Du hast erkannt, dass beide Behandlungen den Erreger gleich gut bekämpfen. Der Zusatz bringt nur das Risiko, dass die 5 resistenten Bakterien weniger Konkurrenz haben und sich leichter vermehren.\n\nBeim Vergleich mit der Musterlösung gibt es nur kleine Unterschiede:\n- Die Musterlösung begründet den Aushang kürzer: Hände nach jedem Toilettengang mit Seife waschen.\n- Die Empfehlung, noch einige Tage nach der Besserung weiterzuwaschen, passt gut zu den Übertragungszeiten.\n\nAls Nächstes steht das Ziel „Immunabwehr beschreiben“ an. Dabei geht es um Fresszellen und T-Zellen bei Infektionen und um die Abstoßung bei Transplantationen. Passt es dir, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+      "expectedStateVersion": 27,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 22.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,936 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "5efe18be-440b-53ab-8212-b9f8e348e164",
+ "label": "the-menstrual-cycle-and-contraception",
+ "title": "Zyklus und Verhütung",
+ "taskId": "1cc2f1fd-f158-5098-9141-01b04a909cd9",
+ "contentSha256": "sha256:a10891065d86405a0c609cdebfaa393edd406e06a5279d141c1b31f1d234abc1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 10,
+  "sequence": [
+   "what-happens-to-fallen-leaves",
+   "carbon-in-farmland-soils",
+   "the-menstrual-cycle-and-contraception",
+   "responsibilities-when-planning-a-family",
+   "how-the-body-regulates-blood-glucose",
+   "antibiotics-and-our-resident-microbes",
+   "how-the-immune-system-builds-protection",
+   "hiv-and-preventing-transmission",
+   "from-gene-to-trait",
+   "how-cells-copy-and-protect-their-dna"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 111,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-9/manual/walk-manual-transcript-111.json",
+   "finalSha256": "sha256:b7bb1cbddf99f354f0bc24d41d43769133a23207face54c6bdd2235cdb65bc4e",
+   "sha256": "sha256:390fe550a924893432a8a48a4e0875d598b480a5577f17dd98e616b51c924e07",
+   "bytes": 430867,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 24,
+   "firstGoalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 23
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+     "completed": true,
+     "turn": 25,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+     "completed": true,
+     "turn": 29,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 27,
+   "conversation": 5,
+   "stoppedAtGoalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 28,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1cc2f1fd-f158-5098-9141-01b04a909cd9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a01f96e3f64e88b48f17143e16c8f90428204fa12a5b281083a98819e8a13d71",
+    "rubricRevision": "sha256:395e93de79ed2c0c951c60b0212614eaa1eafb49d6a5ace7fd8638344df5354a",
+    "fingerprint": "sha256:b86382a7e9a572c1ea6b8e3a3b70cfdf8ff08ed54d329682476a688696d9a204",
+    "passedAt": "2026-12-25T09:33:56.873890Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 30,
+   "taskCoverage": 1,
+   "handedInTurn": 31,
+   "evaluatedInTurn": 31,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 31,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 31,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a01f96e3f64e88b48f17143e16c8f90428204fa12a5b281083a98819e8a13d71",
+    "rubricRevision": "sha256:395e93de79ed2c0c951c60b0212614eaa1eafb49d6a5ace7fd8638344df5354a",
+    "fingerprint": "sha256:b86382a7e9a572c1ea6b8e3a3b70cfdf8ff08ed54d329682476a688696d9a204",
+    "passedAt": "2026-12-25T09:33:56.873890Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+   "toTitle": "Sexualverhalten reflektieren",
+   "to": {
+    "block": "responsibilities-when-planning-a-family",
+    "unitId": "6ddf8de8-8fe7-539d-8483-2107bcf12918"
+   },
+   "turn": 32,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 23,
+   "goalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 26,
+   "goalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "1cc2f1fd-f158-5098-9141-01b04a909cd9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:32:07.854Z",
+   "endedAt": "2026-12-25T09:32:55.371Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:32:55.975Z",
+   "endedAt": "2026-12-25T09:34:19.190Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "249f4c5d-fd23-57c7-ac62-773d62c33b49": "Hormonale Steuerung",
+  "9d3f71d7-5273-5e50-b1ba-4e291edbf114": "Verhütungsmethoden beurteilen",
+  "1cc2f1fd-f158-5098-9141-01b04a909cd9": "Ein Knopf am Zyklusmodell",
+  "4b7fdc2c-9dbe-5439-8d84-295abc240eec": "Sexualverhalten reflektieren",
+  "17dc9671-3280-566c-b9ec-27437864e0ab": "Verhalten vor und während der Schwangerschaft bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.7463,
+  "learnerUsd": 0.1603,
+  "totalUsd": 0.9066
+ },
+ "startedAt": "2026-12-25T09:32:07.854Z",
+ "finishedAt": "2026-12-25T09:34:19.190Z",
+ "transcript": [
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hormonale Steuerung\n\nHier geht es darum, wie Hormone als Botenstoffe Vorgänge im Körper steuern. Wir schauen uns die körperliche Reifung und den Menstruationszyklus an.\n\nWir starten mit einer Frage. Im Biobuch siehst du, wie winzig eine Eizelle ist. **Woher kommen dann Blut und Gewebe bei der Monatsblutung?** Und was glaubst du, wie der Körper das alles steuert?\n\nSchreib einfach deine erste Idee dazu, auch wenn sie noch unfertig ist. Wenn du lieber zuerst eine kurze Erklärung mit einem Beispiel hören möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b7fdc2c-9dbe-5439-8d84-295abc240eec"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hormonale Steuerung\n\nDu hast die Pubertät schon hinter dir. Darauf bauen wir auf: Hormone sind Botenstoffe im Blut. Sie wirken nur auf Zellen mit passenden Bindungsstellen. Damit kannst du erklären, wie aus einem winzigen Ei Blut und Gewebe bei der Monatsblutung werden.\n\nFang einfach mit deiner Idee an. Was weißt du schon über FSH, LH, Östrogen und Progesteron? Wenn dir das noch neu ist, erkläre ich es dir gern Schritt für Schritt.\n\nHier ist eine Aufgabe zum Ausprobieren:\n\n**Ein Hormon in zwei Rollen**\n\nFür ein erfundenes Hörspiel soll die Stimme von LH zweimal zu hören sein. In der ersten Szene kommt ein Junge in den Stimmbruch. In der zweiten Szene geht es um einen Eierstock kurz vor dem Eisprung. Die Sprecherin fragt, wie dasselbe Hormon zu so verschiedenen Szenen passt.\n\n1. Wie würdest du ihr die Wirkung von LH in den Hoden und im Eierstock erklären? Beginne jeweils dort, wo LH ins Blut gelangt.\n2. Am Ende des Hörspiels ist nach einem Eisprung viel Progesteron im Blut. Welcher Teil des Eierstocks ist jetzt aktiv und wie ist er entstanden?\n3. Im Entwurf folgt sofort die nächste Monatsblutung, obwohl noch genauso viel Progesteron und Östrogen im Blut ist wie zuvor. Wie müsste die Geschichte bei einem typischen Zyklus ohne Schwangerschaft weitergehen?\n\nSchreib mir, was du schon weißt. Wenn du unsicher bist, sag Bescheid, dann erkläre ich erst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b7fdc2c-9dbe-5439-8d84-295abc240eec"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich versuche es mal, an manchen Stellen bin ich nicht ganz sicher.\n\n**1. LH in den Hoden und im Eierstock**\n- Hoden: Die Hirnanhangsdrüse (Hypophyse) gibt LH ins Blut ab. Das Blut bringt es zu den Hoden. Dort sitzen Zellen mit passenden Bindungsstellen für LH. Sie bilden daraufhin Testosteron, und das gelangt wieder ins Blut. Testosteron verändert dann den Körper, zum Beispiel den Kehlkopf, und so kommt der Stimmbruch.\n- Eierstock: Die Hypophyse gibt auch hier LH ins Blut ab. Im Eierstock bindet es an Zellen des reifen Follikels. Kurz vor dem Eisprung steigt LH stark an, und dieser LH-Anstieg löst den Eisprung aus.\n- Es ist dasselbe Hormon, aber es wirkt nur dort, wo Zellen passende Bindungsstellen haben. Die Wirkung hängt davon ab, welche Zellen es erreicht.\n\n**2. Viel Progesteron nach dem Eisprung**\nJetzt ist der Gelbkörper aktiv. Er entsteht aus dem Follikel, der gerade die Eizelle abgegeben hat. Der leere Follikel wird unter dem Einfluss von LH umgebaut, und der Gelbkörper bildet dann Progesteron. Ob er auch Östrogen bildet, weiß ich nicht sicher.\n\n**3. Weiterer Verlauf ohne Schwangerschaft**\nWenn die Eizelle nicht befruchtet wird, bildet sich der Gelbkörper nach etwa 10 bis 14 Tagen zurück. Dann sinken Progesteron und Östrogen im Blut. Die Gebärmutterschleimhaut wird nicht mehr gehalten, sie löst sich ab und wird mit Blut ausgeschieden. Das ist die Monatsblutung. Im Entwurf müsste also erst der Hormonspiegel fallen, und erst danach käme die Blutung.\n\nMeine Frage: Welche Rolle spielt FSH dabei, und wann steigt es wieder an?",
+   "coach": [
+    "Das war eine starke Antwort, und ich habe „Hormonale Steuerung“ als gemeistert gespeichert.\n\n- **LH in zwei Rollen:** Du hast beide Wege richtig beschrieben, jeweils ab der Hirnanhangdrüse. In den Hoden regt LH die Testosteronbildung an, und Testosteron führt zum Stimmbruch. Im Eierstock löst der LH-Anstieg den Eisprung aus. Dass das Hormon nur dort wirkt, wo Zellen passende Bindungsstellen haben, war genau der Kern.\n- **Gelbkörper:** Er entsteht aus dem Rest des Follikels nach dem Eisprung und bildet vor allem Progesteron.\n- **Monatsblutung:** Du hast die richtige Reihenfolge genannt. Der Gelbkörper bildet sich zurück, Progesteron und Östrogen sinken, und dann löst sich die obere Schleimhautschicht ab. Die Blutung ist also nicht der Eisprung.\n\nZu deinen offenen Fragen:\n- Östrogen bildet in erster Linie der heranwachsende Follikel. Der Gelbkörper bildet vor allem Progesteron.\n- FSH fördert die Reifung der Follikel. Es steigt zu Beginn eines neuen Zyklus an, wenn Progesteron und Östrogen nach der Rückbildung des Gelbkörpers abgefallen sind. Dann reifen wieder Follikel heran, und der Kreislauf beginnt von vorn. Die genaue Rückkopplung dahinter ist ein eigener Regelkreis, den du bei „Regelkreismodelle anwenden“ vertiefen kannst.\n\nAls Nächstes schlägt das System „Verhütungsmethoden beurteilen“ vor. Passt das für dich, oder möchtest du erst noch beim Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9d3f71d7-5273-5e50-b1ba-4e291edbf114"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhütungsmethoden beurteilen\n\nHier geht es darum, Verhütungsmethoden begründet zu vergleichen. Dabei zählt, wie eine Methode wirkt und was der Person wichtig ist.\n\nZwei Beispiele zum Einstieg:\n- **Kombi-Pille:** Ihre Hormone gelangen aus dem Darm ins Blut. Sie verändern die Signale aus dem Gehirn, sodass die Hirnanhangdrüse weniger FSH abgibt und der starke LH-Anstieg in der Regel ausbleibt. Ohne Eisprung steht keine Eizelle bereit.\n- **Kondom:** Es lässt den Zyklus unverändert und fängt die Samenflüssigkeit auf. Außerdem hält es Krankheitserreger zurück und senkt so das Infektionsrisiko. Die Pille schützt davor nicht.\n\nDie Frage „Welche Methode ist besser?“ lässt sich nur beantworten, wenn man weiß, was der Person wichtig ist. Auch die Anwendung zählt: Die Pille muss täglich genommen werden, ein Kondom muss bei jedem Mal richtig sitzen. Bei Fragen im echten Leben hilft eine Arztpraxis oder Beratungsstelle.\n\n**Aufgabe: Verhütung ohne tägliches Erinnern**\n\nRika arbeitet mal früh, mal spät. Sie sucht eine Methode, an die sie weder täglich noch bei jedem Geschlechtsverkehr denken muss. Ihr Eisprung soll weiterhin stattfinden können. Einen Eingriff in der Arztpraxis würde sie dafür in Kauf nehmen.\n\nSie liest von der Kupferspirale. Eine Ärztin oder ein Arzt setzt sie in die Gebärmutter ein, und sie kann dort mehrere Jahre bleiben. Das Kupfer schränkt unter anderem die Beweglichkeit von Spermien ein. Die Spirale gibt keine Hormone ab. Die Monatsblutung kann mit ihr stärker werden.\n\n1. Wie kann die Kupferspirale auch dann vor einer Schwangerschaft schützen, wenn eine Eizelle frei wird?\n2. Vergleiche Spirale, Kombi-Pille und Kondom nach Rikas Wünschen. Begründe deine Wahl auch mit Blick auf einen Nachteil.\n3. Später möchte Rika mit einem neuen Partner auch das Risiko einer Ansteckung beim Sex senken. Was ändert sich dadurch an deiner Beurteilung?\n\nVersuch es in deinen eigenen Worten. Wenn du unsicher bist, sag Bescheid, dann erkläre ich weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b7fdc2c-9dbe-5439-8d84-295abc240eec"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! „Hormonale Steuerung“ ist gespeichert. Bei „Verhütungsmethoden beurteilen“ machst du beim nächsten Mal weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verhütungsmethoden beurteilen\n\nSchön, dass du weiterlernst! Du hast die Voraussetzungen „Hormonale Steuerung“ und „Fortpflanzung und Entwicklung“ schon geschafft. Heute geht es darum, Verhütungsmethoden begründet zu vergleichen und zu beurteilen. Wichtig ist dabei, was der Person wichtig ist.\n\n**Beispiel:** Sina und Mo wollen eine Schwangerschaft vermeiden. Die Kombi-Pille greift in die Hormonsignale ein und verhindert so meist den Eisprung. Das Kondom lässt den Zyklus unverändert. Es hält die Spermien zurück und senkt außerdem das Infektionsrisiko. Welche Methode besser passt, hängt von den Wünschen ab. Auch die Anwendung zählt, denn im Alltag schützen Methoden oft weniger sicher als bei fehlerfreier Anwendung.\n\n**Aufgabe: Verhütung ohne tägliches Erinnern**\n\nRika arbeitet mal früh, mal spät. Sie sucht eine Methode, an die sie weder täglich noch bei jedem Geschlechtsverkehr denken muss. Ihr Eisprung soll weiterhin stattfinden können. Einen Eingriff in der Arztpraxis würde sie dafür in Kauf nehmen.\n\nSie liest von der Kupferspirale. Eine Ärztin oder ein Arzt setzt sie in die Gebärmutter ein. Sie kann dort mehrere Jahre bleiben. Das Kupfer schränkt unter anderem die Beweglichkeit von Spermien ein. Die Spirale gibt keine Hormone ab. Die Monatsblutung kann mit ihr stärker werden.\n\n1. Wie kann die Kupferspirale auch dann vor einer Schwangerschaft schützen, wenn eine Eizelle frei wird?\n2. Vergleiche Spirale, Kombi-Pille und Kondom nach Rikas Wünschen. Begründe deine Wahl auch mit Blick auf einen Nachteil.\n3. Später möchte Rika mit einem neuen Partner auch das Risiko einer Ansteckung beim Sex senken. Was ändert sich dadurch an deiner Beurteilung?\n\nSchreib einfach los, mit deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b7fdc2c-9dbe-5439-8d84-295abc240eec"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kupferspirale**\nWenn eine Eizelle frei wird, kann sie trotzdem nicht befruchtet werden. Das Kupfer in der Gebärmutter schränkt die Spermien ein, sie sind weniger beweglich und kommen kaum bis zur Eizelle. So findet meist keine Befruchtung statt. Der Eisprung bleibt, nur die Befruchtung wird verhindert.\n\n**2. Vergleich nach Rikas Wünschen**\n- Kein tägliches Erinnern: Die Spirale passt, weil sie mehrere Jahre drinbleibt. Die Pille muss täglich genommen werden, das passt bei Früh- und Spätschicht schlecht. Das Kondom muss bei jedem Sex benutzt werden, das passt auch nicht.\n- Eisprung soll stattfinden: Die Spirale passt, denn sie gibt keine Hormone ab. Die Kombi-Pille verhindert meist den Eisprung, das passt nicht. Das Kondom lässt den Zyklus unverändert, das passt.\n- Eingriff in der Praxis ist okay: Das spricht für die Spirale.\n\nMeine Wahl ist die Kupferspirale, weil sie bei allen drei Wünschen passt. Ein Nachteil ist, dass die Monatsblutung stärker werden kann. Außerdem muss sie von einer Ärztin oder einem Arzt eingesetzt werden. Rika muss also abwägen, ob sie stärkere Blutungen in Kauf nimmt.\n\n**3. Schutz vor Ansteckung mit neuem Partner**\nDie Spirale schützt nicht vor Infektionen, denn sie hält keine Erreger zurück. Das Kondom senkt das Ansteckungsrisiko, weil es Spermien und Körperflüssigkeiten zurückhält. Meine Beurteilung ändert sich also: Die Spirale allein reicht dann nicht mehr. Ich würde das Kondom zusätzlich empfehlen, also Spirale und Kondom zusammen. Dann hat Rika zuverlässigen Schutz vor einer Schwangerschaft ohne tägliches Erinnern und zugleich einen Schutz vor Ansteckung. Der Nachteil ist, dass sie dann beim Sex wieder an das Kondom denken muss.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist **„Verhütungsmethoden beurteilen“ gemeistert**, und das ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Spirale:** Du hast erklärt, warum die Kupferspirale schützt, obwohl der Eisprung stattfindet. Das Kupfer schränkt die Spermien ein, deshalb kommt es meist nicht zur Befruchtung.\n- **Vergleich:** Du hast Spirale, Kombi-Pille und Kondom nach Rikas drei Wünschen verglichen: kein tägliches Erinnern, Eisprung bleibt, Eingriff ist in Ordnung. Deine Wahl hast du begründet und dabei die stärkere Monatsblutung und den Eingriff als Nachteile abgewogen.\n- **Infektionsschutz:** Du hast erkannt, dass die Spirale nicht vor Erregern schützt. Deshalb hast du Spirale plus Kondom empfohlen und auch den Nachteil genannt, dass Rika dann wieder an das Kondom denken muss.\n\nWie geht es weiter? Als nächstes schlägt das System **„Ein Knopf am Zyklusmodell“** vor. Das ist eine Prüfung zu Hormonen in Pubertät und Zyklus, einem fehlenden Hormonschub und der Beurteilung von Verhütungsmethoden. Du kannst auch ein anderes Thema aus der Liste wählen, zum Beispiel „Sexuell übertragbare Erkrankungen vermeiden“.\n\nPasst es für dich, mit dem Vorschlag weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9d3f71d7-5273-5e50-b1ba-4e291edbf114",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1cc2f1fd-f158-5098-9141-01b04a909cd9"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Knopf am Zyklusmodell\n\nDas ist eine Prüfung. Du bearbeitest sie allein, wie eine Klassenarbeit, und gibst am Ende alles auf einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst schriftlich antworten. Die Höchstpunktzahl ist **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nIn diesem erfundenen Beispiel baut eine Klasse für eine Schulausstellung ein Modell. Es zeigt, wie die Brust in der Pubertät wächst und wie sich in einem späteren Zyklus die Schleimhaut in der Gebärmutter wieder aufbaut.\n\n**A · Was zeigt das Modell?**\n\nEine Lampe am Eierstock steht für ein Hormon, das an beiden Veränderungen beteiligt ist. Beschreibe die Wirkungskette von der Hirnanhangdrüse über den wachsenden Follikel bis zu diesen Veränderungen. Benenne die beteiligten Hormone. Wie gelangt das Hormon an beide Orte?\n\nEin Knopf schaltet im Modell entweder das FSH-Signal von Beginn an aus oder nur den starken Anstieg von LH. Im Modell kann ein Follikel nur mit FSH vollständig heranreifen. Nach dem Drücken reift ein Follikel vollständig heran, bleibt aber geschlossen. Welches Signal fehlt? Begründe mit dem Verlauf und erkläre, was gegen die andere Möglichkeit spricht.\n\nNeben dem Modell stehen Schätzwerte des britischen Gesundheitsdienstes NHS. Sie geben an, welcher Anteil der Frauen im ersten Jahr mit der jeweiligen Methode nicht schwanger wird.\n\n| Methode | im Alltag | bei stets korrekter Anwendung |\n| --- | --- | --- |\n| Kombi-Pille | etwa 91 % | über 99 % |\n| Kondom | etwa 82 % | etwa 98 % |\n\nEin Besucher vergleicht 98 % mit 91 %. Wie beurteilst du die beiden Methoden, wenn für ihn der Schutz vor einer Schwangerschaft im Alltag zählt? Begründe mit passenden Werten und nenne bei einer der beiden Methoden eine Panne, die den Unterschied zwischen den Spalten mit erklären kann.\n\n**B · Ein Ring in der Ausstellung**\n\nEin biegsamer, in der Mitte offener Verhütungsring liegt in der Scheide. Er gibt dort die gleichen Arten von Hormonen ab wie die Kombi-Pille. Sie gelangen ins Blut.\n\nJule sagt dazu: „Der Ring kann wie die Kombi-Pille den Eisprung verhindern. Und weil er in der Scheide liegt, fängt er wie ein Kondom die Samenflüssigkeit auf. Also schützt er auch vor Ansteckung beim Sex.“ Prüfe ihre Erklärung. Wie wirkt der Ring auf das Signal für den Eisprung? Kann der Ring das Ansteckungsrisiko beim Sex ähnlich senken wie ein Kondom? Begründe.\n\n---\n\nSchick deine Antworten gern in einer oder mehreren Nachrichten. Sag mir am Ende, dass du alles abgegeben hast. Wenn du nicht weiterkommst, kannst du auch den aktuellen Stand abgeben, und er wird so bewertet, wie er ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1cc2f1fd-f158-5098-9141-01b04a909cd9",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1cc2f1fd-f158-5098-9141-01b04a909cd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b7fdc2c-9dbe-5439-8d84-295abc240eec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1cc2f1fd-f158-5098-9141-01b04a909cd9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was zeigt das Modell?**\n\n*Wirkungskette:* Die Hirnanhangdrüse schüttet FSH aus. FSH regt im Eierstock einen Follikel zum Heranreifen an. Der wachsende Follikel bildet Östrogen. Östrogen gelangt über das Blut zu den Zielorten: In der Pubertät lässt es die Brust wachsen. Im Zyklus baut es die Gebärmutterschleimhaut wieder auf. Die Lampe am Eierstock steht also für Östrogen. Es wirkt an beiden Orten, weil es mit dem Blut im ganzen Körper verteilt wird und nur Zellen mit passenden Empfängern (Rezeptoren) reagieren, also Brust und Gebärmutterschleimhaut.\n\n*Welches Signal fehlt?* Der Follikel reift vollständig heran. Im Modell geht das nur mit FSH. Also war FSH da, und das Signal von Beginn an kann nicht ausgeschaltet worden sein. Der Follikel bleibt aber geschlossen, es kommt also nicht zum Eisprung. Dafür braucht es den starken LH-Anstieg in der Zyklusmitte. Dieser fehlt. Gegen die andere Möglichkeit (FSH fehlt von Anfang an) spricht, dass dann der Follikel gar nicht vollständig heranreifen würde.\n\n*Zahlen:* Im Alltag schützt die Kombi-Pille mit etwa 91 % besser als das Kondom mit etwa 82 %. Die Differenz beträgt 9 Prozentpunkte. Der Besucher vergleicht 98 % (Kondom, stets korrekt) mit 91 % (Pille, Alltag). Das ist unfair, denn er vergleicht verschiedene Spalten. Richtig ist: Im Alltag ist die Pille sicherer (91 % gegen 82 %), bei korrekter Anwendung auch (über 99 % gegen etwa 98 %). Der Unterschied zwischen den Spalten ist beim Kondom größer (16 Prozentpunkte) als bei der Pille (etwa 8). Eine Panne beim Kondom: Es wird nicht bei jedem Sex benutzt, falsch aufgesetzt oder reißt. Bei der Pille wäre es das Vergessen einer Einnahme. Für den Besucher beurteile ich die Pille als besser, weil sie im Alltag mehr Schutz vor Schwangerschaft bietet.\n\n**B · Ein Ring in der Ausstellung**\n\nDer Ring gibt die gleichen Hormonarten ab wie die Kombi-Pille. Sie gelangen über die Scheidenwand ins Blut und wirken im ganzen Körper. Sie greifen in die Hormonsignale ein: Die Hormone melden der Hirnanhangdrüse, dass schon genug da ist. Dadurch bleiben FSH und der starke LH-Anstieg meist aus, und der Eisprung wird meist verhindert. Dieser Teil von Jules Aussage stimmt.\n\nDer zweite Teil stimmt nicht. Der Ring ist in der Mitte offen und deckt nichts ab. Er fängt keine Samenflüssigkeit auf und hält keine Erreger zurück. Er wirkt über Hormone im Blut, nicht als Barriere. Deshalb senkt er das Ansteckungsrisiko nicht wie ein Kondom. Dafür bräuchte Jule zusätzlich ein Kondom.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Ein Knopf am Zyklusmodell“ ist bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert und gespeichert.\n\n**Bewertung der Teile**\n\n- **A1, Wirkungskette (3/3):** Du bist von FSH aus der Hirnanhangdrüse über die Östrogenbildung im wachsenden Follikel bis zum Brustwachstum und zum Aufbau der Gebärmutterschleimhaut gekommen. Das Blut hast du als Transportweg genannt. Mit den Rezeptoren hast du außerdem erklärt, warum nur Brust und Gebärmutterschleimhaut reagieren.\n- **A2, fehlendes Signal (3/3):** Du hast richtig auf den fehlenden LH-Anstieg geschlossen, denn der Follikel reift, springt aber nicht auf. Die Möglichkeit „FSH fehlt von Beginn an“ hast du ausgeschlossen, weil der Follikel sonst nicht vollständig herangereift wäre. Reifung und Eisprung hast du sauber getrennt.\n- **A3, Zahlen (3/3):** Du hast den Fehler des Besuchers erkannt, der verschiedene Spalten vergleicht. Im Alltag schneidet die Kombi-Pille mit 91 % gegenüber 82 % besser ab. Als Pannen hast du beim Kondom falsches Aufsetzen und Reißen genannt, bei der Pille das vergessene Einnehmen. Dass die Lücke zwischen den Spalten beim Kondom größer ist, war ein schöner Zusatz.\n- **B, Jules Erklärung (3/3):** Den ersten Teil hast du bestätigt und über den unterdrückten LH-Anstieg begründet. Den zweiten Teil hast du widerlegt: Der Ring ist in der Mitte offen und wirkt über Hormone im Blut. Er ist keine Barriere und schützt deshalb nicht vor Infektionen.\n\nDie Musterlösung deckt sich mit deiner Argumentation. Ich habe keinen inhaltlichen Abzug gefunden.\n\n**Wie geht es weiter?** Als nächstes schlägt das System **„Sexualverhalten reflektieren“** vor. Dabei geht es um soziale und ethische Aspekte. Du kannst auch ein anderes Thema wählen, zum Beispiel „Sexuell übertragbare Erkrankungen vermeiden“ oder „Regelkreismodelle anwenden“.\n\nPasst es für dich, mit dem Vorschlag weiterzumachen? Oder möchtest du noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1cc2f1fd-f158-5098-9141-01b04a909cd9"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1cc2f1fd-f158-5098-9141-01b04a909cd9",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1cc2f1fd-f158-5098-9141-01b04a909cd9",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4b7fdc2c-9dbe-5439-8d84-295abc240eec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sexualverhalten reflektieren\n\nHier geht es darum, Fragen rund um Sexualität unter **sozialen** und **ethischen** Gesichtspunkten zu diskutieren. Die Voraussetzung „Respektvoll über Sexualität kommunizieren“ hast du schon.\n\n**Beispiel:** Nele und Milan wünschen sich ein Kind. Milan möchte aber noch bis nach der Ausbildung weiter verhüten, und Nele ist enttäuscht. Dabei lohnt es sich, drei Ebenen zu trennen:\n- **Was wurde gesagt?** Milan möchte warten. Das ist nicht dasselbe wie „kein Kind“.\n- **Soziale Seite:** Wie andere leben, etwa Neles Freundinnen mit ihren Babys, prägt manchmal, was jemand erwartet.\n- **Ethische Seite:** Was ist fair? Beide dürfen ihre Wünsche äußern. Für Sex müssen beide freiwillig zustimmen. Einverstanden mit Verhütung zu sein heißt nicht, Sex ohne Verhütung zuzustimmen. Und beide dürfen ihre Meinung jederzeit ändern.\n\n**Aufgabe: Was darf die Freundin wissen?**\n\nElif denkt beim Sex ständig daran, dass sie sich ein Baby wünscht. Darüber würde sie gern mit ihrer besten Freundin reden. Ihre Partnerin Bea fürchtet, dass die Freundin dann auch erfährt, was Bea beim Sex mag. Das möchte Bea für sich behalten.\n\n1. Wie könnte ein Gespräch Elif helfen, und was könnte Bea daran belasten?\n2. Diskutiere, wie Elif Unterstützung finden und zugleich Beas Grenze achten kann.\n3. Die Freundin fragt direkt: „Was macht Bea denn, wenn du so abgelenkt bist?“ Formuliere eine Antwort, mit der Elif das Gespräch fortsetzen kann.\n\nSchreib in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "17dc9671-3280-566c-b9ec-27437864e0ab"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b7fdc2c-9dbe-5439-8d84-295abc240eec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.4
+   }
+  }
+ ]
+}

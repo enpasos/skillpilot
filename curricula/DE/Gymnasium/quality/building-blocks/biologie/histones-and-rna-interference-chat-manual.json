@@ -1,0 +1,1262 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "031c461c-b03e-5c5b-9bbf-5679d7ad225e",
+ "label": "histones-and-rna-interference",
+ "title": "Histone und RNA-Interferenz",
+ "taskId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+ "contentSha256": "sha256:93421cbc742c3ada75fc19f2f2e7ce380bcc18f7655db3d9623a41ae0ad9232c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 6: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"Render is required next.\"",
+  "turn 6: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll retry with the registered one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f69eb1fb082595a639a821261721d897d5b94d4a200502379c374c39bda2b6f0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "histones-and-rna-interference",
+   "cancer-and-personalised-treatment",
+   "from-dna-replication-in-cells-to-pcr",
+   "identifying-alleles-from-band-patterns",
+   "insulin-from-modified-bacteria",
+   "adding-or-editing-genes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 74,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-lk/manual/walk-manual-transcript-74.json",
+   "finalSha256": "sha256:b92f5ffb7ac676447ae09754f77e77663bb354c2a0bc80bd582e0994872a7ed6",
+   "sha256": "sha256:c0c450a40dc34392b37c5ea2452bf0f86a93f52cd7eefa78b4bef5446bb7c619",
+   "bytes": 314454,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3b55b551-cd7f-53fb-9bf0-fd8149ac1222",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ceb54223-197c-5289-a9c6-19358912e144",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8d87f964c58ecdfdd7bbeb69eae29ff3f5977974ab67cd89589e1c3ebe1ba9b7",
+    "rubricRevision": "sha256:c9288bd78192e28882001a5621e12c90c2b77ae77ced3a47b983b5446be790e1",
+    "fingerprint": "sha256:7cfa30c1a6bd75f75da1d4f95e81b6e1eda9864bcf80c2433f375fd575c3c7d9",
+    "passedAt": "2026-12-25T09:55:06.229601Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 11,
+   "taskCoverage": 0.99,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8d87f964c58ecdfdd7bbeb69eae29ff3f5977974ab67cd89589e1c3ebe1ba9b7",
+    "rubricRevision": "sha256:c9288bd78192e28882001a5621e12c90c2b77ae77ced3a47b983b5446be790e1",
+    "fingerprint": "sha256:7cfa30c1a6bd75f75da1d4f95e81b6e1eda9864bcf80c2433f375fd575c3c7d9",
+    "passedAt": "2026-12-25T09:55:06.229601Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+   "toTitle": "Krebs: unkontrollierte Zellteilung, Tumor, Metastase",
+   "to": {
+    "block": "cancer-and-personalised-treatment",
+    "unitId": "a8ed99a5-e03a-535d-8247-228f8a64a4ab"
+   },
+   "turn": 13,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "3b55b551-cd7f-53fb-9bf0-fd8149ac1222",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "ceb54223-197c-5289-a9c6-19358912e144",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Render is required next."
+  },
+  {
+   "turn": 6,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll retry with the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:51:52.457Z",
+   "endedAt": "2026-12-25T09:53:16.538Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:53:17.298Z",
+   "endedAt": "2026-12-25T09:55:29.643Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "99544494-1825-5fc1-8e23-56f0df808e56": "Epigenetische Regulation",
+  "3b55b551-cd7f-53fb-9bf0-fd8149ac1222": "Chromatin-Remodelling",
+  "8f6933b1-6e02-5512-acf2-a90a7fb9cb75": "Histonmodifikation analysieren",
+  "ceb54223-197c-5289-a9c6-19358912e144": "RNA-Interferenz erklären",
+  "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648": "Wenn der Salzgehalt plötzlich steigt",
+  "7f76ff0b-218b-568d-91df-20bbe2b156e2": "Krebs: unkontrollierte Zellteilung, Tumor, Metastase",
+  "a3f483ce-126e-595c-999c-aa4d95106221": "PCR einsetzen"
+ },
+ "cost": {
+  "coachUsd": 1.1363,
+  "learnerUsd": 0.2539,
+  "totalUsd": 1.3902
+ },
+ "startedAt": "2026-12-25T09:51:52.457Z",
+ "finishedAt": "2026-12-25T09:55:29.643Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render is required next.",
+    "Dein aktives Lernziel: Epigenetische Regulation\n\nEine Leberzelle bildet viel Albumin, eine Hautzelle kaum. Beide haben dieselbe Bauanleitung. Der Unterschied kann in der Verpackung der DNA liegen. Das Chromatin, also die DNA mit den Histonen, kann dichter oder lockerer gepackt sein:\n\n- **DNA-Methylierung:** Methylgruppen (CH₃) an Cytosinen nahe dem Genstart ziehen ein Protein an. Dieses holt weitere Proteine heran, und das Chromatin packt sich dichter. Der Transkriptionsfaktor erreicht seine Bindestelle seltener, also gibt es weniger Abschriften.\n- **Histonacetylierung:** Acetylgruppen (Ac) nehmen den Lysin-Seitenketten der Histone die positive Ladung. Die negativ geladene DNA wird dann weniger stark angezogen. Das Chromatin lockert sich, der Faktor bindet leichter, und das Gen wird häufiger abgeschrieben.\n\nSolche Muster können über Zellteilungen hinweg erhalten bleiben, obwohl die Basenfolge gleich ist. Das nennt man epigenetische Regulation.\n\n**Aufgabe: Ein Muster in den Tochterzellen**\n\nIn einem erfundenen Modell bilden manche Drüsenzellen viel von einem Eiweiß im Speichel, andere kaum etwas. In den wenig aktiven Zellen ist die DNA nahe dem Genstart stark methyliert. Dort bindet ein Protein, das Acetylgruppen von benachbarten Histonen entfernen lässt. Das Muster findet sich auch in den Tochterzellen. Die Basenfolge ist in allen Zellen gleich.\n\n1. Erkläre, wie die beiden Arten von Markierungen hier zusammenwirken können. Warum spricht man von epigenetischer Steuerung?\n2. In einer Vergleichsgruppe kann das Protein nicht mehr an die methylierte DNA binden. Acetylgruppen werden weiterhin angeheftet. Was erwartest du im Vergleich zu den wenig aktiven Zellen für die Histone und für die Zahl neuer Abschriften? Begründe unter sonst gleichen Bedingungen.\n\nSchreib mir gern deine Gedanken. Wenn dir etwas unklar ist, erkläre ich es dir auch noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "99544494-1825-5fc1-8e23-56f0df808e56"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ceb54223-197c-5289-a9c6-19358912e144"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die beiden Markierungen verstärken sich gegenseitig. Die Methylgruppen an der DNA nahe dem Genstart ziehen ein Protein an, und dieses lässt die Acetylgruppen von den Histonen in der Nähe entfernen. Ohne Acetylgruppen bleibt die positive Ladung der Lysine erhalten, die negativ geladene DNA wird stärker angezogen, und das Chromatin ist dicht gepackt. Der Transkriptionsfaktor kommt schlecht an seine Bindestelle, also gibt es wenig Abschriften.\n\nVon epigenetischer Steuerung spricht man, weil die Basenfolge in allen Zellen gleich ist und sich nur die Markierungen unterscheiden. Das Muster bleibt auch in den Tochterzellen erhalten, die Genaktivität wird also über Zellteilungen weitergegeben, ohne dass sich die DNA-Sequenz ändert.\n\n**2.** Wenn das Protein nicht mehr an die methylierte DNA binden kann, werden die Acetylgruppen nicht mehr entfernt. Sie werden aber weiter angeheftet. Ich erwarte daher in der Vergleichsgruppe mehr acetylierte Histone als in den wenig aktiven Zellen. Die Ladung der Lysine ist neutralisiert, die DNA wird weniger stark angezogen, das Chromatin ist lockerer, und der Transkriptionsfaktor bindet leichter. Deshalb erwarte ich mehr neue Abschriften als in den wenig aktiven Zellen.\n\nEinschränkung: Die DNA bleibt in der Vergleichsgruppe methyliert. Die Methylgruppen allein könnten die Bindung des Faktors noch etwas stören, daher werden es vermutlich nicht so viele Abschriften wie in einer Zelle ohne Methylierung. Aber unter sonst gleichen Bedingungen sind es mehr als in den wenig aktiven Zellen.",
+   "coach": [
+    "Sehr gut gelöst. Meiner Einschätzung nach hast du das Lernziel „Epigenetische Regulation“ gemeistert, und es ist gespeichert.\n\n- **Zusammenspiel der Markierungen:** Du hast die Kette vollständig erklärt. Die Methylierung zieht ein Protein an, dieses entfernt Acetylgruppen, die Lysine bleiben positiv geladen, das Chromatin packt sich dichter, der Faktor bindet seltener, und es gibt weniger Abschriften.\n- **Epigenetische Steuerung:** Du hast sie richtig begründet. Die Basenfolge ist gleich, das Muster bleibt über Zellteilungen erhalten, und die DNA-Sequenz ändert sich nicht.\n- **Vergleichsgruppe:** Du hast mehr Acetylgruppen, lockereres Chromatin und mehr Abschriften erwartet und das sauber begründet. Dein Hinweis auf die weiterhin methylierte DNA war ein feiner Zusatz.\n\nAls Nächstes schlägt SkillPilot **Chromatin-Remodelling** vor. Dabei geht es um Chromatin-Umbau und Histon-Modifikationen und ihre Bedeutung für die Genaktivität. Passt es für dich weiterzumachen, oder möchtest du noch bei der Epigenetik bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3b55b551-cd7f-53fb-9bf0-fd8149ac1222"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Keine goalVisualization in diesem Kontext, also gibt es nichts zu rendern.\n\nDein aktives Lernziel: Chromatin-Remodelling\n\nEin Samenkorn nimmt Wasser auf, und beim Keimen werden Gene aktiv, die vorher kaum abgelesen wurden. Wie kommt ein Transkriptionsfaktor an DNA, die eng um Histone gewickelt ist?\n\n- **Nukleosom:** Ein DNA-Abschnitt, der um Histone gewickelt ist. Stell dir einen Papierstreifen auf einer Garnrolle vor. Ein Wort liegt innen verdeckt. Wickelst du den Streifen an einer Seite ab und an der anderen auf, wird es sichtbar, dafür wird ein anderes Wort verdeckt.\n- **Chromatin-Remodelling:** Proteinkomplexe verschieben unter Energieverbrauch ein Nukleosom entlang der DNA oder entfernen es. Dadurch wird eine Bindungsstelle frei oder verdeckt.\n- **Beispiel:** Bei einem Gen für ein stärkeabbauendes Protein liegt die Bindungsstelle zuerst frei. Rückt dann ein Nukleosom darauf, bindet der aktivierende Faktor kaum noch, obwohl er weiter in der Zelle vorhanden ist. Die Transkription beginnt seltener.\n- **Histonmodifikation:** Eine Acetylgruppe kann als Anlegestelle für ein Protein dienen, das am Umbau mitwirkt. So kann sie den Umbau erleichtern. Die Acetylgruppe verschiebt aber selbst nichts. Wo die Nukleosomen liegen, erfährst du erst durch eine weitere Beobachtung, zum Beispiel welche DNA-Stücke vor und nach dem Keimen um Histone gewickelt sind.\n\n**Aufgabe: Zwischen zwei Genen**\n\nIn einem Modell einer Pilzzelle liegen die Bindungsstellen für zwei aktivierende Faktoren dicht nebeneinander. Die linke gehört zu Gen L, die rechte zu Gen R. Anfangs ist nur die linke frei. Nach einem Wechsel des Nährstoffangebots tragen Histone neue Acetylgruppen. Das Nukleosom, das zuvor die rechte Stelle verdeckt hat, liegt jetzt über der linken. Beide Faktoren sind weiterhin vorhanden.\n\n1. Ordne die Beobachtungen als Histonmodifikation und Chromatinumbau ein. Wie könnte die eine Veränderung die andere fördern?\n2. Sage für jedes Gen voraus, wie sich die Transkription bei sonst gleichen Bedingungen ändern dürfte.\n3. Wie würdest du die Bindung beider Faktoren vor und nach dem Nährstoffwechsel überprüfen? Wähle eine passende Kontrolle für diesen Vergleich."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3b55b551-cd7f-53fb-9bf0-fd8149ac1222",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b55b551-cd7f-53fb-9bf0-fd8149ac1222",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ceb54223-197c-5289-a9c6-19358912e144"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b55b551-cd7f-53fb-9bf0-fd8149ac1222",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die neuen Acetylgruppen an den Histonen sind die Histonmodifikation. Dass das Nukleosom von der rechten Stelle auf die linke rückt, ist der Chromatinumbau. Die Acetylgruppen könnten als Anlegestellen für Proteine dienen, die am Umbau mitwirken, und so den Umbau erleichtern. Die Acetylgruppen verschieben aber selbst nichts. Das Verschieben machen die Remodelling-Komplexe unter Energieverbrauch. Umgekehrt könnte auch der Umbau neue Stellen freilegen, an denen dann Acetylgruppen angeheftet werden. Aus den Beobachtungen allein sehe ich nicht, was zuerst war.\n\n**2.** Gen L: Die linke Stelle ist jetzt vom Nukleosom verdeckt, der Faktor bindet kaum noch, obwohl er vorhanden ist. Ich erwarte weniger Transkription.\nGen R: Die rechte Stelle ist jetzt frei, der Faktor kann binden. Ich erwarte mehr Transkription.\n\n**3.** Ich würde die Bindung der Faktoren mit einer ChIP, also einer Chromatin-Immunpräzipitation, prüfen. Dabei werden die Faktoren mit der DNA vernetzt, die DNA wird zerkleinert, und ein Antikörper gegen den jeweiligen Faktor fischt die gebundenen DNA-Stücke heraus. Mit PCR kann man dann messen, wie viel DNA der linken und der rechten Stelle vorhanden ist. Das mache ich vor und nach dem Nährstoffwechsel. Ich erwarte links weniger und rechts mehr DNA nach dem Wechsel.\nAls Kontrolle würde ich eine Probe mit einem unspezifischen Antikörper (zum Beispiel ohne passendes Ziel) nehmen. Damit sehe ich, wie viel DNA unspezifisch mit heruntergezogen wird. Außerdem würde ich eine Stelle messen, an der keiner der beiden Faktoren bindet. So kann ich sicher sein, dass der Unterschied von der Bindung kommt und nicht davon, dass insgesamt mehr oder weniger DNA in der Probe war.",
+   "coach": [
+    "Stark gemacht. Meiner Einschätzung nach hast du das Lernziel „Chromatin-Remodelling“ gemeistert, und es ist gespeichert.\n\n- **Einordnung:** Du hast die Acetylgruppen als Histonmodifikation und die Nukleosomenverschiebung als Chromatinumbau getrennt. Du hast auch erklärt, wie die eine Veränderung die andere fördern kann. Die Acetylgruppe dient als Anlegestelle, und verschoben wird durch die Remodelling-Komplexe unter Energieverbrauch. Dass man aus den Beobachtungen allein die Reihenfolge nicht erkennt, ist ein guter Gedanke.\n- **Vorhersage:** Bei Gen L hast du weniger Transkription abgeleitet, weil die Stelle verdeckt ist. Bei Gen R hast du mehr abgeleitet, weil die Stelle frei ist.\n- **Überprüfung:** Deine ChIP mit anschließender PCR vor und nach dem Wechsel passt gut. Mit einem unspezifischen Antikörper und einer Stelle ohne Faktorbindung hast du außerdem sinnvolle Kontrollen gewählt.\n\nAls Nächstes schlägt SkillPilot **Histonmodifikation analysieren** vor. Dabei wertest du Befunde zu Histonacetylierung und Histonmethylierung aus und erläuterst ihre Folgen für Chromatinzugänglichkeit und Genaktivität. Ist das für dich in Ordnung, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b55b551-cd7f-53fb-9bf0-fd8149ac1222",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b55b551-cd7f-53fb-9bf0-fd8149ac1222",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8f6933b1-6e02-5512-acf2-a90a7fb9cb75"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Histonmodifikation analysieren\n\nBei einer Raupe arbeiten kurz vor der Verpuppung andere Gene als zuvor. Angenommen, an einem sehr aktiven Gen sitzen viele Methylgruppen an Histonen. Passt das zu einer lockeren Verpackung?\n\n- **Wo die Markierung sitzt, zählt.** Auch an Histonen tragen bestimmte Aminosäuren Methylgruppen. Je nach Stelle und Zahl der Gruppen binden dort andere Proteine. Manche fördern eine dichte Packung, andere helfen beim Öffnen. Die Angabe „stark methyliert“ reicht deshalb allein nicht für eine Vorhersage.\n- **Daten vergleichst du immer innerhalb einer Spalte.** Größere Werte bedeuten mehr Markierungen, besseren Zugang oder mehr neue Abschriften in gleicher Zeit.\n- **Beispiel:** Vor und nach einem Signal bleibt die Acetylierung bei 23. Die Methylierung steigt von 19 auf 57, der Zugang von 26 auf 52 und die Abschriften von 18 auf 54. Hier geht die Methylierung an dieser Stelle also mit gutem Zugang und hoher Genaktivität einher.\n- **Korrelation ist keine Ursache.** Das Signal könnte den Zugang auch unabhängig von der Methylierung verbessern. Um ihren Beitrag zu prüfen, vergleichst du Zellen mit demselben Signal, die sich anfangs nur in dieser Markierung unterscheiden.\n\n**Aufgabe: Welche Messung fehlt?**\n\nEin Labor untersucht ein Gen in Wurzelzellen. Es misst an benachbarten Histonen die Acetylierung und die Methylierung an jeweils einer festen Stelle. Die Beispieldaten gelten für gleich viele Zellen in gleicher Zeit. Höhere Werte bedeuten jeweils mehr Markierungen, besseren Zugang und mehr neue Abschriften.\n\n| Gruppe | Acetylierung | Methylierung | Zugang | neue Abschriften |\n| --- | --- | --- | --- | --- |\n| K | 21 | 46 | 24 | 22 |\n| L | 63 | 46 | 48 | 44 |\n| M | 63 | 27 | 72 | fehlt |\n\n1. Was spricht dafür, dass die Acetylierung den Zugang erleichtert und die Methylierung an ihrer Stelle den Zugang erschwert? Erkläre jeweils eine mögliche Wirkung auf die Verpackung.\n2. Welche Vorhersage für M liegt nahe, wenn der Zugang die Transkription begrenzt?\n3. Warum kannst du den fehlenden Wert nicht ausrechnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ceb54223-197c-5289-a9c6-19358912e144"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Zwei Lernziele hast du heute geschafft: „Epigenetische Regulation“ und „Chromatin-Remodelling“. Die Aufgabe „Welche Messung fehlt?“ bleibt offen, und du kannst sie später in Ruhe lösen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll retry with the registered one.",
+    "Dein aktives Lernziel: Histonmodifikation analysieren\n\nStell dir eine Raupe kurz vor der Verpuppung vor. Du findest an einem besonders aktiven Gen viele Methylgruppen an Histonen. Passt das zu einer lockeren Verpackung der DNA? Die Antwort hängt davon ab, wo die Methylgruppen sitzen. Deshalb übst du heute, solche Messwerte sorgfältig auszuwerten.\n\n**Aufgabe: Welche Messung fehlt?**\n\nEin Labor untersucht ein Gen in Wurzelzellen. Es misst an benachbarten Histonen die Acetylierung und die Methylierung an jeweils einer festen Stelle. Die Beispieldaten gelten für gleich viele Zellen in gleicher Zeit. Höhere Werte bedeuten jeweils mehr Markierungen, besseren Zugang und mehr neue Abschriften.\n\n| Gruppe | Acetylierung | Methylierung | Zugang | neue Abschriften |\n| --- | --- | --- | --- | --- |\n| K | 21 | 46 | 24 | 22 |\n| L | 63 | 46 | 48 | 44 |\n| M | 63 | 27 | 72 | fehlt |\n\n1. Was spricht dafür, dass die Acetylierung den Zugang erleichtert und die Methylierung an ihrer Stelle den Zugang erschwert? Erkläre jeweils eine mögliche Wirkung auf die Verpackung.\n2. Welche Vorhersage für M liegt nahe, wenn der Zugang die Transkription begrenzt? Warum kannst du den fehlenden Wert nicht ausrechnen?\n\nSchreib einfach deine Gedanken auf. Wenn du magst, erkläre ich dir vorher etwas zu den Grundlagen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ceb54223-197c-5289-a9c6-19358912e144"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+      "expectedStateVersion": "14"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, bitte erkläre mir vorher kurz die Grundlagen. Ich bin mir nicht sicher, wie Acetylierung und Methylierung an Histonen die Verpackung der DNA verändern und warum die Stelle der Methylgruppe eine Rolle spielt.",
+   "coach": [
+    "**Grundbild:** DNA ist um Histonproteine gewickelt. Zusammen bilden sie das Chromatin. Aus jedem Histon ragt ein flexibler „Schwanz“. Einzelne Aminosäuren in diesem Schwanz können chemisch markiert werden.\n\n**Acetylierung (lockernd):**\n- Histone tragen an bestimmten Aminosäuren positive Ladungen, und die DNA ist negativ geladen. Deshalb halten sie sich fest zusammen.\n- Eine Acetylgruppe neutralisiert diese positive Ladung. Die Anziehung zwischen Histon und DNA wird schwächer.\n- Das Chromatin wird lockerer, und die Ablesemaschinerie kommt leichter an die DNA. Der Zugang steigt, und die Gene können stärker abgelesen werden.\n\n**Methylierung (hängt von der Stelle ab):**\n- Eine Methylgruppe ändert die Ladung kaum. Sie wirkt vor allem als Erkennungszeichen, an das bestimmte Proteine binden.\n- Je nach Aminosäure und Anzahl der Methylgruppen binden dort unterschiedliche Proteine. Manche bewirken eine dichte Packung, andere helfen beim Öffnen des Chromatins.\n- Die Angabe „stark methyliert“ reicht deshalb für eine Vorhersage nicht aus. Du musst wissen, **wo** die Methylgruppe sitzt. Oder du musst aus den Daten ablesen, wie sich diese Stelle in diesem Fall auswirkt.\n\n**Daten richtig lesen:**\n- Vergleiche immer zwei Gruppen, die sich möglichst nur in **einer** Markierung unterscheiden. Dann kannst du dem Unterschied im Zugang diese Markierung zuordnen.\n- Eine Korrelation beweist noch keine Ursache. Sie liefert aber einen begründeten Hinweis.\n- Vergleiche immer innerhalb einer Spalte. Die Zahlen verschiedener Spalten sind nicht direkt miteinander verrechenbar.\n\n**Tipp für die Aufgabe:** Schau, welche zwei Gruppen sich nur in der Acetylierung unterscheiden und welche nur in der Methylierung. Was passiert jeweils mit dem Zugang?\n\nMagst du es jetzt versuchen? Schreib deine Überlegungen zu beiden Teilen auf, auch wenn sie noch unsicher sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:**\nAcetylierung: K und L haben beide Methylierung 46, aber L hat mehr Acetylierung (63 statt 21). Der Zugang steigt von 24 auf 48, also auf das Doppelte. Mögliche Wirkung: Die Acetylgruppe neutralisiert positive Ladungen im Histonschwanz, die Bindung an die DNA wird schwächer und das Chromatin wird lockerer.\n\nMethylierung: L und M haben beide Acetylierung 63, aber M hat weniger Methylierung (27 statt 46). Der Zugang steigt von 48 auf 72. Weniger Methylierung geht also mit mehr Zugang einher, die Methylierung an dieser Stelle erschwert den Zugang. Mögliche Wirkung: Die Methylgruppe ist ein Erkennungszeichen, an das Proteine binden, die das Chromatin dicht packen. Ohne sie wird weniger verdichtet.\n\nDas ist nur eine Korrelation, aber ein begründeter Hinweis, weil sich die Gruppen jeweils nur in einer Markierung unterscheiden.\n\n**Teil 2:**\nWenn der Zugang die Transkription begrenzt, sollten die neuen Abschriften mit dem Zugang steigen. Bei K ist das Verhältnis 22 zu 24, bei L 44 zu 48, das sind jeweils etwa 0,92. Für M mit Zugang 72 erwarte ich also etwa 72 · 0,92 ≈ 66 Abschriften. Das ist nur eine Vorhersage, kein exakter Wert.\n\nAusrechnen kann ich es nicht genau, weil nur zwei Gruppen als Grundlage dienen und die Annahme, dass der Zugang allein die Transkription begrenzt, nicht gesichert ist. Bei hohem Zugang könnte ein anderer Faktor limitieren, zum Beispiel Transkriptionsfaktoren oder die Polymerase, und dann läge der Wert niedriger. Die Zahlen aus verschiedenen Spalten kann man außerdem nicht direkt verrechnen.\n\nIst das so nachvollziehbar?",
+   "coach": [
+    "Alle drei Kriterien sind erfüllt, deshalb speichere ich jetzt.",
+    "Ja, das ist gut nachvollziehbar. Dein Ergebnis ist richtig.\n\n- **Acetylierung:** K und L unterscheiden sich nur in der Acetylierung. Der Zugang verdoppelt sich, und du begründest das über die neutralisierte Ladung und die lockerere Bindung an die DNA.\n- **Methylierung:** L und M unterscheiden sich nur in der Methylierung. Weniger Methylierung geht mit mehr Zugang einher. Als mögliche Ursache nennst du Proteine, die an die Markierung binden und das Chromatin verdichten. Du hast auch betont, dass das nur eine Korrelation ist.\n- **Vorhersage für M:** Du hast aus dem Verhältnis von Abschriften zu Zugang einen Schätzwert von etwa 66 abgeleitet. Du hast außerdem begründet, warum der genaue Wert offenbleibt: Es liegen nur zwei Vergleichsgruppen vor, und ein anderer Faktor könnte die Transkription begrenzen.\n\nMeiner Einschätzung nach hast du das Lernziel „Histonmodifikation analysieren“ gemeistert, und es ist gespeichert.\n\nAls Nächstes schlägt das System „RNA-Interferenz erklären“ vor. Dort geht es darum, wie eine passende kleine RNA die Bildung eines Proteins vermindern kann. Passt das für dich, oder möchtest du noch bei den Histonen bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ceb54223-197c-5289-a9c6-19358912e144"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: RNA-Interferenz erklären\n\nAuf einem Blütenblatt liegen helle Streifen zwischen dunklen Flächen. In den hellen Zellen fehlt fast das ganze Protein, das an der Farbstoffbildung mitwirkt. Sein Gen wird dort aber genauso oft abgeschrieben wie in den dunklen Zellen. Was könnte mit den Abschriften passieren?\n\n**Das Modell in Kürze:**\n- Eine kleine RNA liegt zunächst als kurzer Doppelstrang vor, als siRNA („small interfering RNA“).\n- Ein Strang bleibt in einem Proteinverbund, dem RISC. Seine Basen passen zu einem Abschnitt der mRNA des Proteins (A–U, G–C). So findet der Komplex seine Ziel-mRNA unter vielen anderen.\n- Ein Protein im Komplex kann die gebundene mRNA schneiden. Die Bruchstücke werden abgebaut, und den Ribosomen fehlen die Vorlagen. Es entsteht weniger Protein.\n- Je nach kleiner RNA und Bindung kann der Komplex auch nur die Translation bremsen, ohne die mRNA zu schneiden.\n\n**Aufgabe: Das Leuchten lässt nach**\n\nIn einem erfundenen Zellmodell bildet eine Zelle ein grün leuchtendes Protein. Eine kleine RNA passt zu einem Abschnitt seiner mRNA. Mit dieser RNA entstehen in gleicher Zeit nur 25 statt 75 neue Proteinmoleküle pro Zelle. Die Zahl intakter mRNAs bleibt während der Messung gleich. Bei einer gleich großen Menge einer unpassenden RNA bleibt die Proteinbildung unverändert.\n\n1. Wie viel der ursprünglichen Proteinbildung bleibt übrig?\n2. Erkläre mit der RNA-Interferenz, wie das Ergebnis auch ohne Zerschneiden der mRNA zustande kommen kann.\n3. Warum ist die unpassende RNA als Kontrolle nützlich?\n4. Sage voraus, was du bei einem zweiten Leuchtprotein erwarten würdest, dessen mRNA keine passende Stelle hat. Nimm an, dass die RNA nur direkt auf passende mRNAs wirkt. Begründe die Vorhersage.\n\nSchreib deine Überlegungen gern in eigenen Worten auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ceb54223-197c-5289-a9c6-19358912e144",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ceb54223-197c-5289-a9c6-19358912e144",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f76ff0b-218b-568d-91df-20bbe2b156e2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ceb54223-197c-5289-a9c6-19358912e144",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ceb54223-197c-5289-a9c6-19358912e144",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1) Übrige Proteinbildung:** 25 von 75 sind 25/75 = 1/3, also etwa 33 %. Die Proteinbildung sinkt um 50 Moleküle, das sind etwa 67 %. Probe: 75 · 1/3 = 25. ✓\n\n**2) Ohne Zerschneiden:** Die Zahl intakter mRNAs bleibt gleich, also wird die mRNA nicht abgebaut. Der RISC mit der kleinen RNA kann trotzdem an die passende Stelle der mRNA binden, weil die Basen zueinander passen (A–U, G–C). Dadurch wird die Translation gebremst. Zum Beispiel kann das Ribosom nicht gut andocken oder entlang der mRNA wandern. Die mRNA ist dann noch da, aber es werden weniger Proteine daran gebildet. So kommt es zu 25 statt 75, ohne dass die mRNA geschnitten wird.\n\n**3) Kontrolle:** Die unpassende RNA hat die gleiche Menge und ist ebenfalls eine kleine RNA, passt aber nicht zur mRNA. Wenn dann die Proteinbildung gleich bleibt, ist der Rückgang nicht durch das bloße Einbringen von RNA oder durch eine Belastung der Zelle verursacht. Er liegt an der Sequenz, die zur mRNA passt. So kann man die Wirkung der Basenpaarung der passenden RNA zuordnen.\n\n**4) Zweites Leuchtprotein:** Ich erwarte, dass die Proteinbildung etwa gleich bleibt, also keine deutliche Abnahme. Begründung: Der RISC findet seine Ziel-mRNA nur über passende Basen. Ohne passende Stelle bindet er nicht, und die mRNA wird weder geschnitten noch in der Translation gebremst. Das wäre fast wie bei der Kontroll-RNA. Kleine Schwankungen können durch Messfehler auftreten. Eine schwache Bindung an ähnliche Stellen ließe sich nicht ganz ausschließen, aber das schließt die Annahme der Aufgabe ja aus.",
+   "coach": [
+    "Sehr gut, alle vier Teile stimmen.\n\n- **Anteil:** 25 von 75 sind ein Drittel, also etwa 33 %. Die Probe hast du gleich mitgeliefert.\n- **Ohne Zerschneiden:** Die intakte mRNA bleibt erhalten. Der RISC bindet über die Basenpaarung und bremst die Translation. Das ist genau der Fall, dass die Hemmung nicht über den Abbau läuft.\n- **Kontrolle:** Die unpassende RNA zeigt, dass der Rückgang an der passenden Sequenz hängt und nicht am bloßen Einbringen von RNA oder an einer Belastung der Zelle.\n- **Zweites Protein:** Ohne Zielstelle erwartest du keine deutliche Abnahme, und du begründest das über die Basenpaarung.\n\nMeiner Einschätzung nach hast du das Lernziel „RNA-Interferenz erklären“ gemeistert, und es ist gespeichert.\n\nAls Nächstes schlägt das System die Prüfung „Wenn der Salzgehalt plötzlich steigt“ vor. Sie behandelt Histonmarkierungen bei einer Alge, Chromatinumbau, die unterschiedliche Nutzung zweier Abschriften und eine Aussage zur DNA-Methylierung. Passt das für dich, oder möchtest du noch bei RNA-Interferenz bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ceb54223-197c-5289-a9c6-19358912e144",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ceb54223-197c-5289-a9c6-19358912e144",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wenn der Salzgehalt plötzlich steigt\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist.\n\n---\n\nIn einem erfundenen Modell bildet eine einzellige Alge bei steigendem Salzgehalt das Schutzprotein S. In allen Proben steigt der Salzgehalt gleich stark an. Das Gen S und sein Startbereich haben überall dieselbe Basenfolge.\n\n**A · Der Start von S**\n\nDie Proben unterscheiden sich zunächst nur in den Markierungen an zwei verschiedenen Histonstellen nahe dem Genstart. Ac steht für eine Acetylgruppe, Me für eine Methylgruppe. Ein Transkriptionsfaktor fördert das Abschreiben von S, wenn er nahe am Genstart bindet. Hohe Messwerte bedeuten guten Zugang zum Startbereich und viele neue Abschriften in gleicher Zeit. Die Beispieldaten gelten jeweils für gleich viele Zellen.\n\n| Probe | Ac | Me | Zugang | neue Abschriften |\n| --- | --- | --- | --- | --- |\n| P | fehlt | fehlt | 13 | 11 |\n| Q | da | fehlt | 16 | 14 |\n| R | fehlt | da | 15 | 12 |\n| T | da | da | 78 | 69 |\n\n1. Wie hängt der Effekt von Ac davon ab, ob Me vorhanden ist? Vergleiche passende Proben und gib für beide Messgrößen die Werte an. Erkläre das auffällige Ergebnis mit einer möglichen gemeinsamen Wirkung beider Markierungen. Beziehe die Bindung des Transkriptionsfaktors ein und begründe, warum das eine epigenetische Steuerung wäre.\n\n2. Vor dem Anstieg des Salzgehalts verdeckt ein Nukleosom die Bindungsstelle dieses Transkriptionsfaktors. In einer Wiederholung von T ist nur die Fähigkeit eines Proteins blockiert, dieses Nukleosom zu verschieben. Die Histonmarkierungen bleiben erhalten. Jetzt liegen Zugang und Zahl neuer Abschriften bei 17 und 13. Welche Bewegung des Nukleosoms in der ursprünglichen Probe T liegt nahe? Begründe mit dem Vergleich und erkläre, was das über das Markieren allein aussagt.\n\n3. Die Alge stellt das Protein S zunächst sowohl an einer langen als auch an einer kurzen mRNA her. Nur die lange hat hinter der Bauanleitung einen Abschnitt, zu dem eine kleine RNA vollständig komplementär ist. Mit dieser RNA entstehen in T weiterhin gleich viele Abschriften jeder Form wie ohne sie. Im Zellplasma findet man nun Bruchstücke der langen Form mit Schnittstelle im passenden Abschnitt. Die kurze bleibt heil. Wie erklärt RNA-Interferenz, dass die Bildung von S sinkt, aber weitergeht? Beziehe den Ort des Schnitts und die Messung der Transkription ein.\n\n**B · Eine weitere Probe**\n\nIn U tragen die Histone dieselben Markierungen wie in T. Zusätzlich sind Cytosine in der DNA an der Bindungsstelle des Transkriptionsfaktors methyliert. Der Faktor bindet dort in U kaum, obwohl die Stelle genauso gut zugänglich ist wie in T. Es entstehen nur wenige Abschriften.\n\nMira sagt: „Die Histone tragen in U noch Ac, und der Startbereich ist gut zugänglich. Also kann eine chemische Markierung die geringe Transkription nicht erklären.“\n\n4. Prüfe ihren Schluss. Was trifft zu? Gib eine mögliche Erklärung für U bis hin zur Zahl der Abschriften.\n\n---\n\nSchreib deine Antworten auf alle Teile und schick sie gesammelt ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f76ff0b-218b-568d-91df-20bbe2b156e2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1 (Ac und Me)**\n\nEffekt von Ac ohne Me: P → Q. Zugang 13 → 16 (+3), Abschriften 11 → 14 (+3). Das ist kaum ein Effekt.\nEffekt von Ac mit Me: R → T. Zugang 15 → 78 (+63), Abschriften 12 → 69 (+57). Das ist ein sehr großer Effekt.\n\nAc wirkt also fast nur, wenn Me vorhanden ist. Me allein bringt auch wenig (P → R: Zugang +2, Abschriften +1). Erst beide zusammen steigern Zugang und Abschriften stark, mehr als die Summe der Einzeleffekte (Summe wäre etwa 13 + 3 + 2 = 18, gemessen 78). Das ist ein synergistischer Effekt.\n\nMögliche gemeinsame Wirkung: Ac lockert das Chromatin, indem es positive Ladung neutralisiert. Die Me-Stelle ist ein Erkennungszeichen, an das ein Protein bindet, zum Beispiel ein Chromatinumbau-Komplex oder der Transkriptionsfaktor selbst. Vielleicht braucht dieses Protein beide Markierungen gleichzeitig, um stabil zu binden (eine Kombination wie ein „Code“). Dann wird der Startbereich offen und der Transkriptionsfaktor kann nahe am Genstart binden. Dadurch fördert er das Ablesen, und es entstehen mehr Abschriften.\n\nEpigenetisch ist das, weil die Basenfolge von Gen und Startbereich in allen Proben gleich ist. Nur die Markierungen an den Histonen unterscheiden sich, und sie steuern die Genaktivität. Die Markierungen sind außerdem veränderbar und können bei Zellteilungen weitergegeben werden.\n\n**Teil 2 (Nukleosom)**\n\nVergleich: In T sind Zugang 78 und Abschriften 69. Wenn nur das Verschieben des Nukleosoms blockiert ist, fallen die Werte auf 17 und 13, also fast auf das Niveau von P, Q und R. Das Nukleosom wurde in T also vermutlich von der Bindungsstelle des Transkriptionsfaktors weg verschoben (oder seitlich geschoben), sodass die Stelle frei wurde. Ohne die Verschiebung bleibt die Stelle verdeckt, der Faktor kann nicht binden, und es gibt kaum Abschriften.\n\nAussage: Die Markierungen allein reichen nicht. In der Wiederholung sind Ac und Me noch da, aber der Zugang bleibt niedrig. Die Markierungen wirken also über den Umbau bzw. die Verschiebung des Nukleosoms. Sie sind notwendig (siehe P, Q, R), aber nicht hinreichend.\n\n**Teil 3 (RNA-Interferenz)**\n\nDie kleine RNA ist zur langen mRNA vollständig komplementär. Sie bindet im RISC über Basenpaarung an den Abschnitt hinter der Bauanleitung. Wegen der vollständigen Komplementarität schneidet ein Protein im Komplex die mRNA genau dort. Die Bruchstücke sind im Zellplasma zu finden. Die lange Form wird abgebaut, und es steht weniger intakte Vorlage für die Ribosomen zur Verfügung. Es wird weniger S gebildet.\n\nDie Bildung geht weiter, weil die kurze mRNA keine Zielstelle hat. Sie bleibt heil und wird weiter translatiert.\n\nDie Messung der Transkription zeigt in T gleich viele Abschriften jeder Form wie ohne die kleine RNA. Die RNA-Interferenz wirkt also nicht auf das Ablesen der DNA, sondern erst nach der Transkription, im Zellplasma, auf die fertige mRNA. Der Schnitt liegt im Abschnitt hinter der Bauanleitung. Das Protein S sinkt trotzdem, weil Abbau und Translation später ansetzen.\n\n**Teil 4 (Mira und U)**\n\nMiras Schluss ist falsch. Die Histonmarkierungen und der gute Zugang sind in U wie in T, aber der Transkriptionsfaktor bindet kaum. Der Unterschied ist die Methylierung der Cytosine in der DNA an der Bindungsstelle. Das ist ebenfalls eine chemische Markierung, nur an der DNA und nicht an den Histonen. Sie kann die geringe Transkription also durchaus erklären. Mira hat nur die Histonmarkierungen betrachtet. Guter Zugang ist notwendig, aber nicht ausreichend, wenn der Faktor die Stelle nicht erkennt.\n\nMögliche Erklärung: Methylgruppen an den Cytosinen verändern die Oberfläche der DNA in der großen Furche. Der Transkriptionsfaktor passt dann nicht mehr richtig, oder ein Methyl-bindendes Protein besetzt die Stelle und verdeckt sie. Dadurch bindet der Faktor kaum. Er kann das Ablesen nicht fördern, die Polymerase wird weniger gut rekrutiert, und es entstehen nur wenige Abschriften. Die Basenfolge ist dabei unverändert, es ist also wieder epigenetisch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden.** Meiner Einschätzung nach ist das Lernziel „Wenn der Salzgehalt plötzlich steigt“ gemeistert, und es ist gespeichert.\n\n**Bewertung der Teile:**\n- **A, Ac und Me (4/4):** Du hast beide Vergleiche mit Werten angegeben. P→Q bringt nur +3 bei Zugang und Abschriften, R→T dagegen +63 und +57. Damit hast du den Effekt von Ac in Abhängigkeit von Me sauber herausgearbeitet.\n- **A, gemeinsame Wirkung (4/4):** Du hast erklärt, dass ein Protein beide Markierungen zugleich erkennen könnte und das Chromatin lockert. Dann bindet der Transkriptionsfaktor, und das Ablesen steigt. Bei gleicher Basenfolge ist das epigenetisch.\n- **A, Nukleosom (4/4):** Du hast aus dem Einbruch auf 17 und 13 gefolgert, dass das Nukleosom in T von der Bindungsstelle weggeschoben wurde. Du hast auch erkannt, dass die Markierungen allein nicht reichen.\n- **A, RNA-Interferenz (4/4):** Du hast den Schnitt der langen mRNA und ihren Abbau beschrieben. Die kurze mRNA bleibt erhalten, und die gleich bleibende Zahl der Abschriften belegt, dass die Hemmung nach der Transkription ansetzt.\n- **B, Miras Schluss (4/4):** Du hast ihn widerlegt. Ein guter Zugang ist notwendig, aber nicht ausreichend. Die DNA-Methylierung kann die Bindung des Faktors stören, sodass nur wenige Abschriften entstehen.\n\nEin Zusatz zur Musterlösung: Der Schnitt kann auch hinter der Bauanleitung die beschädigte mRNA schnell abbaubar machen. Das passt zu deiner Antwort.\n\nAls Nächstes schlägt das System „Krebs: unkontrollierte Zellteilung, Tumor, Metastase“ vor. Dabei geht es darum, wie gestörte Zellteilungsregulation zu einem Tumor führt und wie sich Krebszellen ausbreiten. Passt das für dich, oder möchtest du noch bei dieser Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7f76ff0b-218b-568d-91df-20bbe2b156e2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Krebs: unkontrollierte Zellteilung, Tumor, Metastase\n\nNach einer Schürfwunde teilen sich die Zellen am Wundrand. Ist die Haut wieder geschlossen, lässt die Teilung nach. Ein bösartiger Hauttumor wächst dagegen weiter und kann an anderer Stelle neue Tumoren bilden. Woran liegt das?\n\n**Kurz zum Hintergrund:**\n- Vor dem Übergang von der G1- in die S-Phase wirken viele Proteine zusammen. Manche geben Teilungssignale weiter, andere halten den Zellzyklus bei DNA-Schäden an. Bei schweren Schäden kann die Apoptose einsetzen, das ist der geordnete Zelltod.\n- Verändert eine Mutation ein bremsendes Protein, kann die Zelle trotz Stoppsignal weiter teilen. Tochterzellen übernehmen die Mutation. Kommen über längere Zeit mehr Zellen hinzu als verloren gehen, entsteht ein Tumor.\n- Bösartige Tumoren dringen in Nachbargewebe ein (Invasion). Einzelne Zellen können ins Blut gelangen und weitergetragen werden. Erst wenn sie ein fremdes Gewebe besiedeln und dort ein neuer Tumor wächst, spricht man von einer Metastase.\n\n**Aufgabe: Zellen am Rand eines Darmtumors**\n\nIn einem erfundenen Fall fehlt Zellen der Darmschleimhaut nach einer Mutation ein Protein, das bei schweren DNA-Schäden die Apoptose auslöst. Manche dieser Zellen teilen sich weiter. In einem kleinen Gewebebereich kommen durch Teilungen täglich 47 Zellen hinzu und 29 gehen verloren. In einem gleich großen gesunden Bereich sind es jeweils 47. Die Zahlen sind Beispieldaten.\n\n1. Berechne für beide Bereiche, wie sich die Zellzahl täglich ändert. Erkläre mit der Mutation, wie ein Tumor wachsen kann, obwohl in beiden Bereichen gleich viele Zellen hinzukommen.\n2. Später bilden einige Tumorzellen weniger von einem Protein, das Nachbarzellen aneinanderheftet. Man findet einzelne dieser Zellen im Blut. Erkläre, wie sie dorthin gelangt sein könnten.\n3. In der Leber finden sich einzelne lebende Zellen aus dem Darmtumor außerhalb der Blutgefäße. Reicht das als Beleg für einen wachsenden Tochtertumor? Begründe und nenne eine passende weitere Beobachtung.\n\nSchreib deine Überlegungen gern in eigenen Worten auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3f483ce-126e-595c-999c-aa4d95106221"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,970 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "a1fa4c0c-9231-5035-94a8-578d450f2d67",
+ "label": "similarities-between-dogs-and-wolves",
+ "title": "Ähnlichkeiten zwischen Hund und Wolf",
+ "taskId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+ "contentSha256": "sha256:d8862dab2707c67a009b29552f4bd22e222b38a84efa1bd672f2b377c1931ee1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "what-a-bean-needs-to-germinate",
+   "from-a-bean-plant-to-new-seeds",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [
+   "Heimische Laubbäume: Namen und Merkmale merken"
+  ],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:0bf30dbd693ec90b21c5a98476d9ddcbb2b4d4e110d8b4d16c6bf46d71b05eb9",
+   "sha256": "sha256:01a3e636600ca92a96251da708adba8a5ea80ddf3e795f5168ee509d995f434f",
+   "bytes": 436280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 75,
+   "firstGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 74
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+     "completed": true,
+     "turn": 77,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+     "completed": true,
+     "turn": 81,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 79,
+   "conversation": 13,
+   "stoppedAtGoalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 80,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e0cea08044ca94937a67df75da6b224a6dd2596d67dc0e54802bbd7d51509520",
+    "rubricRevision": "sha256:1b6e76c0c3bb9e26f5dd92e49fd5684ca727c7887e7e62962e8332cdcc6a7342",
+    "fingerprint": "sha256:59617c3b2e2f17315f12291d1e42d0276e72e0e8e8ef0318fd1e14483028c8fa",
+    "passedAt": "2026-12-25T09:10:16.759063Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 82,
+   "taskCoverage": 1,
+   "handedInTurn": 83,
+   "evaluatedInTurn": 83,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 83,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 83,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e0cea08044ca94937a67df75da6b224a6dd2596d67dc0e54802bbd7d51509520",
+    "rubricRevision": "sha256:1b6e76c0c3bb9e26f5dd92e49fd5684ca727c7887e7e62962e8332cdcc6a7342",
+    "fingerprint": "sha256:59617c3b2e2f17315f12291d1e42d0276e72e0e8e8ef0318fd1e14483028c8fa",
+    "passedAt": "2026-12-25T09:10:16.759063Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+   "toTitle": "Innerartliche Variation über Generationen erklären",
+   "to": {
+    "block": "how-dog-breeds-arise",
+    "unitId": "8946223d-02d1-54a5-a008-d2ed1bcc245e"
+   },
+   "turn": 84,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 74,
+   "goalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 82,
+   "goalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:08:44.035Z",
+   "endedAt": "2026-12-25T09:09:25.209Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:09:25.885Z",
+   "endedAt": "2026-12-25T09:10:37.495Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0d5a960d-480f-55fb-9116-c08fffe217b3": "Familienähnlichkeiten als Indiz für Verwandtschaft deuten",
+  "6a5a9a7a-635c-5cd9-841f-c6b812d147e5": "Ähnlichkeiten von Haus- und Wildtieren mit gemeinsamen Vorfahren erklären",
+  "207b7b4e-701b-54f6-90ab-d7283206aae8": "Durcheinander beim Schlüpfen",
+  "359e6313-cd86-54d1-bee5-8e680101dc32": "Innerartliche Variation über Generationen erklären",
+  "1a7d8063-5b3b-55fd-b8ea-8701d876888e": "Heimische Laubbäume: Namen und Merkmale merken"
+ },
+ "cost": {
+  "coachUsd": 0.7297,
+  "learnerUsd": 0.1226,
+  "totalUsd": 0.8523
+ },
+ "startedAt": "2026-12-25T09:08:44.035Z",
+ "finishedAt": "2026-12-25T09:10:37.495Z",
+ "transcript": [
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Familienähnlichkeiten als Indiz für Verwandtschaft deuten\n\nAuf einem Familienfoto hat ein Mädchen braune Augen wie der Mann neben ihm und Locken wie die Frau auf der anderen Seite. Kann man am Foto erkennen, ob die beiden seine leiblichen Eltern sind?\n\n- **Locken:** Wachsen sie bei der Frau und dem Mädchen von Natur aus, könnte die Frau die leibliche Mutter sein. Sie könnte dem Mädchen Anlagen für lockige Haare vererbt haben. Das ist ein Hinweis auf Verwandtschaft. Mit Lockenwicklern kann man aber auch glatte Haare in Locken legen.\n- **Braune Augen:** Auch sie passen zu einer Verwandtschaft. „Dann ist das bestimmt der Vater!“ geht aber zu weit. Viele Menschen haben braune Augen, ohne nah miteinander verwandt zu sein.\n\nEine Ähnlichkeit ist also ein Indiz, aber kein sicherer Nachweis.\n\n**Deine Aufgabe: „Die Mähnen der Ponys“**\n\nIn einer erfundenen Ponyfamilie haben ein Fohlen und sein Vater schwarze Mähnen. Beide tragen einen kleinen Zopf. Ihre Mähnen wachsen von Natur aus schwarz. Das Mädchen vom Reiterhof hat die Zöpfe geflochten. Schon davor waren die Mähnen schwarz.\n\n1. Vergleiche die schwarze Farbe und den Zopf. Welche Ähnlichkeit kann auf biologische Verwandtschaft hinweisen und warum?\n2. Könnte das Flechten die Mähnen schwarz gemacht haben? Begründe mit der Reihenfolge.\n3. Ein weiteres Pony hat auch eine schwarze Mähne. Muss es zur selben Familie gehören? Begründe.\n\nSchreib mir deine Gedanken. Wenn dir etwas unklar ist, erkläre ich es gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Familienähnlichkeiten als Indiz für Verwandtschaft deuten\n\nWillkommen zurück! Wir machen mit Biologie weiter. Du hast schon 24 von 40 Zielen in diesem Bereich geschafft.\n\n**Worum es geht:** Auf einem Familienfoto hat ein Mädchen braune Augen wie der Mann neben ihm und Locken wie die Frau auf der anderen Seite. Kannst du am Foto erkennen, ob die beiden seine leiblichen Eltern sind?\n\nIch habe dir dazu noch nichts erklärt. Deshalb zuerst eine Frage: Was denkst du? Sind Ähnlichkeiten ein Beweis für Verwandtschaft, oder eher ein Hinweis? Schreib einfach deine erste Idee auf. Wenn du unsicher bist, erkläre ich dir das gern mit einem Beispiel.\n\nFalls du dieses Ziel schon einmal angefangen hast, sag mir kurz, was du davon schon gelöst hast. Ich sehe frühere Gespräche nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+      "expectedStateVersion": 71
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Ähnlichkeiten sind eher ein Hinweis als ein Beweis. Das Mädchen könnte die braunen Augen und die Locken ja auch von anderen Verwandten haben, und manche Merkmale sind einfach häufig, auch bei Leuten, die nicht verwandt sind.",
+   "coach": [
+    "Genau, das ist der Kern. Du hast zwei Punkte genannt:\n\n- Ein Merkmal kann auch von anderen Verwandten kommen.\n- Häufige Merkmale wie braune Augen haben auch Menschen, die nicht nah verwandt sind.\n\nEin Punkt fehlt noch. Nicht jede Ähnlichkeit wird vererbt. Locken können zum Beispiel von Natur aus wachsen, aber auch mit Lockenwicklern entstehen. Deshalb muss man bei einer Ähnlichkeit fragen, woher sie kommt.\n\nJetzt bist du dran, mit einer neuen Aufgabe:\n\n**Die Mähnen der Ponys**\nIn einer erfundenen Ponyfamilie haben ein Fohlen und sein Vater schwarze Mähnen. Beide tragen einen kleinen Zopf. Ihre Mähnen wachsen von Natur aus schwarz. Das Mädchen vom Reiterhof hat die Zöpfe geflochten. Schon davor waren die Mähnen schwarz.\n\n1. Vergleiche die schwarze Farbe und den Zopf. Welche Ähnlichkeit kann auf biologische Verwandtschaft hinweisen, und warum?\n2. Könnte das Flechten die Mähnen schwarz gemacht haben? Begründe mit der Reihenfolge.\n3. Ein weiteres Pony hat auch eine schwarze Mähne. Muss es zur selben Familie gehören? Begründe.\n\nSchreib deine Antworten in deinen eigenen Worten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die schwarze Mähne kann auf Verwandtschaft hinweisen, weil sie von Natur aus wächst und damit vererbt sein kann. Der Zopf weist nicht darauf hin, denn er wurde von dem Mädchen geflochten. Er ist nicht vererbt, sondern von außen gemacht.\n\n2. Nein, das Flechten kann die Mähnen nicht schwarz gemacht haben. Die Mähnen waren schon vorher schwarz, und erst danach hat das Mädchen die Zöpfe geflochten. Die Ursache muss vor der Wirkung kommen, und Flechten ändert auch nicht die Farbe.\n\n3. Nein, das muss nicht sein. Schwarz ist eine häufige Farbe, die auch bei Ponys vorkommt, die nicht verwandt sind. Die schwarze Mähne ist nur ein Hinweis, kein Beweis. Man bräuchte mehr Merkmale oder Informationen, um die Verwandtschaft zu belegen.",
+   "coach": [
+    "Das hast du sehr gut gelöst. In meiner Einschätzung hast du das Ziel „Familienähnlichkeiten als Indiz für Verwandtschaft deuten“ gemeistert, und es ist gespeichert.\n\n- **Schwarze Mähne und Zopf:** Du hast richtig getrennt. Die Farbe wächst von Natur aus und kann vererbt sein. Der Zopf wurde von außen gemacht und sagt nichts über Verwandtschaft.\n- **Reihenfolge:** Die Mähnen waren schon vor dem Flechten schwarz. Deshalb kann das Flechten sie nicht schwarz gemacht haben.\n- **Weiteres Pony:** Eine häufige Farbe beweist keine Verwandtschaft. Du hast richtig gesagt, dass man mehr Merkmale oder Informationen bräuchte.\n\nDein erster Gedanke zum Familienfoto war außerdem schon richtig: Ähnlichkeit ist ein Hinweis und kein Beweis.\n\nAls Nächstes wäre dran: **Ähnlichkeiten von Haus- und Wildtieren mit gemeinsamen Vorfahren erklären**. Das passt direkt dazu, zum Beispiel bei Hund und Wolf.\n\nIst es okay, dass wir dort weitermachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ähnlichkeiten von Haus- und Wildtieren mit gemeinsamen Vorfahren erklären\n\nHier geht es um Hund und Wolf. Ein Hund gähnt. Hinter den kleinen Zähnen ganz vorn siehst du lange, spitze Zähne. Beim Wolf sitzen solche Zähne an derselben Stelle. **Kannst du an den Zähnen erkennen, ob Hund und Wolf verwandt sind?**\n\nDu hast gerade gelernt, dass Ähnlichkeit ein Hinweis auf Verwandtschaft ist, aber kein Beweis. Das hilft dir hier. Schreib mir deine erste Idee. Woher könnten die ähnlichen Zähne bei Hund und Wolf kommen? Wenn du unsicher bist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+      "expectedStateVersion": 73
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für das Lernen heute! Das Ziel „Familienähnlichkeiten als Indiz für Verwandtschaft deuten“ ist gespeichert. Beim nächsten Mal machen wir bei Hund und Wolf weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ähnlichkeiten von Haus- und Wildtieren mit gemeinsamen Vorfahren erklären\n\nDu kommst gerade zurück zu diesem Lernziel. Ich sehe nicht, was du früher dazu schon gelöst hast. Magst du mir kurz sagen, was du schon kannst?\n\nZum Einstieg: Ein Hund gähnt, und man sieht lange, spitze Eckzähne. Der Wolf hat sie an derselben Stelle. Das ist ein Hinweis auf Verwandtschaft. Hund und Wolf stammen von gemeinsamen Vorfahren ab, und die gaben die Anlagen für den Bau des Gebisses an ihre Jungen weiter. Das ging über viele Generationen so weiter. Spitze Zähne allein beweisen die Verwandtschaft aber nicht. Auch ein Hai hat spitze Zähne.\n\n**Aufgabe: Mit dem Rüssel im Boden**\n\nHausschweine und Wildschweine haben einen Rüssel mit einer flachen Scheibe an der Spitze. Damit schieben sie Erde zur Seite. Auch ein Maulwurf schiebt Erde weg. Er benutzt dazu seine breiten Vorderfüße.\n\n1. Wie kannst du die ähnliche Rüsselspitze der verwandten Schweine erklären, auch wenn sie weit voneinander entfernt leben?\n2. Was übersieht jemand, der den Maulwurf wegen des Grabens für einen ebenso nahen Verwandten hält?\n\nSchreib einfach in deinen eigenen Worten. Wenn du einen Anfang brauchst, erkläre ich dir gern mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu deiner Frage, was ich schon kann: Ich weiß, dass Tiere ähnliche Merkmale haben können, weil sie gemeinsame Vorfahren haben, aber ich bin nicht sicher, ob ich den Unterschied zu ähnlichen Merkmalen ohne Verwandtschaft gut erklären kann.\n\n1. Hausschwein und Wildschwein stammen von gemeinsamen Vorfahren ab. Diese Vorfahren hatten schon den Rüssel mit der flachen Scheibe, und die Anlagen dafür wurden über viele Generationen an die Nachkommen weitergegeben. Deshalb haben beide den ähnlichen Rüssel, auch wenn sie weit voneinander entfernt leben.\n\n2. Wer den Maulwurf für einen nahen Verwandten hält, übersieht, dass der Maulwurf mit den breiten Vorderfüßen gräbt und nicht mit einem Rüssel. Das Graben ist nur eine ähnliche Funktion, aber der Körperbau dafür ist ein ganz anderer. Ähnliche Leistung heißt also nicht automatisch gemeinsame Vorfahren. Der Maulwurf hat sich wahrscheinlich unabhängig an das Leben im Boden angepasst.",
+   "coach": [
+    "Das hast du gut gelöst. Nach meiner Einschätzung ist dieses Lernziel damit gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Gemeinsame Vorfahren:** Du erklärst die flache Rüsselspitze von Haus- und Wildschwein damit, dass beide von Vorfahren mit diesem Rüssel abstammen.\n- **Weitergabe über Generationen:** Du schreibst, dass die Anlagen an die Nachkommen weitergegeben wurden. Deshalb sind die Rüssel auch bei weit entfernt lebenden Tieren ähnlich.\n- **Gleiche Funktion, anderer Bau:** Beim Maulwurf trennst du das Graben (die Funktion) vom Körperbau (breite Vorderfüße statt Rüssel). Ähnliche Leistung heißt nicht automatisch gemeinsame Vorfahren. Das war genau der Unterschied, bei dem du dir unsicher warst. Er sitzt bei dir.\n\nAls Nächstes schlägt das System die Aufgabe „Durcheinander beim Schlüpfen“ vor. Dabei deutest du Ähnlichkeiten in einer Entenfamilie und erklärst den Fußbau von Hausente und Stockente mit gemeinsamen Vorfahren. Passt das für dich, oder möchtest du lieber noch beim aktuellen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6a5a9a7a-635c-5cd9-841f-c6b812d147e5",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Durcheinander beim Schlüpfen\n\nDas ist eine Prüfungsaufgabe, wie eine kleine Klassenarbeit. Du bearbeitest sie allein und gibst alles auf einmal ab. Bis dahin kann ich keine Teile prüfen und keine Hinweise geben. Du kannst höchstens **12 Punkte** erreichen.\n\n**Aufgabe**\n\nIn einem Brutkasten auf einem Hof sind Küken aus den Eiern verschiedener Hausenten geschlüpft. Nun laufen sie durcheinander. Gibt der helle Brustfleck eines Kükens einen Hinweis auf seine Mutter? Hier sind die Notizen zu diesem erfundenen Fall.\n\n| Ente | Aussehen auf dem Foto kurz nach dem eigenen Schlupf |\n| --- | --- |\n| Mögliche Mutter Lotte | dunkle Federn, heller Brustfleck |\n| Mögliche Mutter Maja | überall dunkle Federn |\n\n**A · Die Spur im Fotoalbum.**\nDie Farbe der ersten Federn kann vererbt werden. Für welche Mutter spricht das Aussehen des Kükens? Begründe deine Vermutung mit einem Vergleich der Mütter.\n\nAuf den Fotos siehst du auch die Füße. Bei den Küken vom Hof und bei frisch geschlüpften wilden Stockenten spannt sich Haut zwischen den vorderen Zehen. Mit diesen Schwimmhäuten können sie Wasser nach hinten drücken. Auf einem Foto sieht man die Haut auch zwischen den ausgebreiteten Zehen eines Kükens im trockenen Brutkasten. Es sitzt noch neben seiner Eierschale und war nie im Wasser.\n\nWas verrät dir dieses Foto darüber, ob die Schwimmhäute erst durch das Paddeln im Wasser entstehen? Nenne das entscheidende Bilddetail.\n\nDie Hausenten vom Hof und die heutigen Stockenten stammen von gemeinsamen wilden Vorfahren ab. Welchen Fußbau vermutest du bei ihren gemeinsamen Vorfahren? Erkläre, wie die Ähnlichkeit bis zu den heutigen Küken beider Gruppen erhalten bleiben konnte. Beschreibe dabei auch die Lage der Haut.\n\n**B · Ein Name für das Schild.**\nEin weiteres Foto zeigt ein Küken von einem anderen Hof. Es hat dunkle Federn und einen hellen Brustfleck. Es ist mit keiner Ente auf diesem Hof nah verwandt.\n\n„Die beiden Küken mit dem hellen Fleck sehen sich wirklich ähnlich. Also kann ich beim Küken aus dem Brutkasten die Mutter sicher aufs Schild schreiben.“\n\nWas stimmt an diesem Gedanken? Prüfe den Schluss mit dem neuen Foto.\n\nSchick mir deine komplette Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Spur im Fotoalbum**\n\nVermutung: Das Küken spricht eher für Lotte. Lotte hat dunkle Federn und einen hellen Brustfleck, Maja hat nur dunkle Federn. Wenn das Küken einen hellen Brustfleck hat, passt das zu Lotte, weil die Anlage für den Fleck vererbt werden kann und Maja ihn nicht zeigt. Sicher ist es aber nicht, es ist nur ein Hinweis.\n\n**Schwimmhäute im Brutkasten:**\nDas entscheidende Bilddetail: Die Haut spannt sich schon zwischen den ausgebreiteten Zehen, obwohl das Küken trocken im Brutkasten sitzt, neben seiner Eierschale, und nie im Wasser war. Also entstehen die Schwimmhäute nicht erst durch das Paddeln im Wasser. Sie sind schon vor dem Schwimmen angelegt.\n\n**Gemeinsame Vorfahren:**\nIch vermute, dass die gemeinsamen wilden Vorfahren schon Füße mit Schwimmhäuten hatten. Die Haut lag zwischen den vorderen Zehen, so wie bei den heutigen Küken. Die Anlagen für diesen Fußbau wurden von den Eltern an die Nachkommen weitergegeben, und zwar über viele Generationen. Die Hausenten und die Stockenten haben sie beide von den gemeinsamen Vorfahren geerbt. Deshalb haben die heutigen Küken beider Gruppen die Haut zwischen den vorderen Zehen, auch wenn sie unterschiedlich leben.\n\n**B · Ein Name für das Schild**\n\nRichtig ist, dass die beiden Küken sich ähnlich sehen und dass der helle Fleck ein Hinweis sein kann. Falsch ist, daraus sicher auf die Mutter zu schließen. Das neue Foto zeigt ein Küken mit demselben Aussehen, das mit keiner Ente auf diesem Hof nah verwandt ist. Also kann derselbe helle Fleck auch ohne nahe Verwandtschaft vorkommen. Ähnlichkeit allein beweist die Mutter nicht. Ich würde auf das Schild nur schreiben: „wahrscheinlich Lotte“, nicht „sicher“.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Bewertung der einzelnen Teile**\n- **A1, Brustfleck (3/3):** Du deutest den Fleck als möglichen Hinweis auf Lotte und vergleichst sie mit Maja, die nur dunkle Federn hat. Du betonst auch, dass das nicht sicher ist.\n- **A2, Schwimmhäute im Brutkasten (3/3):** Als Bilddetail nennst du die Haut zwischen den gespreizten Zehen beim trockenen Küken, das nie im Wasser war. Daraus folgerst du richtig, dass die Schwimmhäute nicht erst durch das Paddeln entstehen.\n- **A3, gemeinsame Vorfahren (3/3):** Du vermutest Schwimmhäute schon bei den Vorfahren, mit der Haut zwischen den vorderen Zehen. Du erklärst die Weitergabe der Anlagen über viele Generationen an Haus- und Stockenten.\n- **B, Namensschild (3/3):** Du bestätigst, dass die Flecken gleich aussehen. Mit dem nicht verwandten Küken widerlegst du aber den sicheren Schluss. Dein Vorschlag „wahrscheinlich Lotte“ passt dazu gut.\n\nDas entspricht der Musterlösung. Du hast sogar ergänzt, dass die Ähnlichkeit zwar ein Hinweis ist, aber nie ein Beweis.\n\nAls Nächstes schlägt das System „Innerartliche Variation über Generationen erklären“ vor. Dabei geht es um Unterschiede zwischen Individuen derselben Art und darum, dass sie auch in neuen Generationen ohne vorgegebenes Ziel auftreten. Passt das für dich, oder möchtest du noch Fragen zur Prüfung oder zur Lösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+      "expectedStateVersion": 75,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "207b7b4e-701b-54f6-90ab-d7283206aae8",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Innerartliche Variation über Generationen erklären\n\nStell dir ein Beet mit jungen Bohnenpflanzen vor. Sie sind gleich alt und stammen von denselben Elternpflanzen ab. Eine reicht dir bis ans Knie, eine andere kaum bis zum Knöchel. Wachsen die Nachkommen von Generation zu Generation einfach immer höher? Solche Unterschiede innerhalb einer Art heißen **Variation**. Bevor ich mehr erkläre: Hast du dazu schon eine Idee, woher die Unterschiede kommen könnten?\n\n**Aufgabe: Flecken im Wurf**\n\nEine Hündin hat wenige braune Flecken auf ihrem weißen Rücken. Der Vater des Wurfs hat dort viele. Bei den Welpen siehst du einen ganz weißen Rücken, einen mit wenigen Flecken und einen mit vielen.\n\n1. Vergleiche die Rücken der Eltern und der Jungen.\n2. Eine Besitzerin wünscht sich für den nächsten Wurf nur noch weiße Rücken. Warum kann sie aus diesem Wurf nicht schließen, dass ihr Wunsch in Erfüllung geht?\n\nSchreib in deinen eigenen Worten. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "359e6313-cd86-54d1-bee5-8e680101dc32",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2.2
+   }
+  }
+ ]
+}

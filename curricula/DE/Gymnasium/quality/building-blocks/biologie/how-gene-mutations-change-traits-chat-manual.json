@@ -1,0 +1,1104 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "46d249e2-65db-5b72-ae71-d935484fd79c",
+ "label": "how-gene-mutations-change-traits",
+ "title": "Wie Genmutationen Merkmale verändern",
+ "taskId": "6d66de77-4210-551d-a750-075b82e3059a",
+ "contentSha256": "sha256:9af40caccd2c427797b4ebdbd71d523b7d9ce2cb38db4e4003d199550f11a74c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 23: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 23: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll call it again with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5af96a18dcb57ac55e07f0549e9e24704a9230e07648b2bf3ee5e9e2f1c9a21e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 8,
+  "sequence": [
+   "how-cells-copy-their-dna",
+   "transcription-and-translation-in-eukaryotes",
+   "how-gene-mutations-change-traits",
+   "gene-activity-in-specialised-cells",
+   "inheritance-patterns-and-genetic-tests",
+   "which-values-matter-in-genetic-testing",
+   "deciding-whether-to-take-a-genetic-test",
+   "genetic-counselling-about-gene-therapy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-gk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:ab78c5ac151df1ed32091e61ea2c53aabdb58f87879d23ab2198a644824f4884",
+   "sha256": "sha256:f48cee96379f5f8543c8eab8804bceec5acaee79ac6004bdd6b55b70c236f422",
+   "bytes": 384025,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 23,
+   "firstGoalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 22
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+     "completed": true,
+     "turn": 24,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+     "completed": true,
+     "turn": 28,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5f01403c-6560-5515-aa76-03860aa52315",
+     "completed": true,
+     "turn": 30,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 26,
+   "conversation": 5,
+   "stoppedAtGoalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 27,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6d66de77-4210-551d-a750-075b82e3059a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cdac749d0980eeab1b9dea2fbfe0613f10cd2548874b9294a574154f8767bb80",
+    "rubricRevision": "sha256:15f252321719e03a01ed72e53a6cc47578cdbd500a50cf32e83c4c6e5a5b3ee7",
+    "fingerprint": "sha256:f2c9aba4239b6507d3276c1b3d661a3d78c247bbc14315ecfc8afaee527292bc",
+    "passedAt": "2026-12-25T08:32:37.230955Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 31,
+   "taskCoverage": 0.989,
+   "handedInTurn": 32,
+   "evaluatedInTurn": 32,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 32,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 32,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cdac749d0980eeab1b9dea2fbfe0613f10cd2548874b9294a574154f8767bb80",
+    "rubricRevision": "sha256:15f252321719e03a01ed72e53a6cc47578cdbd500a50cf32e83c4c6e5a5b3ee7",
+    "fingerprint": "sha256:f2c9aba4239b6507d3276c1b3d661a3d78c247bbc14315ecfc8afaee527292bc",
+    "passedAt": "2026-12-25T08:32:37.230955Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+   "toTitle": "Transkriptionsfaktoren bei Eukaryoten erklären",
+   "to": {
+    "block": "gene-activity-in-specialised-cells",
+    "unitId": "627c2557-5458-51cf-b6dd-c18b603a042a"
+   },
+   "turn": 33,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 22,
+   "goalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 25,
+   "goalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 29,
+   "goalId": "5f01403c-6560-5515-aa76-03860aa52315",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 31,
+   "goalId": "6d66de77-4210-551d-a750-075b82e3059a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 23,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll call it again with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:29:51.291Z",
+   "endedAt": "2026-12-25T08:30:37.708Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:30:38.398Z",
+   "endedAt": "2026-12-25T08:33:02.167Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a": "Proteinaufgaben und Genwirkketten für Merkmale erklären",
+  "ffef97e3-12d6-5090-9816-46ab9e57fae2": "Genmutationen analysieren",
+  "5f01403c-6560-5515-aa76-03860aa52315": "Proteine und Genwirkketten für Merkmale erklären",
+  "6d66de77-4210-551d-a750-075b82e3059a": "Halt am Felsen",
+  "946ce2e7-c30d-5670-839d-003b0619c284": "Transkriptionsfaktoren bei Eukaryoten erklären",
+  "440854be-7f06-5678-91cb-ba8dcab56959": "Stammbäume analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.9537,
+  "learnerUsd": 0.2616,
+  "totalUsd": 1.2153
+ },
+ "startedAt": "2026-12-25T08:29:51.291Z",
+ "finishedAt": "2026-12-25T08:33:02.167Z",
+ "transcript": [
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proteinaufgaben und Genwirkketten für Merkmale erklären\n\nIn den Zellen einer Blüte hat sich so viel Farbstoff angesammelt, dass die Blütenblätter blau leuchten. Könntest du den Farbstoff herstellen, indem du einfach die mRNA eines Gens am Ribosom übersetzen lässt?\n\nIm Modell ist der blaue Farbstoff P ein kleines Molekül, ganz anders gebaut als eine Aminosäurekette. Am Ribosom entstehen aber genau solche Ketten. Wie passt das zusammen?\n\n**Der Weg zum Farbstoff:**\n- Am Anfang liegt der farblose Stoff S vor. Gen A liefert die Anleitung für das Enzym E1. E1 bindet S und beschleunigt seine Umwandlung in den farblosen Stoff I. Danach gibt E1 das Produkt frei und kann erneut S binden.\n- Gen B liefert die Anleitung für E2. I passt an eine bestimmte Stelle von E2, das aktive Zentrum, und wird dort festgehalten. E2 beschleunigt die Umwandlung von I in P. Sammelt sich genug P, erscheint das Blütenblatt blau.\n- Die Gene A und B bilden eine **Genwirkkette**. Das Produkt der ersten Reaktion ist der Ausgangsstoff der nächsten. E1 und E2 können gleichzeitig in der Zelle vorliegen. Die Reihenfolge der Reaktionen sagt also nicht, welches Gen zuerst abgeschrieben wurde.\n- Der Farbstoff entsteht nicht am Ribosom. Dort entstehen die Ketten der Enzyme, die bei seiner Bildung helfen. Wer E2 für den Farbstoff hält, verwechselt das Enzym mit dem Produkt seiner Reaktion.\n\n**Proteine haben unterschiedliche Aufgaben.** Manche bilden stabile Fasern, etwa im Haar. Andere bilden Kanäle in der Biomembran, durch die bestimmte Teilchen in die Zelle hinein oder aus ihr heraus gelangen.\n\nJetzt bist du dran, mit der Aufgabe **„Duft in der Fruchtschale“**:\n\nIn einer erfundenen Frucht liefert Gen D die Anleitung für ein Enzym. Es wandelt einen geruchlosen Stoff in einen Duftstoff um. Das Protein aus Gen F trägt jeweils ein gebundenes Teilchen durch die Biomembran nach außen und gibt es dort frei. Der Duftstoff gelangt im Modell nur so in die Luft.\n\n1. Wie tragen die beiden Gene zum Geruch der Frucht bei? Erkläre auch, was jeweils an das Protein bindet.\n2. In den Zellen einer reifen Frucht findet man viel Duftstoff, in der Luft darüber kaum welchen. Welchen Schritt würdest du zuerst prüfen? Begründe, warum eine Messung der mRNA von Gen F allein die Frage nicht klärt.\n\nWenn du vorher etwas genauer erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ffef97e3-12d6-5090-9816-46ab9e57fae2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll call it again with the correct one.",
+    "Dein aktives Lernziel: Proteinaufgaben und Genwirkketten für Merkmale erklären\n\nDu hast das Voraussetzungsziel „Proteinbiosynthese und Lebensbedeutung erklären“ schon geschafft. Heute geht es um eine Frage: Wie wird aus einem Gen ein sichtbares Merkmal wie eine blaue Blüte?\n\n**Ein Beispiel:** Blaue Blütenblätter enthalten einen kleinen Farbstoff P. Am Ribosom entstehen aber nur Aminosäureketten. Der Farbstoff entsteht also nicht dort. Er entsteht in einer Reaktionskette:\n\n- Gen A liefert die Anleitung für das Enzym E1. E1 wandelt den farblosen Stoff S in den Stoff I um.\n- Gen B liefert die Anleitung für das Enzym E2. I bindet an das aktive Zentrum von E2, und E2 wandelt I in P um.\n- Die Gene wirken in einer **Genwirkkette** zusammen. Das Produkt des einen Schritts ist der Ausgangsstoff des nächsten.\n- Die Enzyme sind die Proteine. Der Farbstoff ist das Produkt ihrer Reaktion.\n\nProteine haben noch andere Aufgaben. Manche bilden stabile Fasern, etwa im Haar. Andere bilden Kanäle oder Transporter in der Biomembran.\n\n**Deine Aufgabe: „Duft in der Fruchtschale“**\n\nIn einer erfundenen Frucht liefert Gen D die Anleitung für ein Enzym. Es wandelt einen geruchlosen Stoff in einen Duftstoff um. Das Protein aus Gen F trägt jeweils ein gebundenes Teilchen durch die Biomembran nach außen und gibt es dort frei. Der Duftstoff gelangt im Modell nur so in die Luft.\n\n1. Wie tragen die beiden Gene zum Geruch der Frucht bei? Erkläre auch, was jeweils an das Protein bindet.\n2. In den Zellen einer reifen Frucht findet man viel Duftstoff, in der Luft darüber kaum welchen. Welchen Schritt würdest du zuerst prüfen? Begründe, warum eine Messung der mRNA von Gen F allein die Frage nicht klärt.\n\nSchreib einfach auf, was du dazu denkst. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ffef97e3-12d6-5090-9816-46ab9e57fae2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+      "expectedStateVersion": "26"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Gen D liefert die Anleitung für ein Enzym. Das Substrat, also der geruchlose Stoff, bindet an das aktive Zentrum des Enzyms. Das Enzym wandelt ihn in den Duftstoff um. Gen F liefert die Anleitung für das Transportprotein in der Biomembran. An dieses Protein bindet der Duftstoff, und zwar passend an die Bindungsstelle. Das Protein trägt ihn nach außen und gibt ihn dort frei. Beide Gene wirken wie in einer Kette zusammen: Erst entsteht der Duftstoff (Gen D), dann gelangt er nach außen in die Luft (Gen F). Fehlt eines von beiden, riecht die Frucht nicht.\n\n2. Ich würde zuerst den Transportschritt prüfen, also ob das Protein von Gen F in der Biomembran vorhanden und funktionsfähig ist. Der Duftstoff entsteht ja offenbar, denn in den Zellen ist viel davon. Er kommt nur nicht nach außen. Eine Messung der mRNA von Gen F reicht nicht, weil mRNA nur zeigt, dass das Gen abgelesen wurde. Daraus folgt nicht, dass daraus auch ein Protein entstanden ist. Das Protein könnte falsch gefaltet sein, nicht in die Membran eingebaut werden oder der Duftstoff passt nicht an die Bindungsstelle. Dann wäre trotz viel mRNA kein Transport möglich. Besser wäre es, das Protein selbst in der Membran nachzuweisen und zu prüfen, ob es Duftstoff transportiert.",
+   "coach": [
+    "Das war eine starke Antwort, und in meiner Einschätzung ist dieses Lernziel damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Enzym:** Du hast den geruchlosen Stoff mit dem aktiven Zentrum von Gen Ds Enzym verknüpft. Das Enzym wandelt ihn in den Duftstoff um.\n- **Transport:** Du hast erklärt, dass der Duftstoff an die Bindungsstelle des Transportproteins aus Gen F bindet. Das Protein bringt ihn durch die Biomembran nach außen.\n- **Genwirkkette:** Du hast beide Gene als Kette beschrieben. Fehlt ein Glied, riecht die Frucht nicht.\n- **Fehlersuche:** Aus „viel Duftstoff innen, kaum außen“ hast du richtig geschlossen, dass zuerst der Transportschritt zu prüfen ist.\n- **mRNA:** Du hast begründet, dass die mRNA nur das Ablesen des Gens zeigt. Ob ein gefaltetes, eingebautes und funktionsfähiges Protein entsteht, sagt sie nicht.\n\nAls Nächstes schlägt SkillPilot **„Genmutationen analysieren“** vor. Dabei geht es um Substitution, Deletion, Insertion und Duplikation und um ihre Folgen für das Protein. Passt das für dich, oder möchtest du noch beim aktuellen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ffef97e3-12d6-5090-9816-46ab9e57fae2"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genmutationen analysieren\n\nDu kennst den genetischen Code schon. Jetzt wendest du ihn auf Mutationen an. Ein Leuchtkäfer braucht ein Enzym, um Licht zu erzeugen. Ändert sich eine Base im Gen, bleibt er nicht automatisch dunkel. Das hängt davon ab, was die Änderung mit dem Leseraster und den Aminosäuren macht.\n\n**Ein Beispiel** (codierender Strang, 5'→3'). Original: GAA TCT CCA.\n\n- **Substitution:** GAG TCT CCA. Eine Base ist ausgetauscht. GAA und GAG stehen beide für Glutaminsäure, also bleibt die Aminosäurefolge gleich. Bei einem anderen Austausch kann sich die Aminosäure ändern, oder es entsteht ein Stoppcodon.\n- **Deletion:** AAT CTC CA. Das erste G fehlt, und das Raster verschiebt sich.\n- **Insertion:** CGA ATC TCC A. Ein C ist eingefügt, und das Raster verschiebt sich ebenfalls.\n- **Duplikation:** GAA TCT TCT CCA. Der Abschnitt TCT ist kopiert, und die Kette bekommt ein zusätzliches Serin. Das Raster dahinter bleibt erhalten.\n\nDie Regel „Je mehr Basen sich ändern, desto schlimmer“ stimmt also nicht. Eine einzelne Substitution kann die Form einer Bindungsstelle verändern. Ein Zusatz an einem beweglichen Ende des Enzyms kann dagegen kaum etwas ausmachen.\n\n**Deine Aufgabe: „Ein Stück aus einem Faserprotein“**\n\nEin erfundenes Faserprotein bindet mit dem Ende, das zuletzt entsteht, an andere Fasern. Hier siehst du einen frühen Abschnitt des codierenden DNA-Strangs. Die Leerzeichen zeigen das Leseraster. Außerhalb des Ausschnitts ist die DNA unverändert.\n\n| Form | DNA |\n| --- | --- |\n| ursprünglich | 5'-CAA TTC GCT-3' |\n| H | 5'-CAA TTC TTC GCT-3' |\n| J | 5'-TAA TTC GCT-3' |\n| K | 5'-CAA TCG CT-3' |\n| M | 5'-CAA GTT CGC T-3' |\n\n1. Ordne die Änderungen H, J, K und M den vier Mutationstypen zu. Begründe jeweils, ob das Leseraster dahinter erhalten bleibt.\n2. In der mRNA steht 5'-UUC-3' für Phenylalanin und 5'-UCG-3' für Serin. Vergleiche H und K. Welche Änderung der Aminosäurefolge erkennst du jeweils im Ausschnitt?\n3. Bei welcher Form kannst du aus dem Ausschnitt ableiten, dass die ursprüngliche Aminosäurefolge des bindenden Endes weiter codiert ist?\n\nSchreib einfach auf, was du denkst. Wenn etwas unklar ist, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f01403c-6560-5515-aa76-03860aa52315"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Genmutationen analysieren\n\nEin Leuchtkäfer erzeugt Licht mit Hilfe eines Enzyms. Angenommen, im Gen für dieses Enzym ändert sich eine einzige Base. Bleibt der Käfer dann dunkel? Das hängt davon ab, welche Art von Mutation vorliegt und was sie im Leseraster bewirkt.\n\n**Kurze Einführung** (erfundenes Beispiel, codierender Strang, 5'→3'):\n\n| Fall | Codierender Strang |\n| --- | --- |\n| ursprünglich | 5'-GAA TCT CCA-3' |\n| Substitution | 5'-GAG TCT CCA-3' |\n| Deletion | 5'-AAT CTC CA-3' |\n| Insertion | 5'-CGA ATC TCC A-3' |\n| Duplikation | 5'-GAA TCT TCT CCA-3' |\n\n- **Substitution:** Eine Base wird ausgetauscht. GAA und GAG codieren beide Glutaminsäure, die Aminosäurefolge bleibt also gleich. Bei anderen Austauschen kann sich die Aminosäure ändern. Ein Stoppcodon mitten im Gen würde die Translation vorzeitig beenden.\n- **Deletion und Insertion:** Eine Base fehlt oder kommt hinzu. Das Leseraster verschiebt sich, und alle Tripletts dahinter können sich ändern.\n- **Duplikation:** Ein Abschnitt wird kopiert. Hier ist es TCT, das zusätzliche Serin kommt dazu. Die Länge ändert sich um ein ganzes Triplett, daher bleibt das Raster dahinter erhalten.\n\nEine Faustregel wie „je mehr Basen betroffen sind, desto schlimmer“ stimmt also nicht. Entscheidend sind die Art der Änderung und die Stelle im Protein.\n\n**Deine Aufgabe: Ein Stück aus einem Faserprotein**\n\nEin erfundenes Faserprotein bindet mit dem Ende, das zuletzt entsteht, an andere Fasern. Hier siehst du einen frühen Abschnitt des codierenden DNA-Strangs. Die Leerzeichen zeigen das Leseraster. Außerhalb des Ausschnitts ist die DNA unverändert.\n\n| Form | DNA |\n| --- | --- |\n| ursprünglich | 5'-CAA TTC GCT-3' |\n| H | 5'-CAA TTC TTC GCT-3' |\n| J | 5'-TAA TTC GCT-3' |\n| K | 5'-CAA TCG CT-3' |\n| M | 5'-CAA GTT CGC T-3' |\n\n1. Ordne die Änderungen H, J, K und M den vier Mutationstypen zu. Begründe jeweils, ob das Leseraster dahinter erhalten bleibt. Nenne dazu, wie viele Basen hinzugekommen oder weggefallen sind.\n2. In der mRNA steht 5'-UUC-3' für Phenylalanin und 5'-UCG-3' für Serin. Vergleiche H und K. Welche Änderung der Aminosäurefolge erkennst du jeweils im Ausschnitt?\n3. Bei welcher Form kannst du aus dem Ausschnitt ableiten, dass die ursprüngliche Aminosäurefolge des bindenden Endes weiter codiert ist?\n\nSchreib einfach deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann helfe ich dir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f01403c-6560-5515-aa76-03860aa52315"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Gedanken dazu:\n\n**1. Zuordnung** (ursprünglich: CAA TTC GCT = 9 Basen)\n\n- **H:** CAA TTC **TTC** GCT. Es sind 3 Basen hinzugekommen, und zwar eine Kopie des direkt davor stehenden TTC. Das ist eine **Duplikation**. Das Raster bleibt erhalten, weil genau ein ganzes Triplett dazukommt.\n- **J:** CAA wird zu **T**AA. Es ist 1 Base ausgetauscht (C→T), die Länge bleibt gleich. Das ist eine **Substitution**. Das Raster bleibt erhalten. Aber TAA ist in der mRNA UAA, ein Stoppcodon.\n- **K:** CAA TTC GCT wird zu CAA TCG CT. Ein T fehlt (TT→T), es sind 8 Basen. Das ist eine **Deletion** von 1 Base. Das Raster verschiebt sich, und alle Tripletts dahinter können sich ändern.\n- **M:** CAA **G**TT CGC T. Es ist 1 G hinzugekommen (10 Basen). Das ist eine **Insertion** von 1 Base. Das Raster verschiebt sich auch hier.\n\n**2. Vergleich H und K**\n\n- **H:** Die mRNA lautet CAA UUC UUC GCU, also Gln – Phe – Phe – Ala. Es ist ein zusätzliches Phenylalanin eingefügt, und der Rest bleibt gleich.\n- **K:** Die mRNA lautet CAA UCG CU…, also Gln – Ser – … Phe wird zu Ser. Danach fehlt das Alanin-Triplett GCU, und alles dahinter ist verschoben. Was genau dahinter kommt, kann ich aus dem Ausschnitt nicht ablesen.\n\n**3. Bindendes Ende**\n\nNur bei **H** kann ich das ableiten. Das Raster bleibt erhalten, und die ursprüngliche Folge geht danach weiter, nur mit einem zusätzlichen Phe. Ob das Protein dadurch noch genauso gut bindet, weiß ich nicht.\n\nBei J bricht die Translation früh ab, denn das Stoppcodon steht direkt am Anfang. Das hintere Ende, das zuletzt entsteht, würde also gar nicht gebildet. Bei K und M ist das Raster verschoben, daher ist die ursprüngliche Folge dahinter sehr wahrscheinlich nicht mehr codiert.",
+   "coach": [
+    "Sehr gut gemacht, deine Antworten sind durchgehend richtig und gut begründet.\n\n- **Zuordnung:** H ist eine Duplikation, weil das TTC direkt davor kopiert wurde (+3 Basen, Raster bleibt). J ist eine Substitution (C→T, Raster bleibt). K ist eine Deletion (−1 Base, Raster verschoben). M ist eine Insertion (+1 Base, Raster verschoben). Jede Zuordnung hast du mit der Basenzahl begründet.\n- **Aminosäurefolge:** Bei H hast du ein zusätzliches Phe erkannt (Gln–Phe–Phe–Ala). Bei K hast du Phe→Ser gefunden und erkannt, dass das Raster dahinter verschoben ist.\n- **Bindendes Ende:** Du hast richtig abgeleitet, dass nur H die ursprüngliche Folge dahinter erhält. Bei J hast du das Stoppcodon UAA erkannt. Dass du offen gelassen hast, ob H noch genauso gut bindet, ist genau die vorsichtige Deutung, die hier gefragt ist.\n\nNach meiner Einschätzung beherrschst du das Lernziel „Genmutationen analysieren“. Es ist gespeichert.\n\nAls Nächstes schlage ich **„Proteine und Genwirkketten für Merkmale erklären“** vor. Passt das für dich, oder möchtest du noch bei den Genmutationen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ffef97e3-12d6-5090-9816-46ab9e57fae2",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5f01403c-6560-5515-aa76-03860aa52315"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proteine und Genwirkketten für Merkmale erklären\n\nEine kleine Schnittwunde blutet oft nur kurz. Warum kann der Austausch einer einzigen DNA-Base dazu führen, dass eine Wunde länger blutet? Dazu schauen wir zuerst auf ein einfacheres Modell.\n\n**Genwirkkette am Beispiel einer Blüte:** Das Enzym E1 (aus Gen A) macht den farblosen Stoff S zum Zwischenprodukt I. Erst E2 (aus Gen B) macht aus I den blauen Farbstoff P.\n\n- Fällt E2 aus, findest du I, aber kein P. Zusätzliches I hilft nicht, denn es fehlt das Enzym, das I umsetzt.\n- Fällt dagegen E1 aus und E2 funktioniert, fehlt I. Gibst du I von außen zu, entsteht wieder P.\n- An der weißen Blüte allein kannst du also nicht ablesen, wo die Kette unterbrochen ist.\n\n**Zur Wunde:** Blutplättchen bilden einen ersten Pfropf, und ein Netz aus Fibrinfasern gibt ihm Halt. Das Enzym Thrombin spaltet kleine Stücke vom löslichen Fibrinogen ab, danach lagern sich die Fibrinmoleküle zu Fasern zusammen. Thrombin entsteht selbst aus der Vorstufe Prothrombin. Ist im Gen dafür eine Base ausgetauscht, kann an der Bindestelle für Fibrinogen eine andere Aminosäure sitzen. Dann bindet Fibrinogen seltener passend, es wird weniger gespalten, das Fasernetz bildet sich langsamer und die Wunde blutet länger. Die Menge eines Proteins sagt also nicht allein, wie gut es wirkt.\n\n**Deine Aufgabe: Zwei Stoffe im Blatt**\n\nIn einer erfundenen Pflanze wandelt das Enzym aus Gen L einen Blattinhaltsstoff in den Stoff Z um. Aus Z stellt das Enzym aus Gen W ein Wachs her. Ein anderes Enzym aus Gen D bildet aus Z einen Duftstoff. Andere Wege gibt es nicht.\n\nBei Pflanze **Rot** fehlen Wachs und Duftstoff. Bei Pflanze **Gelb** fehlt nur Wachs. Bei jeder der beiden Pflanzen ist genau eines der drei Enzyme ausgefallen.\n\n1. Erkläre beide Befunde mit der Genwirkkette. Nenne auch, was der gemeinsame Schritt ist und welche Aufgabe die beiden folgenden Enzyme haben.\n2. In einem Modellversuch gelangt Z direkt zu den Enzymen. Welche Unterschiede erwartest du bei jeder Pflanze gegenüber Blättern derselben Pflanze ohne Zusatz? Begründe.\n\nSchreib einfach deine Gedanken auf. Wenn du irgendwo unsicher bist, helfe ich dir gern weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f01403c-6560-5515-aa76-03860aa52315",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f01403c-6560-5515-aa76-03860aa52315",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "946ce2e7-c30d-5670-839d-003b0619c284"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f01403c-6560-5515-aa76-03860aa52315",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f01403c-6560-5515-aa76-03860aa52315",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gedanken dazu:**\n\nKette: Vorstufe → (Enzym L) → Z → (Enzym W) → Wachs, und Z → (Enzym D) → Duftstoff.\n\n**1. Erklärung der Befunde**\n\n- **Gemeinsamer Schritt:** Die Umwandlung des Blattinhaltsstoffs in Z durch das Enzym aus Gen L. Beide Endprodukte brauchen Z.\n- **Rot:** Wachs und Duftstoff fehlen. Das passt zu einem Ausfall von Enzym L. Ohne L entsteht kein Z, und dann können weder W noch D etwas herstellen. Würde nur W oder nur D ausfallen, fehlte nur eines der beiden Produkte. Deshalb muss es L sein.\n- **Gelb:** Nur das Wachs fehlt, der Duftstoff ist da. Also wird Z gebildet, L funktioniert, und D funktioniert auch. Es muss W ausgefallen sein, denn das ist das Enzym, das Z zu Wachs umsetzt.\n- **Aufgaben der beiden folgenden Enzyme:** W setzt Z zu Wachs um, D setzt Z zu Duftstoff um. Das sind zwei getrennte Zweige, die beide von Z abhängen.\n\n**2. Modellversuch mit Z direkt an den Enzymen**\n\n- **Rot (L fehlt):** W und D funktionieren, es fehlt nur Z. Wenn Z zugegeben wird, erwarte ich, dass jetzt Wachs und Duftstoff entstehen. Gegenüber Blättern ohne Zusatz gibt es also beide Stoffe neu.\n- **Gelb (W fehlt):** Z wird schon selbst gebildet. Mit Zusatz entsteht mehr Z, und D funktioniert, also könnte etwas mehr Duftstoff entstehen. Wachs entsteht weiterhin nicht, weil das Enzym W fehlt. Zusätzliches Z hilft nicht, wenn das Enzym zur Umsetzung fehlt, genau wie bei E2 in der Blüte. Wie viel mehr Duftstoff entsteht, kann ich nicht sicher sagen, das hängt davon ab, ob D schon ausgelastet ist.\n\nDamit kann ich auch die Lage des Ausfalls erkennen: Wenn Z hilft, liegt der Ausfall davor (L), wenn nicht, danach (W).",
+   "coach": [
+    "Das war wieder stark. Nach meiner Einschätzung ist das Lernziel „Proteine und Genwirkketten für Merkmale erklären“ beherrscht, und es ist gespeichert.\n\n- **Gemeinsamer Schritt und Aufgaben:** Du hast L → Z als gemeinsamen Schritt erkannt. Danach setzen W und D Z in zwei getrennten Zweigen zu Wachs und Duftstoff um.\n- **Befunde:** Bei Rot hast du über die fehlenden Endprodukte auf L geschlossen. Bei Gelb ist W ausgefallen, weil der Duftstoff vorhanden ist und damit Z gebildet wird.\n- **Modellversuch:** Bei Rot entstehen mit Z beide Stoffe neu, weil W und D intakt sind. Bei Gelb bleibt das Wachs trotz Z aus, weil W fehlt. Dass du den Duftstoff vorsichtig als „eventuell etwas mehr“ eingeschätzt hast, passt genau. Den Vergleich mit E2 in der Blüte hast du selbst gezogen.\n- **Deine Schlussfolgerung:** Hilft Z, liegt der Ausfall davor, hilft es nicht, liegt er danach. Das ist die zentrale Denkweise bei Genwirkketten.\n\nAls Nächstes schlägt das System die Prüfung **„Halt am Felsen“** vor. Dabei kombinierst du Mutationen, Enzymfolgen und das Zusammenwirken mehrerer Genprodukte. Sie ist wie eine schriftliche Arbeit aufgebaut, bei der du alleine arbeitest und einmal abgibst. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f01403c-6560-5515-aa76-03860aa52315",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f01403c-6560-5515-aa76-03860aa52315",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6d66de77-4210-551d-a750-075b82e3059a"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Halt am Felsen\n\nDas ist eine Prüfung. Du arbeitest alleine an allem und gibst einmal ab. Bis zur kompletten Abgabe kann ich nichts prüfen, bestätigen oder Hinweise geben. Die maximale Punktzahl ist **12**. Die Antwort kannst du schreiben oder sprechen.\n\n---\n\n**Aufgabe**\n\nEine erfundene Meeresschnecke haftet bei Wellengang am Felsen. Ihre Drüsenzellen bilden eine lösliche Vorstufe des Klebstoffs. Nur das Transportprotein aus Gen T bringt diesen Vorläufer nach außen. Dort verknüpft das Enzym aus Gen K die Moleküle zu einem festen Klebstoff. Die Zellen geben das Enzym unabhängig vom Transportprotein ab. Die abgegebene Flüssigkeit heißt Sekret.\n\n**A · Der Klebstoff**\n\nDie Tabelle zeigt dieselbe Stelle mitten im codierenden Strang von Gen K. Die Leerzeichen folgen dem Leseraster. Die letzte unvollständige Gruppe setzt sich außerhalb des Ausschnitts fort.\n\n| Form | DNA |\n| --- | --- |\n| Ausgangsform | 5'-ACC GAC GGT AAG CCT-3' |\n| R | 5'-ACC GAC AAG CCT-3' |\n| S | 5'-ACC TGA CGG TAA GCC T-3' |\n| U | 5'-ACC GAC GGT AAG AAG CCT-3' |\n| V | 5'-ACC AAC GGT AAG CCT-3' |\n\n1. Ordne jeder Variante den genauesten Mutationstyp zu. Belege jede Zuordnung am Basenvergleich. Gib bei S zusätzlich an, zwischen welchen ursprünglichen Tripletts die Änderung liegt.\n\n2. Der gezeigte DNA-Abschnitt der Ausgangsform codiert unter anderem für Asparaginsäure. Das Enzym braucht deren negative Ladung, um den Vorläufer zu binden. Ein weiterer nötiger Teil der Bindungsstelle liegt hinter dem Ausschnitt. Für die mRNA gilt 5'-GAC-3' für Asparaginsäure, 5'-AAC-3' für ungeladenes Asparagin und 5'-UGA-3' für Stopp. Erkläre anhand der betroffenen Codons, weshalb S und V die Bindung auf unterschiedlichen Wegen verhindern. Gib für beide Fälle als Teil deiner Erklärung an, ob sich die Kettenlänge ändert.\n\n3. Bei zwei weiteren Schnecken fällt jeweils genau eines der beiden Genprodukte vollständig aus. Beide Sekrete bleiben flüssig. Sekret X enthält den löslichen Vorläufer, Sekret Y enthält keinen. Mischt man gleiche Mengen von X und Y, entsteht fester Klebstoff. Erschließe aus den Befunden, wo die Genwirkkette jeweils unterbrochen ist. Erkläre dabei, wie das Zusammenwirken der Genprodukte erst in der Mischung zur Haftung führt. Was erwartest du in einer Kontrollprobe, wenn du die Portion Y durch dieselbe Menge X ersetzt? Begründe.\n\n**B · Wieder wie zuvor?**\n\nIn einer weiteren Variante treten die Änderungen von R und U gemeinsam auf. Jemand meint, die Kette sei damit wieder so lang wie ursprünglich und die Bindungsstelle deshalb sicher wieder voll funktionsfähig. Prüfe den Gedanken anhand der Aminosäurefolge an dieser Stelle. Für die mRNA gilt 5'-GGU-3' für Glycin und 5'-AAG-3' für Lysin. Welcher direkte Vergleich könnte die Frage nach der Bindung klären?\n\n---\n\nSchick deine Lösung gesammelt ab, sobald du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6d66de77-4210-551d-a750-075b82e3059a",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d66de77-4210-551d-a750-075b82e3059a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "946ce2e7-c30d-5670-839d-003b0619c284"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d66de77-4210-551d-a750-075b82e3059a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Klebstoff**\n\n**1. Zuordnung** (Ausgangsform: ACC GAC GGT AAG CCT = 15 Basen)\n\n- **R:** ACC GAC AAG CCT hat 12 Basen. Das Triplett GGT fehlt, also sind 3 Basen weggefallen. Das ist eine **Deletion**. Das Raster bleibt erhalten, weil ein ganzes Triplett fehlt.\n- **S:** ACC TGA CGG TAA GCC T hat 16 Basen. Setze ich die Gruppen wieder nach dem alten Raster, steht dort ACC **T** GAC GGT AAG CCT. Ein T ist also eingefügt, das ist eine **Insertion** von 1 Base. Sie liegt zwischen dem 1. Triplett ACC und dem 2. Triplett GAC. Das Raster verschiebt sich, und alle Tripletts dahinter ändern sich.\n- **U:** ACC GAC GGT AAG **AAG** CCT hat 18 Basen. Das direkt davor stehende AAG ist kopiert, also 3 Basen mehr. Das ist eine **Duplikation**. Das Raster bleibt erhalten.\n- **V:** ACC **A**AC GGT AAG CCT hat 15 Basen. Es ist nur G→A ausgetauscht, das ist eine **Substitution**. Das Raster bleibt erhalten.\n\n**2. Bindung bei S und V**\n\n- **S:** Die mRNA lautet ACC **UGA** CGG … Durch die Verschiebung steht an der Stelle von GAC (Asp) jetzt das Stoppcodon UGA. Die Translation bricht dort ab, und weder Asparaginsäure noch der Teil der Bindungsstelle hinter dem Ausschnitt wird gebildet. Die **Kettenlänge ändert sich** (die Kette ist stark verkürzt).\n- **V:** Die mRNA lautet ACC **AAC** GGU … GAC (Asp) wird zu AAC (Asn). Die Kette wird normal fertig und ist **gleich lang**. Es sitzt aber ein ungeladenes Asparagin statt der negativ geladenen Asparaginsäure. Dem Enzym fehlt damit die nötige negative Ladung, und der Vorläufer wird nicht gebunden.\n- Bei S fehlt also die Bindestelle, weil das Protein vorzeitig endet. Bei V ist das Protein vollständig, aber an der entscheidenden Stelle ist eine Aminosäure falsch.\n\n**3. Zwei Schnecken**\n\n- **Sekret X** enthält den Vorläufer, bleibt aber flüssig. Der Transport nach außen klappt also, Gen T ist intakt. Es fehlt der Schritt, der den Vorläufer verknüpft, also ist **Enzym K (Gen K) ausgefallen**.\n- **Sekret Y** enthält keinen Vorläufer. Ohne das Transportprotein bleibt der Vorläufer in der Zelle, also ist **Gen T ausgefallen**. Das Enzym K wird unabhängig vom Transportprotein abgegeben und ist deshalb in Y vorhanden.\n- **Mischung:** X liefert den Vorläufer, Y liefert das Enzym. Erst zusammen sind Substrat und Enzym an einem Ort, und der Vorläufer wird zum festen Klebstoff verknüpft. Keine der beiden Schnecken kann das allein.\n- **Kontrolle X + X:** Ich erwarte, dass die Mischung **flüssig bleibt**. Es ist zwar doppelt so viel Vorläufer da, aber kein funktionierendes Enzym. Zusätzlicher Vorläufer hilft nicht, wenn das Enzym fehlt, wie bei E2 in der Blüte. Die Kontrolle zeigt, dass es am Enzym aus Y liegt und nicht an der Menge oder am Mischen.\n\n**B · Wieder wie zuvor?**\n\nDie Ausgangsform hat 15 Basen und codiert Thr – Asp – Gly – Lys – Pro (ACC GAC GGU AAG CCU). R und U zusammen ergeben ACC GAC AAG AAG CCT, also Thr – Asp – **Lys – Lys** – Pro. Die Länge stimmt mit 15 Basen und 5 Aminosäuren wieder, und Asp ist erhalten. Die Folge ist aber nicht dieselbe: Gly ist durch ein positiv geladenes Lys ersetzt, direkt neben dem Asp. Gleiche Länge heißt also nicht gleiche Folge. Ob die Bindung funktioniert, kann ich aus dem Ausschnitt nicht sicher sagen. Die Ladung und der Platzbedarf von Lys könnten stören, es könnte aber auch gehen. Die Aussage „sicher voll funktionsfähig“ ist deshalb nicht belegt.\n\n**Direkter Vergleich:** Ich würde das Enzym der Ausgangsform und das Enzym der R+U-Variante mit gleicher Menge Vorläufer ansetzen. Dann würde ich vergleichen, wie viel fester Klebstoff entsteht oder wie fest er haftet. Zusätzlich würde ich die Aminosäurefolgen an dieser Stelle (Gly gegen Lys) nebeneinanderlegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Halt am Felsen“** mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**A1 · Mutationstypen (3/3):** Du hast alle vier Varianten richtig zugeordnet und am Basenvergleich belegt:\n- R ist eine Deletion von GGT.\n- S ist eine Insertion von T zwischen ACC und GAC.\n- U ist eine Duplikation von AAG.\n- V ist eine Substitution.\n\nDie Stelle bei S hast du genau benannt.\n\n**A2 · Bindungsverlust bei S und V (3/3):** Bei S verschiebt die Insertion das Raster, und an der Stelle von GAC steht UGA. Die Translation bricht ab, die Kette wird kürzer, und der hintere Teil der Bindungsstelle fehlt. Bei V wird GAC zu AAC. Die Kette bleibt gleich lang, aber ungeladenes Asparagin ersetzt die negativ geladene Asparaginsäure. Diese Gegenüberstellung war genau gefragt.\n\n**A3 · Rückwärtsfrage (3/3):** Du hast beide Unterbrechungen richtig erschlossen. In X fehlt das Enzym K, weil der Vorläufer außen ankommt und das Sekret trotzdem flüssig bleibt. In Y fehlt das Transportprotein aus Gen T. Dass der feste Klebstoff erst in der Mischung entsteht, hast du schlüssig begründet. Auch die Kontrolle X + X hast du richtig vorhergesagt: Sie bleibt flüssig, weil kein aktives Enzym da ist.\n\n**B · Wieder wie zuvor? (3/3):** Du hast gleiche Länge nicht mit gleicher Funktion gleichgesetzt. Die Folge Thr–Asp–Lys–Lys–Pro unterscheidet sich von Thr–Asp–Gly–Lys–Pro, weil Gly durch das positiv geladene Lys ersetzt ist. Deinen Vergleich unter gleichen Bedingungen (gleiche Enzymmenge, gleich viel Vorläufer, Menge oder Festigkeit des Klebstoffs messen) hast du sauber vorgeschlagen.\n\nDie Musterlösung deckt sich mit deinen Antworten. Beim Gen-K-Ausfall in X hat sie nur einen anderen Schwerpunkt: Sie betont, dass das Enzym unabhängig vom Transport nach außen gelangt. Das hast du ebenfalls beschrieben.\n\nAls Nächstes schlägt das System **„Transkriptionsfaktoren bei Eukaryoten erklären“** vor. Passt das für dich, oder möchtest du noch bei der Prüfung bleiben und Fragen zu einzelnen Punkten stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6d66de77-4210-551d-a750-075b82e3059a"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d66de77-4210-551d-a750-075b82e3059a",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d66de77-4210-551d-a750-075b82e3059a",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "946ce2e7-c30d-5670-839d-003b0619c284"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 23
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Transkriptionsfaktoren bei Eukaryoten erklären\n\nIn der Mittagssonne wird ein Blatt heiß. Seine Zellen können daraufhin mehr von einem Protein bilden, das anderen Proteinen hilft, ihre Form zu behalten. Woher kommt so schnell die zusätzliche mRNA dafür?\n\n**Kurze Erklärung:** Bei Eukaryoten beginnt die Transkription damit, dass mehrere Proteine der RNA-Polymerase helfen, am Promotor (dem Startbereich des Gens) anzusetzen. Ein **Transkriptionsfaktor** ist ein Protein, das diesen Start beeinflusst.\n\n- Er erkennt eine bestimmte Basenfolge in einem **regulatorischen Bereich** der DNA. Über diesen Abschnitt steuert die Zelle, wie oft ein Gen abgeschrieben wird.\n- Ein Signal (zum Beispiel Wärme) aktiviert den Faktor, und er bindet an die passende Stelle. Die DNA kann sich biegen, sodass der Faktor über andere Proteine Kontakt zum Promotor bekommt. Das erleichtert der Polymerase den Start, und es entstehen zum Beispiel drei mRNA-Moleküle statt einem.\n- Ein Faktor kann auch **hemmen**, etwa indem er einem aktivierenden Faktor die Bindungsstelle versperrt. Dann startet die Polymerase seltener.\n- Der Faktor ist nicht selbst die Polymerase. Er erleichtert oder hemmt nur ihren Start. Erkennt derselbe Faktor passende Stellen bei mehreren Genen, kann ein Signal mehrere Proteine gleichzeitig verändern.\n\n**Deine Aufgabe: Seide für einen Kokon**\n\nEine Raupe spinnt im Modell feine und dicke Fäden aus unterschiedlichen Seidenproteinen. Die Gene für diese Proteine haben je eine Bindungsstelle für den aktivierenden Faktor A. Nur am Gen für die feinen Fäden kann auch der hemmende Faktor H dieselbe Stelle besetzen. Solange H dort sitzt, kommt A nicht zum Zug.\n\n1. Vor dem Spinnen löst sich H von der DNA. A ist schon vorher aktiv. Erkläre für **jedes Gen**, wie sich die Häufigkeit der Transkriptionsstarts dadurch ändert.\n2. Bei einer zweiten Raupe löst sich H ebenfalls. A bindet jetzt an beiden Genen. Trotzdem entstehen nur wenige neue Abschriften für die feinen Fäden. Dafür gibt es zwei Vermutungen:\n   - (a) A erkennt seine Bindungsstelle dort nicht mehr.\n   - (b) Am Promotor fehlt ein Protein, das den Kontakt zwischen A und der Polymerase vermittelt.\n\n   Welche Erklärung passt zu den Befunden? Begründe.\n\nSchreib einfach deine Gedanken auf. Wenn du irgendwo unsicher bist, helfe ich dir gern weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 2
+   }
+  }
+ ]
+}

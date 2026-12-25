@@ -1,0 +1,760 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6def1420-6062-5888-9527-84b8165352f8",
+ "label": "how-light-drives-atp-synthesis",
+ "title": "Wie Licht die ATP-Bildung antreibt",
+ "taskId": "c679a900-cd3c-5fcc-bd6c-9df0f362e87e",
+ "contentSha256": "sha256:88cb47147b42e9f6f295fafbf9b154cfcc0b10dc07e3eafd6fccb4e6a3935062",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:80c6e1ad16daaa26a7749a83d0f8538d46258748c53b401bfa83e3f289f6e233",
+   "sha256": "sha256:381f7347fdb748a1327d150a2e26f9ecca6617b1fbcaf360c88807013161461c",
+   "bytes": 496405,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 8,
+   "firstGoalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+   "chosenBy": "backend",
+   "startedInTurn": 7
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+     "completed": true,
+     "turn": 9,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+     "completed": true,
+     "turn": 14,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 10,
+   "conversation": 3,
+   "stoppedAtGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 11,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c679a900-cd3c-5fcc-bd6c-9df0f362e87e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ca59e16cc4a089471cd385af4630a33218a0a5201c77988a98618bce190471b7",
+    "rubricRevision": "sha256:0e5c0a849d0397d77109975a3c7eb40651f4d6d1bf266ee92842a4d4530afdb9",
+    "fingerprint": "sha256:eb2461f997bb35fea42b14b2e50664f71da0f6e611966eb68a2309942a9fbad8",
+    "passedAt": "2026-12-25T08:28:04.520870Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 15,
+   "taskCoverage": 0.99,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ca59e16cc4a089471cd385af4630a33218a0a5201c77988a98618bce190471b7",
+    "rubricRevision": "sha256:0e5c0a849d0397d77109975a3c7eb40651f4d6d1bf266ee92842a4d4530afdb9",
+    "fingerprint": "sha256:eb2461f997bb35fea42b14b2e50664f71da0f6e611966eb68a2309942a9fbad8",
+    "passedAt": "2026-12-25T08:28:04.520870Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+   "toTitle": "Kopplung von Lichtreaktion und Calvin-Zyklus",
+   "to": {
+    "block": "how-leaves-fix-carbon",
+    "unitId": "b1fdc632-a194-5d54-9e32-75d108a2845e"
+   },
+   "turn": 16,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 7,
+   "goalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "c679a900-cd3c-5fcc-bd6c-9df0f362e87e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:25:58.168Z",
+   "endedAt": "2026-12-25T08:26:29.536Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:26:30.234Z",
+   "endedAt": "2026-12-25T08:28:11.378Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a422ba87-8571-572b-843f-b8bf1529a3ed": "Elektronenweg im Chloroplasten erklären",
+  "4cf3f289-34b3-533f-8e86-39bd8494c6a0": "Chemiosmotische ATP-Bildung erklären",
+  "c679a900-cd3c-5fcc-bd6c-9df0f362e87e": "Welche Seite zeigt nach außen?",
+  "232125a4-d269-5935-b696-e5dc77190e3d": "Kopplung von Lichtreaktion und Calvin-Zyklus",
+  "459f34a6-c9d7-511d-aa6f-62cf6ec43869": "Die gelbe Spur im Mangold",
+  "5ef8ffbf-aed6-5952-910a-1553580bac54": "Pflanzliche Anpassungen"
+ },
+ "cost": {
+  "coachUsd": 0.6494,
+  "learnerUsd": 0.2268,
+  "totalUsd": 0.8762
+ },
+ "startedAt": "2026-12-25T08:25:58.168Z",
+ "finishedAt": "2026-12-25T08:28:11.378Z",
+ "transcript": [
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Spur verfolgen**\n\n*Plan der Dünnschichtchromatografie (nur Planung)*\n1. Auf einer Platte ziehe ich mit Bleistift eine Startlinie, etwa 1 cm vom unteren Rand. Darauf markiere ich fünf Startpunkte mit gleichem Abstand.\n2. Auftragen:\n   - Extrakt als großer Fleck (wie bisher)\n   - Extrakt als kleiner Fleck. Ich trage ihn in mehreren dünnen Schritten auf und lasse jeweils trocknen, damit der Fleck klein bleibt.\n   - Vergleichsprobe P\n   - Vergleichsprobe Q\n   - Blindprobe: nur das Lösungsmittel ohne Farbstoff. Sie zeigt, ob Platte oder Lösungsmittel selbst Flecken oder Färbungen erzeugen.\n3. Die Platte kommt in eine geschlossene, mit Laufmitteldampf gesättigte Kammer. Die Startlinie muss über dem Laufmittel liegen. Ich lasse laufen, bis die Front fast oben ist.\n4. Ich markiere die Front sofort und lasse die Platte trocknen. Dann messe ich mit dem Lineal vom Start bis zur Mitte jeder Bande und bis zur Front. Daraus berechne ich Rf = Strecke der Bande / Frontweg.\n\n*Zuordnung:* Bei gelungener Trennung zeigt der kleine Fleck zwei getrennte gelbe Banden. Die Bande, die bei gleichem Rf und gleicher Farbe wie P liegt, gehört zu P. Sicherer wird es mit einem Mischfleck aus Extrakt und P: Dort darf keine zusätzliche Bande entstehen. Die Blindprobe muss sauber bleiben.\n\n*Rechnung (Anteil am Frontweg):*\n- Laufmittel F: P = 33/55 = 0,60, also 60 %. Q = 44/55 = 0,80, also 80 %.\n- Laufmittel G: P = 33/45 = 0,733, also 73 %. Q = 27/45 = 0,60, also 60 %.\n\n*Deutung:* Beim Wechsel von F zu G steigt der Rf von P von 60 % auf 73 %. P hält sich also mehr in der mobilen Phase auf und haftet weniger an der stationären Phase. Der Rf von Q sinkt von 80 % auf 60 %. Q verteilt sich also mehr zur stationären Phase hin und wandert relativ weniger mit. Die Reihenfolge kehrt sich um. Dass P bei beiden Läufen bei 33 mm liegt, ist Zufall, weil die Fronten verschieden sind. Absolute Strecken darf ich deshalb nicht vergleichen, nur die Anteile am Frontweg.\n\n*Spektren (jede Spalte hat ihre eigene Skala, ich vergleiche nur Rangfolgen):*\n- Rangfolge der Absorption von Chlorophyll a: rot (91) > orange (26) > blau (13).\n- Rangfolge der Wirkung: rot (86) > blau (72) > orange (47).\n- Die Rangfolge von Blau und Orange kehrt sich um. Chlorophyll a nimmt Orange stärker auf als Blau (26 > 13), die Sauerstoffbildung ist aber bei Blau größer (72 > 47).\n- Gemeinsamkeit: Rot ist in beiden Messreihen am höchsten (91 und 86) und liegt über Orange (91 > 26 und 86 > 47).\n- Erklärung für Blau: P (88) und Q (51) nehmen bei 475 nm viel Licht auf, bei 605 und 664 nm fast nichts (je 1). Sie könnten also Energie an Chlorophyll a weitergeben und so die Wirkung bei Blau erhöhen.\n- Offen bleibt: Bei Orange ist die Wirkung (47) höher, als die Aufnahme von Chlorophyll a (26) erwarten lässt. P und Q können das nicht erklären, sie nehmen dort nur 1 auf. Dafür kommen andere Farbstoffe infrage, etwa Chlorophyll b, das hier nicht gemessen wurde.\n\n**Teil B · Was leistet P?**\n- Der Gedanke der Schülerin ist nicht haltbar. Aufnahme von Licht ist nicht dasselbe wie Wirkung. Sauerstoff entsteht durch die Wasserspaltung am Fotosystem. Dafür braucht es Chlorophyll a im Reaktionszentrum, die Thylakoidmembran und die Elektronentransportkette. Eine Lösung von P allein hat das nicht und bildet deshalb im blauen Licht keinen Sauerstoff.\n- Mögliche Rolle von P: P ist ein Hilfsfarbstoff (Antennenpigment, wahrscheinlich ein Carotinoid). Er nimmt blaues Licht auf und gibt die Energie an Chlorophyll a weiter. Das erklärt, warum das Wirkungsspektrum bei 475 nm höher liegt als das Absorptionsspektrum von Chlorophyll a. Carotinoide können außerdem vor Lichtschäden schützen.\n- P gegen Q: Das kann ich aus den Daten nicht sagen. P nimmt bei 475 nm mehr auf (88 gegenüber 51). Entscheidend ist aber, wie viel Energie wirklich an Chlorophyll a ankommt und wie viel von jedem Farbstoff im Blatt ist. Das zeigen diese Daten nicht. Dafür bräuchte man zum Beispiel ein Anregungsspektrum für jeden Farbstoff im Blatt.\n\n**Teil C · Papiermodell (mein Protokoll)**\n\nIch habe einen Papierstreifen (Millimeterpapier) genommen und den Start bei 0 mm gesetzt. Dann habe ich beide Banden maßgetreu mit Bleistift als Balken eingezeichnet. Geändert habe ich nur den Frontweg.\n\nRechnung: Mitte 1 = 0,5 · Front, Mitte 2 = 0,7 · Front, Bandbreite 12 mm, also Mitte ± 6 mm.\n\n| Lauf | Frontweg | Bande 1 (Mitte) | Bande 1 Rand | Bande 2 (Mitte) | Bande 2 Rand | Befund |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | 45 mm | 22,5 | 16,5 bis 28,5 | 31,5 | 25,5 bis 37,5 | Überlappung 25,5 bis 28,5 = 3 mm, nicht getrennt |\n| 2 | 75 mm | 37,5 | 31,5 bis 43,5 | 52,5 | 46,5 bis 58,5 | Lücke 43,5 bis 46,5 = 3 mm, getrennt |\n\nWas schiefging: Bei Lauf 2 habe ich zuerst 0,7 · 75 falsch als 5,25 cm statt 52,5 mm eingezeichnet. Der Balken stand an der falschen Stelle. Ich habe den Lauf mit demselben Frontweg (75 mm) wiederholt und beim zweiten Mal die Einheit mm kontrolliert.\n\nErwartung für die Lücke: Die Bedingung ist 0,7·F − 6 > 0,5·F + 6. Das ergibt 0,2·F > 12, also F > 60 mm. Genau bei 60 mm berühren sich die Ränder bei 36 mm, es bleibt kein Platz. Ab etwa 61 mm erwarte ich eine Lücke. Meine Läufe passen dazu: Bei 45 mm liegt der Frontweg unter 60 und die Banden überlappen. Bei 75 mm liegt er darüber und es gibt 3 mm Lücke. Das Modell untersucht nur Abstände und ersetzt den Versuch mit echten Farbstoffen nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden.** Die Prüfung „Die gelbe Spur im Mangold“ ist gespeichert, und nach meiner Einschätzung ist das Ziel gemeistert.\n\n**Teil A, Plan (4 von 4):** Dein Plan hatte alle nötigen Bausteine. Du hast großen und kleinen Extraktfleck, P, Q und Blindprobe auf eine Platte gesetzt, den Start über dem Laufmittel gehalten, die Front sofort markiert und ab der Startlinie gemessen. Die Zuordnung zu P über gleiche Höhe und eine saubere Blindspur stimmt. Der Mischfleck ist eine gute Ergänzung. Die Musterlösung weist noch darauf hin, dass die Höhe allein die Identität nicht beweist. Das hast du mit dem Mischfleck schon abgedeckt.\n\n**Teil A, Verteilung (4 von 4):** Deine Anteile am Frontweg stimmen. P liegt bei 60 % und 73 %, Q bei 80 % und 60 %. Du hast richtig gedeutet, dass P bei G mehr Zeit in der mobilen Phase verbringt und Q mehr an der stationären Phase haftet. Dass die gleiche Strecke von 33 mm täuscht, hast du selbst erkannt.\n\n**Teil A, Spektren (4 von 4):** Du hast die Umkehr bei Blau und Orange benannt (Aufnahme 26 > 13, Wirkung 47 < 72) und die Gemeinsamkeit bei Rot mit Werten belegt (91 und 86). Außerdem hast du erkannt, dass P und Q die höhere Wirkung bei Orange nicht erklären können.\n\n**Teil B (4 von 4):** Du hast den Schluss der Schülerin richtig berichtigt. Dazu hast du die Energieweitergabe an Chlorophyll a und die fehlende Wasserspaltung in einer Lösung von P allein genannt. Dass sich P und Q wegen der getrennten Skalen und der unbekannten Mengen im Blatt nicht ordnen lassen, hast du gut begründet.\n\n**Teil C (4 von 4):** Dein Rohprotokoll ist eigenständig und stimmt (45 mm: 3 mm Überlappung, 75 mm: 3 mm Lücke). Die Grenze 0,2·F > 12, also F > 60 mm, ist richtig hergeleitet. Auch dass sich die Ränder bei genau 60 mm nur berühren, ist korrekt. Dass du den Einheitenfehler bemerkt und den Lauf wiederholt hast, passt zur Aufgabenstellung.\n\nAls Nächstes folgt das Lernziel **„Elektronenweg im Chloroplasten erklären“**. Es baut direkt auf deinem Wissen zu den Fotosystemen auf. Ist das für dich in Ordnung, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 33.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektronenweg im Chloroplasten erklären\n\nSchön, dass du weitermachst! Wir starten mit einer Beobachtung. An einer Wasserpest steigen im Licht Gasbläschen auf. Sie enthalten Sauerstoff aus der Wasserspaltung. Was passiert dabei mit den Elektronen aus dem Wasser?\n\nHast du schon eine Idee, wohin sie wandern und wozu sie gebraucht werden? Schreib mir gern deine ersten Gedanken, auch wenn sie unvollständig sind. Wenn dir das Thema neu ist, erkläre ich den Weg Schritt für Schritt an einem Beispiel.\n\nWenn du lieber direkt üben möchtest, habe ich diese Aufgabe für dich:\n\n**Ein zweiter Empfänger für Elektronen**\n\nIn einem Modell für Thylakoide aus Haferblättern entstehen im Licht drei Sauerstoffmoleküle. Alle zugehörigen Elektronen erreichen über beide Fotosysteme die Stromaseite. Dort steht genug NADP⁺ bereit. In der Kontrollprobe ist es der einzige Empfänger am Ende des Wegs. In der Vergleichsprobe fängt ein zusätzlicher Stoff dort insgesamt vier Elektronen ab. Die übrigen werden auf NADP⁺ übertragen. Die Sauerstoffbildung bleibt gleich.\n\n1. Stelle den Elektronenweg für die Vergleichsprobe in Worten oder als Skizze dar. Nenne die Membran, die angrenzenden Räume und die Produkte der Wasserspaltung an ihrem Entstehungsort. Markiere beide Stellen, an denen Licht Energie liefert, und die Stelle, an der sich der Weg teilt.\n2. Wie viele Moleküle NADPH entstehen in jeder Probe? Erkläre anhand deiner Rechnung, wann die Sauerstoffmenge allein ausreicht, um die NADPH-Menge vorherzusagen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4cf3f289-34b3-533f-8e86-39bd8494c6a0"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich versuche es gleich mit der Aufgabe.\n\n**1. Elektronenweg in der Vergleichsprobe**\n\nDer Weg läuft in der Thylakoidmembran. Auf der einen Seite liegt das Thylakoidlumen (innen), auf der anderen das Stroma (außen).\n\n- Im Lumen wird am Fotosystem II Wasser gespalten: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. O₂ und H⁺ entstehen also im Lumen.\n- **Licht 1:** Fotosystem II absorbiert Licht und hebt die Elektronen auf ein höheres Energieniveau.\n- Die Elektronen laufen dann über Plastochinon, den Cytochrom-b6f-Komplex und Plastocyanin zum Fotosystem I. Dabei werden Protonen ins Lumen gepumpt, und die ATP-Synthase nutzt später dieses Gefälle.\n- **Licht 2:** Fotosystem I absorbiert Licht und hebt die Elektronen noch einmal an.\n- Über Ferredoxin gelangen sie auf die Stromaseite.\n- **Teilung:** Hier, am Ende des Wegs im Stroma, teilen sich die Elektronen. Vier werden vom zusätzlichen Stoff abgefangen, die übrigen gehen auf NADP⁺ (NADP⁺ + 2 e⁻ + H⁺ → NADPH).\n\n**2. NADPH-Menge**\n\nRechnung:\n- 3 O₂ brauchen 6 H₂O, denn pro O₂ werden 2 H₂O gespalten.\n- Pro O₂ werden 4 e⁻ frei, also 3 · 4 = 12 e⁻.\n- Ein NADPH nimmt 2 e⁻ auf.\n\nKontrollprobe: 12 e⁻ : 2 = **6 NADPH**.\n\nVergleichsprobe: 12 − 4 = 8 e⁻ gehen auf NADP⁺, also 8 : 2 = **4 NADPH**.\n\nProbe: 4 · 2 = 8 e⁻ plus 4 e⁻ beim zusätzlichen Stoff ergibt 12 e⁻. Das passt.\n\nDie Sauerstoffmenge allein reicht nur, wenn NADP⁺ der einzige Elektronenempfänger am Ende ist und genug davon da ist. Dann gilt: NADPH = 2 · O₂. In der Vergleichsprobe stimmt das nicht mehr, weil ein Teil der Elektronen woandershin geht. Dann muss ich auch wissen, wie viele Elektronen der andere Stoff abfängt.",
+   "coach": [
+    "Das war eine saubere Lösung, und ich habe das Lernziel „Elektronenweg im Chloroplasten erklären“ als gemeistert gespeichert.\n\n- **Ort:** Du hast Wasserspaltung, O₂ und H⁺ richtig auf der Lumenseite der Thylakoidmembran verortet.\n- **Weg:** Du hast beide lichtangeregten Fotosysteme genannt und den Weg bis zur Verzweigung auf der Stromaseite verfolgt. Die Träger Plastochinon, Cytochrom b6f, Plastocyanin und Ferredoxin sind sogar mehr, als die Aufgabe verlangt hat.\n- **Rechnung:** 12 e⁻ ergeben 6 NADPH in der Kontrollprobe. In der Vergleichsprobe gehen 8 e⁻ auf NADP⁺, das ergibt 4 NADPH. Deine Gegenprobe über die Elektronenbilanz hat gestimmt.\n- **Grenze der Vorhersage:** NADPH = 2 · O₂ gilt nur, wenn NADP⁺ der einzige Empfänger ist und genug davon da ist. Das hast du genau so begründet.\n\nAls Nächstes steht „Chemiosmotische ATP-Bildung erklären“ an. Dort verfolgen wir die Protonen und erklären, wie ihr Rückstrom durch die ATP-Synthase ATP bildet, im Chloroplasten wie im Mitochondrium.\n\nMöchtest du direkt dazu weitermachen, oder bleibst du noch bei Fragen zum Elektronenweg?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Beim nächsten Mal geht es mit der chemiosmotischen ATP-Bildung weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemiosmotische ATP-Bildung erklären\n\nEin Salatblatt bekommt morgens Sonne. In seinen Chloroplasten entsteht jetzt ATP. Seine Mitochondrien bilden auch nachts ATP. Wie kann derselbe Schritt im Licht und im Dunkeln funktionieren?\n\nIch starte mit deiner Idee. Was vermutest du: Wie könnte ein Protonengefälle ATP-Bildung antreiben? Schreib einfach, was dir dazu einfällt. Wenn dir das Thema neu ist, erkläre ich es dir gern Schritt für Schritt an einem Beispiel.\n\nDanach bekommst du eine Rechenaufgabe zu zwei Membranen, einer Thylakoidmembran und einer inneren Mitochondrienmembran."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ef8ffbf-aed6-5952-910a-1553580bac54"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Protonen auf einer Seite der Membran gesammelt werden und dann durch ein Enzym zurückfließen. Dabei wird Energie frei, und die könnte das Enzym nutzen, um ADP und Phosphat zu ATP zusammenzusetzen, so ähnlich wie ein Wasserrad.",
+   "coach": [
+    "Genau, das Wasserrad-Bild passt gut. Du hast schon den Kern: Protonen werden auf einer Seite angehäuft, fließen durch ein Enzym zurück, und die frei werdende Energie treibt die ATP-Bildung an. Das Enzym heißt ATP-Synthase. Ein Teil davon dreht sich wie ein Rad. Diese Art der ATP-Bildung nennt man Chemiosmose.\n\nWas noch fehlt, sind die genauen Orte und Richtungen. Sie unterscheiden sich in den beiden Organellen:\n\n- **Chloroplast:** Der Elektronentransport an der Thylakoidmembran bringt Protonen aus dem Stroma ins Lumen. Auch die Wasserspaltung setzt Protonen im Lumen frei. Durch die ATP-Synthase fließen sie ins Stroma zurück, und dort entsteht ATP.\n- **Mitochondrium:** Die Atmungskette in der inneren Membran pumpt Protonen aus der Matrix in den Intermembranraum. Sie fließen durch die ATP-Synthase in die Matrix zurück, und dort entsteht ATP.\n\nDas Gefälle besteht aus einem Konzentrationsunterschied und einer elektrischen Spannung. Es hängt nicht vom Licht ab, sondern davon, ob eine Elektronentransportkette Protonen pumpt. Deshalb funktioniert das Prinzip im Chloroplasten bei Licht und im Mitochondrium auch nachts.\n\n**Aufgabe: Ein Gefälle, das gleich bleibt**\n\nEin Modell für eine Sonnenblumenzelle zählt Protonen. In gleich langen Zeitabschnitten transportiert die Elektronentransportkette an der Thylakoidmembran jeweils 24 Protonen ins Lumen. Die Wasserspaltung liefert dort weitere 12. An der inneren Mitochondrienmembran pumpen Proteine jeweils 28 Protonen aus der Matrix. Beide Gefälle bleiben gleich stark. In jedem Raum ist die Zahl der Protonen am Ende jedes Abschnitts so groß wie am Anfang. Im Modell kommen auf der Seite mit der höheren Protonenkonzentration keine weiteren Protonen hinzu. Abfließen können sie nur durch die ATP-Synthase. ADP und Phosphat sind reichlich vorhanden.\n\n1. Erstelle für jede Membran eine Zeile mit den Namen der Räume und den Richtungen beider Protonenströme.\n2. Wie viele Protonen müssen pro Zeitabschnitt durch die jeweilige ATP-Synthase zurückströmen?\n3. Erkläre, wo und wie dabei ATP entsteht.\n\nDiese Rechnung dient als Kontrolle. Danach folgt ein zweiter Durchgang. Schick mir zuerst deine Lösung zu den Teilen 1 bis 3."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Räume und Richtungen**\n\n| Membran | Protonen werden transportiert | Protonen fließen zurück |\n|---|---|---|\n| Thylakoidmembran (Chloroplast) | Stroma → Lumen (Elektronentransportkette) und zusätzlich im Lumen frei durch Wasserspaltung | Lumen → Stroma, durch die ATP-Synthase |\n| Innere Mitochondrienmembran | Matrix → Intermembranraum (Atmungskette) | Intermembranraum → Matrix, durch die ATP-Synthase |\n\n**Teil 2: Protonen pro Zeitabschnitt durch die ATP-Synthase**\n\nChloroplast:\n- Ins Lumen kommen 24 (Transportkette) + 12 (Wasserspaltung) = 36 Protonen pro Abschnitt.\n- Das Gefälle bleibt gleich, und die Protonen können nur durch die ATP-Synthase abfließen. Also müssen 36 Protonen pro Abschnitt zurückströmen.\n\nMitochondrium:\n- Es werden 28 Protonen pro Abschnitt in den Intermembranraum gepumpt.\n- Aus demselben Grund müssen 28 Protonen pro Abschnitt durch die ATP-Synthase zurück in die Matrix.\n\nKontrolle: Im Lumen gilt 36 hinein − 36 hinaus = 0. Im Intermembranraum gilt 28 hinein − 28 hinaus = 0. Die Protonenzahl bleibt also konstant.\n\n**Teil 3: Wo und wie ATP entsteht**\n\n- Die Protonen strömen durch den Kanal der ATP-Synthase entlang ihres Gefälles, vom Raum mit hoher zur Raum mit niedriger Konzentration. Das treibt den drehbaren Teil an wie ein Wasserrad.\n- Die Drehung verändert die Form des katalytischen Teils der ATP-Synthase. Dadurch werden ADP und Phosphat zu ATP verbunden.\n- Im Chloroplasten entsteht das ATP im Stroma. Dort wird es später für den Calvin-Zyklus gebraucht.\n- Im Mitochondrium entsteht das ATP in der Matrix.\n- Das Prinzip hängt nicht vom Licht ab, sondern davon, dass eine Transportkette ein Gefälle aufbaut. Deshalb läuft es im Chloroplasten bei Licht und im Mitochondrium auch nachts.\n\nDas ist meine vollständige Abgabe zu den Teilen 1 bis 3.",
+   "coach": [
+    "Deine Lösung zu Teil 1 bis 3 stimmt:\n\n- **Räume und Richtungen:** Sie sind für beide Membranen richtig zugeordnet. Du hast auch bedacht, dass die Wasserspaltung zusätzliche Protonen direkt im Lumen liefert.\n- **Rückströme:** 36 im Chloroplasten und 28 im Mitochondrium. Die Begründung mit dem gleichbleibenden Gefälle ist sauber.\n- **ATP-Bildung:** Du hast sie auf der richtigen Seite verortet, im Stroma und in der Matrix, also auf der protonenarmen Seite.\n\nDiese Rechnung ist jetzt deine Kontrolle für den zweiten Durchgang.\n\n**Zweiter Durchgang**\n\nNur der Protonenweg durch die ATP-Synthase im Mitochondrium wird blockiert. Die Pumpen arbeiten zunächst unverändert weiter, also mit 28 Protonen pro Zeitabschnitt.\n\n4. Wie verändert sich die Zahl der Protonen im Intermembranraum kurz nach dem Blockieren gegenüber der Kontrolle? Begründe mit deiner Kontrollrechnung.\n5. Begründe, warum ein gleichbleibendes Gefälle allein keinen Stillstand der ATP-Synthase belegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 4: Protonen im Intermembranraum nach dem Blockieren**\n\nRechenweg:\n- Kontrolle: 28 hinein − 28 hinaus = 0, die Zahl bleibt konstant.\n- Blockiert: 28 hinein − 0 hinaus = +28 Protonen pro Abschnitt.\n- Nach 3 Abschnitten wären es zum Beispiel 3 · 28 = 84 Protonen mehr als am Anfang.\n\nDie Zahl der Protonen im Intermembranraum steigt also um 28 pro Abschnitt, statt konstant zu bleiben. Der Grund ist, dass die Pumpen weiter 28 Protonen hineinbringen, aber der einzige Abfluss, die ATP-Synthase, versperrt ist. Das Gefälle wird deshalb zunächst stärker. Da kein Proton mehr durch die ATP-Synthase strömt, wird in der Matrix kein ATP mehr gebildet.\n\n**Teil 5: Gleichbleibendes Gefälle und Stillstand der ATP-Synthase**\n\nIn der Kontrolle bleibt das Gefälle konstant, obwohl pro Abschnitt 28 Protonen durch die ATP-Synthase strömen. Die Bilanz ist 28 − 28 = 0, aber es fließt ständig etwas. Das ist ein Fließgleichgewicht, wie ein Wasserstand, der gleich bleibt, obwohl Wasser zu- und abfließt.\n\nEin konstantes Gefälle sagt also nur, dass Zufluss und Abfluss gleich groß sind. Es sagt nichts darüber, ob beide bei 28 oder bei 0 liegen. Die ATP-Synthase könnte auch stillstehen, wenn gleichzeitig die Pumpen aufhören (0 hinein, 0 hinaus). Wird sie dagegen allein blockiert, bleibt das Gefälle nicht gleich, es steigt. Um zu belegen, ob die ATP-Synthase arbeitet, muss man den Protonenfluss durch sie messen, nicht nur das Gefälle.\n\nDas ist meine vollständige Abgabe zu den Teilen 4 und 5.",
+   "coach": [
+    "Das Lernziel „Chemiosmotische ATP-Bildung erklären“ ist gemeistert und gespeichert. Deine Antworten haben alle drei Punkte abgedeckt.\n\n- **Protonenwege:** Du hast beide Membranen mit den richtigen Räumen und Richtungen beschrieben.\n- **Rückströme:** Du hast sie richtig berechnet (36 im Chloroplasten, 28 im Mitochondrium). Außerdem hast du die ATP-Bildung auf der protonenarmen Seite verortet.\n- **Blockierte ATP-Synthase:** Du hast richtig vorhergesagt, dass die Protonenzahl im Intermembranraum um 28 pro Abschnitt steigt. Du hast auch erkannt, dass ein konstantes Gefälle allein nichts über die Aktivität der ATP-Synthase sagt, weil es ein Fließgleichgewicht sein kann.\n\nAls Nächstes steht eine Prüfung an: „Welche Seite zeigt nach außen?“. Sie ist eine schriftliche Klausuraufgabe mit mehreren Teilen. Du bearbeitest sie allein und gibst sie einmal komplett ab, ohne Hinweise vorher. Sie umfasst maximal 12 Punkte.\n\nPasst es für dich, mit dieser Prüfung weiterzumachen? Oder möchtest du vorher noch etwas zur ATP-Bildung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c679a900-cd3c-5fcc-bd6c-9df0f362e87e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c679a900-cd3c-5fcc-bd6c-9df0f362e87e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Seite zeigt nach außen?\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher prüfe oder bespreche ich keine Teile und gebe keine Hinweise. Du kannst schriftlich oder mündlich antworten. Wenn du eine Skizze anfertigst, schick sie mir als gut lesbares Foto. Du kannst maximal 12 Punkte erreichen.\n\n---\n\nEin Labor untersucht Chloroplasten und Mitochondrien aus Erbsenblättern. Alle Befunde sind Beispieldaten.\n\n**A · Vom Blatt zum Bläschen**\n\nIm Licht bilden die Chloroplasten Sauerstoff und NADPH. In der Dunkelkontrolle bilden die lichtabhängigen Reaktionen keines der beiden Produkte. In einem beleuchteten Ansatz hat das Labor nur die Sauerstoffatome im Wasser markiert. In einem zweiten beleuchteten Ansatz sind nur die Sauerstoffatome im Kohlenstoffdioxid markiert. Die Markierung lässt sich nach der Reaktion wiederfinden. Nimm für das Modell an, dass Wasser keine Sauerstoffatome mit anderen Ausgangsstoffen austauscht.\n\n1. Stelle den Elektronenweg an der Thylakoidmembran als beschriftete Skizze oder in Worten dar. Zeige, wo Licht eingreift und auf welcher Membranseite die beiden Produkte entstehen. In welchem Ansatz trägt das freigesetzte Gas die Markierung? Begründe.\n\n2. Vergleiche nun den Aufbau des Protonengefälles in beiden intakten Organellen. Nenne jeweils die Membran, die Räume und die Richtung, in der der Elektronentransport Protonen bewegen lässt. Welche Rolle spielt Sauerstoff am Ende der Atmungskette?\n\n3. Für einen Modellversuch schließen sich Stücke der beiden untersuchten Membranen zu dichten Bläschen. Dabei kann jede der beiden ursprünglichen Membranseiten nach außen zeigen. In jeder Probe sind alle Bläschen gleich ausgerichtet. Die ATP-Synthasen behalten ihre Ausrichtung zur Membran. Sie arbeiten wie im Organell. Der Elektronentransport baut in den Versuchsproben ein ausreichend starkes Gefälle auf. ADP, Phosphat und ATP können die Membran im Modell nicht durchqueren. Anfangs ist kein ATP vorhanden. Für die Kontrolle wird dieselbe Anordnung ohne Protonengefälle geprüft.\n\n| Herkunft der Membran | ADP und Phosphat nur außen | ADP und Phosphat nur innen |\n| --- | --- | --- |\n| Thylakoid | kein ATP | ATP innen |\n| Mitochondrium | ATP außen | kein ATP |\n| Kontrolle ohne Gefälle, beide Membrantypen | kein ATP | kein ATP |\n\nWelche ursprüngliche Membranseite zeigt bei jeder Probe nach außen? Begründe deine Zuordnung mit den Messungen. Erkläre dazu, wie der Protonenstrom die Bildung von ATP aus ADP und Phosphat antreibt. Gib auch an, was die Kontrolle prüft.\n\n**B · Nach dem Lichtblitz**\n\nIn zwei Modellansätzen mit Thylakoiden stoppt der Elektronentransport am Ende eines Lichtblitzes. Unmittelbar danach ist das Protonengefälle in beiden Ansätzen gleich stark und reicht für die ATP-Bildung aus. Jetzt wird nur im zweiten Ansatz der Protonenweg durch die ATP-Synthase blockiert. Die Membranen sind sonst für Protonen undurchlässig. ADP und Phosphat sind reichlich vorhanden, und ATP wird nicht verbraucht.\n\nEin Schüler sagt, nach dem Blitz werde kein Gefälle mehr aufgebaut. Deshalb bleibe die ATP-Menge ab diesem Moment in beiden Ansätzen konstant.\n\n4. Prüfe seine Vorhersage anhand des Verlaufs, den du für die ATP-Menge in beiden Ansätzen erwartest. Begründe, was kurz nach dem Blitz und später geschieht.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c679a900-cd3c-5fcc-bd6c-9df0f362e87e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Elektronenweg an der Thylakoidmembran**\n\nWeg in Worten:\n- Im Photosystem II absorbiert Chlorophyll Licht. Das ist die erste Stelle, an der Licht eingreift. Die angeregten Elektronen verlassen das Photosystem.\n- Die Elektronen ersetzt die Wasserspaltung auf der Lumenseite: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻.\n- Die Elektronen laufen über die Transportkette (Plastochinon, Cytochrom-b6f-Komplex, Plastocyanin) zu Photosystem I. Dabei werden Protonen vom Stroma ins Lumen gepumpt.\n- Im Photosystem I greift Licht ein zweites Mal ein und hebt die Elektronen wieder auf ein hohes Energieniveau.\n- Über Ferredoxin gelangen sie zum Enzym, das NADP⁺ reduziert. Dabei entsteht NADPH + H⁺.\n\nProdukte und Membranseiten:\n- O₂ entsteht auf der Lumenseite.\n- NADPH entsteht auf der Stromaseite.\n\nMarkierung:\n- Im Ansatz mit markiertem Wasser trägt das freigesetzte Gas die Markierung. Der Sauerstoff des O₂ stammt aus der Wasserspaltung.\n- Im Ansatz mit markiertem CO₂ ist das O₂ nicht markiert. CO₂ wird in den lichtabhängigen Reaktionen nicht umgesetzt, sondern erst im Calvin-Zyklus. Die Markierung findet sich dort in Zuckern und Wasser.\n\n**Teil 2: Vergleich des Protonengefälles**\n\n| | Chloroplast | Mitochondrium |\n|---|---|---|\n| Membran | Thylakoidmembran | innere Mitochondrienmembran |\n| Räume | Stroma und Lumen | Matrix und Intermembranraum |\n| Richtung des Protonentransports | Stroma → Lumen, dazu kommen Protonen aus der Wasserspaltung im Lumen | Matrix → Intermembranraum |\n| Rückfluss durch die ATP-Synthase | Lumen → Stroma | Intermembranraum → Matrix |\n\nRolle des Sauerstoffs: Am Ende der Atmungskette ist O₂ der letzte Elektronenakzeptor. Er nimmt die Elektronen und Protonen auf, dabei entsteht H₂O. So werden die Elektronen laufend abgenommen und die Kette bleibt in Gang. Ohne O₂ staut sich die Kette zurück. Dann pumpt sie keine Protonen mehr und das Gefälle bricht zusammen.\n\n**Teil 3: Ausrichtung der Bläschen**\n\nÜberlegung: In der Zelle entsteht ATP auf der protonenarmen Seite, also im Stroma bzw. in der Matrix. Dort sitzt der katalytische Teil der ATP-Synthase. In den Bläschen entsteht ATP nur dort, wo ADP und Phosphat vorhanden sind. Das ist die Seite, auf der der katalytische Teil sitzt.\n\n- **Thylakoid:** ATP entsteht, wenn ADP und Phosphat innen sind. Innen im Bläschen liegt also die Stromaseite. Die Lumenseite zeigt nach außen. Die Protonen werden von innen (Stroma) nach außen (Lumen) gepumpt und fließen von außen nach innen zurück. Das passt zu ATP innen.\n- **Mitochondrium:** ATP entsteht, wenn ADP und Phosphat außen sind. Außen liegt also die Matrixseite. Der Intermembranraum zeigt nach innen. Die Protonen werden von außen (Matrix) nach innen gepumpt und fließen von innen nach außen zurück. Das passt zu ATP außen.\n\nSo treibt der Protonenstrom die ATP-Bildung an: Die Protonen strömen entlang ihres Gefälles durch den Kanal der ATP-Synthase. Dabei dreht sich ein Teil wie ein Wasserrad. Die Drehung verändert die Form des katalytischen Teils. Dadurch werden ADP und Phosphat zu ATP verbunden.\n\nDie Kontrolle ohne Gefälle prüft, ob ATP allein durch ADP, Phosphat und die ATP-Synthase entsteht. Sie zeigt, dass kein ATP entsteht, wenn der Protonenstrom fehlt. Also ist das Gefälle nötig.\n\n**Teil 4: Nach dem Lichtblitz**\n\nErwarteter Verlauf der ATP-Menge:\n- **Ansatz 1 (nicht blockiert):** Kurz nach dem Blitz fließen die Protonen durch die ATP-Synthase zurück ins Stroma. Die ATP-Menge steigt, solange das Gefälle ausreicht. Später ist das Gefälle abgebaut und die ATP-Menge bleibt auf einem höheren Wert konstant.\n- **Ansatz 2 (blockiert):** Die Protonen können nicht abfließen, denn die Membran ist sonst undurchlässig. Das Gefälle bleibt bestehen. Es wird aber kein ATP gebildet, also bleibt die ATP-Menge konstant, am Anfang bei null. Das gespeicherte Gefälle bleibt ungenutzt.\n\nBewertung der Aussage: Der Schüler hat nur für Ansatz 2 recht. Es stimmt, dass nach dem Blitz kein neues Gefälle aufgebaut wird. Aber das schon vorhandene Gefälle ist gespeicherte Energie, und sie treibt in Ansatz 1 noch ATP-Bildung an. Die ATP-Menge ist dort also nicht ab dem Blitz konstant. Sie steigt zuerst und wird erst konstant, wenn das Gefälle aufgebraucht ist.\n\nDas ist meine vollständige Abgabe zu allen Teilen der Prüfung.",
+   "coach": [
+    "Bestanden: **12 von 12 Punkten**. Die Prüfung „Welche Seite zeigt nach außen?“ ist gespeichert.\n\n**A · Elektronenweg (3/3):** Du hast den Weg von der Wasserspaltung im Lumen über Photosystem II und I bis zum NADPH im Stroma richtig dargestellt, mit zwei Lichtanregungen. Die Markierung hast du richtig zugeordnet: Das O₂ trägt sie nur im Ansatz mit markiertem Wasser, nicht im Ansatz mit markiertem CO₂.\n\n**A · Protonengefälle im Vergleich (3/3):** Du hast beide Membranen mit Räumen und Richtungen korrekt gegenübergestellt. Sauerstoff nennst du als letzten Elektronenakzeptor und begründest, warum die Kette ohne ihn zum Stillstand kommt.\n\n**A · Bläschen (3/3):** Deine Zuordnung stimmt mit der Musterlösung überein:\n\n- **Thylakoid:** Die ehemalige Lumenseite zeigt nach außen.\n- **Mitochondrium:** Die Matrixseite zeigt nach außen.\n\nDu hast sie mit dem Ort der ATP-Bildung und der Richtung des Protonenrückstroms begründet. Auch den Zweck der Kontrolle ohne Gefälle hast du richtig genannt.\n\n**B · Nach dem Lichtblitz (3/3):** Du hast den Verlauf richtig vorhergesagt. Im offenen Ansatz steigt die ATP-Menge zunächst, weil das noch vorhandene Gefälle genutzt wird. Dann bleibt sie konstant, wenn das Gefälle zu schwach wird. Im blockierten Ansatz bleibt sie von Anfang an konstant, obwohl das Gefälle erhalten bleibt. Damit hast du die Aussage des Schülers richtig eingeordnet: Es wird kein neues Gefälle aufgebaut, aber das vorhandene wird noch genutzt.\n\nEin Hinweis zur Musterlösung: Sie sagt, der Schüler habe mit dem ersten Teil recht. Du hast das ebenfalls so gesehen und genauso präzise unterschieden.\n\nAls Nächstes folgt das Lernziel **„Kopplung von Lichtreaktion und Calvin-Zyklus“**. Du hast alle Voraussetzungen erfüllt. Willst du damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c679a900-cd3c-5fcc-bd6c-9df0f362e87e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c679a900-cd3c-5fcc-bd6c-9df0f362e87e",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c679a900-cd3c-5fcc-bd6c-9df0f362e87e",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 23.3
+   }
+  }
+ ]
+}

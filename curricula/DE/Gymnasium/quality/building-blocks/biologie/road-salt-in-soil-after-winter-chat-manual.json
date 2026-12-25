@@ -1,0 +1,1178 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "f288c5a8-761e-53b2-883a-5856a6e0ad85",
+ "label": "road-salt-in-soil-after-winter",
+ "title": "Streusalz im Boden nach dem Winter",
+ "taskId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+ "contentSha256": "sha256:00f44eb8dfb6585fc5e6e61abbd70735f96ad9825ea5fde83b9faa14d4af52b0",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback road-salt-in-soil-after-winter: passed after 2 evaluation reads",
+  "connector: turn 75: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 11,
+  "sequence": [
+   "what-a-single-cell-can-do",
+   "traces-of-bacteria-inside-cells",
+   "models-of-the-cell-membrane",
+   "water-and-salts-entering-a-root",
+   "onion-cells-in-salt-water",
+   "road-salt-in-soil-after-winter",
+   "how-an-enzyme-splits-lactose",
+   "enzymes-in-heat-and-acid",
+   "when-an-enzyme-slows-down",
+   "planning-a-starch-digestion-experiment",
+   "checking-starch-digestion-data"
+  ],
+  "leftOpen": [
+   "Enzymaktivität bei Substrat- und pH-Änderung"
+  ],
+  "status": "complete",
+  "turns": 131,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/manual/walk-manual-transcript-131.json",
+   "finalSha256": "sha256:1f09613e0cc10af7855f129fea5dfc9c423ea5fbdfc61a60b1a07bae262a39de",
+   "sha256": "sha256:4a23f6efd3642e4622ad5c7f3c392cd1c3e947f0074a204d54eb5b42bb17dbb9",
+   "bytes": 534934,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 59,
+   "firstGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 58
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+     "completed": true,
+     "turn": 62,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+     "completed": true,
+     "turn": 68,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 64,
+   "conversation": 11,
+   "stoppedAtGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 65,
+   "newLearningSession": true,
+   "resumedAtGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ef4d069a4f11a9fe26bc1b01e958983c47729bc47db323bccf15558407f9d38f",
+    "rubricRevision": "sha256:9f726097cdcd3a9e9dea7fb696ba4a132c84afff969c2b13f01b7388dbe3e87a",
+    "fingerprint": "sha256:b35f23ff1657ed4288b784aed011351f3821c65805d3d8c19af038a2fb1355af",
+    "passedAt": "2026-12-25T09:09:26.377610Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 70,
+   "taskCoverage": 0.988,
+   "handedInTurn": 71,
+   "evaluatedInTurn": 71,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 74,
+   "evaluationReads": 2,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 74,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ef4d069a4f11a9fe26bc1b01e958983c47729bc47db323bccf15558407f9d38f",
+    "rubricRevision": "sha256:9f726097cdcd3a9e9dea7fb696ba4a132c84afff969c2b13f01b7388dbe3e87a",
+    "fingerprint": "sha256:b35f23ff1657ed4288b784aed011351f3821c65805d3d8c19af038a2fb1355af",
+    "passedAt": "2026-12-25T09:09:26.377610Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+   "toTitle": "Blattgewebe und Ursprung der Zellorganellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 75,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 58,
+   "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 63,
+   "goalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 70,
+   "goalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 75,
+   "goalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:04:48.823Z",
+   "endedAt": "2026-12-25T09:06:00.699Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:06:01.375Z",
+   "endedAt": "2026-12-25T09:09:48.683Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "19bcea3a-af7a-5feb-b083-d11bd51303a0": "Labor- und Freilandtechniken sicher anwenden",
+  "328fd9d3-d3c3-5731-a8da-a909143d3962": "Daten mit digitalen Werkzeugen erfassen und auswerten",
+  "9f04281f-83f8-58f6-a3d5-711ac0ea5444": "Lücken am Gartentor",
+  "bbbc9609-ee7e-5849-956e-047b7a753ce9": "Blattgewebe und Ursprung der Zellorganellen",
+  "28850d2e-062d-5341-ac66-bd787a8fc84f": "Proteinaufbau modellieren",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 1.1013,
+  "learnerUsd": 0.5945,
+  "totalUsd": 1.6958
+ },
+ "startedAt": "2026-12-25T09:04:48.823Z",
+ "finishedAt": "2026-12-25T09:09:48.683Z",
+ "transcript": [
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Labor- und Freilandtechniken sicher anwenden\n\nHier geht es um sicheres, sauberes Arbeiten im Gelände und im Labor. Dein Beispiel ist der Boden am Parkweg nach dem Winter: Hat das Streusalz den Boden direkt am Weg stärker belastet als den Boden weiter hinten?\n\n**Wie man das prüft, in Kurzform:**\n- **Probenahme:** Miss quer zu einem autofreien Weg etwa 0,5 m und 2 m ab. Nimm mit Erlaubnis an beiden Abständen aus derselben Tiefe Erde und wähle auf derselben Seite ähnlichen Boden. Trag Handschuhe, lass Pflanzen stehen und meide Scherben und Tierkot. Beschrifte jeden Beutel sofort mit Stelle und Abstand, säubere die Schaufel zwischen den Proben und wasch dir danach die Hände.\n- **Ansatz:** Trockne die Proben getrennt an der Luft, bis zwei Wägungen in Folge fast gleich sind. Gib zu je 16 g Trockenboden 80 mL destilliertes Wasser. Schüttle alle Becher gleich lange und lass sie gleich lange absinken. Die Flüssigkeit darüber ist der Bodenauszug.\n- **Messen:** Eine Leitfähigkeitssonde misst, wie gut gelöste Ionen Strom leiten. Prüfe das Gerät mit einer Lösung bekannter Leitfähigkeit. Miss bei gleicher Temperatur zuerst das Wasser ohne Boden als Kontrolle, dann die Auszüge, und spüle die Sonde dazwischen.\n- **Deutung:** Eine höhere Leitfähigkeit spricht für mehr gelöste Salze. „Dreimal so viel Streusalz“ wäre aber voreilig, denn verschiedene Ionen leiten unterschiedlich gut und auch Dünger trägt bei.\n\n**Deine Aufgabe: Was steckt in der Erde am Kompost?**\n\nIm Schulgarten liegt ein Komposthaufen neben einem Beet. Regen kann lösliche Salze aus dem Kompost ins Beet tragen.\n\n1. Wie würdest du prüfen, ob der Boden dicht am Haufen mehr lösliche Salze enthält als am anderen Ende des Beets? Plane eine sichere Probenahme mit Vergleichsstellen und begründe deine Vorhersage für die Leitfähigkeit.\n2. Beschreibe dein Vorgehen im Labor: Nimm an jedem Ende des Beets mehrere Proben und lass den Kompost selbst unberührt. Setze je 12 g Trockenboden mit 60 mL destilliertem Wasser an. Schüttle die Becher je 30 min und lass sie je 15 min stehen. Bei Trübung filtriere alle Auszüge und das Kontrollwasser. Wie prüfst du, ob du Ionen von einem Becher in den nächsten verschleppst?\n3. Halte dein Rohprotokoll fest, mit Orten, Tiefe, Handgriffen, Temperatur und allen Anzeigen.\n\n**Beispieldaten**, falls du keinen Fachraum hast oder etwas misslingt (bei 21 °C):\n- Das Wasser zeigt zuerst 8 µS/cm.\n- Die erste Probe neben dem Haufen ergibt 932 µS/cm.\n- Eine frische Portion Wasser zeigt danach 24 µS/cm.\n- Nach gründlichem Spülen und mit neuen Wasserportionen liegen alle Wasserkontrollen wieder bei 8 µS/cm.\n- Die neu gemessenen Auszüge ergeben am Haufen 928 und 888 µS/cm, am anderen Ende 355 und 375 µS/cm.\n\n4. Welche Werte verwendest du für den Vergleich, und warum? Was sagen sie über den Kompost aus, und was bleibt offen?\n\nAntworte so, wie du es selbst begründen würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "328fd9d3-d3c3-5731-a8da-a909143d3962"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Labor- und Freilandtechniken sicher anwenden\n\nVorab: Zu dieser Einheit sind 1 Lernkarte fällig. Magst du zuerst die Karten durchgehen, oder steigen wir direkt ins Lernziel ein?\n\n**Worum es geht:** Am Parkweg ist der Schnee geschmolzen. Hat das Streusalz den Boden direkt am Weg stärker belastet als den Boden weiter hinten? Eine Bodenprobe einfach in ein Glas Wasser zu rühren, reicht nicht. Du musst wissen, wie viel Erde in der Probe war und wie viel Wasser schon in der Erde steckte.\n\n**Deine Aufgabe:** Im Schulgarten liegt ein Komposthaufen neben einem Beet. Regen kann lösliche Salze aus dem Kompost ins Beet tragen.\n\n1. Wie würdest du prüfen, ob der Boden dicht am Haufen mehr lösliche Salze enthält als am anderen Ende des Beets? Plane eine sichere Probenahme mit Vergleichsstellen.\n2. Begründe deine Vorhersage für die Leitfähigkeit.\n3. Plane das Ansetzen und Messen der Auszüge mit Waage, Messzylinder und Leitfähigkeitssonde. Wie prüfst du, ob du Ionen von einem Becher in den nächsten verschleppst?\n\nDu kannst gern mit deiner ersten Idee anfangen. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "328fd9d3-d3c3-5731-a8da-a909143d3962"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann steigen wir direkt in die Aufgabe ein. Ich gebe dir einen ersten Anstoß, und du machst daraus deinen Plan.\n\n**Probenahme (sicher und vergleichbar)**\n- Du brauchst mehrere Proben pro Stelle, nicht nur eine. Eine einzelne Probe kann Zufall sein.\n- Beide Enden des Beets sollten sich in möglichst allem außer der Nähe zum Kompost gleichen: gleiche Tiefe, ähnlicher Boden, gleiche Seite.\n- Zur Sicherheit gehören Erlaubnis, Handschuhe, ein sauberes Werkzeug zwischen den Proben, sofortiges Beschriften mit Stelle und Abstand und Händewaschen danach.\n\n**Ansetzen und Messen**\n- Die Erde trocknet im Fachraum an der Luft. Das dauert mehrere Tage, bis sich das Gewicht nicht mehr ändert.\n- Du setzt je 12 g Trockenboden mit 60 mL destilliertem Wasser an. Die Menge wird also gewogen und gemessen, nicht geschätzt.\n- Das Wasser ohne Boden dient als Kontrolle.\n\n**Dein Teil:** Schreib mir bitte in eigenen Worten:\n1. Wie planst du die Probenahme, und welche Leitfähigkeit sagst du für die Stelle am Haufen und für das andere Ende voraus? Warum?\n2. Woran würdest du merken, dass Ionen von einem Becher zum nächsten verschleppt wurden, und was würdest du dann tun?\n\nDanach schauen wir zusammen auf die Beispieldaten und klären, welche Werte du für den Vergleich verwendest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Probenahme und Vorhersage**\n\nIch frage vorher um Erlaubnis und ziehe Handschuhe an. Dann wähle ich zwei Stellen im Beet: eine direkt am Komposthaufen (z. B. 0,5 m Abstand) und eine am anderen Ende. Beide haben die gleiche Tiefe, z. B. 0 bis 10 cm, und ähnlichen Boden. An jeder Stelle nehme ich 3 Proben im Abstand von ein paar Dezimetern, also 6 Proben insgesamt. Ich benutze eine saubere Schaufel und reinige sie zwischen den Proben. Jede Probe kommt in einen eigenen Beutel, der sofort mit Stelle, Abstand, Nummer und Datum beschriftet wird. Danach wasche ich mir die Hände.\n\nMeine Vorhersage: Am Haufen ist die Leitfähigkeit höher, z. B. etwa 600 µS/cm gegenüber etwa 200 µS/cm am anderen Ende. Das sind nur geschätzte Zahlen. Mein Grund ist, dass Regen lösliche Salze aus dem Kompost löst und ins Beet spült. Je näher am Haufen, desto mehr Ionen sind im Boden. Beim Ansetzen gelangen sie ins Wasser und erhöhen die Leitfähigkeit. Salze sind nämlich Ionen, die Strom leiten.\n\n**Ansetzen:** Ich trockne die Erde an der Luft, bis sich das Gewicht nicht mehr ändert. Dann wiege ich 12 g ab und gebe 60 mL destilliertes Wasser dazu (Verhältnis 1:5). Ich rühre, lasse den Ansatz stehen und messe dann in der Lösung, ohne die Erde aufzuwirbeln. Der Becher mit nur destilliertem Wasser ist meine Kontrolle.\n\n**2. Verschleppung**\n\nIch messe zuerst das destillierte Wasser. Dann messe ich es zwischendurch und am Ende noch einmal. Wenn der Wert dabei deutlich steigt, z. B. von fast 0 auf 20 µS/cm oder mehr, habe ich Ionen verschleppt. Das merke ich auch, wenn die Wiederholungen derselben Probe immer höher werden.\n\nDann spüle ich die Sonde gründlich mit destilliertem Wasser ab, tupfe sie vorsichtig trocken und messe das Wasser erneut, bis es wieder niedrig ist. Ich benutze für jede Probe einen frischen, sauberen Becher. Wenn möglich, messe ich außerdem in der Reihenfolge von der vermutlich niedrigsten zur höchsten Leitfähigkeit.\n\nEine Frage habe ich noch: Nehme ich für den Vergleich den Mittelwert der 3 Proben pro Stelle?",
+   "coach": [
+    "Das ist ein gut durchdachter Plan. Probenahme, Vorhersage mit Begründung und die Kontrolle mit wiederholter Wasserprobe passen. Zwei Ergänzungen:\n- Beim Ansetzen gehört kräftiges Schütteln mit gleicher Dauer für alle Becher dazu, nicht nur Rühren. Danach lässt du die Erde gleich lange absinken. Ist der Auszug noch trüb, filterst du ihn.\n- Gemessen wird bei gleicher Temperatur. Alles notierst du sofort im Rohprotokoll.\n\n**Zu deiner Frage:** Ja, der Mittelwert pro Stelle ist sinnvoll. Aber nur aus Messungen, die du als gültig begründen kannst. Genau das übst du jetzt an echten Daten.\n\n**Aufgabe: Beispieldaten**\nBei 21 °C zeigt das Wasser zuerst 8 µS/cm. Die erste Bodenprobe neben dem Haufen ergibt 932 µS/cm. Eine frische Portion des Wassers zeigt danach 24 µS/cm. Nach gründlichem Spülen und mit neuen Wasserportionen liegen alle Wasserkontrollen wieder bei 8 µS/cm. Die neu gemessenen Auszüge ergeben:\n- am Haufen: 928 und 888 µS/cm\n- am anderen Ende: 355 und 375 µS/cm\n\nBeantworte bitte:\n1. Welche Werte verwendest du für den Vergleich, und warum? Welchen Wert lässt du weg?\n2. Was sagen die Werte über den Kompost aus, und was bleibt offen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 11
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Werte ich verwende**\n\nIch lasse die 932 µS/cm weg. Das Wasser zeigte danach 24 statt 8 µS/cm, also war etwas verschleppt (z. B. Reste an der Sonde oder im Becher). Der Wert 932 stammt aus der Messung direkt davor und ist nicht als gültig zu begründen. Die Kontrolle stieg ja gerade nach dieser Messung an.\n\nFür den Vergleich nehme ich die neu gemessenen Auszüge, bei denen nach dem Spülen alle Wasserkontrollen wieder bei 8 µS/cm lagen:\n- Haufen: 928 und 888 µS/cm. Mittelwert: (928 + 888) : 2 = 1816 : 2 = 908 µS/cm.\n- anderes Ende: 355 und 375 µS/cm. Mittelwert: (355 + 375) : 2 = 730 : 2 = 365 µS/cm.\n\nKontrolle: Die Mittelwerte liegen zwischen den beiden Einzelwerten. Der Unterschied ist 908 − 365 = 543 µS/cm. Die beiden Wiederholungen streuen nur um etwa 40 bzw. 20 µS/cm, der Unterschied zwischen den Stellen ist viel größer.\n\n**2. Was die Werte aussagen und was offen bleibt**\n\nDer Boden am Haufen hat etwa 2,5-mal so hohe Leitfähigkeit (908 : 365 ≈ 2,5). Das passt zu meiner Vorhersage, dass er mehr lösliche Ionen enthält. Es spricht dafür, dass Regen Salze aus dem Kompost ins Beet trägt.\n\nOffen bleibt:\n- Es ist nur eine Probestelle pro Ende mit je zwei Messungen. Ich brauche die Messwerte aller 3 Proben pro Stelle, um Zufall auszuschließen.\n- Leitfähigkeit zeigt nur die Menge der Ionen insgesamt, nicht welche Salze es sind und ob sie Pflanzen schaden.\n- Ich weiß nicht, ob der Unterschied wirklich vom Kompost kommt. Das Beet könnte schon vorher unterschiedlich gewesen sein, z. B. durch Dünger oder Bodenart. Dafür bräuchte ich Vergleichsstellen auch auf der anderen Seite oder Messungen in verschiedenen Abständen, also eine Abnahme mit der Entfernung.\n- Ich habe auch die Wassermenge im Boden nicht berücksichtigt, weil ich luftgetrocknete Erde einwiege. Das ist für den Vergleich in Ordnung, weil beide gleich behandelt wurden.",
+   "coach": [
+    "Deine Auswertung war sauber, und das Lernziel „Labor- und Freilandtechniken sicher anwenden“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was überzeugt hat:**\n- **Probenahme:** Du hast sicher und vergleichbar geplant, mit Erlaubnis, Handschuhen, gleicher Tiefe, mehreren Proben pro Stelle, sauberem Werkzeug und sofortiger Beschriftung.\n- **Vorhersage:** Du hast sie fachlich begründet. Regen löst Salze aus dem Kompost, und die Ionen erhöhen die Leitfähigkeit.\n- **Ansetzen und Messen:** Du hast die Erde auf konstantes Gewicht getrocknet und mit Waage und Messzylinder 12 g auf 60 mL angesetzt. Als Kontrolle hast du Wasser ohne Boden mitgemessen und wiederholt.\n- **Datenauswahl:** Du hast die 932 µS/cm verworfen, weil die Kontrolle danach auf 24 µS/cm gestiegen war. Die Mittelwerte von 908 und 365 µS/cm hast du korrekt berechnet.\n- **Aussagegrenzen:** Du hast benannt, was offenbleibt. Leitfähigkeit sagt nichts über die Art der Ionen, und die Herkunft vom Kompost ist damit noch nicht bewiesen.\n\nAls Nächstes sind 1 Lernkarte dieser Einheit fällig. Wollen wir damit weitermachen? Danach würde ich „Daten mit digitalen Werkzeugen erfassen und auswerten“ vorschlagen. Oder möchtest du zum Thema noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "328fd9d3-d3c3-5731-a8da-a909143d3962"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Daten mit digitalen Werkzeugen erfassen und auswerten\n\n**Worum es geht:** Beim Nachfüllen eines Schulaquariums wirbelt Sand auf. Zeigt die Leitfähigkeitssonde im trüben Wasser einen höheren Wert? Dafür brauchst du zwei Arten von Daten:\n- **Qualitative Daten** beschreiben eine Eigenschaft, zum Beispiel „klar“ oder „trüb“.\n- **Quantitative Daten** sind Messwerte mit Zahl und Einheit, zum Beispiel die Leitfähigkeit in µS/cm.\n\nWichtig ist, vorher festzulegen, was „trüb“ heißt. Hier gilt das Wasser als trüb, wenn ein schwarzer Strich hinter dem Becken vom selben Platz aus verschwommen aussieht. In einer digitalen Tabelle gehören Zeit, Eindruck und Messwert in dieselbe Zeile. Die Einheit steht im Spaltenkopf, damit das Programm mit den Zahlen rechnen kann.\n\nBeispiel (Zeile 1 enthält die Überschriften, C2 ist also der erste Messwert):\n\n| A Zeit in min | B Sicht | C Leitfähigkeit in µS/cm |\n| --- | --- | --- |\n| 0 | klar | 412 |\n| 2 | trüb | 416 |\n| 4 | trüb | 414 |\n| 8 | klar | 418 |\n\nMit `=(C2+C5)/2` berechnest du den Mittelwert der klaren Proben. Er beträgt 415 µS/cm.\n\n**Deine Aufgabe (Salatblätter):** Nimm sechs lose Salatblätter oder bei Allergie ein verträgliches Gemüse. Koste nichts.\n1. Lege eine digitale Tabelle an. Lege vorher fest, woran du „flach“ oder „gewellt“ erkennst. Miss für jedes Blatt die Länge (Stielansatz bis Spitze) und die größte Breite quer dazu in ganzen Millimetern. Bewahre die ursprüngliche Tabelle unverändert auf.\n2. Steigt mit der Länge auch die Breite? Stelle das in einem Punktdiagramm mit beschrifteten Achsen dar oder in einer nach Länge geordneten Tabelle. Kennzeichne die Randform bei jedem Wertepaar. Gibt es ein Beispiel, das den Trend einschränkt?\n3. Berechne mit einer Tabellenformel die mittlere Breite beider Randformen. Was kannst du daraus schließen, und was nicht? Danach kommen die Blätter in den Biomüll.\n\nFalls das Messen nicht klappt oder eine Randform fehlt, nimm diese Beispieldaten:\n\n| Blatt | Rand | Länge in mm | Breite in mm |\n| --- | --- | --- | --- |\n| K | flach | 124 | 66 |\n| L | gewellt | 156 | 88 |\n| M | flach | 138 | 82 |\n| N | gewellt | 162 | 85 |\n| P | flach | 128 | 68 |\n| R | gewellt | 148 | 79 |\n\nDie Lernkarte ist weiterhin fällig, falls du sie zwischendurch machen möchtest. Schreib mir gern, wie du vorgehst und was du herausfindest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+      "expectedStateVersion": 45
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute! Das Ziel „Labor- und Freilandtechniken sicher anwenden“ ist gespeichert. „Daten mit digitalen Werkzeugen erfassen und auswerten“ bleibt dein aktives Ziel, und die Salatblatt-Aufgabe wartet auf dich, wenn du weitermachst. Falls dein Lernkontext dann abgelaufen ist, startest du über skillpilot.com neu mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Daten mit digitalen Werkzeugen erfassen und auswerten\n\nBevor es weitergeht: In dieser Einheit sind 1 Lernkarte zur Wiederholung fällig. Möchtest du zuerst die Karten üben, oder starten wir direkt mit dem Lernziel?\n\n**Worum geht es?** Beim Nachfüllen des Schulaquariums wirbelt Sand auf. Zeigt die Sonde im trüben Wasser eine höhere Leitfähigkeit an? Dafür brauchst du zwei Arten von Daten:\n\n- **Qualitative Daten** beschreiben eine Eigenschaft („klar“, „trüb“). Lege vorher fest, was „trüb“ bedeutet. Zum Beispiel: Ein schwarzer Strich hinter dem Becken sieht vom selben Platz aus verschwommen aus.\n- **Quantitative Daten** geben eine Menge oder Größe an (der Messwert der Sonde).\n\nPro Messung schreibst du Zeit, Eindruck und stabile Anzeige in **eine Zeile** deiner digitalen Tabelle. Die Einheit steht im Spaltenkopf.\n\n| A Zeit in min | B Sicht | C Leitfähigkeit in µS/cm |\n| --- | --- | --- |\n| 0 | klar | 412 |\n| 2 | trüb | 416 |\n| 4 | trüb | 414 |\n| 8 | klar | 418 |\n\nMit `=(C2+C5)/2` berechnest du den Mittelwert der klaren Proben (415 µS/cm), mit `=(C3+C4)/2` den der trüben (ebenfalls 415 µS/cm). Das Punktdiagramm zeigt zusätzlich, was die Mittelwerte verschweigen. Der höchste Wert kommt ganz am Ende, als das Wasser wieder klar ist. Die Reihe stützt die Vermutung also nicht, schließt aber einen Unterschied bei anderen Messungen auch nicht aus. Sortiere nie nur die Messwerte, sondern in einer Kopie immer ganze Zeilen. Die Originaltabelle bleibt unverändert.\n\n**Deine Aufgabe (mit Küchenmaterial):** Nimm sechs lose Salatblätter. Bei einer Allergie nimm eine verträgliche Gemüseart und koste nichts.\n\n1. Lege fest, woran du einen flachen oder gewellten Rand erkennst. Erfasse für jedes Blatt in einer digitalen Tabelle die Randform, die Länge (Stielansatz bis Spitze) und die größte Breite quer dazu, beides in ganzen Millimetern. Bewahre die Originaltabelle auf.\n2. Steigt mit der Länge auch die Breite? Erstelle ein Punktdiagramm (oder eine nach Länge sortierte Kopie) und kennzeichne die Randform. Gibt es ein Beispiel, das den Trend einschränkt?\n3. Berechne mit einer Tabellenformel die mittlere Breite beider Randformen. Was kannst du daraus schließen, und was nicht?\n\nFalls das Messen nicht klappt oder eine Randform fehlt, kannst du stattdessen diese Beispieldaten auswerten:\n\n| Blatt | Rand | Länge in mm | Breite in mm |\n| --- | --- | --- | --- |\n| K | flach | 124 | 66 |\n| L | gewellt | 156 | 88 |\n| M | flach | 138 | 82 |\n| N | gewellt | 162 | 85 |\n| P | flach | 128 | 68 |\n| R | gewellt | 148 | 79 |\n\nSchreib mir gern auch erst deine Ideen oder Fragen. Wie möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+      "expectedStateVersion": 45
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir direkt mit dem Lernziel. Die Karten bleiben für später.\n\nSuch dir einen Einstieg aus:\n\n1. **Eigene Messung:** Du nimmst sechs Blätter, baust die Tabelle und schickst mir, was du hast. Das kann die Tabelle als Text oder Foto sein, dazu deine Formel und deine Schlüsse.\n2. **Beispieldaten:** Du wertest die sechs Blätter K bis R aus. Wie sieht deine Tabelle aus, und wie lautet deine Formel für die mittlere Breite beider Randformen? Was folgt daraus, und was nicht?\n\nWenn du schon eine Idee hast, schreib sie einfach auf, auch unfertig. Ich helfe dir, wo es hakt. Hast du außerdem schon einmal mit Tabellenkalkulation oder Diagrammen gearbeitet? Dann sag mir kurz, was davon dir vertraut ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme Option 2, die Beispieldaten.\n\n**Tabelle** (A Blatt, B Rand, C Länge in mm, D Breite in mm, Zeilen 2 bis 7 in der Reihenfolge K, L, M, N, P, R). Das Original lasse ich unverändert und sortiere nur eine Kopie nach Länge, mit ganzen Zeilen:\n\n| Blatt | Rand | Länge | Breite |\n| --- | --- | --- | --- |\n| K | flach | 124 | 66 |\n| P | flach | 128 | 68 |\n| M | flach | 138 | 82 |\n| R | gewellt | 148 | 79 |\n| L | gewellt | 156 | 88 |\n| N | gewellt | 162 | 85 |\n\n**Zu Frage 2 (Trend):** Mit der Länge steigt meist auch die Breite, von 66 mm bei 124 mm Länge bis 85 bis 88 mm bei 156 bis 162 mm. Der Trend ist aber nicht streng. M (138 mm lang) ist mit 82 mm breiter als R (148 mm lang, 79 mm breit). Und N ist länger als L, aber schmaler (85 statt 88 mm). Diese beiden Fälle schränken den Trend ein.\n\n**Zu Frage 3 (Mittelwerte):**\n- flach (Zeilen 2, 4, 6 im Original): `=(D2+D4+D6)/3` → (66+82+68)/3 = 216/3 = **72 mm**\n- gewellt (Zeilen 3, 5, 7): `=(D3+D5+D7)/3` → (88+85+79)/3 = 252/3 = **84 mm**\n\nGegenprobe: Die Werte liegen jeweils zwischen dem kleinsten und größten Einzelwert, das passt.\n\n**Schluss:** Die gewellten Blätter sind in dieser Stichprobe im Mittel 12 mm breiter. Daraus folgt aber nicht, dass der gewellte Rand die Blätter breiter macht. Die gewellten Blätter sind auch länger (im Mittel etwa 155 mm gegenüber 130 mm), und längere Blätter sind meist breiter. Die Länge könnte also den Unterschied erklären. Außerdem sind es nur je drei Blätter, und ich weiß nicht, ob sie von derselben Sorte stammen. Ein Unterschied bei mehr Blättern ist damit weder bewiesen noch ausgeschlossen.\n\nTabellenkalkulation kenne ich ein bisschen, Formeln wie Mittelwerte gehen. Beim Punktdiagramm mit gekennzeichneten Gruppen bin ich unsicherer.",
+   "coach": [
+    "Das ist sehr sauber gerechnet. Die Zuordnung der Zeilen stimmt: flach sind K, M und P in D2, D4 und D6, gewellt sind L, N und R in D3, D5 und D7. Auch die Mittelwerte von 72 mm und 84 mm stimmen. Du hast die Originaltabelle behalten und in der Kopie ganze Zeilen sortiert. Besonders gut ist dein Schluss: Länge als mögliche Störgröße und nur drei Blätter pro Gruppe sind genau die richtigen Einschränkungen.\n\nOffen ist noch das **Punktdiagramm**. Dort bist du unsicher, deshalb üben wir das jetzt.\n\n**So geht es in einer Tabellenkalkulation:**\n- Markiere die Spalten Länge und Breite und wähle „Punkt-/Streudiagramm“. Die Länge liegt auf der waagerechten x-Achse, die Breite auf der senkrechten y-Achse.\n- Für zwei Gruppen legst du zwei Datenreihen an. Die Längen und Breiten der flachen Blätter bilden eine Reihe, die der gewellten Blätter die zweite. Beide bekommen unterschiedliche Symbole oder Farben und eine Legende. Das geht am einfachsten, wenn du die Kopie nach Rand und dann nach Länge sortierst.\n- Beschrifte beide Achsen mit Größe und Einheit, zum Beispiel „Länge in mm“.\n\n**Deine Aufgabe:** Baue dieses Diagramm mit den Beispieldaten. Beschreibe mir dann in Worten, was ich sehen würde:\n1. Was steht auf welcher Achse, und wie lauten die Achsenbeschriftungen?\n2. Wie sind die beiden Randformen gekennzeichnet?\n3. Welche Punkte (Länge | Breite) liegen jeweils in welcher Gruppe?\n4. Welche zwei Punkte würdest du im Diagramm als Ausnahme vom Trend markieren, und woran erkennt man sie dort?\n\nSchreib mir gern auch, wo es beim Bauen hakt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Diagramm (Punktdiagramm) mit den Beispieldaten**\n\n1. **Achsen:** Die Länge liegt auf der x-Achse, beschriftet mit „Länge in mm“. Die Breite liegt auf der y-Achse, beschriftet mit „Breite in mm“. Die x-Achse läuft etwa von 120 bis 165, die y-Achse etwa von 60 bis 90.\n\n2. **Kennzeichnung:** Es gibt zwei Datenreihen. „flach“ sind blaue Kreise, „gewellt“ sind orange Dreiecke. Eine Legende erklärt die beiden Symbole. Dafür sortiere ich die Kopie erst nach Rand und dann nach Länge, damit die drei flachen und die drei gewellten Zeilen jeweils zusammenstehen.\n\n3. **Punkte (Länge | Breite):**\n   - flach: K (124 | 66), P (128 | 68), M (138 | 82)\n   - gewellt: R (148 | 79), L (156 | 88), N (162 | 85)\n\n   Kontrolle: Das sind sechs Punkte, drei pro Gruppe, und die Werte stimmen mit der Tabelle überein.\n\n4. **Ausnahmen:** Insgesamt steigen die Punkte von links unten nach rechts oben. Zwei Punkte liegen aber tiefer als ein Punkt weiter links:\n   - **R (148 | 79):** Er liegt weiter rechts als M (138 | 82), aber tiefer. R ist ein orangefarbenes Dreieck, M ein blauer Kreis.\n   - **N (162 | 85):** Er liegt weiter rechts als L (156 | 88), aber tiefer. Beide sind orangefarbene Dreiecke.\n\n   Ich würde R und N im Diagramm umkreisen oder beschriften. Man erkennt sie daran, dass die Punktfolge dort nach rechts nicht ansteigt, sondern abfällt.\n\nBeim Gruppenvergleich sieht man außerdem, dass die gewellten Punkte alle rechts der flachen liegen. Das passt zu meinem Schluss, dass die Länge den Breitenunterschied erklären könnte.\n\nUnsicher bin ich noch, wie ich in der Tabellenkalkulation die zweite Datenreihe hinzufüge. Muss ich dafür die x- und y-Bereiche der zweiten Reihe einzeln auswählen?",
+   "coach": [
+    "Dein Diagramm ist vollständig und richtig.\n\n- **Achsen:** Länge auf der x-Achse, Breite auf der y-Achse, beide mit Einheit.\n- **Gruppen:** zwei Datenreihen mit verschiedenen Symbolen und einer Legende.\n- **Punkte:** alle sechs Punkte stimmen mit der Tabelle überein.\n- **Ausnahmen:** R und N hast du als Abweichungen vom Trend erkannt.\n- **Beobachtung:** Dass die gewellten Punkte alle rechts der flachen liegen, passt zu deinem Schluss. Die Länge könnte den Breitenunterschied erklären.\n\nDeine Frage zur zweiten Datenreihe beantworte ich noch. Ja, du wählst die Bereiche für jede Reihe einzeln aus. Meistens geht das über „Datenreihe hinzufügen“ oder „Daten auswählen“. Dort gibst du für die zweite Reihe den x-Bereich (Länge) und den y-Bereich (Breite) der gewellten Blätter an und trägst den Namen „gewellt“ ein. Das klappt, weil du die Zeilen vorher nach Rand sortiert hast.\n\nMeiner Einschätzung nach hast du das Lernziel **„Daten mit digitalen Werkzeugen erfassen und auswerten“** gemeistert. Es ist gespeichert.\n\nAls Nächstes sind **1 Lernkarte** dieser Einheit fällig. Danach käme das Lernziel **„Lücken am Gartentor“**. Das ist eine Prüfung, bei der du Bewuchs digital erfasst, Wassermengen prüfst und einen Zellversuch beurteilst.\n\nPasst es für dich, so weiterzumachen (erst die Karte, dann das nächste Ziel)? Oder möchtest du noch bei Fragen zu diesem Ziel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "328fd9d3-d3c3-5731-a8da-a909143d3962",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9f04281f-83f8-58f6-a3d5-711ac0ea5444"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. Bearbeite sie im Kartenfenster. Sag mir danach einfach Bescheid, dann machen wir mit „Lücken am Gartentor“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-e1",
+      "expectedStateVersion": 46
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 46,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lücken am Gartentor\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder kommentieren. Es gibt höchstens **20 Punkte**. Eine Aufgabe, bei der du nicht weiterkommst, kannst du so abgeben, wie sie ist. Sie wird dann bewertet.\n\n---\n\n**Am gestreuten Weg zum Gartentor fallen im Frühjahr kahle Stellen auf. Wie könnte man vom Boden bis zur einzelnen Zelle untersuchen, ob Streusalz den Pflanzen schaden kann?**\n\n**A · Vom Weg zur Probe.**\nPrüfe zuerst selbst an einem sicheren, autofreien Weg mit Grünstreifen, ob die Lücken am Rand länger sind. Der Weg muss nicht gestreut worden sein.\n\n- Miss an drei Stellen jeweils 35 cm und 90 cm senkrecht vom Rand aus.\n- Lege dort ein Maßband jeweils über 40 cm parallel zum Weg. Wähle Stellen, an denen du das Band auslegen kannst, ohne Pflanzen zu zertreten.\n- Miss entlang des Bands die längste zusammenhängende Strecke ohne sichtbaren lebenden Bewuchs auf ganze Zentimeter.\n- Lege vorher fest, wie du die Bodenoberfläche beschreibst. Du kannst zum Beispiel zwischen einer ebenen Oberfläche und sichtbaren kleinen Erdklumpen unterscheiden.\n- Notiere das Aussehen in jeder Lücke. Ohne Lücke trägst du null und „bedeckt“ ein.\n- Gib deine ursprünglichen Notizen mit Messanordnung und einer Schutzmaßnahme ab.\n\nErfasse deine Messwerte und Beobachtungen in einer digitalen Tabelle. Vergleiche mit einer Tabellenformel die Mittelwerte der erfassten Längen an beiden Abständen. Setze den Unterschied zwischen den Mittelwerten zur Bodenoberfläche in den Lücken in Beziehung. Sieh besonders auf die beiden längsten Lücken. Welche Beobachtung schränkt den Zusammenhang ein, falls es eine gibt? Bei Gleichstand kannst du gleich lange Lücken gemeinsam beschreiben. Zeige Tabelle und Formel.\n\nGibt es zu wenige Lücken für den Bodenvergleich oder ist die Messung misslungen, nutze diese Beispieldaten für die Auswertung:\n\n| Stelle | nah, Länge und Boden | fern, Länge und Boden |\n| --- | --- | --- |\n| Tor | 23 cm, glatt | 7 cm, krümelig |\n| Bank | 17 cm, glatt | 11 cm, krümelig |\n| Zaun | 14 cm, krümelig | 9 cm, krümelig |\n\nHier sind Beispieldaten zu Bodenproben vom Gartentor. In jedem Becher liegen 25 g trockener Boden. Dazu sollen je 100 mL Wasser kommen. Rechne bei Raumtemperatur mit etwa 1 g je 1 mL Wasser. Die Waage zeigt jeweils die Masse samt Becher. Beide Auszüge hatten dieselbe Temperatur. Das Wasser ohne Boden zeigte den erwarteten niedrigen Wert.\n\n| Probe | vor der Wasserzugabe | danach | Leitfähigkeit |\n| --- | --- | --- | --- |\n| nah | 43 g | 143 g | 860 µS/cm |\n| fern | 47 g | 197 g | 390 µS/cm |\n\nRekonstruiere aus den Wägungen, welcher Ansatz den Vergleich verfälschen kann. In welche Richtung könnte sich dadurch der Unterschied verschieben?\n\n**B · Die Erklärung der Gruppe.**\nDie Gruppe untersucht ein weiteres Probenpaar vom Tor. Sie hält Bodenmasse, Wassermenge und Temperatur gleich. Die Auszüge ergeben nah 845 µS/cm und fern 535 µS/cm.\n\nIm Fachraum untersucht die Gruppe drei Stücke violetter Blatthaut desselben Blattes der Bootslilie (*Tradescantia spathacea*). Der violette Zellsaft liegt in der Vakuole. Die Lösung durchdringt die feste Zellwand. Durch die Membranen von Zelle und Vakuole gelangt Wasser schneller als die Salzteilchen. Sind außen sehr viel mehr Teilchen pro Volumen gelöst, verliert die Zelle Wasser. Das kann auch die Wasseraufnahme der Wurzeln beeinträchtigen.\n\nDie Gruppe beobachtet alle drei Stücke zuerst in Wasser. Dann ersetzt sie das Wasser beim ersten durch eine konzentrierte Lösung des verwendeten Streusalzes, beim zweiten durch den wegnahen Bodenauszug und beim dritten durch frisches Wasser. Bei gleicher Temperatur und Wartezeit beobachtet sie auf jedem Präparat dieselben Zellen wie vorher. Beispieldaten aus dem Fachraum zeigen nach 10 min in der Salzlösung einen kleineren violetten Bereich und helle Lücken zwischen Zellinhalt und Wand. Im Bodenauszug und in Wasser bleibt der Inhalt an der Wand.\n\nDie Gruppe schreibt: „Unser Streusalz kann Pflanzenzellen Wasser entziehen. Jetzt wissen wir auch, woher die Ionen am Tor kommen und warum dort Lücken sind.“\n\nPrüfe beide Schlüsse anhand der Messungen und der drei Präparate. Was sagt der Befund im Bodenauszug über das Wasser im Boden am Tor aus? Nenne eine andere mögliche Ursache für Lücken.\n\n**C · Die Wassermenge prüfen.**\nWie genau triffst du die für einen Becher vorgesehenen 100 mL? Prüfe das selbst mit Leitungswasser, einem Messbecher mit passender Marke, einer trockenen Schale und einer Küchenwaage.\n\n- Stelle die Waage eben und abseits von Spritzwasser auf.\n- Lies die Marke auf Augenhöhe ab.\n- Miss dreimal neu ab.\n- Stell die Waage jeweils mit der leeren Schale auf null und wiege dann das Wasser. Gieß es nach dem Wiegen in den Ausguss.\n- Gib dein Rohprotokoll mit Handgriffen und allen Anzeigen ab.\n\nBei welcher Wägung war der Unterschied zum Soll am größten? Um wie viele Milliliter lagst du darüber oder darunter?\n\nBeispieldaten für die Rechnung bei einem Messproblem sind 94 g, 113 g und 99 g.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn nur ein Teil kommt, bestätige ich den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9f04281f-83f8-58f6-a3d5-711ac0ea5444"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+      "expectedStateVersion": 47
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Lücken am Gartentor**\n\nIch nutze für A und C die Beispieldaten. Die Messanordnung beschreibe ich so, wie ich sie am Weg anwenden würde.\n\n---\n\n**A · Vom Weg zur Probe**\n\n**Messanordnung und Schutz:** Ich wähle einen autofreien Weg mit Grünstreifen. An drei Stellen (Tor, Bank, Zaun) lege ich je ein Maßband über 40 cm parallel zum Weg, einmal 35 cm („nah\") und einmal 90 cm („fern\") vom Rand entfernt. Ich messe die längste zusammenhängende Strecke ohne lebenden Bewuchs auf ganze cm. Die Bodenoberfläche unterscheide ich vorher in „glatt\" (eben) und „krümelig\" (sichtbare Erdklümpchen). Ohne Lücke trage ich 0 und „bedeckt\" ein. Als Schutzmaßnahme trage ich eine helle Warnweste, achte auf den Verkehr und betrete den Grünstreifen nur dort, wo ich keine Pflanzen zertrete. Eine Person passt auf.\n\n**Tabelle (Beispieldaten):**\n\n| | A Stelle | B nah, Länge in cm | C nah, Boden | D fern, Länge in cm | E fern, Boden |\n|---|---|---|---|---|---|\n| 2 | Tor | 23 | glatt | 7 | krümelig |\n| 3 | Bank | 17 | glatt | 11 | krümelig |\n| 4 | Zaun | 14 | krümelig | 9 | krümelig |\n\n**Formeln:**\n- nah: `=MITTELWERT(B2:B4)` → (23+17+14)/3 = 54/3 = **18 cm**\n- fern: `=MITTELWERT(D2:D4)` → (7+11+9)/3 = 27/3 = **9 cm**\n- Unterschied: `=B5-D5` → 18 − 9 = **9 cm**. Die Lücken sind nah im Mittel doppelt so lang.\n\n**Bezug zur Bodenoberfläche:** Die beiden längsten Lücken (23 cm am Tor, 17 cm an der Bank) liegen beide nah am Rand und haben beide einen glatten Boden. Alle drei fernen Lücken sind krümelig. Der Unterschied der Mittelwerte tritt also zusammen mit der glatten Oberfläche auf.\n\n**Einschränkung:** Der Zaun nah ist krümelig und mit 14 cm trotzdem länger als jede ferne Lücke (7, 11, 9 cm). Lange Lücken kommen also auch ohne glatten Boden vor. Zudem sind „glatt\" und „nah\" vermischt, denn glatt gibt es nur nah. Ich kann den Boden deshalb nicht vom Abstand zum Rand trennen. Mit drei Stellen und einer Messung pro Abstand ist die Aussage unsicher. Daraus folgt kein Beweis, dass der glatte Boden die Lücken verursacht.\n\n**Wägung der Bodenproben:**\n- nah: 143 − 43 = 100 g, also etwa 100 mL Wasser. Das passt.\n- fern: 197 − 47 = 150 g, also etwa **150 mL** statt 100 mL.\n\nDer Ansatz „fern\" ist stärker verdünnt. Dadurch ist die Leitfähigkeit fern zu niedrig, und der Unterschied zu nah erscheint **größer** als er ist. Grob geschätzt wären es bei 100 mL etwa 390 · 1,5 ≈ 585 µS/cm. Der Unterschied läge dann bei etwa 275 statt 470 µS/cm. Das ist nur eine Näherung. Außerdem zeigt die Wägung nur Becher plus Boden, ob wirklich je 25 g Boden drin waren, lässt sich daraus nicht prüfen.\n\n---\n\n**B · Die Erklärung der Gruppe**\n\n**Messung:** Bei gleicher Bodenmasse, Wassermenge und Temperatur ergeben sich nah 845 und fern 535 µS/cm, also 310 µS/cm mehr nah. Der Boden nah am Tor enthält mehr gelöste Ionen.\n\n**Schluss 1: „Unser Streusalz kann Pflanzenzellen Wasser entziehen.\"** Das ist durch Präparat 1 gestützt. In der konzentrierten Streusalzlösung wird der violette Bereich kleiner und es entstehen helle Lücken zwischen Zellinhalt und Wand (Plasmolyse). Das Wasserpräparat zeigt das nicht. Der Schluss gilt aber nur für eine konzentrierte Lösung.\n\n**Schluss 2: „Woher die Ionen kommen und warum dort Lücken sind.\"** Das ist nicht belegt.\n- Die Leitfähigkeit zeigt nur, dass mehr Ionen da sind, nicht welche und woher. Sie könnten auch von Dünger, Hundeurin oder der Bodenart stammen.\n- Der Bodenauszug löste keine Plasmolyse aus. Der Auszug ist aber stark verdünnt (25 g Boden in 100 mL), und das Bodenwasser am Tor kann konzentrierter sein. Der Befund sagt deshalb nur: Dieser verdünnte Auszug entzieht den Zellen kein Wasser. Über das echte Bodenwasser am Tor sagt er nichts Sicheres aus. Es zeigt eher, dass es dort nicht so salzig sein muss wie die konzentrierte Lösung.\n- Die Lücken und der Salzbefund treten zusammen auf, aber das ist kein Nachweis für Ursache und Wirkung.\n\n**Andere mögliche Ursache für Lücken:** Verdichteter, glatter Boden durch Betreten und Trittbelastung am Tor. Ebenso möglich sind Hundeurin, Schneeschieben oder Schatten.\n\n---\n\n**C · Die Wassermenge prüfen**\n\n**Vorgehen:** Waage eben und abseits von Spritzwasser aufstellen. Leere Schale auf null stellen, Wasser bis zur 100-mL-Marke auf Augenhöhe abmessen, in die Schale gießen und wiegen. Danach ins Abwasser gießen und dreimal neu abmessen. Für die Rechnung nehme ich die Beispieldaten.\n\n**Rohdaten und Rechnung (Soll 100 g ≈ 100 mL):**\n\n| Wägung | Anzeige | Abweichung |\n|---|---|---|\n| 1 | 94 g | −6 g |\n| 2 | 113 g | +13 g |\n| 3 | 99 g | −1 g |\n\nBei Wägung 2 war der Unterschied zum Soll am größten: 113 − 100 = 13 g, bei etwa 1 g je mL also **etwa 13 mL darüber**. Das lässt sich durch falsches Ablesen erklären, zum Beispiel von oben statt auf Augenhöhe oder über der Marke. Meine Messungen zeigen, dass die „100 mL\" um mehrere mL schwanken können. Das ist relevant, weil ein Fehler wie bei der fernen Probe (150 mL) die Leitfähigkeit stark verändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 20 Punkten. Bestanden ist ab 17 Punkten, die Prüfung ist also nicht bestanden.** Gespeichert wurde nichts. Du kannst sie beliebig oft wiederholen.\n\n**Bewertung der Teile**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 · Eigene Durchführung | 0 von 4 | Du hast die Messanordnung und die Schutzmaßnahme gut beschrieben. Es fehlt aber das eigene Rohprotokoll mit echten Messwerten. Eine Beschreibung, wie du messen würdest, ersetzt es nicht. |\n| A2 · Mittelwerte einordnen | 4 von 4 | Die Formeln und die Mittelwerte (18 cm und 9 cm) stimmen. Du hast den Unterschied richtig mit der glatten Bodenoberfläche verknüpft. Als Einschränkung hast du den Zaun nennen können, und dass „glatt“ nur nah vorkommt. |\n| A3 · Wägung | 4 von 4 | Du hast 150 g statt 100 g Wasser bei der fernen Probe erkannt. Die Richtung ist richtig: Der Unterschied wird überschätzt. |\n| B · Erklärung der Gruppe | 4 von 4 | Du trennst sauber zwischen dem Salzbad und dem verdünnten Auszug. Dazu kommt, dass die Leitfähigkeit die Ionenquelle nicht belegt. Als Alternativursache hast du Trittbelastung, Hundeurin und weitere genannt. |\n| C · Wassermenge prüfen | 0 von 4 | Die Abweichung von 13 mL bei der zweiten Wägung stimmt. Es fehlt aber das eigene Rohprotokoll mit drei echten Wägungen. Die Beispielzahlen reichen für diesen Teil nicht aus. |\n\n**Warum fehlen die Punkte?** In A und C verlangt die Aufgabe eine eigene Durchführung. Die Beispieldaten sind nur für die Auswertung gedacht, wenn die Messung misslingt oder zu wenige Lücken da sind. Hier hast du die Beispieldaten genutzt, ohne vorher selbst gemessen zu haben. Deshalb zählen die beiden Teile nur mit eigenem Protokoll.\n\n**Dein Weg zu den fehlenden Punkten**\n- **C** ist in wenigen Minuten machbar. Du brauchst Leitungswasser, einen Messbecher, eine Schale und eine Küchenwaage. Miss dreimal 100 mL ab. Notiere Nullstellen und Ablesen und jede Anzeige im Rohprotokoll. Gib an, bei welcher Wägung die Abweichung am größten war, in mL und mit Richtung.\n- **A1** braucht einen sicheren, autofreien Weg mit Grünstreifen. Miss dort an drei Stellen bei 35 cm und 90 cm die längsten Lücken. Notiere für jede Strecke den Bodenbefund und beschreibe die Messanordnung und die Schutzmaßnahme. Pflanzen darfst du dabei nicht zertreten. Wenn es zu wenige Lücken gibt, darfst du für die Auswertung die Beispieldaten nehmen, aber das eigene Protokoll bleibt trotzdem nötig.\n\nDeine Auswertung (A2, A3 und B) war sehr stark. Bei einem neuen Versuch brauchst du vor allem die beiden eigenen Protokolle.\n\nMöchtest du die Aufgabe diskutieren oder eine Frage zur Bewertung klären? Oder soll ich dir beim nächsten Versuch etwas anderes anbieten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 33.5
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es gibt zwei Möglichkeiten:\n\n1. **Prüfung wiederholen.** Das lohnt sich, sobald du die eigenen Protokolle hast: die Wägungen für C und die Messung am Weg für A. Dann gebe ich dir die Aufgabe noch einmal komplett aus. Sag mir einfach Bescheid, wenn du so weit bist.\n2. **Zu einem anderen Lernziel wechseln.** Die Prüfung bleibt offen, und du kannst sie später angehen. Zur Wahl stehen zum Beispiel „Proteinaufbau modellieren“, „Enzymkatalyse beschreiben“ oder „Fragestellungen aus Phänomenen entwickeln“.\n\nWas möchtest du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir einen neuen Versuch mit „Lücken am Gartentor“. Die Aufgabe ist unverändert. Das Maximum sind **20 Punkte**. Du arbeitest allein und gibst alles auf einmal ab, mit **eigenem Rohprotokoll für A und C**. Vorher kann ich keinen Teil prüfen oder kommentieren.\n\n---\n\n**Am gestreuten Weg zum Gartentor fallen im Frühjahr kahle Stellen auf. Wie könnte man vom Boden bis zur einzelnen Zelle untersuchen, ob Streusalz den Pflanzen schaden kann?**\n\n**A · Vom Weg zur Probe.**\nPrüfe zuerst selbst an einem sicheren, autofreien Weg mit Grünstreifen, ob die Lücken am Rand länger sind. Der Weg muss nicht gestreut worden sein.\n\n- Miss an drei Stellen jeweils 35 cm und 90 cm senkrecht vom Rand aus.\n- Lege dort ein Maßband jeweils über 40 cm parallel zum Weg. Wähle Stellen, an denen du das Band auslegen kannst, ohne Pflanzen zu zertreten.\n- Miss entlang des Bands die längste zusammenhängende Strecke ohne sichtbaren lebenden Bewuchs auf ganze Zentimeter.\n- Lege vorher fest, wie du die Bodenoberfläche beschreibst. Du kannst zum Beispiel zwischen einer ebenen Oberfläche und sichtbaren kleinen Erdklumpen unterscheiden.\n- Notiere das Aussehen in jeder Lücke. Ohne Lücke trägst du null und „bedeckt“ ein.\n- Gib deine ursprünglichen Notizen mit Messanordnung und einer Schutzmaßnahme ab.\n\nErfasse deine Messwerte und Beobachtungen in einer digitalen Tabelle. Vergleiche mit einer Tabellenformel die Mittelwerte der erfassten Längen an beiden Abständen. Setze den Unterschied zwischen den Mittelwerten zur Bodenoberfläche in den Lücken in Beziehung. Sieh besonders auf die beiden längsten Lücken. Welche Beobachtung schränkt den Zusammenhang ein, falls es eine gibt? Bei Gleichstand kannst du gleich lange Lücken gemeinsam beschreiben. Zeige Tabelle und Formel.\n\nGibt es zu wenige Lücken für den Bodenvergleich oder ist die Messung misslungen, nutze diese Beispieldaten für die Auswertung:\n\n| Stelle | nah, Länge und Boden | fern, Länge und Boden |\n| --- | --- | --- |\n| Tor | 23 cm, glatt | 7 cm, krümelig |\n| Bank | 17 cm, glatt | 11 cm, krümelig |\n| Zaun | 14 cm, krümelig | 9 cm, krümelig |\n\nHier sind Beispieldaten zu Bodenproben vom Gartentor. In jedem Becher liegen 25 g trockener Boden. Dazu sollen je 100 mL Wasser kommen. Rechne bei Raumtemperatur mit etwa 1 g je 1 mL Wasser. Die Waage zeigt jeweils die Masse samt Becher. Beide Auszüge hatten dieselbe Temperatur. Das Wasser ohne Boden zeigte den erwarteten niedrigen Wert.\n\n| Probe | vor der Wasserzugabe | danach | Leitfähigkeit |\n| --- | --- | --- | --- |\n| nah | 43 g | 143 g | 860 µS/cm |\n| fern | 47 g | 197 g | 390 µS/cm |\n\nRekonstruiere aus den Wägungen, welcher Ansatz den Vergleich verfälschen kann. In welche Richtung könnte sich dadurch der Unterschied verschieben?\n\n**B · Die Erklärung der Gruppe.**\nDie Gruppe untersucht ein weiteres Probenpaar vom Tor. Sie hält Bodenmasse, Wassermenge und Temperatur gleich. Die Auszüge ergeben nah 845 µS/cm und fern 535 µS/cm.\n\nIm Fachraum untersucht die Gruppe drei Stücke violetter Blatthaut desselben Blattes der Bootslilie (*Tradescantia spathacea*). Der violette Zellsaft liegt in der Vakuole. Die Lösung durchdringt die feste Zellwand. Durch die Membranen von Zelle und Vakuole gelangt Wasser schneller als die Salzteilchen. Sind außen sehr viel mehr Teilchen pro Volumen gelöst, verliert die Zelle Wasser. Das kann auch die Wasseraufnahme der Wurzeln beeinträchtigen.\n\nDie Gruppe beobachtet alle drei Stücke zuerst in Wasser. Dann ersetzt sie das Wasser beim ersten durch eine konzentrierte Lösung des verwendeten Streusalzes, beim zweiten durch den wegnahen Bodenauszug und beim dritten durch frisches Wasser. Bei gleicher Temperatur und Wartezeit beobachtet sie auf jedem Präparat dieselben Zellen wie vorher. Beispieldaten aus dem Fachraum zeigen nach 10 min in der Salzlösung einen kleineren violetten Bereich und helle Lücken zwischen Zellinhalt und Wand. Im Bodenauszug und in Wasser bleibt der Inhalt an der Wand.\n\nDie Gruppe schreibt: „Unser Streusalz kann Pflanzenzellen Wasser entziehen. Jetzt wissen wir auch, woher die Ionen am Tor kommen und warum dort Lücken sind.“\n\nPrüfe beide Schlüsse anhand der Messungen und der drei Präparate. Was sagt der Befund im Bodenauszug über das Wasser im Boden am Tor aus? Nenne eine andere mögliche Ursache für Lücken.\n\n**C · Die Wassermenge prüfen.**\nWie genau triffst du die für einen Becher vorgesehenen 100 mL? Prüfe das selbst mit Leitungswasser, einem Messbecher mit passender Marke, einer trockenen Schale und einer Küchenwaage.\n\n- Stelle die Waage eben und abseits von Spritzwasser auf.\n- Lies die Marke auf Augenhöhe ab.\n- Miss dreimal neu ab.\n- Stell die Waage jeweils mit der leeren Schale auf null und wiege dann das Wasser. Gieß es nach dem Wiegen in den Ausguss.\n- Gib dein Rohprotokoll mit Handgriffen und allen Anzeigen ab.\n\nBei welcher Wägung war der Unterschied zum Soll am größten? Um wie viele Milliliter lagst du darüber oder darunter?\n\nBeispieldaten für die Rechnung bei einem Messproblem sind 94 g, 113 g und 99 g.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Lücken am Gartentor (zweiter Versuch)**\n\nFür A und C habe ich selbst gemessen. Mein Rohprotokoll steht jeweils dabei. Die Auswertung der Beispieldaten in A3 und B ist neu geschrieben.\n\n---\n\n**A · Vom Weg zur Probe**\n\n**Messanordnung und Schutz:** Ich habe einen autofreien Parkweg mit Grünstreifen gewählt. An drei Stellen (S1, S2, S3) habe ich 35 cm („nah\") und 90 cm („fern\") senkrecht vom Wegrand abgemessen. Dort habe ich ein Maßband über 40 cm parallel zum Weg gelegt, mit Wäscheklammern fixiert und ohne Pflanzen zu zertreten. Ich habe die längste zusammenhängende Strecke ohne sichtbaren lebenden Bewuchs auf ganze cm gemessen. Die Oberfläche habe ich vorher festgelegt: „glatt\" heißt eben ohne sichtbare Erdklumpen, „krümelig\" heißt sichtbare kleine Erdklümpchen. Ohne Lücke trage ich 0 und „bedeckt\" ein. Als Schutzmaßnahme habe ich eine helle Jacke getragen, nur am Rand gearbeitet und mich nicht auf den Weg gestellt. Eine erwachsene Person war dabei.\n\n**Rohnotizen:**\n- S1 nah: Lücke 19 cm, Boden glatt, fest, keine Klumpen.\n- S1 fern: Lücke 8 cm, krümelig.\n- S2 nah: Beim ersten Anlegen war das Band verrutscht und zeigte 15 cm. Ich habe es neu fixiert und noch einmal gemessen. Das Ergebnis waren 12 cm, krümelig.\n- S2 fern: Lücke 10 cm, krümelig.\n- S3 nah: Lücke 21 cm, glatt.\n- S3 fern: keine Lücke, also 0 cm, „bedeckt\".\n\n**Tabelle:**\n\n| | A Stelle | B nah, Länge in cm | C nah, Boden | D fern, Länge in cm | E fern, Boden |\n|---|---|---|---|---|---|\n| 2 | S1 | 19 | glatt | 8 | krümelig |\n| 3 | S2 | 12 | krümelig | 10 | krümelig |\n| 4 | S3 | 21 | glatt | 0 | bedeckt |\n\n**Formeln:**\n- nah: `=MITTELWERT(B2:B4)` → (19+12+21)/3 = 52/3 ≈ **17,3 cm**\n- fern: `=MITTELWERT(D2:D4)` → (8+10+0)/3 = 18/3 = **6 cm**\n- Unterschied: `=B5-D5` → 17,3 − 6 = **11,3 cm**\n\n**Bezug zum Boden:** Die beiden längsten Lücken sind 21 cm (S3 nah) und 19 cm (S1 nah). Beide liegen nah am Rand und haben glatten Boden. Die fernen Lücken sind krümelig oder fehlen ganz. Der größere Mittelwert nah tritt also zusammen mit glattem Boden auf.\n\n**Einschränkung:**\n- S2 nah ist krümelig und mit 12 cm trotzdem länger als beide fernen Lücken (8 und 10 cm). Lange Lücken gibt es also auch ohne glatten Boden.\n- „Glatt\" kommt nur nah vor, und fern ist der Boden krümelig oder bedeckt. Abstand und Bodenoberfläche sind vermischt, deshalb kann ich sie nicht trennen.\n- Es sind nur drei Stellen mit je einer Messung, und die erste Messung bei S2 war verrutscht. Das ist kein Beweis, dass glatter Boden die Lücken verursacht.\n\n**Wägung der Bodenproben (Beispieldaten):**\n- nah: 143 − 43 = 100 g, also etwa 100 mL Wasser. Das passt.\n- fern: 197 − 47 = 150 g, also etwa **150 mL** statt 100 mL.\n\nDer ferne Auszug ist stärker verdünnt. Seine Leitfähigkeit ist deshalb zu niedrig, und der Unterschied zu nah erscheint **größer** als er ist. Grob geschätzt wären es bei 100 mL etwa 390 · 1,5 ≈ 585 µS/cm. Der Unterschied läge dann bei etwa 275 statt 470 µS/cm. Das ist nur eine Näherung, weil die Leitfähigkeit nicht genau proportional zur Verdünnung ist. Ob in beiden Bechern wirklich 25 g Boden lagen, kann ich aus den Wägungen nicht prüfen.\n\n---\n\n**B · Die Erklärung der Gruppe**\n\n**Messung:** Bei gleicher Bodenmasse, Wassermenge und Temperatur ergeben sich nah 845 und fern 535 µS/cm, also 310 µS/cm mehr nah. Im Auszug vom Boden nah am Tor sind mehr gelöste Ionen.\n\n**Schluss 1: „Unser Streusalz kann Pflanzenzellen Wasser entziehen.\"** Das stützt Präparat 1. In der konzentrierten Streusalzlösung wird der violette Bereich kleiner, und es entstehen helle Lücken zwischen Zellinhalt und Wand (Plasmolyse). In Wasser (Präparat 3) passiert das nicht. Der Schluss gilt aber nur für eine konzentrierte Lösung.\n\n**Schluss 2: „Woher die Ionen am Tor kommen und warum dort Lücken sind.\"** Das ist nicht belegt.\n- Die Leitfähigkeit zeigt nur, dass mehr Ionen im Auszug sind, nicht welche und woher. Sie könnten auch aus Dünger, Hundeurin oder der Bodenart stammen.\n- Im Bodenauszug (Präparat 2) bleibt der Inhalt an der Wand. Dieser Auszug ist aber stark verdünnt (25 g Boden in 100 mL Wasser). Das Bodenwasser am Tor kann deutlich konzentrierter sein. Der Befund sagt nur: Dieser verdünnte Auszug entzieht den Zellen kein Wasser. Über das echte Bodenwasser sagt er nichts Sicheres. Er zeigt höchstens, dass es dort nicht so salzig sein muss wie die konzentrierte Lösung.\n- Lücken und mehr Ionen treten zusammen auf. Das beweist keine Ursache.\n\n**Andere mögliche Ursache für Lücken:** Betreten und Verdichten des Bodens am Tor. Auch Hundeurin, Schneeschieben oder Schatten sind möglich.\n\n---\n\n**C · Die Wassermenge prüfen**\n\n**Rohprotokoll (selbst gemessen, Küche):**\n- Aufbau: Küchenwaage auf ebener Arbeitsplatte, weit weg von der Spüle. Dazu eine trockene Schale und ein Messbecher mit 100-mL-Marke.\n- Vor jeder Wägung habe ich die leere Schale auf die Waage gestellt und auf 0 g gesetzt. Die Waage zeigt ganze Gramm.\n- Wägung 1: Ich habe bis zur Marke gefüllt, in die Schale gegossen und **104 g** abgelesen. Ich hatte die Marke von schräg oben gelesen und zu viel eingefüllt. Das ist schiefgegangen, ich habe es trotzdem notiert und nicht gelöscht.\n- Wägung 2: Ich bin in die Hocke gegangen und habe auf Augenhöhe abgelesen. Die Anzeige war **98 g**.\n- Wägung 3: Ich habe wieder auf Augenhöhe abgelesen, die Anzeige war **100 g**.\n- Nach jeder Wägung habe ich das Wasser in den Ausguss gegossen.\n\n**Rechnung (Soll 100 g ≈ 100 mL, 1 g je mL):**\n\n| Wägung | Anzeige | Abweichung |\n|---|---|---|\n| 1 | 104 g | +4 g |\n| 2 | 98 g | −2 g |\n| 3 | 100 g | 0 g |\n\nBei Wägung 1 war der Unterschied zum Soll am größten: 104 − 100 = 4 g, also etwa **4 mL darüber**. Der Grund ist wahrscheinlich das Ablesen von schräg oben. Bei den beiden Wägungen auf Augenhöhe lag ich höchstens 2 mL daneben. In den Beispieldaten (94, 113, 99 g) wäre 113 g am weitesten weg, nämlich +13 g, also etwa 13 mL darüber. Schon ein paar mL Abweichung verändern die Verdünnung und damit die Leitfähigkeit, ein Fehler wie bei der fernen Probe (150 mL) verändert sie stark.\n\n---\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Bestanden war ab 17.** „Lücken am Gartentor“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 · Eigene Durchführung | 4 von 4 | Dein Rohprotokoll enthält Messanordnung, Schutzmaßnahme, die Längen an beiden Abständen und den Bodenbefund je Strecke. Das Neumessen bei S2 hast du ehrlich dokumentiert. |\n| A2 · Mittelwerte einordnen | 4 von 4 | Die Formeln und die Mittelwerte (17,3 cm und 6 cm, Unterschied 11,3 cm) stimmen. Die beiden längsten Lücken liegen auf glattem Boden. Als Einschränkung hast du S2 nah (krümelig, 12 cm) genannt. Dazu kommt, dass „glatt“ nur nah vorkommt und dass nur drei Stellen vorliegen. |\n| A3 · Wägung | 4 von 4 | Du hast 150 mL statt 100 mL beim fernen Ansatz erkannt. Du hast richtig begründet, dass der Unterschied überschätzt wird, und deine Näherung als solche gekennzeichnet. |\n| B · Erklärung der Gruppe | 4 von 4 | Du hast klar getrennt: Das Salzbad zeigt Wasserverlust, aber der verdünnte Auszug sagt wenig über das echte Bodenwasser aus. Dass die Leitfähigkeit die Ionenquelle nicht belegt, hast du ebenfalls begründet. Als Alternativursachen hast du Trittbelastung, Hundeurin, Schneeschieben und Schatten genannt. |\n| C · Wassermenge | 4 von 4 | Dein Rohprotokoll hat Nullstellen, Ablesen auf Augenhöhe, drei Wägungen und deine Handgriffe. Wägung 1 war mit 4 mL darüber die größte Abweichung. Das Ablesen von schräg oben hast du als wahrscheinliche Ursache genannt. |\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Du hast zusätzlich die Leitfähigkeit als Verdünnungseffekt grob abgeschätzt. Das ist eine hilfreiche Ergänzung, wenn man es wie du als Näherung kennzeichnet.\n\nAls Nächstes schlägt das System die Prüfung **„Blattgewebe und Ursprung der Zellorganellen“** vor. Daneben stehen zum Beispiel „Proteinaufbau modellieren“, „Enzymkatalyse beschreiben“ und „Fragestellungen aus Phänomenen entwickeln“ zur Wahl.\n\nPasst es dir, mit dem Vorschlag weiterzumachen? Oder möchtest du noch bei Fragen zu dieser Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+      "expectedStateVersion": 48,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f04281f-83f8-58f6-a3d5-711ac0ea5444",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 26.8
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Blattgewebe und Ursprung der Zellorganellen\n\nDas ist wieder eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher kann ich keinen Teil prüfen oder kommentieren. Es gibt höchstens **38 Punkte**. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen.\n\n---\n\n**Kontext:**\nEine Lerngruppe untersucht den Aufbau eines Laubblatts und vergleicht Zellstrukturen mit Merkmalen heutiger Bakterien.\n\n**Material 1 (Blatt und Mikroskopie):**\nDas Laubblatt gehört zu einer ganzen Pflanze. Ein Schnitt durch das Blatt zeigt Palisadengewebe aus vielen ähnlich gebauten Zellen. In diesen Zellen liegen zahlreiche Chloroplasten; außerdem sind Mitochondrien vorhanden.\n\n**Material 2 (schematische elektronenmikroskopische Befunde):**\n- Struktur X ist oval, von zwei Membranen umgeben und besitzt starke Faltungen der inneren Membran.\n- Struktur Y ist ebenfalls doppelt umhüllt und enthält Stapel innerer Membranen mit Fotosynthesepigmenten.\n\n**Material 3 (weitere Befunde):**\nX und Y enthalten eigene ringförmige DNA, besitzen bakterienähnliche Ribosomen und vermehren sich durch Teilung. Eine direkte Beobachtung ihrer Entstehung vor sehr langer Zeit liegt nicht vor.\n\n**Material 4 (drei Organisationsformen):**\nU ist eine einzeln lebende Grünalgenzelle. V besteht aus dauerhaft zusammenhängenden Algenzellen; spezialisierte Gewebe sind bei V nicht nachgewiesen. W ist die Pflanze aus Material 1 mit unterschiedlichen Geweben und Organen.\n\n**Aufgaben:**\n1. Ordnen Sie X und Y den beiden Zellorganellen zu. Nennen Sie für jede Zuordnung ein Baumerkmal und eine zentrale Funktion. (6 BE)\n2. Ordnen Sie Zelle, Palisadengewebe, Blatt und ganze Pflanze als Organisationsstufen. Erklären Sie, wie Zellen das Gewebe und dieses das Organ bilden. (8 BE)\n3. Erklären Sie mit der Endosymbiontentheorie schrittweise, wie aus aufgenommenen Bakterien Mitochondrien beziehungsweise Chloroplasten einer eukaryotischen Zelle hervorgegangen sein können. (8 BE)\n4. Wählen Sie zwei Befunde aus Material 2 oder 3 aus, die das Modell stützen, und erläutern Sie, weshalb die Befunde Indizien, aber keine direkte Beobachtung des historischen Vorgangs sind. (8 BE)\n5. Vergleichen Sie U, V und W hinsichtlich Zellzahl, dauerhaftem Zusammenhalt und Arbeitsteilung. Begründen Sie, weshalb V anhand der vorliegenden Angaben nicht schon als Vielzeller mit Organen eingeordnet werden darf. (8 BE)\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+      "expectedStateVersion": 49
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2
+   }
+  }
+ ]
+}

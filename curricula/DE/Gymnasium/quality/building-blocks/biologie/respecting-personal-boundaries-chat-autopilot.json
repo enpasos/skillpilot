@@ -1,0 +1,834 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "1028a67b-df2a-54a1-87c5-5f175eede4b0",
+ "label": "respecting-personal-boundaries",
+ "title": "Persönliche Grenzen achten",
+ "taskId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+ "contentSha256": "sha256:f2e2a36ff9c592e834cee64d1bf41db68a35a8f349d50ab3752038ca3c43e523",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 92,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/autopilot/walk-autopilot-transcript-92.json",
+   "finalSha256": "sha256:eb4060069e0d8b224b1c452c4d81f24322498d85fa12b16ff1971b0230c81707",
+   "sha256": "sha256:f8db92a1463d551aee20461c35d362849a8bac9f3542a287216a973ee7b5fede",
+   "bytes": 295880,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 51,
+   "firstGoalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+   "chosenBy": "backend",
+   "startedInTurn": 50
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+     "completed": true,
+     "turn": 52,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7b09d025-8465-505e-b196-61e1811309db",
+     "completed": true,
+     "turn": 56,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6add2bde-b647-577d-a899-6fd62497656a",
+     "completed": true,
+     "turn": 59,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 53,
+   "conversation": 13,
+   "stoppedAtGoalId": "7b09d025-8465-505e-b196-61e1811309db",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 54,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7b09d025-8465-505e-b196-61e1811309db",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:11f40f723400be7e6d2bacfc0cc4e4c9dc3a70057193ae81cea6096274287f8d",
+    "rubricRevision": "sha256:be47990296b7636823213571d3725e89bf7b32781398f03d5d353a417d861154",
+    "fingerprint": "sha256:4ff5118e56e53ca06a60f9a73574d66efa71879e4163419921196b5cbe1488b7",
+    "passedAt": "2026-12-25T09:19:05.466847Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:11f40f723400be7e6d2bacfc0cc4e4c9dc3a70057193ae81cea6096274287f8d",
+    "rubricRevision": "sha256:be47990296b7636823213571d3725e89bf7b32781398f03d5d353a417d861154",
+    "fingerprint": "sha256:4ff5118e56e53ca06a60f9a73574d66efa71879e4163419921196b5cbe1488b7",
+    "passedAt": "2026-12-25T09:19:05.466847Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+   "toTitle": "Fortpflanzung und Entwicklung",
+   "to": {
+    "block": "from-fertilisation-to-birth",
+    "unitId": "3d823a3e-03da-5578-846e-5e3ad9ac4cd2"
+   },
+   "turn": 61,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 50,
+   "goalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "7b09d025-8465-505e-b196-61e1811309db",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "6add2bde-b647-577d-a899-6fd62497656a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:16:54.732Z",
+   "endedAt": "2026-12-25T09:17:19.261Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:17:20.007Z",
+   "endedAt": "2026-12-25T09:19:10.832Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d6727804-a8d4-5438-9b98-4aea8e7f4f80": "Respektvoll über Sexualität kommunizieren",
+  "7b09d025-8465-505e-b196-61e1811309db": "Verantwortungsbewusst handeln",
+  "6add2bde-b647-577d-a899-6fd62497656a": "Sexuelle Selbstbestimmung und Medienbilder beurteilen",
+  "ff0f8f46-e329-519e-98dd-29e1f66fbff7": "Der Film der Tanzgruppe",
+  "a6f2bcaf-df2d-5144-aa8f-49396b12d31b": "Fortpflanzung und Entwicklung",
+  "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7": "Ein Sommer auf der Bühne"
+ },
+ "cost": {
+  "coachUsd": 0.5979,
+  "learnerUsd": 0.2402,
+  "totalUsd": 0.8381
+ },
+ "startedAt": "2026-12-25T09:16:54.732Z",
+ "finishedAt": "2026-12-25T09:19:10.832Z",
+ "transcript": [
+  {
+   "index": 50,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Probe**\n\n*Neues sekundäres Geschlechtsmerkmal:* Die Kostümgruppe soll den Bartwuchs zeigen. Bei Finn wachsen dunkle Haare über der Oberlippe, ein erster Flaum. Das Merkmal entsteht in der Pubertät durch die Geschlechtshormone, bei Jungen vor allem Testosteron.\n\n*Unterschied zu primären Merkmalen:* Primäre Geschlechtsmerkmale sind schon bei der Geburt da und gehören direkt zu den Geschlechtsorganen, zum Beispiel Hoden und Penis. Sekundäre Merkmale wie der Bartwuchs kommen erst in der Pubertät dazu. Sie gehören nicht direkt zu den Geschlechtsorganen.\n\n*Finns Größe:* 157 cm − 154 cm = 3 cm. Finn ist seit dem letzten Sommer 3 cm gewachsen.\n\n*Juri letzten Sommer:* 157 cm − 9 cm = 148 cm. Probe: 148 + 9 = 157. Finn war letzten Sommer 154 cm groß, also war Juri 154 − 148 = 6 cm kleiner als Finn.\n\n*Wie der Unterschied verschwand:* Juri wuchs 9 cm, Finn nur 3 cm. Juri holte also 9 − 3 = 6 cm auf. Das ist genau der Abstand vom letzten Sommer, daher sind beide jetzt 157 cm groß.\n\n*Juris Veränderung und die Pubertät:* Sein Wachstum und die wichtigere Meinung der Freunde gehören beide zur Pubertät. In der Pubertät wird mehr Geschlechtshormon ausgeschüttet, bei Jungen vor allem Testosteron. Die Hormone lösen den Wachstumsschub aus und verändern auch das Fühlen. Dazu kommen die Entwicklung des Gehirns und Erlebnisse mit anderen. Hormone sind also nur ein Teil der Erklärung für Juris Gefühle.\n\n*Finns Gefühle:* Aus der Größe lässt sich nichts über Finns Gefühle ablesen. Dass er nur 3 cm gewachsen ist, zeigt nur sein Körpertempo. Jeder entwickelt sich in einem anderen Tempo, und über Gefühle sagen Zentimeter nichts. Dafür müsste man Finn fragen oder ihn beobachten.\n\n**B · Die Wahl**\n\n*Was stimmt:* Das Bild am Brunnen hat mehr Stimmen bekommen als jedes andere. Unter den angebotenen Bildern ist es also am besten angekommen.\n\n*Schluss 1 (nur muskulöse Jungen sind schön):* Das lässt sich aus der Wahl nicht schließen. Zur Wahl standen nur Bilder mit muskulösen Jungen. Wer abstimmt, konnte keinen anderen Körperbau wählen, und ob andere Körper auch gefallen hätten, wissen wir nicht. Außerdem haben nur Leute im Netz abgestimmt, nicht alle Zuschauer. Die Stimmen sagen auch nicht, ob jemand ein Bild schön findet oder nur als Plakat passend.\n\n*Schluss 2 (zum Verliebtsein gehört Küssen):* Das lässt sich ebenfalls nicht schließen. Auf jedem Bild küsst der Junge, es gab keine Alternative ohne Kuss. Die Abstimmenden konnten Küssen also gar nicht abwählen. Ob Verliebtsein Küssen braucht, zeigt die Wahl nicht. Man kann auch schwärmen, ohne zu küssen.\n\n*Zusätzliches Bild:* Ein Junge mit durchschnittlichem oder schmalem Körperbau sitzt neben einer Freundin auf einer Bank. Beide lachen, und er schaut sie verlegen an, aber sie küssen sich nicht. So kann man auch einen anderen Körperbau und eine Verliebtheit ohne Kuss wählen. Die Abstimmung wäre dann aussagekräftiger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Sommer auf der Bühne“ mit **12 von 12 Punkten** bestanden. Sie ist gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3/3):** Du hast den Bartwuchs als sekundäres Geschlechtsmerkmal erkannt. Dabei hast du ihn richtig von primären Merkmalen abgegrenzt, die schon bei der Geburt da sind. Auch Finns 3 cm Wachstum hast du genannt.\n- **A2 (3/3):** Du hast gerechnet, dass Juri letzten Sommer 148 cm groß war und damit 6 cm kleiner als Finn. Beide Zuwächse (9 cm und 3 cm) hast du einzeln angegeben. Dass Juri genau diese 6 cm aufgeholt hat, hast du richtig gezeigt.\n- **A3 (3/3):** Du hast erklärt, dass Hormone das Wachstum anregen und das Fühlen verändern. Gehirnentwicklung und Erlebnisse hast du als weitere Einflüsse genannt. Aus Finns Größe kann man nichts über seine Gefühle ablesen, weil jeder ein anderes Tempo hat. Das hast du richtig begründet.\n- **B (3/3):** Du hast das Wahlergebnis von den beiden Schlüssen getrennt. Zur Wahl standen nur muskulöse Jungen, und auf jedem Bild wurde geküsst. Deshalb sagt die Abstimmung weder etwas über Schönheit noch über das Verliebtsein. Dein zusätzliches Bild ohne Kuss und mit anderem Körperbau erweitert die Auswahl in beiden Merkmalen.\n\nDie Musterlösung geht in die gleiche Richtung wie deine Antworten. Bei der Wahl nennt sie ein Plakat mit einem Jungen mit weniger Muskeln, der jemandem einen Liebesbrief zusteckt. Das ist ein anderes Beispiel als deins und passt genauso gut.\n\nAls Nächstes käme „Respektvoll über Sexualität kommunizieren“. Dabei geht es darum, Grenzen zu wahren und in Situationen mit Belästigung oder abwertender Sprache passend zu reagieren. Passt es für dich, damit weiterzumachen? Oder möchtest du zur Prüfung noch etwas besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+      "expectedStateVersion": 26,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 16.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Respektvoll über Sexualität kommunizieren\n\nDu hast das Thema „Veränderungen in der Pubertät“ schon gemeistert. Darauf baut dieses Ziel auf. Hier geht es darum, dass du Grenzen wahrst, sachlich sprichst und Hilfe holst, ohne jemanden auszufragen oder bloßzustellen.\n\n**Aufgabe: „Vor der Sprechstunde“**\n\nIn dieser erfundenen Geschichte begleitet Ari seine Partnerin Doro in eine Arztpraxis. Doro möchte die Ärztin fragen, warum eine Brust schneller wächst als die andere. Im Wartezimmer fragt ein Mitschüler laut, ob Ari Doro schon nackt gesehen hat. Doro schweigt.\n\n1. Wie kann Ari dem Mitschüler antworten, ohne Doros Anliegen zu verraten?\n2. Was könnte Ari Doro leise fragen, statt einfach mit ins Zimmer zu gehen?\n3. Formuliere Doros Frage an die Ärztin so, dass klar ist, was sie besprechen möchte und wer dabei sein soll.\n\nSchreib einfach auf, wie du es sagen würdest. Wenn du magst, erkläre ich dir vorher gern kurz, worauf es bei solchen Situationen ankommt. Sag mir dann Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b09d025-8465-505e-b196-61e1811309db"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ari kann zum Mitschüler sagen: „Das geht dich nichts an. Hier im Wartezimmer rede ich nicht über so etwas.\" Er verrät damit nichts über Doro und sagt trotzdem klar, dass er die Frage nicht beantwortet. Danach kann er sich wieder Doro zuwenden oder woanders hinsetzen.\n\n2. Ari könnte Doro leise fragen: „Möchtest du, dass ich mit ins Zimmer komme, oder ist es dir lieber, wenn ich im Wartezimmer warte?\" Er entscheidet das also nicht für sie, und sie kann in Ruhe Ja oder Nein sagen.\n\n3. Doro könnte zur Ärztin sagen: „Ich habe eine Frage zu meinem Körper: Bei mir wächst eine Brust schneller als die andere, und ich möchte wissen, ob das normal ist. Ich möchte das gern allein mit Ihnen besprechen\" (oder: „Ari darf dabei sein.\", je nachdem, was sie will).\n\nIch glaube, so bleibt es Doros Entscheidung, wer was erfährt. Die kurze Erklärung brauche ich gerade nicht, ich würde lieber weitermachen.",
+   "coach": [
+    "Das hast du gut gelöst, und das Lernziel „Respektvoll über Sexualität kommunizieren“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Dem Mitschüler widersprechen:** Dein „Das geht dich nichts an“ ist klar und verrät nichts über Doro.\n- **Doro die Wahl lassen:** Du hast Ari fragen lassen, statt für Doro zu entscheiden. Dazu hast du ihr zwei Möglichkeiten genannt (mit ins Zimmer oder im Wartezimmer warten). So kann sie in Ruhe antworten.\n- **Das Anliegen in der Praxis:** Doro nennt ihr Anliegen sachlich und sagt, wer dabei sein soll.\n\nAls Nächstes käme „Verantwortungsbewusst handeln“. Dabei geht es darum, verantwortliches Verhalten und Schutz vor Missbrauch zu besprechen. Passt es dir weiterzumachen, oder möchtest du vorher noch etwas zum letzten Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b09d025-8465-505e-b196-61e1811309db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b09d025-8465-505e-b196-61e1811309db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Dein Fortschritt ist gespeichert, und beim nächsten Mal machst du mit „Verantwortungsbewusst handeln“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b09d025-8465-505e-b196-61e1811309db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verantwortungsbewusst handeln\n\nEs geht darum, wie man sich bei Übergriffen verantwortungsvoll verhält und wie man vor Missbrauch schützt. Das Thema ist ernst. Wir bleiben bei erfundenen Beispielen.\n\n**Aufgabe: Das Geschenk im Spiel**\n\nIn einem erfundenen Onlinespiel schenkt eine erwachsene Person Robin eine seltene Spielfigur. Danach verlangt sie, dass Robin sich vor der Kamera auszieht. Robin schließt das Spiel. „Dann ist ja alles gut“, meint ein anderer Erwachsener, dem Robin davon erzählt.\n\n1. Was hat das Schließen des Spiels bewirkt, und was bleibt offen?\n2. Vergleiche zwei Vorschläge. Robin könnte sich noch einmal anmelden und die Person zur Rede stellen. Oder Robin könnte sich gleich weitere Hilfe holen. Welcher Vorschlag schützt Robin besser vor weiterem Druck, und warum?\n3. Schreibe auf, wie Robin eine andere Person um Hilfe bitten könnte, mit einem konkreten Satz. Welche Rolle spielt das Geschenk?\n\nSchreib einfach auf, was dir dazu einfällt. Wenn dir ein Teil unklar ist, erkläre ich ihn dir gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b09d025-8465-505e-b196-61e1811309db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6add2bde-b647-577d-a899-6fd62497656a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b09d025-8465-505e-b196-61e1811309db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Das Schließen des Spiels hat bewirkt, dass Robin die Person gerade nicht mehr sieht und nicht mehr direkt unter Druck gesetzt wird. Offen bleibt aber, dass die Person Robin vielleicht auf anderen Wegen wieder anschreibt, zum Beispiel mit einem neuen Konto oder über andere Apps. Sie kann das auch bei anderen Kindern versuchen. Robin hat außerdem noch mit niemandem Hilfe geplant. Der Erwachsene hat das Problem also zu früh für erledigt erklärt.\n\n**2.** Der zweite Vorschlag schützt Robin besser, nämlich sich gleich weitere Hilfe zu holen. Wenn Robin die Person zur Rede stellt, bleibt Robin allein, und die Person kann weiter Druck machen, schmeicheln oder drohen. Robin würde sich auch selbst wieder in Gefahr bringen. Mit Hilfe kann man Beweise sichern (zum Beispiel Screenshots), die Person im Spiel melden und sperren lassen und überlegen, was als Nächstes zu tun ist. Robin muss das nicht allein regeln.\n\n**3.** Ein möglicher Satz: „Mir ist im Spiel etwas Komisches passiert. Eine erwachsene Person hat mir etwas geschenkt und wollte dann, dass ich mich vor der Kamera ausziehe. Kannst du mir helfen?“\n\nDas Geschenk ist ein Teil der Masche. Es soll Robin das Gefühl geben, etwas schuldig zu sein, und es soll es schwerer machen, Nein zu sagen oder davon zu erzählen. Das Geschenk ist aber kein Grund, sich zu schämen oder still zu bleiben. Robin hat nichts falsch gemacht, die Verantwortung liegt bei der erwachsenen Person.",
+   "coach": [
+    "Das ist eine gut durchdachte Antwort.\n\n- **Zu 1:** Du trennst sauber zwischen dem unterbrochenen Kontakt und einem möglichen neuen Kontakt, etwa über ein neues Konto. Dass die Person es bei anderen Kindern versuchen kann, ist ein wichtiger Gedanke. Auch dass der Erwachsene das Problem zu früh für erledigt erklärt, siehst du richtig.\n- **Zu 2:** Deine Begründung stimmt. Allein zur Rede zu stellen heißt, weiter Druck, Schmeichelei oder Drohungen auszusetzen. Hilfe holen ermöglicht Beweise sichern, Melden und Sperren.\n- **Zu 3:** Dein Satz ist konkret und gut zu sagen. Dass das Geschenk Teil der Masche ist und keine Pflicht und keine Schuld begründet, hast du genau getroffen.\n\nBisher hast du die Sicht der betroffenen Person gezeigt. Beim Schutz vor Missbrauch geht es auch um die Menschen drumherum. Dafür kommt eine zweite, andere Situation:\n\n**Aufgabe: Im Flur**\n\nEin älterer Schüler versperrt Lou im Flur den Weg und will Lou zu einem Kuss zwingen. Lou ist vor Angst ganz still. Mika sieht das aus einiger Entfernung. Ein Mitschüler meint: „Lou hat ja nicht Nein gesagt, also ist das schon okay.“\n\n1. Stimmt die Aussage des Mitschülers? Begründe das.\n2. Was könnte Mika tun, ohne sich selbst in Gefahr zu bringen? Und was sagt oder tut Mika danach, wenn Lou wieder in Sicherheit ist?\n3. Angenommen, Lou erzählt einer erwachsenen Person davon, aber die hilft nicht. Was kann Lou dann tun? Und was gilt, wenn der Schüler verlangt, dass Lou alles geheim hält?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b09d025-8465-505e-b196-61e1811309db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Nein, die Aussage stimmt nicht. Lou ist vor Angst ganz still, das nennt man Erstarren. Das ist eine häufige Reaktion auf Angst und heißt nicht, dass Lou einverstanden ist. Zustimmung muss frei und freiwillig sein. Wenn jemand den Weg versperrt und zu einem Kuss zwingen will, ist das ein Übergriff, auch ohne ein Nein. Schweigen ist kein Ja.\n\n**2.** Mika muss nicht allein eingreifen oder sich mit dem älteren Schüler anlegen. Mika könnte laut dazwischenrufen, zum Beispiel „Lou, komm mal bitte kurz!“, um die Situation zu unterbrechen. Mika könnte auch sofort eine Lehrkraft oder andere Erwachsene holen oder andere Mitschüler dazurufen, denn zu mehreren ist es sicherer. Wichtig ist, dass der Übergriff nicht unbeachtet bleibt.\n\nDanach geht Mika zu Lou und sagt zum Beispiel: „Das war nicht okay, und es war nicht deine Schuld. Ich bin da. Wollen wir zusammen zu einer Lehrkraft gehen?“ Mika drängt Lou nicht, sondern fragt, was Lou braucht. Mika erzählt es auch nicht überall herum, sondern nur den Personen, die helfen können. Und Mika sagt, was sie gesehen hat, wenn Erwachsene nachfragen.\n\n**3.** Wenn die erste erwachsene Person nicht hilft, ist das kein Zeichen, dass es nicht schlimm war. Lou sollte dann weitersuchen und eine andere vertraute Person ansprechen, zum Beispiel eine andere Lehrkraft, die Schulsozialarbeit, die Schulleitung, Eltern oder eine Beratungsstelle. Es gibt auch kostenlose Hilfetelefone wie die „Nummer gegen Kummer“. Lou kann auch aufschreiben, was wann passiert ist, damit es leichter ist, es zu erklären.\n\nWenn der Schüler verlangt, dass Lou alles geheim hält, gilt: Das ist ein Teil der Masche, damit niemand hilft. Solche Geheimnisse muss man nicht halten. Sich Hilfe zu holen ist kein Verrat, sondern richtig. Die Verantwortung liegt beim Schüler, der den Übergriff gemacht hat, nicht bei Lou.",
+   "coach": [
+    "Auch diesmal ist deine Antwort überzeugend, und ich habe das Lernziel „Verantwortungsbewusst handeln“ als gemeistert gespeichert.\n\n- **Schweigen ist kein Ja.** Du hast das Erstarren aus Angst erklärt und begründet, dass Zustimmung freiwillig sein muss.\n- **Mikas Handeln.** Mika greift nicht allein ein. Mika unterbricht die Situation, holt Hilfe und unterstützt Lou danach, ohne zu drängen und ohne Schuld zuzuweisen.\n- **Weitere Hilfe.** Wenn eine erwachsene Person nicht hilft, sucht Lou weiter, zum Beispiel bei der Schulsozialarbeit oder einer Beratungsstelle.\n- **Geheimhaltung.** Du hast sie als Teil der Masche erkannt. Hilfe zu holen ist kein Verrat.\n\nAls Nächstes steht das Ziel „Sexuelle Selbstbestimmung und Medienbilder beurteilen“ an. Dabei beurteilst du Verhaltensweisen und Medienbilder danach, ob sie Selbstbestimmung und Würde achten oder einschränken.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zum letzten Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7b09d025-8465-505e-b196-61e1811309db",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7b09d025-8465-505e-b196-61e1811309db",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6add2bde-b647-577d-a899-6fd62497656a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6add2bde-b647-577d-a899-6fd62497656a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sexuelle Selbstbestimmung und Medienbilder beurteilen\n\nHier geht es darum, ob Verhalten und Medienbilder die Selbstbestimmung und Würde eines Menschen achten oder einschränken. Dazu trennst du, was man wirklich sieht, von Meinungen und Rollenbildern.\n\n**Beispiel zum Einstieg:** Stell dir ein Video vor, in dem ein Mädchen einem Jungen einen Liebesbrief schreibt. Unter dem Film steht: „Mit kurzen Haaren kriegt sie nie einen Freund. Und den ersten Schritt machen doch die Jungs!“\n\n- Was davon zeigt der Film wirklich?\n- Was ist nur eine Meinung oder ein Rollenbild?\n- Was bedeutet der Kommentar für das Mädchen, und was für den Jungen?\n\nDu kannst mir deine ersten Gedanken schreiben. Wenn du magst, erkläre ich dir vorher einzelne Begriffe wie „Rollenbild“ oder „Würde“.\n\n**Aufgabe: Ein neuer Schluss für den Comic**\n\n„Ich möchte heute nicht kuscheln“, sagt Ben in einem erfundenen Comic zu seinem Partner Mo. Mo lacht über Bens schmale Schultern. „Echte Jungs haben breite Schultern und wollen immer kuscheln“, steht in Mos Sprechblase. Dann rückt Mo noch näher.\n\n1. Was behauptet Mo im Comic über Körper, Jungen und Nähe? Prüfe die Behauptung an Bens Worten.\n2. Beurteile, wie Mo mit Bens Würde und seiner Entscheidung umgeht.\n3. Schreibe einen anderen Schluss, in dem beide Jungen Platz für ihre eigenen Wünsche haben und Bens Grenze gilt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6add2bde-b647-577d-a899-6fd62497656a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Mo behauptet, dass echte Jungen breite Schultern haben und immer kuscheln wollen. Das sind zwei Behauptungen: eine über den Körper (breite Schultern = echter Junge) und eine über Nähe (Jungen wollen immer kuscheln). Bens Worte widerlegen das. Ben sagt: „Ich möchte heute nicht kuscheln.“ Er zeigt damit, dass auch ein Junge mal keine Nähe möchte. Seine schmalen Schultern ändern daran nichts. Das ist ein Rollenbild, keine Tatsache, und es sagt nichts darüber, was Ben wirklich will.\n\n**2.** Mo geht nicht würdevoll mit Ben um. Er lacht über Bens Körper und macht ihn damit lächerlich. Das verletzt Bens Würde. Außerdem überhört er Bens klares Nein und rückt noch näher. Damit setzt er seinen Wunsch über Bens Entscheidung und lässt Ben keine freie Wahl. Ein Nein gilt auch in einer Beziehung und auch beim Kuscheln. Dass Mo Ben mit dem Spruch „Echte Jungs…“ unter Druck setzt, macht es noch schlimmer.\n\n**3.** Möglicher neuer Schluss:\nBen sagt: „Ich möchte heute nicht kuscheln.“ Mo hört auf, näher zu rücken, und bleibt, wo er ist. Er sagt: „Okay, danke, dass du es sagst. Tut mir leid, dass ich über deine Schultern gelacht habe, das war blöd.“ Ben atmet auf und antwortet: „Ich mag dich trotzdem, ich brauche heute nur etwas Abstand. Wollen wir stattdessen zusammen einen Film schauen?“ Mo meint: „Gern. Und wenn du später doch Lust auf Kuscheln hast, sag einfach Bescheid. Ich möchte nämlich auch manchmal Nähe, aber nur, wenn du es auch willst.“ Beide setzen sich nebeneinander aufs Sofa, mit Platz dazwischen. So gilt Bens Grenze, und Mo darf trotzdem sagen, was er sich wünscht.",
+   "coach": [
+    "Das ist stark.\n\n- **Rollenbild geprüft.** Du trennst zwei Behauptungen, nämlich die über den Körper und die über Nähe. Bens eigene Aussage nutzt du als Gegenprobe.\n- **Würde und Entscheidung.** Du erkennst Mos Spott als Verletzung der Würde und das Näherrücken als Übergehen von Bens Nein. Außerdem sagst du, dass ein Nein auch in einer Beziehung gilt.\n- **Neuer Schluss.** Bens Grenze gilt, Mo übernimmt Verantwortung, und beide können ihre Wünsche äußern.\n\nBisher ging es um ein Verhalten zwischen zwei Personen. In diesem Ziel geht es auch um Medienbilder. Dabei muss man trennen, was ein Bild oder Video wirklich zeigt und was ein Kommentar oder eine Botschaft nur behauptet. Dafür kommt eine zweite Aufgabe:\n\n**Aufgabe: Der Werbeclip**\n\nEin erfundener Werbeclip für ein Parfüm zeigt eine Frau, die allein im Café sitzt und lächelt. Ein Mann tritt an ihren Tisch und küsst sie ungefragt. Sie lacht. Eingeblendet wird: „Wer so riecht, kann nicht Nein sagen. Jeder echte Mann nimmt sich, was er will.“\n\n1. Was ist im Clip tatsächlich zu sehen, und was wird nur behauptet?\n2. Welches Rollenbild über Männer und Frauen steckt in der Botschaft? Beurteile, ob der Clip sexuelle Selbstbestimmung und Würde achtet oder einschränkt. Begründe das mit mindestens zwei Beobachtungen.\n3. Welcher Druck könnte durch so ein Bild bei einem Jungen und bei einem Mädchen entstehen, die den Clip sehen? Was könnte man an dem Clip ändern, damit er Selbstbestimmung achtet?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6add2bde-b647-577d-a899-6fd62497656a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Zu sehen ist: Eine Frau sitzt allein im Café und lächelt. Ein Mann kommt an ihren Tisch und küsst sie, ohne vorher zu fragen. Sie lacht. Nur behauptet wird der Text: „Wer so riecht, kann nicht Nein sagen“ und „Jeder echte Mann nimmt sich, was er will.“ Der Clip zeigt nicht, dass die Frau den Kuss wirklich wollte. Ihr Lachen kann vieles heißen, und niemand hat sie gefragt. Dass das Parfüm Nein unmöglich macht, ist eine Werbebehauptung und stimmt nicht.\n\n**2.** Das Rollenbild: Männer sind die, die sich nehmen, was sie wollen. Frauen sind die, die nicht Nein sagen können und alles hinnehmen, also passiv sind. Der Clip schränkt sexuelle Selbstbestimmung und Würde ein. Beobachtung 1: Der Mann küsst ungefragt, es gibt keine Zustimmung. Das wird als normal und romantisch dargestellt. Beobachtung 2: Der Satz „kann nicht Nein sagen“ nimmt der Frau ihre Entscheidung und macht sie zum Objekt, das nur auf einen Duft reagiert. Beobachtung 3: „Nimmt sich, was er will“ stellt Grenzüberschreitung als Männlichkeit dar. Ein Nein oder die Frage danach kommt gar nicht vor.\n\n**3.** Bei einem Jungen kann der Druck entstehen, sich „echt männlich“ beweisen zu müssen, indem er einfach zugreift und nicht fragt. Wenn er unsicher ist oder nicht will, könnte er sich schwach fühlen. Bei einem Mädchen kann der Eindruck entstehen, dass ungefragte Küsse normal sind, dass man nicht Nein sagen darf oder dass ein Nein nicht zählt. Sie könnte sich auch schuldig fühlen, wenn sie etwas nicht wollte.\n\nÄnderung: Der Mann geht an den Tisch und fragt: „Darf ich dich küssen?“ Die Frau antwortet frei, zum Beispiel mit Ja oder mit Nein, und beides wird akzeptiert. Der Text könnte lauten: „Gut riechen ist schön. Aber was zählt, ist, dass beide es wollen.“ Dann achtet der Clip Selbstbestimmung und Würde beider.",
+   "coach": [
+    "Auch bei dieser Aufgabe hast du alles gezeigt, und ich habe das Lernziel „Sexuelle Selbstbestimmung und Medienbilder beurteilen“ als gemeistert gespeichert.\n\n- **Gesehen oder behauptet.** Du hast sauber getrennt, was der Clip zeigt und was nur der Text behauptet. Dass das Lachen der Frau keine Zustimmung beweist, hast du erkannt.\n- **Rollenbild und Urteil.** Du hast das Bild vom Mann, der sich nimmt, und von der Frau, die nicht Nein sagen kann, benannt. Dein Urteil hast du mit drei Beobachtungen begründet.\n- **Druck und Alternative.** Du hast den Druck auf Jungen und Mädchen beschrieben. Dein Änderungsvorschlag, bei dem gefragt wird und beide frei antworten dürfen, achtet beide.\n\nAls Nächstes steht „Der Film der Tanzgruppe“ an. Das ist eine Prüfung, die du allein bearbeitest und einmal vollständig abgibst. Sie knüpft an beide Themen an, also an Nähe und Rollenbilder sowie an den Schutz vor Missbrauch. Während der Prüfung gebe ich keine Hinweise.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6add2bde-b647-577d-a899-6fd62497656a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6add2bde-b647-577d-a899-6fd62497656a",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Film der Tanzgruppe\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst es einmal vollständig ab. Vorher gebe ich keine Hinweise und bespreche keinen Teil. Du kannst höchstens **12 Punkte** erreichen. Antworten kannst du schreiben oder sprechen.\n\n**A · Beim Dreh**\n\nIn dieser erfundenen Geschichte dreht eine Tanzgruppe einen Film. Jona und Pia sind ein Paar. Pia will beim Tanzen Abstand halten. „Was für eine Zicke!“, ruft jemand. Was könnte Jona vor der Gruppe sagen, um auf den Spruch zu reagieren und Pias Wunsch zu achten? Schlag in Jonas Worten eine Tanzidee vor.\n\nIm fertigen Film sieht man, wie Oskar lächelt und seine Tanzpartnerin umarmt. Später sagt er: „Die Gruppe wollte noch entscheiden, wer bei der nächsten Probe dabei ist. Ich wollte meinen Platz nicht verlieren.“ Welche Bedingung für seine weitere Teilnahme könnte Oskar befürchtet haben? Erkläre an Oskars Worten, warum sein Lächeln die Frage nach einer freien Entscheidung offenlässt.\n\n„Schlanke Mädchen tanzen am schönsten. Ein richtiger Junge führt und zieht das Mädchen an sich.“ Das will die Gruppe unter den Film schreiben. Einen Jungen, der sich lieber führen lässt, schneidet sie heraus. Beurteile, wie die Gruppe mit der Würde des Jungen und seiner Freiheit umgeht, selbst über seine Tanzrolle und Nähe zu entscheiden. Begründe dein Urteil anhand der Vorstellungen über Körper, Rollen und Nähe, die Text und Schnitt vermitteln. Gib eine passendere Überschrift an.\n\n**B · Nach der Probe**\n\nMila erzählt Nele, ein erwachsener Helfer habe ihr unter die Kleidung gefasst. Er wolle sie nach der nächsten Probe allein treffen. „Ich bleibe bei Mila. Wir können das für uns behalten, wenn wir von jetzt an immer zusammen gehen“, denkt Nele. Gleich nebenan ist die Praxis einer Ärztin, der Mila vertraut. Was hilft an Neles Plan? Vergleiche ihn mit der Möglichkeit, sofort gemeinsam die Ärztin um Hilfe zu bitten. Begründe, welcher Weg Mila besser schützt. Wie könnte Nele im Wartezimmer um ein vertrauliches Gespräch bitten?\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Beim Dreh**\n\n**Jona und Pia:**\nJona sagt vor der Gruppe: „Pia ist keine Zicke. Sie hat gesagt, dass sie Abstand halten möchte, und das gilt. Lasst uns lieber eine Choreo ohne enge Nähe machen. Wir tanzen Rücken an Rücken, stehen dann nebeneinander und reichen uns nur am Ende die Hände, wenn Pia das auch will. Pia, ist das für dich okay?\"\n\n**Oskar:**\nOskar könnte befürchtet haben, dass er nicht mehr mittanzen darf, wenn er die Umarmung nicht macht oder nicht so fröhlich aussieht. Die Bedingung wäre dann: Wer nicht mitmacht, fliegt raus. Das zeigt sich in seinen Worten: „Ich wollte meinen Platz nicht verlieren.\" Er hat also nicht gesagt, dass er die Umarmung wollte, sondern dass er Angst hatte, seinen Platz zu verlieren. Sein Lächeln im Film zeigt nur, was man sieht. Es beweist nicht, dass er frei zugestimmt hat, denn ein Lächeln kann auch aus Druck entstehen. Die Frage nach einer freien Entscheidung bleibt deshalb offen. Ein Ja ist nur ein Ja, wenn man auch Nein hätte sagen können, ohne etwas zu verlieren.\n\n**Text und Schnitt:**\nDie Gruppe geht nicht würdevoll mit dem Jungen um. Sie schneidet ihn heraus, weil er sich lieber führen lässt. Damit macht sie seine Entscheidung zu etwas, das man verstecken muss, und nimmt ihm die Freiheit, selbst über seine Tanzrolle und seine Nähe zu entscheiden. Begründung:\n- Körper: „Schlanke Mädchen tanzen am schönsten\" wertet Körper ab. Alle, die nicht schlank sind, gelten als weniger schön. Das ist ein Schönheitsbild und keine Tatsache.\n- Rollen: „Ein richtiger Junge führt\" ist ein Rollenbild. Der Schnitt zeigt, dass ein Junge, der sich führen lässt, nicht „richtig\" sein soll.\n- Nähe: „zieht das Mädchen an sich\" stellt es als normal dar, dass der Junge die Nähe bestimmt und das Mädchen einfach mitgezogen wird. Dass sie vielleicht nicht will, kommt nicht vor.\n\nDer Film schränkt also Selbstbestimmung und Würde ein, bei dem Jungen, bei den Mädchen und bei allen, die nicht ins Bild passen.\n\nPassendere Überschrift: „Tanzen, wie wir es wollen: jede und jeder in der eigenen Rolle.\"\n\n**B · Nach der Probe**\n\n**Was an Neles Plan hilft:** Nele will bei Mila bleiben, und Mila ist nicht allein. Das gibt ein Stück Sicherheit, und Nele nimmt Mila ernst. Immer zusammen zu gehen kann ein einzelnes Treffen nach der Probe verhindern.\n\n**Warum der Plan nicht reicht:** Er behält es für sich. Der Helfer wurde schon übergriffig, und niemand Erwachsenes weiß davon. Er kann es weiter versuchen, bei Mila oder bei anderen Kindern. Nele und Mila können nicht dauernd zusammen sein, und zwei Kinder können einen Erwachsenen nicht stoppen. Außerdem ist Geheimhaltung genau das, was der Täter braucht. Mila braucht auch Hilfe für sich, denn das Erlebte kann belasten.\n\n**Sofort zur Ärztin:** Die Ärztin ist nebenan, Mila vertraut ihr, und sie kann zuhören, Mila unterstützen und weiter helfen, zum Beispiel mit Beratung, mit dem Kontakt zu Eltern oder Jugendamt und mit Schutz vor dem Helfer. Nele soll auch nicht allein die Verantwortung tragen.\n\n**Urteil:** Der Weg zur Ärztin schützt Mila besser, weil er das Geheimnis beendet und Erwachsene einbezieht, die handeln können. Neles Plan kann höchstens zusätzlich helfen.\n\n**Satz im Wartezimmer:** Nele sagt am Empfang: „Hallo, meine Freundin Mila und ich müssen die Ärztin dringend und vertraulich sprechen. Es geht um etwas Ernstes, das nicht im Wartezimmer besprochen werden soll. Können wir bitte kurz in einen Raum, wo uns niemand hört?\"\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Der Film der Tanzgruppe“ mit **12 von 12 Punkten** bestanden, und ich habe das Ergebnis gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1: Jona und Pia | 3 von 3 | Jona weist den Spruch zurück und achtet Pias Wunsch. Seine Tanzidee mit Abstand und dem Händereichen nur bei Pias Einverständnis passt dazu. |\n| A2: Oskar | 3 von 3 | Du schließt aus Oskars Worten auf die befürchtete Bedingung, nur mit Umarmung dabeibleiben zu dürfen. Du erklärst, dass ein Lächeln aus Druck entstehen kann und keine freie Zustimmung beweist. |\n| A3: Text und Schnitt | 3 von 3 | Du beurteilst Würde und Wahlfreiheit des Jungen anhand von Körperbild, Rollenbild und Nähe. Deine Überschrift kommt ohne Vorgaben aus. |\n| B: Nach der Probe | 3 von 3 | Du hast Neles Beistand und seine Grenzen gegen die sofortige Hilfe der Ärztin abgewogen. Sehr gut begründet hast du, dass Geheimhaltung dem Helfer nützt. Dein Satz fürs Wartezimmer ist konkret. |\n\nIn der Musterlösung steht ein ähnlicher Gedanke: Auch ohne ausgesprochene Bedingung kann Oskar sich unter Druck gefühlt haben. Das hast du ebenfalls geschrieben. Du bist dort sogar ausführlicher als die Musterlösung.\n\nAls Nächstes steht das Lernziel „Fortpflanzung und Entwicklung“ an. Dabei geht es um Zeugung, Empfängnis und die Entwicklung vor der Geburt. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+      "expectedStateVersion": 30,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 13
+   }
+  }
+ ]
+}

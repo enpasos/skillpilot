@@ -1,0 +1,891 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "35ee8f67-a21a-57c0-af15-a4e31ee3d744",
+ "label": "microorganisms-in-milk-and-yoghurt",
+ "title": "Mikroorganismen in Milch und Joghurt",
+ "taskId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+ "contentSha256": "sha256:f5b548aafe69262bcd42dde5145f853e902cb1a60cd69a34220bc89f0f2c4a45",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:a2686703f0d958689bf5feab2e1b3aac0bdccfe14f69c9c456ac39f473b541bc",
+   "sha256": "sha256:bf3c8fc234ecebeb3df12d5700905b127af1bf32747a9a125138856a67a2757c",
+   "bytes": 303030,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 43,
+   "firstGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+   "chosenBy": "backend",
+   "startedInTurn": 42
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+     "completed": true,
+     "turn": 45,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+     "completed": true,
+     "turn": 49,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "640306a2-7d58-5192-9676-58f492978790",
+     "completed": true,
+     "turn": 52,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 46,
+   "conversation": 11,
+   "stoppedAtGoalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 47,
+   "newLearningSession": true,
+   "resumedAtGoalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:acd7fd91ec04684756f440b388045a64731134d945d9a325f233c6f6ae36cb24",
+    "rubricRevision": "sha256:17afbe65ff215b10c078787489991993cd5d5b617b5529d33b233627c279df09",
+    "fingerprint": "sha256:1572aaf10724d0bf0a0594c6ac7083982c6ca1bd8a491a861a7bbec067b17ddc",
+    "passedAt": "2026-12-25T09:19:03.132733Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 53,
+   "taskCoverage": 1,
+   "handedInTurn": 54,
+   "evaluatedInTurn": 54,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 54,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 54,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:acd7fd91ec04684756f440b388045a64731134d945d9a325f233c6f6ae36cb24",
+    "rubricRevision": "sha256:17afbe65ff215b10c078787489991993cd5d5b617b5529d33b233627c279df09",
+    "fingerprint": "sha256:1572aaf10724d0bf0a0594c6ac7083982c6ca1bd8a491a861a7bbec067b17ddc",
+    "passedAt": "2026-12-25T09:19:03.132733Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+   "toTitle": "Nahrungsbestandteile molekular zuordnen",
+   "to": {
+    "block": "nutrients-for-a-hike",
+    "unitId": "1193db32-2c53-5d8e-b9d7-932643ae9815"
+   },
+   "turn": 54,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 42,
+   "goalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 45,
+   "goalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "640306a2-7d58-5192-9676-58f492978790",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:16:58.350Z",
+   "endedAt": "2026-12-25T09:17:27.808Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:17:28.478Z",
+   "endedAt": "2026-12-25T09:19:09.402Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf": "Biotechnologische Nutzbarkeit von Mikroorganismen erklären",
+  "39ba4385-0144-5e20-ba11-e3714756583b": "Lebensmittelverderb durch Mikroorganismen erklären",
+  "640306a2-7d58-5192-9676-58f492978790": "Konservierungsmethoden und Lebensmittelqualität vergleichen",
+  "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c": "Käse und Pflaumen auf dem Schulfest",
+  "bb6fb806-ee15-5881-8529-2425cadfb5a1": "Nahrungsbestandteile molekular zuordnen",
+  "edcb5e92-7d3e-5252-b82c-a2fad244a623": "Ein Kürbis nach Sonnenuntergang"
+ },
+ "cost": {
+  "coachUsd": 0.6923,
+  "learnerUsd": 0.2167,
+  "totalUsd": 0.909
+ },
+ "startedAt": "2026-12-25T09:16:58.350Z",
+ "finishedAt": "2026-12-25T09:19:09.402Z",
+ "transcript": [
+  {
+   "index": 42,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1.** Wortgleichung der Zellatmung in den Zellen des Fruchtfleischs:\nTraubenzucker + Sauerstoff → Kohlenstoffdioxid + Wasser + Energie\n\nAm Pfeil wird der energiereiche Traubenzucker mit Sauerstoff abgebaut. Dabei wird die in ihm gespeicherte Energie frei und für die Zelle nutzbar. Die Zellen setzen sie zum Beispiel für den Bau neuer Zellbestandteile und für das Zellwachstum und die Zellteilung ein.\n\n**A2.** Der Stärkevorrat im Blatt wird nachts wieder zu Zucker abgebaut. Der Zucker wird über die Leitungsbahnen (Siebröhren) vom Blatt zur Frucht transportiert. In den Fruchtzellen gibt es zwei Wege:\n- Ein Teil wird in der Zellatmung mit Sauerstoff abgebaut. Die frei werdende Energie versorgt die Pflanze auch nachts, wenn keine Fotosynthese läuft.\n- Ein anderer Teil wird zu Baustoffen umgebaut, zum Beispiel zu Zellulose für die Zellwände und zu Stärke als Speicher. Damit wächst die Frucht.\n\nFrisst ein Tier die Frucht, nimmt es diese Stoffe auf. Der Zucker und die Stärke werden in seinen Zellen bei der Zellatmung abgebaut, und das Tier erhält so Energie. Der Zucker aus dem Blatt wird so zum Baustoff der Frucht und zur Nahrung des Tieres.\n\n**A3.** Rechnung:\n- Durch Fotosynthese entstehen 16 ml Sauerstoff.\n- In der Kammerluft kommen nur 11 ml dazu.\n- Fehlende Menge: 16 − 11 = 5 ml.\n\nDiese 5 ml müssen im Blatt gleichzeitig durch Zellatmung verbraucht worden sein. Im Blatt ist am Ende genauso viel Sauerstoff wie am Anfang, also ist die Bilanz dort 0: 16 − 5 = 11 ml, die ins Blatt gelangen und wieder nach außen. Probe: 11 + 5 = 16, das stimmt.\n\nDas Blatt kann in dieser Zeit insgesamt 11 ml Sauerstoff an die Umgebung abgeben und damit zur Versorgung anderer Lebewesen beitragen. Die 16 ml sind nur die Bruttomenge.\n\n**B.** Der Gruppenvergleich kann nur die erste Frage klären: ob die Früchte bei mehr Licht im Schnitt schwerer werden. Das geht, weil die Pflanzen gleich alt und von derselben Sorte sind, zufällig auf gleich große Gruppen verteilt wurden und sich nur das Licht unterscheidet. Wasser, Temperatur und Boden sind gleich. Unterschiede im Gewicht kann man deshalb auf das Licht zurückführen. Der Durchschnitt aus vielen Früchten gleicht einzelne Zufallswerte aus.\n\nDie zweite Frage, ob die Klasse die schwersten Früchte anstreben sollte, klärt der Versuch nicht. Das ist eine Frage der Bewertung und Entscheidung. Messwerte zeigen, was passiert, aber nicht, was man wollen soll.\n\nBeispiel, was der Klasse bei der Entscheidung wichtig sein könnte: Schmecken schwere Früchte genauso gut wie leichtere? Oder: Wie viel mehr Aufwand oder Kosten (zum Beispiel Lampen und Strom) braucht mehr Licht? Auch Platz im Schulgarten und Wasserbedarf könnten eine Rolle spielen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Ich habe das Ergebnis gespeichert, und nach meiner Einschätzung ist dieses Lernziel gemeistert.\n\n**Auswertung nach Teilaufgaben**\n\n- **A1 (3/3):** Deine Wortgleichung der Zellatmung stimmt. Du hast richtig erklärt, dass beim Abbau des Traubenzuckers mit Sauerstoff Energie nutzbar wird. Als Einsatz nennst du den Bau neuer Zellbestandteile, Zellwachstum und Zellteilung.\n- **A2 (3/3):** Du hast den Weg vollständig verfolgt. Die Stärke wird nachts wieder zu Zucker. Der Zucker wandert durch die Siebröhren zur Frucht. Dort dient ein Teil der Zellatmung und ein Teil dem Bau von Zellulose und Stärke. Ein Tier nimmt das beim Fressen auf und gewinnt daraus Energie.\n- **A3 (3/3):** Du hast den Schluss richtig gezogen, dass das Blatt gleichzeitig Zellatmung betreibt. Dein Wert von 16 − 11 = 5 ml Verbrauch stimmt, ebenso die 11 ml für die Umgebung. Ein Satz war etwas unglücklich formuliert („11 ml, die ins Blatt gelangen“). Gemeint waren die 11 ml Sauerstoff, die das Blatt nach außen abgibt. Dein Ergebnis war aber eindeutig und richtig.\n- **B (3/3):** Du hast erkannt, dass der Gruppenvergleich nur den Einfluss des Lichts auf das mittlere Fruchtgewicht prüft, weil sich nur das Licht unterscheidet. Ob die Klasse die schwersten Früchte anstreben soll, ist eine Entscheidung und keine Messung. Deine Beispiele (Geschmack, Aufwand, Platz) passen.\n\nDie Musterlösung deckt sich in allen Punkten mit deiner Abgabe.\n\nAls Nächstes steht „Biotechnologische Nutzbarkeit von Mikroorganismen erklären“ an. Dabei geht es um Milchsäurebakterien und Joghurt. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "edcb5e92-7d3e-5252-b82c-a2fad244a623",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biotechnologische Nutzbarkeit von Mikroorganismen erklären\n\nMilch fließt vom Löffel, Joghurt bleibt darauf liegen. Eine Molkerei erreicht das ohne Mehl, indem sie der Milch ausgewählte Milchsäurebakterien zusetzt.\n\n**Frage zum Einstieg:** Was glaubst du, was diese Bakterien in der Milch tun, damit sie dick wird? Und was weißt du schon über ihren Aufbau und ihre Vermehrung? Schreib einfach, was dir einfällt, auch unvollständig.\n\nWenn dir das Thema noch neu ist, sag Bescheid. Dann erkläre ich es dir Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bb6fb806-ee15-5881-8529-2425cadfb5a1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Milchsäurebakterien verwandeln den Milchzucker in Milchsäure. Dadurch wird die Milch sauer, und die Eiweiße darin klumpen zusammen, deshalb wird sie dick. Bakterien sind winzige Einzeller ohne Zellkern und vermehren sich durch Teilung, bei Wärme ziemlich schnell.",
+   "coach": [
+    "Das stimmt alles und passt genau:\n\n- Die Bakterien bauen Milchzucker ab und geben Milchsäure ab. Das ist ihr Stoffwechsel.\n- Die Säure lässt das Milcheiweiß zu einem Netz zusammenklumpen. Dieses Netz hält Wasser fest, und so wird die Milch dick.\n- Bakterien sind Einzeller ohne Zellkern. Sie vermehren sich durch Teilung, aus einer Zelle werden zwei.\n\nZwei Ergänzungen:\n- Bakterien haben trotzdem Erbinformation. Sie liegt frei im Zellinneren.\n- Wie eine Pflanzenzelle haben sie außen eine Zellwand und darunter eine Zellmembran.\n\nJetzt wendest du das an einem neuen Fall an:\n\n**Luftige Brötchen:** Eine Bäckerei verwendet Backhefe. Backhefe ist ein Pilz. Jede Hefezelle kann für sich leben. Unter ihrer festen Zellwand liegt eine dünne Haut, die Zellmembran. Im Inneren liegt ein Zellkern. An der Seite wächst eine kleine neue Zelle, die Tochterzelle, heran und löst sich schließlich ab. Hefe kann Zucker im Teig ohne Sauerstoff abbauen. Bei diesem Vorgang, der alkoholischen Gärung, entstehen das Gas Kohlenstoffdioxid und Ethanol, eine Art Alkohol.\n\n1. Vergleiche eine Hefezelle mit einem Joghurtbakterium. Was haben ihre Hüllen gemeinsam? Worin unterscheiden sie sich im Inneren und bei der Vermehrung?\n2. Ein Stück Teig mit Hefe nimmt vor dem Backen erst 300 ml und später 480 ml Platz ein. Ein gleich großes Stück ohne Hefe bleibt in derselben Zeit unter sonst gleichen Bedingungen bei 300 ml. Um wie viel ist das erste Stück gewachsen?\n3. Erkläre das Ergebnis mit dem Stoffwechsel und dem Vergleichsstück. Warum wäre es falsch, den ganzen Zuwachs für neue Hefezellen zu halten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich:**\nGemeinsam haben beide eine Zellwand und darunter eine Zellmembran. Im Inneren unterscheiden sie sich: Die Hefezelle hat einen Zellkern, in dem die Erbinformation liegt. Beim Bakterium liegt die Erbinformation frei im Zellinneren, es hat keinen Zellkern. Bei der Vermehrung teilt sich das Bakterium in zwei Zellen. Die Hefe bildet dagegen an der Seite eine kleine Tochterzelle, die heranwächst und sich ablöst (Sprossung).\n\n**2. Rechnung:**\n480 ml − 300 ml = 180 ml\nProbe: 300 ml + 180 ml = 480 ml. Das erste Stück ist um 180 ml gewachsen.\n\n**3. Erklärung:**\nDie Hefe baut den Zucker im Teig ohne Sauerstoff ab (alkoholische Gärung). Dabei entsteht das Gas Kohlenstoffdioxid, und es bilden sich Gasbläschen im Teig. Sie machen den Teig luftig und lassen sein Volumen wachsen. Das Vergleichsstück ohne Hefe bleibt bei 300 ml, weil dort keine Gärung abläuft und kein Gas entsteht. Also kommt der Zuwachs von 180 ml durch die Hefe zustande. Es wäre trotzdem falsch, ihn ganz für neue Hefezellen zu halten. Ein großer Teil davon ist das Gas aus dem Stoffwechsel, und die Hefezellen selbst sind winzig. Neue Zellen machen nur einen sehr kleinen Teil des Volumens aus.",
+   "coach": [
+    "Das Lernziel „Biotechnologische Nutzbarkeit von Mikroorganismen erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDu hast alle Teile selbstständig gezeigt:\n- Du hast Hefe und Bakterium sauber verglichen. Beide haben Zellwand und Zellmembran. Die Hefe hat einen Zellkern, das Bakterium nicht. Das Bakterium teilt sich, die Hefe bildet Tochterzellen durch Sprossung.\n- Du hast richtig gerechnet: 480 ml − 300 ml = 180 ml.\n- Du hast den Zuwachs über die Gärung erklärt. Das Gas CO₂ lässt den Teig aufgehen. Das Vergleichsstück ohne Hefe zeigt, dass der Zuwachs von der Hefe kommt. Er besteht aber überwiegend aus Gas und nicht aus neuen Zellen.\n\nAls Nächstes steht „Lebensmittelverderb durch Mikroorganismen erklären“ an. Dabei geht es um Vermehrung, Stoffabbau und Hygieneregeln. Ist das für dich in Ordnung, oder möchtest du vorher noch etwas zu Hefe und Bakterien fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a8a6cec-a2cc-56fe-b3ab-7ca017f640cf",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, du hast heute gut gearbeitet. Das Lernziel zu den Mikroorganismen ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lebensmittelverderb durch Mikroorganismen erklären\n\nDas Thema knüpft an das an, was du schon über die Nutzung von Mikroorganismen weißt. Diesmal geht es um die Kehrseite: Wie kommt es dazu, dass Essen verdirbt, und was können wir dagegen tun?\n\n**Einstiegsfrage:** In einer Küche steht eine offene Milchpackung. Jemand trinkt direkt daraus und stellt sie zurück in den Kühlschrank. Die Milch sieht danach aus wie vorher. Warum ist es trotzdem besser, die Milch in ein Glas zu gießen?\n\nSchreib mir einfach deine erste Idee dazu. Sie muss nicht perfekt sein. Wenn dir das Thema noch neu ist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bb6fb806-ee15-5881-8529-2425cadfb5a1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, beim Trinken aus der Packung kommen Bakterien aus dem Mund in die Milch. Im Kühlschrank vermehren sie sich dann langsam, auch wenn man es erst mal nicht sieht, und die Milch kann schneller sauer werden oder verderben.",
+   "coach": [
+    "Genau, das ist ein guter Start. Du hast drei Punkte richtig erkannt:\n\n- Die Bakterien kommen über den Speichel in die Milch.\n- Im Kühlschrank vermehren sie sich langsamer, aber sie vermehren sich.\n- Man sieht es der Milch zunächst nicht an.\n\nDazu fehlen noch zwei Dinge:\n\n1. **Warum geht das so schnell?** Aus wenigen Zellen werden schnell viele. Ein Rechenbeispiel: Starten wir mit 7 Bakterien und teilt sich jede Zelle einmal, sind es 14. Nach der nächsten Teilung aller Zellen sind es 28. Wie schnell das wirklich geht, hängt von der Temperatur ab.\n2. **Woher kommt das Sauer- oder Verderben?** Manche Arten bauen Bestandteile der Milch ab, zum Beispiel Eiweiß. Dabei entstehen Stoffe, die unangenehm riechen oder schmecken. Je mehr Zellen mitmachen, desto schneller sammeln sich diese Stoffe an.\n\nKälte bremst die Vermehrung nur, sie tötet nicht alle Bakterien. Außerdem ist „Riecht gut, ist also sicher“ ein gefährlicher Irrtum. Manche Bakterien machen krank, ohne den Geruch zu ändern.\n\n**Aufgabe: Eine Spur auf dem Küchenbrett**\n\nStell dir eine erfundene Küchenszene vor. Rohes Hähnchen liegt auf einem Brett. Danach kommen Gurkenscheiben für den Salat auf dasselbe, ungewaschene Brett. Eine Hand hat erst das Fleisch und danach den Griff des Kühlschranks berührt.\n\na) Beschreibe zwei Wege, auf denen Mikroorganismen vom Fleisch zu Menschen gelangen könnten. Wie lässt sich jeder Weg unterbrechen?\n\nb) Auf einer Gurkenscheibe vermehren sich bei passender Wärme manche Bakterien und bauen Stoffe aus der Gurke ab. Erkläre, wie das zum Verderb beiträgt. Was würde sofortiges Kühlen daran ändern? Warum würde das den Fehler mit dem Brett nicht beheben?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Weg 1: Das Brett. Die Bakterien vom rohen Hähnchen bleiben auf dem Brett und kommen auf die Gurkenscheiben. Die Gurke wird roh gegessen, also werden die Bakterien nicht durch Hitze abgetötet. Unterbrechen kann man das, wenn man für Fleisch und Gemüse getrennte Bretter nimmt oder das Brett nach dem Fleisch mit heißem Wasser und Spülmittel gründlich reinigt.\n\nWeg 2: Die Hand. Mit der Hand kommen Bakterien vom Fleisch an den Kühlschrankgriff, und von dort an die Hände der nächsten Person, die dann vielleicht etwas isst. Unterbrechen kann man das, wenn man sich nach dem Anfassen von rohem Fleisch die Hände mit Seife wäscht, bevor man etwas anderes anfasst.\n\nb) Auf der Gurke sind dann Bakterien, die sich bei Wärme schnell teilen. Zum Beispiel: Aus 7 Zellen werden 14, dann 28, dann 56 und so weiter. Je mehr Zellen es sind, desto mehr Stoffe der Gurke bauen sie ab. Dabei entstehen Stoffe, die schlecht riechen oder schmecken, und die Gurke wird matschig oder schmeckt komisch. So verdirbt sie.\n\nSofortiges Kühlen würde die Vermehrung bremsen, es würden also langsamer neue Zellen entstehen, und die Gurke würde später verderben. Den Fehler mit dem Brett behebt das nicht, weil die Bakterien vom Hähnchen schon auf der Gurke sind. Kälte tötet sie nicht, sie vermehren sich nur langsamer. Und manche davon können krank machen, auch wenn die Gurke noch normal aussieht und riecht.",
+   "coach": [
+    "Das Lernziel „Lebensmittelverderb durch Mikroorganismen erklären“ ist gemeistert und gespeichert.\n\nDas hast du ohne Hilfe gezeigt:\n\n- **Zwei Übertragungswege mit passender Gegenmaßnahme:** Das Brett (getrennte Bretter oder gründliches Reinigen mit heißem Wasser und Spülmittel) und die Hand über den Kühlschrankgriff (Händewaschen mit Seife).\n- **Verderb erklärt:** Die Bakterien vermehren sich durch Teilung, bauen Stoffe aus der Gurke ab, und dabei entstehen schlecht riechende oder schmeckende Stoffe.\n- **Grenze des Kühlens:** Kälte bremst die Vermehrung nur, sie tötet die Bakterien nicht. Deshalb behebt Kühlen den Fehler mit dem Brett nicht.\n- **Gefahr ohne Warnzeichen:** Du hast erkannt, dass manche Bakterien auch krank machen, wenn Aussehen und Geruch normal bleiben.\n\nAls Nächstes steht „Konservierungsmethoden und Lebensmittelqualität vergleichen“ an. Dabei vergleichen wir Kühlen, Trocknen und Erhitzen und fragen, wie sie Mikroorganismen bremsen und was sie mit Geschmack und Konsistenz machen.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum Küchenbrett-Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "39ba4385-0144-5e20-ba11-e3714756583b",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "640306a2-7d58-5192-9676-58f492978790",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "640306a2-7d58-5192-9676-58f492978790",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konservierungsmethoden und Lebensmittelqualität vergleichen\n\nStell dir ein Müsli vor, zu dem es drei Apfelvarianten gibt: frische Stücke aus dem Kühlschrank, getrocknete Apfelringe und Apfelkompott aus dem Glas. Alle drei halten länger als ein Apfel auf dem Tisch, fühlen sich aber ganz verschieden an. Woran liegt das? Dafür gehen wir die Verfahren durch:\n\n- **Kühlen:** Viele Mikroorganismen arbeiten langsamer und teilen sich seltener. Der Apfel bleibt zunächst saftig und knackig.\n- **Trocknen:** Dem Apfel wird Wasser entzogen. Ohne genügend Wasser können sich viele Mikroorganismen kaum vermehren. Die Ringe sind leichter und oft zäh. Der Zucker bleibt weitgehend im Apfel. Bei gleich schweren Stücken steckt deshalb im getrockneten mehr Zucker, und er schmeckt oft süßer.\n- **Erhitzen im Glas:** Viele Mikroorganismen sterben ab. Wie viele, hängt davon ab, wie heiß es wird und wie lange die Hitze wirkt. Das dichte Glas hält neue Mikroorganismen draußen. Die Apfelstücke werden weich.\n\nDie Haltbarkeit allein sagt also nicht, welches Verfahren am besten passt. Das hängt davon ab, was man vom Lebensmittel will.\n\n**Aufgabe: Tomaten für unterwegs**\n\nEine Küche vergleicht gleich schwere Portionen Tomaten. In diesem Rechenbeispiel verlieren die Tomaten beim Trocknen nur Wasser. Gewogen wurde vor und nach dem Verfahren:\n\n| Portion | Masse am Anfang | Masse am Ende |\n| --- | --- | --- |\n| gekühlt und abgedeckt | 250 g | 250 g |\n| getrocknet | 250 g | 25 g |\n\na) Wie viel Wasser hat die getrocknete Portion verloren?\n\nb) Erkläre, wie beide Verfahren trotz des Unterschieds das Wachstum vieler Mikroorganismen bremsen.\n\nc) Für einen Ausflug mit Kühltasche soll eine Portion möglichst leicht sein. Für einen frischen Salat sollen die Stücke saftig bleiben. Welche Portion passt jeweils besser? Begründe auch, weshalb die leichteren Stücke kräftiger schmecken können."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "640306a2-7d58-5192-9676-58f492978790",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bb6fb806-ee15-5881-8529-2425cadfb5a1"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "640306a2-7d58-5192-9676-58f492978790",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Rechnung: 250 g − 25 g = 225 g. Die getrocknete Portion hat 225 g Wasser verloren. Kontrolle: 225 g + 25 g = 250 g, das passt. Das sind 90 % der Anfangsmasse (225 : 250 = 0,9).\n\nb) Kühlen: Bei Kälte laufen die Vorgänge in den Mikroorganismen langsamer ab, sie teilen sich seltener. Sie sterben aber nicht alle. Trocknen: Den Tomaten fehlt das Wasser, und viele Mikroorganismen brauchen es zum Wachsen und Vermehren. Beide Verfahren bremsen also nur das Wachstum, aber auf verschiedene Weise: das eine über die Temperatur, das andere über den Wassermangel.\n\nc) Für den Ausflug passt die getrocknete Portion besser. Sie wiegt nur 25 g statt 250 g und ist deshalb viel leichter zu tragen. Für den frischen Salat passt die gekühlte Portion besser, denn sie bleibt saftig. Die getrockneten Stücke können kräftiger schmecken, weil bei ihnen nur Wasser verloren ging. Der Zucker und die Geschmacksstoffe bleiben in den Tomaten und sind auf viel weniger Masse verteilt. Dadurch ist ihr Anteil höher, und es schmeckt intensiver.",
+   "coach": [
+    "Die Aufgabe hast du sauber gelöst:\n\n- **Rechnung:** 225 g Wasserverlust, mit Kontrolle.\n- **Wirkung:** Kälte bremst die Teilung, Wassermangel nimmt den Mikroorganismen die Wachstumsgrundlage. Du hast richtig betont, dass beide Verfahren nur bremsen.\n- **Auswahl:** Du hast Gewicht, Saftigkeit und Geschmack für beide Zwecke begründet. Kräftigerer Geschmack kommt davon, dass die Geschmacksstoffe und der Zucker auf weniger Masse verteilt sind.\n\nNoch offen ist das dritte Verfahren, das Erhitzen. Das haben wir in der Aufgabe nicht gebraucht. Deshalb brauche ich dazu noch einen Beitrag von dir.\n\n**Folgeaufgabe: Tomatensauce im Glas**\n\nDie Küche kocht aus den Tomaten eine Sauce, füllt sie heiß in ein Glas und verschließt es dicht.\n\na) Erkläre, wie das Erhitzen und das dichte Glas zusammen die Sauce haltbar machen. Was passiert mit den Mikroorganismen, die schon in der Sauce sind, und was verhindert das Glas?\n\nb) Warum ist nicht sicher, dass durch das Erhitzen *alle* Mikroorganismen abgestorben sind? Wovon hängt es ab?\n\nc) Vergleiche die Sauce im Glas mit den beiden anderen Portionen (gekühlt und getrocknet). Wie unterscheiden sich die drei in Konsistenz und Qualität, und für welchen Zweck würdest du jeweils welche wählen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "640306a2-7d58-5192-9676-58f492978790",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Beim Erhitzen sterben viele Mikroorganismen ab, die schon in der Sauce sind. Weil das Glas heiß gefüllt und dicht verschlossen wird, können keine neuen Mikroorganismen aus der Luft oder von draußen hineinkommen. Erst beides zusammen macht die Sauce haltbar: Die Hitze reduziert die vorhandenen Mikroorganismen, und das Glas verhindert Nachschub.\n\nb) Es ist nicht sicher, dass alle abgestorben sind. Es hängt davon ab, wie heiß die Sauce wird und wie lange die Hitze wirkt. Wenn es nicht heiß genug war oder zu kurz, können einzelne Mikroorganismen überleben und sich später im Glas vermehren. Manche sind auch hitzeresistenter als andere.\n\nc) Gekühlt: Die Tomaten bleiben saftig und fest, schmecken frisch. Sie halten aber nur begrenzt lange und müssen kalt bleiben. Das passt für frischen Salat oder wenn man sie bald isst.\nGetrocknet: Die Stücke sind zäh, sehr leicht und schmecken kräftiger, weil der Geschmack auf weniger Masse verteilt ist. Sie halten lange und brauchen keine Kühlung. Das passt für einen Ausflug.\nSauce im Glas: Die Tomaten sind weich und zerkocht, der Geschmack ist gekocht und nicht mehr frisch. Dafür hält die ungeöffnete Sauce lange, auch ohne Kühlung, und ist sofort für Nudeln oder als Vorrat zu verwenden. Nach dem Öffnen muss sie aber gekühlt werden, weil dann wieder Mikroorganismen hineinkommen können.",
+   "coach": [
+    "Alle Aspekte sind gezeigt, ich speichere.",
+    "Das Lernziel „Konservierungsmethoden und Lebensmittelqualität vergleichen“ ist gemeistert und gespeichert.\n\nDas hast du ohne Hilfe gezeigt:\n\n- **Kühlen, Trocknen und Erhitzen erklärt:** Kälte bremst die Teilung. Wassermangel nimmt den Mikroorganismen die Wachstumsgrundlage. Hitze tötet viele ab, und das dichte Glas hält Nachschub fern.\n- **Grenze des Erhitzens erkannt:** Ob alle Mikroorganismen sterben, hängt von Temperatur und Dauer ab, und manche sind hitzeresistenter.\n- **Qualität verglichen:** Du hast Konsistenz, Geschmack, Haltbarkeit und Einsatzzweck der drei Portionen gegeneinander abgewogen. Dazu gehört auch, dass die Sauce nach dem Öffnen gekühlt werden muss.\n\nAls Nächstes folgt eine **Prüfung** mit dem Titel „Käse und Pflaumen auf dem Schulfest“. Sie ist eine schriftliche Aufgabe mit mehreren Teilen, die du allein bearbeitest und einmal abgibst. Währenddessen gibt es keine Hinweise.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zu den Konservierungsmethoden?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "640306a2-7d58-5192-9676-58f492978790",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "640306a2-7d58-5192-9676-58f492978790",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Käse und Pflaumen auf dem Schulfest\n\nDas ist eine Prüfung wie eine schriftliche Klassenarbeit. Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Du kannst höchstens **12 Punkte** erreichen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst auch ohne Wertung abbrechen.\n\nAntworte in Schrift oder Sprache. Sende bitte alle Teile in einer Abgabe.\n\n---\n\nAm Stand einer Klasse gibt es Emmentaler und Pflaumen. Für ein Rätselheft sucht die Klasse Erklärungen.\n\n**A · Löcher und Blasen.**\n\nEine Käserei setzt Propionsäurebakterien ein. Beim Reifen bauen sie Milchsäure im Käse ab. Dabei entstehen Säuren, die zum Geschmack beitragen, und das Gas Kohlenstoffdioxid. Das Gas kann sich in winzigen Hohlräumen sammeln und gegen den weichen Käse drücken.\n\nErkläre in einem kurzen Text, wie die Käserei ausgehend von wenigen dieser Zellen Löcher im Käse entstehen lässt. Gehe vom Bau einer Zelle über ihre Vermehrung bis zu dem, was mit dem Gas passiert. Was wäre mit den Löchern und dem Geschmack, wenn dieses Gas entweicht und die neu gebildeten Säuren im Käse bleiben?\n\nIn einem erfundenen Fall musste die Küche eine Schale Pflaumenmus entsorgen. Ein Labor findet im Mus unerwünschte Mikroorganismen vom Typ X. Sie bauen Zucker ab und bilden dabei Gas. Beide Schalen wurden aus demselben Topf gefüllt. Die Kellen waren der einzige Unterschied beim Verteilen, und beide Schalen wurden gleich gelagert.\n\n| Ort | Befund |\n| --- | --- |\n| Mus vor dem Verteilen | X nicht nachweisbar |\n| Schöpfkelle vor dem Verteilen | X am unteren Rand |\n| Mus aus dieser Kelle | zuerst wenig X, später viel X und Blasen |\n| Gleich gelagertes Mus aus einer sauberen Kelle | X nicht nachweisbar, keine Blasen |\n\nWie kam X vermutlich ins Mus und wie entstanden dann die Blasen? Begründe deine Vermutung auch mit der Vergleichsschale.\n\nBei der nächsten Feier sagt jemand: „Solange im Mus keine Blasen sind, können wir dieselbe Kelle wieder nehmen.“ Formuliere eine Regel für die Kelle, die auch bei Mus ohne Blasen vor der Übertragung schützt. Erkläre, wie sie den vermuteten Weg unterbricht und weshalb fehlende Blasen als Zeichen für sicheres Essen nicht ausreichen.\n\n**B · Die Pflaumenkarte.**\n\nFür den Nachtisch vergleicht die Klasse zwei Portionen Pflaumen.\n\nDie getrockneten Früchte sind danach deutlich leichter. Beim Kauen geben sie wenig Saft ab, und sie lassen sich schlecht mit dem Löffel teilen.\n\nDie andere Portion wurde in einem Betrieb durch Erhitzen haltbar gemacht und steckt in einem dichten Glas. Die Saftmenge ist fast gleich geblieben. Die Früchte lassen sich leicht mit dem Löffel teilen und geben dabei Saft ab.\n\nEin Schüler schreibt: „Beide Verfahren verlängern die Haltbarkeit. In beiden Fällen verdampft viel Wasser, deshalb werden alle Pflaumen zäh.“\n\nÜberarbeite die Karte. Erkläre anhand der Beobachtungen, wie die beiden Verfahren den Verderb bremsen und wie sie sich auf Saftigkeit und Festigkeit auswirken. Welche Portion passt besser zu einem weichen, saftigen Nachtisch?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Löcher und Blasen**\n\n*Text zur Käserei:*\nDie Käserei gibt wenige Propionsäurebakterien in den Käse. Jede Zelle ist ein einzelliger Organismus ohne Zellkern, mit Zellwand und Zellmembran. Das Erbgut liegt frei im Zellplasma, und es gibt Enzyme für den Stoffwechsel. Die Zellen bauen die Milchsäure im Käse ab und erhalten dadurch Energie. Dabei entstehen Säuren und Kohlenstoffdioxid.\n\nDie Zellen vermehren sich durch Teilung: Aus einer Zelle werden zwei, dann vier, acht und so weiter. Aus wenigen Zellen werden so viele, besonders bei passender Wärme beim Reifen. Je mehr Zellen es sind, desto mehr Gas entsteht. Das Gas sammelt sich in winzigen Hohlräumen und drückt gegen den weichen Käse. Die Hohlräume werden größer und bleiben als Löcher im Käse.\n\nWenn das Gas entweicht und die Säuren im Käse bleiben, werden die Löcher nicht groß oder fehlen. Der Käse wäre dichter. Der Geschmack bliebe, weil die Säuren im Käse sind, er könnte sogar kräftig säuerlich sein.\n\n*Pflaumenmus:*\nVermutung: X kam über die Kelle ins Mus. Im Mus vor dem Verteilen war X nicht nachweisbar, aber am unteren Rand der Kelle war es da. Mit der Kelle kamen also einzelne Zellen in die Schale. Dort haben sie sich geteilt: zuerst wenig X, später viel X. Weil X Zucker abbaut und dabei Gas bildet, entstanden dann Blasen. Die Vergleichsschale stützt das: Sie stammt aus demselben Topf und wurde gleich gelagert, aber mit sauberer Kelle. Dort war X nicht nachweisbar und es gab keine Blasen. Der einzige Unterschied war die Kelle.\n\n*Regel für die Kelle:* Jede Kelle wird vor dem Benutzen gründlich mit heißem Wasser und Spülmittel gereinigt und trocken gelagert, und für jede Schale nimmt man eine saubere Kelle. Das unterbricht den Weg, weil keine Zellen mehr an der Kelle sind, die ins Mus gelangen können. Fehlende Blasen reichen nicht als Zeichen, denn am Anfang sind nur wenige Zellen da, die man nicht sieht (in der Tabelle: zuerst wenig X). Auch ohne Blasen kann die Kelle schon Zellen übertragen. Außerdem machen manche Mikroorganismen krank, ohne dass sich Aussehen oder Geruch ändern.\n\n**B · Die Pflaumenkarte**\n\n*Überarbeitete Karte:*\nDer Satz des Schülers stimmt nur zum Teil. Beide Verfahren verlängern die Haltbarkeit, aber auf verschiedene Weise, und nicht in beiden Fällen verdampft Wasser.\n\nGetrocknete Pflaumen: Ihnen wird Wasser entzogen, daher sind sie deutlich leichter. Ohne genügend Wasser können sich viele Mikroorganismen kaum vermehren, der Verderb wird gebremst. Weil das Wasser fehlt, geben sie beim Kauen wenig Saft ab. Sie sind zäh und fest und lassen sich schlecht mit dem Löffel teilen.\n\nErhitzte Pflaumen im Glas: Die Hitze tötet viele Mikroorganismen ab, und das dichte Glas hält neue fern. Das Wasser bleibt in den Früchten, deshalb ist die Saftmenge fast gleich geblieben. Die Früchte werden durch die Hitze weich, lassen sich leicht mit dem Löffel teilen und geben Saft ab. Ob wirklich alle Mikroorganismen sterben, hängt von Temperatur und Dauer ab.\n\nFür einen weichen, saftigen Nachtisch passt die Portion im Glas besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden (Grenze: 10).** Die Prüfung „Käse und Pflaumen auf dem Schulfest“ ist gemeistert und gespeichert.\n\n**A · Löcher und Blasen (9 von 9)**\n- **Löcher im Käse (3 von 3):** Du bist vom Bau der Zelle (einzellig, Wand und Membran, kein Zellkern, frei liegendes Erbgut) über die Teilung bis zum Gas gekommen, das die Hohlräume weitet. Du hast auch richtig vorhergesagt, dass die Löcher ausbleiben und die Säuren den Geschmack weiter prägen, wenn das Gas entweicht.\n- **Pflaumenmus (3 von 3):** Du hast den Weg über die Kelle, die Vermehrung von X und die Gasbildung beim Zuckerabbau schlüssig hergeleitet. Die Vergleichsschale mit sauberer Kelle hast du als Beleg genutzt. Die Musterlösung betont zusätzlich, dass das die Kelle als Quelle nahelegt, aber nicht beweist.\n- **Regel für die Kelle (3 von 3):** Du hast eine wirksame Regel formuliert. Du hast begründet, dass am Anfang wenige, unsichtbare Zellen reichen und dass manche Mikroorganismen auch ohne Blasen krank machen.\n\n**B · Pflaumenkarte (3 von 3)**\nDu hast die Behauptung des Schülers berichtigt. Getrocknete Pflaumen sind zäh, weil ihnen Wasser entzogen wurde, und das bremst die Mikroorganismen. Beim Erhitzen sterben viele ab, das Glas hält neue fern, und das Wasser bleibt in den Früchten. Für den weichen, saftigen Nachtisch hast du die passende Portion gewählt.\n\nAls Nächstes steht „Nahrungsbestandteile molekular zuordnen“ an. Dabei ordnen wir Stärke, Fette und Eiweiße über ihren molekularen Bau den Nährstoffgruppen zu.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ecc7d6e8-86d4-55be-8de8-cb72760cbd4c",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb6fb806-ee15-5881-8529-2425cadfb5a1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 10
+   }
+  }
+ ]
+}

@@ -1,0 +1,1044 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "b5aac8a6-5801-5dee-853c-a2b506e279a1",
+ "label": "from-sunlight-to-sugar",
+ "title": "Vom Sonnenlicht zum Zucker",
+ "taskId": "b2af076e-d885-5675-be16-fc94881c14e6",
+ "contentSha256": "sha256:91dfb87c54d5c00c7ca5c3b70ef4c95277c1d9892e0cff84ec24dc46bb852a2d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:dc309c56016bc6b330283130f477d6e8f00a86fc4024ac4ba0c3cd7265ae1354",
+   "sha256": "sha256:0b2321877e1d54be3c813e299243480f32c3abee21c7918d49a0d80230173036",
+   "bytes": 392749,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 38,
+   "firstGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 37
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+     "completed": true,
+     "turn": 40,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+     "completed": true,
+     "turn": 45,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 42,
+   "conversation": 7,
+   "stoppedAtGoalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 43,
+   "newLearningSession": true,
+   "resumedAtGoalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b2af076e-d885-5675-be16-fc94881c14e6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:3e5cdaeba092963ea7a425334ae5056a471a0e49e18dc6ac698b93387b17eebc",
+    "rubricRevision": "sha256:e2a9600a40f31f0691376b0b4382c2014fa53e688e940239425c2e818c3ed7c8",
+    "fingerprint": "sha256:60d32674f4285e1bcfdb4d857bffbb1efb3c9163821e3486a47587dc34b00646",
+    "passedAt": "2026-12-25T09:17:34.530109Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 47,
+   "taskCoverage": 1,
+   "handedInTurn": 48,
+   "evaluatedInTurn": 48,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 48,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 48,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:3e5cdaeba092963ea7a425334ae5056a471a0e49e18dc6ac698b93387b17eebc",
+    "rubricRevision": "sha256:e2a9600a40f31f0691376b0b4382c2014fa53e688e940239425c2e818c3ed7c8",
+    "fingerprint": "sha256:60d32674f4285e1bcfdb4d857bffbb1efb3c9163821e3486a47587dc34b00646",
+    "passedAt": "2026-12-25T09:17:34.530109Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+   "toTitle": "Zellatmung als Energieumwandlung erklären",
+   "to": {
+    "block": "how-plants-obtain-energy-at-night",
+    "unitId": "bf5697ed-1ab0-5e50-ab82-26406d9ff11c"
+   },
+   "turn": 49,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 37,
+   "goalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 41,
+   "goalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 47,
+   "goalId": "b2af076e-d885-5675-be16-fc94881c14e6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:15:29.457Z",
+   "endedAt": "2026-12-25T09:16:09.027Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:16:09.696Z",
+   "endedAt": "2026-12-25T09:17:53.640Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "576d59e2-397a-5654-b853-7c0c4870fbd3": "Wortgleichung der Fotosynthese angeben und deuten",
+  "32483d30-2162-50a5-a6cc-05b7f2467ab1": "Zusammenwirken der Fotosynthesereaktionen erklären",
+  "b2af076e-d885-5675-be16-fc94881c14e6": "Das Ahornblatt im Mitmachmuseum",
+  "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38": "Zellatmung als Energieumwandlung erklären",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "8678d0b5-8b74-5b01-8143-91bfea1e4482": "Bedeutung von Fotosynthese und Zellatmung erklären"
+ },
+ "cost": {
+  "coachUsd": 0.7855,
+  "learnerUsd": 0.1924,
+  "totalUsd": 0.9779
+ },
+ "startedAt": "2026-12-25T09:15:29.457Z",
+ "finishedAt": "2026-12-25T09:17:53.640Z",
+ "transcript": [
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wortgleichung der Fotosynthese angeben und deuten\n\nDu hast bisher gezeigt, dass Licht, CO₂ und Wasser nötig sind und dass Zucker, Stärke und Sauerstoff entstehen. Jetzt fasst du das in einer Zeile zusammen.\n\n**Ein Gedankenanstoß:** Eine junge Sonnenblume wächst am Fenster, und du gießt sie nur mit Wasser. Im Gießwasser steckt kein Zucker. Wie kommt dann Zucker in die Blätter?\n\nWillst du zuerst deine eigene Idee aufschreiben, oder soll ich die Wortgleichung kurz erklären? Du kannst auch direkt mit der Aufgabe starten.\n\n**Aufgabe: Die vertauschten Schilder**\n\nGrüne Algen im Wasser betreiben Fotosynthese wie grüne Blätter. Im Fachraum misst eine Klasse die Gase im Wasser. In den Beispieldaten nimmt im Licht die Menge von Gas X ab und die von Gas Y zu. Ohne Algen bleiben beide Werte gleich. Ein Schild heißt „Sauerstoff“, das andere „Kohlenstoffdioxid“.\n\n1. Schreib die Wortgleichung der Fotosynthese auf.\n2. Wie ordnest du die Schilder X und Y zu, wenn die Fotosynthese die Änderungen bestimmt? Begründe mit der Richtung des Pfeils.\n3. Die Algen speichern einen Teil des Zuckers als Stärke. Soll deshalb Stärke den Traubenzucker in der Gleichung ersetzen? Erkläre."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wortgleichung der Fotosynthese angeben und deuten\n\nBevor wir einsteigen: Zu dieser Einheit sind 4 Lernkarten fällig. Möchtest du sie zuerst durchgehen? Sonst starten wir direkt mit dem Thema.\n\n**Einstieg:** Eine junge Sonnenblume steht am Fenster, und du gießt sie nur mit Wasser. Im Gießwasser steckt kein Zucker. Woher kommt dann der Zucker in ihren Blättern?\n\nSchreib mir deine erste Idee. Wenn du schon weißt, wie die Wortgleichung der Fotosynthese lautet, schreib sie gern dazu. Wenn du unsicher bist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Sonnenblume stellt den Zucker selbst her, und zwar mit Hilfe vom Licht. Dafür braucht sie wohl Wasser und Kohlenstoffdioxid aus der Luft, und dabei entsteht auch Sauerstoff. Die Wortgleichung wäre dann: Kohlenstoffdioxid + Wasser → (Licht, Chlorophyll) Traubenzucker + Sauerstoff.",
+   "coach": [
+    "Das stimmt. Du hast die Gleichung richtig aufgeschrieben. Du hast auch das Licht und das Chlorophyll an den Pfeil geschrieben und nicht zu den Stoffen gezählt. Das Licht liefert die Energie, aber keinen Baustein des Zuckers.\n\nJetzt wendest du es an:\n\n**Die vertauschten Schilder**\nGrüne Algen im Wasser betreiben Fotosynthese wie grüne Blätter. Im Fachraum misst eine Klasse die Gase im Wasser. In den Beispieldaten nimmt im Licht die Menge von Gas X ab und die von Gas Y zu. Ohne Algen bleiben beide Werte gleich. Ein Schild heißt „Sauerstoff\", das andere „Kohlenstoffdioxid\".\n\n1. Wie ordnest du die Schilder X und Y zu, wenn die Fotosynthese die Änderungen bestimmt? Begründe mit der Richtung des Pfeils.\n2. Die Algen speichern einen Teil des Zuckers als Stärke. Soll deshalb Stärke den Traubenzucker in der Gleichung ersetzen? Erkläre."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Gas X nimmt im Licht ab, also wird es verbraucht. Verbraucht wird auf der linken Seite des Pfeils, und da steht Kohlenstoffdioxid. Also ist X = Kohlenstoffdioxid. Gas Y nimmt zu, also entsteht es. Entstehen tut es auf der rechten Seite des Pfeils, und da steht Sauerstoff. Also ist Y = Sauerstoff. Kurzer Check: Ohne Algen bleiben beide Werte gleich, das passt, weil dann keine Fotosynthese läuft.\n\n2. Nein, Stärke soll den Traubenzucker in der Gleichung nicht ersetzen. Traubenzucker ist das Produkt, das bei der Fotosynthese direkt entsteht. Die Stärke bauen die Algen erst danach daraus auf, um den Zucker zu speichern. Das ist ein weiterer Schritt und gehört nicht zur Fotosynthese-Gleichung selbst.",
+   "coach": [
+    "Das Lernziel „Wortgleichung der Fotosynthese angeben und deuten\" ist aus meiner Sicht gemeistert und gespeichert.\n\n- **Gleichung:** Du hast sie vollständig und richtig aufgeschrieben. Beide Ausgangsstoffe und beide entstehenden Stoffe stehen da. Licht und Chlorophyll hast du an den Pfeil gesetzt und nicht zu den Stoffen gezählt.\n- **Zuordnung:** Du hast X und Y über die Pfeilrichtung bestimmt. Was verbraucht wird, steht links, also X = Kohlenstoffdioxid. Was entsteht, steht rechts, also Y = Sauerstoff. Den Kontrollversuch ohne Algen hast du richtig eingeordnet.\n- **Stärke:** Du hast sauber getrennt. Der Traubenzucker entsteht bei der Fotosynthese. Die Stärke wird erst danach als Speicher daraus aufgebaut.\n\nZu dieser Einheit sind noch 4 Lernkarten fällig. Möchtest du sie als Nächstes durchgehen? Danach schlage ich dir als neues Thema vor: „Zusammenwirken der Fotosynthesereaktionen erklären\".\n\nPasst das für dich, oder möchtest du vorher noch etwas zur Fotosynthese fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "32483d30-2162-50a5-a6cc-05b7f2467ab1"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zusammenwirken der Fotosynthesereaktionen erklären\n\n**Einstieg:** Am Abend wird es im Garten dunkel. Ein Salatblatt hat noch Wasser und Kohlenstoffdioxid. Trotzdem hört es bald auf, Zucker zu bilden. Das ist merkwürdig, weil die letzten Schritte des Zuckeraufbaus selbst kein Licht brauchen.\n\nWas meinst du: Warum hört die Zuckerbildung im Dunkeln trotzdem bald auf? Schreib mir deine erste Idee. Wenn du das noch nicht erklären kannst, zeige ich dir ein Modell mit zwei Arbeitsplätzen im Chloroplasten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel „Wortgleichung der Fotosynthese\" ist gespeichert. Beim nächsten Mal machen wir mit dem Zusammenwirken der Fotosynthesereaktionen weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zusammenwirken der Fotosynthesereaktionen erklären\n\nBevor wir einsteigen: Heute sind 4 Lernkarten aus dieser Einheit fällig. Möchtest du zuerst die Karten üben, oder machen wir direkt mit dem Lernziel weiter?\n\nZum Einstieg: Am Abend wird es im Garten dunkel. Ein Salatblatt bekommt noch Wasser und Kohlenstoffdioxid. Es hört aber bald auf, daraus Zucker zu bilden, obwohl die letzten Schritte selbst kein Licht brauchen. Was könnte deiner Meinung nach der Grund sein? Schreib mir gern deine erste Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir anhand eines Modells mit „Akkus“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ohne Licht fehlt vielleicht etwas, das die Pflanze für die letzten Schritte braucht, zum Beispiel Energie. Im Dunkeln können die Lichtreaktionen nicht mehr ablaufen, und dann gibt es wohl keinen Nachschub an Energieträgern für den Zuckerbau.\n\nDie Lernkarten würde ich danach gern auch noch machen.",
+   "coach": [
+    "Das trifft den Kern. Im Dunkeln fehlt der Nachschub an geladenen Energieträgern, und der Zuckeraufbau braucht genau diese Energie. Dein Gedanke fehlt noch an einer Stelle: Der Vorrat an geladenen „Akkus“ ist klein. Er reicht nur kurz, deshalb hört der Zuckeraufbau „bald“ auf und nicht sofort.\n\nDas Modell dazu: Am ersten Arbeitsplatz fängt Chlorophyll Licht ein und lädt damit die Akkus. Dabei wird Lichtenergie in chemische Energie umgewandelt. Am zweiten Platz nutzt das Blatt die geladenen Akkus, um aus Kohlenstoffdioxid Zucker aufzubauen. Die leeren Akkus gehen zurück zum ersten Platz und werden dort neu geladen. Bei Licht laufen beide Plätze gleichzeitig.\n\nJetzt bist du dran:\n\n**Ein Dach aus zwei Hälften**\nEin Modell für ein Erdbeerblatt hat ein geteiltes Dach. Unter einer Hälfte werden Akkus geladen, unter der anderen wird mit ihrer Energie Zucker aufgebaut. Am Anfang sind die Akkus leer. Wasser und Kohlenstoffdioxid sind vorhanden.\n\n1. Du darfst nur eine Hälfte beleuchten. Welche wählst du, wenn das Modell länger Zucker bilden soll? Beschreibe den Weg der Energie und erkläre, was bei der anderen Wahl geschieht.\n2. Nun ist das ganze Dach hell. Während Zucker entsteht, lädt das Modell mehr leere Akkus auf, als es geladene verbraucht. Wie verändert sich der Vorrat an geladenen Akkus? Was ändert sich am Vorrat, wenn die Zuckerbildung schneller Akkus entlädt, als neue geladen werden? Begründe beide Antworten.\n\nDanach starten wir gern die Lernkarten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Hälfte beleuchten?**\nIch wähle die Hälfte, unter der die Akkus geladen werden (Lichtreaktion). Weg der Energie: Licht → Chlorophyll fängt es ein → Lichtenergie wird in chemische Energie umgewandelt → die Akkus werden geladen → sie gehen zur dunklen Hälfte → dort wird mit ihrer Energie aus Kohlenstoffdioxid Zucker aufgebaut → die leeren Akkus gehen zurück und werden wieder geladen. Die Zuckerhälfte braucht selbst kein Licht, nur geladene Akkus. So läuft der Kreislauf weiter, solange Licht da ist.\n\nBei der anderen Wahl (Licht nur über der Zuckerhälfte): Am Anfang sind die Akkus leer, und unter dem hellen Zuckerdach wird nichts geladen. Die Zuckerbildung kann also nicht starten, weil die Energie fehlt. Das Licht dort nützt nichts, weil dort kein Chlorophyll-Platz zum Laden ist. Es entsteht kein Zucker.\n\n**2. Ganzes Dach hell**\n- Wenn mehr leere Akkus geladen als geladene verbraucht werden: Der Vorrat an geladenen Akkus steigt, denn es kommen mehr dazu, als wegfallen. (Er kann aber nur bis zu einer Grenze steigen, weil die Zahl der Akkus insgesamt begrenzt ist.)\n- Wenn die Zuckerbildung schneller Akkus entlädt, als neue geladen werden: Der Vorrat sinkt, denn es werden mehr geladene verbraucht, als nachkommen. Dann wird die Zuckerbildung irgendwann gebremst, weil geladene Akkus knapp werden.\n\nIst meine Begründung bei Teil 2 so vollständig, oder fehlt etwas?",
+   "coach": [
+    "Deine Antworten sind vollständig, auch Teil 2. Aus meiner Sicht ist das Lernziel „Zusammenwirken der Fotosynthesereaktionen erklären“ gemeistert, und ich habe es gespeichert.\n\n- **Teil 1:** Du hast den Weg der Energie richtig beschrieben. Das Licht wird von Chlorophyll eingefangen, Lichtenergie wird in chemische Energie umgewandelt, und damit werden die Akkus geladen. Die Akkus liefern die Energie für den Zuckeraufbau und gehen leer zurück. Bei der anderen Wahl entsteht kein Zucker, weil nirgends geladen wird. Dass die Zuckerhälfte selbst kein Licht braucht, hast du ebenfalls erkannt.\n- **Teil 2:** Mehr Laden als Verbrauchen lässt den Vorrat steigen. Dein Zusatz, dass es eine Obergrenze gibt, passt gut zum Modell. Schnelleres Entladen als Laden lässt den Vorrat sinken und bremst irgendwann die Zuckerbildung. Daraus folgt auch, warum der Zuckeraufbau im Dunkeln bald zum Erliegen kommt.\n\nDazu steht noch deine Frage nach den Lernkarten. Heute sind 4 Lernkarten aus dieser Einheit fällig. Soll ich sie jetzt starten? Danach würde ich dir als nächstes Ziel „Das Ahornblatt im Mitmachmuseum“ vorschlagen. Das ist eine Prüfung zur Wortgleichung der Fotosynthese und zum Zusammenhang von Licht und Zuckerbildung. Du kannst aber auch bei diesem Ziel noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "32483d30-2162-50a5-a6cc-05b7f2467ab1",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b2af076e-d885-5675-be16-fc94881c14e6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 4 fälligen Lernkarten sind gestartet. Du übst sie in der Kartenansicht. Sag mir einfach Bescheid, wenn du fertig bist. Dann machen wir mit „Das Ahornblatt im Mitmachmuseum“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-j7",
+      "expectedStateVersion": 32
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Plain \"weiter\" wählt den Vorschlag, also aktiviere ich die Prüfung.",
+    "Dein aktives Lernziel: Das Ahornblatt im Mitmachmuseum\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich keine Teile prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen. Antworten kannst du schreiben oder sprechen.\n\n---\n\nIn einem erfundenen Museum kannst du in ein riesiges Modell eines Ahornblatts steigen. An der Eingangstafel fehlt der Text. Drinnen gibt es eine Ladestation und eine Werkbank für den Zucker. Zwischen beiden laufen Karten im Kreis. Sie stehen für die Energieträger im Blatt.\n\n**A · Die erste Runde.**\nSchreib die Wortgleichung für die ganze Fotosynthese auf die Tafel. Wo vermerkst du das Licht in der Gleichung?\n\nEin Rohr führt gewöhnliche Luft zur Werkbank. Eine Besucherin schlägt vor, das Rohr stattdessen an eine Flasche mit reinem Sauerstoff anzuschließen. Licht und Wasser gibt es weiterhin. Was passiert mit der Zuckerbildung, sobald die ursprüngliche Luft aus dem Modell verdrängt ist? Begründe mit der Wortgleichung. Welche Rolle spielt Sauerstoff darin?\n\nDas Modell bekommt wieder Luft. Die Lampe leuchtet. Alle nötigen Stoffe sind da. Trotzdem entsteht kein Zucker. Genau ein Fehler ist möglich. Entweder lädt die Station keine Karten auf, oder die Werkbank nimmt keine geladenen Karten an. Beim Start sind alle Karten leer. Kurz darauf liegen alle geladen vor der Werkbank.\n\nWo steckt der Fehler? Begründe mit der Energieumwandlung im Blatt und dem Weg der Karten. Was würdest du beim anderen Fehler sehen?\n\n**B · Die nächste Runde.**\nJetzt funktioniert das Modell. Die Lampe bleibt an. Es gibt vierzehn Karten. Jede Karte darf pro Runde nur einmal geladen und einmal entladen werden. Vor und nach einer Runde liegen jeweils sieben geladene Karten bereit. Dazwischen hat die Ladestation sieben leere Karten neu aufgeladen. Nur die Werkbank kann Karten entladen. Dabei stellt sie Zucker her.\n\nToni meint, am Ende seien genauso viele Karten geladen wie am Anfang. Also habe die Werkbank im Licht geruht. Prüfe beides. Wie viele Karten hat die Werkbank genutzt? Erkläre damit, wie die lichtunabhängigen Schritte im hellen Blatt ablaufen können.\n\n**C · Licht aus.**\nNun geht die Lampe aus. Sieben Karten sind geladen, Kohlenstoffdioxid und Wasser sind da. Toni meint, die Werkbank heiße lichtunabhängig und stelle deshalb die ganze Nacht Zucker her. Was geschieht wirklich? Begründe.\n\n---\n\nSchick mir deine Antworten gesammelt, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b2af076e-d885-5675-be16-fc94881c14e6"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b2af076e-d885-5675-be16-fc94881c14e6",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2af076e-d885-5675-be16-fc94881c14e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2af076e-d885-5675-be16-fc94881c14e6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe: Das Ahornblatt im Mitmachmuseum**\n\n**A · Die erste Runde**\n\n*Wortgleichung auf der Tafel:*\nKohlenstoffdioxid + Wasser → (Licht, Chlorophyll) → Traubenzucker + Sauerstoff\n\nDas Licht schreibe ich über den Reaktionspfeil, weil es kein Stoff ist, der verbraucht wird. Es liefert die Energie. Das Chlorophyll schreibe ich dazu, weil es das Licht einfängt.\n\n*Rohr mit reinem Sauerstoff:*\nSobald die ursprüngliche Luft verdrängt ist, kommt kein Kohlenstoffdioxid mehr an der Werkbank an. Reiner Sauerstoff enthält keins. Kohlenstoffdioxid steht aber links in der Gleichung und ist der Ausgangsstoff für den Zucker. Ohne ihn kann die Werkbank keinen Zucker bauen, obwohl Licht und Wasser da sind. Die Zuckerbildung hört also auf. Sauerstoff steht rechts in der Gleichung. Er ist ein Produkt, das das Blatt abgibt, und kein Ausgangsstoff. Mehr Sauerstoff im Rohr hilft der Zuckerbildung deshalb nicht.\n\n*Kein Zucker trotz Lampe und allen Stoffen:*\nDer Fehler steckt an der Werkbank. Sie nimmt keine geladenen Karten an. Begründung: Zu Beginn sind alle Karten leer, und kurz danach liegen alle geladen vor der Werkbank. Die Ladestation funktioniert also. Sie wandelt Lichtenergie in chemische Energie um und lädt damit die Karten. Die geladenen Karten kommen auch bei der Werkbank an. Dort werden sie aber nicht entladen, also wird ihre Energie nicht für den Zuckeraufbau genutzt. Es gehen keine leeren Karten zurück, deshalb bleiben alle geladen.\n\n*Beim anderen Fehler (Station lädt nicht):*\nDann blieben alle Karten leer. Vor der Werkbank läge keine geladene Karte. Die Werkbank hätte keine Energie und könnte keinen Zucker bauen. Die Karten würden leer im Kreis laufen oder liegen bleiben.\n\n**B · Die nächste Runde**\n\nRechnung: 14 Karten. Vor der Runde sind 7 geladen und 7 leer.\n- Die Ladestation lädt 7 leere Karten auf: 7 + 7 = 14 geladene.\n- Nur die Werkbank entlädt. Damit am Ende wieder 7 geladen sind, muss sie 14 − 7 = 7 Karten entladen haben.\n\nProbe: 7 geladen + 7 neu geladen − 7 entladen = 7. Das passt.\n\nToni hat mit der ersten Aussage recht: Am Ende sind genauso viele Karten geladen wie am Anfang. Sein Schluss ist aber falsch. Die Werkbank hat 7 Karten genutzt und dabei Zucker hergestellt. Sie hat nicht geruht. Die Anzahl bleibt gleich, weil die Ladestation genauso viele nachlädt, wie die Werkbank verbraucht. Das ist ein Fließgleichgewicht.\n\nDie lichtunabhängigen Schritte brauchen selbst kein Licht. Sie brauchen aber geladene Karten. Im hellen Blatt liefert die Lichtreaktion ständig Nachschub. Beide Plätze arbeiten gleichzeitig, und die Werkbank kann durchgehend Zucker aufbauen.\n\n**C · Licht aus**\n\nToni hat nicht recht. Die Werkbank braucht die geladenen Karten, die nur mit Licht geladen werden. Mit den 7 geladenen Karten kann sie noch kurz Zucker bauen. Dabei werden diese 7 Karten entladen. Die leeren Karten gehen zur Ladestation zurück, aber dort werden sie ohne Licht nicht neu geladen. Danach sind alle 14 Karten leer, obwohl Kohlenstoffdioxid und Wasser noch da sind. Die Zuckerbildung kommt zum Erliegen und läuft nicht die ganze Nacht. „Lichtunabhängig\" heißt nur, dass die Werkbank das Licht nicht direkt braucht. Sie hängt trotzdem von den Energieträgern ab, die durch die Lichtreaktion geladen werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Das Ahornblatt im Mitmachmuseum“ mit **20 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Teilen**\n- **A1 (4/4):** Deine Wortgleichung hat alle vier Stoffe in der richtigen Richtung. Das Licht hast du über dem Pfeil als Energiequelle eingeordnet. Das Chlorophyll als Lichtfänger war ein guter Zusatz.\n- **A2 (4/4):** Mit reinem Sauerstoff fehlt das Kohlenstoffdioxid als Kohlenstoffquelle, und die Zuckerbildung stoppt. Sauerstoff hast du richtig als Produkt rechts vom Pfeil erkannt.\n- **A3 (4/4):** Alle Karten sind geladen, also hat die Ladestation Lichtenergie umgewandelt. Der Fehler liegt deshalb an der Werkbank. Beim anderen Fehler würden alle Karten leer bleiben.\n- **B (4/4):** Die Rechnung stimmt: 7 + 7 − 7 = 7. Die Werkbank hat 7 Karten genutzt. Toni hat beim gleichen Bestand recht, schließt daraus aber falsch. Der Bestand bleibt gleich, weil die Ladestation genauso viel nachliefert, wie die Werkbank verbraucht. Das hast du gut mit dem Fließgleichgewicht erklärt.\n- **C (4/4):** Der Vorrat von 7 Karten reicht noch kurz. Ohne Licht wird danach nicht mehr geladen, und die Zuckerbildung stoppt. „Lichtunabhängig“ heißt nur, dass die Werkbank kein Licht direkt braucht.\n\nDie Musterlösung geht genauso vor wie du. Es gibt nichts Wichtiges, das bei dir fehlt.\n\nAls Nächstes schlägt das System „Zellatmung als Energieumwandlung erklären“ vor. Passt das für dich, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b2af076e-d885-5675-be16-fc94881c14e6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b2af076e-d885-5675-be16-fc94881c14e6",
+      "expectedStateVersion": 37,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b2af076e-d885-5675-be16-fc94881c14e6",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 16
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zellatmung als Energieumwandlung erklären\n\nIn einem dunklen Küchenschrank treibt eine Kartoffel aus. Woher nimmt der helle Trieb die Energie zum Wachsen? Licht gibt es dort ja nicht.\n\nSchreib mir gern deine erste Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8678d0b5-8b74-5b01-8143-91bfea1e4482"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.3
+   }
+  }
+ ]
+}

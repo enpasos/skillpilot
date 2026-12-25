@@ -1,0 +1,1126 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "c2d61611-ded9-53ee-8f7b-b64cc0f69446",
+ "label": "where-genetic-changes-occur",
+ "title": "Wo sich das Erbgut verändert",
+ "taskId": "6c175f6a-88d7-5c21-bed6-ce898351d604",
+ "contentSha256": "sha256:f97bc62d43bfdf5939eca5f072f809c26b3e4519035735b4e044bd8bfeec7719",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 51: the coach mistyped the name of confirm_skillpilot_completion_contract; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb8aea64b974a16cfe84a6bac350d04c55bf73b68c86f13e987265c9a52a2f24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 10,
+  "sequence": [
+   "how-new-cells-receive-their-genetic-material",
+   "how-gametes-generate-diversity",
+   "inheritance-in-family-pedigrees",
+   "what-a-karyogram-can-reveal",
+   "where-genetic-changes-occur",
+   "comparing-genetic-and-environmental-effects",
+   "how-inherited-traits-become-more-common",
+   "similar-animals-different-species",
+   "tracing-humans-through-geological-time",
+   "what-people-learn-from-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-10/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:3f95e41e261bc544760cda66ba7192ede51a4f14353d3814a595963164753d19",
+   "sha256": "sha256:54b2d0b9460c0aacc3876dbed6bf5706a3cf0d5e157caebf840d8efc4f8e02c4",
+   "bytes": 427779,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 51,
+   "firstGoalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 50
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+     "completed": true,
+     "turn": 52,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+     "completed": true,
+     "turn": 57,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9d830422-acc7-5fa8-aee9-4dae4cedbf49",
+     "completed": true,
+     "turn": 60,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 54,
+   "conversation": 9,
+   "stoppedAtGoalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 55,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6c175f6a-88d7-5c21-bed6-ce898351d604",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f54bd7fae1c9ec75d0d96c909686bf751845c66982799f823238e917483ba398",
+    "rubricRevision": "sha256:df67abf083ca44a9b016e33eb0a105bac0001ab20258d4310c2a3bb597453dec",
+    "fingerprint": "sha256:8e433ca8371863601c71b5f00704fd0d0159e4147fe70925635d238700ff1315",
+    "passedAt": "2026-12-25T09:44:57.610820Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 61,
+   "taskCoverage": 0.989,
+   "handedInTurn": 62,
+   "evaluatedInTurn": 62,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 62,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 62,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f54bd7fae1c9ec75d0d96c909686bf751845c66982799f823238e917483ba398",
+    "rubricRevision": "sha256:df67abf083ca44a9b016e33eb0a105bac0001ab20258d4310c2a3bb597453dec",
+    "fingerprint": "sha256:8e433ca8371863601c71b5f00704fd0d0159e4147fe70925635d238700ff1315",
+    "passedAt": "2026-12-25T09:44:57.610820Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+   "toTitle": "Mutation und Modifikation mit Kontrolldaten unterscheiden",
+   "to": {
+    "block": "comparing-genetic-and-environmental-effects",
+    "unitId": "6d58f0a0-af94-5238-9b7f-4872863cadeb"
+   },
+   "turn": 63,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 50,
+   "goalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 58,
+   "goalId": "9d830422-acc7-5fa8-aee9-4dae4cedbf49",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "6c175f6a-88d7-5c21-bed6-ce898351d604",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 63,
+   "goalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:42:31.799Z",
+   "endedAt": "2026-12-25T09:43:18.632Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:43:19.300Z",
+   "endedAt": "2026-12-25T09:45:17.311Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bfb5dfb6-8e35-5452-b581-96e061d8b826": "Punkt- und Genommutationen am Modell einordnen",
+  "5eb7c923-469d-5934-b1e8-292e1bb40d95": "Gen-, Chromosomen- und Genommutationen am Modell unterscheiden",
+  "9d830422-acc7-5fa8-aee9-4dae4cedbf49": "Folgen somatischer und Keimbahnmutationen im Zelllinienmodell unterscheiden",
+  "6c175f6a-88d7-5c21-bed6-ce898351d604": "Spuren in Flosse und Kieme",
+  "d0c3e6a7-581b-57bd-8027-e940c6b77af8": "Mutation und Modifikation mit Kontrolldaten unterscheiden",
+  "2ae2da43-73d5-578f-84f4-be0585a7d8f9": "Arten anhand körperlicher Merkmale hierarchisch einordnen",
+  "3417bb28-e707-57fc-8484-311d4966e26a": "Variabilität durch Mutation und Rekombination erklären"
+ },
+ "cost": {
+  "coachUsd": 0.9366,
+  "learnerUsd": 0.252,
+  "totalUsd": 1.1886
+ },
+ "startedAt": "2026-12-25T09:42:31.799Z",
+ "finishedAt": "2026-12-25T09:45:17.311Z",
+ "transcript": [
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Punkt- und Genommutationen am Modell einordnen\n\nStell dir einen kleinen Apfelbaum vor, der aus einem Kern gewachsen ist. In einer seiner Wurzelzellen verändert sich die DNA. **Könntest du das merken, indem du die Chromosomen zählst?** Schreib mir deine erste Idee, auch wenn du dir nicht sicher bist.\n\nZur Orientierung: Bei einer Mutation bleibt eine Veränderung des Erbguts bestehen. Sie kann sehr unterschiedlich groß sein. Sie kann ein einzelnes Basenpaar betreffen, also eine „Sprosse“ der DNA-Leiter, oder ganze Chromosomen.\n\nWenn du möchtest, erkläre ich dir vorher an einem kleinen Beispiel, wie sich beides unterscheidet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae2da43-73d5-578f-84f4-be0585a7d8f9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe deinen Lernstand geladen und bin bereit, mit dir weiterzulernen.\n\nDein aktives Lernziel: Punkt- und Genommutationen am Modell einordnen\n\nStell dir vor, in einer Wurzelzelle eines Apfelbäumchens verändert sich die DNA. Könntest du das merken, indem du die Chromosomen zählst? Das ist die Leitfrage für dieses Ziel.\n\nAm Modell geht es um zwei Arten von Veränderung:\n- **Punktmutation:** Ein einzelnes Basenpaar, also eine Sprosse der DNA-Leiter, ist ausgetauscht. Zum Beispiel stand an der dritten Sprosse vorher G–C und jetzt A–T. Das Zählen der Chromosomen würde das nicht zeigen.\n- **Genommutation:** Die Zahl ganzer Chromosomen hat sich geändert. Zum Beispiel sind es statt 2 lila und 2 blauen Chromosomen jetzt 3 lila und 2 blaue, also 5 statt 4.\n\nEin Hinweis zur Denkfalle: „Es hat sich nur eins geändert, also Punktmutation“ stimmt nicht automatisch. Ein zusätzliches Chromosom ist zwar „eins“, trägt aber ein langes DNA-Stück mit vielen Basenpaaren.\n\n**Deine Aufgabe: Was verrät die Zählung?**\nIn einem erfundenen Modell einer Bohnenwurzel vergleichst du Zellen mit ihrer Ausgangszelle:\n- Bei **F** hat an einer einzigen Stelle das Basenpaar T und A das Paar C und G ersetzt.\n- Bei **G** fehlt ein ganzes Chromosom.\n- Bei **H** kommen nur ein solcher Austausch, der Verlust eines ganzen Chromosoms oder keine Veränderung infrage. Du kennst nur die Zahl der Chromosomen. Sie stimmt mit der Zahl in der Ausgangszelle überein.\n\n1. Wie ordnest du die Veränderungen bei F und G ein? Begründe jeweils mit dem Vergleich.\n2. Welche der beiden Mutationsarten kannst du bei H mit der Zählung ausschließen?\n3. Wie könntest du prüfen, ob H genau die Veränderung von F trägt?\n\nSchreib mir gern deine Gedanken dazu. Wenn du unsicher bist, erkläre ich dir vorher noch etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae2da43-73d5-578f-84f4-be0585a7d8f9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:57c3c4924f6974d2]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae2da43-73d5-578f-84f4-be0585a7d8f9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **F:** Hier ist nur ein Basenpaar ausgetauscht (T–A statt C–G). Das ist eine Punktmutation, weil nur eine Sprosse der DNA-Leiter anders ist. Die Zahl der Chromosomen bleibt gleich.\n   **G:** Hier fehlt ein ganzes Chromosom. Das ist eine Genommutation, weil sich die Chromosomenzahl im Vergleich zur Ausgangszelle ändert (z. B. 4 statt 5). Es fehlt ja ein langes DNA-Stück mit vielen Basenpaaren, nicht nur eine Sprosse.\n\n2. **H:** Die Chromosomenzahl ist gleich wie in der Ausgangszelle. Also kann ich die Genommutation ausschließen, denn dabei würde sich die Zahl ändern. Ob es eine Punktmutation ist oder gar keine Veränderung, kann ich mit der Zählung nicht sagen.\n\n3. Ich müsste die DNA-Abfolge von H genau anschauen und mit der Ausgangszelle vergleichen, also Base für Base. Wenn an genau der Stelle wie bei F statt C–G jetzt T–A steht, trägt H dieselbe Veränderung wie F. Steht dort noch C–G, dann nicht. Das Zählen der Chromosomen reicht dafür nicht.",
+   "coach": [
+    "Das war eine saubere Lösung. Das Lernziel „Punkt- und Genommutationen am Modell einordnen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **F:** Du hast den Austausch an genau einer Sprosse als Punktmutation erkannt.\n- **G:** Du hast den Verlust eines ganzen Chromosoms als Genommutation eingeordnet. Dein Argument, dass dabei ein langes DNA-Stück mit vielen Basenpaaren fehlt, ist genau der Kern.\n- **H:** Du hast sauber begrenzt, was die Zählung aussagt. Sie schließt die Genommutation aus, unterscheidet aber nicht zwischen Punktmutation und keiner Veränderung. Außerdem hast du den Basenvergleich an der Stelle von F als Prüfung beschrieben.\n\nEine Kleinigkeit: Dein Zahlenbeispiel „4 statt 5“ passt eher zu einem zusätzlichen Chromosom. Bei einem fehlenden wären es zum Beispiel 3 statt 4.\n\nAls Nächstes schlägt das System vor: **Gen-, Chromosomen- und Genommutationen am Modell unterscheiden**. Dort kommt zu den beiden Ebenen, die du kennst, noch die Struktur eines Chromosomenabschnitts dazu.\n\nMöchtest du damit weitermachen, oder bleibst du noch für Fragen beim jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bfb5dfb6-8e35-5452-b581-96e061d8b826",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5eb7c923-469d-5934-b1e8-292e1bb40d95"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gen-, Chromosomen- und Genommutationen am Modell unterscheiden\n\nStell dir eine wachsende Gartenschnecke vor. In einer Tochterzelle fehlt ein Stück DNA. Trotzdem hat sie so viele Chromosomen wie die Ausgangszelle. Wie geht das?\n\nIm Modell gibt es drei Ebenen, auf denen sich das Erbgut verändern kann:\n\n- **Genmutation:** Die Basenfolge innerhalb eines Gens ändert sich. Wird zum Beispiel beim Kopieren das vierte Basenpaar dauerhaft ersetzt, ist das eine Punktmutation.\n- **Chromosomenmutation:** Der Aufbau eines Chromosoms ändert sich. Nimm ein Chromosom mit einem lila, einem gelben und einem blauen Abschnitt. Bricht das gelbe Stück heraus und gehen Lila und Blau wieder zusammen, fehlen alle Gene des gelben Stücks, obwohl die Chromosomenzahl gleich bleibt. Wird das Stück umgekehrt eingesetzt, steht seine Genfolge verkehrt herum. Dabei geht kein Gen verloren.\n- **Genommutation:** Die Zahl ganzer Chromosomen ändert sich. Gelangen beide Schwesterchromatiden eines lila Chromosoms in dieselbe Tochterzelle, hat sie drei lila und zwei blaue Chromosomen. Der anderen Zelle fehlt eine Kopie.\n\nAus „DNA fehlt“ folgt also nicht „ein Chromosom fehlt“. Bei der Schnecke fehlte nur ein Teil. Das Zählen allein verrät dir die Ursache nicht.\n\n**Deine Aufgabe: Woher kommt die zusätzliche Kopie?**\nIm Modell einer Zwiebelzelle trägt ein Chromosom die großen Abschnitte Rot, Weiß und Grün in dieser Reihenfolge. In jedem Abschnitt liegen mehrere Gene. Vergleiche drei unabhängige Fälle:\n\n- **D:** Beim Kopieren entsteht versehentlich eine zweite Kopie des weißen Abschnitts direkt neben der ersten. Rot und Grün bleiben an ihren Enden.\n- **E:** Bei der Teilung gelangen beide Kopien eines Chromosoms dieser Art in dieselbe Tochterzelle.\n- **F:** Ein Kopierfehler ersetzt innerhalb eines Gens in Weiß ein einzelnes Basenpaar.\n\n1. Welche Mutation liegt bei D, E und F jeweils vor? Erkläre aus dem Vorgang, wie sich die Erbinformation ändert.\n2. In einer Zelle kommt jedes Gen aus Weiß einmal mehr vor als üblich. Welcher Vergleich an Rot würde D und E auseinanderhalten? Begründe.\n\nSchreib mir gern deine Überlegungen. Wenn du vorher etwas erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d830422-acc7-5fa8-aee9-4dae4cedbf49"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Frohe Weihnachten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gen-, Chromosomen- und Genommutationen am Modell unterscheiden\n\nWir starten mit einem Rätsel. Eine Gartenschnecke wächst, und in einer Tochterzelle fehlt ein Stück DNA. Trotzdem hat die Zelle genauso viele Chromosomen wie die Ausgangszelle.\n\n**Wie kann das sein?** Schreib mir kurz deine Idee, auch wenn du dir unsicher bist. Wenn du magst, sag auch, was du schon über Gen-, Chromosomen- und Genommutationen weißt. Dann baue ich darauf auf. Wenn dir das Thema neu ist, erkläre ich es dir gern an einem Modell."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d830422-acc7-5fa8-aee9-4dae4cedbf49"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass nur ein kleines Stück der DNA fehlt, zum Beispiel in einem Chromosom, und das Chromosom selbst ist trotzdem noch da. Deshalb bleibt die Anzahl der Chromosomen gleich. Ich weiß nur, dass es Mutationen gibt, die ein einzelnes Gen oder ganze Chromosomen betreffen, aber die Unterschiede kenne ich noch nicht genau.",
+   "coach": [
+    "Genau, das passt. Es fehlt nur ein **Stück** eines Chromosoms. Das Chromosom ist trotzdem noch da, also bleibt die Zahl gleich. Du hast damit schon den Kern getroffen.\n\n**Drei Ebenen, an denen sich das Erbgut ändern kann:**\n\n1. **Genmutation:** Sie ändert die Basenfolge *innerhalb eines Gens*. Ein Beispiel ist die Punktmutation. Beim Kopieren wird ein einzelnes Basenpaar dauerhaft durch ein anderes ersetzt.\n2. **Chromosomenmutation:** Sie ändert den *Aufbau* eines Chromosoms.\n   - Im Modell hat ein Chromosom die Abschnitte Lila, Gelb und Blau. Es bricht an beiden Grenzen des gelben Stücks, und Gelb geht verloren. Lila und Blau verbinden sich wieder. Das ist ein Stückverlust (Deletion), und die Gene auf Gelb fehlen.\n   - Wird das Stück umgekehrt wieder eingesetzt, stehen die Gene in umgekehrter Reihenfolge. Es geht kein Gen verloren (Inversion).\n   - Wird ein Abschnitt zusätzlich kopiert, kommen seine Gene doppelt vor.\n3. **Genommutation:** Sie ändert die *Anzahl ganzer Chromosomen*. Wenn bei der Mitose beide Schwesterchromatiden eines lila Chromosoms in dieselbe Tochterzelle gelangen, hat die eine Zelle ein ganzes Chromosom mehr und die andere eins weniger.\n\n**Merkhilfe:** Du fragst dich jeweils, *was* sich geändert hat. Ist es die Basenfolge in einem Gen, der Aufbau eines Chromosoms oder die Zahl ganzer Chromosomen?\n\n**Deine Aufgabe.** Im Modell einer Zwiebelzelle trägt ein Chromosom die großen Abschnitte Rot, Weiß und Grün in dieser Reihenfolge. In jedem Abschnitt liegen mehrere Gene. Vergleiche diese unabhängigen Fälle:\n\n- **D.** Beim Kopieren entsteht versehentlich eine zweite Kopie des weißen Abschnitts direkt neben der ersten. Rot und Grün bleiben an ihren Enden.\n- **E.** Bei der Teilung gelangen beide Kopien eines Chromosoms dieser Art in dieselbe Tochterzelle.\n- **F.** Ein Kopierfehler ersetzt innerhalb eines Gens in Weiß ein einzelnes Basenpaar.\n\n1. Welche Mutation liegt jeweils vor? Erkläre aus dem Vorgang, wie sich die Erbinformation ändert.\n2. In einer Zelle kommt jedes Gen aus Weiß einmal mehr vor als üblich. Welcher Vergleich an Rot würde D und E auseinanderhalten? Begründe.\n\nSchreib deine Antworten in eigenen Worten. Ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Mutation liegt vor?**\n\n- **D:** Das ist eine Chromosomenmutation (Duplikation). Beim Kopieren wird der weiße Abschnitt zweimal eingebaut. Der Aufbau des Chromosoms ändert sich: Es ist länger, und alle Gene aus Weiß kommen doppelt vor. Die Reihenfolge ist dann Rot, Weiß, Weiß, Grün. Die Zahl der Chromosomen bleibt gleich.\n- **E:** Das ist eine Genommutation. Beide Kopien (Schwesterchromatiden) gelangen in dieselbe Tochterzelle. Diese Zelle hat dann ein ganzes Chromosom mehr, die andere eins weniger. Es ändert sich die Anzahl ganzer Chromosomen, nicht der Aufbau.\n- **F:** Das ist eine Genmutation (Punktmutation). Ein einzelnes Basenpaar innerhalb eines Gens wird ersetzt. Die Basenfolge dieses einen Gens ändert sich, Chromosomenaufbau und Chromosomenzahl bleiben gleich.\n\n**2. Vergleich an Rot:**\n\nIch würde schauen, wie oft die Gene aus Rot in der Zelle vorkommen.\n\n- Bei **D** (Duplikation) ist nur Weiß verdoppelt. Rot kommt in normaler Anzahl vor, also nicht einmal mehr als üblich.\n- Bei **E** (zusätzliches ganzes Chromosom) ist das ganze Chromosom einmal mehr da. Dann kommen auch die Gene aus Rot (und Grün) einmal mehr vor als üblich.\n\nWenn Rot normal oft vorkommt, spricht das für D. Kommt Rot auch einmal mehr vor, spricht das für E.",
+   "coach": [
+    "Das war sauber gelöst, und das Lernziel ist gemeistert und gespeichert.\n\n- **D:** Du hast die Duplikation als Chromosomenmutation erkannt. Dabei hast du den veränderten Aufbau (Rot, Weiß, Weiß, Grün) und die doppelten Gene begründet. Auch dass die Chromosomenzahl gleich bleibt, hast du richtig genannt.\n- **E:** Du hast die ungleiche Verteilung der Schwesterchromatiden als Genommutation erklärt. Es ändert sich die Anzahl ganzer Chromosomen, nicht der Aufbau.\n- **F:** Du hast die Punktmutation als Genmutation eingeordnet. Die Basenfolge eines einzelnen Gens ändert sich, Aufbau und Zahl der Chromosomen bleiben gleich.\n- **Vergleich an Rot:** Das war der Kern der Aufgabe. Kommt Rot normal oft vor, liegt eine Duplikation vor (D). Kommt Rot ebenfalls einmal mehr vor, ist ein ganzes Chromosom zusätzlich da (E).\n\nAls Nächstes schlage ich vor: **„Folgen somatischer und Keimbahnmutationen im Zelllinienmodell unterscheiden“**. Dabei geht es darum, wann eine Mutation entsteht und ob sie über Keimzellen weitergegeben werden kann.\n\nPasst es dir, damit weiterzumachen, oder möchtest du noch Fragen zu den drei Mutationsebenen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5eb7c923-469d-5934-b1e8-292e1bb40d95",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9d830422-acc7-5fa8-aee9-4dae4cedbf49"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen somatischer und Keimbahnmutationen im Zelllinienmodell unterscheiden\n\nEin Rätsel zum Einstieg: In einem kleinen Hautfleck tragen viele Zellen dieselbe Veränderung der DNA. Trotzdem erben die Kinder sie nicht. **Woran könnte das liegen?** Schreib mir kurz deine Idee.\n\nDazu zwei Begriffe:\n- Eine **Zelllinie** ist eine Zelle und alle Zellen, die durch Teilung aus ihr entstehen.\n- Die **Keimbahn** ist die Linie, die zu Eizellen oder Spermien führt. Das sind die Keimzellen.\n\nWenn dir das noch neu ist, sag Bescheid. Dann erkläre ich es dir an einem kleinen Stammbaum aus Zellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9d830422-acc7-5fa8-aee9-4dae4cedbf49",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d830422-acc7-5fa8-aee9-4dae4cedbf49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d0c3e6a7-581b-57bd-8027-e940c6b77af8"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d830422-acc7-5fa8-aee9-4dae4cedbf49",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Veränderung nur in Körperzellen der Haut entstanden ist. Die Zellen im Hautfleck teilen sich zwar und geben die Veränderung aneinander weiter, aber sie führen nicht zu Eizellen oder Spermien. Kinder entstehen nur aus Keimzellen, deshalb kommt die Veränderung bei ihnen nicht an.",
+   "coach": [
+    "Genau, das trifft den Kern. Eine Veränderung in Hautzellen ist eine **somatische Mutation**. Sie wird nur innerhalb dieser Zelllinie von Zelle zu Zelle weitergegeben. Zu den Keimzellen führt sie nicht, auch nicht bei einem großen Fleck.\n\nZwei Dinge fehlen noch:\n- **Der Zeitpunkt.** Je früher eine Mutation in einem Zellstammbaum entsteht, desto mehr Zweige erreicht sie, weil danach noch weitere Verzweigungen folgen. Entsteht sie spät in einem einzelnen Zweig, bleibt sie auf diesen Zweig begrenzt.\n- **Die Keimbahn.** Eine Mutation in dieser Linie kann in Keimzellen gelangen. Dann erben die Kinder sie aber nicht automatisch. Trägt nur ein Teil der Spermien die Mutation, kommt es darauf an, welches Spermium die Eizelle befruchtet.\n\n**Aufgabe: Die Zweige im Vogelei**\n\nIm erfundenen Modell eines Vogelembryos teilt sich die Linie ab Zelle Z in einen Zweig für den Schnabel und einen für die Keimbahn. Der Schnabelzweig teilt sich weiter in einen oberen und einen unteren Zweig. Bei allen Mitosen bleibt eine einmal entstandene Mutation erhalten.\n\n1. Eine Mutation kommt im oberen Zweig vor. Außerhalb dieses Zweigs trägt sie keine Zelle. Wo könnte sie entstanden sein? Begründe, warum sie nicht schon in Z vorlag.\n2. Wie sähe die Verteilung aus, wenn Z die Mutation schon vor der ersten Verzweigung getragen hätte?\n3. Erkläre für beide Fälle, ob der Vogel die Mutation später an ein Küken weitergeben könnte und was dafür geschehen müsste."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d830422-acc7-5fa8-aee9-4dae4cedbf49",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wo könnte die Mutation entstanden sein?**\n\nSie trägt nur der obere Zweig, sonst keine Zelle. Deshalb kann sie frühestens in der Zelle entstanden sein, aus der der obere Zweig hervorgeht, also bei der Teilung des Schnabelzweigs in oben und unten. Sie kann auch später in einer Zelle innerhalb des oberen Zweigs entstanden sein. Dann trägt aber nur ein Teil des oberen Zweigs die Mutation. Wäre sie schon in Z gewesen, hätten alle Zellen davon sie geerbt, weil die Mutation bei jeder Mitose erhalten bleibt. Dann würden auch der untere Zweig und die Keimbahn sie tragen. Das ist hier nicht der Fall.\n\n**2. Verteilung, wenn Z die Mutation schon trug:**\n\nAlle Zellen, die aus Z hervorgehen, tragen sie. Das sind der obere Schnabelzweig, der untere Schnabelzweig und die ganze Keimbahn, also später auch alle Keimzellen.\n\n**3. Weitergabe an ein Küken:**\n\n- **Fall aus Aufgabe 1 (nur oberer Zweig):** Das ist eine somatische Mutation. Der obere Zweig führt nur zum Schnabel und nicht zu den Keimzellen. Der Vogel kann sie nicht an ein Küken weitergeben. Dafür müsste die Mutation in der Keimbahn entstehen. Das ist hier nicht der Fall.\n- **Fall aus Aufgabe 2 (Mutation schon in Z):** Die Keimbahn trägt die Mutation, also tragen alle Eizellen oder Spermien sie. Der Vogel kann sie weitergeben. Dafür müsste eine Keimzelle mit der Mutation an der Befruchtung beteiligt sein. Da alle Keimzellen sie tragen, wäre das sicher der Fall, und das Küken würde sie in allen seinen Zellen tragen. Wäre nur ein Teil der Keimzellen betroffen, käme es darauf an, welche Keimzelle befruchtet.",
+   "coach": [
+    "Das war überzeugend gelöst. Das Lernziel ist gemeistert und gespeichert.\n\n- **Zeitpunkt:** Du hast begründet, dass die Mutation frühestens bei der Teilung in den oberen Zweig entstanden sein kann. Hätte schon Z sie getragen, würden auch der untere Zweig und die Keimbahn sie tragen.\n- **Frühe Mutation:** Du hast richtig erklärt, dass dann alle Zweige betroffen wären, also oberer und unterer Schnabelzweig und die Keimbahn.\n- **Weitergabe:** Du hast sie für den oberen Zweig ausgeschlossen, weil er nur zum Schnabel führt. Im frühen Fall hast du sie an eine beteiligte Keimzelle mit der Mutation geknüpft. Dass es bei nur teilweise betroffenen Keimzellen darauf ankommt, welche befruchtet, war eine schöne Ergänzung.\n\nAls Nächstes steht die Prüfung **„Spuren in Flosse und Kieme“** an. Dabei ordnest du Veränderungen im Erbgut von Modellfischen ein und erklärst ihre Folgen. Außerdem erschließt du aus Zelllinien, wann eine Veränderung entstand und ob sie vererbt werden kann. Sie fasst genau das zusammen, was du gerade gelernt hast.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9d830422-acc7-5fa8-aee9-4dae4cedbf49",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9d830422-acc7-5fa8-aee9-4dae4cedbf49",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6c175f6a-88d7-5c21-bed6-ce898351d604"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spuren in Flosse und Kieme\n\nDas ist eine Prüfung, die wie eine Klassenarbeit abläuft. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher prüfe, bestätige oder bespreche ich keine Teile und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Fischmodell hat eine Körperzelle normalerweise 18 Chromosomen. Die Tabelle enthält unabhängige Beobachtungen. Nur die jeweils angegebene Veränderung ist aufgetreten.\n\n| Fall | Was geschah? | Was findet sich danach? |\n| --- | --- | --- |\n| P | Beim Kopieren eines Gens blieb ein Fehler bestehen. | An Position 87 wurde das Basenpaar G und C durch T und A ersetzt. |\n| Q | Bei der Meiose blieben die Partner eines Chromosomenpaars zusammen. Eine Keimzelle ohne diesen Typ verschmolz mit einer normalen Keimzelle mit 9 Chromosomen. | Das befruchtete Ei hat 17 Chromosomen. |\n| R | Zwei Chromosomen verschiedener Typen mit den großen Abschnitten H K L und M N S brachen hinter K und hinter M. Die Stücke wurden wieder verbunden. | Die Reihenfolgen lauten jetzt H K N S und M L. |\n\n**A · Was verraten die Zellen?**\n\n1. Welche Mutationsarten liegen bei P und Q vor? Benenne bei P auch die Ebene, auf der die Änderung liegt. Begründe die Zuordnung jeweils mit dem beschriebenen Vorgang und seiner unmittelbaren Folge für die Erbinformation. Gib bei Q auch an, wie viele Chromosomen die veränderte Keimzelle beigetragen hat.\n2. Wie wurden die Stücke bei R verbunden? Begründe damit die Einordnung der Mutation. Welche Abschnitte sind auf den beiden gezeigten Chromosomen danach wie oft vorhanden?\n3. In einem weiteren Modell verfolgst du bei einem Jungfisch eine Mutation V zurück. Von einer frühen Zelle zweigt zuerst die Linie für die Kieme ab. Der verbleibende Zweig teilt sich später in die Linien für Rückenflosse und Schwanzflosse. V fehlt in der frühen Zelle und in der ganzen Kieme, kommt aber in allen Zellen beider Flossen vor. V entstand nur einmal und blieb bei jeder weiteren Mitose erhalten. Wann im Verlauf der Entwicklung muss V entstanden sein? Begründe mit dem Muster in Kieme und Flossen und schließe eine spätere Entstehung aus.\n\n**B · Welche Änderung kommt beim Nachwuchs an?**\n\nBei einem anderen Fisch tragen fast alle Muskelzellen eine Veränderung X. Sie entstand in einer Zelle, aus der nur Muskelzellen hervorgingen. Eine andere Veränderung Y findet sich in wenigen Spermien. Die Eizellen, die für die Befruchtung infrage kommen, tragen weder X noch Y.\n\n„Nur wenige Spermien tragen Y. Bei der Befruchtung ist Y also nicht sicher dabei. X hat viel bessere Chancen, weil so viele Zellen X tragen“, meint Mika.\n\nPrüfe beide Aussagen. Erkläre, wovon es bei einem einzelnen befruchteten Ei abhängt, welche der Veränderungen es erhält.\n\n---\n\nSchreib deine Antworten zu allen Teilen in eine Nachricht und gib sie so ab. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6c175f6a-88d7-5c21-bed6-ce898351d604",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c175f6a-88d7-5c21-bed6-ce898351d604",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d0c3e6a7-581b-57bd-8027-e940c6b77af8"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c175f6a-88d7-5c21-bed6-ce898351d604",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was verraten die Zellen?**\n\n**1. P und Q**\n\n- **P:** Das ist eine Genmutation (Punktmutation). Beim Kopieren blieb ein Fehler bestehen: An Position 87 ist das Basenpaar G-C durch T-A ersetzt. Die Änderung liegt auf der Ebene der Basenfolge innerhalb eines einzelnen Gens. Chromosomenaufbau und Chromosomenzahl bleiben gleich.\n- **Q:** Das ist eine Genommutation. Bei der Meiose blieben die Partner eines Chromosomenpaars zusammen (Nondisjunction). Dadurch fehlt in der Keimzelle ein ganzes Chromosom dieses Typs, es ändert sich die Anzahl ganzer Chromosomen. Rechnung: Das befruchtete Ei hat 17 Chromosomen, die normale Keimzelle hat 9, also 17 − 9 = 8. Die veränderte Keimzelle hat 8 Chromosomen beigetragen. Kontrolle: 8 + 9 = 17, und normal wären 9 + 9 = 18, also fehlt eins.\n\n**2. R**\n\nDie Stücke wurden über Kreuz verbunden. Die Chromosomen H K L und M N S brachen hinter K und hinter M. Es entstanden die Stücke H K, L, M und N S. H K wurde mit N S verbunden (H K N S), und M wurde mit L verbunden (M L). Es wurden also Abschnitte zwischen zwei verschiedenen Chromosomen ausgetauscht. Das ist eine Chromosomenmutation (Translokation), weil sich der Aufbau der Chromosomen ändert. Die Zahl ganzer Chromosomen bleibt gleich (2), und kein Abschnitt geht verloren oder kommt dazu.\n\nDanach sind auf den beiden Chromosomen die Abschnitte H, K, L, M, N und S jeweils genau einmal vorhanden. Insgesamt sind es 6 Abschnitte, wie vorher.\n\n**3. Mutation V**\n\nDie Kieme zweigt zuerst ab, danach teilt sich der Rest in Rückenflosse und Schwanzflosse.\n\n- V fehlt in der frühen Zelle. Also entstand V erst nach dieser Zelle.\n- V fehlt in der ganzen Kieme. Die Kiemenlinie zweigte also ab, bevor V entstand. Wäre V schon in der Zelle vor der Abzweigung entstanden, hätte die Kieme sie geerbt.\n- V kommt in allen Zellen beider Flossen vor. Sie entstand deshalb in der Zelle des verbleibenden Zweigs, bevor dieser sich in Rücken- und Schwanzflosse teilte.\n\nV muss also nach der Abzweigung der Kiemenlinie und vor der Teilung in Rücken- und Schwanzflosse entstanden sein, in der Zelle des gemeinsamen Zweigs.\n\nSpätere Entstehung ist ausgeschlossen: Wäre V erst nach der Teilung in Rücken- und Schwanzflosse entstanden, wäre sie nur in einer der beiden Flossen und nur in einem Teil ihrer Zellen zu finden. Weil sie in beiden Flossen in allen Zellen vorkommt, ging das nicht.\n\n**B · Welche Änderung kommt beim Nachwuchs an?**\n\n- **Mikas Aussage über Y:** Teilweise richtig. Nur wenige Spermien tragen Y, deshalb ist Y bei der Befruchtung nicht sicher dabei. Y ist aber eine Keimbahnveränderung und kann weitergegeben werden, wenn ein Spermium mit Y die Eizelle befruchtet.\n- **Mikas Aussage über X:** Falsch. X entstand in einer Zelle, aus der nur Muskelzellen hervorgingen. Das ist eine somatische Mutation. Dass viele Muskelzellen X tragen, hilft nicht. Muskelzellen werden nicht zu Keimzellen, und X liegt nicht in der Keimbahn. Die Chance, dass X beim Nachwuchs ankommt, ist praktisch null.\n- **Was entscheidet beim einzelnen Ei:** Es kommt darauf an, welches Spermium die Eizelle befruchtet. Die Eizellen tragen weder X noch Y. Befruchtet ein Spermium mit Y, trägt das Ei Y und gibt es an alle seine Zellen weiter. Befruchtet ein Spermium ohne Y, hat das Ei Y nicht. X erhält das Ei auf keinen Fall, weil kein Spermium und keine Eizelle X trägt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Spuren in Flosse und Kieme“** mit **12 von 12 Punkten** bestanden. Die Prüfung ist als gemeistert gespeichert.\n\n**Bewertung der Teile**\n- **A1 (3/3):** P hast du als Punktmutation und Genmutation eingeordnet, weil sich die Basenfolge in einem einzelnen Gen ändert. Q hast du als Genommutation erkannt, weil im Ei ein ganzes Chromosom fehlt. Die veränderte Keimzelle hat 8 Chromosomen beigetragen (17 − 9 = 8), und deine Gegenprobe war richtig.\n- **A2 (3/3):** Bei R hast du den Austausch der Endstücke über Kreuz beschrieben (H K + N S und M + L). Daraus hast du richtig auf eine Chromosomenmutation geschlossen, nämlich eine Translokation. Jeder Abschnitt kommt weiterhin genau einmal vor.\n- **A3 (3/3):** V muss im gemeinsamen Zweig der beiden Flossen entstanden sein, nach der Abzweigung der Kieme und vor der Teilung in die beiden Flossen. Eine spätere Entstehung hast du sauber ausgeschlossen, weil V dann nur eine Flosse und nur einen Teil ihrer Zellen betreffen würde.\n- **B (3/3):** Du hast Mikas Aussage über X widerlegt. Muskelzellen führen nicht zu Keimzellen, deshalb hilft ihre Anzahl nicht. Bei Y hast du richtig gesagt, dass es auf das befruchtende Spermium ankommt. Hat es Y, trägt das Ei Y, sonst nicht.\n\nDas stimmt mit der Musterlösung überein. Sie argumentiert bei V ebenfalls mit dem Muster in Kieme und Flossen und bei B mit dem befruchtenden Spermium.\n\nAls Nächstes schlägt das System **„Mutation und Modifikation mit Kontrolldaten unterscheiden“** vor. Dabei geht es um die Frage, ob ein Merkmalsunterschied auf veränderter Erbinformation oder auf der Umwelt beruht. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6c175f6a-88d7-5c21-bed6-ce898351d604",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c175f6a-88d7-5c21-bed6-ce898351d604",
+      "expectedStateVersion": 50,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c175f6a-88d7-5c21-bed6-ce898351d604",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d0c3e6a7-581b-57bd-8027-e940c6b77af8"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mutation und Modifikation mit Kontrolldaten unterscheiden\n\nEin Rätsel zum Einstieg: Am Fenster steht eine Pflanze mit schmalen Blättern. Weiter hinten im Zimmer wächst eine mit breiteren Blättern. Beide sind Stecklinge derselben Pflanze. Ein Steckling ist ein abgetrennter Trieb, der eigene Wurzeln bildet.\n\n**Wie können die beiden bei gleichem Erbgut so verschieden aussehen?** Und was müsste man vergleichen, um zu prüfen, ob wirklich das Licht der Grund ist? Schreib mir kurz deine Idee.\n\nWenn dir das Thema neu ist, erkläre ich es dir gern an einem Beispiel mit Daten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3417bb28-e707-57fc-8484-311d4966e26a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}

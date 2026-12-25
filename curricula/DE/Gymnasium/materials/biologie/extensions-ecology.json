@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+  "exercises": [
+    {
+      "goalId": "52d195f7-af13-570a-adc5-0eb27eaab6da",
+      "de": {
+        "title": "Mäuse auf der Wiese",
+        "prompt": "Schleiereulen jagen auf mehreren Wiesen Feldmäuse. In einem erfundenen Modell wachsen bei reichlich Mäusen mehr junge Eulen heran. Umgekehrt fangen mehr Eulen bei gleicher Mäusezahl mehr Mäuse. Andere Beute und Wanderungen bleiben zunächst außen vor.\n\n| Frühjahr | Feldmäuse | Schleiereulen |\n| --- | --- | --- |\n| erstes | 600 | 10 |\n| zweites | 900 | 20 |\n| drittes | 600 | 40 |\n\nEin Schüler erwartet nach dem dritten Frühjahr wieder 900 Mäuse, weil es wie zu Beginn 600 sind. Erkläre an der Rückkopplung, was er übersieht. Welche Annahme über den Zuwachs der Mäuse ohne Eulen brauchst du, um das zweite und das vierte Frühjahr zu vergleichen?\n\nFür den Eulenbestand gilt eine Zusatzregel. Ab 500 Mäusen steigt er bis zum nächsten Frühjahr um 20, sonst fällt er um 10. Die Regel gilt erst ab dem dritten Frühjahr. Im fünften Frühjahr gibt es 50 Eulen. Was lässt sich über die Mäusezahl im vierten Frühjahr sagen? Begründe, wie genau du sie eingrenzen kannst.\n\nNun jagen die Eulen auch auf einer anderen Wiese außerhalb des Gebiets. Wie könnte das deinen Rückschluss verändern?",
+        "hint": "Vergleiche bei gleicher Beutezahl die Zahl der Jäger. Rechne vom letzten Wertepaar der Tabelle einen Schritt vorwärts.",
+        "solution": "Im ersten Frühjahr sind 10 Eulen da, im dritten 40. Reichlich Beute begünstigt das Wachstum des Eulenbestands. Im dritten Frühjahr fangen die Eulen bei gleicher Mäusezahl mehr Mäuse als im ersten. Bei gleichem Zuwachs ohne Eulen in beiden Jahren blieben im vierten Frühjahr weniger als 900 übrig. Ob es sogar weniger als 600 wären, hängt davon ab, wie viele Mäuse die Eulen fangen.\n\nDie 600 Mäuse im dritten Frühjahr reichen für einen Anstieg auf $40+20=60$ Eulen. Bis zum fünften Frühjahr sinkt der Bestand dann um $60-50=10$. Also waren es im vierten Frühjahr weniger als 500 Mäuse. Jede Zahl unter dieser Grenze führt im Modell zum gleichen Rückgang.\n\nBei zusätzlicher Beute außerhalb des Gebiets könnten auch bei wenigen Mäusen im Gebiet viele Junge überleben. Dann müsste ich erst prüfen, ob die Grenze von 500 für die hiesigen Mäuse noch gilt.",
+        "evidenceCriteria": [
+          "Die unterschiedliche Wirkung der Eulen bei gleicher Mäusezahl mit der Rückkopplung und einem vergleichbaren Zuwachs der Mäuse ohne Eulen erklären.",
+          "Aus dem Zwischenwert von 60 Eulen die Grenze für die Mäusezahl herleiten und die fehlende Genauigkeit erklären.",
+          "Begründen, warum weitere Jagdflächen die Regel infrage stellen."
+        ]
+      },
+      "en": {
+        "title": "Voles in the meadows",
+        "prompt": "Barn owls hunt common voles in several meadows. In an invented model more young owls survive when voles are plentiful. In turn, more owls catch more voles for a given vole population. For now the model ignores other prey and migration.\n\n| Spring | Voles | Barn owls |\n| --- | --- | --- |\n| First | 600 | 10 |\n| Second | 900 | 20 |\n| Third | 600 | 40 |\n\nA pupil expects 900 voles again after the third spring because there are 600 as at the start. Use feedback to explain what he overlooks. What assumption about the increase in vole numbers without owls do you need to compare the second and fourth springs?\n\nAn extra rule applies to the owls. With at least 500 voles, owl numbers rise by 20 by the next spring. Otherwise they fall by 10. This rule only applies from the third spring onwards. In the fifth spring there are 50 owls. What can you tell about the number of voles in the fourth spring? Explain how precisely you can narrow it down.\n\nNow the owls also hunt in another meadow outside the area. How might that affect your inference?",
+        "hint": "Compare the numbers of hunters when prey numbers are the same. Start with the last pair of values in the table and work one step forwards.",
+        "solution": "There are 10 owls in the first spring and 40 in the third. Plentiful prey helps the owl population grow. In the third spring the owls catch more voles than in the first, even though vole numbers are the same. Assuming equal growth without owls in both years, fewer than 900 voles would remain in the fourth spring. Whether there would even be fewer than 600 depends on how many voles the owls catch.\n\nThe 600 voles in the third spring are enough for a rise to $40+20=60$ owls. By the fifth spring owl numbers then fall by $60-50=10$. So there were fewer than 500 voles in the fourth spring. Every number below this threshold gives the same decline in the model.\n\nWith extra prey outside the area, many young owls might survive even when there are few voles in the area. I would have to check whether the threshold of 500 still applies to the local voles.",
+        "evidenceCriteria": [
+          "Explain the different effects of the owls at equal vole numbers using feedback and a comparable increase in vole numbers without owls.",
+          "Use the intermediate count of 60 owls to derive the limit on vole numbers and explain the lack of precision.",
+          "Explain why additional hunting grounds call the rule into question."
+        ]
+      }
+    },
+    {
+      "goalId": "e3c7cd8b-8c6c-5c4b-8c7f-e0d1a6284f94",
+      "de": {
+        "title": "Wasserflöhe im Teich",
+        "prompt": "Wasserflöhe fressen winzige Algen. Ein Modell liefert für gleich große Wasserproben die mittlere Zahl der Algen in Tausend ($A$) und die mittlere Zahl der Wasserflöhe ($W$). Beide Mittelwerte dürfen Nachkommastellen haben. Die folgenden Regeln und Zählungen sind erfunden.\n\nPro Woche rechnet das Modell mit $A'=A+50-2W$ und $W'=W/2+A/10$. Der Strich kennzeichnet die nächste Woche. Starte mit $A=100$ und $W=10$.\n\nBerechne in einer Tabellenkalkulation beide Reihen für die nächsten drei Wochen. Gib deine Zellformeln und die Werte an. Runde unterwegs nicht.\n\nDie mittleren Zählwerte am Ende der drei Wochen sind der Reihe nach 15, 20 und 21 Wasserflöhe. Bestimme für jede Woche das Residuum der Wasserflohzahl. Wann passt die Vorhersage am schlechtesten?\n\nEine Schülerin erhält schon für die erste Woche 18 Wasserflöhe. Sie hat für die Algen richtig gerechnet. Wie könnte sie auf 18 gekommen sein? Zeig den Rechenweg und erkläre, was sie damit am Modell ändert.",
+        "hint": "Schreib die Startwerte in A2 und B2. Prüfe bei jeder Formel, aus welcher Zeile sie die beiden Werte holt.",
+        "solution": "In A3 steht $=\\mathrm{A2}+50-2\\cdot\\mathrm{B2}$, in B3 steht $=\\mathrm{B2}/2+\\mathrm{A2}/10$. Für die Multiplikation tippe ich ein Sternchen ein. Ich kopiere beide Formeln nach unten.\n\n| Zeitpunkt | Algen in Tausend | Wasserflöhe |\n| --- | --- | --- |\n| Start | 100 | 10 |\n| nach einer Woche | 130 | 15 |\n| nach zwei Wochen | 150 | $20{,}5$ |\n| nach drei Wochen | 159 | $25{,}25$ |\n\nDie Residuen sind $15-15=0$, $20-20{,}5=-0{,}5$ und $21-25{,}25=-4{,}25$. In der letzten Woche ist der Abstand am größten. Das Modell überschätzt dort die Zahl der Wasserflöhe.\n\nMit der neuen Algenzahl erhält sie $10/2+130/10=18$. So wirkt der Algenzuwachs schon im selben Schritt auf die Wasserflöhe. Nach den vorgegebenen Regeln wirkt er erst im nächsten Schritt.",
+        "evidenceCriteria": [
+          "Beide Modellreihen mit Zellformeln aus der jeweiligen Vorzeile berechnen.",
+          "Die drei Residuen mit Vorzeichen bestimmen und den größten Abstand finden.",
+          "Die 18 mit einem Wechsel der Bezugszeile erklären und die zeitliche Folge benennen."
+        ]
+      },
+      "en": {
+        "title": "Water fleas in a pond",
+        "prompt": "Water fleas eat tiny algae. For water samples of equal size a model gives the mean number of algae in thousands ($A$) and the mean number of water fleas ($W$). Both means can include fractions. The rules and counts below are invented.\n\nEach week the model uses $A'=A+50-2W$ and $W'=W/2+A/10$. The prime marks the following week. Start with $A=100$ and $W=10$.\n\nUse a spreadsheet to calculate both series for the next three weeks. Give your cell formulae and values. Do not round as you go.\n\nAt the end of those weeks the mean counts were 15, 20 and 21 water fleas. Find the residual for water fleas each week. When is the prediction furthest out?\n\nA pupil gets 18 water fleas for the very first week. She calculated the number of algae correctly. How might she have got 18? Show the calculation and explain what she changes in the model by doing this.",
+        "hint": "Enter the starting values in A2 and B2. For each formula, check which row supplies both values.",
+        "solution": "In A3 I enter $=\\mathrm{A2}+50-2\\cdot\\mathrm{B2}$ and in B3 I enter $=\\mathrm{B2}/2+\\mathrm{A2}/10$. I type an asterisk for multiplication. I copy both formulae down.\n\n| Time | Algae in thousands | Water fleas |\n| --- | --- | --- |\n| Start | 100 | 10 |\n| After one week | 130 | 15 |\n| After two weeks | 150 | $20{.}5$ |\n| After three weeks | 159 | $25{.}25$ |\n\nThe residuals are $15-15=0$, $20-20{.}5=-0{.}5$ and $21-25{.}25=-4{.}25$. The gap is greatest in the last week. The model overestimates the number of water fleas then.\n\nUsing the new number of algae gives her $10/2+130/10=18$. This makes the increase in algae affect the water fleas in the same step. Under the given rules it only takes effect in the next step.",
+        "evidenceCriteria": [
+          "Calculate both model series using cell formulae that refer to the preceding row.",
+          "Find the three signed residuals and identify the largest absolute difference.",
+          "Explain the 18 by a change of row reference and state the effect on timing."
+        ]
+      }
+    },
+    {
+      "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+      "de": {
+        "title": "Ein neuer Wiesenstreifen",
+        "prompt": "Auf zwei Wiesen lebt dieselbe Schmetterlingsart. Ein neuer Wiesenstreifen dazwischen ist noch frei. Alle Angaben sind Beispieldaten. Das Modell umfasst zwei Sommermonate. Auf der Westwiese schlüpfen jeden Monat 36 Falter und 30 sterben. Auf der Ostwiese schlüpfen 24 und 28 sterben. Zu Beginn des ersten Monats fliegen im Westen 50 Falter, im Osten 60.\n\nAm Ende des ersten Monats wechseln fünf Falter von West nach Ost. Drei weitere fliegen von West auf den Streifen und gründen dort einen Bestand. In diesem Monat wandern keine weiteren Falter. Berechne die Bestände auf allen Flächen nach der Wanderung. Welche Wiese ist die Quelle und welche die Senke?\n\nIm zweiten Monat ist der direkte Weg zwischen den Wiesen gesperrt. Nur vom Streifen können noch Falter auf die Ostwiese gelangen. Im Osten werden nach der Wanderung genauso viele gezählt wie am Anfang des zweiten Monats. Kein Falter hat die Ostwiese verlassen. Wie viele müssen zugeflogen sein?\n\nReicht die Zahl der Falter, die den Streifen ursprünglich besiedelt haben, für diese Zuwanderung aus? Gib an, um wie viele Falter der Bestand auf dem Streifen bis zum Abflug mindestens gewachsen sein muss. Nenne einen möglichen Grund für diesen Zuwachs.",
+        "hint": "Rechne erst aus, wie viele Falter vor der Wanderung da sind. Schreib für jeden wegfliegenden Falter auch auf, wo er ankommt.",
+        "solution": "Die Westwiese hat einen Überschuss von $36-30=6$ und ist die Quelle. Nach der Wanderung sind dort $50+6-5-3=48$ Falter. Die Ostwiese ist die Senke. Dort fehlen ohne Zuwanderung jeden Monat $28-24=4$ Falter. Trotzdem steigt die Zahl auf $60-4+5=61$. Auf dem vorher freien Streifen leben nun drei Falter. Die Quelle kann also trotz Überschuss schrumpfen, wenn noch mehr Falter abwandern.\n\nOhne Zuwanderung wären im zweiten Monat im Osten nur $61-4=57$ Falter übrig. Damit es wieder 61 sind, müssen vier vom Streifen gekommen sein.\n\nDie drei Gründer reichen nicht. Vor dem Abflug muss der Bestand auf dem Streifen um mindestens $4-3=1$ Falter gewachsen sein. Das geht etwa, wenn dort mehr Falter schlüpfen als sterben. Auch Zuwanderung aus dem Westen wäre denkbar.",
+        "evidenceCriteria": [
+          "Die Bestände aller Flächen berechnen und Quelle und Senke anhand der örtlichen Bilanz unterscheiden.",
+          "Die Zuwanderung auf die Ostwiese im zweiten Monat aus der gleichbleibenden Zahl erschließen.",
+          "Den nötigen Zuwachs auf dem Streifen mit einem möglichen Vorgang erklären."
+        ]
+      },
+      "en": {
+        "title": "A new strip of meadow",
+        "prompt": "The same butterfly species lives in two meadows. A new strip of meadow between them is still empty. All figures are sample data. In each of the two summer months in the model, 36 adult butterflies emerge in the western meadow and 30 die. In the eastern meadow 24 emerge and 28 die. At the start of the first month there are 50 adult butterflies in the west and 60 in the east.\n\nAt the end of the first month five butterflies move from west to east. Three more fly from the west to the strip and establish a population there. No other butterflies move between sites that month. Calculate the population at each site after movement. Which meadow is the source and which is the sink?\n\nIn the second month the direct route between the meadows is blocked. Butterflies can now reach the east only from the strip. After movement the count in the east is the same as at the start of the second month. No butterflies left the east. How many must have arrived?\n\nAre the butterflies that originally colonised the strip enough to supply these arrivals? State the minimum number by which the population on the strip must have grown before the butterflies left. Give one possible reason for this increase.",
+        "hint": "First work out how many butterflies are present before movement. For every butterfly that leaves, also record where it arrives.",
+        "solution": "The west has a local surplus of $36-30=6$ and is the source. After movement it has $50+6-5-3=48$ butterflies. The east has a local loss of $28-24=4$ butterflies and is the sink. Even so, its count rises to $60-4+5=61$. There are now three butterflies on the previously empty strip. So a source can shrink despite a surplus if even more butterflies leave.\n\nWithout immigration only $61-4=57$ butterflies would be left in the east the following month. To bring the number back to 61, four must have arrived from the strip.\n\nThe three founders are not enough. Before departure the population on the strip must have grown by at least $4-3=1$ butterfly. This could happen if more butterflies emerged there than died. Immigration from the west would also be possible.",
+        "evidenceCriteria": [
+          "Calculate the populations at all sites and distinguish the source from the sink using local gains and losses.",
+          "Infer immigration to the east in the second month from the unchanged count.",
+          "Explain the necessary increase on the strip using a possible mechanism."
+        ]
+      }
+    },
+    {
+      "goalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+      "de": {
+        "title": "Ein Durchlass unter dem Weg",
+        "prompt": "Eine Krötenart lebt an zwei Tümpeln, Nord und Süd. Ein Weg trennt sie. In einem erfundenen Modell sind anfangs beide Tümpel besetzt. Für jeden Sommer entscheidet der Wurf einer fairen Münze. Bei Kopf erlischt der Bestand im Norden, bei Zahl der im Süden. Ist der betroffene Tümpel schon leer, bleibt er leer. Nach jedem Sommer können Kröten aus einem besetzten Tümpel durch einen Durchlass unter dem Weg zum leeren Tümpel wandern. Bei offenem Durchlass gelingt die Wiederbesiedlung immer, falls noch Kröten da sind. Der Tümpel, aus dem sie kommen, bleibt besetzt. Bei geschlossenem Durchlass wandern keine Kröten.\n\nWie oft überlebt die Art im Gebiet mit offenem und mit geschlossenem Durchlass bis nach dem zweiten Sommer? Spiele für beide Varianten alle gleich wahrscheinlichen Folgen durch. Notiere jeweils die besetzten Tümpel nach jeder Wanderungszeit. Verwende die Folgen Kopf und Kopf, Kopf und Zahl, Zahl und Kopf sowie Zahl und Zahl.\n\nWarum ist es für den Vergleich sinnvoll, mit und ohne Durchlass dieselben Folgen zu verwenden? Welche Änderung der Zufallsregel könnte dazu führen, dass die Art trotz Durchlass im Gebiet verschwindet?",
+        "hint": "Starte jede Folge mit beiden Tümpeln. Prüfe nach jedem Wurf, ob noch ein Bestand da ist, von dem aus Tiere wandern können.",
+        "solution": "Ich kürze Kopf mit K und Zahl mit Z ab. Mit offenem Durchlass sind bei allen Folgen nach jedem Sommer wieder beide Tümpel besetzt. Mit geschlossenem Durchlass sieht es so aus.\n\n| Folge | nach dem ersten Sommer | nach dem zweiten Sommer |\n| --- | --- | --- |\n| KK | Süd | Süd |\n| KZ | Süd | keiner |\n| ZK | Nord | keiner |\n| ZZ | Nord | Nord |\n\nMit Durchlass überlebt die Art in allen vier Fällen. Ohne Durchlass überlebt sie in $2/4=50\\,\\%$ der Fälle. Bei KK und ZZ trifft der zweite Münzwurf einen schon leeren Tümpel.\n\nBei derselben Folge unterscheidet sich nur der Durchlass. Bei KK trifft es nur den Norden, bei KZ beide Tümpel nacheinander. Wenn ich diese Folgen miteinander vergleiche, ändere ich also mehr als den Durchlass. Ich könnte vor jedem Münzwurf zusätzlich würfeln. Bei einer 1 erlöschen beide Bestände zugleich. Dann gibt es trotz offenem Durchlass keine Kröten mehr, die zuwandern könnten.",
+        "evidenceCriteria": [
+          "Die besetzten Tümpel für beide Varianten über alle Folgen verfolgen und die Anteile mit Überlebenden ermitteln.",
+          "Erklären, wie gleiche Folgen den Einfluss des Durchlasses erkennen lassen.",
+          "Eine Zufallsregel angeben, bei der auch mit Durchlass kein Bestand übrig bleiben kann."
+        ]
+      },
+      "en": {
+        "title": "A tunnel under the path",
+        "prompt": "A species of toad lives at two pools, North and South. A path separates them. In an invented model both pools are occupied at the start. A toss of a fair coin decides what happens each summer. Heads wipes out the population at North and tails the one at South. If the affected pool is already empty, it stays empty. After each summer toads can travel through a tunnel from an occupied pool to recolonise the empty one. When the tunnel is open this always succeeds if any toads remain. The pool they come from stays occupied. When the tunnel is closed, no toads move.\n\nHow often does the species survive in the area through the second summer with the tunnel open and with it closed? Work through all the equally likely sequences for both versions. Record the occupied pools after each period of movement. Use heads and heads, heads and tails, tails and heads, and tails and tails.\n\nWhy does it make sense to use the same sequences with and without the tunnel for this comparison? What change to the random rule could cause the species to disappear from the area even with the tunnel open?",
+        "hint": "Start each sequence with both pools occupied. After each toss check whether any population remains from which animals can move.",
+        "solution": "I use H for heads and T for tails. With the tunnel open both pools are occupied again after each summer in every sequence. With the tunnel closed I get these results.\n\n| Sequence | After the first summer | After the second summer |\n| --- | --- | --- |\n| HH | South | South |\n| HT | South | Neither |\n| TH | North | Neither |\n| TT | North | North |\n\nWith the tunnel the species survives in all four cases. Without the tunnel it survives in $2/4=50\\,\\%$ of cases. In HH and TT the second toss affects a pool that is already empty.\n\nWith the same sequence only the tunnel differs. If I compared HH with HT, for example, one sequence would hit only North and the other would hit both pools in turn. I could also roll a die before each toss. On a 1 both local populations die out at once. Then even with the tunnel open there would be no toads left to move in.",
+        "evidenceCriteria": [
+          "Track the occupied pools for both versions through all sequences and find the proportions with survivors.",
+          "Explain how matching sequences reveal the effect of the tunnel.",
+          "Give a random rule that can leave no population even with the tunnel open."
+        ]
+      }
+    },
+    {
+      "goalId": "02cabf54-0b70-572c-b85a-7409e686a48e",
+      "de": {
+        "title": "Gäste im Buchenstamm",
+        "prompt": "Eine umgestürzte Buche bleibt liegen. In einem erfundenen Beispiel leben anfangs sieben Käferarten im Stamm. Später fehlen fünf davon. Dafür leben dort fünf neue Arten, deren Larven weiches Holz fressen. Pilze haben das Holz zersetzt. Eine Pilzart baut besonders gut die äußeren Holzschichten ab, eine andere kommt auch mit dem harten Kern gut zurecht.\n\n„Für die Käfer hat sich nichts geändert.“ Prüfe das mit den Artenzahlen und der Nahrung der Larven. Erkläre dann, wie die Sukzession im Stamm anders verlaufen könnte, wenn der zweite Pilz fehlt. Woran würdest du das an vergleichbaren Stämmen erkennen?",
+        "hint": "Rechne zuerst aus, wie viele Käferarten bleiben und wie viele dazukommen. Überlege dann, wo im Stamm die Larven Nahrung finden.",
+        "solution": "Von sieben Arten bleiben zwei. Mit den fünf neuen sind es wieder sieben. Die Zahl ist gleich, aber ein großer Teil der Arten hat gewechselt. Erst der Abbau des Holzes schafft im Stamm Nahrung für die Larven der neuen Arten.\n\nFehlt der Pilz, der den Kern gut abbaut, bleibt das Holz innen womöglich länger hart. Dort könnten die neuen Arten dann später einziehen. Ich würde ähnlich feuchte Stämme vergleichen, die gleich lange am Boden liegen. In manchen kommen beide Pilzarten vor, in anderen nur die erste. Wann wird der Kern weich, und wann tauchen dort die Larven der neuen Käferarten auf? Passiert beides bei nur einer Pilzart später, stützt das die Vermutung.",
+        "evidenceCriteria": [
+          "Die unveränderte Artenzahl vom Wechsel der Käferarten unterscheiden.",
+          "Die Besiedlung durch neue Käferarten mit dem Abbau des Holzes erklären.",
+          "Aus dem Fehlen einer Pilzart eine überprüfbare Vorhersage für die weitere Besiedlung ableiten."
+        ]
+      },
+      "en": {
+        "title": "Visitors in a beech trunk",
+        "prompt": "A fallen beech is left where it fell. In a fictional example, seven beetle species live in the trunk at first. Later five of them are missing. Five new species now live there instead. Their larvae eat soft wood. Fungi have broken down the wood. One fungus is particularly good at breaking down the outer layers and another can also break down the hard core well.\n\n“Nothing has changed for the beetles.” Check this against the species counts and the food of the larvae. Then explain how succession in the trunk might differ if the second fungus were absent. How would you detect this in comparable trunks?",
+        "hint": "First work out how many beetle species remain and how many arrive. Then consider where in the trunk the larvae find food.",
+        "solution": "Two of the seven species remain. The five new ones bring the total back to seven. The number is the same, but many of the species have changed. The breakdown of wood makes food available in the trunk for the larvae of the new species.\n\nWithout the fungus that breaks down the core well, the wood inside might stay hard for longer. The new species might then arrive there later. I would compare trunks of similar moisture content that have been on the ground for the same length of time. Some have both fungi and others only the first fungus. I would record when the core softens and when larvae of the new beetle species first appear there. If both happen later with only one fungus, this would support the idea.",
+        "evidenceCriteria": [
+          "Distinguish an unchanged species count from a change in beetle species.",
+          "Explain the arrival of new beetle species through the breakdown of wood.",
+          "Use the absence of one fungus to make a testable prediction about further colonisation."
+        ]
+      }
+    },
+    {
+      "goalId": "f36a52b8-acd7-5a3d-83e2-0af74acc9c96",
+      "de": {
+        "title": "Lücken auf der Weide",
+        "prompt": "In einem Modell einer trockenen Weide halten Graswurzeln den Boden fest. Auf kahlen Stellen spült Regen Erde fort. Dort keimen Gräser schlecht. Eine höhere Stufe bedeutet, dass mehr Schafe auf der Weide fressen. Nach jedem Wechsel bleibt die Stufe so lange gleich, bis sich die Grasdecke nicht mehr ändert. Hier sind Beispieldaten.\n\n| Stufe | 5 | 7 | 9 | 11 |\n| --- | --- | --- | --- | --- |\n| von links nach rechts erhöht | dicht | dicht | dicht | lückig |\n| von rechts nach links gesenkt | dicht | lückig | lückig | lückig |\n\nWelche Beobachtungen sprechen für unterschiedliche Schwellen beim Verlust und bei der Rückkehr der dichten Grasdecke? Erkläre mit dem Boden, warum die Lücken bleiben können. Wie würdest du mit den getesteten Stufen prüfen, ob nach der Erholung wieder Stufe 7 möglich ist?",
+        "hint": "Lies die untere Zeile von rechts nach links. Vergleiche dann die beiden Einträge innerhalb derselben Spalte.",
+        "solution": "Auf dem Hinweg hält die dichte Decke noch bei 9, bei 11 geht sie verloren. Auf dem Rückweg bleibt die Weide selbst bei 7 lückig. Erst bei 5 ist sie wieder dicht. Bei 7 und 9 entscheidet also die Vorgeschichte mit. Die genauen Schwellen zwischen den Stufen kenne ich nicht.\n\nIn den Lücken fehlen Wurzeln. Regen trägt Erde ab, Gräser keimen schlecht und es wachsen kaum Wurzeln nach. Ich würde zunächst auf 5 zurückgehen. Sobald die Grasdecke wieder dauerhaft dicht ist, würde ich auf 7 erhöhen und abwarten, ob sie dicht bleibt. Das erwarte ich nach der oberen Zeile.",
+        "evidenceCriteria": [
+          "Beide Übergänge mit den jeweils benachbarten Stufen eingrenzen.",
+          "Das Fortbestehen der Lücken über Wurzeln, Bodenverlust und Keimung erklären.",
+          "Einen begründeten Weg zurück zur Nutzung auf Stufe 7 angeben."
+        ]
+      },
+      "en": {
+        "title": "Gaps in the pasture",
+        "prompt": "In a model of a dry pasture, grass roots hold the soil in place. Rain washes soil away from bare patches. Grasses germinate poorly there. A higher level means that more sheep graze on the pasture. After each change the level stays the same until grass cover stops changing. Here are sample data.\n\n| Level | 5 | 7 | 9 | 11 |\n| --- | --- | --- | --- | --- |\n| increased from left to right | dense | dense | dense | patchy |\n| decreased from right to left | dense | patchy | patchy | patchy |\n\nWhich observations suggest different thresholds for the loss and return of dense grass cover? Use the soil to explain why gaps may persist. How would you use the levels tested to check whether level 7 is possible again after recovery?",
+        "hint": "Read the bottom row from right to left. Then compare the two entries in the same column.",
+        "solution": "As grazing increases, cover is still dense at 9 but becomes patchy at 11. On the way back the pasture stays patchy even at 7. It is dense again only at 5. So at 7 and 9 the history matters too. I do not know the exact thresholds between levels.\n\nThe gaps lack roots. Rain washes away soil, grasses germinate poorly and few roots grow back. I would first go back to 5. Once the grass cover stays dense, I would increase grazing to 7 and wait to see whether it stays dense. The top row suggests it will.",
+        "evidenceCriteria": [
+          "Use adjacent levels to narrow down both transitions.",
+          "Explain why the gaps persist using roots, soil loss and germination.",
+          "Justify a way back to grazing at level 7."
+        ]
+      }
+    },
+    {
+      "goalId": "b7b84b6a-1c99-5474-99c5-9a72a1cd505b",
+      "de": {
+        "title": "Besuch an Apfelblüten",
+        "prompt": "Wie oft landen Wildbienen in einer Stunde auf den markierten Apfelblüten? In zwei Obstgärten beobachtet ein Team gleich viele offene Blüten. Vor einer Kältewelle zählt es in beiden Gärten je 60 Besuche. Während der Kälte zählt es im Garten West 45, im Garten Ost 12. Eine Woche später zählt es bei mildem Wetter in beiden wieder 60. Dazwischen hat niemand gezählt. Das sind Beispieldaten.\n\nWas verraten die Besuchszahlen über Widerstandsfähigkeit und Erholungszeit? Nenne zwei verschiedene Verläufe, die zu den letzten Zählungen passen. Im Osten fehlen windgeschützte Plätze. Wie könntest du prüfen, ob Windschutz den Einbruch bei Kälte mildert?",
+        "hint": "Markiere die Tage, von denen du wirklich etwas weißt. Überlege, was schon am ersten milden Tag geschehen sein könnte.",
+        "solution": "Zum Zeitpunkt der Kältemessung sinkt die Zahl im Westen um 15, im Osten um 48. Der Westen hält bei dieser Messung besser stand. Spätestens nach einer Woche erreichen beide wieder 60. Vielleicht erreichte der Osten den alten Wert schon am ersten milden Tag und der Westen erst am letzten. Auch der umgekehrte Verlauf passt. Wer sich zuerst erholt hat, bleibt offen.\n\nIch würde im Osten mehrere vergleichbare Baumreihen per Los auswählen und nur dort Windschutz aufstellen. Andere Reihen bleiben zum Vergleich ungeschützt. Bei gleicher Blütenzahl würde ich vor und während weiterer Kältewellen zur gleichen Tageszeit zählen. Für den Windschutz spräche ein wiederholt kleinerer Rückgang in den geschützten Reihen.",
+        "evidenceCriteria": [
+          "Den beobachteten Rückgang in beiden Gärten vom gleichen Ausgangswert aus vergleichen.",
+          "Die ungewisse Reihenfolge der Erholung an zwei möglichen Verläufen zeigen.",
+          "Die Wirkung von Windschutz mit einem Vergleich geschützter und ungeschützter Reihen prüfbar machen."
+        ]
+      },
+      "en": {
+        "title": "Visits to apple blossom",
+        "prompt": "How often do wild bees land on marked apple flowers in an hour? A team watches the same number of open flowers in two orchards. Before a cold spell it counts 60 visits in each orchard. During the cold spell it counts 45 in West and 12 in East. A week later, in mild weather, it counts 60 in each again. Nobody counted in between. These are sample data.\n\nWhat can you say about resistance and recovery time in terms of visit numbers? Give two different patterns consistent with the final counts. East lacks places sheltered from the wind. How could you check whether windbreaks reduce the drop during cold spells?",
+        "hint": "Mark the days you actually know something about. Think about what might already have happened on the first mild day.",
+        "solution": "At the time of the cold weather count, visits are down by 15 in West and 48 in East. West shows greater resistance at this count. Both are back at 60 within a week. Perhaps East reached the old level on the first mild day and West only on the last day. The reverse also fits. We cannot tell which recovered first.\n\nI would randomly select several comparable rows of trees in East and set up windbreaks only there. Other rows would be left exposed for comparison. I would observe the same number of flowers at the same time of day before and during further cold spells. A consistently smaller fall in the sheltered rows would support using windbreaks.",
+        "evidenceCriteria": [
+          "Compare the observed falls in both orchards from the same starting value.",
+          "Use two possible patterns to show why the order of recovery is uncertain.",
+          "Make the effect of windbreaks testable by comparing sheltered and exposed rows."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,843 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "520595f1-aab6-5534-9370-fb7a681125bb",
+ "label": "how-muscles-move-the-arm",
+ "title": "Wie Muskeln den Arm bewegen",
+ "taskId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+ "contentSha256": "sha256:74bc717cd5d221b9f2d594f27b556eee219a26bb1312a00b49fdbbba7ea2d8ec",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 113: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 113: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name, so I'm calling it again with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "from-a-bean-plant-to-new-seeds",
+   "what-a-bean-needs-to-germinate",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:972713254fc1e3da0cf389bd7beb173d0355ec52d6f920ce09330df7381cc3d4",
+   "sha256": "sha256:0d1ff4fe741b4292f91827f498a458e7b47b82c5c1afdb612c102b2642dffe8d",
+   "bytes": 391690,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 110,
+   "firstGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+   "chosenBy": "backend",
+   "startedInTurn": 109
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+     "completed": true,
+     "turn": 111,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+     "completed": true,
+     "turn": 114,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 112,
+   "conversation": 19,
+   "stoppedAtGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 113,
+   "newLearningSession": true,
+   "resumedAtGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:723179bf1ec5cd0b1b4fb68999d77c2814384be46aafb62fc6e5ba3e22aa9436",
+    "rubricRevision": "sha256:b38bb6769775bcaae74295e5abd4a737b65011779495af174944f017ab4796b8",
+    "fingerprint": "sha256:b5ce6c9d79cfe14d73e6511c906c42ae062840c3b7446ef78b6a9e8b63e81a7d",
+    "passedAt": "2026-12-25T09:16:50.128941Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 115,
+   "taskCoverage": 1,
+   "handedInTurn": 116,
+   "evaluatedInTurn": 116,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 116,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 116,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:723179bf1ec5cd0b1b4fb68999d77c2814384be46aafb62fc6e5ba3e22aa9436",
+    "rubricRevision": "sha256:b38bb6769775bcaae74295e5abd4a737b65011779495af174944f017ab4796b8",
+    "fingerprint": "sha256:b5ce6c9d79cfe14d73e6511c906c42ae062840c3b7446ef78b6a9e8b63e81a7d",
+    "passedAt": "2026-12-25T09:16:50.128941Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+   "toTitle": "Leichtbau und Feder",
+   "to": {
+    "outside": true
+   },
+   "turn": 118,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 109,
+   "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 111,
+   "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 114,
+   "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 118,
+   "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 113,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name, so I'm calling it again with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:15:20.394Z",
+   "endedAt": "2026-12-25T09:15:43.256Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:15:43.914Z",
+   "endedAt": "2026-12-25T09:17:16.857Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dc1c2eff-5e42-50f1-ab75-b180b4f58907": "Körperhaltung und Bewegung",
+  "713e062d-2bb9-5fbc-8040-129387c7d3ca": "Modelle für Wechselwirkungen nutzen und begrenzen",
+  "3e91423e-ea4d-5373-9195-e76391f0331e": "Der Trommler im Schattentheater",
+  "8e1300bb-14a1-5155-884a-144c88f1c04b": "Leichtbau und Feder",
+  "f3b8f43a-7396-5598-ad00-06d20cdf4b21": "Brunos Nachmittag",
+  "8a56672b-b662-5bcd-9f43-8ffc4abc4f01": "Stromlinienform und Kiemen"
+ },
+ "cost": {
+  "coachUsd": 0.6332,
+  "learnerUsd": 0.199,
+  "totalUsd": 0.8322
+ },
+ "startedAt": "2026-12-25T09:15:20.394Z",
+ "finishedAt": "2026-12-25T09:17:16.857Z",
+ "transcript": [
+  {
+   "index": 109,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Der erste Tag**\n\n**Vergleich der Liegezeiten (mit abgelegtem Kopf):**\n- Unter dem Tisch: 2 + 2 + 2 = 6 min insgesamt, längste Zeit am Stück 2 min.\n- In der Nische: 6 min insgesamt, längste Zeit am Stück 6 min.\n\nDie Gesamtzeit ist gleich. Aber in der Nische lag Bruno 6 min ununterbrochen, unter dem Tisch immer nur 2 min. Ich deute das so, dass Bruno in der Nische besser zur Ruhe kam, weil er dort länger am Stück liegen blieb.\n\n**Was unsicher bleibt:**\n- Es ist nur ein Tag mit sehr wenigen Messungen (drei Pausen unter dem Tisch, eine in der Nische).\n- Ich weiß nicht, ob Bruno wirklich geschlafen hat oder nur wach dalag.\n- Es kann an der Uhrzeit oder an anderen Störungen gelegen haben.\n- Bruno kann beim ersten Mal in der Nische noch müde gewesen sein oder die Nische nur neu und spannend gefunden haben.\n- Man müsste es an mehreren Tagen wiederholen.\n\n**Neuer Platz für den Korb:**\nUnter dem Tisch endet jede Pause, weil ein Stuhl rückt. Dort wird Bruno also immer wieder gestört. In der Nische endet sie erst, als die Familie hinausgeht. Das könnte heißen, dass Bruno gern in der Nähe seiner Menschen ist. Ein guter Platz ist also ruhig und ohne Verkehr, aber nicht abgeschnitten von der Familie. Beispiel: eine Ecke im Wohnzimmer an der Wand, mit Rücken zur Wand und Blick auf die Familie, abseits vom Tisch und vom Durchgang. Alternativ kann der Korb in die Nische, wenn die Tür offen bleibt. Danach misst die Familie wieder die Liegezeiten.\n\n**Spiel für den wachen Bruno:**\nIch würde ein Bring- und Tauschspiel anbieten. Die Betreuerin wirft das Stofftier ein Stück weit, Bruno holt es und bringt es zurück. Sie tauscht es gegen ein Leckerli oder ein anderes Spielzeug (\"Aus\") und wirft dann wieder. Nach ein paar Würfen gibt es eine kurze Pause, danach kann man das Stofftier im Garten verstecken, und Bruno sucht es.\n\nBegründung:\n- **Abstammung:** Hunde stammen von Wölfen ab, die in Familiengruppen leben. Bruno braucht Gesellschaft, und ein Spiel mit einem Menschen erfüllt das.\n- **Zucht:** Labradore wurden über viele Generationen für das Zurückbringen von Beute ausgewählt. Bringen liegt ihnen deshalb im Blut.\n- **Eigenes Verhalten:** Bruno bringt seiner Betreuerin von selbst das Stofftier und legt es vor ihr ab. Er zeigt damit, dass er das Spiel mit ihr will.\n\n**Teil B: Am Gartentor**\n\n**Was stimmt:** Bruno braucht wirklich Bewegung, ein Labrador muss sich auslasten.\n\n**Was nicht stimmt:** Der Nachbar möchte keinen Kontakt. Wenn Bruno frei im Hof rennt, kann der Nachbar Angst bekommen oder sich bedrängt fühlen, und Bruno könnte ihn anspringen. Der Hof ist gemeinsam, also darf Bruno dort den Weg nicht blockieren.\n\n**Bessere Lösung für beide:**\n- Solange der Nachbar im Hof ist, bleibt Bruno im Garten hinter dem Zaun oder ist im Hof an der Leine, und die Familie ruft ihn zu sich.\n- Seine Bewegung bekommt er trotzdem, zum Beispiel mit dem Bringspiel im Garten. Der Hof wird für das Rennen zu anderen Zeiten genutzt.\n- Die Familie kann mit dem Nachbarn abmachen, wann er meistens zum Briefkasten geht.\n\n**Vorrang:** Solange der Nachbar im Hof ist, hat sein Wunsch nach einem sicheren Weg ohne Kontakt Vorrang. Der Grund ist, dass Bruno vom Menschen kontrolliert werden kann, der Nachbar sich aber nicht vor ihm schützen kann. Brunos Bewegung wird dadurch nicht gestrichen, sondern nur zeitlich verschoben.\n\n**Teil C: Mein Blick auf ein Tier**\n\n**Notizen (Beobachtung vom Fenster aus, ohne das Tier zu stören):**\nTier: Amsel (Männchen), Ort: Rasen im Garten, 15 Uhr, Stoppuhr am Handy, 90 s.\n\n| Zeit | Was ich sehe |\n| --- | --- |\n| 0–20 s | hüpft über den Rasen |\n| 20–45 s | steckt den Kopf nach unten, pickt am Boden |\n| 45–57 s | verschwindet hinter dem Busch (Lücke) |\n| 57–75 s | steht still, Kopf hoch, schaut sich um |\n| 75–90 s | hüpft über den Rasen |\n\n**Ethogramm:**\n\n| Verhalten | Woran ich es erkenne | Wie oft | Gesamtdauer |\n| --- | --- | --- | --- |\n| Hüpfen | Springt mit beiden Füßen, wechselt den Ort | 2-mal | 20 s + 15 s = 35 s |\n| Picken | Kopf nach unten, Schnabel berührt den Boden | 1-mal | 25 s |\n| Stehen und Umschauen | Körper still, Kopf oben, dreht ihn | 1-mal | 18 s |\n| Nicht sichtbar (Lücke) | Hinter dem Busch verschwunden | 1-mal | 12 s |\n\n**Auswertbare Zeit:** 90 s − 12 s Lücke = 78 s. Zur Probe: 35 + 25 + 18 = 78 s. Hüpfen macht etwa 45 %, Picken etwa 32 % und Umschauen etwa 23 % der auswertbaren Zeit aus.\n\n**Grenzen:** Ich habe nur 90 s und nur ein Tier beobachtet. Ob die Amsel beim Picken wirklich Futter sucht, kann ich nur vermuten. Was sie hinter dem Busch gemacht hat, weiß ich nicht. Um verlässlichere Aussagen zu treffen, müsste ich öfter und länger beobachten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Die Prüfung „Brunos Nachmittag“ ist bestanden und gespeichert.**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A · Liegezeiten | 4/4 | Du hast richtig gerechnet: Beide Orte haben 6 min Gesamtzeit, aber die Nische hat 6 min am Stück und der Tisch höchstens 2 min. Du hast die Deutung nicht mit tiefem Schlaf gleichgesetzt und mehrere Unsicherheiten genannt. |\n| A · neuer Platz | 4/4 | Du hast aus dem Aufstehen beim Stühlerücken auf den Bedarf an einem ungestörten Platz geschlossen. Als Platz hast du eine ruhige Wandecke mit Blick auf die Familie genannt. |\n| A · Spiel | 4/4 | Du hast das Bring- und Tauschspiel konkret beschrieben. Die Begründung nutzt die Abstammung (Gesellschaft), die Zucht (Zurückbringen) und Brunos eigenes Verhalten (Stofftier). |\n| B · Gartentor | 4/4 | Du hast den Bewegungsbedarf als richtigen Teil genannt. Dem Nachbarn gibst du Vorrang, und Bruno bewegt sich im Garten, also nicht weniger, sondern an einem anderen Ort. |\n| C · Ethogramm | 4/4 | Dein Protokoll hat Tier, Ort, Zeiten und eine markierte Lücke. Das Ethogramm nennt sichtbare Merkmale, Häufigkeit und Gesamtdauer. Die auswertbare Zeit von 78 s stimmt, und deine Summenprobe ist richtig. |\n\nDie Musterlösung deckt sich in den Kernpunkten mit deiner Abgabe. Dein Teil C geht darüber hinaus, weil er auf eigener Beobachtung beruht. Die Musterlösung wertet nur die Beispieldaten aus.\n\nDas nächste Lernziel wäre „Körperhaltung und Bewegung“. Dabei geht es um Muskeln, Sehnen, Knochen und Gelenke und darum, wie man Haltungsschäden vorbeugt. Wollen wir damit weitermachen, oder möchtest du vorher etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+      "expectedStateVersion": 63,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 27
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Körperhaltung und Bewegung\n\nDu hast dieses Ziel schon begonnen, und ich sehe nicht, was du früher gelöst hast. Was hast du dazu bisher selbst bearbeitet?\n\nHier ist eine neue Aufgabe, die Muskeln, Sehnen, Knochen und Gelenke verbindet:\n\n**Die Schublade mit den Stiften**\n\nElias zeichnet eine Burg ab. Er sitzt am Tisch und fasst den Griff einer schweren Schublade. Beim Aufziehen beugt er den Arm, beim Zuschieben streckt er ihn. Der Oberarm bleibt dabei dicht am Körper.\n\n1. Wie kommt der Griff beim Öffnen näher? Beschreibe, wie Muskel, Sehne, Knochen und Gelenk zusammenarbeiten.\n2. Beim Schließen drückt Elias mit der Hand gegen die Schublade. Wie ist das möglich, obwohl Muskeln nur ziehen können?\n3. Das Foto der Burg hängt rechts hinter Elias. Beim Zeichnen sitzt er lange mit verdrehtem Oberkörper da. Wo könnte er das Foto anbringen? Begründe, wie das seinem Rücken hilft.\n\nSchreib mir deine Antworten in eigenen Worten. Wenn dir etwas unklar ist, erkläre ich es dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "713e062d-2bb9-5fbc-8040-129387c7d3ca"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+      "expectedStateVersion": 64
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu deiner Frage: Ich weiß nicht mehr genau, was ich früher dazu gelöst habe. Ich glaube, wir hatten Muskeln und Gelenke kurz besprochen, aber nicht so genau.\n\n**1.** Beim Öffnen beugt Elias den Arm. Dafür zieht sich der Beuger (Bizeps) im Oberarm zusammen und wird dabei kürzer. Der Muskel ist über Sehnen mit den Knochen verbunden. Die Sehne am Unterarmknochen (Speiche) wird gezogen, und der Unterarm bewegt sich im Ellenbogengelenk zum Oberarm hin. Der Griff kommt also näher, weil der Knochen wie ein Hebel um das Gelenk gedreht wird.\n\n**2.** Muskeln können nur ziehen, deshalb arbeiten sie als Gegenspieler. Beim Schließen zieht sich der Strecker (Trizeps) an der Oberarmrückseite zusammen, während der Bizeps locker lässt. Der Trizeps zieht über seine Sehne am Unterarmknochen (Elle) und streckt den Arm. So wird der Unterarm nach vorn geschoben und die Hand drückt gegen die Schublade. Gedrückt wird also durch das Ziehen des Streckmuskels.\n\n**3.** Elias könnte das Foto direkt vor sich anbringen, zum Beispiel auf dem Tisch aufgestellt oder an der Wand vor ihm, ungefähr in Augenhöhe oder etwas darunter. Dann kann er gerade sitzen und muss den Oberkörper nicht verdrehen. Beim Verdrehen werden die Wirbelsäule und die Bandscheiben einseitig belastet, und die Rückenmuskeln verspannen sich auf einer Seite. Wenn er gerade sitzt, werden Wirbelsäule und Muskeln gleichmäßig belastet, und der Rücken tut nicht so schnell weh.",
+   "coach": [
+    "Das hast du sehr gut gelöst. Ich habe das Ziel „Körperhaltung und Bewegung“ als gemeistert gespeichert.\n\n- **Öffnen:** Du hast den ganzen Weg beschrieben. Der Beuger zieht sich zusammen und wird kürzer. Er zieht über die Sehne an der Speiche, und der Unterarm dreht sich im Ellenbogengelenk.\n- **Schließen:** Du hast erklärt, dass der Strecker an der Rückseite über seine Sehne an der Elle zieht. Der Beuger lässt dabei locker. Gedrückt wird also durch Ziehen des Gegenspielers.\n- **Foto:** Du hast einen Platz vor Elias gewählt. Dann sitzt er gerade und verdreht sich nicht. Das entlastet den Rücken.\n\nMöchtest du mit dem nächsten Thema weitermachen, „Modelle für Wechselwirkungen nutzen und begrenzen“? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Du kannst jederzeit über „Lernen starten“ auf skillpilot.com weitermachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name, so I'm calling it again with the correct one.",
+    "Dein aktives Lernziel: Modelle für Wechselwirkungen nutzen und begrenzen\n\nDu hast schon viel geschafft: 38 von 40 Zielen in diesem Bereich sind gemeistert.\n\n**Kurz zur Idee:** Ein Modell zeigt vereinfacht, wie etwas funktioniert. Das gilt für den Papparm im Museum, bei dem Bänder die Muskeln darstellen. Es gilt auch für eine Zeichnung mit Pfeilen, zum Beispiel für einen Teich. Jedes Modell lässt etwas weg. Deshalb gehört zum Arbeiten mit Modellen auch die Frage, wo ihre Grenzen liegen.\n\n**Aufgabe: Ein Bein mit Gummiband**\n\nStell dir Linas Schuss beim Fußball vor. Sie beugt beim Ausholen das Knie und streckt es dann mit Schwung. Auch am Knie arbeiten Muskeln als Gegenspieler.\n\nEin Modell liegt flach auf dem Tisch. Eine Schraube verbindet zwei Holzleisten. Die Leiste für den Oberschenkel liegt fest. Die andere kann sich wie ein Unterschenkel drehen. Zieht man an einer Schnur, bilden die Leisten eine gerade Linie. Dabei dehnt sich ein Gummiband. Lässt man die Schnur los, zieht das Gummiband die untere Leiste wieder zurück. Das Bein knickt am Knie ein.\n\n1. Bei welchem Teil von Linas Schuss passt der Zug an der Schnur? Erkläre das an der Stellung der Leisten und nenne das Körperteil, für das die Schraube steht.\n2. Welche Aufgabe eines Muskels übernimmt das Gummiband? Was kann Lina beim Ausholen, was das gedehnte Gummiband von sich aus nicht kann?\n3. Wie könnte man das Modell ändern, damit man selbst bestimmen kann, wann und wie kräftig das Bein ausholt?\n\nSchreib einfach auf, was dir dazu einfällt. Wenn du bei einer Frage unsicher bist, sag Bescheid. Dann erkläre ich dir die Stelle gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+      "expectedStateVersion": "65"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+      "expectedStateVersion": 65
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Zug an der Schnur passt zum Strecken des Knies, also zum Schwung beim Schuss, wenn Lina das Bein nach vorne streckt. Dann liegen die beiden Leisten in einer geraden Linie. Die Schraube steht für das Kniegelenk.\n\n2. Das Gummiband übernimmt die Aufgabe eines Muskels, der das Bein wieder anbeugt, also des Beugemuskels hinten am Oberschenkel. Es zieht sich nicht selbst zusammen, sondern zieht nur zurück, wenn man loslässt. Lina kann beim Ausholen aktiv ihren Muskel anspannen und das Knie selbst beugen, wann sie will. Das gedehnte Gummiband kann das nicht von sich aus, es wird nur gedehnt und zieht dann zurück.\n\n3. Man könnte zwei Gummibänder oder Schnüre einbauen, eines vorne und eines hinten an den Leisten, wie bei zwei Gegenspielern. Dann kann man an jeder Schnur einzeln ziehen. Wenn man an der hinteren Schnur zieht, beugt sich das Bein, und wenn man an der vorderen zieht, streckt es sich. Wie stark man zieht, bestimmt dann, wie kräftig die Bewegung ist.\n\nBei Frage 2 bin ich nicht ganz sicher, ob das so passt.",
+   "coach": [
+    "Das passt, auch bei Frage 2. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n- **Frage 1:** Die Schnur steht für das Strecken des Knies, und die Schraube steht für das Kniegelenk. Die gerade Linie der Leisten hast du dem Schwung beim Schuss richtig zugeordnet.\n- **Frage 2:** Das Gummiband übernimmt die Aufgabe des Beugemuskels. Der liegt hinten am Oberschenkel. Den Unterschied hast du gut getroffen: Lina kann ihren Muskel aktiv anspannen, wann sie will. Das Gummiband zieht nur zurück, wenn man loslässt. Deine Unsicherheit war unbegründet.\n- **Frage 3:** Zwei Schnüre oder Bänder wie bei zwei Gegenspielern sind genau die richtige Änderung. Mit der Zugstärke bestimmst du zusätzlich, wie kräftig die Bewegung ist.\n\nDas nächste Ziel wäre „Der Trommler im Schattentheater“. Das ist eine Prüfung, bei der du alles allein bearbeitest und einmal abgibst. Möchtest du damit weitermachen, oder willst du vorher noch etwas zu Modellen oder Gegenspielern fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+      "expectedStateVersion": 65
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Trommler im Schattentheater\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Deine Antworten darfst du schreiben oder sprechen.\n\n---\n\n**A · Die Probe.** Stell dir ein Schattentheater vor. Eine Holzfigur spielt den Trommler. Hinter der Leinwand trommelt Mira. Beim Schlag auf die Trommel streckt sie den gebeugten Arm kräftig im Ellenbogen.\n\nMira zeichnet ihren Arm beim Trommelschlag. In ihrer Zeichnung endet die Sehne des Muskels hinten am Oberarm schon oberhalb des Ellenbogens. Berichtige die Zeichnung in Worten. Erkläre dabei, wie der Muskel den Unterarm im Gelenk streckt. Was geschieht mit dem Muskel vorn am Oberarm?\n\nDer Holzarm soll Miras Bewegung nachmachen. Der Oberarm sitzt fest. Unterarm und Hand bestehen aus einem geraden Stück Holz. Nur am Ellenbogen kann der Arm sich beugen und strecken. Aus festen Schlaufen am Ärmel hängen drei Bänder. Der Zug an einem Band bewegt den Arm jeweils nur in eine der beiden Richtungen. Die Gruppe zieht an jedem Band einzeln aus derselben Ausgangsstellung. Die Hand ist zu Beginn jedes Mal \\(24\\,\\mathrm{cm}\\) von der Schulter entfernt.\n\n| Band | Abstand von der Hand zur Schulter nach dem Ziehen (Beispieldaten) |\n| --- | --- |\n| K | \\(16\\,\\mathrm{cm}\\) |\n| L | \\(31\\,\\mathrm{cm}\\) |\n| M | \\(19\\,\\mathrm{cm}\\) |\n\nBand K bleibt. Welches Band passt dazu, damit die Figur ausholen und zuschlagen kann? Erkläre mit den Abständen, welche Aufgabe eines Armmuskels jedes der beiden Bänder übernimmt. Um wie viel ändert sich der Abstand beim übrigen Band und warum scheidet es aus?\n\nDie Enden der Bänder hängen so hoch, dass Jona beim Spielen ständig die Schultern hochzieht. Die Figur muss an ihrem Platz bleiben. Was kann die Gruppe an den Bändern ändern? Begründe, wie das Jonas Muskeln entlastet. Erkläre auch, warum die Figur dabei an ihrem Platz bleiben kann.\n\n**B · Die Laterne.** Zum Schluss hält die Figur eine Laterne. Der Oberarm hängt nach unten, der Unterarm zeigt waagerecht nach vorn. Eine Klammer hält den Ellenbogen fest.\n\n„Wenn Mira die Laterne genauso hält, bleibt ihr Unterarm auch ganz still“, meint Jona. „Also können ihre Armmuskeln dabei Pause machen.“\n\nMira stützt den Arm nirgends ab. Was stimmt an Jonas Vergleich? Wo endet der Vergleich? Begründe deine Antwort damit, was den Unterarm jeweils oben hält.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Du kannst sie auch in mehreren Nachrichten schicken. Sag mir dann Bescheid, wenn es die ganze Abgabe ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Der Trommler im Schattentheater**\n\n**A · Die Probe**\n\n*Zeichnung berichtigen:*\nDie Sehne des Streckmuskels (Trizeps) hinten am Oberarm darf nicht oberhalb des Ellenbogens enden. Sie muss über das Ellenbogengelenk hinweg bis zum Unterarmknochen (Elle, Ellenbogenhöcker) reichen und dort ansetzen. Zieht sich der Muskel zusammen, wird er kürzer und dicker. Er zieht über die Sehne an der Elle, und der Unterarm streckt sich im Gelenk. Der Muskel vorn am Oberarm (Beuger, Bizeps) ist dabei der Gegenspieler. Er entspannt sich und wird beim Strecken gedehnt.\n\n*Die drei Bänder:*\nRechenweg: Ausgangsabstand 24 cm.\n- K: 16 − 24 = −8 cm. Der Abstand wird 8 cm kleiner, die Hand kommt näher an die Schulter. Das Band beugt den Arm (Aufgabe des Beugers, Ausholen).\n- L: 31 − 24 = +7 cm. Der Abstand wird 7 cm größer, die Hand entfernt sich von der Schulter. Das Band streckt den Arm (Aufgabe des Streckers, Zuschlagen).\n- M: 19 − 24 = −5 cm. Der Abstand wird 5 cm kleiner, also wird auch hier gebeugt.\n\nZu K passt Band L. Sie sind Gegenspieler: K beugt zum Ausholen, L streckt zum Zuschlagen. Band M scheidet aus, weil sein Abstand sich um 5 cm verkleinert. Es bewegt den Arm in dieselbe Richtung wie K und wäre kein Gegenspieler. Mit K und M könnte man den Arm nicht strecken.\nProbe: K und M verkleinern den Abstand, nur L vergrößert ihn. Das stimmt.\n\n*Jonas hochgezogene Schultern:*\nDie Gruppe kann die Enden der Bänder tiefer anbringen oder die Bänder verlängern. Dann muss Jona die Arme und Schultern nicht mehr ständig hochhalten. Seine Schulter- und Nackenmuskeln müssen dann nicht mehr dauernd Haltearbeit leisten und werden entlastet. Die Figur bleibt trotzdem an ihrem Platz. Ihr Oberarm sitzt fest, und nur der Ellenbogen ist beweglich. Die Schlaufen am Ärmel sind fest. Die Länge und Höhe der Bänder ändert nur, von wo Jona zieht, nicht, wo die Figur steht.\n\n**B · Die Laterne**\n\nRichtig an Jonas Vergleich ist, dass der Unterarm still bleibt, weil sich die Kräfte ausgleichen. Das gilt bei der Figur und bei Mira. Der Vergleich endet bei dem, was den Unterarm oben hält. Bei der Figur hält die Klammer den Ellenbogen fest. Das ist eine feste Halterung, die keine Energie braucht. Bei Mira hält nichts von außen. Ihre Muskeln, vor allem der Beuger, spannen sich an und halten den Unterarm samt Laterne gegen die Schwerkraft. Beuger und Strecker arbeiten dabei als Gegenspieler zusammen, damit der Arm ruhig bleibt. Das kostet Energie, und die Muskeln ermüden. Stillhalten heißt also nicht, dass die Muskeln Pause machen. Jonas Schluss stimmt nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch! Du hast **12 von 12 Punkten** erreicht. Die Prüfung ist bestanden und als gemeistert gespeichert.\n\n**Bewertung der Teile**\n- **A1 (3/3):** Du hast die Zeichnung richtig berichtigt. Die Sehne des hinteren Oberarmmuskels reicht über den Ellenbogen bis zur Elle. Der Muskel zieht sich zusammen und streckt so den Unterarm. Den vorderen Muskel hast du als Gegenspieler beschrieben, der sich entspannt und gedehnt, also länger wird.\n- **A2 (3/3):** Deine Rechnung stimmt: K = −8 cm, L = +7 cm, M = −5 cm. K beugt zum Ausholen, L streckt zum Zuschlagen. M scheidet aus, weil es wie K beugt und der Zug zum Strecken fehlen würde.\n- **A3 (3/3):** Tiefere Bandenden oder längere Bänder sind eine passende Änderung. Sie entlasten Jonas Schulter- und Nackenmuskeln. Die Figur bleibt an ihrem Platz, weil Oberarm und Schlaufen fest sitzen. Die Änderung betrifft nur, wo Jona zieht. Die Musterlösung knotet dafür Schnur an die freien Enden, das ist gleichwertig.\n- **B (3/3):** Du hast die Gemeinsamkeit genannt: Der Unterarm bleibt in beiden Fällen still. Den Unterschied hast du auch richtig erklärt. Bei der Figur hält die Klammer den Arm, bei Mira müssen die Muskeln gegen das Gewicht der Laterne arbeiten. Stillhalten heißt also nicht, dass die Muskeln Pause machen.\n\nDamit sind in diesem Lernbereich alle 40 Ziele gemeistert.\n\nAls Nächstes wählst du einen neuen Lernbereich aus. Soll ich dir dafür die verfügbaren Bereiche zeigen, oder möchtest du erst noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+      "expectedStateVersion": 66,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 17.6
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren Bereiche, dann suche ich mir einen neuen aus.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Sekundarstufe I**: der geplante Lernbereich aus deiner Curriculum-Ansicht. Er deckt die Sekundarstufe I im Fach Biologie ab.\n2. **Biologie** (Gymnasium Deutschland): die gemeinsame Basis für Biologie am Gymnasium. Sie übernimmt die hessische Oberstufe vollständig und enthält die hessische Sekundarstufe I als Brücke.\n3. **Biologie** (geplanter Lernbereich): der geplante Lernbereich aus der Curriculum-Ansicht für das ganze Fach Biologie.\n\nWelchen möchtest du? Sag mir einfach die Nummer oder den Namen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme Nummer 1, **Sekundarstufe I**. Das ist der Bereich, den du als Nächstes genannt hast, und er passt zu dem, was ich bisher gelernt habe.",
+   "coach": [
+    "Dein aktives Lernziel: Leichtbau und Feder\n\nDer Bereich Sekundarstufe I ist jetzt dein Fokus. Wir beginnen mit dem Thema Auftrieb bei Vögeln und Fischen.\n\n**Einstieg:** Ein Bussard kreist über einem Feld und schlägt minutenlang kaum mit den Flügeln. Was hält ihn in der Luft? Hast du dazu schon eine Idee? Wenn nicht, ist das kein Problem. Dann erkläre ich dir die Grundlagen.\n\n**Aufgabe: Die Lücke in der Taubenfeder**\n\nEine Taube zieht eine lange Flügelfeder durch den Schnabel. Vorher klaffte mitten in der Feder ein Spalt. Jetzt ist er zu. Kein Teil der Feder ist abgebrochen.\n\n1. Wie kann der Spalt verschwinden?\n2. Was bringt das beim Fliegen?\n3. Erkläre an der Feder und an einem Knochen mit dünnen Stäben, den Streben, wie mit wenig Material eine stabile Fläche oder eine feste Wand entsteht.\n\nSchreib auf, was dir einfällt. Wenn du bei einem Teil unsicher bist, sag es mir. Dann erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-seki"
+      ],
+      "expectedStateVersion": 67
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8a56672b-b662-5bcd-9f43-8ffc4abc4f01"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+      "expectedStateVersion": 68
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2.2
+   }
+  }
+ ]
+}

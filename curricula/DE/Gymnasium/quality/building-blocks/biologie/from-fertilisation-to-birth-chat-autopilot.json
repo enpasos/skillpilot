@@ -1,0 +1,753 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "3d823a3e-03da-5578-846e-5e3ad9ac4cd2",
+ "label": "from-fertilisation-to-birth",
+ "title": "Von der Befruchtung bis zur Geburt",
+ "taskId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+ "contentSha256": "sha256:229331f1d8a8b7c810fc9be2ab188f3cce05c37522b3a163f7e5f9cefaa8489b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 92,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/autopilot/walk-autopilot-transcript-92.json",
+   "finalSha256": "sha256:eb4060069e0d8b224b1c452c4d81f24322498d85fa12b16ff1971b0230c81707",
+   "sha256": "sha256:f8db92a1463d551aee20461c35d362849a8bac9f3542a287216a973ee7b5fede",
+   "bytes": 295880,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 62,
+   "firstGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+   "chosenBy": "backend",
+   "startedInTurn": 61
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+     "completed": true,
+     "turn": 64,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+     "completed": true,
+     "turn": 69,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 65,
+   "conversation": 15,
+   "stoppedAtGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 66,
+   "newLearningSession": true,
+   "resumedAtGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f2460135b54208987617156b12f6264730491d19e223038d18b47ab380cfed79",
+    "rubricRevision": "sha256:25192c9077c389c6a656db729b2dc888b80b7aebc599b67d51ef672005cdf7c3",
+    "fingerprint": "sha256:a0908dd61fbd5737a95e1663f9e136e0231effb292f6b970f76876b8d398aaa0",
+    "passedAt": "2026-12-25T09:21:03.356921Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 70,
+   "taskCoverage": 1,
+   "handedInTurn": 71,
+   "evaluatedInTurn": 71,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 71,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 71,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f2460135b54208987617156b12f6264730491d19e223038d18b47ab380cfed79",
+    "rubricRevision": "sha256:25192c9077c389c6a656db729b2dc888b80b7aebc599b67d51ef672005cdf7c3",
+    "fingerprint": "sha256:a0908dd61fbd5737a95e1663f9e136e0231effb292f6b970f76876b8d398aaa0",
+    "passedAt": "2026-12-25T09:21:03.356921Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+   "toTitle": "Ernährung und Verdauung",
+   "to": {
+    "block": "what-breakfast-provides",
+    "unitId": "19c636e8-9959-5f72-bcdb-e72352e3befc"
+   },
+   "turn": 71,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 61,
+   "goalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 64,
+   "goalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 69,
+   "goalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:19:11.498Z",
+   "endedAt": "2026-12-25T09:19:40.636Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:19:41.333Z",
+   "endedAt": "2026-12-25T09:21:10.345Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a6f2bcaf-df2d-5144-aa8f-49396b12d31b": "Fortpflanzung und Entwicklung",
+  "848334f3-c719-55d9-b5f4-42836e0d876a": "Schwangerschaft und Geburt",
+  "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928": "Zwillinge in der Ausstellung",
+  "c25a1bc9-c664-53d7-b2d8-500741da773c": "Ernährung und Verdauung",
+  "ff0f8f46-e329-519e-98dd-29e1f66fbff7": "Der Film der Tanzgruppe"
+ },
+ "cost": {
+  "coachUsd": 0.5307,
+  "learnerUsd": 0.1862,
+  "totalUsd": 0.7169
+ },
+ "startedAt": "2026-12-25T09:19:11.498Z",
+ "finishedAt": "2026-12-25T09:21:10.345Z",
+ "transcript": [
+  {
+   "index": 61,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Beim Dreh**\n\n**Jona und Pia:**\nJona sagt vor der Gruppe: „Pia ist keine Zicke. Sie hat gesagt, dass sie Abstand halten möchte, und das gilt. Lasst uns lieber eine Choreo ohne enge Nähe machen. Wir tanzen Rücken an Rücken, stehen dann nebeneinander und reichen uns nur am Ende die Hände, wenn Pia das auch will. Pia, ist das für dich okay?\"\n\n**Oskar:**\nOskar könnte befürchtet haben, dass er nicht mehr mittanzen darf, wenn er die Umarmung nicht macht oder nicht so fröhlich aussieht. Die Bedingung wäre dann: Wer nicht mitmacht, fliegt raus. Das zeigt sich in seinen Worten: „Ich wollte meinen Platz nicht verlieren.\" Er hat also nicht gesagt, dass er die Umarmung wollte, sondern dass er Angst hatte, seinen Platz zu verlieren. Sein Lächeln im Film zeigt nur, was man sieht. Es beweist nicht, dass er frei zugestimmt hat, denn ein Lächeln kann auch aus Druck entstehen. Die Frage nach einer freien Entscheidung bleibt deshalb offen. Ein Ja ist nur ein Ja, wenn man auch Nein hätte sagen können, ohne etwas zu verlieren.\n\n**Text und Schnitt:**\nDie Gruppe geht nicht würdevoll mit dem Jungen um. Sie schneidet ihn heraus, weil er sich lieber führen lässt. Damit macht sie seine Entscheidung zu etwas, das man verstecken muss, und nimmt ihm die Freiheit, selbst über seine Tanzrolle und seine Nähe zu entscheiden. Begründung:\n- Körper: „Schlanke Mädchen tanzen am schönsten\" wertet Körper ab. Alle, die nicht schlank sind, gelten als weniger schön. Das ist ein Schönheitsbild und keine Tatsache.\n- Rollen: „Ein richtiger Junge führt\" ist ein Rollenbild. Der Schnitt zeigt, dass ein Junge, der sich führen lässt, nicht „richtig\" sein soll.\n- Nähe: „zieht das Mädchen an sich\" stellt es als normal dar, dass der Junge die Nähe bestimmt und das Mädchen einfach mitgezogen wird. Dass sie vielleicht nicht will, kommt nicht vor.\n\nDer Film schränkt also Selbstbestimmung und Würde ein, bei dem Jungen, bei den Mädchen und bei allen, die nicht ins Bild passen.\n\nPassendere Überschrift: „Tanzen, wie wir es wollen: jede und jeder in der eigenen Rolle.\"\n\n**B · Nach der Probe**\n\n**Was an Neles Plan hilft:** Nele will bei Mila bleiben, und Mila ist nicht allein. Das gibt ein Stück Sicherheit, und Nele nimmt Mila ernst. Immer zusammen zu gehen kann ein einzelnes Treffen nach der Probe verhindern.\n\n**Warum der Plan nicht reicht:** Er behält es für sich. Der Helfer wurde schon übergriffig, und niemand Erwachsenes weiß davon. Er kann es weiter versuchen, bei Mila oder bei anderen Kindern. Nele und Mila können nicht dauernd zusammen sein, und zwei Kinder können einen Erwachsenen nicht stoppen. Außerdem ist Geheimhaltung genau das, was der Täter braucht. Mila braucht auch Hilfe für sich, denn das Erlebte kann belasten.\n\n**Sofort zur Ärztin:** Die Ärztin ist nebenan, Mila vertraut ihr, und sie kann zuhören, Mila unterstützen und weiter helfen, zum Beispiel mit Beratung, mit dem Kontakt zu Eltern oder Jugendamt und mit Schutz vor dem Helfer. Nele soll auch nicht allein die Verantwortung tragen.\n\n**Urteil:** Der Weg zur Ärztin schützt Mila besser, weil er das Geheimnis beendet und Erwachsene einbezieht, die handeln können. Neles Plan kann höchstens zusätzlich helfen.\n\n**Satz im Wartezimmer:** Nele sagt am Empfang: „Hallo, meine Freundin Mila und ich müssen die Ärztin dringend und vertraulich sprechen. Es geht um etwas Ernstes, das nicht im Wartezimmer besprochen werden soll. Können wir bitte kurz in einen Raum, wo uns niemand hört?\"\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Der Film der Tanzgruppe“ mit **12 von 12 Punkten** bestanden, und ich habe das Ergebnis gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1: Jona und Pia | 3 von 3 | Jona weist den Spruch zurück und achtet Pias Wunsch. Seine Tanzidee mit Abstand und dem Händereichen nur bei Pias Einverständnis passt dazu. |\n| A2: Oskar | 3 von 3 | Du schließt aus Oskars Worten auf die befürchtete Bedingung, nur mit Umarmung dabeibleiben zu dürfen. Du erklärst, dass ein Lächeln aus Druck entstehen kann und keine freie Zustimmung beweist. |\n| A3: Text und Schnitt | 3 von 3 | Du beurteilst Würde und Wahlfreiheit des Jungen anhand von Körperbild, Rollenbild und Nähe. Deine Überschrift kommt ohne Vorgaben aus. |\n| B: Nach der Probe | 3 von 3 | Du hast Neles Beistand und seine Grenzen gegen die sofortige Hilfe der Ärztin abgewogen. Sehr gut begründet hast du, dass Geheimhaltung dem Helfer nützt. Dein Satz fürs Wartezimmer ist konkret. |\n\nIn der Musterlösung steht ein ähnlicher Gedanke: Auch ohne ausgesprochene Bedingung kann Oskar sich unter Druck gefühlt haben. Das hast du ebenfalls geschrieben. Du bist dort sogar ausführlicher als die Musterlösung.\n\nAls Nächstes steht das Lernziel „Fortpflanzung und Entwicklung“ an. Dabei geht es um Zeugung, Empfängnis und die Entwicklung vor der Geburt. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+      "expectedStateVersion": 30,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ff0f8f46-e329-519e-98dd-29e1f66fbff7",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 13
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fortpflanzung und Entwicklung\n\nEin Baby hat Hände, ein Herz und Augen. Wie kann das alles aus einer einzigen Zelle entstehen? Darum geht es heute. Du sollst Zeugung, Empfängnis und die Entwicklung vor der Geburt erklären können.\n\n**Zum Einstieg:** Was weißt du schon darüber, wie ein Kind gezeugt wird und was danach in den ersten Tagen passiert? Schreib einfach auf, was dir einfällt. Wenn dir das Thema noch neu ist, sag es kurz. Dann erkläre ich es dir Schritt für Schritt mit einem Beispiel.\n\nDanach bekommst du eine kleine Aufgabe, bei der du es selbst erklärst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c25a1bc9-c664-53d7-b2d8-500741da773c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich weiß, dass eine Samenzelle vom Mann in die Eizelle der Frau eindringt, das nennt man Befruchtung. Daraus entsteht eine Zelle, die sich dann immer wieder teilt, aber was danach genau passiert, weiß ich nicht mehr so richtig.",
+   "coach": [
+    "Das ist ein guter Anfang. Befruchtung und Zellteilung stimmen schon. Ich ergänze, was danach passiert.\n\n**Der Weg bis zur Schwangerschaft**\n1. **Weg der Samenzelle:** Beim Sex gelangen Samenzellen aus dem Penis in die Scheide. Sie schwimmen durch die Gebärmutter in den Eileiter. Das ist ein dünner Gang, durch den auch die Eizelle wandert, die im Eierstock gereift ist.\n2. **Befruchtung (Empfängnis):** Im Eileiter verschmilzt eine Samenzelle mit der Eizelle. Ab da gibt es eine befruchtete Eizelle.\n3. **Teilungen:** Die befruchtete Eizelle teilt sich in 2, dann 4, dann 8 Zellen und so weiter. Die Zahl der Zellen wächst, aber der kleine Zellhaufen wird zunächst kaum größer.\n4. **Einnistung:** Der Zellhaufen wandert weiter in die Gebärmutter. Dort setzt er sich in der weichen inneren Schicht fest. Damit beginnt die Schwangerschaft.\n5. **Verschiedene Körperteile:** Im Zellhaufen steckt noch kein fertiges Baby. Aus einem Teil der Zellen entsteht das Kind. Manche Zellen bilden zum Beispiel Teile des Herzens, andere Teile der Hände.\n\n**Deine Aufgabe: Ein Umweg über das Labor**\n\nIn einer erfundenen Geschichte bringt eine Ärztin eine Eizelle und Samenzellen in einer Schale im Labor zusammen. Eine Samenzelle verschmilzt mit der Eizelle. Einige Tage später setzt die Ärztin einen kleinen Zellhaufen in die Gebärmutter ein.\n\nDer dünne Gang zur Gebärmutter heißt Eileiter. Die Befruchtung wird auch Empfängnis genannt. Wenn sich die Zellen in der inneren Schicht der Gebärmutter festsetzen, heißt das Einnistung.\n\n1. Welchen Weg hätte die Samenzelle von der Scheide aus bis zur Befruchtung im Körper genommen?\n2. Erkläre, welche Schritte vom Zusammentreffen der Zellen bis zum Entstehen des Zellhaufens im Labor genauso abliefen wie im Körper.\n3. Hat das Einsetzen schon gezeigt, dass die Einnistung gelungen ist? Begründe deine Antwort.\n4. Beschreibe, wie aus einem Teil der Zellen später verschiedene Körperteile entstehen.\n\nAntworte in deinen eigenen Worten. Ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Samenzelle wäre von der Scheide durch die Gebärmutter in den Eileiter geschwommen. Dort hätte sie die Eizelle getroffen und wäre mit ihr verschmolzen.\n\n2. Genauso wie im Körper liefen ab: Eine Samenzelle verschmilzt mit der Eizelle, das ist die Befruchtung (Empfängnis). Danach gibt es eine befruchtete Eizelle. Diese teilt sich in 2, dann 4, dann 8 Zellen und so weiter. So entsteht ein kleiner Zellhaufen, der kaum größer wird als die Eizelle am Anfang. Nur der Ort war anders: Schale im Labor statt Eileiter.\n\n3. Nein, das Einsetzen allein zeigt noch nicht, dass die Einnistung gelungen ist. Der Zellhaufen muss sich erst in der weichen inneren Schicht der Gebärmutter festsetzen. Erst dann beginnt die Schwangerschaft. Die Ärztin hat ihn nur hineingesetzt, ob er sich festsetzt, sieht man später.\n\n4. Im Zellhaufen sind die Zellen am Anfang noch nicht fertig. Aus einem Teil davon entsteht das Kind. Manche Zellen bilden dann zum Beispiel Teile des Herzens, andere Teile der Hände. Wie sich die Zellen dafür genau unterscheiden, weiß ich noch nicht. Kannst du mir das erklären?",
+   "coach": [
+    "Das hast du sehr gut gelöst. Ich sehe das Lernziel „Fortpflanzung und Entwicklung“ als gemeistert, und es ist gespeichert.\n\n**Was du allein gezeigt hast:**\n- Du hast den Weg der Samenzelle von der Scheide über die Gebärmutter in den Eileiter beschrieben.\n- Du hast erklärt, dass Verschmelzung und Zellteilungen im Labor genauso ablaufen wie im Körper. Nur der Ort ist ein anderer.\n- Du hast richtig begründet, dass das Einsetzen noch nicht zeigt, ob die Einnistung gelungen ist.\n- Du hast gesagt, dass aus einem Teil der Zellen das Kind entsteht und dass Zellen zum Beispiel Teile des Herzens oder der Hände bilden.\n\n**Deine Frage:** Warum aus gleichen Zellen verschiedene Körperteile werden, geht über dieses Lernziel hinaus. Die Kurzfassung: Die Zellen im Zellhaufen bekommen Signale aus ihrer Umgebung. Je nach Lage im Zellhaufen entwickeln sie sich unterschiedlich. Manche werden zu Herzzellen, andere zu Zellen der Hand. Das Herz fängt später sogar früh an zu schlagen.\n\nAls Nächstes steht **„Schwangerschaft und Geburt“** an. Dort geht es um die Versorgung des Kindes über die Plazenta, um Embryo und Fetus, um Risiken und um die Geburt. Ist das für dich okay, oder möchtest du noch bei Fragen zum aktuellen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, [name]. Dein Fortschritt ist gespeichert. Wenn du weitermachst, geht es mit „Schwangerschaft und Geburt“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Schwangerschaft und Geburt\n\nDu bist hier schon ein Stück weit gekommen. Bevor wir einsteigen, habe ich eine Frage: Was weißt du über Schwangerschaft und Geburt schon, und was hast du in diesem Ziel vielleicht schon gelöst?\n\nStell dir dazu Folgendes vor. Eine Schwangere spürt, wie das Kind tritt. Wie kann es wachsen, ohne selbst zu essen oder Luft zu holen? Schreib mir gern deine erste Idee dazu. Wenn dir das Thema neu ist, erkläre ich es dir zuerst mit einem Beispiel.\n\nWenn du lieber gleich mit einer Aufgabe startest, ist hier eine:\n\n**Ein früher Start**\nIn einer erfundenen Geschichte kommt ein Kind viel früher als erwartet durch die Scheide zur Welt. Seine Lunge ist schon da, aber noch nicht ganz reif. Nach der Geburt hilft ihm ein Gerät beim Atmen. Über die Lunge nimmt der Körper Sauerstoff aus der Luft auf.\n\n1. Wann begann sich die Lunge des Kindes zu bilden, und wie weit war sie bei der Geburt entwickelt?\n2. Erkläre, wie das Kind trotz der unreifen Lunge wachsen konnte. Verfolge dabei den Weg des Sauerstoffs bis zum Kind.\n3. Beschreibe, was die Wehen bei dieser Geburt bewirken.\n4. Die Nabelschnur wird durchtrennt. Warum kann es jetzt für das Kind ein Risiko sein, dass es so früh zur Welt kam?\n\nAntworte so, wie du es verstehst. Mit deiner Antwort sehe ich, woran wir weiterarbeiten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c25a1bc9-c664-53d7-b2d8-500741da773c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das Kind bekommt Sauerstoff und Nährstoffe über die Nabelschnur und die Plazenta aus dem Blut der Mutter, deshalb muss es selbst weder essen noch atmen. Genau wie das funktioniert, weiß ich aber nicht mehr so gut, kannst du mir das mit einem Beispiel erklären?",
+   "coach": [
+    "Deine Idee stimmt im Kern. Das Kind wird über Plazenta und Nabelschnur versorgt. Hier ist das Zusammenspiel Schritt für Schritt.\n\n**Das Bild: eine Übergabestelle am Flussufer**\nStell dir zwei Flüsse vor, die dicht nebeneinander fließen und nur durch eine dünne Wand getrennt sind. Der eine Fluss ist das Blut der Schwangeren, der andere das Blut des Kindes. Die Wand ist die dünne Schicht in der Plazenta. Das Wasser der beiden Flüsse vermischt sich nicht, aber die Fracht kann über die Wand wechseln.\n\n**Der Weg Schritt für Schritt**\n1. Die Schwangere atmet Luft ein. Ihr Blut nimmt in der Lunge Sauerstoff auf. Aus dem Essen gelangen Nährstoffe in ihr Blut. Nährstoffe sind Stoffe aus dem Essen, die der Körper braucht.\n2. Dieses Blut fließt zur Plazenta. Sie hat sich an der Wand der Gebärmutter gebildet.\n3. In der Plazenta fließt das Blut der Mutter ganz dicht am Blut des Kindes vorbei. Sauerstoff und Nährstoffe wechseln durch die dünne Schicht ins Kindesblut.\n4. Die Nabelschnur verbindet die Plazenta mit dem Kind. Durch sie fließt das Blut des Kindes hin und zurück. Es bringt Sauerstoff und Nährstoffe zum Kind und kommt wieder zur Plazenta.\n\nDas Kind braucht deshalb vor der Geburt weder eigenes Essen noch eigene Atmung. Die Mutter isst und atmet für beide.\n\n**Ein wichtiger Zusatz: Risiken**\nDie Plazenta hält nicht alles zurück. Alkohol aus dem Blut der Schwangeren kann zum Kind gelangen und sein Gehirn schädigen. Ein Risiko bedeutet: Es kann passieren, muss aber nicht. Bei Fragen hilft eine Arztpraxis.\n\n**Kurze Rückfrage zum Weiterdenken**\nDas Kind liegt in der Gebärmutter und atmet noch nicht selbst. Warum ist es trotzdem sinnvoll, dass sich Herz und Lunge schon früh bilden? Danach kannst du dich an die Aufgabe „Ein früher Start“ wagen. Die Fragen dort sind jetzt gut machbar. Wenn dir etwas unklar bleibt, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das Herz muss früh da sein, weil es das Blut des Kindes durch Nabelschnur und Plazenta pumpt, damit es versorgt wird. Die Lunge braucht wohl lange, um zu reifen, und soll gleich nach der Geburt Sauerstoff aus der Luft aufnehmen können, wenn die Nabelschnur durchtrennt ist.",
+   "coach": [
+    "Genau, beides stimmt.\n\n- **Herz:** Es schlägt schon beim Embryo und pumpt das Blut des Kindes durch Nabelschnur und Plazenta. So kommen Sauerstoff und Nährstoffe beim Kind an.\n- **Lunge:** Sie wird früh angelegt, reift aber über Monate. Nach der Geburt fällt die Versorgung über die Plazenta weg, und dann muss die Lunge den Sauerstoff aus der Luft aufnehmen.\n\nDamit kannst du die Aufgabe jetzt selbst lösen. Es ist noch nichts bewertet, bisher haben wir nur erklärt und gesammelt.\n\n**Ein früher Start**\nIn einer erfundenen Geschichte kommt ein Kind viel früher als erwartet durch die Scheide zur Welt. Seine Lunge ist schon da, aber noch nicht ganz reif. Nach der Geburt hilft ihm ein Gerät beim Atmen.\n\n1. Wann begann sich die Lunge des Kindes zu bilden, und wie weit war sie bei der Geburt entwickelt?\n2. Erkläre, wie das Kind trotz der unreifen Lunge wachsen konnte. Verfolge dabei den Weg des Sauerstoffs bis zum Kind.\n3. Beschreibe, was die Wehen bei dieser Geburt bewirken.\n4. Die Nabelschnur wird durchtrennt. Warum kann es jetzt für das Kind ein Risiko sein, dass es so früh zur Welt kam?\n\nSchreib gern alles in eigenen Worten. Wenn du bei den Wehen unsicher bist, sag Bescheid. Dann erkläre ich sie dir kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Lunge wird schon früh in der Embryonalzeit angelegt, ich glaube in den ersten Wochen der Schwangerschaft. Eine genaue Woche steht in der Geschichte nicht. Sie reift aber über viele Monate. Weil das Kind viel zu früh kam, war sie bei der Geburt da, aber noch nicht ganz ausgereift.\n\n**2.** Das Kind brauchte die Lunge vor der Geburt nicht, weil die Mutter für beide atmet:\n- Die Mutter atmet Luft ein, und ihr Blut nimmt in ihrer Lunge Sauerstoff auf.\n- Das Blut der Mutter fließt zur Plazenta.\n- In der Plazenta fließt es ganz dicht am Blut des Kindes vorbei. Der Sauerstoff geht durch die dünne Wand ins Kindesblut über, genauso wie die Nährstoffe. Die beiden Blutkreisläufe vermischen sich nicht.\n- Das Herz des Kindes pumpt das Blut durch die Nabelschnur zum Kind. So kommen Sauerstoff und Nährstoffe beim Kind an, und es kann wachsen.\n\n**3.** Die Wehen sind Zusammenziehungen des Gebärmuttermuskels. Sie helfen, den Muttermund zu öffnen, und drücken das Kind nach unten durch den Geburtskanal und die Scheide nach draußen.\n\n**4.** Wenn die Nabelschnur durchtrennt ist, bekommt das Kind keinen Sauerstoff mehr über die Plazenta. Es muss dann sofort mit der Lunge atmen. Wenn die Lunge noch unreif ist, schafft sie das vielleicht nicht allein. Dann kann dem Kind Sauerstoff fehlen, und das ist für Organe wie das Gehirn gefährlich. Deshalb braucht es das Gerät, das ihm beim Atmen hilft.\n\nBei den Wehen bin ich mir ziemlich sicher. Stimmt es, dass sie auch den Muttermund öffnen?",
+   "coach": [
+    "Ja, das stimmt. Die Wehen weiten die untere Öffnung der Gebärmutter, den Muttermund, und schieben das Kind durch die Scheide nach draußen.\n\nDeine Antworten zeigen alles, was für dieses Ziel nötig ist. Für dich als „in der Sprache der Aufgabe“ zusammengefasst:\n\n- **Lunge und Versorgung:** Du hast erklärt, dass sich die Lunge früh anlegt und über Monate reift. Du hast auch den Weg des Sauerstoffs von der Atemluft der Mutter über Blut, Plazenta und Nabelschnur bis zum Kind richtig beschrieben.\n- **Wehen:** Sie ziehen die Gebärmutter zusammen, öffnen den Muttermund und schieben das Kind durch die Scheide.\n- **Risiko:** Du hast begründet, dass die unreife Lunge nach dem Durchtrennen der Nabelschnur zu Sauerstoffmangel führen kann.\n\nAus meiner Sicht hast du das Ziel „Schwangerschaft und Geburt“ gemeistert, und es ist gespeichert.\n\nAls Nächstes steht eine Prüfung an: „Zwillinge in der Ausstellung“. Sie läuft wie eine Klassenarbeit ab. Du bekommst alle Teile auf einmal, bearbeitest sie allein und gibst am Ende einmal ab.\n\nPasst es für dich, mit dieser Prüfung weiterzumachen? Oder möchtest du vorher noch etwas zu Schwangerschaft und Geburt fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "848334f3-c719-55d9-b5f4-42836e0d876a",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 10
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir die Prüfung **„Zwillinge in der Ausstellung“**. Sie ist wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal alle Teile zusammen ab. Vorher kann ich nichts prüfen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A · Ein Rundgang.**\nEine erfundene Ausstellung erzählt die Geschichte von Zwillingen. Die Befruchtung fand im Körper statt. Noch vor der Einnistung hat sich der kleine Zellhaufen in zwei Gruppen getrennt. Aus jeder Gruppe entstand ein Kind.\n\nEin Besucher wundert sich, wie dazu eine einzige Eizelle reichen konnte. Erkläre ihm den Weg von der Begegnung mit einer Samenzelle bis zur Einnistung der beiden Gruppen. Nenne die Orte und erkläre, wann die Schwangerschaft beginnt.\n\nEin vereinfachtes Modell der Nabelschnur zeigt den Blutfluss zwischen Plazenta und Kind auf zwei Wegen. Die Pfeile sind abgefallen. Gleich viel Blut enthält auf Weg X mehr Sauerstoff als auf Weg Y. Das Kind verbraucht Sauerstoff. In welche Richtung muss jeder Pfeil zeigen? Begründe mit dem Unterschied im Blut und gib an, wessen Blut hier fließt.\n\nAm Ende hörst du ein Kind schreien. Der erste Zwilling ist schon durch die Scheide auf die Welt gekommen. Der zweite kommt auf dem gleichen Weg zur Welt. Jedes Kind hat eine eigene Plazenta. Beschreibe für den zweiten Zwilling den Verlauf von den ersten Organen bis zur Geburt. Gehe darauf ein, was die Wehen schon beim ersten Kind bewirkt haben. Was passiert nach der Geburt des zweiten Kindes mit seiner Plazenta?\n\n**B · Im Museumscafé.**\nAuf der Terrasse raucht ein Gast in jeder Pause neben einer Schwangeren, die selbst nicht raucht. „Sie raucht doch gar nicht. Also kann mein Rauch ihrem ungeborenen Kind nichts anhaben“, sagt er. Manche Stoffe aus Tabakrauch können über die Lunge ins Blut gelangen und dort den Sauerstofftransport stören. Was stimmt an der Aussage des Gastes? Prüfe seinen Schluss. Benenne dabei ein mögliches Risiko für das Kind und erkläre den Weg der Stoffe bis dorthin.\n\n---\n\nDu kannst schriftlich oder mündlich antworten. Schick am Ende bitte alles zusammen ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Ein Rundgang**\n\n**Weg von der Befruchtung bis zur Einnistung:**\n- Die Samenzelle trifft im Eileiter auf die Eizelle und dringt ein. Die Kerne verschmelzen, und es entsteht die befruchtete Eizelle.\n- Sie teilt sich mehrfach, und es entsteht ein kleiner Zellhaufen. Er wandert durch den Eileiter zur Gebärmutter.\n- Hier hat sich der Zellhaufen in zwei Gruppen getrennt. Beide Gruppen nisten sich in die Schleimhaut der Gebärmutter ein.\n- Eine Eizelle reichte, weil beide Kinder aus derselben befruchteten Eizelle entstanden sind. Erst der Zellhaufen hat sich geteilt. Es sind also eineiige Zwillinge mit gleichem Erbgut.\n- Die Schwangerschaft beginnt mit der Einnistung in der Gebärmutter. Die Befruchtung allein reicht dafür noch nicht.\n\n**Modell der Nabelschnur:**\n- Weg X (mehr Sauerstoff): Der Pfeil zeigt von der Plazenta zum Kind.\n- Weg Y (weniger Sauerstoff): Der Pfeil zeigt vom Kind zur Plazenta.\n- Begründung: In der Plazenta nimmt das Blut Sauerstoff aus dem Blut der Mutter auf. Dieses sauerstoffreichere Blut fließt zum Kind. Das Kind verbraucht Sauerstoff, deshalb hat das Blut, das zurückkommt, weniger davon. Es fließt zur Plazenta, um dort wieder Sauerstoff aufzunehmen.\n- Es ist das Blut des Kindes. Es vermischt sich nicht mit dem Blut der Mutter, nur Stoffe wechseln durch die dünne Wand.\n\n**Zweiter Zwilling bis zur Geburt:**\n- Nach der Einnistung bilden sich in der Embryonalzeit die ersten Organe. Das Herz beginnt früh zu schlagen und pumpt das Blut durch Nabelschnur und Plazenta. Die Lunge wird ebenfalls früh angelegt.\n- Später wächst das Kind weiter, und die Organe reifen. Die Lunge braucht dafür viele Monate.\n- Das Kind wird über seine eigene Plazenta und Nabelschnur mit Sauerstoff und Nährstoffen versorgt.\n- Die Wehen beim ersten Kind haben die Gebärmutter zusammengezogen, den Muttermund geöffnet und das Kind durch die Scheide geschoben. Für den zweiten Zwilling ist der Weg dadurch schon offen.\n- Weitere Wehen schieben das zweite Kind auf demselben Weg durch die Scheide nach draußen. Danach wird seine Nabelschnur durchtrennt, und es muss selbst atmen.\n- Nach der Geburt löst sich die Plazenta des zweiten Kindes von der Gebärmutterwand. Sie wird als Nachgeburt ausgestoßen, ebenfalls mit Zusammenziehungen der Gebärmutter.\n\n**B · Im Museumscafé**\n\n- Richtig ist: Die Schwangere raucht nicht selbst.\n- Falsch ist der Schluss. Sie atmet den Rauch des Gastes mit ein (Passivrauchen).\n- Weg der Stoffe: Sie gelangen über die Lunge ins Blut der Schwangeren. Das Blut fließt zur Plazenta. Dort gehen die Stoffe durch die dünne Wand ins Blut des Kindes. Über die Nabelschnur kommen sie zum Kind.\n- Mögliches Risiko: Der Sauerstofftransport im Blut wird gestört, und das Kind bekommt zu wenig Sauerstoff. Das kann sein Wachstum und seine Organe, zum Beispiel das Gehirn, beeinträchtigen. Es kann passieren, muss aber nicht.\n- Die Menge ist beim Passivrauchen vermutlich kleiner als beim eigenen Rauchen. Trotzdem sollte die Schwangere den Rauch meiden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Zwillinge in der Ausstellung“ bestanden. Das ist gespeichert.\n\n**Teil A, Weg bis zur Einnistung (3 von 3):**\n- Du hast richtig erklärt, dass beide Kinder aus einer befruchteten Eizelle entstehen. Sie hat sich geteilt, und der Zellhaufen hat sich vor der Einnistung in zwei Gruppen getrennt.\n- Du hast die Orte richtig zugeordnet: Die Befruchtung findet im Eileiter statt, die Einnistung in der Gebärmutter.\n- Du hast auch gesagt, dass die Schwangerschaft mit der Einnistung beginnt.\n\n**Teil A, Nabelschnur (3 von 3):**\n- Weg X führt von der Plazenta zum Kind, weil das Blut dort Sauerstoff aufnimmt. Weg Y führt vom Kind zur Plazenta, weil das Kind Sauerstoff verbraucht hat.\n- Du hast auch ausdrücklich gesagt, dass auf beiden Wegen das Blut des Kindes fließt und sich nicht mit dem der Mutter mischt.\n\n**Teil A, Verlauf bis zur Geburt (3 von 3):**\n- Du hast Herz und Lunge als frühe Organe genannt, außerdem das Reifen der Lunge über viele Monate.\n- Du hast erklärt, dass die Wehen beim ersten Kind den Weg schon geöffnet haben und das zweite Kind durch diese Öffnung schieben.\n- Du hast auch das Ablösen und Ausstoßen der Plazenta als Nachgeburt genannt.\n\n**Teil B, Aussage des Gastes (3 von 3):**\n- Du hast die richtige Beobachtung vom falschen Schluss getrennt. Die Schwangere raucht zwar nicht selbst, atmet den Rauch aber mit ein.\n- Der Weg der Stoffe stimmt: Lunge, Blut der Schwangeren, Plazenta, Kind.\n- Du hast ein mögliches Risiko genannt (Sauerstoffmangel) und es nicht als sicher dargestellt.\n\nDie Musterlösung entspricht in allen Punkten deiner Abgabe. Wenn du zu einem Punkt etwas fragen möchtest, geht das jetzt.\n\nAls Nächstes käme das Ziel **„Ernährung und Verdauung“**. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+      "expectedStateVersion": 33,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 17
+   }
+  }
+ ]
+}
