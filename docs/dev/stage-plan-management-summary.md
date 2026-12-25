@@ -1,8 +1,14 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 20. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
+**Stand vom 25. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
+
+## 25. Dezember 2026 – Mathematik und Physik von Klasse 5 bis Q3
+
+**Jeder Baustein lehrt und prüft jetzt selbst.** Zu allen Zielen der 394 Bausteine gibt es eine Lektion mit durchgerechnetem Beispiel und eine Übung, zu jedem Baustein eine Abschlussaufgabe. Zwei unabhängige KI-Leser haben jeden Baustein gelesen, gefundene Fehler sind korrigiert.
+
+**Fünf Bausteine haben M9.** Den anderen fehlt der Durchlauf im Chat. Danach folgen die 107 Erweiterungen. Wo die Arbeit steht und in welcher Reihenfolge es weitergeht, sagt der [Arbeitsplan](m9-mathematik-physik.md).
 
 ## 20. Dezember 2026 – Wann ist die Aufgabe der Gärtnerei abgeschlossen?
 

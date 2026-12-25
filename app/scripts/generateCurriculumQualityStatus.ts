@@ -1501,6 +1501,12 @@ export const routeProfileDefinitions: RouteProfile[] = [
   },
 ]
 
+/** Every view without a Land owes each closing task of the course, a Land view only one that it places. */
+export function viewOwesCourseTask(goalId: string, profile: Pick<RouteProfile, 'courseTaskGoalIds'>,
+  viewJurisdiction: string | null | undefined, placedGoalIds: ReadonlySet<string>): boolean {
+  return !viewJurisdiction || !profile.courseTaskGoalIds?.has(goalId) || placedGoalIds.has(goalId)
+}
+
 /** Bind the same reviewed stage overrides for CQR, graph validation and diagnostics. */
 export function createRouteProfiles(
   repositoryRoot = repoRoot,
@@ -2552,8 +2558,7 @@ function evaluateRouteEndpointCompositionVisibility(
         // This check cannot import a missing exposed preparation atom.
         // The national check above requires the course's own tasks in each of its views.
         // A Land view that does not place one keeps its own endpoints and its complete route check.
-        .filter((goal) => !viewJurisdiction || !profile.courseTaskGoalIds?.has(goal.id)
-          || visibleTargetAtomicGoalIds.has(goal.id))
+        .filter((goal) => viewOwesCourseTask(goal.id, profile, viewJurisdiction, visibleTargetAtomicGoalIds))
         .filter((goal) => !explicitTerminalGoalIds.has(goal.id)
           || explicitAtomicEndpointApplies(goal, visibleTargetAtomicGoalIds, sourceLearningBasis,
             visibleTargetAtomicGoalIds.has(goal.id)))

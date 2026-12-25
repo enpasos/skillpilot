@@ -6,7 +6,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
-import { createRouteProfiles, evaluateRouteProfile, collectRenderedAtomicGoalIdsFromCompositionView } from './generateCurriculumQualityStatus'
+import { createRouteProfiles, evaluateRouteProfile, collectRenderedAtomicGoalIdsFromCompositionView, viewOwesCourseTask } from './generateCurriculumQualityStatus'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import { evaluateDirectAtomicRouteCoverage } from './lib/directAtomicRouteCoverage'
 import { buildRouteCatalogContext, restrictForeignRouteSupport } from './lib/routeCatalogContext'
@@ -48,6 +48,28 @@ test('upper-stage mathematics checks the stage anchor and every subject route, i
   assert(scope.goalSelector({ ...opening, examData: exam.examData }), 'An assessment cannot hide behind an opening')
   const broken = { ...landscape, goals: landscape.goals.map(item => item === first ? { ...first, requires: [] } : item) }
   assert(evaluateDirectAtomicRouteCoverage(broken, scope).missingDirectMotivation.some(item => item.id === first.id))
+})
+
+test('closing tasks of the lower-stage course end its routes and bind a Land view only where it places them', () => {
+  for (const profileId of ['canonical-math-sek1', 'canonical-physics-sek1']) {
+    const lower = routeProfiles.find(item => item.profileId === profileId)!
+    const tasks = [...lower.courseTaskGoalIds!]
+    assert(tasks.length > 20, `${profileId} reads its closing tasks from the course`)
+    assert(tasks.every(id => lower.terminalAutonomyGoalIds!.includes(id)))
+    const upper = routeProfiles.find(item => item.profileId === profileId.replace('sek1', 'sek2'))!
+    assert(!upper.courseTaskGoalIds && !tasks.some(id => upper.terminalAutonomyGoalIds?.includes(id)))
+    assert(viewOwesCourseTask(tasks[0], lower, undefined, new Set()), 'A view without a Land owes every task')
+    assert(!viewOwesCourseTask(tasks[0], lower, 'DE-HE', new Set()))
+    assert(viewOwesCourseTask(tasks[0], lower, 'DE-HE', new Set([tasks[0]])), 'A placed task keeps its complete check')
+    assert(viewOwesCourseTask('another-endpoint', lower, 'DE-HE', new Set()), 'Every other endpoint stays required')
+  }
+  // The task examines a goal of this stage and one whose own tags file it elsewhere.
+  const landscape = { landscapeId: 'L', goals: [goal('a'), goal('g', ['a']), goal('h', ['a']), goal('e', ['g', 'h'])] } as SkillLandscape
+  landscape.goals[3].examData = { coveredGoalIds: ['g', 'h'] } as LearningGoal['examData']
+  const scope = { ...profile, terminalAutonomyClusterIds: [], terminalAutonomyGoalIds: ['e'] }
+  assert.deepEqual(evaluateDirectAtomicRouteCoverage(landscape, scope).terminalGoalIds, [])
+  assert.deepEqual(evaluateDirectAtomicRouteCoverage(landscape,
+    { ...scope, routeSupport: (item: LearningGoal) => item.id === 'h' }).terminalGoalIds, ['e'])
 })
 
 function checkArchivedMathExam(archivedId: string, currentIds: string[]) {

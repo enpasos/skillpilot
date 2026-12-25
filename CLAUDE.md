@@ -93,6 +93,13 @@ digest of its block.
 `npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
 `app/` writes the packets for an independent reader.
 
+Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 394 blocks with
+lessons, exercises, closing tasks and the readings of path, level and approval. All but five still need
+the walk in chat, and the 107 extensions follow. The new closing tasks of grades 5 to 10 and eight new goals
+stand in the views without a Land first. The quality status requires every closing task of the
+course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
+task its complete route once it places it.
+
 **Chemistry up to M9 (23 December 2026).** Chemistry takes the same way, side by side with
 Mathematics and Physics and led by its own [working plan](docs/dev/m9-chemie.md). The canonical
 course is cut in `scripts/config/canonical-course-chemie.json` (247 blocks, 456 goals). The basic
