@@ -1,0 +1,1034 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "0a8b0fe4-1032-59c5-ab29-9aa84ee5bdc1",
+ "label": "vertebrate-diversity",
+ "title": "Vielfalt der Wirbeltiere",
+ "taskId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+ "contentSha256": "sha256:369f35c92244924bce5d2459c859003a4dadfee09a7825ec163173773775fbe7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "what-a-bean-needs-to-germinate",
+   "from-a-bean-plant-to-new-seeds",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [
+   "Heimische Laubbäume: Namen und Merkmale merken"
+  ],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:0bf30dbd693ec90b21c5a98476d9ddcbb2b4d4e110d8b4d16c6bf46d71b05eb9",
+   "sha256": "sha256:01a3e636600ca92a96251da708adba8a5ea80ddf3e795f5168ee509d995f434f",
+   "bytes": 436280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 49,
+   "firstGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 48
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+     "completed": true,
+     "turn": 51,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9425347d-25bd-5095-9198-7574f255c938",
+     "completed": true,
+     "turn": 55,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 53,
+   "conversation": 9,
+   "stoppedAtGoalId": "9425347d-25bd-5095-9198-7574f255c938",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 54,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9425347d-25bd-5095-9198-7574f255c938",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:199792f129978f28e1cc6d6344c314099b3b917b43c0872e7efc366857dc65fd",
+    "rubricRevision": "sha256:0841423d124f0a1617cc053c5f10d31eb29f018c7341f7d4a2d773dc8495449b",
+    "fingerprint": "sha256:7645691675de4de0151583041d2673c02f1e546cc933ad50275d8745878c602f",
+    "passedAt": "2026-12-25T09:05:13.790906Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 57,
+   "taskCoverage": 1,
+   "handedInTurn": 58,
+   "evaluatedInTurn": 58,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 58,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 58,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:199792f129978f28e1cc6d6344c314099b3b917b43c0872e7efc366857dc65fd",
+    "rubricRevision": "sha256:0841423d124f0a1617cc053c5f10d31eb29f018c7341f7d4a2d773dc8495449b",
+    "fingerprint": "sha256:7645691675de4de0151583041d2673c02f1e546cc933ad50275d8745878c602f",
+    "passedAt": "2026-12-25T09:05:13.790906Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+   "toTitle": "Gestalt und Merkmale",
+   "to": {
+    "block": "how-a-rabbit-lives-on-grass",
+    "unitId": "2d139871-2add-59b4-98a7-ff35269c043e"
+   },
+   "turn": 59,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 48,
+   "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 52,
+   "goalId": "9425347d-25bd-5095-9198-7574f255c938",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:03:05.264Z",
+   "endedAt": "2026-12-25T09:03:57.192Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:03:57.810Z",
+   "endedAt": "2026-12-25T09:05:34.451Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5f39afac-897c-5ed3-95b5-89ccf66b2532": "Vielfalt und Artensterben",
+  "9425347d-25bd-5095-9198-7574f255c938": "Merkmale und Gemeinsamkeiten der fünf Wirbeltiergruppen nennen",
+  "56797faa-d17d-569c-9d13-1ede7ed73cbb": "Die Karten aus dem Inselarchiv",
+  "bdbb1a13-f448-5536-86ab-894805e2f6be": "Gestalt und Merkmale",
+  "1a7d8063-5b3b-55fd-b8ea-8701d876888e": "Heimische Laubbäume: Namen und Merkmale merken",
+  "b00dd3d9-8589-584c-a8cf-12efb4856dfe": "Wirbeltiergruppen: Merkmale merken"
+ },
+ "cost": {
+  "coachUsd": 0.8146,
+  "learnerUsd": 0.1777,
+  "totalUsd": 0.9923
+ },
+ "startedAt": "2026-12-25T09:03:05.264Z",
+ "finishedAt": "2026-12-25T09:05:34.451Z",
+ "transcript": [
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vielfalt und Artensterben\n\nÜber einer Wiese fliegen lauter Honigbienen. Am Bach daneben siehst du nur eine Honigbiene, einen Igel und einen Frosch. Wo hast du mehr verschiedene Tierarten entdeckt?\n\n- **Artenvielfalt zählen:** Jede Honigbiene ist ein eigenes Tier, aber alle gehören zur selben Art. Für den Vergleich zählst du die verschiedenen Arten. Auf der Wiese ist es eine Art, am Bach sind es drei. Versteckte Tiere fehlen in deinem Vergleich.\n- **Neu entdeckte Art:** Wenn du einen Käfer zum ersten Mal siehst, ist er nicht automatisch neu. Vielleicht steht er längst im Bestimmungsbuch. Forschende vergleichen viele Merkmale mit denen bekannter Arten. Manchmal finden sie so eine Art, die der Wissenschaft bisher unbekannt war. Sie kann aber schon lange dort leben.\n- **Ausgestorbene Art:** Den Dodo auf Mauritius kennt man aus alten Berichten und von Knochen. Auf der ganzen Welt lebt kein Dodo mehr, deshalb ist die Art ausgestorben. Dass du kein Tier siehst, reicht als Beweis dafür nicht.\n- **Der Unterschied:** Seit der Dodo ausgestorben ist, lebt auf der Erde eine Art weniger, die Artenvielfalt ist kleiner geworden. Eine neu entdeckte Art war dagegen schon vorher da. Es kommt keine Art hinzu, wir wissen nur mehr über die Vielfalt.\n\n**Deine Aufgabe: Stimmen aus dem Schilf**\n\nIn einem erfundenen Bericht stehen diese Beobachtungen:\n- Am Seeufer ruft ein ganzer Schwarm Stare.\n- Im Schilf rufen eine Amsel, ein Star und eine weitere Amsel.\n\n1. Wo sind mehr Vogelarten zu hören? Nenne sie.\n2. Eine Forscherin hört später einen fremden Ruf. Ein Vergleich zeigt, dass er zu einer schon bekannten Art gehört, die hier bisher niemand gemeldet hat. Was ist neu? Wann wäre die Art neu für die Wissenschaft?\n3. Im folgenden Sommer hört niemand mehr diesen Ruf am See. Anderswo gibt es noch lebende Tiere dieser Art. Ist sie ausgestorben? Begründe.\n\nSchreib deine Antworten einfach auf. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "expectedStateVersion": 48
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "expectedStateVersion": 49
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vielfalt und Artensterben\n\nWeiter geht es mit Biologie. Wir klären, was Artenvielfalt eigentlich zählt und was passiert, wenn eine Art ausstirbt oder neu entdeckt wird.\n\nEin Beispiel zum Einstieg: Über einer Wiese fliegen lauter Honigbienen. Am Bach daneben siehst du eine Honigbiene, einen Igel und einen Frosch. Wo hast du mehr verschiedene Tierarten gesehen? Jede Biene ist ein eigenes Tier, aber alle gehören zur selben Art. Für die Artenvielfalt zählst du deshalb die verschiedenen Arten. Das sind auf der Wiese eine und am Bach drei.\n\nJetzt bist du dran, mit einer Aufgabe namens „Stimmen aus dem Schilf“. Die Beobachtungen sind erfunden:\n\n1. Am Seeufer ruft ein ganzer Schwarm Stare. Im Schilf rufen eine Amsel, ein Star und eine weitere Amsel. Wo sind mehr Vogelarten zu hören? Nenne die Arten.\n2. Eine Forscherin hört später einen fremden Ruf. Ein Vergleich zeigt, dass er zu einer schon bekannten Art gehört, die hier bisher niemand gemeldet hat. Was ist neu? Wann wäre die Art neu für die Wissenschaft?\n3. Im folgenden Sommer hört niemand mehr diesen Ruf am See. Anderswo leben aber noch Tiere dieser Art. Ist die Art ausgestorben? Begründe.\n\nSchreib mir gern deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag es einfach, dann erkläre ich dir mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "expectedStateVersion": 49
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Gedanken dazu:\n\n1. Im Schilf sind mehr Arten zu hören. Dort sind es zwei Arten: Amsel und Star. Beim Schwarm am Seeufer sind es viele Tiere, aber nur eine Art, nämlich der Star. Bei der Artenvielfalt zählt man ja die Arten und nicht die Tiere.\n\n2. Neu ist, dass diese Art hier am See zum ersten Mal gemeldet wird. Für die Wissenschaft ist sie aber nicht neu, denn sie ist schon bekannt. Neu für die Wissenschaft wäre sie nur, wenn der Vergleich zeigt, dass sie zu keiner bekannten Art passt und noch nie beschrieben wurde.\n\n3. Nein, die Art ist nicht ausgestorben. Sie ist nur am See nicht mehr zu hören, also vielleicht dort verschwunden. Weil anderswo noch Tiere dieser Art leben, gibt es sie weiter. Ausgestorben wäre sie erst, wenn es auf der ganzen Welt kein Tier dieser Art mehr gäbe.\n\nHabe ich das so richtig verstanden?",
+   "coach": [
+    "Ja, das hast du richtig verstanden. Alle drei Antworten stimmen.\n\n- **Zu 1:** Du zählst Arten und nicht Tiere. Im Schilf sind es zwei Arten (Amsel und Star), am Seeufer nur eine.\n- **Zu 2:** Du trennst sauber zwischen „neu am See“ und „neu für die Wissenschaft“.\n- **Zu 3:** Du weißt, dass eine Art erst ausgestorben ist, wenn es sie nirgends auf der Welt mehr gibt.\n\nDiese Aufgabe ist damit erledigt. Für das ganze Lernziel fehlt noch ein Teil. Du sollst erklären, **wie sich Aussterben und Entdecken auf die Artenvielfalt auswirken**. Dafür eine zweite Aufgabe:\n\nZwei Forschende berichten in einem erfundenen Beispiel:\n- **Forscherin A** untersucht einen Bergwald. Sie findet einen Käfer, den noch nie jemand beschrieben hat. Er lebt dort vermutlich schon sehr lange.\n- **Forscher B** weiß von einem Frosch, der nur in einem einzigen Teich lebte. Dieser Teich ist vor Jahren ausgetrocknet. Seitdem hat man trotz intensiver Suche weltweit keinen Frosch dieser Art mehr gefunden.\n\nBeantworte bitte in eigenen Worten:\n1. Hat sich die Artenvielfalt der Erde durch den Käfer verändert? Was hat sich durch die Entdeckung geändert?\n2. Hat sich die Artenvielfalt der Erde durch den Frosch verändert? Begründe.\n3. Vergleiche beide Fälle in ein bis zwei Sätzen: Warum ist das Aussterben etwas anderes als eine Entdeckung?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Durch den Käfer hat sich die Zahl der Arten auf der Erde nicht verändert. Es gab den Käfer schon vorher, vermutlich schon sehr lange. Geändert hat sich nur, dass wir ihn jetzt kennen und beschrieben haben. Die Zahl der bekannten Arten wird dadurch größer, aber die Artenvielfalt selbst ist gleich geblieben.\n\n2. Ja, hier hat sich die Artenvielfalt verändert. Der Frosch lebte nur in diesem einen Teich, und trotz intensiver Suche wurde weltweit keiner mehr gefunden. Dann ist die Art vermutlich ausgestorben, und es gibt eine Art weniger auf der Erde. Ganz sicher kann man sich nicht sein, weil man vielleicht doch irgendwo einen übersehen hat. Aber wenn er wirklich nirgends mehr lebt, ist die Vielfalt kleiner geworden.\n\n3. Bei einer Entdeckung ändert sich nur unser Wissen über die Arten, die es schon gibt. Beim Aussterben verschwindet dagegen wirklich eine Art von der Erde, und sie ist für immer weg.",
+   "coach": [
+    "Alle Aspekte sind gezeigt. Ich speichere jetzt den Abschluss.",
+    "Sehr gut gemacht. In meiner Einschätzung ist das Lernziel „Vielfalt und Artensterben“ damit gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Entdeckung:** Der Käfer war schon vorher da. Die Artenvielfalt ist gleich geblieben, und nur unser Wissen über sie ist gewachsen.\n- **Aussterben:** Wenn der Frosch wirklich nirgends mehr lebt, gibt es eine Art weniger auf der Erde. Die Vielfalt ist dann kleiner geworden.\n- **Vorsicht beim Urteil:** Du hast gemerkt, dass man ein Aussterben erst sicher sagen kann, wenn man wirklich überall gesucht hat.\n- **Vergleich:** Du hast beide Fälle klar gegeneinander abgegrenzt.\n\nAls nächstes Thema schlage ich „Merkmale und Gemeinsamkeiten der fünf Wirbeltiergruppen nennen“ vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Merkmale und Gemeinsamkeiten der fünf Wirbeltiergruppen nennen\n\nEin Kaninchen hoppelt am Bach, und eine Forelle schwimmt darin. Beide haben innen ein stützendes Skelett mit einer Wirbelsäule, einer Reihe fester Teile im Rücken. Deshalb heißen sie **Wirbeltiere**. Bei Haien besteht das Skelett aus Knorpel, beim Kaninchen vor allem aus Knochen.\n\nDie fünf Gruppen erkennst du an diesen Merkmalen:\n- **Säugetiere:** Sie haben Haare, und die Mütter bilden Milch für die Jungen.\n- **Vögel:** Sie haben Federn, auch wenn sie nie fliegen.\n- **Reptilien:** Sie haben trockene Hornschuppen und atmen mit Lungen Luft.\n- **Amphibien:** Sie nehmen durch die feuchte Haut Sauerstoff auf.\n- **Fische:** Sie haben Flossen und atmen mit Kiemen gelösten Sauerstoff aus dem Wasser.\n\nJetzt bist du dran, mit der Aufgabe „Wer schwimmt im Becken?“. Für ein Spiel liegen Karten mit Tieren bereit. Alle können schwimmen.\n\n| Tier | Hinweis |\n| --- | --- |\n| Seehund | Die Mutter säugt das Junge, gibt ihm also Milch. |\n| Pinguin | Auf den Flügeln sitzen kurze Federn. |\n| Karpfen | Er hat Flossen und atmet mit Kiemen. |\n| Ringelnatter | Sie hat trockene Hornschuppen und atmet Luft mit Lungen. |\n| Teichmolch | Durch seine feuchte, nackte Haut gelangt Sauerstoff in den Körper. |\n\n1. Nenne zu jeder Karte die Gruppe und einen passenden Hinweis.\n2. Was haben alle fünf Tiere im Inneren gemeinsam?\n3. Die Namen werden jetzt verdeckt. Du darfst nur nach der Haut und dem, was darauf wächst, fragen. Wie könntest du den Seehund vom Pinguin unterscheiden? Welche Antwort erwartest du jeweils?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9425347d-25bd-5095-9198-7574f255c938",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9425347d-25bd-5095-9198-7574f255c938",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9425347d-25bd-5095-9198-7574f255c938",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9425347d-25bd-5095-9198-7574f255c938",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Danke fürs Lernen heute! Du hast „Vielfalt und Artensterben“ gemeistert, und das Thema mit den Wirbeltiergruppen wartet beim nächsten Mal auf dich. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9425347d-25bd-5095-9198-7574f255c938",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Merkmale und Gemeinsamkeiten der fünf Wirbeltiergruppen nennen\n\nEin Kaninchen hoppelt am Bach, eine Forelle schwimmt darin. Was haben die beiden wohl gemeinsam? Und woran erkennst du Säugetiere, Vögel, Reptilien, Amphibien und Fische? Wenn du magst, sag mir zuerst, was du schon weißt. Wenn dir das noch neu ist, erkläre ich es dir gern mit einem Beispiel.\n\nHier ist eine Aufgabe zum Üben:\n\n**Wer schwimmt im Becken?**\nFür ein Spiel liegen Karten mit Tieren bereit. Alle können schwimmen.\n\n| Tier | Hinweis |\n| --- | --- |\n| Seehund | Die Mutter säugt das Junge, gibt ihm also Milch. |\n| Pinguin | Auf den Flügeln sitzen kurze Federn. |\n| Karpfen | Er hat Flossen und atmet mit Kiemen. |\n| Ringelnatter | Sie hat trockene Hornschuppen und atmet Luft mit Lungen. |\n| Teichmolch | Durch seine feuchte, nackte Haut gelangt Sauerstoff in den Körper. |\n\n1. Nenne zu jeder Karte die Gruppe und einen passenden Hinweis.\n2. Was haben alle diese Tiere im Inneren gemeinsam?\n3. Die Namen werden verdeckt. Du darfst nur nach der Haut und dem, was darauf wächst, fragen. Wie könntest du den Seehund vom Pinguin unterscheiden? Welche Antwort erwartest du jeweils?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9425347d-25bd-5095-9198-7574f255c938",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9425347d-25bd-5095-9198-7574f255c938",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9425347d-25bd-5095-9198-7574f255c938",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gruppen und Hinweise**\n- Seehund: Säugetier. Die Mutter säugt das Junge mit Milch.\n- Pinguin: Vogel. Er hat Federn auf den Flügeln.\n- Karpfen: Fisch. Er hat Flossen und atmet mit Kiemen.\n- Ringelnatter: Reptil. Sie hat trockene Hornschuppen und atmet mit Lungen.\n- Teichmolch: Amphibie. Seine feuchte, nackte Haut nimmt Sauerstoff auf.\n\n**2. Gemeinsamkeit im Inneren**\nAlle haben ein Skelett mit einer Wirbelsäule, sie sind also Wirbeltiere.\n\n**3. Seehund und Pinguin unterscheiden**\nIch würde fragen: \"Was wächst auf deiner Haut, Haare oder Federn?\"\n- Seehund: Haare (Fell).\n- Pinguin: Federn.\n\nDass der Seehund Haare hat, ist ein Merkmal der Säugetiere, Federn haben nur Vögel.",
+   "coach": [
+    "Sehr gut, das war durchgehend richtig:\n\n- **Zuordnung:** Du hast alle fünf Tiere der richtigen Gruppe zugeordnet. Jeder Hinweis passt: Milch beim Seehund, Federn beim Pinguin, Flossen und Kiemen beim Karpfen, Hornschuppen und Lungen bei der Ringelnatter, feuchte Haut beim Teichmolch.\n- **Gemeinsamkeit:** Das innere Skelett mit Wirbelsäule macht sie zu Wirbeltieren.\n- **Frage zur Haut:** \"Haare oder Federn?\" trennt Seehund und Pinguin sauber. Auch deine erwarteten Antworten stimmen.\n\nDas Lernziel „Merkmale und Gemeinsamkeiten der fünf Wirbeltiergruppen nennen“ ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes sind 6 Lernkarten dieser Einheit fällig. Möchtest du damit weitermachen? Danach wäre als Thema „Die Karten aus dem Inselarchiv“ (eine Prüfung) der Vorschlag. Oder möchtest du noch bei Fragen zu den Wirbeltieren bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9425347d-25bd-5095-9198-7574f255c938",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9425347d-25bd-5095-9198-7574f255c938",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind bereit. Es sind 6 Karten, die du in der Kartenansicht durcharbeiten kannst. Sag mir einfach Bescheid, wenn du fertig bist. Dann schauen wir, wie es weitergeht, zum Beispiel mit „Die Karten aus dem Inselarchiv“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+      "practiceScopeId": "biology-j5",
+      "expectedStateVersion": 52
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 52,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Karten aus dem Inselarchiv\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher gebe ich keine Hinweise und prüfe keine Teilantworten. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**A · Die neue Ausstellung**\n\nAuf einer erfundenen Insel leben verschiedene Wirbeltiere. Jede Karte beschreibt eine andere Art. Die Karten zeigen erwachsene Tiere.\n\n| Karte | Beobachtungen |\n| --- | --- |\n| Riffgleiter | Er hat Schuppen und Flossen und nimmt mit Kiemen Sauerstoff auf. |\n| Strandsprinter | Sein Körper ist befiedert und er kann gut tauchen. Er fliegt nie. |\n| Felskriecher | Er hat trockene Hornschuppen am Rücken und atmet mit Lungen. |\n| Quellhüpfer | Er taucht ebenfalls. Durch seine feuchte Haut ohne Federn oder Schuppen nimmt er Sauerstoff auf. |\n| Höhlentaucher | Er schwimmt unter Wasser und legt Eier. Ein Stück der Karte fehlt. |\n\nAm Eingang soll unter „Wirbeltiere“ der Satz „Alle haben Knochen im Rücken“ stehen. Ersetze den Satz durch eine passende Erklärung zum gemeinsamen Bau im Inneren. Nenne auch die beiden Stoffe, aus denen das Gerüst bestehen kann.\n\nDie Karten sollen nach Wirbeltiergruppen geordnet werden. Begründe die Gruppe jeder vollständigen Karte. Vergleiche auf den vollständigen Karten die Tiere mit Schuppen miteinander. Vergleiche ebenso die beiden, die tauchen. Welche Merkmale trennen die Tiere in jedem Paar? Erkläre auch, warum der Strandsprinter trotz fehlender Flugfähigkeit in seine Gruppe passt.\n\nBeim Höhlentaucher hat das Team eine wissenschaftlich bisher unbekannte Art entdeckt. Es hat sie sicher den Säugetieren zugeordnet. Du kannst gerade noch „Die Jungen trinken eine helle Flüssigkeit …“ lesen. Welche Herkunft der Flüssigkeit müsste auf der Karte stehen, damit der Satz die Zuordnung belegt? Erkläre auch, wie die Eier zum Ergebnis passen.\n\n**B · Die alte Liste**\n\nDie beiden Listen erfassen jeweils die zu ihrer Zeit bekannten Arten, die zu dieser Zeit auf der Insel leben. Die alte Liste führte den Dünenrufer. Inzwischen ist das weltweit letzte Tier dieser Art gestorben. Der Höhlentaucher lebte schon damals auf der Insel und war noch unbekannt. Alle übrigen Arten leben weiter auf der Insel und stehen auf beiden Listen. Weitere Arten kamen weder auf der Insel noch auf der Liste hinzu.\n\nEin Kind meint, die neue Liste sei genauso lang wie die alte. Deshalb sei die Vielfalt der lebenden Arten auf der Insel gleich geblieben. Prüfe beides. Erkläre mit den Namen der betroffenen Arten, was die Entdeckung und was das Aussterben verändert haben.\n\n---\n\nSchick mir deine Lösung gern komplett in einer Nachricht. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+      "expectedStateVersion": 58
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die neue Ausstellung**\n\n**Ersatz für den Satz am Eingang:**\nAlle Wirbeltiere haben ein inneres Skelett mit einer Wirbelsäule aus einzelnen Wirbeln. Die Wirbelsäule stützt den Körper und schützt das Rückenmark. Das Gerüst besteht aus **Knochen** und/oder **Knorpel**. Haie haben zum Beispiel ein Skelett aus Knorpel. „Knochen im Rücken“ ist also zu ungenau.\n\n**Gruppen der vollständigen Karten:**\n- Riffgleiter: **Fisch**. Er hat Schuppen und Flossen und atmet mit Kiemen.\n- Strandsprinter: **Vogel**. Sein Körper ist befiedert. Federn gibt es nur bei Vögeln.\n- Felskriecher: **Reptil**. Er hat trockene Hornschuppen und atmet mit Lungen.\n- Quellhüpfer: **Amphibie**. Er hat feuchte, nackte Haut ohne Federn oder Schuppen und nimmt darüber Sauerstoff auf. Er taucht im Wasser.\n\n**Vergleich der Tiere mit Schuppen (Riffgleiter und Felskriecher):**\n- Der Riffgleiter hat Flossen, atmet mit Kiemen und lebt im Wasser. Seine Schuppen liegen in einer feuchten, schleimigen Haut.\n- Der Felskriecher hat keine Flossen, atmet mit Lungen und lebt an Land. Seine Hornschuppen sind trocken und schützen vor Austrocknung.\n- Die Merkmale, die die beiden trennen, sind also Flossen, Kiemen oder Lungen und die Art der Schuppen.\n\n**Vergleich der beiden Taucher (Strandsprinter und Quellhüpfer):**\n- Der Strandsprinter hat Federn, der Quellhüpfer feuchte, nackte Haut.\n- Der Strandsprinter atmet mit Lungen. Der Quellhüpfer atmet über die Haut, außerdem mit Lungen.\n- Der Vogel hält seine Körpertemperatur gleichwarm, die Amphibie ist wechselwarm.\n- Der Vogel legt Eier mit Kalkschale. Die Amphibie legt Laich ohne Schale ins Wasser.\n\n**Warum der Strandsprinter ein Vogel ist, obwohl er nicht fliegt:**\nDie Gruppe richtet sich nach den Merkmalen, nicht nach dem Fliegen. Er hat Federn, und das ist das Kennzeichen der Vögel. Der Pinguin ist ein Beispiel: Er kann nicht fliegen, hat aber Federn, also ist er ein Vogel. Der Strandsprinter hat die Flugfähigkeit vermutlich im Laufe der Evolution verloren.\n\n**Höhlentaucher:**\n- Die helle Flüssigkeit müsste **Milch** sein, und zwar aus den **Milchdrüsen der Mutter**. Das Säugen der Jungen ist das typische Merkmal der Säugetiere. Der Satz müsste also etwa lauten: „Die Jungen trinken eine helle Flüssigkeit, die die Mutter in Milchdrüsen bildet.“\n- Die Eier widersprechen dem nicht. Es gibt eierlegende Säugetiere, zum Beispiel das Schnabeltier und den Ameisenigel. Sie legen Eier, säugen ihre Jungen aber trotzdem mit Milch. Für die Zuordnung zählt die Milch, nicht die Eier.\n\n**B · Die alte Liste**\n\n**Alte Liste:** Riffgleiter, Strandsprinter, Felskriecher, Quellhüpfer, Dünenrufer. Das sind 5 Arten.\n**Neue Liste:** Riffgleiter, Strandsprinter, Felskriecher, Quellhüpfer, Höhlentaucher. Das sind ebenfalls 5 Arten.\n\n**Prüfung der Aussagen des Kindes:**\n1. „Die Liste ist genauso lang“: **richtig**, beide Listen haben 5 Einträge.\n2. „Die Vielfalt der lebenden Arten ist gleich geblieben“: **falsch**.\n   - Früher lebten 6 Arten auf der Insel: die 4 gemeinsamen, der Dünenrufer und der damals noch unbekannte Höhlentaucher.\n   - Heute leben nur noch 5 Arten dort, denn der Dünenrufer ist ausgestorben.\n\n**Was sich durch die Entdeckung und was sich durch das Aussterben verändert hat:**\n- Die **Entdeckung des Höhlentauchers** hat nur unser Wissen und die Liste verändert. Die Art lebte schon vorher auf der Insel, es kam also keine neue Art hinzu.\n- Das **Aussterben des Dünenrufers** hat die wirkliche Artenvielfalt verringert, von 6 auf 5 Arten. Diese Art ist für immer verloren.\n- Der neue Eintrag ersetzt auf der Liste nur den gestrichenen. Dadurch sieht die Liste gleich lang aus, obwohl die Vielfalt tatsächlich kleiner geworden ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Die Karten aus dem Inselarchiv“ ist bestanden und gespeichert.\n\n**A1, Bau im Inneren (3 von 3):** Du hast das innere Skelett mit Wirbelsäule als Gemeinsamkeit genannt und Knochen und Knorpel als die zwei Baustoffe. Das Beispiel Hai passt dazu.\n\n**A2, Gruppen einordnen (3 von 3):** Alle vier Zuordnungen stimmen:\n- Riffgleiter: Fisch\n- Strandsprinter: Vogel\n- Felskriecher: Reptil\n- Quellhüpfer: Amphibie\n\nDeine Vergleiche der Schuppentiere und der Taucher sind schlüssig. Auch der Strandsprinter ist richtig begründet: Federn entscheiden, nicht das Fliegen. Der Pinguin ist dafür ein gutes Beispiel.\n\n**A3, Höhlentaucher (3 von 3):** Du hast Milch aus den Milchdrüsen der Mutter als Beleg genannt. Dass eierlegende Säugetiere wie Schnabeltier und Ameisenigel ihre Jungen säugen, hast du ebenfalls erklärt. In der Musterlösung steht dasselbe.\n\n**B, alte Liste (3 von 3):** Beide Listen haben 5 Einträge, aber die Vielfalt ist gesunken. Du hast sauber getrennt:\n- Der Höhlentaucher war schon da und wurde nur entdeckt. Das ändert unser Wissen, nicht die Zahl der lebenden Arten.\n- Der Dünenrufer ist ausgestorben. Deshalb leben heute 5 statt 6 Arten auf der Insel.\n- Die gleiche Listenlänge kommt vom Austausch der Einträge.\n\nDein Fachwissen war fehlerfrei, und im Vergleich zur Musterlösung hast du sogar mehr Merkmale genannt.\n\nAls Nächstes schlägt das System „Gestalt und Merkmale“ vor. Dabei geht es darum, Struktur und Funktion von Organen eines Säugetiers zuzuordnen. Passt dir das, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+      "expectedStateVersion": 59,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 19.6
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gestalt und Merkmale\n\nEin Hund rennt einem Ball nach. Warum schlägt sein Herz dabei schneller? Und was haben die Zähne eines Kaninchens mit seinem Futter zu tun? Heute geht es darum, den Organen von Säugetieren ihren Bau und ihre Aufgabe zuzuordnen.\n\nKennst du schon Ideen dazu, zum Beispiel was das Herz oder die Lunge tut? Sag es mir gern in eigenen Worten. Wenn dir das neu ist, erkläre ich es dir mit einem Beispiel.\n\nHier ist eine Aufgabe zum Üben:\n\n**Spuren im Apfel**\nEin Pferd beißt in einen Apfel. Am Rest siehst du einen schmalen Schnitt. Weiter hinten im Maul treffen breite Zahnflächen aufeinander.\n\n1. Welche Aufgabe haben die breiten Flächen? Welche Zahnform passt zu dem schmalen Schnitt? Begründe beides.\n2. Auch die Zunge hilft. Sie besteht aus Muskeln und kann sich in verschiedene Richtungen biegen. Wie kann das Pferd damit ein Stück Apfel zwischen die breiten Zähne bringen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+      "expectedStateVersion": 60
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+      "expectedStateVersion": 61
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.9
+   }
+  }
+ ]
+}

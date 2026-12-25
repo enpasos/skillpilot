@@ -11,7 +11,9 @@ import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 
 const routeProfiles = createRouteProfiles()
 const root = resolve(import.meta.dirname, '../..')
-const viewPath = resolve(root, 'curricula/DE/Gymnasium/composition-views/biologie/de-de-gym-biology-gk.view.json')
+// The Land views keep the folders of the assessments. The course without a Land places each assessment
+// in the block of the goals it examines (25 December 2026) and is checked below.
+const viewPath = resolve(root, 'curricula/DE/Gymnasium/composition-views/biologie/de-bw-gym-biology-gk.view.json')
 const landscape = JSON.parse(readFileSync(resolve(root,
   'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json'), 'utf8')) as SkillLandscape
 const byId = new Map(landscape.goals.map(goal => [goal.id, goal]))
@@ -53,13 +55,32 @@ try {
   rmSync(fixture, { recursive: true, force: true })
 }
 
+// The course without a Land shows exactly the assessments its blocks and its review semester name.
+const course = JSON.parse(readFileSync(resolve(root, 'scripts/config/canonical-course-biologie.json'), 'utf8')) as {
+  blocks: { level: string; practiceIds?: string[] }[]
+  practice: { profiles: string[]; taskIds: string[] }[]
+}
+const assessmentIds = new Set(expectedAssessments.map(goal => goal.id))
+for (const [profileName, levels] of [['GK', 'IEG'], ['LK', 'IEGLX']] as const) {
+  const planned = [
+    ...course.blocks.filter(block => levels.includes(block.level)).flatMap(block => block.practiceIds ?? []),
+    ...course.practice.filter(entry => entry.profiles.includes(profileName.toLowerCase())).flatMap(entry => entry.taskIds),
+  ].filter(id => assessmentIds.has(id))
+  assert(planned.length > 0 && new Set(planned).size === planned.length)
+  const shown = collectRenderedAtomicGoalIdsFromCompositionView(landscape, resolve(root,
+    `curricula/DE/Gymnasium/composition-views/biologie/de-de-gym-biology-${profileName.toLowerCase()}.view.json`), [profileName])
+  assert.deepEqual([...shown].filter(id => assessmentIds.has(id)).sort(), planned.sort(), `${profileName}: assessments of the national course`)
+}
+
 const compilation = buildApplicabilityCompilation()
 const compiledProfile = {
   ...profile, compositionViewStage: 'SekII', compositionViewApplicabilityMode: 'compiled-jurisdiction',
 } as const
 const measured = evaluateRouteProfile(landscape, compiledProfile, compilation).rules.find(rule => rule.id === 'CQR-104')!
 assert.equal(measured.status, 'fail', 'Restoring a collection must not hide the remaining applicability and state-view gaps.')
-assert.equal(measured.metrics?.projectionScopesWithoutExpectedTerminalAutonomyGoals, 5,
+// The four upper-stage views without a Land are read for each jurisdiction, the view of a Land only for its own.
+// Baden-Württemberg is one of the five and has a view for each of the two courses.
+assert.equal(measured.metrics?.projectionScopesWithoutExpectedTerminalAutonomyGoals, 5 * (4 + 1) + 1,
   'Five jurisdictions still lack a genuinely applicable endpoint; visibility is not applicability evidence.')
 assert(!measured.details?.some(detail => detail.includes('de-de-gym-biology-gk.view.json')
   && detail.includes('e8caebd4-57bc-5c2f-881d-0b1693777c64')),

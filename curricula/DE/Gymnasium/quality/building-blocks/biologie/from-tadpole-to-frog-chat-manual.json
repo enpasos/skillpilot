@@ -1,0 +1,1083 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "49e9aa0f-1ef4-5fd1-a679-098a2d9ef81e",
+ "label": "from-tadpole-to-frog",
+ "title": "Von der Kaulquappe zum Frosch",
+ "taskId": "3d8a80da-1724-575f-bdb4-e3b6bfb107dd",
+ "contentSha256": "sha256:ff6509e32b2038b56cbee990531975c3a713c55e5256f44e080577b7769cf247",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 111,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/manual/walk-manual-transcript-111.json",
+   "finalSha256": "sha256:6d33467e1c8ae0b50eb9c73e0db7d30f9d52f7552bbcc39b916ddb700532f571",
+   "sha256": "sha256:cb1e7bd2d774941226c6fbc44c817b510289c0657acc9cebbca0656fa1947317",
+   "bytes": 372116,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 31,
+   "firstGoalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 30
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+     "completed": true,
+     "turn": 32,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+     "completed": true,
+     "turn": 36,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "66967754-3934-58b3-b79e-d0f867dae070",
+     "completed": true,
+     "turn": 38,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 34,
+   "conversation": 7,
+   "stoppedAtGoalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 35,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3d8a80da-1724-575f-bdb4-e3b6bfb107dd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7bc1099a27c25af41a6c221a94f3013fc87ede03eba429f57e6f2a290ea035b2",
+    "rubricRevision": "sha256:9652d32c58aa4485d8f3b4c008f0f9bd09418b42b386c6a9d859717ec5337465",
+    "fingerprint": "sha256:2559ef9692a9bd07c2c4af4d3b64e546a728f2348e5facb42b624de4be97cb66",
+    "passedAt": "2026-12-25T09:15:33.673673Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 39,
+   "taskCoverage": 0.984,
+   "handedInTurn": 40,
+   "evaluatedInTurn": 40,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 40,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 40,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7bc1099a27c25af41a6c221a94f3013fc87ede03eba429f57e6f2a290ea035b2",
+    "rubricRevision": "sha256:9652d32c58aa4485d8f3b4c008f0f9bd09418b42b386c6a9d859717ec5337465",
+    "fingerprint": "sha256:2559ef9692a9bd07c2c4af4d3b64e546a728f2348e5facb42b624de4be97cb66",
+    "passedAt": "2026-12-25T09:15:33.673673Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+   "toTitle": "Brutpflege und Fortpflanzung",
+   "to": {
+    "block": "protecting-amphibian-offspring",
+    "unitId": "4b40d6e2-dc98-5a21-8824-583982d4a213"
+   },
+   "turn": 41,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 30,
+   "goalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "66967754-3934-58b3-b79e-d0f867dae070",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "3d8a80da-1724-575f-bdb4-e3b6bfb107dd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:13:31.432Z",
+   "endedAt": "2026-12-25T09:14:07.056Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:14:07.682Z",
+   "endedAt": "2026-12-25T09:15:56.651Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6e2dae03-9ea9-5466-b93e-13adcfb01245": "Haut- und Lungenatmung",
+  "2eaabe90-46bf-555e-876b-d853434a322d": "Daten, Hypothesen und Fehlerquellen deuten",
+  "66967754-3934-58b3-b79e-d0f867dae070": "Metamorphose steuern",
+  "3d8a80da-1724-575f-bdb4-e3b6bfb107dd": "Die Aufzeichnungen aus dem Aquarium",
+  "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29": "Brutpflege und Fortpflanzung",
+  "91f62a7b-3b6a-5918-94ca-3f345f1f6584": "Veränderungen in der Pubertät"
+ },
+ "cost": {
+  "coachUsd": 0.8504,
+  "learnerUsd": 0.1648,
+  "totalUsd": 1.0152
+ },
+ "startedAt": "2026-12-25T09:13:31.432Z",
+ "finishedAt": "2026-12-25T09:15:56.651Z",
+ "transcript": [
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Haut- und Lungenatmung\n\nEin Grasfrosch sitzt am Ufer, und seine Kehle hebt und senkt sich. Dann taucht er ab. Kann er unter Wasser noch Sauerstoff aufnehmen?\n\n- **Lungenatmung an Land:** Luft strömt durch die beiden Nasenlöcher in die Mundhöhle. Der Frosch schließt die Nasenlöcher und drückt mit dem Boden der Mundhöhle die Luft in die Lungen. Durch die dünnen Lungenwände gelangt Sauerstoff ins Blut. Das Blut bringt ihn zum Beispiel zu den Muskeln der Hinterbeine.\n- **Hautatmung:** Der erwachsene Frosch hat keine Kiemen. Gelöster Sauerstoff gelangt durch die dünne, feuchte Haut in winzige Blutgefäße dicht unter der Oberfläche. Das ist der kurze Weg beim Tauchen.\n- **Auch am Ufer:** Schleim hält die Haut feucht. Sauerstoff aus der Luft löst sich in dieser Feuchtigkeit und kann so ebenfalls durch die Haut ins Blut gelangen.\n\n**Aufgabe: Eine Kröte unter dem Laub**\n\nEine Erdkröte ruht an Land unter feuchten Blättern. Ihre Nase ist frei. In der Haut liegen viele feine Röhrchen mit Blut.\n\n1. Auf welchen Wegen kommt Sauerstoff aus der Luft ins Blut? Beschreibe beide Wege.\n2. Was würde sich für die Atmung ändern, wenn die Haut an einer Stelle austrocknet, die Nase aber frei bleibt?\n\nAntworte in deinen eigenen Worten. Wenn du bei etwas unsicher bist, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2eaabe90-46bf-555e-876b-d853434a322d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Haut- und Lungenatmung\n\nEin Grasfrosch sitzt am Ufer und seine Kehle hebt und senkt sich. Dann taucht er ab. Kann er unter Wasser noch Sauerstoff aufnehmen?\n\nWie sicher fühlst du dich bei dem Thema? Sag mir kurz, was du schon darüber weißt. Wenn es dir neu ist, erkläre ich es dir gern zuerst an einem Beispiel.\n\nDanach versuchst du diese Aufgabe:\n\n**Eine Kröte unter dem Laub.** Eine Erdkröte ruht an Land unter feuchten Blättern. Ihre Nase ist frei. In der Haut liegen viele feine Röhrchen mit Blut.\n\n1. Auf welchen Wegen kommt Sauerstoff aus der Luft ins Blut?\n2. Was würde sich für die Atmung ändern, wenn die Haut an einer Stelle austrocknet, die Nase aber frei bleibt?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2eaabe90-46bf-555e-876b-d853434a322d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich weiß, dass Frösche mit Lungen atmen, aber auch über die Haut. Unter Wasser geht das wohl nur über die Haut, weil die Lunge ja Luft braucht. Ganz sicher bin ich nicht.\n\nZur Aufgabe:\n\n1. Die Erdkröte kann Sauerstoff auf zwei Wegen aufnehmen. Erstens über die Nase in die Lunge: Die Luft kommt durch die Nasenlöcher und die Mundhöhle in die Lunge, dort geht der Sauerstoff ins Blut. Zweitens über die feuchte Haut: Der Sauerstoff löst sich im Feuchtigkeitsfilm und geht durch die dünne Haut in die feinen Blutgefäße (Kapillaren).\n\n2. Wenn die Haut an einer Stelle austrocknet, kann dort kein Sauerstoff mehr ins Blut gelangen, weil er sich nicht mehr im Wasserfilm lösen kann. Die Hautatmung wird also weniger. Die Lunge über die freie Nase macht dann weiter, die Kröte erstickt also nicht gleich. Sie kann aber insgesamt weniger Sauerstoff aufnehmen und sollte schnell wieder an einen feuchten Ort.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung beherrschst du das Ziel „Haut- und Lungenatmung“ jetzt, und der Fortschritt ist gespeichert.\n\n- **Weg über die Lunge:** Du hast den Weg der Luft von den Nasenlöchern durch die Mundhöhle in die Lunge beschrieben. Dort geht der Sauerstoff ins Blut.\n- **Weg über die Haut:** Der Sauerstoff löst sich im Feuchtigkeitsfilm. Dann geht er durch die dünne Haut in die feinen Blutgefäße.\n- **Trockene Stelle:** Dort fällt die Hautatmung aus. Die Lunge gleicht das teilweise aus, deshalb erstickt die Kröte nicht gleich. Insgesamt nimmt sie aber weniger Sauerstoff auf.\n\nZu deiner Anfangsfrage: Du hattest recht. Unter Wasser kommt keine frische Luft in die Lunge. Der erwachsene Frosch nimmt dann gelösten Sauerstoff nur über die Haut auf. Das klappt, weil die Haut feucht und dünn ist und direkt unter ihr Blutgefäße liegen.\n\nAls Nächstes schlage ich „Daten, Hypothesen und Fehlerquellen deuten“ vor. Passt das, oder möchtest du noch bei Haut- und Lungenatmung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6e2dae03-9ea9-5466-b93e-13adcfb01245",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2eaabe90-46bf-555e-876b-d853434a322d"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Daten, Hypothesen und Fehlerquellen deuten\n\nIn einer Schale sprießt die Kresse dicht an dicht. In der anderen siehst du kaum Grün. Lag es am Wasser?\n\nLina hat vor dem Versuch vermutet, dass in feuchter Erde mehr Samen aufgehen als in trockener. In jeder Schale lagen 10 Samen aus derselben Tüte. Erde, Licht und Wärme waren gleich. Nur eine Schale hat sie gegossen. Nach einigen Tagen zählt sie in der gegossenen Schale 8 Pflänzchen und in der anderen 2.\n\nWie würdest du diese Zahlen im Verhältnis zu Linas Vermutung deuten? Was könnte schiefgelaufen sein, sodass die Zahlen täuschen? Wenn du magst, erkläre ich dir zuerst, worauf man bei Versuchsdaten achten kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Das Ziel „Haut- und Lungenatmung“ ist gespeichert. Beim nächsten Mal machen wir mit „Daten, Hypothesen und Fehlerquellen deuten“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Daten, Hypothesen und Fehlerquellen deuten**\n\nStell dir zwei Kresseschalen vor. In der einen sprießt es dicht an dicht, in der anderen kaum. Lag es am Wasser?\n\nLina hat die Hypothese, dass in feuchter Erde mehr Samen aufgehen als in trockener. Sie hat in jede Schale 10 Samen gelegt. Eine Schale hat sie gegossen, die andere nicht. Nach einigen Tagen zählt sie 8 Pflänzchen in der gegossenen Schale und 2 in der anderen. Dann entdeckt sie unter der zweiten Schale eine nasse Stelle. Vielleicht ist dort von unten Wasser eingedrungen. Das wäre eine Fehlerquelle. Dann wüsste Lina nicht, wie viele Samen in wirklich trockener Erde aufgegangen wären.\n\nJetzt bist du dran:\n\nNoah vermutet, dass morgens mehr verschiedene Spatzen ans Futterhaus kommen als mittags. Er beobachtet beide Male gleich lange und zählt jeden Anflug. Morgens zählt er 9 Anflüge, mittags 6. Morgens fliegt ein Spatz mit einer weißen Feder mehrmals hin und her.\n\n1. Was sagen die Zahlen über Noahs Vermutung aus?\n2. Zeige an einem Zahlenbeispiel, wie er sich täuschen könnte.\n3. Wie müsste er zählen, wenn er die Spatzen einzeln sicher wiedererkennen kann?\n\nSchreib mir gern zuerst deine eigene Idee. Wenn dir der Einstieg schwerfällt, erkläre ich es dir auch Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Die Zahlen zeigen nur, dass morgens mehr Anflüge waren (9 gegenüber 6), aber Noah wollte wissen, wie viele verschiedene Spatzen kamen, und das sagen Anflüge nicht aus. Zum Beispiel könnten die 9 Anflüge morgens von nur 3 Spatzen stammen (der mit der weißen Feder allein 5-mal), während mittags 6 Anflüge von 6 verschiedenen Spatzen kamen, und dann wären mittags mehr verschiedene Spatzen da. Wenn er sie einzeln erkennt, müsste er jeden Spatz pro Beobachtungszeit nur einmal zählen, also eine Liste der erkannten Tiere führen, und dann die Anzahl der verschiedenen Spatzen morgens und mittags vergleichen.",
+   "coach": [
+    "Das war stark, [name]. Du hast alles gezeigt, was bei diesem Lernziel zählt:\n\n- **Zahlen richtig einordnen:** Mehr Anflüge (9 gegenüber 6) sagen nichts darüber, wie viele *verschiedene* Spatzen kamen. Noahs Vermutung bleibt deshalb offen.\n- **Fehlerquelle am Beispiel gezeigt:** Bei deinen 3 Spatzen mit 9 Anflügen morgens und 6 Spatzen mit 6 Anflügen mittags kippt der Vergleich. Der Spatz mit der weißen Feder zählt dann mehrfach.\n- **Bessere Methode:** Jeder erkannte Spatz wird pro Beobachtungszeit nur einmal notiert. Danach vergleichst du die Anzahl der verschiedenen Tiere.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nAls Nächstes schlage ich **„Metamorphose steuern“** vor. Dabei beschreibst du die hormonelle Steuerung der Metamorphose und deutest Versuchsergebnisse. Passt das für dich, oder möchtest du noch beim aktuellen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2eaabe90-46bf-555e-876b-d853434a322d",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "66967754-3934-58b3-b79e-d0f867dae070"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Metamorphose steuern**\n\nEine junge Kaulquappe atmet mit Kiemen im Wasser. Wie wird aus ihr ein Frosch, der auch an Land atmen kann?\n\nZuerst wachsen die Hinterbeine, später die Vorderbeine. Am Ende wird der Schwanz immer kürzer. Diesen Umbau nennt man **Metamorphose**. Das Signal dafür kommt aus den **Schilddrüsen** im Halsbereich. Sie geben Botenstoffe ins Blut ab, die **Hormone**. Das Blut verteilt sie im ganzen Körper, und verschiedene Körperteile reagieren unterschiedlich darauf.\n\nIn einem vereinfachten Laborbeispiel gibt es zwei Gruppen gleich weit entwickelter Kaulquappen. Sie unterscheiden sich nur darin, ob Schilddrüsenhormone vorhanden sind.\n- Ohne Schilddrüsenhormone können sie bei gutem Futter groß werden, bleiben aber Kaulquappen.\n- Mit den Hormonen wachsen die Beine weiter, und der Schwanz wird abgebaut.\n\nEin großer Körper allein macht also noch keinen Frosch.\n\nJetzt bist du dran. Das Beispiel ist erfunden und vereinfacht:\n\nBei Kaulquappen der Wechselkröte sind gerade kleine Hinterbeine zu sehen. Eine Gruppe bekommt zusätzlich zu den eigenen Hormonen etwas Schilddrüsenhormon. Die Vergleichsgruppe bekommt keinen Zusatz. Sonst ist alles gleich. Bei der nächsten Beobachtung hat nur die Gruppe mit Zusatz sichtbare Vorderbeine. In der Vergleichsgruppe zeigen sie sich später.\n\n1. Wie erreicht das körpereigene Signal die Beine?\n2. Was sagt der Vergleich über die Wirkung des Zusatzes aus?\n3. Warum wäre die Aussage falsch, die Vergleichstiere hätten gar keine Hormone?\n\nSchreib mir gern zuerst deine eigene Idee. Wenn du Hilfe möchtest, erkläre ich es dir Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "66967754-3934-58b3-b79e-d0f867dae070",
+      "expectedStateVersion": 32
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66967754-3934-58b3-b79e-d0f867dae070",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "66967754-3934-58b3-b79e-d0f867dae070",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66967754-3934-58b3-b79e-d0f867dae070",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee:\n\n1. Die Schilddrüsen geben das Hormon ins Blut ab, und das Blut transportiert es im ganzen Körper bis zu den Beinen. Dort reagieren die Zellen darauf, sodass die Beine weiterwachsen.\n\n2. Die Gruppe mit Zusatz hat früher sichtbare Vorderbeine, und sonst war alles gleich. Der Zusatz an Schilddrüsenhormon beschleunigt also vermutlich die Entwicklung der Vorderbeine. Bei nur einer Beobachtung kann ich aber nicht sicher sagen, wie stark der Effekt ist.\n\n3. Die Vergleichstiere haben ja ihre eigenen Schilddrüsen, die selbst Hormone bilden. Sie bekommen nur keinen Zusatz. Deshalb entwickeln sich bei ihnen die Vorderbeine auch, nur später.",
+   "coach": [
+    "Sehr gut gelöst. Du hast alle drei Punkte allein und genau beantwortet:\n\n- **Der Weg des Signals:** Die Schilddrüsen geben das Hormon ins Blut ab. Das Blut transportiert es bis zu den Beinen, und dort reagieren die Zellen darauf.\n- **Der Vergleich:** Weil sonst alles gleich war, spricht das frühere Erscheinen der Vorderbeine für eine beschleunigende Wirkung des Zusatzes. Dass du die Grenze einer einzelnen Beobachtung benannt hast, war besonders stark.\n- **Der Denkfehler:** Auch die Vergleichstiere bilden eigene Hormone. Es fehlt nur der Zusatz, nicht das Hormon selbst.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nAls Nächstes steht die Prüfung **„Die Aufzeichnungen aus dem Aquarium“** an. Darin erklärst du die Atmung eines Krallenfroschs, deutest einen Versuch zur Steuerung der Metamorphose und prüfst eine Vermutung anhand lückenhafter Beobachtungen. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Metamorphose stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66967754-3934-58b3-b79e-d0f867dae070",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66967754-3934-58b3-b79e-d0f867dae070",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3d8a80da-1724-575f-bdb4-e3b6bfb107dd"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Die Aufzeichnungen aus dem Aquarium**\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kommentiere oder bestätige ich keine Teilantworten und gebe keine Hinweise. Maximal sind **12 Punkte** möglich.\n\n---\n\n**A · Ein Film über Krallenfrösche**\n\nAm Anfang siehst du einen erwachsenen Krallenfrosch. Nur seine Nasenlöcher ragen aus dem Wasser. Das Wasser enthält viel Sauerstoff.\n\n**A1.** Auf welchen Wegen kann der Frosch in dieser Lage Sauerstoff aus Luft und Wasser ins Blut aufnehmen? Erkläre auch, welche Merkmale der Haut die Aufnahme erleichtern.\n\nDer Film zeigt dann einen Laborversuch mit Kaulquappen derselben Art. Alle waren zu Beginn gleich weit entwickelt. Nur bei Gruppe X wurde in einem Körperteil die Wirkung der Schilddrüsenhormone blockiert. Sonst waren die Bedingungen gleich. Die vereinfachten Beispieldaten zeigen die Hormonmenge während des Versuchs und den Körperbau am Ende.\n\n| Gruppe | Schilddrüsenhormone im Blut während des Versuchs | Beine | Schwanz |\n| --- | --- | --- | --- |\n| Vergleichsgruppe | normale Menge | kräftig | fast verschwunden |\n| X | normale Menge | kräftig | noch so lang wie zu Beginn |\n\n**A2.** Wie steuert der Körper in der Vergleichsgruppe den Umbau? Beschreibe den Weg des Signals von seinem Ursprung bis zu den Veränderungen an Beinen und Schwanz.\n\n**A3.** An welcher Körperstelle wirkt die Sperre bei den Tieren in Gruppe X am ehesten? Begründe mit dem Vergleich der Gruppen. Erkläre auch, was gegen einen Ausfall der Hormonbildung während des Versuchs spricht.\n\n---\n\n**B · Ein verdeckter Teil des Beckens**\n\nDas Team filmt eine andere Gruppe von 23 Jungtieren. Es vermutet vorab, dass am Freitag mehr Tiere ihren Schwanz verloren haben als am Montag.\n- Am Montag sind 16 Tiere zu sehen, davon 12 ohne Schwanz.\n- Am Freitag sind alle sichtbar, 15 davon ohne Schwanz.\n\n„Am Freitag sehe ich mehr Tiere ohne Schwanz“, sagt Mira im erfundenen Filmtext. „Damit ist die Vermutung für die ganze Gruppe bestätigt.“\n\n**B1.** Prüfe beide Sätze. Zeige mit Zahlen, welche Rolle das Versteck am Montag spielt.\n\n---\n\nDu kannst schriftlich antworten. Schick mir deine Lösung gesammelt, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d8a80da-1724-575f-bdb4-e3b6bfb107dd",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d8a80da-1724-575f-bdb4-e3b6bfb107dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d8a80da-1724-575f-bdb4-e3b6bfb107dd",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1.** Der Frosch kann Sauerstoff auf zwei Wegen aufnehmen. Der erste Weg läuft über die Lunge: Er holt mit den Nasenlöchern Luft und atmet sie in die Lungen ein, dort geht der Sauerstoff ins Blut über. Der zweite Weg läuft über die Haut, im Wasser und an der Luft. Der Sauerstoff aus dem Wasser löst sich durch die Haut und gelangt ins Blut. Die Haut erleichtert das, weil sie dünn und immer feucht ist (Gase lösen sich im Wasserfilm) und weil sie dicht unter der Oberfläche viele feine Blutgefäße hat. So ist der Weg für den Sauerstoff kurz, und das Blut nimmt ihn schnell mit.\n\n**A2.** Der Ursprung ist die Schilddrüse. Sie bildet Schilddrüsenhormone und gibt sie ins Blut ab. Das Blut verteilt sie im ganzen Körper und bringt sie zu den Beinen und zum Schwanz. Dort reagieren die Zellen darauf. In den Beinen wachsen sie weiter, sodass die Beine kräftig werden. Im Schwanz wird Gewebe abgebaut, sodass er fast verschwindet. Dasselbe Hormon bewirkt also in verschiedenen Körperteilen verschiedene Dinge.\n\n**A3.** Die Sperre wirkt am ehesten im Schwanz, also in den Zellen des Schwanzes (z. B. an ihrer Erkennung des Hormons).\nBegründung: In beiden Gruppen ist die Hormonmenge im Blut normal, und die Beine sind in beiden kräftig. Nur der Schwanz unterscheidet sich: Bei X bleibt er lang, in der Vergleichsgruppe verschwindet er fast. Weil sonst alles gleich war, muss die Sperre den Schwanz betreffen und nicht die Beine.\nGegen einen Ausfall der Hormonbildung spricht, dass die Hormonmenge im Blut bei X normal war. Die Schilddrüse hat also weiter Hormone gebildet. Außerdem hätten sich bei fehlendem Hormon auch die Beine nicht normal entwickelt. Sie sind aber kräftig.\n\n**B1.**\nSatz 1: „Am Freitag sehe ich mehr Tiere ohne Schwanz.\" Das stimmt als Zählung: Freitag 15, Montag 12.\nSatz 2: „Damit ist die Vermutung für die ganze Gruppe bestätigt.\" Das ist nicht gerechnet, denn die Zahlen sind nicht vergleichbar. Am Freitag sind alle 23 Tiere sichtbar, am Montag nur 16. Sieben Tiere (23 − 16 = 7) waren versteckt, und von ihnen wissen wir nichts.\nAnteile bei den sichtbaren Tieren: Montag 12 von 16 = 75 %, Freitag 15 von 23 ≈ 65 %. Der Anteil ist am Freitag sogar kleiner.\nZwei Fälle für die 7 versteckten Tiere am Montag:\n- Keines der 7 hatte keinen Schwanz: Dann waren es am Montag insgesamt 12 von 23. Freitag 15 ist dann mehr.\n- Alle 7 hatten keinen Schwanz: Dann waren es am Montag 12 + 7 = 19 von 23. Freitag 15 ist dann weniger.\nJe nach versteckten Tieren kann die Vermutung stimmen oder falsch sein. Sie ist daher nicht bestätigt, sondern offen. Um sie zu prüfen, müsste man am Montag auch alle 23 Tiere sehen oder die Anteile bei gleich vielen sichtbaren Tieren vergleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1 (3/3):** Du hast beide Wege richtig getrennt. Die Luft kommt über die Nasenlöcher in die Lungen. Der im Wasser gelöste Sauerstoff nimmt den Weg durch die Haut. Dass die Haut dünn und feucht ist und die Blutgefäße dicht unter der Oberfläche liegen, hast du als Grund für den kurzen Weg genannt.\n- **A2 (3/3):** Du hast den Weg des Signals vollständig beschrieben: von der Schilddrüse über das Blut zu den Zellen von Beinen und Schwanz. Du hast auch gezeigt, dass dasselbe Hormon an den Beinen Wachstum und am Schwanz Abbau auslöst.\n- **A3 (3/3):** Du hast die Sperre aus dem Vergleich beider Gruppen im Schwanz verortet. Du hast zwei Belege gegen einen Ausfall der Hormonbildung genannt: die normale Hormonmenge im Blut und die kräftigen Beine.\n- **B (3/3):** Du hast Miras Zählung bestätigt (15 gegenüber 12). Danach hast du gezeigt, warum der Schluss auf die ganze Gruppe nicht trägt. Sieben Tiere waren am Montag versteckt. Wenn alle sieben schon ohne Schwanz waren, sind es am Montag 19, und der Freitagswert ist kleiner. Dein Vergleich der Anteile (75 % zu etwa 65 %) und dein Vorschlag, wie man die Vermutung sauber prüft, waren ein starker Abschluss.\n\n**Zur Musterlösung:** Sie zeigt denselben Gedanken mit einem anderen Zahlenbeispiel. Wären schon 3 der 7 versteckten Tiere ohne Schwanz gewesen, wäre der Montagswert ebenfalls 15 gewesen. Dein Extremfall mit 19 zeigt dasselbe, nämlich dass die Vermutung offen bleibt.\n\nAls Nächstes schlage ich **„Brutpflege und Fortpflanzung“** vor. Dort vergleichst du Brutpflegeformen und Eizahlen von Amphibien. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3d8a80da-1724-575f-bdb4-e3b6bfb107dd"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d8a80da-1724-575f-bdb4-e3b6bfb107dd",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d8a80da-1724-575f-bdb4-e3b6bfb107dd",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Brutpflege und Fortpflanzung**\n\nUm Wasserpflanzen im Teich liegen lange Schnüre mit dunklen Punkten. An Land trägt eine kleine Kröte solche Schnüre um die Hinterbeine. Was steckt in den Schnüren?\n\nDie Punkte sind **Eier**. Alle Eier, die ein Weibchen auf einmal legt, bilden ein **Gelege**.\n\n- **Erdkröte:** Sie legt meist etwa 3 000 bis 6 000 Eier. Die Eltern lassen die Schnüre im Teich zurück. Manche Eier werden gefressen, und auch die Kaulquappen haben Feinde.\n- **Geburtshelferkröte:** Sie legt nur etwa 20 bis 70 Eier. Das Männchen trägt die Eischnüre an Land um die Hinterbeine. Kurz vor dem Schlüpfen geht es mit ihnen ins Wasser. Bis dahin kommen hungrige Tiere im Teich nicht an die Eier heran. Auch das ist Brutpflege.\n\nHat die Erdkröte also auf jeden Fall mehr Nachwuchs? Du kennst nur die Zahl der Eier. Für den Vergleich fehlt noch, wie viele Junge bei jeder Art überleben.\n\nJetzt bist du dran. Die Eizahlen sind Beispiele:\n\nEin Grasfroschweibchen legt einen Ballen mit 1 200 Eiern ins Wasser. Die Eltern bewachen ihn nicht. Bei der Großen Wabenkröte bringt das Männchen 80 Eier auf den Rücken des Weibchens. Um jedes Ei bildet sich eine Hauttasche mit einer Abdeckung. Später kommen kleine Kröten aus den Hauttaschen.\n\n1. Vergleiche Eizahl und Brutpflege der beiden Arten. Um wie viele Eier unterscheiden sich die Gelege?\n2. Was müsste ein Tier, das Eier frisst, bei der Wabenkröte erst überwinden, wenn die Taschen geschlossen sind?\n\nSchreib mir gern zuerst deine eigene Idee. Wenn du Hilfe möchtest, erkläre ich es dir Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91f62a7b-3b6a-5918-94ca-3f345f1f6584"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac7f0a5a-dff6-570b-b0fd-10cb0f33be29",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 2.1
+   }
+  }
+ ]
+}

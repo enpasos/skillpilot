@@ -1,0 +1,746 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "4b15818b-01dd-53d9-8917-590bc2ca61c8",
+ "label": "models-of-the-cell-membrane",
+ "title": "Die Zellmembran im Modell",
+ "taskId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+ "contentSha256": "sha256:a00f457236eb8f2421bed52c71384cbb912ad17bb85de294b064f8861ee62f3c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 11,
+  "sequence": [
+   "what-a-single-cell-can-do",
+   "traces-of-bacteria-inside-cells",
+   "models-of-the-cell-membrane",
+   "water-and-salts-entering-a-root",
+   "onion-cells-in-salt-water",
+   "road-salt-in-soil-after-winter",
+   "how-an-enzyme-splits-lactose",
+   "enzymes-in-heat-and-acid",
+   "when-an-enzyme-slows-down",
+   "planning-a-starch-digestion-experiment",
+   "checking-starch-digestion-data"
+  ],
+  "leftOpen": [
+   "Enzymaktivität bei Substrat- und pH-Änderung"
+  ],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/autopilot/walk-autopilot-transcript-101.json",
+   "finalSha256": "sha256:3f7432dfe0d730564c55bbe9f9e11b31d413e6cbd97d8890fbae1241b1f1858d",
+   "sha256": "sha256:8c2546bec2906b557742e52b7c1034554fb5403389160992f0891ce174896b91",
+   "bytes": 405460,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 21,
+   "firstGoalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+   "chosenBy": "backend",
+   "startedInTurn": 20
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+     "completed": true,
+     "turn": 22,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+     "completed": true,
+     "turn": 26,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 23,
+   "conversation": 5,
+   "stoppedAtGoalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 24,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cdc76e4adcb0767108acd6aa8d27f9980a8d98bde61bb39816abe00b5830ad54",
+    "rubricRevision": "sha256:ae6cf40c4f310fe851a268672ac37698a16e9304f96c4930132641d5caaa230f",
+    "fingerprint": "sha256:5cd9e717a9ed3ac400d545e74cedc24630818d53e89c98722b8e105742559211",
+    "passedAt": "2026-12-25T08:56:52.596568Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 27,
+   "taskCoverage": 0.978,
+   "handedInTurn": 28,
+   "evaluatedInTurn": 28,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 28,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 28,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cdc76e4adcb0767108acd6aa8d27f9980a8d98bde61bb39816abe00b5830ad54",
+    "rubricRevision": "sha256:ae6cf40c4f310fe851a268672ac37698a16e9304f96c4930132641d5caaa230f",
+    "fingerprint": "sha256:5cd9e717a9ed3ac400d545e74cedc24630818d53e89c98722b8e105742559211",
+    "passedAt": "2026-12-25T08:56:52.596568Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+   "toTitle": "Diffusion und Osmose erklären",
+   "to": {
+    "block": "water-and-salts-entering-a-root",
+    "unitId": "11f5f8b2-3b2a-5d63-aaf6-15931bc6c680"
+   },
+   "turn": 28,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 20,
+   "goalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:54:59.665Z",
+   "endedAt": "2026-12-25T08:55:34.044Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:55:34.774Z",
+   "endedAt": "2026-12-25T08:56:58.513Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e063b97d-9e03-5094-8c73-72a3eeec803d": "Ein einfaches Biomembranmodell darstellen",
+  "7a79fda6-d629-5aea-9305-fc19f174bc4a": "Membranmodelle vergleichen",
+  "b40c311a-9440-5f34-91ab-ab7ee978cb09": "Ein Stopfen für das Protein P",
+  "e76315b1-2fed-525c-8efa-ca09da46f632": "Diffusion und Osmose erklären",
+  "d74811fc-b7b6-51f4-9ca8-de4006ef9f4f": "Bilder aus dem Archiv",
+  "19bcea3a-af7a-5feb-b083-d11bd51303a0": "Labor- und Freilandtechniken sicher anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.6039,
+  "learnerUsd": 0.177,
+  "totalUsd": 0.7809
+ },
+ "startedAt": "2026-12-25T08:54:59.665Z",
+ "finishedAt": "2026-12-25T08:56:58.513Z",
+ "transcript": [
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Bilder aus dem Archiv**\n\n**A · Welche Karte gehört wohin?**\n\n**Teil 1: Proben H, J, K**\n\n- **H = Fischhaut, eukaryotisch.** Die Zellen liegen dicht aneinander und haben nur eine Zellmembran ohne feste Wand. Das passt zu tierischen Zellen. Das Modell sagt, dass der Schnitt am Zellkern vorbeiging. Also ist ein Kern vorhanden, und die Zelle ist eukaryotisch.\n- **J = Bakterien aus dem Wasser, prokaryotisch.** Sie sind winzig und haben eine Wand. Keine Hülle trennt die DNA vom übrigen Zellinneren, also gibt es keinen Zellkern.\n- **K = Erbsenhülse, eukaryotisch.** Die Zellen haben eine Wand, grüne Körnchen (Chloroplasten), eine große Zentralvakuole und einen gefärbten Kern. Das ist eine Pflanzenzelle.\n- **Kein Kern im Lichtmikroskop:** Bei H und bei J sieht man keinen Kern. Die Modelle unterscheiden sich aber. H hat einen Kern, der nur nicht getroffen wurde. J hat keinen. Im Lichtmikroskop sieht man den Unterschied deshalb nicht sicher. Man braucht das Modell oder das Elektronenmikroskop, das die Kernhülle zeigt. Auch die Zellgröße hilft: J ist viel kleiner.\n\n**Teil 2: Zwei Aufnahmen ohne Beschriftung**\n\n- **Längsschnitt mit Stapeln flacher, geschlossener Säckchen:** Das ist ein Chloroplast mit Grana aus Thylakoiden, die nicht mit der inneren Hülle verbunden sind. In den Thylakoidmembranen sitzen Chlorophyll, die Proteine der Lichtreaktion und die ATP-Synthase. Viele gestapelte Membranen bedeuten sehr viel Fläche auf kleinem Raum. Dadurch wird mehr Licht aufgefangen, und es entstehen mehr ATP und NADPH für den Zuckeraufbau im Stroma.\n- **Querschnitt mit innerer Membran, die tief ins Innere und zurück läuft:** Das ist ein Mitochondrium. Die Einfaltungen der inneren Membran sind die Cristae. Sie vergrößern die Fläche für die Atmungskette und die ATP-Synthase. Dadurch kann das Mitochondrium mehr ATP pro Zeit bilden.\n- **Kernhülle:** Sie ist ebenfalls eine doppelte Hülle. Sie hat aber Kernporen und keine Faltungen oder Stapel im Inneren. Innen liegt Chromatin als dunkle Flecken in hellerer Masse. Außen hängt sie oft mit dem ER zusammen.\n\n**Teil 3: Modell mit N, L und M**\n\n- **Mitochondrien:** Sie gehen auf ein aufgenommenes Bakterium zurück, das Sauerstoff zur Zellatmung nutzen konnte. Alle drei Gruppen haben Mitochondrien. Der Ursprung lag deshalb vor der ersten Abzweigung von N, also bei der gemeinsamen Vorfahrenlinie. Alle Nachkommen erbten sie.\n- **Chloroplasten:** Sie gehen auf ein fotosynthetisierendes Bakterium zurück, das Lichtenergie nutzen konnte. Nur L und M haben sie. Der Ursprung lag nach der Abzweigung von N, sonst hätte N sie auch. Er lag aber vor der Trennung von L und M. Dann bekamen beide Linien sie vom gemeinsamen Vorfahren. Das ergibt eine einmalige Aufnahme in der Linie, die zu L und M führt.\n- **Geänderte Annahme:** Ich ändere die Annahme „keine Organellenart ging danach verloren“. Entstanden die Chloroplasten schon vor der Abzweigung von N, hätte N sie zuerst besessen. Dieselbe Verteilung ergibt sich, wenn N sie später wieder verloren hat, zum Beispiel weil N sich von Nahrung ernährt und sie nicht mehr braucht. Dann haben heute nur L und M Chloroplasten.\n\n**B · Ein Fund im Archiv**\n\n- **Satz 1 („Für diesen Verband ist der Chloroplast heute auf die übrige Zelle angewiesen“):** Das stimmt als Beobachtung. Ein Teil der Proteine kommt aus dem Zellkern. Sie werden im Cytoplasma gebildet und in den Chloroplasten importiert. Der Verband funktioniert nur vollständig.\n- **Satz 2 („Also kann sein Vorfahr nie ein selbstständiges Bakterium gewesen sein“):** Dieser Schluss ist falsch. Die heutige Abhängigkeit sagt nichts darüber, wie der Vorfahr war. Nach der Endosymbiontentheorie konnte der Vorfahr selbstständig sein und alle Gene selbst besitzen. Erst im Lauf vieler Generationen gingen Gene verloren oder wanderten in den Zellkern. Die Abhängigkeit ist also eine Folge der Entwicklung und kein Gegenbeweis.\n- **Bedingung für den Verlust der ursprünglichen Kopie:**\n  1. Eine Kopie der Bauanleitung muss im Zellkern liegen und dort abgelesen werden.\n  2. Das Protein muss am Ribosom im Cytoplasma gebildet und in den Chloroplasten importiert werden. Dort muss es seine Aufgabe im Verband erfüllen.\n  3. Die Kernkopie muss an die Nachkommen weitergegeben werden.\n\n  Erst dann ersetzt die Kernkopie die Kopie im Chloroplasten, und die ursprüngliche Kopie kann ohne Schaden verloren gehen. Sonst würde der Verband nicht mehr funktionieren, weil er nur vollständig arbeitet.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Bilder aus dem Archiv“ mit **12 von 12 Punkten** bestanden. Aus meiner Sicht ist das Ziel gemeistert, und es ist gespeichert.\n\n**A · Zellvergleich (3/3)**\n- Du hast H als tierische und K als pflanzliche eukaryotische Zelle eingeordnet. J hast du als prokaryotische Bakterienzelle eingeordnet, weil keine Hülle die DNA umgibt.\n- Du hast H und J als die Proben genannt, bei denen im Lichtmikroskop kein Kern zu sehen ist. Du hast auch erklärt, dass das Modell den Unterschied zeigt: Bei H ging der Schnitt am Kern vorbei, bei J gibt es gar keinen.\n\n**A · Membranschnitte (3/3)**\n- Die gestapelten, geschlossenen Säckchen hast du als Chloroplast erkannt. Du hast die Membranfläche mit Chlorophyll und Lichtreaktion verbunden.\n- Die tief eingefaltete innere Membran hast du als Mitochondrium erkannt. Du hast die Fläche mit der ATP-Bildung verbunden.\n- Die Kernhülle erkennt man an den Poren.\n\n**A · N, L und M (3/3)**\n- Du hast die Mitochondrien auf ein Bakterium zurückgeführt, das Zellatmung konnte. Der Ursprung liegt vor der Abzweigung von N.\n- Die Chloroplasten gehen auf ein fotosynthetisches Bakterium zurück. Der Ursprung liegt nach N und vor der Trennung von L und M.\n- Mit einer geänderten Annahme hast du auch einen frühen Ursprung der Chloroplasten erklärt. N hätte sie dann später wieder verloren.\n\n**B · Der Fund im Archiv (3/3)**\n- Satz 1 stimmt als Beobachtung.\n- Satz 2 ist ein falscher Schluss. Die heutige Abhängigkeit sagt nichts über den Vorfahren, denn Gene konnten im Lauf der Zeit in den Kern wandern.\n- Die ursprüngliche Kopie konnte im Chloroplasten verloren gehen, sobald die Kernkopie abgelesen wurde und das Protein importiert wurde. Außerdem muss die Kernkopie an die Nachkommen weitergegeben werden.\n\nDie Musterlösung deckt sich mit deinen Antworten. Ein Unterschied ist nur, dass du die Mitochondrien-Frage etwas ausführlicher beantwortet hast, als es nötig war.\n\nAls Nächstes steht „Ein einfaches Biomembranmodell darstellen“ an. Dabei geht es darum, warum Sauerstoff durch die Zellmembran kommt, ein Natriumion aber kaum. Passt das für dich, oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d74811fc-b7b6-51f4-9ca8-de4006ef9f4f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d74811fc-b7b6-51f4-9ca8-de4006ef9f4f",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d74811fc-b7b6-51f4-9ca8-de4006ef9f4f",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 25
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein einfaches Biomembranmodell darstellen\n\nBeim Treppensteigen verbrauchen deine Muskelzellen mehr Sauerstoff. Sauerstoff kommt direkt durch die Zellmembran. Ein Natriumion kommt kaum durch. Warum ist das so?\n\nAls Modell stellst du dir einen Schnitt durch die Membran vor:\n- Oben liegt die Flüssigkeit außerhalb der Zelle. Unten liegt das Zellplasma. Auf beiden Seiten ist also Wasser.\n- Dazwischen liegen Phospholipide. Jedes hat einen Kopf, der gut mit Wasser in Kontakt tritt, und zwei Schwänze, die Wasser meiden.\n- Oben liegt eine Reihe Köpfe mit den Schwänzen nach unten. Darunter liegt eine zweite Reihe umgekehrt. Die Köpfe zeigen so auf beiden Seiten zum Wasser. In der Mitte treffen die Schwänze aufeinander. Das ist eine Lipiddoppelschicht mit einem wasserabweisenden Inneren.\n- Sauerstoff ist klein, ungeladen und löst sich gut im fettähnlichen Inneren. Er kann mitten durch die Lipide ins Zellplasma wandern.\n- Das Natriumion ist geladen und zieht Wassermoleküle an. Zwischen den Schwänzen müsste es seine Wasserhülle weitgehend abstreifen. Das kostet Energie, und die Lipidschwänze gleichen diesen Verlust kaum aus. Dieser Weg ist darum sehr unwahrscheinlich.\n- Ein Transportprotein, etwa ein Natriumkanal, reicht durch beide Lipidreihen. Ist er offen, kann das Ion durch einen wassergefüllten Gang treten, ohne zwischen die Schwänze zu müssen.\n\nEine Biomembran ist also nicht einfach ein Sieb, bei dem alles Kleine durchkommt. Ladung und passende Proteine entscheiden mit. Die Membran ist selektiv durchlässig.\n\n**Deine Aufgabe: Ein Kanal in der Vakuolenmembran**\n\nBetrachte die Membran im Inneren einer Pflanzenzelle. Sie trennt den wässrigen Zellsaft der Vakuole vom Zellplasma. Im Modell enthält sie offene Kanäle für Chloridionen. Die Kanäle lassen keine Kaliumionen durch. Andere Transportproteine lässt du weg. Chloridionen sind negativ geladen, Kaliumionen positiv.\n\n1. Stelle die Membran im Querschnitt dar, als beschriftete Skizze oder in Worten. Beginne beim Zellplasma und ende beim Saft der Vakuole. Zeige für beide Ionen, ob und wo sie die Membran leicht durchqueren können.\n2. Was ändert sich für die beiden Ionen, wenn sich die Kanäle schließen? Begründe mit dem Bau der Membran.\n3. In einer zweiten Pflanzenzelle kommen Kaliumionen trotz geschlossener Chloridkanäle rasch durch die Membran. Wie müsstest du dein Modell für diese Zelle ergänzen?\n\nWenn du magst, fang mit deiner ersten Idee an. Ich helfe dir gern, falls du irgendwo hängst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee, in drei Teilen:\n\n**1. Querschnitt (Zellplasma → Vakuole):**\nZellplasma (Wasser) | Reihe Phospholipidköpfe (wasserliebend) | Schwänze (wasserabweisend) | Schwänze der zweiten Reihe | Reihe Köpfe | Zellsaft der Vakuole (Wasser).\nDer Chloridkanal ist ein Protein, das durch beide Lipidreihen reicht und einen wassergefüllten Gang hat.\n- Chlorid (negativ) geht durch den offenen Kanal leicht durch, denn so muss es nicht zwischen die Schwänze.\n- Kalium (positiv) kommt weder durch den Chloridkanal noch zwischen den Schwänzen hindurch. Es ist geladen und hat eine Wasserhülle, deshalb ist der Weg durch die Mitte sehr unwahrscheinlich. Kalium kommt also kaum durch die Membran.\n\n**2. Kanäle geschlossen:**\nFür Chlorid fällt der leichte Weg weg. Es müsste jetzt durch das fettähnliche Innere, aber es ist geladen und zieht Wasser an. Dort müsste es seine Wasserhülle abstreifen, was viel Energie kostet. Das passiert kaum. Dann kommen beide Ionen kaum durch die Membran. Das liegt am Bau der Membran, nämlich an der wasserabweisenden Mitte der Doppelschicht.\n\n**3. Zweite Zelle:**\nIch würde einen Kaliumkanal ergänzen, also ein Transportprotein, das ebenfalls durch beide Lipidreihen reicht und offen ist. Seine Pore ist wassergefüllt und passt zu Kaliumionen. So können sie rasch durch, ohne zwischen die Schwänze zu müssen. Die Chloridkanäle bleiben zu.\n\nStimmt das so, vor allem Teil 3? Ich bin nicht sicher, ob es wirklich ein eigener Kanal sein muss oder ob es auch eine andere Möglichkeit gibt.",
+   "coach": [
+    "Dein Modell stimmt in allen drei Teilen. Nach meiner Einschätzung ist das Lernziel „Ein einfaches Biomembranmodell darstellen“ damit gemeistert und gespeichert.\n\n- **Teil 1:** Der Aufbau stimmt. Die Köpfe zeigen zum Zellplasma und zum Vakuolensaft, die Schwänze liegen in der Mitte. Der Chloridkanal reicht durch beide Reihen und hat einen wassergefüllten Gang. Chlorid kommt durch den Kanal. Kalium passt nicht in den Kanal und kommt auch durch die wasserabweisende Mitte kaum, weil es geladen ist und eine Wasserhülle trägt.\n- **Teil 2:** Bei geschlossenen Kanälen fehlt der leichte Weg. Die Ionen müssten durch das fettähnliche Innere. Dort müssten sie ihre Wasserhülle abstreifen, und das kostet viel Energie. Du hast dafür den Bau der Membran als Grund genannt.\n- **Teil 3:** Ein eigener Kaliumkanal ist die richtige Ergänzung. Er ist ein offenes Transportprotein mit passender, wassergefüllter Pore. Die Chloridkanäle bleiben dabei geschlossen.\n\nZu deiner Frage: Hier ist ein eigener Kanal die passende Antwort. Dein Modell kennt nur Lipide und Transportproteine, und Kalium braucht einen geeigneten Weg durch die Membran.\n\nAls Nächstes steht „Membranmodelle vergleichen“ an. Dabei vergleichst du das Sandwichmodell mit dem Flüssig-Mosaik-Modell. Möchtest du damit weitermachen, oder willst du vorher noch etwas zur Membran fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt ist gespeichert. Starte einfach über skillpilot.com mit „Lernen starten“, wenn du weitermachen möchtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Membranmodelle vergleichen\n\nDu hast „Ein einfaches Biomembranmodell darstellen“ und „Modelle für Wechselwirkungen nutzen und begrenzen“ schon gemeistert. Darauf bauen wir jetzt auf.\n\n**Einstieg:** Wenn du den Arm beugst, verschiebt sich der Stoff deines Pullovers, aber die Maschen behalten ihre Nachbarn. Ist das in einer Zellmembran auch so? Bleiben dieselben Proteine nebeneinander?\n\nZwei Modelle stehen zur Wahl:\n- **Einfaches Sandwichmodell:** Auf jeder Seite der Lipiddoppelschicht liegt eine geschlossene Eiweißschicht. Kein Protein ragt zwischen die Lipidschwänze.\n- **Flüssig-Mosaik-Modell:** Einzelne Proteine liegen wie Mosaiksteine in der Doppelschicht. Manche sitzen an der Oberfläche, andere reichen ganz hindurch. „Flüssig“ heißt, dass Lipide und viele Proteine seitlich aneinander vorbeigleiten können.\n\n**Aufgabe: Was berührt die Lipidschwänze?**\n\nEine Marke sitzt fest in der Mitte eines Lipidschwanzes. Sie zeigt an, ob sie ein Protein direkt berührt. Im erfundenen Beispiel gibt es in einer künstlichen Membran mit Protein R ein Signal. In der gleichen Membran ohne R bleibt es aus. R ist das einzige Protein.\n\n1. Stelle das Sandwichmodell und das Flüssig-Mosaik-Modell als Skizze oder in Worten dar. Trage die Marke ein.\n2. Prüfe für jedes Modell, wie gut es zum Signal und zur Kontrolle passt.\n3. Jemand zeichnet R als durchgehenden Kanal. Zeige mit einer anderen möglichen Lage von R, wie weit der Befund diese Zeichnung stützt.\n4. Welche zusätzliche Beobachtung würde dafür sprechen, dass R einem Stoff beim Übertritt durch die Membran hilft?\n\nWenn du magst, fang mit deiner ersten Idee an. Ich helfe gern, falls etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e76315b1-2fed-525c-8efa-ca09da46f632"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Im Sandwichmodell liegt das Eiweiß nur außen auf der Doppelschicht, also würde die Marke in der Mitte der Lipidschwänze nie ein Protein berühren und es gäbe kein Signal. Beim Flüssig-Mosaik-Modell ragt R in die Doppelschicht hinein und kann die Marke berühren, deshalb passt dieses Modell zum Signal mit R und zur Kontrolle ohne R.",
+   "coach": [
+    "Das ist ein guter Anfang. Ich habe Teil 1 und 2 zum Teil gesehen, und die Überlegung stimmt:\n\n- **Sandwichmodell:** Die Marke berührt in der Mitte der Schwänze kein Protein. Es gäbe also auch mit R kein Signal. Das passt nicht zum Befund.\n- **Flüssig-Mosaik-Modell:** R liegt in der Doppelschicht und kann die Marke berühren. Mit R gibt es ein Signal, ohne R nicht. Das passt zu beidem.\n\nEs fehlen noch zwei Dinge:\n\n**A.** Das Signal zeigt nur, dass R die Lipidschwänze berührt. Jemand zeichnet R als durchgehenden Kanal. Gibt es eine andere Lage von R, die zum Signal und zur Kontrolle genauso passt? Zeichne oder beschreibe sie. Was folgt daraus für die Aussage „R ist ein Kanal“?\n\n**B.** Welche zusätzliche Beobachtung würde dafür sprechen, dass R einem Stoff beim Übertritt durch die Membran hilft? Nenne einen Vergleich, den du machen würdest.\n\nWie würdest du A und B beantworten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Eine andere mögliche Lage: R könnte ein Protein sein, das nur zur Hälfte in die Doppelschicht eintaucht, also von außen bis in die Mitte der Lipidschwänze reicht, aber nicht ganz hindurch. Dann berührt R die Marke ebenfalls, es gibt mit R ein Signal und ohne R keins. Der Befund passt also zu beiden Lagen. Daraus folgt: Das Signal zeigt nur, dass R die Lipidschwänze berührt, also in der Doppelschicht steckt. Dass R durchgehend ist und einen Kanal bildet, stützt der Befund nicht. Die Aussage „R ist ein Kanal“ ist also nur eine Möglichkeit und nicht bewiesen.\n\n**B.** Ich würde zwei künstliche Membranen vergleichen, eine mit R und eine ohne R, und auf einer Seite einen Stoff zugeben, zum Beispiel Glucose. Dann messe ich auf der anderen Seite, wie viel von dem Stoff nach einer bestimmten Zeit angekommen ist. Wenn mit R deutlich mehr Stoff durchkommt als ohne R, spricht das dafür, dass R beim Übertritt hilft. Zur Kontrolle würde ich noch einen zweiten Stoff testen, um zu sehen, ob R nur für bestimmte Stoffe hilft.\n\nHabe ich das so richtig gedacht?",
+   "coach": [
+    "Ja, so ist es richtig gedacht, und das Ziel „Membranmodelle vergleichen“ ist jetzt als gemeistert gespeichert.\n\n**Teil A:** Du hast gesehen, dass das Signal nur zeigt, dass R die Lipidschwänze berührt. Ein Protein, das nur halb eintaucht, erklärt Signal und Kontrolle genauso gut wie ein durchgehender Kanal. „R ist ein Kanal“ bleibt deshalb eine Möglichkeit und ist nicht bewiesen.\n\n**Teil B:** Dein Vergleich ist sauber aufgebaut. Du nimmst Membranen mit und ohne R, gibst einen Stoff auf einer Seite zu und misst, wie viel nach gleicher Zeit auf der anderen Seite ankommt. Der zweite Stoff als Kontrolle zeigt, ob R nur bestimmte Stoffe durchlässt. Das ist ein guter Schritt über das Modell hinaus.\n\nAls Nächstes kommt „Ein Stopfen für das Protein P“. Das ist eine Prüfung: eine schriftliche Aufgabe mit mehreren Teilen. Du bearbeitest sie allein und gibst sie einmal ab. Währenddessen gibt es keine Hinweise.\n\nPasst es dir, damit weiterzumachen? Oder möchtest du vorher noch etwas zu den Membranmodellen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a79fda6-d629-5aea-9305-fc19f174bc4a",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Stopfen für das Protein P\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst es einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder erklären. Die Höchstpunktzahl beträgt 12 Punkte. Skizzen kannst du als gut lesbare Fotos im Chat teilen. Die erklärenden Teile kannst du schreiben oder sprechen.\n\n---\n\nKünstliche Bläschen sind mit Wasser gefüllt und schwimmen in Wasser. In ihrer Membran sitzt nur eine Sorte Protein, P. Ein Labor verfolgt markierte Ionen auf dem Weg von außen nach innen. Die Markierung verändert ihr Verhalten nicht. Im Modell sind die drei Ionensorten gleich groß. Die Tabelle zeigt erfundene Beispieldaten für gleich große Membranflächen bei gleichen Startbedingungen. Die Kontrolle enthält die gleichen Lipide ohne P.\n\n| Membran | Ionen X | Ionen Y | Ionen Z |\n| --- | --- | --- | --- |\n| ohne P | unter der Nachweisgrenze | unter der Nachweisgrenze | unter der Nachweisgrenze |\n| mit P | 84 | 42 | unter der Nachweisgrenze |\n\nGezählt wurden die Übertritte in der gleichen Zeit. Sehr seltene Übertritte erkennt das Verfahren nicht.\n\n**A · Wege durch die Membran.**\nStelle zwei Modelle im beschrifteten Querschnitt dar, als Skizzen oder in Worten.\n- Im ersten Modell teilen sich X und Y einen Kanal in P.\n- Im zweiten Modell hat jedes P getrennte Kanäle für X und Y.\n\nZeige jeweils, wie die Lipide zum Wasser liegen und welche Wege den drei Ionensorten nach den Daten offenstehen. Kennzeichne innen und außen.\n\nPrüfe, ob das Verhältnis der Zählwerte für X und Y eines der Modelle ausschließt. Gib das Verhältnis an und erkläre, wie die Werte in jedem Modell zustande kommen könnten.\n\nEin Stopfen verschließt in jedem P genau den Kanal, durch den X passt. Er verändert sonst nichts. Nun bleibt X unter der Nachweisgrenze, für Y zählt das Labor 43 Übertritte. Ohne Stopfen erhält es wieder die Werte der Tabelle. Welcher Bau von P passt dazu? Begründe mit der Vorhersage des anderen Modells und erkläre die Rolle der Messung ohne Stopfen.\n\n**B · Wo sitzt die Marke?**\nIm zweiten Versuch sitzt ein anderes Protein, Q, in der Membran der Bläschen. Bei allen Q sitzt je eine Marke am selben Ende des Moleküls. Ein Test erfasst alle Marken, die mit dem Wasser außen in Kontakt stehen. Er dringt nicht in die Bläschen ein. Bei intakten Bläschen erfasst er 50 % der Marken. Nach dem Öffnen kann der Test auch an die Innenseite der Membran gelangen und erfasst alle Marken. Die Proteine behalten beim Öffnen ihren Platz und ihre Form.\n\n„Bei der Hälfte liegt die Marke außen“, meint eine Schülerin im erfundenen Beispiel. „Also reicht nur diese Hälfte der Proteine durch die ganze Membran.“\n\nPrüfe beide Sätze. Gib dazu eine Anordnung von Q an, die beide Messungen erklärt.\n\n---\n\nGib deine Lösung ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Stopfen für das Protein P**\n\n**A · Wege durch die Membran**\n\n*Aufbau der Membran (gilt für beide Modelle), Querschnitt von außen nach innen:*\n\n```\nAUSSEN (Wasser)\n O O O O O O O O   hydrophile Lipidköpfe, zum Wasser außen\n | | | | | | | |   hydrophobe Schwänze (Mitte)\n | | |[ P ]| | |   P reicht durch die ganze Doppelschicht\n | | | | | | | |\n O O O O O O O O   hydrophile Lipidköpfe, zum Wasser innen\nINNEN (Wasser im Bläschen)\n```\n\nDie Köpfe der Lipide zeigen zum Wasser, außen und innen. Die Schwänze liegen in der Mitte und sind wasserabweisend. Geladene Ionen kommen durch diese Mitte nicht hindurch. Das zeigt die Kontrolle ohne P, bei der alle drei Ionen unter der Nachweisgrenze bleiben. P muss also durch die Membran reichen, weil Ionen nur mit P von außen nach innen kommen.\n\n*Modell 1 (gemeinsamer Kanal):* In P gibt es einen Kanal, der von außen nach innen führt. Durch ihn können X und Y.\n\n*Modell 2 (getrennte Kanäle):* In P gibt es einen Kanal nur für X und einen zweiten nur für Y.\n\n*Wege nach den Daten:*\n- X und Y haben mit P einen Weg durch P, ohne P keinen.\n- Z hat keinen nachgewiesenen Weg. Weil sehr seltene Übertritte unerkannt bleiben, kann ich nur sagen, dass kein Weg nachgewiesen ist. Ausgeschlossen ist er nicht.\n- Durch die Lipide allein führt für keine der drei Sorten ein Weg.\n\n*Verhältnis:* X : Y = 84 : 42 = 2 : 1. Dieses Verhältnis schließt kein Modell aus.\n- Modell 1: X passt besser durch den gemeinsamen Kanal oder wird leichter aufgenommen, daher doppelt so viele Übertritte.\n- Modell 2: Es gibt doppelt so viele X-Kanäle wie Y-Kanäle, oder der X-Kanal lässt mehr durch.\n\nDie Größe der Ionen ist im Modell gleich, sie erklärt den Unterschied also nicht.\n\n*Stopfen:* Der Stopfen verschließt den Kanal, durch den X passt. Danach ist X unter der Nachweisgrenze, Y zeigt 43 Übertritte. Das passt zu **Modell 2**.\n- Modell 1 sagt voraus: Wenn der gemeinsame Kanal verschlossen ist, kann auch Y nicht mehr hindurch. Y müsste dann unter der Nachweisgrenze liegen. Das ist nicht der Fall.\n- Der Wert 43 liegt dicht bei 42. Die kleine Abweichung ist vermutlich Zufall beim Zählen. Y wird also nicht merklich behindert, sein Weg ist unabhängig vom X-Kanal.\n\n*Rolle der Messung ohne Stopfen:* Sie ist die Kontrolle. Sie zeigt, dass der Stopfen wirkt und nichts anderes. P wurde durch den Stopfen nicht dauerhaft verändert, denn ohne Stopfen kommen wieder die Tabellenwerte (84 und 42) heraus. Sie zeigt auch, dass die Ausgangswerte reproduzierbar sind. So lässt sich der Wegfall von X auf den Stopfen zurückführen und nicht auf einen anderen Unterschied zwischen den Bläschen.\n\n**B · Wo sitzt die Marke?**\n\n*Satz 1: „Bei der Hälfte liegt die Marke außen.“* Das ist durch die Messung gestützt. Der Test erfasst nur Marken mit Kontakt zum Wasser außen, und das sind bei intakten Bläschen 50 %. Nach dem Öffnen werden 100 % erfasst. Die anderen 50 % der Marken sind also vorhanden und liegen innen. Sie waren nur nicht erreichbar.\n\n*Satz 2: „Also reicht nur diese Hälfte der Proteine durch die ganze Membran.“* Das folgt nicht. Die Marke sitzt bei allen Q am selben Ende. Dass sie bei der Hälfte außen liegt, sagt nur, wie diese Q ausgerichtet sind. Die anderen Q können genauso durchgehend sein, nur andersherum. Die Messung sagt nichts darüber, ob ein Protein durch die ganze Membran reicht.\n\n*Anordnung, die beide Messungen erklärt:* Alle Q reichen durch die ganze Membran.\n\n```\nAUSSEN\n Q(Marke außen)    Q(Marke innen)\n durchgehend       durchgehend\nINNEN\n```\n\nBei der Hälfte der Q zeigt das markierte Ende nach außen, bei der anderen Hälfte nach innen. Bei intakten Bläschen erfasst der Test nur die Marken außen, also 50 %. Nach dem Öffnen erreicht er auch die Marken innen, also 100 %. Beide Messungen passen, obwohl alle Q durchgehend sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**A1 · Modelle und Wege (3 von 3):** Du hast die Lipide mit den Köpfen zum Wasser außen und innen dargestellt. P reicht durch die ganze Doppelschicht. Für X und Y gibt es einen Weg durch P, für Z ist kein Weg nachgewiesen. Dass die Lipidmitte allein die Ionen nicht durchlässt, hast du mit der Kontrolle ohne P begründet. Du hast auch angemerkt, dass sehr seltene Übertritte unerkannt bleiben. Die Größe hast du als Erklärung zu Recht ausgeschlossen, weil die Ionen gleich groß sind.\n\n**A2 · Zählwerte (3 von 3):** Das Verhältnis von X zu Y ist 84 : 42, also 2 : 1. Du hast richtig erkannt, dass es kein Modell ausschließt. Für jedes Modell hast du einen schlüssigen Grund genannt, zum Beispiel einen besser passenden gemeinsamen Kanal oder doppelt so viele X-Kanäle.\n\n**A3 · Stopfen (3 von 3):** Du hast auf getrennte Kanäle geschlossen. Bei einem gemeinsamen Kanal müsste der Stopfen auch Y blockieren, aber Y bleibt bei 43. Die Messung ohne Stopfen ist deine Kontrolle. Sie zeigt, dass P nicht verändert wurde und dass der Wegfall von X am Stopfen liegt.\n\n**B · Marke (3 von 3):** Satz 1 hast du bestätigt, weil der Test von außen nur die Hälfte der Marken erreicht. Satz 2 hast du widerlegt. Als Gegenbeispiel hast du alle Q durchgehend angeordnet, bei der Hälfte mit der Marke nach außen und bei der anderen Hälfte nach innen. Das erklärt 50 % bei intakten Bläschen und 100 % nach dem Öffnen. Diese Lösung entspricht der Musterlösung.\n\nAls Nächstes schlägt das System „Diffusion und Osmose erklären“ vor. Es geht darum, in welche Richtung sich Teilchen und Wasser an einer Membran bewegen, wenn sich die Konzentrationen ändern.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b40c311a-9440-5f34-91ab-ab7ee978cb09",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e76315b1-2fed-525c-8efa-ca09da46f632",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 24.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,718 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "8c280008-a57c-5148-adf8-ce733c852255",
+ "label": "why-bread-tastes-sweet-as-you-chew",
+ "title": "Warum Brot beim Kauen süß wird",
+ "taskId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+ "contentSha256": "sha256:53b43c6510df28eca05937332a066e4e4e7b9029b207694b8c02ec4988ecf26f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:a2686703f0d958689bf5feab2e1b3aac0bdccfe14f69c9c456ac39f473b541bc",
+   "sha256": "sha256:bf3c8fc234ecebeb3df12d5700905b127af1bf32747a9a125138856a67a2757c",
+   "bytes": 303030,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 62,
+   "firstGoalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+   "chosenBy": "backend",
+   "startedInTurn": 61
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+     "completed": true,
+     "turn": 63,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+     "completed": true,
+     "turn": 66,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 64,
+   "conversation": 15,
+   "stoppedAtGoalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 65,
+   "newLearningSession": true,
+   "resumedAtGoalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:60ffa9d54ccb561321f0902ac105672f62ff8c3f6b5cb94be147e4d25f928ebf",
+    "rubricRevision": "sha256:e04002eb2a689f395355eda86c24b79ef46fe72648f770d36c1716afe67bcbe4",
+    "fingerprint": "sha256:fac84b3c68ab46f83e905c6d438ec462105f45b00a7e5467bd77268a146562fe",
+    "passedAt": "2026-12-25T09:22:21.246791Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 67,
+   "taskCoverage": 1,
+   "handedInTurn": 68,
+   "evaluatedInTurn": 68,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 68,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 68,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:60ffa9d54ccb561321f0902ac105672f62ff8c3f6b5cb94be147e4d25f928ebf",
+    "rubricRevision": "sha256:e04002eb2a689f395355eda86c24b79ef46fe72648f770d36c1716afe67bcbe4",
+    "fingerprint": "sha256:fac84b3c68ab46f83e905c6d438ec462105f45b00a7e5467bd77268a146562fe",
+    "passedAt": "2026-12-25T09:22:21.246791Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+   "toTitle": "Verdauungssystem und enzymatischen Abbau erklären",
+   "to": {
+    "block": "how-nutrients-enter-the-body",
+    "unitId": "46a5e8ea-3e0b-58a8-9954-1612dc519c2c"
+   },
+   "turn": 68,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 61,
+   "goalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 66,
+   "goalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 68,
+   "goalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:20:38.045Z",
+   "endedAt": "2026-12-25T09:21:08.728Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:21:09.408Z",
+   "endedAt": "2026-12-25T09:22:26.709Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb": "Verdauungsenzyme mit Energie- und Schlüssel-Schloss-Modell erklären",
+  "30a1d736-77ca-5087-b640-b756c249bc40": "Enzymaktivität durch Außenfaktoren erläutern",
+  "b28f2467-d0ae-5d01-8a78-71a0c8e09814": "Wo reißt die Kette?",
+  "bf2abe42-07bb-5c35-9118-d6141076c299": "Verdauungssystem und enzymatischen Abbau erklären",
+  "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7": "Was gab es beim Schulzirkus?",
+  "8f9dc189-e875-56dd-bd97-996c8bf0cdc4": "Glucoseabbau und ATP erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.5528,
+  "learnerUsd": 0.143,
+  "totalUsd": 0.6958
+ },
+ "startedAt": "2026-12-25T09:20:38.045Z",
+ "finishedAt": "2026-12-25T09:22:26.709Z",
+ "transcript": [
+  {
+   "index": 61,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 Gruppen**\n- X sind **Eiweiße (Proteine)**. Sie sind lange Ketten aus Aminosäuren.\n- Y sind **Kohlenhydrate**, hier wie Stärke. Sie sind lange Ketten aus Zuckerbausteinen.\n- Z sind **Fette**. Ein Fettmolekül besteht aus Glycerin mit drei Fettsäuren, je eine an den Enden und eine in der Mitte. Das passt zum Etikett.\n- Verwechslung: Auf den Bildern sehen X und Y beide wie lange Ketten aus. Man könnte sie deshalb in eine Gruppe stecken. Die Bausteine sind aber verschieden: Aminosäuren bei X, Zuckerbausteine bei Y. Also sind es zwei Gruppen.\n\n**A2 Kostümprobe** (ein Hauptgericht plus eine Beilage)\nX = 22 g, Y = 54 g. Ich probiere die Kombinationen für X durch:\n- Hirsepfanne + Joghurtspeise: X = 14 + 8 = 22, Y = 38 + 16 = 54. Das passt.\n- Nudelauflauf + Kürbissalat: X = 18 + 4 = 22, Y = 54 + 32 = 86. Y passt nicht.\n- Hirsepfanne + Kürbissalat: X = 14 + 4 = 18. Passt nicht.\n- Nudelauflauf + Joghurtspeise: X = 18 + 8 = 26. Passt nicht.\n\nEs gab also **Hirsepfanne mit Joghurtspeise**.\nDas andere Menü, das zum Wert für X passt, ist **Nudelauflauf mit Kürbissalat** (22 g). Dort ist Y aber 86 g und damit falsch.\nCalcium bei der Kostümprobe: 65 + 180 = 245 mg.\n\n**A3 Zeltaufbau**\nGesucht: Y größer als 54 g und Calcium mindestens 245 mg.\n- Hirsepfanne + Kürbissalat: Y = 70 g, Ca = 65 + 45 = 110 mg. Zu wenig Calcium.\n- Nudelauflauf + Kürbissalat: Y = 86 g, Ca = 90 + 45 = 135 mg. Zu wenig Calcium.\n- Nudelauflauf + Joghurtspeise: Y = 54 + 16 = 70 g, Ca = 90 + 180 = 270 mg. Das passt.\n\nMein Plan ist **Nudelauflauf mit Joghurtspeise**. Er liefert 70 g Kohlenhydrate statt 54 g, also 16 g mehr. Kohlenhydrate liefern Energie für die Muskeln beim Zeltaufbau. Das Calcium macht die Knochen hart und stabil, deshalb soll es nicht weniger werden. Das Menü liefert insgesamt **270 mg Calcium**. Das sind 25 mg mehr als bei der Kostümprobe (270 − 245 = 25). Kontrolle: 90 + 180 = 270, stimmt.\n\n**Teil B**\n\n**B1** Die Aussage zur Wundheilung stimmt. Vitamin C hilft bei der Wundheilung.\n\n**B2** Energie kann der Körper nur aus dem Getränk mit **Traubenzucker** gewinnen. Traubenzucker ist ein Kohlenhydrat und liefert Energie.\n\n**B3** Der Helfer verwechselt Nährstoffe, die eine Aufgabe im Körper haben, mit Nährstoffen, die Energie liefern. Vitamin C ist ein Mikronährstoff. Der Körper braucht nur kleine Mengen davon, und es liefert keine Energie. Beide Flaschen enthalten gleich viel Vitamin C. Deshalb unterscheiden sie sich nur durch den Traubenzucker. Nur die Flasche mit Traubenzucker liefert Energie für die Arbeit. Die andere enthält nur Wasser und Vitamin C.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Was gab es beim Schulzirkus?“ ist bestanden und nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1 | 3 / 3 | Du hast X als Eiweiß, Y als Kohlenhydrate und Z als Fett über die Bausteine zugeordnet. Du hast auch erkannt, dass die gemeinsame Kettenform zur Verwechslung verleitet. |\n| A2 | 3 / 3 | Du hast die Kombinationen systematisch durchgerechnet und die Hirsepfanne mit Joghurtspeise gefunden. Auch den Nudelauflauf mit Kürbissalat hast du als zweite Möglichkeit für X genannt. Er scheitert bei Y mit 86 g. |\n| A3 | 3 / 3 | Du hast Nudelauflauf mit Joghurtspeise gewählt. Das Menü hat 70 g Kohlenhydrate statt 54 g und 270 mg Calcium. Die Aufgaben der beiden Nährstoffe hast du richtig begründet, und auch die 25 mg mehr Calcium stimmen. |\n| B | 3 / 3 | Du hast die Wundheilung bestätigt. Du hast klargestellt, dass nur der Traubenzucker Energie liefert und Vitamin C als Mikronährstoff nicht. |\n\nDein Lösungsweg und die Musterlösung stimmen in allen Punkten überein.\n\nAls Nächstes steht das Lernziel „Verdauungsenzyme mit Energie- und Schlüssel-Schloss-Modell erklären“ an. Dabei geht es darum, warum Brot beim Kauen süßer wird. Ist weiterzumachen für dich in Ordnung, oder möchtest du noch bei der Prüfung bleiben und Fragen zu einzelnen Punkten stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e185e24a-bbeb-5bc9-9bfa-ac438a5dbeb7",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verdauungsenzyme mit Energie- und Schlüssel-Schloss-Modell erklären\n\nSchön, dass du weitermachst. Falls du dieses Ziel schon einmal angefangen hast: Was hast du davon schon selbst gelöst? Ein Satz genügt.\n\n**Zum Einstieg:** Ein Bissen Brot schmeckt nach langem Kauen süßer. Bei einem Stück Gouda ändert sich die Süße kaum. Woran könnte das liegen? Hast du eine Idee, oder soll ich es dir Schritt für Schritt erklären?\n\n**Aufgabe: Zwei Zucker mit gleich vielen Bausteinen**\n\nMilchzucker und Haushaltszucker bestehen jeweils aus zwei Bausteinen. Die beiden Zucker sind unterschiedlich gebaut. Im Dünndarm wirkt das Enzym Laktase. Im Modell passt der Milchzucker genau in die Vertiefung der Laktase. Beim Haushaltszucker steht ein Baustein zu weit heraus.\n\n1. Was geschieht mit jedem Zucker, wenn nur Laktase da ist? Beschreibe am Modell auch, was nach einer Spaltung mit der Laktase geschieht.\n2. Im erfundenen Bergmodell liegt der Start auf Stufe 4. Ohne Laktase geht es bis Stufe 17 hinauf, mit Laktase bis Stufe 10. Wie hoch sind die Hürden für die Spaltung von Milchzucker? Erkläre damit, wie die Spaltung schneller gehen kann, ohne dass sich der Darm erwärmt.\n3. Ein Kind baut im Modell die Vertiefung so um, dass nun nur noch Haushaltszucker hineinpasst. Was lässt sich daraus über die Spaltung von Milchzucker vorhersagen?\n\nAntworte gern in eigenen Worten. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid, dann erkläre ich dir das."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8f9dc189-e875-56dd-bd97-996c8bf0cdc4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zum Einstieg:** Meine Idee: Im Speichel ist ein Enzym, das die Stärke im Brot in kleinere Zuckerstücke spaltet, deshalb schmeckt es süßer. Im Käse ist kaum Stärke, also ändert sich dort wenig. Ich habe dieses Lernziel noch nicht selbst gelöst, ich fange jetzt damit an.\n\n**Aufgabe**\n\n**1.** Der Milchzucker passt genau in die Vertiefung der Laktase (Schlüssel-Schloss). Er wird in seine zwei Bausteine gespalten. Danach lösen sich die Bausteine vom Enzym, und die Laktase ist unverändert und kann den nächsten Milchzucker spalten. Der Haushaltszucker passt nicht hinein, weil ein Baustein zu weit heraussteht. Er wird von der Laktase nicht gespalten, das Enzym wirkt also nur auf einen Stoff (substratspezifisch).\n\n**2.** Rechenweg:\n- Ohne Laktase: 17 − 4 = 13 Stufen\n- Mit Laktase: 10 − 4 = 6 Stufen\n- Kontrolle: 13 − 6 = 7 Stufen niedriger.\n\nDie Hürde (Aktivierungsenergie) sinkt also von 13 auf 6 Stufen. Mit der niedrigeren Hürde schaffen bei Körpertemperatur viel mehr Zuckerteilchen die Spaltung in derselben Zeit. Man muss den Darm also nicht erwärmen, weil das Enzym die Hürde senkt und nicht die Temperatur steigt. Das Enzym beschleunigt die Reaktion nur und liefert keine Energie.\n\n**3.** Wenn nur noch Haushaltszucker in die Vertiefung passt, passt der Milchzucker nicht mehr. Dann bindet er nicht am Enzym, die Hürde bleibt bei 13 Stufen, und die Spaltung läuft kaum noch ab. Der Milchzucker bleibt dann meist ungespalten. Ein ähnliches Problem gibt es bei Menschen mit Laktoseintoleranz, wenn zu wenig funktionierende Laktase da ist. Die Form der Vertiefung bestimmt also, welcher Stoff gespalten wird.",
+   "coach": [
+    "Das war eine sehr gute Bearbeitung. Aus meiner Sicht hast du das Ziel „Verdauungsenzyme mit Energie- und Schlüssel-Schloss-Modell erklären“ gemeistert, und der Fortschritt ist gespeichert.\n\n- **Schlüssel-Schloss:** Du hast sauber begründet, warum die Laktase nur den Milchzucker spaltet. Auch die Vorhersage zum Umbau der Vertiefung stimmt: Der Milchzucker bindet dann nicht mehr und bleibt ungespalten.\n- **Enzym wird wieder frei:** Du hast beschrieben, dass sich die Bausteine lösen und die Laktase unverändert den nächsten Milchzucker spalten kann.\n- **Energiehürde:** Die Rechnung stimmt (13 Stufen ohne Laktase, 6 mit Laktase). Du hast richtig erklärt, dass bei gleicher Temperatur mehr Teilchen die niedrigere Hürde schaffen. Du hast außerdem festgehalten, dass das Enzym keine Energie liefert.\n\nMöchtest du mit dem nächsten Thema weitermachen („Enzymaktivität durch Außenfaktoren erläutern“)? Oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ed84c759-62e5-537f-90b8-4e8c2dbfd9bb",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 11
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Mitarbeit heute. Dein Fortschritt ist gespeichert. Beim nächsten Mal geht es mit „Enzymaktivität durch Außenfaktoren erläutern“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Enzymaktivität durch Außenfaktoren erläutern\n\nSchön, dass du weitermachst! Falls du an diesem Ziel schon früher gearbeitet hast, sag mir kurz, welche Teile du schon gelöst hast. Ich sehe das nicht.\n\n**Der Einstieg:** Ein Bissen Brot gelangt aus dem Mund in den Magen. Dort ist es fast genauso warm. Warum spaltet die Amylase aus dem Speichel die Stärke trotzdem bald viel langsamer?\n\nDas Stichwort ist der **Säuregrad**. Er sagt, ob etwas sauer, neutral oder basisch ist. Speichel ist fast neutral. Im Magen mischt sich stark saurer Magensaft ins Brot. Dann sinkt die Aktivität der Amylase, und sie spaltet in derselben Zeit weniger Stärke.\n\n**Aufgabe: Aus dem Kühlschrank zurück ins Warme**\n\nEine Klasse untersucht ein Enzym, das im menschlichen Dünndarm Malzzucker spaltet. Malzzucker ist einer der Zucker, die beim Abbau von Stärke entstehen.\n\n**Teil 1 – Planung:** Die Klasse will Kälte und Körperwärme vergleichen.\n- Was muss dabei gleich bleiben?\n- Was erwartest du, und warum? Denk dabei an die Teilchen.\n\n**Teil 2 – Auswertung:** Jede Probe startet mit 50 mg Malzzucker. Die Tabelle zeigt den Rest nach 5 min. Die Proben mit Enzym bekommen jeweils die gleiche Menge davon. Die Kontrollen bekommen dieselbe Flüssigkeit, aber ohne Enzym.\n\n| Umgebung | mit Enzym | ohne Enzym |\n| --- | --- | --- |\n| kalt, fast neutral | 42 mg | 50 mg |\n| körperwarm, fast neutral | 15 mg | 50 mg |\n| körperwarm, stark sauer | 49 mg | 50 mg |\n\n- Wie viel Malzzucker wurde jeweils gespalten?\n- Was zeigen die Kontrollen?\n- Welche Werte zeigen, dass dieses Enzym besser zu einer fast neutralen Umgebung im Dünndarm passt als zu der starken Säure im Magen?\n\n**Teil 3 – Kühlen und Erhitzen:** Eine Portion Enzym wurde kurz gekühlt. Eine andere wurde so stark erhitzt, dass die Vertiefung dauerhaft zu eng ist. Beide kommen nun mit frischem Malzzucker in die körperwarme, fast neutrale Umgebung.\n- Was erwartest du jeweils im Vergleich zum frischen Enzym?\n- Begründe deine Erwartung.\n\nDu kannst Teil für Teil antworten oder alles zusammen. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich dir die Idee dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bf2abe42-07bb-5c35-9118-d6141076c299"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1 – Planung**\nGleich bleiben muss alles außer der Temperatur: Menge Malzzucker (50 mg), Menge und Art des Enzyms, Flüssigkeit und Menge davon, Säuregrad (fast neutral) und Zeit (5 min). Sonst wüsste man nicht, ob die Temperatur den Unterschied macht.\nErwartung: Bei Kälte spaltet das Enzym weniger Malzzucker als bei Körperwärme. Kalte Teilchen bewegen sich langsamer, deshalb stoßen Enzym und Malzzucker seltener zusammen. So kommt der Malzzucker seltener in die Vertiefung des Enzyms, und es wird weniger gespalten.\n\n**Teil 2 – Auswertung**\nRechenweg: gespalten = Start − Rest\n- kalt, fast neutral: 50 − 42 = 8 mg\n- körperwarm, fast neutral: 50 − 15 = 35 mg\n- körperwarm, stark sauer: 50 − 49 = 1 mg\n\nKontrollen: Ohne Enzym bleiben immer 50 mg. Der Malzzucker zerfällt also nicht von selbst, weder durch Wärme noch durch Säure. Die Spaltung kommt nur vom Enzym.\n\nPassung zur fast neutralen Umgebung: Beide Proben sind körperwarm, nur der Säuregrad ist verschieden. Fast neutral werden 35 mg gespalten, stark sauer nur 1 mg. Die Säure hemmt das Enzym also stark. Es passt daher besser zum fast neutralen Dünndarm als zur starken Säure im Magen.\n\nKurzer Check: 8 + 42 = 50, 35 + 15 = 50, 1 + 49 = 50. Das passt.\n\n**Teil 3 – Kühlen und Erhitzen**\n- Kurz gekühltes Enzym: Es spaltet in der Wärme wieder fast so viel wie das frische Enzym, vielleicht anfangs etwas langsamer, bis es aufgewärmt ist. Kälte macht die Teilchen nur langsamer. Die Form der Vertiefung bleibt gleich.\n- Stark erhitztes Enzym: Es spaltet kaum oder gar nichts, ähnlich wie die Kontrolle ohne Enzym. Die Vertiefung ist dauerhaft zu eng, deshalb passt der Malzzucker nicht mehr hinein. Auch Wärme macht das nicht rückgängig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle Aspekte sind gezeigt: fairer Vergleich, Auswertung mit Kontrollen, Passung zum Dünndarm und der Unterschied zwischen Kühlen und Erhitzen. Ich speichere das.",
+    "Das Lernziel „Enzymaktivität durch Außenfaktoren erläutern“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Planung:** Du hast einen fairen Vergleich aufgebaut. Nur die Temperatur ändert sich, alles andere bleibt gleich. Deine Erwartung hast du mit der Teilchenbewegung begründet.\n- **Auswertung:** Du hast 8, 35 und 1 mg gespalten berechnet und das mit 8 + 42 = 50 usw. gegengeprüft. Die Kontrollen zeigen, dass der Malzzucker nicht von selbst zerfällt. Bei gleicher Temperatur liegt der große Unterschied allein am Säuregrad. Deshalb passt das Enzym zum fast neutralen Dünndarm.\n- **Kühlen und Erhitzen:** Kälte bremst nur die Teilchen, die Form des Enzyms bleibt. Starke Hitze verändert die Vertiefung dauerhaft, und das Enzym bleibt unwirksam.\n\nAls Nächstes steht eine Prüfung an: **„Wo reißt die Kette?“**. Dabei erklärst du die Spaltung von Eiweiß mit zwei Modellen und wertest Versuchsdaten zu Enzymen in Magen und Dünndarm aus. Sie läuft wie eine Klassenarbeit. Du bekommst die ganze Aufgabe auf einmal, arbeitest allein und gibst einmal ab. Vorher gibt es keine Hilfen.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "30a1d736-77ca-5087-b640-b756c249bc40",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 11
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir die Prüfung **„Wo reißt die Kette?“**. Du kannst insgesamt **12 Punkte** erreichen. Arbeite alles allein durch und gib am Ende einmal alles ab. Vorher gebe ich keine Hinweise und prüfe keine Teile. Zeichnungen sind hier nicht verlangt, du kannst schriftlich antworten.\n\n---\n\nIn diesem Beispiel zeigt eine Klasse auf einer Schulausstellung, wie Eiweiß verdaut wird. M und D stehen für menschliche Enzyme. M arbeitet im Magen gut, D im Dünndarm.\n\n**A · Die Modelle.** Zwei Perlenschnüre stellen Eiweißketten dar. Jede hat eine Perle mit einem Zapfen. Wenn der Zapfen in die Vertiefung von D passt, kann D die Verbindung direkt rechts neben der Perle spalten. An der ersten Schnur passt der Zapfen genau. An der anderen ist er zu breit.\n\nWelche Kette spaltet D? Erkläre den Unterschied vom Andocken bis zum Ablösen der Stücke mit dem Schlüssel-Schloss-Modell. Wo genau teilst du die Schnur?\n\nIm Energiemodell starten beide Wege auf Stufe 12 und enden auf Stufe 7. Der höchste Punkt liegt auf Weg Rot bei 39, auf Weg Blau bei 21. Welcher Weg gehört zu D? Berechne beide Hürden. Ein Kind behauptet, die Spaltung laufe mit D schneller, weil D die Probe erwärme. Erkläre anhand der Hürden, wodurch D die Spaltung selbst bei gleicher Temperatur beschleunigt. Was würde bloßes Erwärmen an den Teilchen ändern? Ein anderes Kind zeichnet für D ein tieferes Ziel ein. Warum passt das nicht?\n\nIm Fachraum vergleicht die Klasse frische Proben bei Körpertemperatur. Eine Reihe bildet die starke Säure im Magen nach, die andere einen fast neutralen Abschnitt des Dünndarms. Die Schilder fehlen. Jede Probe enthält anfangs 80 mg desselben Eiweißes. Die Tabelle zeigt, wie viel davon nach 20 min noch ungespalten ist. Für jedes Enzym ist die Menge in beiden Reihen gleich. Die Kontrollen bekommen dieselbe Flüssigkeit in gleicher Menge, aber ohne Enzym. Der Säuregrad und die übrigen Bedingungen sind jeweils gleich. Das sind Beispieldaten.\n\n| Reihe | mit M | mit D | ohne Enzym |\n| --- | --- | --- | --- |\n| Grün | 80 mg | 11 mg | 80 mg |\n| Lila | 14 mg | 80 mg | 80 mg |\n\nWelche Reihe war stark sauer? Erkläre mit den Werten für M und D, warum es für die Verdauung im Magen und im Dünndarm gut ist, beide Enzyme zu haben. Was zeigen die Kontrollen?\n\n**B · Die Pause.** In einer weiteren Probe mit D entstehen zunächst kurze Stücke, dann keine mehr. Ein Schüler sagt: „Es entstehen keine neuen Stücke mehr. D ist bestimmt ganz verbraucht.“\n\nNun kommt frisches, passendes Eiweiß ohne weiteres Enzym dazu. Temperatur und Säuregrad bleiben gleich. Sofort entstehen wieder kurze Stücke. In der Kontrolle ohne D bleibt auch das frische Eiweiß ganz. Was hat der Schüler richtig beobachtet? Prüfe seine Erklärung mit dem neuen Befund und nenne einen möglichen anderen Grund für die Pause.\n\n---\n\nSchick mir deine Antworten, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Erhalt und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A – Die Modelle**\n\n**Perlenschnüre:**\n- D spaltet die erste Schnur, bei der der Zapfen genau in die Vertiefung passt.\n- Schlüssel-Schloss: Der Zapfen dockt in der Vertiefung von D an, und es entsteht ein Enzym-Eiweiß-Komplex. Weil die Form genau passt, spaltet D die Verbindung direkt rechts neben der Perle mit dem Zapfen. Die beiden Stücke lösen sich ab. D bleibt unverändert und kann die nächste Kette binden.\n- Bei der zweiten Schnur ist der Zapfen zu breit. Er passt nicht hinein, es gibt keinen Komplex, und nichts wird gespalten.\n- Ich teile die Schnur direkt rechts neben der Perle mit dem Zapfen, zwischen dieser Perle und der nächsten.\n\n**Energiemodell:**\n- Hürde = höchster Punkt − Start.\n- Rot: 39 − 12 = 27.\n- Blau: 21 − 12 = 9.\n- Zu D gehört Weg Blau, weil ein Enzym die Hürde senkt. Mit D sind es 9 statt 27.\n- Zur Kontrolle: Start 12 − Ende 7 = 5. Dieser Unterschied ist bei beiden Wegen gleich.\n\n**Erwärmen oder Enzym:**\n- Bei gleicher Temperatur haben die Teilchen gleich viel Bewegung. Mit D reicht schon eine kleine Hürde von 9, also schaffen viel mehr Zusammenstöße die Spaltung. Das Kind liegt daher falsch, denn D beschleunigt über die niedrigere Hürde.\n- Bloßes Erwärmen macht die Teilchen schneller. Sie stoßen häufiger und heftiger zusammen, und mehr davon schaffen die Hürde. Die Hürde selbst bleibt aber bei 27.\n- Ein tieferes Ziel passt nicht, weil ein Enzym nur den Weg ändert. Start (12) und Ziel (7) hängen von den Stoffen ab. Sie bleiben gleich, und es entstehen dieselben Stücke. Das Enzym wird nicht verbraucht.\n\n**Fachraum-Daten:**\n- Gespalten = 80 − Rest.\n- Grün: M 80 − 80 = 0 mg, D 80 − 11 = 69 mg.\n- Lila: M 80 − 14 = 66 mg, D 80 − 80 = 0 mg.\n- Lila war stark sauer, denn dort arbeitet M (66 mg) und D nicht. M arbeitet im Magen gut. Grün war fast neutral, denn dort arbeitet D (69 mg) und M nicht.\n- Jedes Enzym funktioniert nur in seiner Umgebung. Mit beiden Enzymen wird Eiweiß im Magen und im Dünndarm gespalten. Mit nur einem Enzym würde in einem der beiden Abschnitte fast nichts passieren.\n- Kontrollen: Ohne Enzym bleiben immer 80 mg. Das Eiweiß zerfällt also nicht von selbst durch Säure oder Wärme. Die Spaltung kommt nur von den Enzymen.\n\n**Teil B – Die Pause**\n\n- Richtig beobachtet hat der Schüler, dass nach einer Weile keine neuen Stücke mehr entstehen.\n- Seine Erklärung „D ist verbraucht“ stimmt nicht. Das frische Eiweiß wird sofort wieder gespalten, obwohl kein neues D dazukam. D war also noch da und noch aktiv. Die Kontrolle ohne D zeigt, dass die Spaltung wirklich von D kommt.\n- Ein möglicher anderer Grund: Das ursprüngliche Eiweiß ist aufgebraucht. Die kurzen Stücke passen nicht mehr in die Vertiefung von D. Es fehlt also passendes Eiweiß, und das Enzym hat nichts mehr zu spalten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Wo reißt die Kette?“ bestanden. Das Ergebnis ist gespeichert.\n\n**A1: Schlüssel-Schloss-Modell (3/3).** Nur die erste Kette passt mit ihrem Zapfen in D. Du hast das Andocken, den Komplex, die Spaltung und das Ablösen der Stücke beschrieben. D bleibt dabei unverändert. Den Schnitt hast du direkt rechts von der Perle mit dem Zapfen gesetzt. Bei der zweiten Kette ist der Zapfen zu breit, deshalb bleibt sie ganz.\n\n**A2: Energiemodell (3/3).** Du hast die Hürden richtig berechnet: Rot 39 − 12 = 27, Blau 21 − 12 = 9. D gehört zum blauen Weg, weil es die Hürde senkt. Erwärmen macht die Teilchen nur schneller, die Hürde bleibt bei 27. Ein tieferes Ziel passt nicht, weil Start und Ziel von den Stoffen abhängen und dieselben Stücke entstehen.\n\n**A3: Daten (3/3).** Lila war stark sauer, denn dort spaltet M 66 mg und D 0 mg. In Grün spaltet D 69 mg und M 0 mg. Daraus hast du abgeleitet, dass jedes Enzym zu seinem Einsatzort passt und dass man beide braucht. Die Kontrollen zeigen, dass nichts von selbst zerfällt.\n\n**B: Die Pause (3/3).** Die Beobachtung des Schülers stimmt: Es entstehen keine neuen Stücke mehr. „D ist verbraucht“ widerlegst du damit, dass das frische Eiweiß sofort wieder gespalten wird. Als anderen Grund hast du genannt, dass das passende Eiweiß aufgebraucht ist. Das deckt sich mit der Musterlösung.\n\nAls Nächstes käme das Ziel **„Verdauungssystem und enzymatischen Abbau erklären“**. Dabei geht es um den Weg des Nahrungsbreis und um den Abbau von Kohlenhydraten, Fetten und Proteinen. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei der Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b28f2467-d0ae-5d01-8a78-71a0c8e09814",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf2abe42-07bb-5c35-9118-d6141076c299",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 18.7
+   }
+  }
+ ]
+}

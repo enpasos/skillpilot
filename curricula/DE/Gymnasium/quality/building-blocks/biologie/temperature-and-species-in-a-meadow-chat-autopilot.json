@@ -1,0 +1,974 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "04527890-4693-59ea-994d-e05d682766fe",
+ "label": "temperature-and-species-in-a-meadow",
+ "title": "Temperatur und Arten auf der Wiese",
+ "taskId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+ "contentSha256": "sha256:d2069a569aac7b6c11c1378c36ac9b50f725b14b3e168ef9178be3f42657abd4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback temperature-and-species-in-a-meadow: 19.5 of 20 points"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:80c6e1ad16daaa26a7749a83d0f8538d46258748c53b401bfa83e3f289f6e233",
+   "sha256": "sha256:381f7347fdb748a1327d150a2e26f9ecca6617b1fbcaf360c88807013161461c",
+   "bytes": 496405,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 47,
+   "firstGoalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+   "chosenBy": "backend",
+   "startedInTurn": 46
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+     "completed": true,
+     "turn": 48,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+     "completed": true,
+     "turn": 51,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+     "completed": true,
+     "turn": 54,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "16499073-567c-56b7-8667-f572165ffcb1",
+     "completed": true,
+     "turn": 56,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 52,
+   "conversation": 13,
+   "stoppedAtGoalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 53,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:fb82a6a3a907f5d50e7d9afe0f644cc188f0d4bf0da77423bfd26707500f743d",
+    "rubricRevision": "sha256:e53519347aa510a4326a9c593e993942181f63208168de8664ebd2372070786b",
+    "fingerprint": "sha256:638e0232ec3e7f2ccb8d47865d62b20754e6876c4f541b3e6c1a7673fbc1bd79",
+    "passedAt": "2026-12-25T08:39:42.037624Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 57,
+   "taskCoverage": 1,
+   "handedInTurn": 58,
+   "evaluatedInTurn": 58,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 58,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 58,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:fb82a6a3a907f5d50e7d9afe0f644cc188f0d4bf0da77423bfd26707500f743d",
+    "rubricRevision": "sha256:e53519347aa510a4326a9c593e993942181f63208168de8664ebd2372070786b",
+    "fingerprint": "sha256:638e0232ec3e7f2ccb8d47865d62b20754e6876c4f541b3e6c1a7673fbc1bd79",
+    "passedAt": "2026-12-25T08:39:42.037624Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+   "toTitle": "Beziehungen zwischen Lebewesen begründen",
+   "to": {
+    "block": "competition-and-ecological-niches",
+    "unitId": "33e8abdf-0a99-5728-8884-2bf58454da74"
+   },
+   "turn": 58,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 46,
+   "goalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 51,
+   "goalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "16499073-567c-56b7-8667-f572165ffcb1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:36:20.303Z",
+   "endedAt": "2026-12-25T08:37:45.026Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:37:45.725Z",
+   "endedAt": "2026-12-25T08:39:49.169Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ac4a650d-45a9-519d-9e4d-1f87910f8844": "Ökosystem praktisch untersuchen",
+  "80a61704-a372-5ba3-adb8-340fbde05433": "Abiotische Faktoren und Klima",
+  "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a": "Tierische Anpassungen",
+  "16499073-567c-56b7-8667-f572165ffcb1": "Toleranzkurven und ökologische Potenz deuten",
+  "697381af-0bd8-5f48-a7a2-3fd895191a93": "Wenn das Meer zurückweicht",
+  "f203fcdf-339e-5b76-be1d-fffa4706e506": "Beziehungen zwischen Lebewesen begründen",
+  "cc01b16a-6ffe-5ede-bbb7-4eea5489e043": "Wie wächst ein Pollenschlauch?"
+ },
+ "cost": {
+  "coachUsd": 0.8775,
+  "learnerUsd": 0.3222,
+  "totalUsd": 1.1997
+ },
+ "startedAt": "2026-12-25T08:36:20.303Z",
+ "finishedAt": "2026-12-25T08:39:49.169Z",
+ "transcript": [
+  {
+   "index": 46,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfungsabgabe: Wie wächst ein Pollenschlauch?**\n\n**A · Zwei Verwendungen für Zucker**\n\n**Netz mit Enzymen:**\n- Glucose → (Enzym G) → X\n- Weg 1, Energie: X → (Enzym R) → Pyruvat → Zellatmung (Citratzyklus, Atmungskette) → ATP. Die Zelle nutzt das ATP für die Pumpen in der Biomembran, die Ionen transportieren.\n- Weg 2, Aufbau: X → (Enzym W) → Baustein Z → Einbau in die neue Zellwand an der Spitze.\n- G gehört zum gemeinsamen Schritt vor der Verzweigung. R leitet den Abbau ein, W leitet den Aufbau von Z ein.\n\n**Zuordnung der Messung (R = 63, W = 49):**\n- Zeile 1 gegen Zeile 2: ADP wechselt von wenig auf viel, Z bleibt viel. R steigt von 27 auf 63, W bleibt bei 14. Also aktiviert viel ADP das Enzym R und wirkt nicht auf W.\n- Zeile 1 gegen Zeile 3: Z wechselt von viel auf wenig, ADP bleibt wenig. W steigt von 14 auf 49, R bleibt bei 27. Also hemmt viel Z das Enzym W und wirkt nicht auf R.\n- R = 63 gibt es nur bei viel ADP, W = 49 nur bei wenig Z. Es muss also **viel ADP und wenig Z** vorgelegen haben. Diese Kombination steht nicht in der Tabelle. Weil sich die Signale nicht gegenseitig beeinflussen, darf ich die beiden Effekte einzeln ablesen und zusammensetzen.\n\n**Im Netz markiert:**\n- An R: viel ADP aktiviert (27 → 63).\n- An W: viel Z hemmt (49 → 14).\n\n**G:** Der Umsatz ist in allen Zeilen 91. ADP und Z verändern ihn in diesen Tests nicht. Für G ist durch diese beiden Signale keine Regelung belegt. Andere Signale kann ich nicht ausschließen.\n\n**Anpassung an den Mehrbedarf:**\n- Die Pumpen verbrauchen ATP schneller. Dadurch entsteht mehr ADP, und viel ADP aktiviert R. Mehr X wird über Pyruvat abgebaut, und mehr ATP wird nachgebildet.\n- Z wird schneller in die Wand eingebaut, daher sinkt seine Konzentration. Die Hemmung von W lässt nach, W setzt mehr um, und mehr Z entsteht.\n- Beide Zweige passen sich gleichzeitig an, weil jeder sein eigenes Signal hat (ADP für R, Z für W). X und Sauerstoff sind reichlich, also begrenzt das Substrat nicht.\n- Das ist eine negative Rückkopplung: Der Verbrauch erzeugt ein Signal, das die Nachbildung steigert.\n\n**Wenn das Wachstum nachlässt:** Z sammelt sich an, und viel Z hemmt W stark (Umsatz sinkt von 49 auf 14). Es entsteht weniger Z, und die Zelle baut nicht unnötig Baustoff auf. Das ist eine Endprodukthemmung. X steht dann eher dem Abbau zur Verfügung.\n\n**B · Wohin fließt der Kohlenstoff?**\n\nDer Vorrat an X bleibt gleich und es gibt keine weiteren Abzweigungen. Also gilt: Zufluss = Abbau + Weg zur Wand.\n\n- Früh: Wand = 84 − 42 = 42. Abbauanteil = 42/84 = 0,50 = 50 %. Wandanteil = 50 %.\n- Spät: Wand = 144 − 90 = 54. Abbauanteil = 90/144 = 0,625 = 62,5 %. Wandanteil = 37,5 %.\n- Probe: 42 + 42 = 84 und 90 + 54 = 144. Beides stimmt.\n\n**Aussage 1** („Später fließt ein größerer Anteil in den Abbau“): Sie stimmt, denn 62,5 % ist mehr als 50 %.\n\n**Aussage 2** („Also bleibt für den Weg zur Zellwand weniger Kohlenstoff übrig“): Sie ist falsch, wenn man absolute Mengen meint. Zur Wand fließen spät 54 statt 42, also mehr. Nur der Anteil an der Wand sinkt, von 50 % auf 37,5 %. Der Schluss ist falsch, weil auch der Zufluss gestiegen ist, von 84 auf 144, das ist das 1,71-Fache.\n\n**Bedingung:** Die Wandmenge ist Zufluss · (1 − Abbauanteil). Bei unverändertem Vorrat bedeutet ein größerer Abbauanteil sicher weniger Kohlenstoff für die Wand, wenn der Zufluss gleich bleibt oder sinkt. Bei steigendem Zufluss genügt es, wenn er höchstens um den Faktor 0,5/0,375 ≈ 1,33 wächst. Hier wuchs er um den Faktor 1,71, deshalb stieg die Wandmenge trotzdem.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: Du hast **12 von 12 Punkten** erreicht (Bestehensgrenze 10). Das Ziel „Wie wächst ein Pollenschlauch?“ ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Netz (3/3):** Du hast die Verzweigung bei X mit G, R und W richtig dargestellt. Der Abbau läuft über Pyruvat zur Zellatmung und liefert ATP für die Pumpen. Der Aufbau läuft über Z in die Zellwand.\n- **A2, Rückwärtsfrage (3/3):** Du hast die Zeilenpaare sauber getrennt. Zeile 1 gegen 2 zeigt, dass ADP R aktiviert. Zeile 1 gegen 3 zeigt, dass Z W hemmt. Daraus folgt viel ADP und wenig Z. Bei G hast du gesehen, dass der konstante Wert von 91 keine Regelung durch diese Signale belegt, und du hast andere Signale nicht ausgeschlossen.\n- **A3, Mehrbedarf (3/3):** Du hast erklärt, wie mehr ADP R aktiviert und wie sinkendes Z die Hemmung von W löst. Du hast dabei nicht mehr Enzymmoleküle angenommen. Auch die erneute Hemmung von W bei Anreicherung von Z hast du richtig erklärt.\n- **B, Kohlenstoffbilanz (3/3):** Du hast die Anteile berechnet, 50 % und 62,5 %. Die Mengen für die Wand sind 42 und 54. Du hast Anteil und absolute Menge klar getrennt und die Schüleraussage widerlegt. Deine Bedingung stimmt: Bleibt der Zufluss gleich oder sinkt er, bedeutet ein größerer Abbauanteil sicher weniger Kohlenstoff für die Wand. Deine Schwelle von etwa dem 1,33-Fachen des Zuflusses ist ebenfalls richtig. Das entspricht einem späten Zufluss von 112 Einheiten, und die Musterlösung nennt denselben Wert.\n\nDie Musterlösung geht genauso vor wie du. Eine kleine Ergänzung von ihr: Wenn die ATP-Bildung mehr ADP umsetzt, als die Pumpen erzeugen, sinkt der ADP-Vorrat wieder. Dann lässt die Aktivierung von R nach.\n\nAls Nächstes steht „Ökosystem praktisch untersuchen“ an. Dabei geht es um Feldbiologie: Probeflächen, Messwerte und Protokolle. Ist Weitermachen für dich in Ordnung, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 22.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ökosystem praktisch untersuchen\n\nWillkommen zurück! Die Voraussetzungen hast du schon: Du kannst abiotische Faktoren messen und Lebewesen mit Bestimmungshilfen bestimmen. Jetzt verbinden wir beides in einer richtigen Freilanduntersuchung.\n\n**Der Einstieg:** Am Rand einer Wiese blüht Rotklee. Wächst er auch weiter draußen, wo die Sonne länger auf den Boden scheint? Vom Weg aus siehst du dort fast nur Gräser. Wie prüfst du deinen ersten Eindruck?\n\nZum Ökosystem gehören das Biotop (die unbelebten Bedingungen) und die Biozönose (alle Arten dort). Im Freiland hältst du beides am selben Ort fest. Zu jeder Artenliste gehören also die Messwerte genau dieser Stelle.\n\nEin Beispiel für ein Rohprotokoll (Beispieldaten):\n\n| Lage am Vormittag | Luft | Funde |\n| --- | --- | --- |\n| Rand, schattig | 16 °C | Rotklee, Gänseblümchen |\n| Mitte, sonnig | 21 °C | Rotklee, Grasart unklar |\n\nDer Rotklee wächst auch in der sonnigen Mitte. Das Gänseblümchen fehlt dort in diesem einen Quadrat. „Es fehlt in der Mitte“ wäre trotzdem zu weit gegriffen. Vielleicht wächst es gleich daneben. Weitere Quadrate an beiden Stellen zeigen, ob sich das Muster wiederholt.\n\n**Deine Aufgabe: „Unter der Hecke“**\n\nWelche Pflanzen findest du unter dem Rand einer Hecke und auf dem offenen Rasen daneben? Du brauchst dafür etwa eine Viertelstunde.\n\n- Wähle vorher je ein Quadrat mit 50 cm Seitenlänge.\n- Suche in jedem Quadrat vier Minuten lang mit einer Bestimmungshilfe.\n- Lass alle Pflanzen stehen und greif nicht in die Hecke.\n- Miss während der Suche die Lufttemperatur in gleicher Höhe über dem Boden. Schirme den Fühler vor direkter Sonne ab und warte, bis sich der Wert kaum noch ändert.\n- Halte in deinem Rohprotokoll Ort, Zeit, Fläche, Suchdauer, Licht, Temperatur und Funde fest.\n\nVergleiche dann die Listen zusammen mit den Messwerten. **Wie würdest du prüfen, ob der Unterschied auch an anderen Hecken auftritt?**\n\nFalls du gerade nicht rausgehen kannst, nimm diese Beispieldaten. Unter der Hecke im Schatten sind es 20 °C, dort wachsen Efeu und ein unbekanntes Gras. Auf dem sonnigen Rasen sind es 22 °C, dort wachsen Weißklee und ein unbekanntes Gras. Für die Durchführung zählt aber nur dein eigenes Protokoll.\n\nSchick mir dein Protokoll und deinen Vergleich, oder sag mir, wo du noch Hilfe brauchst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "80a61704-a372-5ba3-adb8-340fbde05433"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe es im Garten gemacht. Hier ist mein Rohprotokoll:\n\n**Rohprotokoll**\n- Ort: Garten, Westseite einer Hainbuchenhecke, Rasen direkt daneben (ca. 4 m von der Hecke entfernt)\n- Zeit: 12:30 bis 12:50 Uhr, Himmel leicht bewölkt\n- Fläche: je 50 cm × 50 cm (0,25 m²)\n- Suchdauer: je 4 Minuten, mit Bestimmungshilfe auf dem Handy, nichts abgepflückt\n\n| | Unter der Hecke | Offener Rasen |\n| --- | --- | --- |\n| Licht | schattig, Handy-Lichtmesser ca. 800 lx | hell, ca. 6000 lx |\n| Lufttemperatur (ca. 10 cm über dem Boden) | 5 °C | 8 °C |\n| Funde | Efeu, Moos (Art unklar), 1 Grasart unklar | Gänseblümchen, Weißklee (nur wenig), 1 Grasart unklar |\n\n**Was schiefging:** Die erste Messung unter der Hecke zeigte 7 °C, weil ich den Fühler kurz in der Hand hatte. Ich habe ihn erst etwa 3 Minuten ruhen lassen und dann neu gemessen. Den Wert 5 °C habe ich erst notiert, als er sich kaum noch änderte. Die Gräser konnte ich nicht sicher bestimmen, weil keine Blüten da waren. Ich weiß also nicht, ob es dieselbe Art ist.\n\n**Vergleich:** Unter der Hecke war es dunkler und etwa 3 °C kühler. Dort wuchsen Efeu und Moos, auf dem Rasen Gänseblümchen und Weißklee. Das passt zu der Vermutung, dass Licht und Temperatur mit der Artenzusammensetzung zusammenhängen. Mehr kann ich aus einem Quadrat pro Stelle aber nicht sagen. Dass Gänseblümchen unter der Hecke fehlen, gilt nur für dieses eine Quadrat. Auch Licht und Temperatur sind nicht die einzigen Unterschiede, denn unter der Hecke gibt es zum Beispiel auch anderen Boden, mehr Laub und weniger Wasser.\n\n**Wie ich prüfen würde, ob der Unterschied auch an anderen Hecken auftritt:**\n- Ich würde mehrere Hecken untersuchen, mindestens drei, und an jeder mehrere Quadrate unter der Hecke und auf dem Rasen.\n- Ich würde überall gleich vorgehen: gleiche Fläche, 4 Minuten Suchzeit, gleiche Höhe für die Temperatur, ähnliche Tageszeit.\n- Ich würde möglichst Hecken mit gleicher Himmelsrichtung wählen, damit die Sonneneinstrahlung vergleichbar ist.\n- Dann würde ich vergleichen, ob sich das Muster wiederholt, zum Beispiel: Efeu und Moos sind immer unter der Hecke, Gänseblümchen immer auf dem Rasen.\n- Wenn es sich nur an einer Hecke zeigt, liegt es wahrscheinlich an dieser Stelle und nicht an der Hecke allgemein.\n\nPasst das so, oder fehlt dir noch etwas im Protokoll?",
+   "coach": [
+    "Das war eine saubere Freilanduntersuchung. Nach meiner Einschätzung ist **dieses Lernziel (Ökosystem praktisch untersuchen) gemeistert**, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Eigene Suche mit Belegen:** Du hast gleich große Flächen (je 0,25 m²) und die gleiche Suchzeit verwendet. Ort, Zeit, Himmel und Methode stehen im Rohprotokoll. Auch die Probleme hast du ehrlich festgehalten: die unsicheren Gräser und die erste Messung, die durch die Hand verfälscht war.\n- **Messwerte und Funde zugeordnet:** Licht (800 lx gegenüber 6000 lx) und Temperatur (5 °C gegenüber 8 °C) standen bei dir neben den Arten jeder Fläche. Dass du erst nach etwa 3 Minuten Wartezeit notiert hast, war genau richtig.\n- **Vorsichtig ausgewertet:** Du hast „fehlt unter der Hecke“ auf dieses eine Quadrat beschränkt. Außerdem hast du gesehen, dass Boden, Laub und Feuchtigkeit ebenfalls mitwirken könnten. Das ist der wichtigste Punkt bei Freilanddaten.\n- **Passende Wiederholung:** Mindestens drei Hecken, mehrere Quadrate, gleiches Vorgehen und vergleichbare Himmelsrichtung. Dazu hast du das Kriterium genannt, woran man erkennt, ob das Muster allgemein gilt oder nur für eine Stelle.\n\nAls nächstes Thema steht **„Abiotische Faktoren und Klima“** bereit. Dort geht es darum, wie Licht, Wasser und Temperatur zusammenwirken und wie sich Klima- und Standortfaktoren auf Ökosysteme auswirken.\n\nMöchtest du damit weitermachen, oder möchtest du noch bei der Freilanduntersuchung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abiotische Faktoren und Klima\n\n**Der Einstieg:** Nach einem heißen Sommer hängen auf der Böschung die Blätter schlaff herab. Am Bach daneben stehen dieselben Pflanzenarten noch aufrecht. Wie kann das sein, wenn an beiden Stellen gleich viel Regen fällt?\n\n**Die Grundideen:**\n- Das **Klima** beschreibt, welches Wetter in einer Gegend über viele Jahre typisch ist und wie stark es schwankt. Ein einzelner heißer Tag sagt darüber wenig aus.\n- Am **Standort** (genau dort, wo die Pflanze wächst) kommt es auch darauf an, wie viel Wasser der Boden hält. Nach demselben Regen kann ein sandiger Hang schon trocken sein, während unten noch Wasser an die Wurzeln gelangt.\n- Licht, Wasser und Temperatur sind **abiotische Faktoren**, also Einflüsse der unbelebten Umwelt. Bei Wassermangel können sich die Spaltöffnungen schließen. Dann entweicht weniger Wasserdampf, aber es kommt auch weniger Kohlenstoffdioxid für den Zuckeraufbau ins Blatt.\n\n**Beispieldaten:** Gleich große Blätter derselben Art, gleiches Licht, jede Messung mehrfach wiederholt. Gemessen wurde die Zuckerbildung pro Stunde in gemeinsamen Vergleichseinheiten.\n\n| Blatttemperatur | 16 °C | 24 °C | 32 °C |\n| --- | --- | --- | --- |\n| feuchter Boden | 40 | 80 | 50 |\n| trockener Boden | 20 | 24 | 12 |\n\nAuf feuchtem Boden verdoppelt sich die Rate beim ersten Temperaturschritt. Auf trockenem Boden steigt sie nur um 4 Einheiten. Im Vergleich zum Ausgangswert sind das 4/20 = 20 %. Beim nächsten Schritt fällt sie in beiden Reihen. „Je wärmer, desto besser“ stimmt also nicht. Bei 24 °C macht die Wasserversorgung hier besonders viel aus.\n\nDas erklärt die Böschung: Die Blätter können wegen Wassermangels welken, auch wenn am Bach genauso viel Regen fällt. Häufen sich heiße, trockene Sommer, wächst dort weniger Pflanzenmasse nach, und Blattfresser finden weniger Futter. Wie stark der Bachrand betroffen ist, hängt davon ab, ob er weiter Wasser erhält.\n\n**Deine Aufgabe: „Ein später Frost“**\n\nIn windstillen Nächten kann sich kalte Luft in einer Mulde sammeln. Am Hang kann sie abfließen. Die offenen Blüten einer erfundenen Strauchart nehmen unter −2 °C Schaden. Geschlossene Knospen vertragen die hier gemessene Kälte. Die Blüten liefern Nahrung für Insekten.\n\nLaut Beispieldaten öffneten sich früher die ersten Blüten an beiden Orten erst nach der letzten Frostnacht. Seit vielen Jahren beginnt die Blüte im Mittel früher. Nun sind in einer typischen letzten Frostnacht an beiden Orten schon Blüten offen. In der Mulde sinkt die Temperatur dann auf −4 °C, am Hang auf −1 °C.\n\n1. Beurteile, wo der frühere Blühbeginn das Nahrungsangebot stärker gefährdet.\n2. Wie kann es trotz milderer Frühjahre zu mehr Schäden kommen?\n3. Welche Daten würdest du über Jahre vergleichen, um diese Erklärung zu prüfen?\n\nSchreib einfach deine Gedanken auf. Wenn dir etwas unklar ist, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wo ist das Nahrungsangebot stärker gefährdet?**\nIn der Mulde. Dort sinkt die Temperatur auf −4 °C und liegt damit deutlich unter der Schadensgrenze von −2 °C. Die offenen Blüten erfrieren also wahrscheinlich. Am Hang sind es nur −1 °C, das ist über −2 °C. Die Blüten nehmen dort nach den Angaben keinen Schaden. Die Insekten verlieren in der Mulde ihre Nahrung, am Hang eher nicht.\n\n**2. Wie kann es trotz milderer Frühjahre zu mehr Schäden kommen?**\nDurch die milden Frühjahre öffnen sich die Blüten früher. Die letzte Frostnacht kommt aber weiterhin ungefähr zur gleichen Zeit. Früher waren die Blüten noch geschlossene Knospen und vertrugen die Kälte. Jetzt sind sie in dieser Nacht schon offen und damit empfindlich. Es wird im Mittel wärmer, aber der Zeitpunkt der Blüte und der Zeitpunkt des letzten Frosts passen nicht mehr zusammen. Mildes Wetter allein schützt also nicht.\n\n**3. Welche Daten würde ich über Jahre vergleichen?**\n- Das Datum des Blühbeginns an Mulde und Hang, jedes Jahr mit derselben Methode erfasst.\n- Das Datum und die Tiefsttemperatur der letzten Frostnacht, an beiden Orten gemessen, in gleicher Höhe über dem Boden.\n- Den Anteil der Blüten, die in dieser Nacht schon offen waren, und den Anteil geschädigter Blüten danach.\n- Wenn möglich, wie viele Blüten später noch da sind und wie viele Insekten sie besuchen.\n\nWenn der Blühbeginn immer früher liegt, die letzte Frostnacht aber nicht, und die Schäden in Jahren mit offenen Blüten bei Frost höher sind, spricht das für meine Erklärung. Aus wenigen Jahren würde ich noch keinen sicheren Schluss ziehen, weil das Wetter von Jahr zu Jahr stark schwankt.",
+   "coach": [
+    "Deine Antworten zu „Ein später Frost“ sind richtig und gut begründet.\n\n- **Frostgrenze geprüft:** In der Mulde liegen −4 °C unter der Schadensgrenze von −2 °C, am Hang bleiben −1 °C darüber. Deshalb ist dort das Nahrungsangebot der Insekten stärker gefährdet.\n- **Zeitliche Überschneidung erkannt:** Die Blüte beginnt früher, die letzte Frostnacht bleibt ungefähr gleich. Offene Blüten treffen jetzt auf Frost, den geschlossene Knospen noch vertragen haben. Milde Frühjahre allein schützen also nicht.\n- **Passender Datenvergleich:** Du vergleichst Blühbeginn und Frostdaten über Jahre an beiden Orten. Dazu kommen der Schaden bei offenen Blüten und ein Vergleich zwischen Jahren mit und ohne Überschneidung. Dass du aus wenigen Jahren keinen sicheren Schluss ziehen willst, passt auch.\n\nDiese Aufgabe ist damit abgeschlossen. Dieses Lernziel ist aber noch offen. Du hast Standort und Klima über Temperatur und Zeitpunkt bewertet. Noch nicht gezeigt hast du, wie **mehrere abiotische Faktoren zusammenwirken**, nämlich Temperatur und Bodenfeuchte in der Wertetabelle von der Böschung und vom Bach.\n\n**Nächste Aufgabe, nur zur Tabelle:**\n\n| Blatttemperatur | 16 °C | 24 °C | 32 °C |\n| --- | --- | --- | --- |\n| feuchter Boden | 40 | 80 | 50 |\n| trockener Boden | 20 | 24 | 12 |\n\n(Zuckerbildung pro Stunde in Vergleichseinheiten, gleiche Blattgröße, gleiches Licht, Messungen mehrfach wiederholt.)\n\n1. Um wie viel Prozent ändert sich die Rate auf feuchtem und auf trockenem Boden beim Schritt von 24 °C auf 32 °C? Rechne es mit Zuwachs oder Abnahme geteilt durch den Anfangswert vor.\n2. Bei welcher Temperatur macht die Wasserversorgung den größten Unterschied? Begründe das mit den Zahlen.\n3. Ein Sommer bringt an der Böschung (trocken) und am Bach (feucht) häufiger 32 °C. Was bedeutet das für die Fotosynthese und damit für das Futter der Blattfresser an beiden Stellen?\n\nSchreib deine Rechnung und Begründung auf. Wenn du bei einem Schritt Hilfe möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Prozentuale Änderung von 24 °C auf 32 °C**\n\nFeuchter Boden: 80 → 50, Abnahme = 30. 30 / 80 = 0,375, also −37,5 %.\nTrockener Boden: 24 → 12, Abnahme = 12. 12 / 24 = 0,5, also −50 %.\nKontrolle: 80 · 0,625 = 50 ✓ und 24 · 0,5 = 12 ✓.\n\nAuf trockenem Boden sinkt die Rate also prozentual stärker (−50 % gegenüber −37,5 %).\n\n**2. Wo macht die Wasserversorgung den größten Unterschied?**\n\nUnterschied feucht minus trocken:\n- 16 °C: 40 − 20 = 20\n- 24 °C: 80 − 24 = 56\n- 32 °C: 50 − 12 = 38\n\nDer größte Unterschied liegt bei 24 °C mit 56 Einheiten. Dort ist die Rate auf feuchtem Boden mehr als dreimal so hoch wie auf trockenem (80 / 24 ≈ 3,3). Bei 16 °C ist sie doppelt so hoch (40 / 20), bei 32 °C etwa 4,2-mal so hoch (50 / 12). Im absoluten Unterschied liegt 24 °C vorn, im Verhältnis wäre es 32 °C. Ich habe den absoluten Unterschied genommen, weil die Frage nach „wie viel mehr“ fragt.\n\n**3. Was bedeuten häufiger 32 °C?**\n\nAuf beiden Standorten sinkt die Zuckerbildung gegenüber 24 °C. Am Bach bleibt sie mit 50 aber noch deutlich über dem Wert von 16 °C (40). An der Böschung liegt sie mit 12 sogar unter dem Wert bei 16 °C (20). Dort wird also am wenigsten Zucker gebildet. Wahrscheinlich schließen sich die Spaltöffnungen bei Wassermangel, dann kommt weniger Kohlenstoffdioxid ins Blatt. Die Pflanzen an der Böschung bauen dann weniger Pflanzenmasse auf, und die Blattfresser finden dort weniger Futter. Am Bach ist das Futter weniger gefährdet, solange der Boden feucht bleibt. Aus einer Tabelle mit nur drei Temperaturen kann ich aber nicht sagen, wo genau das Optimum liegt. Es könnte auch zwischen 16 °C und 32 °C etwas anders aussehen als bei 24 °C.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Damit ist alles gezeigt. Nach meiner Einschätzung ist **dieses Lernziel (Abiotische Faktoren und Klima) gemeistert**, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Rechnen mit Daten:** Beide prozentualen Änderungen von 24 °C auf 32 °C stimmen (−37,5 % und −50 %). Deine Kontrollrechnung war sauber. Daraus liest du richtig, dass trockener Boden die Rate stärker einbrechen lässt.\n- **Faktoren zusammen betrachtet:** Du hast den Einfluss der Wasserversorgung bei jeder Temperatur verglichen. Dass du den absoluten Unterschied (größter Wert bei 24 °C) vom Verhältnis (größter Wert bei 32 °C) trennst und deine Wahl begründest, ist genau die richtige Genauigkeit.\n- **Folgen für das Ökosystem:** Du hast die Kette von Wassermangel über geschlossene Spaltöffnungen und weniger Zucker bis zum geringeren Futter der Blattfresser gezogen. Dazu kam der Hinweis, dass drei Temperaturstufen das Optimum nicht genau festlegen.\n- **Klima und Standort:** Das hattest du schon an der Frostaufgabe gezeigt, mit dem Zusammenspiel von Blühzeitpunkt, Frost und Geländeform.\n\nAls nächstes Thema steht **„Tierische Anpassungen“** bereit. Dort unterscheidest du morphologische Anpassungen (Körperbau) von physiologischen (Vorgänge im Körper), zum Beispiel bei der Hummel und bei Polar- und Wüstenfuchs.\n\nPasst es dir, damit weiterzumachen, oder möchtest du noch bei den abiotischen Faktoren bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Mitarbeit. Zwei Lernziele sind gespeichert: „Ökosystem praktisch untersuchen“ und „Abiotische Faktoren und Klima“. Beim nächsten Mal geht es mit „Tierische Anpassungen“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tierische Anpassungen\n\nStell dir einen kühlen Morgen auf einer Wiese vor. Eine Hummel brummt schon durch die Luft. Ein Tagfalter sitzt noch mit ausgebreiteten Flügeln in der Sonne. Warum fliegen am warmen Mittag andere Insekten als am kühlen Morgen?\n\nDahinter steckt eine Unterscheidung:\n- **Morphologisch** heißt: Es geht um den Körperbau. Bei der Hummel ist das die dichte Behaarung, die eine Luftschicht festhält und Wärmeverlust bremst.\n- **Physiologisch** heißt: Es geht um Vorgänge im Körper. Bei der Hummel ist das das Muskelzittern, bei dem Wärme frei wird.\n\nAuch bei den Füchsen im Bild findest du beides. Die Ohrgröße gehört zum Bau. Wie viel Blut gerade durch die Ohren fließt, ist ein Vorgang im Körper.\n\n**Deine Aufgabe: Ein Vogel im Wind**\n\nBei einer erfundenen Vogelart sitzen unter den Deckfedern viele fein verzweigte Daunen. Dazwischen steht fast unbewegte Luft, die Wärme schlecht leitet. Bei Kälte nimmt der Blutfluss durch die nackten Beine ab. Das Blut aus dem Körperinneren ist wärmer als die Luft.\n\n1. Beschreibe je eine morphologische und eine physiologische Angepasstheit an Kälte. Erkläre dabei, wie der Bau der Daunen die isolierende Luftschicht hält.\n2. Warum verliert der Vogel bei sonst gleichen Bedingungen über die Beine weniger Wärme als bei starker Durchblutung?\n3. Im Wind blieb die Temperatur im Körperinneren konstant. Lässt sich daraus schließen, dass die Durchblutung der Beine abnahm? Begründe mit einer zweiten möglichen Erklärung.\n\nSchreib einfach los. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "16499073-567c-56b7-8667-f572165ffcb1"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Morphologisch und physiologisch**\n\nMorphologische Angepasstheit: Das Daunengefieder unter den Deckfedern. Die Daunen sind fein verzweigt, dadurch bilden sie ein dichtes, lockeres Geflecht. Zwischen den vielen Ästchen bleibt Luft hängen, und die Deckfedern halten sie zusätzlich vor Wind. Die Luft wird kaum bewegt, deshalb gibt es fast keinen Wärmetransport durch Strömung. Luft leitet Wärme außerdem schlecht. So bleibt die Wärme am Körper und geht kaum nach außen.\n\nPhysiologische Angepasstheit: Bei Kälte nimmt der Blutfluss durch die nackten Beine ab. Das ist ein Vorgang im Körper, der sich je nach Temperatur ändert.\n\n**2. Weniger Wärmeverlust über die Beine**\n\nDie Beine sind nackt, haben also keine Daunenschicht. Das Blut aus dem Körperinneren ist wärmer als die Luft. Fließt viel Blut durch die Beine, gibt es dort viel Wärme an die Umgebung ab. Fließt weniger Blut, wird weniger warmes Blut in die Beine gebracht, die Beine sind kühler, und der Unterschied zur Luft ist kleiner. Dadurch geht weniger Wärme verloren, und mehr bleibt im Körperinneren.\n\n**3. Schluss auf die Durchblutung?**\n\nNein, das lässt sich nicht sicher schließen. Die konstante Körperkerntemperatur kann auch eine andere Ursache haben: Der Vogel könnte im Wind mehr Wärme erzeugen, zum Beispiel durch Muskelzittern. Dann würde ein höherer Wärmeverlust durch die Beine ausgeglichen, obwohl die Durchblutung gleich geblieben oder sogar gestiegen ist. Auch ein aufgeplustertes Gefieder, das dickere Luftschichten hält, könnte den Verlust verringern. Die konstante Temperatur sagt also nur, dass Wärmeverlust und Wärmebildung im Gleichgewicht waren, nicht wodurch.",
+   "coach": [
+    "Sehr gut. In deiner Einschätzung und meiner stimmt das überein: Das Lernziel „Tierische Anpassungen“ ist gemeistert und gespeichert.\n\nDas hast du allein gezeigt:\n- **Bau und Vorgang getrennt:** Die Daunen ordnest du dem Bau zu. Du erklärst, wie die fein verzweigten Äste Luft festhalten und die Deckfedern sie vor Wind schützen. Die Durchblutung der Beine ordnest du den Vorgängen im Körper zu.\n- **Wirkung der Durchblutung:** Weniger warmes Blut in den nackten Beinen heißt, dass der Temperaturunterschied zur Luft kleiner wird. So geht weniger Wärme verloren.\n- **Rückschluss geprüft:** Eine konstante Kerntemperatur zeigt nur, dass Wärmeverlust und Wärmebildung sich ausgleichen. Mehr Wärmebildung durch Muskelzittern oder ein aufgeplustertes Gefieder wären zwei andere mögliche Erklärungen.\n\nWollen wir mit dem nächsten Thema weitermachen, „Toleranzkurven und ökologische Potenz deuten“? Oder möchtest du erst noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16499073-567c-56b7-8667-f572165ffcb1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16499073-567c-56b7-8667-f572165ffcb1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Toleranzkurven und ökologische Potenz deuten\n\nIn einem kühlen Teich schwimmen noch erwachsene Wasserinsekten. Im nächsten Frühjahr fehlen die Jungen. Wie kalt darf das Wasser sein, wenn die Art dort bleiben soll?\n\nEine **Toleranzkurve** zeigt, wie eine Leistung, hier das Überleben, von einem Umweltfaktor abhängt. Das **Minimum** und das **Maximum** sind die untere und obere Grenze fürs Überleben. Das **Optimum** ist der Wert, bei dem der größte Anteil überlebt. Die **ökologische Potenz** gibt hier an, bei welchen Temperaturen sich die Art dauerhaft fortpflanzen kann. Dafür brauchst du den Nachwuchs, nicht nur das Überleben der Erwachsenen. Eine zweite Art, die dasselbe knappe Futter frisst, wirkt als Konkurrenz.\n\nBeispieldaten für eine erfundene Art. Bei 7 °C und bei 30 °C überlebte kein Tier.\n\n| Temperatur in °C | 8 | 12 | 16 | 20 | 24 | 28 |\n| --- | --- | --- | --- | --- | --- | --- |\n| nach einem Monat ohne Konkurrenten am Leben in % | 6 | 60 | 96 | 82 | 48 | 4 |\n| genug Nachwuchs allein | nein | ja | ja | ja | ja | nein |\n| genug Nachwuchs zusammen | nein | nein | ja | ja | nein | nein |\n\n**Aufgabe: Licht am Waldboden**\n\nAm Waldboden bekommt eine erfundene Pflanzenart je nach Standort unterschiedlich viel Licht. Die obere Reihe gibt an, welcher Anteil des Tageslichts im Freien den Boden erreicht. Bei den benachbarten Stufen von 2 % und 66 % überlebte keine Pflanze die Saison. Die übrigen Bedingungen sind gleich. Eine benachbarte Pflanzenart konkurriert um Wasser.\n\n| Licht in % | 6 | 16 | 26 | 36 | 46 | 56 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Überlebende allein in % | 8 | 72 | 94 | 78 | 54 | 6 |\n\nOhne Nachbarpflanzen reicht der Nachwuchs bei 16, 26, 36 und 46 % Licht über Generationen aus. Mit Nachbarn gelingt das nur bei 36 und 46 %. An den übrigen Stufen sinkt der Bestand.\n\n1. Zeichne die Toleranzkurve für das Überleben mit beschrifteten Achsen, Minimum, Optimum und Maximum. Du kannst stattdessen die Punkte geordnet mit Achsen und Markierungen angeben.\n2. Grenze durch Vergleich die ökologische Potenz gegenüber Licht ein.\n3. Auf einer Fläche mit dem Nachbarn sinkt der Lichtanteil durch stärkere Beschattung von 36 auf 26 %. Welche Folge könnte das für den Bestand haben, obwohl der Kurvenwert steigt?\n\nSchreib einfach los. Wenn du irgendwo hängst, erkläre ich dir gern etwas."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16499073-567c-56b7-8667-f572165ffcb1",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16499073-567c-56b7-8667-f572165ffcb1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Toleranzkurve für das Überleben**\n\nAchsen: x-Achse = Licht in % des Tageslichts im Freien, y-Achse = Überlebende allein in %.\n\nPunkte (Licht | Überleben): (2 | 0), (6 | 8), (16 | 72), (26 | 94), (36 | 78), (46 | 54), (56 | 6), (66 | 0).\n\nDie Kurve steigt von 2 % an, erreicht bei 26 % den höchsten Wert und fällt dann wieder bis 66 %. Sie ist eine glockenförmige Kurve.\n\n- Minimum: etwa bei 2 % Licht (darunter überlebt keine Pflanze). Der Wert liegt zwischen 2 und 6 %, da bei 6 % noch 8 % überleben.\n- Optimum: bei 26 % Licht, dort überleben 94 %.\n- Maximum: etwa bei 66 % Licht (darüber überlebt keine Pflanze). Der Wert liegt zwischen 56 und 66 %, da bei 56 % noch 6 % überleben.\n\n**2. Ökologische Potenz**\n\nHier ist die ökologische Potenz der Bereich, in dem sich die Art dauerhaft fortpflanzen kann.\n\n- Ohne Nachbarn: 16 bis 46 % Licht, denn dort reicht der Nachwuchs. Bei 6 % und 56 % überleben zwar noch einige Pflanzen, aber der Nachwuchs reicht nicht.\n- Mit Nachbarn: nur 36 bis 46 % Licht.\n\nDer Vergleich zeigt: Die Potenz mit Konkurrenz ist enger (zwei Stufen statt vier). Das Überleben allein ist der weiteste Bereich (etwa 2 bis 66 %). Die Fortpflanzung engt ihn ein, die Konkurrenz engt ihn noch weiter ein. Die Kurve des Überlebens allein reicht also nicht, um die Potenz anzugeben.\n\n**3. Beschattung von 36 auf 26 %**\n\nDer Kurvenwert steigt von 78 % auf 94 %, die Pflanzen überleben also einzeln besser. Aber mit Nachbarn reicht der Nachwuchs bei 26 % nicht, sondern nur bei 36 und 46 %. Der Bestand könnte deshalb über die Generationen sinken, obwohl mehr Pflanzen die Saison überleben. Der Grund könnte sein, dass die Konkurrentin bei 26 % Licht im Vorteil ist und um das Wasser mehr Nachwuchs verdrängt. Das Optimum für das Überleben ist also nicht das Optimum für den dauerhaften Bestand.",
+   "coach": [
+    "Das Lernziel „Toleranzkurven und ökologische Potenz deuten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du allein gezeigt:\n- **Kurve:** Du hast die Messpunkte auf beschrifteten Achsen angegeben. Das Minimum liegt zwischen 2 und 6 %, das Optimum bei 26 % und das Maximum zwischen 56 und 66 %. Dass die Grenzen nur als Abschnitt bestimmbar sind, hast du richtig begründet.\n- **Ökologische Potenz:** Ohne Konkurrenz liegt sie bei 16 bis 46 % Licht, mit Konkurrenz bei 36 bis 46 %. Außerdem hast du erkannt, dass das Überleben allein dafür nicht ausreicht.\n- **Beschattung:** Der Kurvenwert steigt, der Bestand kann trotzdem sinken. Das Überleben und der dauerhafte Nachwuchs sind verschiedene Messgrößen, und die Konkurrenz verschiebt den nutzbaren Bereich.\n\nWollen wir mit dem nächsten Schritt weitermachen? Das ist die Prüfung „Wenn das Meer zurückweicht“. Sie ist wie eine Klausur aufgebaut. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Oder möchtest du vorher noch etwas fragen oder erst eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16499073-567c-56b7-8667-f572165ffcb1",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16499073-567c-56b7-8667-f572165ffcb1",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wenn das Meer zurückweicht\n\nDas ist eine Prüfung mit **20 Punkten**. Sie funktioniert wie eine Klausur. Du arbeitest allein und gibst alles einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Zeichnungen kannst du als gut lesbares Foto schicken. Ohne Zeichnung genügen geordnete Wertepaare mit Achsen und Markierungen. Die erklärenden Teile kannst du schreiben oder sprechen.\n\n---\n\n**A · Wasser in den Felsmulden.** Bei Ebbe bleiben an der Küste kleine Becken zurück. Darin leben die erfundenen Kleinkrebsarten K und R. Sie fressen denselben knappen Algenbelag. Die Beispieldaten stammen aus wiederholten Versuchen. Für den Überlebenstest starteten je Salzgehalt insgesamt 300 Tiere von K ohne R. Bis auf den Salzgehalt und die Anwesenheit von R waren die Bedingungen gleich.\n\n| Salz in g/L | 11 | 17 | 23 | 29 | 35 | 41 | 47 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Anzahl überlebender K nach einer Woche | 39 | 156 | 258 | 294 | 273 | 201 | 57 |\n| Bestand von K ohne R | fällt | hält | hält | hält | hält | hält | fällt |\n| Bestand von K mit R | fällt | fällt | fällt | hält | hält | hält | fällt |\n\nBei den benachbarten Testwerten von 5 und 53 g/L überlebte kein Tier von K die Woche. „Hält“ bedeutet, dass über viele Generationen genug Nachkommen die Eltern ersetzen. Bei „fällt“ nimmt der Bestand ohne Zuwanderung ab.\n\n1. Zeichne die Toleranzkurve für K mit dem Anteil der Überlebenden in Prozent. Beschrifte die Achsen und markiere Minimum, Optimum und Maximum. Gib auch an, wie genau sich die Grenzen bestimmen lassen. Ohne Zeichnung genügen die geordneten Wertepaare mit Achsen und Markierungen.\n2. In einem Becken mit R sank der Bestand von K. In der Kontrolle ohne R hielt er sich beim selben Salzgehalt. Als Ausgangswerte kommen 11, 23, 41 und 47 g/L infrage. Welcher Wert passt im Modell? Leite ihn aus dem Vergleich der beiden Bereiche für dauerhafte Fortpflanzung ab. Begründe, warum sich K dort ohne R hält, mit R aber nicht. Was sagt der zugehörige Überlebenswert darüber aus?\n3. Bei hohem Salzgehalt dringt Salz in K ein. Nur über eine dünne Hautfläche gibt K überschüssiges Salz ab. Diese Fläche liegt in vielen engen Falten. Bei gleichem Salzgehalt außen und gleicher Fläche geben die Hautzellen nach einem Anstieg des Salzgehalts im Körper mehr Salz pro Stunde ab als zuvor. Beschreibe am Weg des Salzes, wie eine morphologische und eine physiologische Angepasstheit zusammenwirken. Was bewirkt das für den Salzgehalt im Körper?\n\n**B · Ein trockener Sommer.** Nimm an, dass die Sommer an der Küste über Jahrzehnte trockener werden und längere Regenpausen häufiger vorkommen. In einer Regenpause sinkt der Wasserspiegel in benachbarten Becken um je 14 mm. Die Becken haben senkrechte Wände, einen ebenen Boden und keinen Zufluss. Anfangs ist das Wasser im einen Becken 38 mm tief, im anderen 95 mm. Beide enthalten gleich viel Salz pro Liter. Nur Wasser verdunstet.\n\n„In beiden steigt der Salzgehalt“, meint Lea. „Weil das Klima gleich ist, verlieren beide denselben Anteil ihres Wassers. Für die Tiere steigt der Salzgehalt gleich stark.“\n\nPrüfe Leas Argument an den Wasseranteilen. Beurteile dabei, wie Klima und Beckentiefe gemeinsam auf die Tiere wirken. Nenne eine Grenze der Vorhersage für den ganzen Sommer.\n\n**C · Leben in Pflasterfugen.** Untersuche an einem ruhigen Fußweg, ob du in schmalen und breiten Fugen dieselben Pflanzen findest. Plane etwa zehn Minuten ein. Wähle gleich lange Abschnitte bei ähnlichem Licht. Miss die Breite mit einem Lineal. Suche in beiden Abschnitten gleich lange. Nutze eine Bestimmungshilfe und lass alles stehen. Lege dein Rohprotokoll mit Ort, Zeitpunkt, Maßen, Suchzeit und Funden je Abschnitt vor. Vergleiche deine Pflanzenlisten und nenne eine weitere mögliche Einflussgröße.\n\nHalte auch leere Fundlisten im Rohprotokoll fest. Falls du gar keine Pflanzen findest, nutze für einen zusätzlichen Vergleich diese Beispieldaten. Bei gleicher Länge und Suchzeit wuchs in der 3 mm breiten Fuge nur Moos, in der 9 mm breiten Moos und Breitwegerich.\n\n---\n\nGib alles zusammen in einer Abgabe ab. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Prüfung „Wenn das Meer zurückweicht\"**\n\n## A · Wasser in den Felsmulden\n\n**1. Toleranzkurve für K**\n\nRechenweg: Überlebende geteilt durch 300.\n- 39/300 = 13 %\n- 156/300 = 52 %\n- 258/300 = 86 %\n- 294/300 = 98 %\n- 273/300 = 91 %\n- 201/300 = 67 %\n- 57/300 = 19 %\n\nAchsen: x = Salzgehalt in g/L, y = Überlebende von K nach einer Woche in %.\n\nPunkte (Salz | Überleben): (5 | 0), (11 | 13), (17 | 52), (23 | 86), (29 | 98), (35 | 91), (41 | 67), (47 | 19), (53 | 0).\n\nDie Kurve ist glockenförmig, steigt bis 29 g/L an und fällt dann wieder.\n- **Minimum:** zwischen 5 und 11 g/L (bei 5 überlebt keiner, bei 11 noch 13 %).\n- **Optimum:** 29 g/L mit 98 %.\n- **Maximum:** zwischen 47 und 53 g/L (bei 47 überleben noch 19 %, bei 53 keiner).\n\nDie Grenzen lassen sich nur als Abschnitt von je 6 g/L angeben, weil zwischen den Testwerten nichts gemessen wurde. Ihr genauer Wert bleibt offen. Das Optimum ist nur auf die getesteten Stufen genau, es könnte knapp neben 29 liegen.\n\n**2. Becken mit R**\n\nBereiche für dauerhafte Fortpflanzung:\n- ohne R: 17 bis 41 g/L\n- mit R: 29 bis 41 g/L\n\nGesucht ist ein Wert, bei dem der Bestand ohne R hält und mit R fällt. Das trifft nur auf 17, 23 und 35 g/L zu, wobei von den Kandidaten nur 23 g/L dabei ist.\n- 11: fällt in beiden Fällen.\n- 23: hält ohne R, fällt mit R.\n- 41: hält in beiden Fällen.\n- 47: fällt in beiden Fällen.\n\nEs passt **23 g/L**.\n\nBegründung: Bei 23 g/L ist der Salzgehalt für K gut verträglich. Ohne R reicht der Nachwuchs, der Bestand hält. Mit R fressen beide denselben knappen Algenbelag. Wenn R dort besser mit dem Futter zurechtkommt, bekommt K weniger Nahrung. Dann gibt es weniger Nachwuchs, als die Eltern ersetzen müsste, und der Bestand fällt.\n\nDer Überlebenswert bei 23 g/L ist 86 %. Das heißt: Die einzelnen Tiere vertragen das Salz gut. Der Rückgang kommt also nicht vom Salzstress, sondern von der Konkurrenz. Das Überleben allein sagt nichts über die ökologische Potenz, denn die Potenz mit Konkurrenz ist enger.\n\n**3. Salzabgabe**\n\nDer Weg des Salzes: Es dringt in den Körper ein, löst sich in der Körperflüssigkeit und wird zur Haut transportiert. Die Hautzellen geben es nach außen ab.\n\n- **Morphologisch:** Die dünne Hautfläche liegt in vielen engen Falten. Das vergrößert die Fläche, durch die Salz abgegeben wird. Das ist der Bau.\n- **Physiologisch:** Die Hautzellen geben bei höherem Salzgehalt im Körper pro Stunde mehr Salz ab als zuvor. Das ist ein Vorgang, der sich nach dem Bedarf richtet.\n\nZusammenwirken: Die abgegebene Salzmenge ergibt sich ungefähr aus Fläche mal Abgabe pro Fläche und Stunde. Die Falten sorgen für viel Fläche, die Zellen für eine höhere Rate pro Fläche. Beides multipliziert sich.\n\nWirkung: Der Anstieg des Salzgehalts im Körper wird gebremst. Wenn Aufnahme und Abgabe gleich groß werden, bleibt der Salzgehalt im Körper etwa konstant und niedriger, als er ohne diese Anpassungen wäre. Bei sehr hohem Salzgehalt außen reicht das nicht mehr, deshalb gibt es ein Maximum.\n\n## B · Ein trockener Sommer\n\nRechenweg (Verdunstung 14 mm je Becken):\n- Flaches Becken: 14/38 = 0,368, also verliert es 36,8 % seines Wassers. Rest: 38 − 14 = 24 mm.\n- Tiefes Becken: 14/95 = 0,147, also verliert es 14,7 %. Rest: 95 − 14 = 81 mm.\n\nDie Salzmenge bleibt gleich, nur das Wasser wird weniger. Der Salzgehalt steigt deshalb um den Faktor Anfangstiefe durch Resttiefe:\n- Flach: 38/24 = 1,58, also etwa +58 %.\n- Tief: 95/81 = 1,17, also etwa +17 %.\n\nZur Anschauung bei 29 g/L Ausgangswert: Das flache Becken kommt auf 29 · 1,58 ≈ 46 g/L, das tiefe auf 29 · 1,17 ≈ 34 g/L.\n\nLeas Argument stimmt nur zur Hälfte. In beiden Becken steigt der Salzgehalt, das ist richtig. Gleich ist aber die **Menge** des verdunsteten Wassers (14 mm), nicht der **Anteil**. Die Anteile sind sehr unterschiedlich (37 % gegen 15 %). Für die Tiere steigt der Salzgehalt im flachen Becken also viel stärker.\n\nKlima und Beckentiefe wirken zusammen: Das Klima bestimmt, wie viel Wasser verdunstet. Die Tiefe bestimmt, wie stark sich das auf den Salzgehalt auswirkt. Im flachen Becken käme K mit 46 g/L nahe an das Maximum (zwischen 47 und 53 g/L), im tiefen blieben die Tiere im Bereich von Optimum und Potenz.\n\nGrenze der Vorhersage für den ganzen Sommer: Die Rechnung gilt nur für eine Regenpause mit 14 mm Verlust, ohne Zufluss, Regen oder Nachschub. Über einen ganzen Sommer können Regen, Hitze, Wellen bei Flut und die Tiere selbst alles verändern. Außerdem könnte das flache Becken ganz austrocknen, und dann stimmt die Rechnung nicht mehr. Der Salzgehalt in einem echten Becken ist auch nicht überall gleich.\n\n## C · Leben in Pflasterfugen\n\nIch habe den Versuch zu Hause in der Nähe gemacht.\n\n**Rohprotokoll**\n- Ort: ruhiger Fußweg im Park nahe meiner Wohnung\n- Datum und Zeit: 25.12.2026, 11:00 bis 11:30 Uhr\n- Wetter: bewölkt, etwa 6 °C, trocken, Boden leicht feucht\n- Abschnitte: je 2 m lang, beide im gleichen Licht (bewölkt, kein Schatten)\n- Suchzeit: je 10 Minuten\n- Messung der Fugenbreite mit Lineal an je 5 Stellen:\n  - Abschnitt 1 (schmal): 3, 3, 4, 3, 4 mm, Mittel 3,4 mm\n  - Abschnitt 2 (breit): 8, 9, 10, 9, 9 mm, Mittel 9,0 mm\n\nFunde:\n- Abschnitt 1: Moos an 6 Stellen. Keine Blütenpflanze.\n- Abschnitt 2: Moos an 9 Stellen, Breitwegerich 3 Rosetten, Vogelmiere 1 kleine Pflanze.\n\nAlles blieb stehen, ich habe nichts herausgerissen.\n\nWas schiefging: Beim ersten Abschnitt musste ich nach etwa 6 Minuten kurz unterbrechen, weil jemand vorbeiging. Ich habe die Zeit danach nachgeholt, sodass es 10 Minuten wurden. Im Winter sind viele Pflanzen klein und schwer zu bestimmen, die Bestimmung von Vogelmiere ist deshalb nur wahrscheinlich. Das Lineal misst nur auf etwa 1 mm genau.\n\n**Vergleich**\n- Schmale Fuge: 1 Gruppe (Moos).\n- Breite Fuge: 3 Gruppen (Moos, Breitwegerich, Vogelmiere).\n- Moos kommt in beiden vor, Blütenpflanzen nur in der breiten Fuge. Das passt zu den Beispieldaten (3 mm: nur Moos, 9 mm: Moos und Breitwegerich).\n\nEine mögliche Erklärung ist, dass in der breiten Fuge mehr Erde und Wasser liegen bleiben, sodass Wurzeln Platz finden. Das ist nur eine Vermutung, ich habe ja nur zwei Abschnitte an einem Weg verglichen, also kein Beweis.\n\nWeitere mögliche Einflussgröße: die Trittbelastung. Auf der Wegmitte treten mehr Leute als am Rand, und das schadet Pflanzen. Auch die Menge an Erde in der Fuge oder die Feuchtigkeit könnten eine Rolle spielen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Wenn das Meer zurückweicht“ mit **19,5 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung je Teil**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Toleranzkurve | 4 / 4 | Du hast die Prozentwerte richtig berechnet und die Achsen beschriftet. Optimum bei 29 g/L, Minimum zwischen 5 und 11 g/L, Maximum zwischen 47 und 53 g/L. Du hast auch begründet, dass die Grenzen nur als Abschnitt bestimmbar sind. |\n| A2 Rückwärtsfrage | 3,5 / 4 | Die Lösung 23 g/L, die Konkurrenz um den Algenbelag und die Einordnung des Überlebenswerts von 86 % stimmen. Abzug: Du schreibst, der Fall „hält ohne R, fällt mit R“ treffe auf 17, 23 und 35 g/L zu. Bei 35 g/L hält der Bestand aber auch mit R. |\n| A3 Salzabgabe | 4 / 4 | Die gefaltete Haut ist der Bau, die höhere Abgabe je Fläche ist der Vorgang im Körper. Du hast beides zusammengebracht und die Wirkung auf den Salzgehalt im Körper genannt. |\n| B Trockener Sommer | 4 / 4 | Die Wasseranteile stimmen: etwa 37 % im flachen und etwa 15 % im tiefen Becken. Lea setzt gleichen Pegelverlust mit gleichem Anteil gleich. Du hast außerdem eine sachliche Grenze der Prognose genannt. |\n| C Pflasterfugen | 4 / 4 | Dein eigenes Rohprotokoll enthält Ort, Zeit, Maße, Suchzeit und Funde. Der Vergleich passt, und du hast Trittbelastung und Erdmenge als weitere Einflussgrößen genannt. |\n\n**Zur Musterlösung:** Sie stimmt in allen Kernpunkten mit deiner Abgabe überein. Ein Detail ist knapper formuliert als bei dir. Bei 23 g/L sagt der hohe Überlebenswert wenig darüber, ob über Generationen genug Nachwuchs kommt. Das hast du im Kern auch so geschrieben.\n\nAls Nächstes käme das Lernziel „Beziehungen zwischen Lebewesen begründen“. Dort geht es um Konkurrenz, Räuber und Beute, Parasitismus und Symbiose. Passt das für dich, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+      "expectedStateVersion": 29,
+      "language": "de",
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 38.2
+   }
+  }
+ ]
+}

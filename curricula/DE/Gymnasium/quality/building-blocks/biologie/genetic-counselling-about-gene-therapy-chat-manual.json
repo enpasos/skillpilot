@@ -1,0 +1,1230 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "33bab32e-104a-5fbd-980f-8117d9e6d385",
+ "label": "genetic-counselling-about-gene-therapy",
+ "title": "Genetische Beratung zur Gentherapie",
+ "taskId": "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1",
+ "contentSha256": "sha256:35cc9fc84aae5f5d287e652c96ddd9a917d4f509ff4b56c17638e0a7fe9dd585",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5af96a18dcb57ac55e07f0549e9e24704a9230e07648b2bf3ee5e9e2f1c9a21e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 8,
+  "sequence": [
+   "how-cells-copy-their-dna",
+   "transcription-and-translation-in-eukaryotes",
+   "how-gene-mutations-change-traits",
+   "gene-activity-in-specialised-cells",
+   "inheritance-patterns-and-genetic-tests",
+   "which-values-matter-in-genetic-testing",
+   "deciding-whether-to-take-a-genetic-test",
+   "genetic-counselling-about-gene-therapy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-gk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:ab78c5ac151df1ed32091e61ea2c53aabdb58f87879d23ab2198a644824f4884",
+   "sha256": "sha256:f48cee96379f5f8543c8eab8804bceec5acaee79ac6004bdd6b55b70c236f422",
+   "bytes": 384025,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 86,
+   "firstGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 85
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+     "completed": true,
+     "turn": 88,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+     "completed": true,
+     "turn": 93,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "031fd4f3-906e-5919-ae7f-a2b0b9220604",
+     "completed": true,
+     "turn": 95,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 90,
+   "conversation": 15,
+   "stoppedAtGoalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 91,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b9d9769810e930883f74f735dbf786be2d8b1c88e02cd13c3cc552527929a21c",
+    "rubricRevision": "sha256:ee4edfcaceee3f9948bc5f1e5f1d2d4689cdd8411e7eb019603433bf866cc30f",
+    "fingerprint": "sha256:bd4f018e84695b0d4695024df1d1e74683a3eda3369fb7a4d829108ffd44f6a3",
+    "passedAt": "2026-12-25T08:48:41.289407Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 96,
+   "taskCoverage": 1,
+   "handedInTurn": 97,
+   "evaluatedInTurn": 97,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 97,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 97,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b9d9769810e930883f74f735dbf786be2d8b1c88e02cd13c3cc552527929a21c",
+    "rubricRevision": "sha256:ee4edfcaceee3f9948bc5f1e5f1d2d4689cdd8411e7eb019603433bf866cc30f",
+    "fingerprint": "sha256:bd4f018e84695b0d4695024df1d1e74683a3eda3369fb7a4d829108ffd44f6a3",
+    "passedAt": "2026-12-25T08:48:41.289407Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+   "toTitle": "Kennzeichen des Lebens erläutern",
+   "to": {
+    "outside": true
+   },
+   "turn": 100,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 85,
+   "goalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 89,
+   "goalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 94,
+   "goalId": "031fd4f3-906e-5919-ae7f-a2b0b9220604",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 96,
+   "goalId": "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 100,
+   "goalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:45:26.061Z",
+   "endedAt": "2026-12-25T08:46:37.435Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T08:46:38.112Z",
+   "endedAt": "2026-12-25T08:49:30.915Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9dc56d7d-3321-55b6-8988-cfc74abdc341": "Genetische Beratung",
+  "3891b735-9d0d-5eef-b653-6ad58b9181f6": "Gentherapie prinzipiell erklären",
+  "031fd4f3-906e-5919-ae7f-a2b0b9220604": "Genetische Familienberatung ethisch bewerten",
+  "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1": "Zwei Stellen am Handrücken",
+  "11e90f71-a9a4-5a57-b619-ad5d81e81f96": "Kennzeichen des Lebens erläutern",
+  "e1484671-208b-5ad1-a71d-7d994fb2174b": "Zellzyklusabschnitte erläutern"
+ },
+ "cost": {
+  "coachUsd": 1.0767,
+  "learnerUsd": 0.4195,
+  "totalUsd": 1.4962
+ },
+ "startedAt": "2026-12-25T08:45:26.061Z",
+ "finishedAt": "2026-12-25T08:49:30.915Z",
+ "transcript": [
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genetische Beratung\n\nHier geht es darum, wie genetische Beratung abläuft und nach welchen Prinzipien sie arbeitet. Wichtig sind Vertraulichkeit, ergebnisoffene Beratung und eine informierte, freie Entscheidung.\n\n**Fall „Ein Anruf aus der Familie“:**\nDeniz hat einen Gentest machen lassen. Er möchte das Ergebnis erst nach seinen Abschlussprüfungen erfahren. Sein erwachsener Bruder ruft in der Praxis an. Beide Brüder wünschen sich Kinder. „Wir haben doch dieselben Eltern. Sagen Sie mir wenigstens, ob ich mir Sorgen machen muss.“ Deniz hat einer Weitergabe nicht zugestimmt.\n\n**Aufgabe:**\n1. Wie könnte die Ärztin dem Bruder antworten? Erkläre ihm, was sie zu seinem eigenen Anliegen beitragen kann und wo die Grenzen liegen.\n2. Die Praxis möchte mit Deniz vereinbaren, wie es weitergeht. Formuliere eine Frage, die ihm die Wahl lässt.\n3. Warum wäre es problematisch, Deniz vor den Prüfungen zu schreiben: „Sie brauchen sich wegen des Befunds keine Sorgen zu machen“?\n\nFang gern mit deiner eigenen Idee an. Wenn du unsicher bist, erkläre ich dir die Vorgehensweise an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+      "expectedStateVersion": 65
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3891b735-9d0d-5eef-b653-6ad58b9181f6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+      "expectedStateVersion": 66
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Genetische Beratung\n\nDu bist schon weit gekommen: 33 von 38 Zielen in diesem Abschnitt sind geschafft. Heute geht es um die Prinzipien genetischer Beratung und darum, wie man dabei entscheidet.\n\n**Zum Einstieg ein Beispiel (erfundener Fall):** Mina sitzt im Wartezimmer einer genetischen Beratungsstelle. Ihre Mutter hat eine erbliche Erkrankung. Mina fragt sich, ob sie heute schon eine Blutprobe abgeben muss. Eigentlich will sie vor allem wissen, ob sie nächstes Jahr noch arbeiten kann. Ein Gentest könnte ihr aber nur sagen, ob sie dieselbe Veränderung trägt wie ihre Mutter. Den Verlauf in einem Jahr könnte er nicht vorhersagen. Wer zur Beratung kommt, hat damit noch keinem Test zugestimmt. Mina soll in Ruhe und ohne Druck entscheiden können.\n\n**Deine Aufgabe: „Ein Anruf aus der Familie“**\n\nDeniz hat einen Gentest machen lassen. Er möchte das Ergebnis erst nach seinen Abschlussprüfungen erfahren. Sein erwachsener Bruder ruft in der Praxis an. Beide Brüder wünschen sich Kinder. Der Bruder sagt: „Wir haben doch dieselben Eltern. Sagen Sie mir wenigstens, ob ich mir Sorgen machen muss.“ Deniz hat einer Weitergabe nicht zugestimmt.\n\n1. Wie könnte die Ärztin dem Bruder antworten? Erkläre ihm, was sie zu seinem eigenen Anliegen beitragen kann und wo die Grenzen liegen.\n2. Die Praxis möchte mit Deniz vereinbaren, wie es weitergeht. Formuliere eine Frage, die ihm die Wahl lässt.\n3. Warum wäre es problematisch, Deniz vor den Prüfungen zu schreiben: „Sie brauchen sich wegen des Befunds keine Sorgen zu machen“?\n\nSchreib mir gern deine eigenen Gedanken dazu. Wenn du bei einem Punkt unsicher bist, erkläre ich dir ihn vorher noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3891b735-9d0d-5eef-b653-6ad58b9181f6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+      "expectedStateVersion": 66
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Gedanken dazu:\n\n**1. Antwort an den Bruder:** Die Ärztin könnte sagen: „Ich verstehe, dass Sie sich Sorgen machen. Zu Deniz darf ich Ihnen nichts sagen, auch nicht, ob es überhaupt ein Ergebnis gibt. Das unterliegt der Schweigepflicht, und Deniz hat nicht zugestimmt. Aber Sie haben ein eigenes Anliegen, und dazu kann ich etwas beitragen. Ich kann Ihnen erklären, wie die Erkrankung vererbt wird und wie hoch das Risiko für Geschwister und Kinder grundsätzlich ist. Wir können einen eigenen Beratungstermin machen und Ihre Familiengeschichte anschauen. Wenn Sie wollen, können Sie auch selbst einen Gentest machen. Das ist freiwillig, und Sie entscheiden ohne Druck.“ Die Grenze ist, dass das Ergebnis von Deniz nicht weitergegeben wird. Ein Test bei dem Bruder würde nur etwas über ihn selbst sagen. Aus „dieselben Eltern“ folgt nicht, dass beide dasselbe Ergebnis haben.\n\n**2. Frage an Deniz:** „Wie möchten wir weiter vorgehen? Wir besprechen Ihr Ergebnis erst nach Ihren Prüfungen. Ob und was wir Ihrem Bruder sagen, entscheiden Sie dann selbst. Oder sollen wir ihm vorerst nur einen eigenen Beratungstermin anbieten?“\n\n**3. Problem an dem Satz:** Der Satz ist schon eine Aussage über den Befund. Wenn das Ergebnis auffällig ist, wäre er falsch oder irreführend. Außerdem wäre es ein Vertrauensbruch, wenn Deniz später die Wahrheit erfährt. Selbst wenn der Satz stimmt, nimmt er Deniz die Entscheidung ab, wann er etwas erfahren will, und damit sein Recht auf Nichtwissen. Denn wenn er so einen Satz bekäme, könnte er daraus schon etwas schließen. Und eine Beruhigung ohne Beratung ersetzt kein Gespräch, in dem man das Ergebnis richtig einordnen kann.",
+   "coach": [
+    "Das ist eine starke Antwort. Du hast mehrere Punkte erfasst:\n\n- **Vertraulichkeit:** Du trennst klar, dass die Ärztin nichts zu Deniz sagt, auch nicht, ob es überhaupt ein Ergebnis gibt. „Dieselben Eltern“ ändert daran nichts.\n- **Eigenes Anliegen des Bruders:** Du bietest ihm eine eigene Beratung und einen freiwilligen Test an. Du hältst fest, dass sein Test nur etwas über ihn selbst aussagt.\n- **Beruhigender Satz:** Du erkennst, dass er schon eine Aussage über den Befund wäre, auch durch Schlüsse, die Deniz daraus ziehen könnte. Du siehst außerdem, dass er sein Recht auf Nichtwissen verletzt.\n\nZwei Dinge könntest du noch schärfen. Deine Frage an Deniz enthält zwei Vorschläge auf einmal. Eine einzelne, ganz offene Frage („Was soll die Praxis Ihrem Bruder gegenüber tun?“) lässt ihm noch mehr Spielraum. Dem Bruder hättest du auch sagen können, dass Alter und Verlauf der Erkrankung in Familien sehr verschieden sein können. Dann wüsste er, wie begrenzt ein Test aussagt.\n\nBisher hast du gezeigt, wie Vertraulichkeit und Wahlfreiheit in einem Konflikt zwischen Angehörigen funktionieren. Zu den Prinzipien der Beratung gehört noch mehr: der Zweck eines Tests, seine Grenzen und möglichen Folgen, die informierte Entscheidung und die Bedenkzeit. Dazu gibt es eine zweite, andere Aufgabe (erfundener Fall):\n\n**„Der Termin ist schon gebucht“**\n\nLea, 19, hat in der Familie von einer erblichen Erkrankung ihres Vaters erfahren. Ihre Tante drängt sie: „Mach den Test gleich bei diesem Termin, dann hast du Klarheit.“ Lea sagt in der Beratung: „Eigentlich will ich nur wissen, ob ich später Kinder bekommen kann, die gesund sind.“\n\n1. Was würdest du Lea erklären, damit sie informiert entscheiden kann? Nenne Zweck, Grenzen und mögliche Folgen eines Tests. Gehe auch darauf ein, was ihre Frage von dem unterscheidet, was ein Test beantworten kann.\n2. Warum ist es sinnvoll, dass Lea an diesem Termin noch nichts entscheiden muss? Was bedeutet „ergebnisoffene Beratung“ hier konkret?\n3. Lea entscheidet sich später doch für den Test. Welche Wahl bleibt ihr danach noch, und warum ist das wichtig?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 12.5
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was ich Lea erklären würde:**\n\n*Zweck:* Der Test zeigt, ob Lea die Genveränderung trägt, die in der Familie bei ihrem Vater vorkommt. Mehr kann er nicht klären.\n\n*Grenzen:* Der Test sagt nicht, ob und wann die Erkrankung bei ihr ausbricht und wie schwer sie verläuft. Das kann in Familien sehr verschieden sein. Außerdem sagt er nicht direkt, ob ihre späteren Kinder gesund sind.\n\n*Mögliche Folgen:* Ein auffälliges Ergebnis kann belasten, auch für Lebensplanung und Familie. Ein unauffälliges kann erleichtern, aber auch Schuldgefühle auslösen, wenn Verwandte betroffen sind. Das Ergebnis betrifft außerdem Verwandte, zum Beispiel Geschwister, und Lea muss überlegen, mit wem sie es teilen will.\n\n*Ihre Frage:* Sie fragt nach gesunden Kindern. Der Test beantwortet aber nur, ob sie selbst die Veränderung trägt. Ist sie Trägerin, gibt es ein Risiko, es an Kinder weiterzugeben. Wie hoch es ist, hängt von der Vererbung ab, zum Beispiel dominant oder rezessiv. Ob ein Kind erkrankt, sagt das nicht sicher voraus. Wir könnten besprechen, welche Möglichkeiten es für die Familienplanung gibt, und sie kann entscheiden, ob dafür der Test nötig ist.\n\n**2. Warum Lea nichts entscheiden muss:** Die Entscheidung ist nicht rückgängig zu machen, denn Wissen kann man nicht zurücknehmen. Deshalb braucht sie Zeit, um Informationen zu verarbeiten und mit anderen zu sprechen, ohne Druck von der Tante. Dass der Termin gebucht ist, heißt nicht, dass sie zustimmen muss. Ergebnisoffen heißt hier konkret: Die Beratung drängt weder zum Test noch davon weg. Ja, Nein oder „später“ sind gleichwertig, und Lea darf auch nach dem Gespräch noch Bedenkzeit nehmen. Die Beraterin hilft ihr, eigene Ziele und Gründe zu klären.\n\n**3. Nach dem Test:** Lea kann entscheiden, ob und wann sie das Ergebnis erfährt, und wem sie es mitteilt. Auch das Recht auf Nichtwissen bleibt, wenn sie das Ergebnis doch nicht wissen will. Das ist wichtig, weil es um ihre persönlichen Daten und ihr Leben geht. Sie soll selbst bestimmen, wann und wie sie mit so einer Information umgeht, und nicht die Tante oder andere.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine sehr gute Abgabe. Aus meiner Sicht beherrschst du das Lernziel „Genetische Beratung“, und ich habe es als gemeistert gespeichert.\n\nDas hast du gezeigt:\n- **Zweck, Grenzen und Folgen:** Du hast sauber getrennt, was der Test beantwortet (Träger der Veränderung ja oder nein) und was nicht (Ausbruch, Schwere, Gesundheit der Kinder). Das gilt auch für Leas eigentliche Frage.\n- **Bedenkzeit und Ergebnisoffenheit:** Du hast begründet, dass Wissen sich nicht zurücknehmen lässt und der gebuchte Termin keine Zustimmung bedeutet. „Ja, Nein oder später“ sind gleichwertig.\n- **Selbstbestimmung nach dem Test:** Lea entscheidet selbst, ob sie das Ergebnis erfährt und wem sie es mitteilt. Das Recht auf Nichtwissen bleibt bestehen.\n- **Vertraulichkeit im Konflikt:** Das hast du schon in der ersten Aufgabe gezeigt.\n\nAls Nächstes schlage ich **„Gentherapie prinzipiell erklären“** vor. Dabei geht es darum, wie eine funktionsfähige Genkopie in Körperzellen gelangt und warum die Wirkung begrenzt sein kann. Alternativ gibt es **„Genetische Familienberatung ethisch bewerten“**.\n\nMöchtest du mit dem Vorschlag weitermachen, oder bleibst du noch bei Fragen zur Beratung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+      "expectedStateVersion": 66
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3891b735-9d0d-5eef-b653-6ad58b9181f6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 9
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gentherapie prinzipiell erklären\n\n**Zum Einstieg (erfundener Fall):** Der kleine Oskar hat eine erbliche Netzhauterkrankung. In seinen Stäbchen fehlt ein funktionsfähiges Protein, das bei der Reaktion auf Licht mitwirkt. Beide Allele des Gens sind verändert, und nach und nach sterben Stäbchen ab. Bei der Gentherapie bringt ein verändertes Virus als Transportmittel (Vektor) eine zusätzliche, funktionsfähige Genkopie in lebende Stäbchen. Das nennt man Genaddition. Im Zellkern wird die Kopie in mRNA umgeschrieben, an den Ribosomen entsteht das Protein. Die veränderten Allele bleiben dabei erhalten. Die zusätzliche Kopie gleicht nur die fehlende Funktion aus.\n\nWarum kann der Zeitpunkt wichtig sein? Angenommen, noch 96 Stäbchen leben und der Vektor erreicht ein Viertel davon. Dann erhalten 24 Zellen die Kopie. Leben nur noch 36 Stäbchen, wären es bei gleichem Anteil 9. Abgestorbene Zellen können die Kopie nicht mehr nutzen. Wie gut Oskar danach sieht, lässt sich aus den Zellzahlen allein nicht ablesen.\n\n**Deine Aufgabe: „Ein Protein auf Reisen“**\n\nEin Erwachsener hat zu wenig aktiven Gerinnungsfaktor IX im Blut. Dieses Protein hilft, ein verletztes Blutgefäß zu verschließen. Leberzellen bilden es und geben es ins Blut ab. Bei einer Gentherapie bringt ein verändertes Virus eine funktionsfähige Genkopie in einen Teil der Leberzellen.\n\n1. Wie kann sich dadurch die Blutgerinnung bei einer Verletzung am Knie verbessern, obwohl die Zellen am Knie keine zusätzliche Genkopie erhalten? Erkläre den Weg vom Gen zum Wirkort des Proteins.\n2. Im Gedankenmodell lässt sich der Faktor aus der zusätzlichen Genkopie vom körpereigenen Faktor unterscheiden. Die zusätzliche DNA ist nachweisbar, im Blut fehlt aber der Faktor aus der Genkopie. Nenne zwei mögliche Erklärungen für diesen Befund.\n3. Welche deiner Erklärungen bleiben möglich, wenn sich der Faktor aus der Kopie in den erreichten Leberzellen nachweisen lässt?\n\nSchreib mir gern deine Gedanken dazu. Wenn dir etwas unklar ist, erkläre ich es dir vorher noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+      "expectedStateVersion": 67
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "031fd4f3-906e-5919-ae7f-a2b0b9220604"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+      "expectedStateVersion": 68
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Heute hast du „Genetische Beratung“ gemeistert, und das ist gespeichert. Die Aufgabe „Ein Protein auf Reisen“ zur Gentherapie liegt bereit, wenn du weitermachen möchtest. Starte dann auf skillpilot.com einfach eine neue Lernsitzung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gentherapie prinzipiell erklären\n\nWillkommen zurück! Wir machen mit diesem Ziel weiter. Du hast schon 34 von 38 Zielen in diesem Abschnitt geschafft.\n\n**Einstieg:** Der kleine Oskar hat eine erbliche Netzhauterkrankung. Seine Stäbchen sterben nach und nach ab, weil ihnen ein funktionsfähiges Protein fehlt. Eine Gentherapie wird für seine Form noch erforscht. Dabei bringt ein veränderter Virus-Vektor eine zusätzliche, funktionsfähige Genkopie in lebende Stäbchen. Das nennt man Genaddition.\n\nZur Orientierung ein Zahlenbeispiel:\n- Leben noch 96 Stäbchen und der Vektor erreicht ein Viertel, erhalten 24 eine Kopie.\n- Leben später nur noch 36 Stäbchen, sind es beim gleichen Anteil nur 9.\n\nAbgestorbene Stäbchen können die Bauanleitung nicht mehr nutzen.\n\n**Deine Aufgabe: „Ein Protein auf Reisen“**\n\nEin Erwachsener hat zu wenig aktiven Gerinnungsfaktor IX im Blut. Dieses Protein hilft, ein verletztes Blutgefäß zu verschließen. Leberzellen bilden es und geben es ins Blut ab. Bei einer Gentherapie bringt ein veränderter Virus eine funktionsfähige Genkopie in einen Teil der Leberzellen.\n\n1. Wie kann sich dadurch die Blutgerinnung bei einer Verletzung am Knie verbessern, obwohl die Zellen am Knie keine zusätzliche Genkopie erhalten? Erkläre den Weg vom Gen zum Wirkort des Proteins.\n2. Im Gedankenmodell lässt sich der Faktor aus der zusätzlichen Genkopie vom körpereigenen Faktor unterscheiden. Die zusätzliche DNA ist nachweisbar, im Blut fehlt aber der Faktor aus der Genkopie. Nenne zwei mögliche Erklärungen für diesen Befund.\n3. Welche deiner Erklärungen bleiben möglich, wenn sich der Faktor aus der Kopie in den erreichten Leberzellen nachweisen lässt?\n\nSchreib einfach deine erste Idee auf. Wenn du unsicher bist, erkläre ich dir gern zuerst etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "031fd4f3-906e-5919-ae7f-a2b0b9220604"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+      "expectedStateVersion": 68
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Leberzellen mit der zusätzlichen Genkopie bilden den funktionsfähigen Faktor IX und geben ihn ins Blut ab, und das Blut transportiert ihn zum Knie, wo er bei der Gerinnung hilft. Für Aufgabe 2 vermute ich, dass die Genkopie vielleicht nicht abgelesen wird (zum Beispiel weil sie nicht aktiv ist) oder dass das gebildete Protein nicht richtig gefaltet bzw. nicht abgegeben wird und deshalb im Blut fehlt.",
+   "coach": [
+    "Das ist ein guter Anfang.\n\n**Teil 1:** Dein Gedanke stimmt. Der Nutzen am Knie entsteht, weil das Protein im Blut transportiert wird und nicht die Genkopie. Zwei Stellen fehlen noch:\n- Welche Aufgabe hat der Vektor?\n- Was passiert in der erreichten Leberzelle zwischen Genkopie und Protein?\n\n**Teil 2:** Deine beiden Erklärungen sind schlüssig und unterscheiden sich klar:\n- Die Genkopie wird nicht abgelesen. Das ist ein Problem vor der Proteinbildung.\n- Das Protein wird nicht richtig gefaltet oder nicht abgegeben. Das ist ein Problem nach der Proteinbildung.\n\n**Teil 3 fehlt noch:** Der Faktor aus der Kopie lässt sich jetzt in den erreichten Leberzellen nachweisen, im Blut fehlt er aber weiterhin.\n- Welche deiner beiden Erklärungen bleiben dann möglich?\n- Welche scheiden aus? Begründe das.\n\nErgänze bitte auch Teil 1 mit dem Weg vom Vektor über die Genkopie bis zum Protein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1 (ergänzt):** Der Vektor ist ein veränderter Virus, der als Transporter dient. Er bringt die funktionsfähige Genkopie in einen Teil der Leberzellen. In einer erreichten Leberzelle wird die Genkopie zuerst abgelesen (Transkription), es entsteht mRNA. Die mRNA wird dann am Ribosom in das Protein Faktor IX übersetzt (Translation). Die Zelle gibt den fertigen Faktor ins Blut ab, das Blut transportiert ihn zum Knie, und dort hilft er, das verletzte Gefäß zu verschließen. Die Zellen am Knie brauchen also keine Genkopie.\n\n**Teil 3:** Der Faktor aus der Kopie ist in den Leberzellen nachweisbar. Also wurde die Genkopie abgelesen und in Protein übersetzt.\n- Es scheidet aus: \"Die Genkopie wird nicht abgelesen\". Sonst gäbe es in den Leberzellen keinen Faktor aus der Kopie.\n- Es bleibt möglich: \"Das Protein wird nicht richtig gefaltet oder nicht abgegeben\". Das Protein entsteht, kommt aber nicht funktionsfähig ins Blut. Zum Beispiel könnte es in der Zelle bleiben oder abgebaut werden.\n\nIch bin mir bei einer Sache unsicher: Wäre auch möglich, dass nur sehr wenige Zellen die Kopie bekommen haben und deshalb im Blut zu wenig davon ankommt, um nachweisbar zu sein?",
+   "coach": [
+    "Das war stark. Aus meiner Sicht hast du **„Gentherapie prinzipiell erklären“** gemeistert, und das ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Weg vom Gen zum Wirkort:** Der Vektor bringt die Genkopie in die Leberzellen. Dort entsteht über Transkription und Translation das Protein. Das Blut transportiert es zum Knie, deshalb brauchen die Zellen am Knie keine Genkopie.\n- **Zwei Grenzen der Wirkung:** Die Kopie wird nicht abgelesen, oder das Protein wird nicht richtig gefaltet oder nicht abgegeben.\n- **Prüfung am Zusatzbefund:** Wenn der Faktor in den Leberzellen nachweisbar ist, scheidet „nicht abgelesen“ aus. „Nicht richtig gefaltet oder nicht abgegeben“ bleibt möglich.\n\n**Zu deiner Frage:** Ja, das ist ein sehr guter Gedanke. Eine zusätzliche Grenze ist, dass nur wenige Zellen die Kopie erhalten. Dann ist die Menge im Blut zu gering, und das passt zum Zahlenbeispiel mit Oskars Stäbchen. Wenn aber in den erreichten Zellen der Faktor aus der Kopie nachweisbar ist und im Blut nichts davon ankommt, spricht das eher für ein Problem bei Faltung oder Abgabe. Ob es wirklich an der Menge liegt, müsste man zusätzlich messen.\n\n**Wie geht es weiter?** Als Nächstes schlägt das System **„Genetische Familienberatung ethisch bewerten“** vor. Dabei grenzt du Methoden der genetischen Familienberatung gegeneinander ab, bewertest Vor- und Nachteile und begründest Entscheidungen auch aus ethischer Sicht.\n\nPasst das, oder möchtest du noch bei der Gentherapie bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+      "expectedStateVersion": 68
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3891b735-9d0d-5eef-b653-6ad58b9181f6",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "031fd4f3-906e-5919-ae7f-a2b0b9220604"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genetische Familienberatung ethisch bewerten\n\nBei diesem Ziel geht es um mehr als Fachwissen. Du vergleichst Wege der genetischen Beratung und begründest eine Entscheidung auch ethisch.\n\n**Zum Einstieg ein Beispiel:** Eine Tochter fragt in der Beratungsstelle, ob man gezielt nach der Veränderung suchen kann, die ihr Onkel hat. Beim Onkel wurde aber nie getestet.\n- **Stammbaum:** Er zeigt, wer wann Beschwerden hatte. Das passt zu einer erblichen Ursache. Welche DNA-Stelle verändert ist, sagt er nicht.\n- **Gezielter Test:** Er prüft genau eine bekannte Variante. Das beantwortet eine enge Frage. Ein unauffälliges Ergebnis lässt andere Ursachen offen.\n- **Genpanel:** Es untersucht viele Gene zugleich und erfasst mehr mögliche Ursachen. Es kann aber auch eine Variante finden, von der niemand weiß, ob sie relevant ist. Ein solcher Fund beweist keine Ursache.\n- **Ethik:** Die Tochter wägt Nutzen und mögliche Belastung gegeneinander ab. Sie darf selbst bestimmen, wie viel sie erfahren möchte. „Je mehr Gene, desto besser“ greift zu kurz, denn es kommt auf ihre Frage an.\n\n**Deine Aufgabe: „Wie viel sagt ein Fund?“**\n\nIn einer erfundenen Familie haben mehrere Erwachsene Herzbeschwerden. Bei Ada fand ein breites Genpanel die Variante T. Ob sie etwas mit den Beschwerden zu tun hat, ist unbekannt. Adas erwachsene Cousine Kim hat ähnliche Beschwerden. Sie möchte eine mögliche Ursache klären, aber keine weiteren unklaren Befunde erhalten.\n\n1. Vergleiche für Kim ein Gespräch mit Stammbaum, einen gezielten Test auf T und ein eigenes breites Panel. Welche Frage könnte jeder Weg klären und welche Grenze hätte er?\n2. Kim sagt: „Wenn wir beide T haben, haben wir endlich die Ursache.“ Wie beurteilst du das?\n3. Entscheide aus Kims Sicht, womit du beginnen würdest. Welcher Wert hilft dir dabei, ihre widerstreitenden Wünsche abzuwägen? Begründe.\n\nSchreib gern zuerst deine Gedanken auf. Wenn du eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "031fd4f3-906e-5919-ae7f-a2b0b9220604",
+      "expectedStateVersion": 69
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "031fd4f3-906e-5919-ae7f-a2b0b9220604",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "031fd4f3-906e-5919-ae7f-a2b0b9220604",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:**\n- **Gespräch mit Stammbaum:** Er kann klären, ob die Beschwerden in der Familie zu einer erblichen Ursache passen und wie sie sich vererben könnten. Die Grenze: Er sagt nicht, welche DNA-Stelle verändert ist, und er beweist keine Ursache.\n- **Gezielter Test auf T:** Er klärt eine enge Frage, nämlich ob Kim T hat. Es gibt kein Zufallsergebnis bei anderen Genen. Die Grenze: Er prüft nur T. Ist er unauffällig, bleiben andere Ursachen offen. Ist er auffällig, ist damit noch nicht bewiesen, dass T die Beschwerden verursacht.\n- **Eigenes breites Panel:** Es erfasst viele mögliche Ursachen gleichzeitig. Die Grenze: Es kann weitere Varianten mit unklarer Bedeutung finden. Genau das möchte Kim nicht.\n\n**Teil 2:** Ich halte den Satz für zu voreilig. Wenn beide T haben, passt das zusammen und ist ein Hinweis. Bei Ada ist aber schon unbekannt, ob T überhaupt etwas mit den Beschwerden zu tun hat. T könnte harmlos sein oder rein zufällig in beiden vorkommen, weil die beiden verwandt sind. Die Beschwerden könnten auch eine andere Ursache haben. Stärker wäre der Hinweis, wenn T bei mehreren Betroffenen der Familie vorkommt und bei Gesunden fehlt. Aber auch das müsste man erst prüfen.\n\n**Teil 3:** Ich würde mit dem Gespräch und dem Stammbaum beginnen. Dort sieht man, wer betroffen ist und ob ein gezielter Test auf T sinnvoll ist. Danach käme der gezielte Test auf T, falls Kim das möchte.\n\nDer Wert, der mir beim Abwägen hilft, ist die Selbstbestimmung (Autonomie). Kim entscheidet selbst, wie viel sie erfahren will, auch das Recht, etwas nicht zu wissen. Ihre Wünsche widersprechen sich: Sie will eine Ursache finden, aber keine unklaren Befunde. Der gezielte Test passt am besten dazu. Außerdem sollte ich sie vorher ehrlich aufklären, dass auch ein Ergebnis zu T die Ursache nicht sicher beantwortet. Ein breites Panel käme nur infrage, wenn Kim es nach dieser Aufklärung später selbst möchte.",
+   "coach": [
+    "Sehr gut gemacht. Aus meiner Sicht hast du **„Genetische Familienberatung ethisch bewerten“** gemeistert, und das ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Wege unterscheiden:** Du hast Gespräch mit Stammbaum, gezielten Test und breites Panel nach Aussagekraft und Grenze getrennt. Der Stammbaum zeigt Muster, aber keine DNA-Stelle. Der gezielte Test beantwortet nur die Frage nach T. Das Panel erfasst mehr, liefert aber womöglich unklare Befunde.\n- **Fund und Ursache trennen:** Dass beide T haben, ist ein Hinweis und kein Beleg. T könnte harmlos oder zufällig geteilt sein, und die Beschwerden könnten eine andere Ursache haben.\n- **Begründet entscheiden:** Du hast aus Kims widerstreitenden Wünschen die Selbstbestimmung als Wert abgeleitet. Daraus ergab sich eine Reihenfolge: erst Gespräch mit Stammbaum, dann gezielter Test, ein Panel nur nach ehrlicher Aufklärung und auf ihren späteren Wunsch.\n\n**Wie geht es weiter?** Als Nächstes schlägt das System **„Zwei Stellen am Handrücken“** vor. Das ist eine Prüfungsaufgabe, die diese Einheit abschließt. Darin erschließt du eine erbliche Anlage aus einem Stammbaum, wählst begründet eine Untersuchung, erklärst die örtliche Wirkung einer Gentherapie und prüfst einen Beratungsvorschlag. Du hast dafür in den letzten Zielen alles geübt.\n\nPasst es dir, mit dieser Prüfung weiterzumachen, oder möchtest du vorher noch Fragen klären oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "031fd4f3-906e-5919-ae7f-a2b0b9220604",
+      "expectedStateVersion": 70
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "031fd4f3-906e-5919-ae7f-a2b0b9220604",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Stellen am Handrücken\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Bis dahin kann ich keinen Teil prüfen, bestätigen oder mit Hinweisen begleiten. Du kannst höchstens **12 Punkte** erreichen. Teile der Prüfung musst du schriftlich beantworten. Du kannst deine Antwort schreiben oder sprechen.\n\n---\n\n**Aufgabe**\n\nIn diesem erfundenen Familienfall bekommt die erwachsene Nele schon bei leichter Reibung Blasen auf der Haut. Ihre Mutter und ihr Bruder haben eine erbliche Hautkrankheit. Der Vater hat keine Beschwerden. Bei Mutter und Bruder ist die Ursache im selben Gen nachgewiesen. Nele könnte auch eine andere Ursache für ihre Blasen haben.\n\nFür die Familie gilt ein einfaches Modell. Das Gen liegt auf einem Autosom, also auf einem Chromosom, das kein Geschlechtschromosom ist. Wer kein funktionsfähiges Allel hat, zeigt von Kindheit an Beschwerden. Ein funktionsfähiges Allel reicht zum Schutz vor dieser Form. Neue Mutationen sind ausgeschlossen.\n\n**A · Die Suche nach der Ursache.**\nWelche beiden Allele muss der Vater nach diesem Stammbaum haben? Beschreibe sie nach ihrer Funktion. Begründe vom Befund des Bruders aus. Was bleibt trotz Neles Beschwerden über das Allel offen, das sie vom Vater geerbt hat?\n\nNele möchte erfahren, ob die Gentherapie für die Form ihrer Familie infrage kommt. Im Modell liegt der Erkrankung in dieser Familie eine bestimmte Variante zugrunde. Der Laborbericht ihres Bruders benennt sie. Er bittet um Bedenkzeit, bevor er den Bericht freigibt. Nele hat zwei Möglichkeiten.\n\n| Weg | Angebot der Praxis |\n| --- | --- |\n| Auf den Bericht warten | Mit Erlaubnis des Bruders gezielt prüfen, in wie vielen ihrer beiden Genkopien Nele die Variante trägt |\n| Jetzt beginnen | Bei Nele ein breites Panel für Hautkrankheiten einschließlich des Gens der Familie untersuchen |\n\nNele möchte bald Klarheit, findet aber schwer einzuordnende Ergebnisse belastend. Welchen Weg würdest du als Nele wählen? Wäge die Vor- und Nachteile der Untersuchungen ab. Berücksichtige dabei Neles Wünsche und einen ethischen Wert. Wie gehst du dabei mit der Bitte des Bruders um?\n\nBei der Hautkrankheit des Bruders fehlt funktionsfähiges Kollagen vom Typ VII. Hautzellen geben dieses Protein normalerweise nach außen ab. Dort hält es Hautschichten in der Umgebung der Zellen zusammen. In einem vereinfachten Modell gelangt ein Gel mit einem veränderten Virus nur auf eine von zwei vergleichbaren Wunden am Handrücken des Bruders. Das Virus trägt eine funktionsfähige Kopie des betroffenen Gens. Es bleibt im behandelten Bereich. Später haftet die Haut dort fester, an der anderen Stelle nicht.\n\nErkläre den örtlichen Unterschied vom Transport der DNA bis zum Zusammenhalt der Haut. Welche Rolle spielen dabei die ursprünglichen Allele nach der Behandlung?\n\n**B · Im Beratungsgespräch.**\nEine Mitarbeiterin schlägt vor: „Wir sollten Nele erklären, für welche genetische Ursache die Therapie gedacht ist. Wenn der Befund passt, ist mit der Zustimmung zum Test eigentlich auch die Frage der Behandlung entschieden.“\n\nPrüfe den Vorschlag. Übernimm den sinnvollen Teil in eine ergebnisoffene Antwort an Nele. Erkläre ihr dabei, was ihre Zustimmung zum Test für die Entscheidung über die Behandlung bedeutet und warum. Stelle ihr dazu eine offene Frage.\n\n---\n\nGib alles auf einmal ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1",
+      "expectedStateVersion": 71
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Die Suche nach der Ursache**\n\nDas Modell ist autosomal-rezessiv. Der Bruder zeigt Beschwerden, also hat er kein funktionsfähiges Allel. Er hat zwei nicht funktionsfähige Allele, eines von der Mutter und eines vom Vater. Der Vater hat keine Beschwerden, also hat er mindestens ein funktionsfähiges Allel. Er muss deshalb ein nicht funktionsfähiges und ein funktionsfähiges Allel haben. Er ist gesund, aber Träger. Die Mutter ist krank und hat zwei nicht funktionsfähige Allele.\n\nNele hat von der Mutter sicher ein nicht funktionsfähiges Allel geerbt. Offen bleibt, welches Allel sie vom Vater hat:\n- Wenn es das funktionsfähige ist, wäre sie vor dieser Form geschützt. Ihre Blasen hätten dann eine andere Ursache.\n- Wenn es das nicht funktionsfähige ist, hat sie zwei nicht funktionsfähige Allele und dieselbe Form wie Mutter und Bruder.\n\nIhre Beschwerden allein beweisen also nicht, dass es dieselbe Ursache ist.\n\n**Welchen Weg wähle ich als Nele?**\n\nIch würde auf den Bericht warten und den gezielten Test machen.\n- **Gezielter Test:**\n  - Vorteil: Er beantwortet genau meine Frage, in wie vielen meiner zwei Genkopien die Variante steckt (0, 1 oder 2). Er liefert keine unklaren Zufallsbefunde. Das passt zu meinem Wunsch, nichts schwer Einzuordnendes zu bekommen.\n  - Nachteil: Ich muss warten. Ist er unauffällig, bleibt offen, was meine Blasen verursacht. Die Gentherapie für die Form meiner Familie käme dann nicht infrage.\n- **Breites Panel:**\n  - Vorteil: Ich könnte sofort anfangen. Es würde auch andere Ursachen für Hautkrankheiten erfassen, falls meine Blasen anders bedingt sind.\n  - Nachteil: Es kann Varianten mit unklarer Bedeutung finden. Die würden mich belasten, und ein solcher Fund beweist keine Ursache.\n\nDer Wert, der mich leitet, ist die Selbstbestimmung (Autonomie). Das gilt für mich, denn ich entscheide, wie viel ich erfahren will, auch mit dem Recht auf Nichtwissen. Es gilt aber ebenso für meinen Bruder. Der Bericht enthält seine Gesundheitsdaten, und er darf selbst entscheiden, wann er sie freigibt. Ich würde seine Bitte um Bedenkzeit respektieren und ihn nicht drängen. Ich würde ihm erklären, warum mir der Bericht wichtig ist, und nach einem ungefähren Zeitrahmen fragen. In der Zwischenzeit kann ich mich beraten lassen und meine Fragen sammeln.\n\n**Gentherapie am Handrücken**\n\nDas Gel bringt die veränderten Viren auf die behandelte Wunde. Der Vektor schleust die funktionsfähige Genkopie in Hautzellen dort ein. In diesen Zellen wird die Kopie abgelesen (Transkription), es entsteht mRNA. Am Ribosom wird sie in Kollagen VII übersetzt (Translation). Die Zellen geben das Protein nach außen ab, und dort hält es die Hautschichten zusammen. Deshalb haftet die Haut an dieser Stelle fester.\n\nDas Virus bleibt im behandelten Bereich. Die Zellen an der anderen Wunde erhalten keine Kopie und bilden weiter kein funktionsfähiges Kollagen VII. Dort bleibt die Haut locker.\n\nDie ursprünglichen Allele bleiben in allen Zellen unverändert und nicht funktionsfähig. Die Therapie repariert sie nicht, sondern fügt nur eine zusätzliche funktionsfähige Kopie hinzu (Genaddition). Das Protein kommt allein aus dieser Kopie. Sie wirkt wie ein funktionsfähiges Allel, und eines davon reicht im Modell zum Schutz.\n\n**Teil B: Im Beratungsgespräch**\n\nDer erste Teil des Vorschlags ist sinnvoll. Nele sollte erfahren, für welche genetische Ursache die Therapie gedacht ist, damit sie das Testergebnis einordnen kann. Der zweite Teil ist problematisch. Die Zustimmung zum Test ist keine Zustimmung zur Behandlung. Ein passender Befund wäre nur eine Voraussetzung. Er entscheidet nicht, ob Nele behandelt wird. Die Behandlung braucht eine eigene, informierte Entscheidung nach dem Ergebnis. Dabei geht es um Nutzen, Grenzen und Risiken, und Nele darf auch ablehnen.\n\nMeine Antwort an Nele:\n\n„Die Gentherapie ist für eine bestimmte Ursache im Gen Ihrer Familie gedacht. Der Test klärt nur, ob Sie diese Variante in null, einer oder zwei Ihrer Genkopien tragen. Wenn Sie dem Test zustimmen, heißt das nicht, dass Sie schon einer Behandlung zugestimmt haben. Das entscheiden Sie erst danach, mit allen Informationen zu Nutzen und Risiken, und Sie können auch Nein sagen. Ein auffälliges Ergebnis würde zeigen, dass die Therapie grundsätzlich passen könnte. Ein unauffälliges ließe offen, woher Ihre Blasen kommen. Was wäre Ihnen bei der Entscheidung über Test und mögliche Behandlung am wichtigsten?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Herzlichen Glückwunsch: Du hast die Prüfung **„Zwei Stellen am Handrücken“** mit **12 von 12 Punkten** bestanden. Das ist gespeichert, und aus meiner Sicht ist dieses Lernziel gemeistert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 · Suche nach der Ursache | 3/3 | Du hast richtig geschlossen, dass der Vater ein funktionsfähiges und ein nicht funktionsfähiges Allel hat. Du hast beide möglichen väterlichen Allele für Nele benannt und gesehen, dass ihre Blasen auch eine andere Ursache haben könnten. |\n| A2 · Weg wählen und ethisch begründen | 3/3 | Du hast den gezielten Test nach Vor- und Nachteilen gegen das Panel abgewogen und das mit Neles Wunsch begründet. Die Selbstbestimmung hast du auch auf den Bruder angewendet. Seine Bitte um Bedenkzeit hast du respektiert, ohne ihn zu drängen. |\n| A3 · Wirkung der Gentherapie | 3/3 | Du hast die Kette vollständig erklärt: Vektor, Genkopie, mRNA, Kollagen VII, Abgabe und Zusammenhalt der Haut. Du hast auch begründet, warum die andere Wunde unverändert bleibt. Die ursprünglichen Allele bleiben nicht funktionsfähig, die Therapie fügt eine Kopie hinzu. |\n| B · Beratungsgespräch | 3/3 | Du hast den sinnvollen Teil des Vorschlags übernommen. Du hast klar getrennt, dass die Zustimmung zum Test keine Zustimmung zur Behandlung ist. Deine Antwort an Nele war ergebnisoffen und endete mit einer offenen Frage. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht der Referenz. Du hast ebenfalls auf den Bericht gewartet und den gezielten Test gewählt. Die Musterlösung nennt zusätzlich, dass Nele das Panel noch einmal erwägen kann, falls der Bruder den Bericht nicht freigibt. Das wäre eine schöne Ergänzung gewesen. Ein Abzug war dafür nicht vorgesehen.\n\nDu hast damit auch die erste Prüfung dieser Einheit bestanden. Wenn du magst, gehen wir mit dem nächsten Thema weiter, oder du machst eine Pause. Was passt dir besser?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1",
+      "expectedStateVersion": 72,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a493c7f7-b5da-51c9-93aa-74c71bf9a2f1",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "getFrontier",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 25.7
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 16,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Die Ergänzung mit dem Panel, falls der Bruder den Bericht nicht freigibt, leuchtet mir ein. Dann könnte Nele es nach ehrlicher Aufklärung noch einmal selbst abwägen. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Schön, dass du heute noch weiterlernen möchtest. Dein Gedanke zum Panel passt: Nele kann nach ehrlicher Aufklärung selbst neu abwägen.\n\nDie Einheit mit Gentherapie und Familienberatung hast du jetzt abgeschlossen, und im Halbjahr Q1 hast du 37 von 38 Zielen gemeistert. Die automatische Empfehlung zeigt gerade kein weiteres Thema an. Du kannst aber deinen Lernfokus selbst weiter fassen. Diese Bereiche stehen zur Wahl:\n\n1. **Sekundarstufe II**: der geplante Lernbereich deiner Oberstufe.\n2. **Biologie** (Wurzel Gymnasium Deutschland): das gesamte Fach von der Unterstufe bis zur Oberstufe.\n3. **Biologie** (Lernbereich aus deiner Curriculum-Ansicht): das Fach, wie es in deinem Plan aufgebaut ist.\n\nFür dein Ziel in der Oberstufe passt Nr. 1 wahrscheinlich am besten. Welchen Bereich möchtest du wählen? Danach schaue ich, welches Thema dort als Nächstes für dich offen ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "getFrontier",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 16,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle Nr. 1, **Sekundarstufe II**, den geplanten Lernbereich meiner Oberstufe, weil du ihn als passend empfiehlst. Welches Thema ist dort als Nächstes für mich offen?",
+   "coach": [
+    "Der Fokus **Sekundarstufe II** ist gesetzt. Als Nächstes schlägt das System **„Kennzeichen des Lebens erläutern“** vor.\n\nBei diesem Ziel erläuterst du mehrere Kennzeichen des Lebens an einem konkreten Lebewesen mit Beobachtungsbefunden. Es ist ein Grundlagenziel und lässt sich gut mit Alltagsbeispielen angehen.\n\nDaneben stehen noch viele weitere Ziele zur Wahl. Einige gehören zu deinem Kernbereich, zum Beispiel:\n- Zellzyklusabschnitte erläutern\n- Mitose und Meiose vergleichen\n- Meiose geschlechtsspezifisch erklären\n\nAndere sind Vorbereitungen für größere Kursziele, zum Beispiel:\n- Zellatmung als Energieumwandlung erklären\n- Karyogramm und Chromosomenfehler\n\nMöchtest du mit dem Vorschlag **„Kennzeichen des Lebens erläutern“** beginnen? Oder soll es eines der anderen Ziele sein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-gk:structure:biology-sekii-gk"
+      ],
+      "expectedStateVersion": 73
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "11e90f71-a9a4-5a57-b619-ad5d81e81f96"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 16,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich möchte mit dem Vorschlag **„Kennzeichen des Lebens erläutern“** beginnen, weil du ihn als nächsten Schritt nennst. Ich bin bereit für die erste Aufgabe.",
+   "coach": [
+    "Dein aktives Lernziel: Kennzeichen des Lebens erläutern\n\n**Einstieg:** Auf der Fensterbank steht eine junge Bohnenpflanze, und ihr Stängel krümmt sich zum Fenster. Ein Foto zeigt nur die Krümmung. Den Beleg für eine Reaktion auf Licht liefert erst ein Zeitraffer.\n- Die Lampe scheint von links, und die wachsenden Spitzen krümmen sich nach links.\n- Die Lampe wechselt nach rechts, und die Spitzen krümmen sich nach rechts.\n- Bei gleich starkem Licht von oben wachsen vergleichbare Pflanzen gerade nach oben.\n\nEin Einfluss, auf den ein Lebewesen reagiert, heißt **Reiz**. Hier ist es das einseitige Licht.\n\n**Reizreaktion und Wachstum an derselben Stelle:**\n- Die Schattenseite wächst von 10 mm auf 14 mm, also um 4 mm.\n- Die Lichtseite wächst von 10 mm auf 12 mm, also nur um 2 mm.\n- Die längere Seite liegt außen am Bogen, deshalb biegt sich der Stängel zum Licht.\n- Beim Wachstum bildet die Pflanze neue Körpersubstanz.\n\n**Stoffwechsel:** In den grünen Blättern entsteht mit Lichtenergie aus Kohlenstoffdioxid und Wasser Zucker, und Sauerstoff wird frei. Aus Zucker baut die Pflanze zum Beispiel Zellwände. Solche Stoffumwandlungen gehören zum Stoffwechsel.\n\n**Fortpflanzung:** Aus Samen können neue Pflanzen wachsen. Wenn dagegen ein neues Blatt entsteht, wächst dieselbe Pflanze weiter. Manche Kennzeichen zeigen sich erst später. Die junge Pflanze lebt auch ohne Samen.\n\n---\n\n**Deine Aufgabe: „Was verrät die volle Speisekammer?“**\n\nIn einem erfundenen Naturfilm trägt ein Eichhörnchen im Herbst Nüsse in seine Verstecke. Bis zum Winter verdoppelt sich die Masse der Vorräte. Ein Rückblick zeigt, wie die Beinknochen des jungen Tiers im Sommer länger wurden. Eine Untersuchung zeigt, dass sein Körper aus Bestandteilen der Nahrung Fett herstellt. Im folgenden Frühjahr zieht das Tier Junge auf, die es selbst geboren hat.\n\n1. Erläutere an diesen Beobachtungen **Wachstum, Stoffwechsel und Fortpflanzung**.\n2. Warum wäre die Messung an den Vorräten für sich allein ein schlechter Beleg für Wachstum?\n\nSchreib einfach los. Wenn etwas unklar ist, erkläre ich es dir gern noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+      "expectedStateVersion": 74
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1484671-208b-5ad1-a71d-7d994fb2174b"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+      "expectedStateVersion": 75
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 2.3
+   }
+  }
+ ]
+}

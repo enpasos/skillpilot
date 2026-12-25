@@ -1,0 +1,902 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "7986c339-92ea-5fb0-b1fd-fc08af65bf78",
+ "label": "growing-up-at-your-own-pace",
+ "title": "Aufwachsen im eigenen Tempo",
+ "taskId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+ "contentSha256": "sha256:fe51d1d0c09072e655473ab7a2725cdc914912c6dba711145374f99be52c99e4",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 111,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/manual/walk-manual-transcript-111.json",
+   "finalSha256": "sha256:6d33467e1c8ae0b50eb9c73e0db7d30f9d52f7552bbcc39b916ddb700532f571",
+   "sha256": "sha256:cb1e7bd2d774941226c6fbc44c817b510289c0657acc9cebbca0656fa1947317",
+   "bytes": 372116,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+     "completed": true,
+     "turn": 54,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+     "completed": true,
+     "turn": 58,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 11,
+   "stoppedAtGoalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f81b51f0bad8e75f621f8e64c6507dbb07c287b44431bdefed5a0c13a999d7ce",
+    "rubricRevision": "sha256:03a0fd8eec61d22341eabc4bcd47da21f2efa6704c06f1faf2b30abaf3f32f79",
+    "fingerprint": "sha256:7c82c24a0735bece114154169111482c2ea5a1f8d40961676ffc15912e5e3651",
+    "passedAt": "2026-12-25T09:19:33.626358Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 59,
+   "taskCoverage": 0.966,
+   "handedInTurn": 60,
+   "evaluatedInTurn": 60,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 60,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 60,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f81b51f0bad8e75f621f8e64c6507dbb07c287b44431bdefed5a0c13a999d7ce",
+    "rubricRevision": "sha256:03a0fd8eec61d22341eabc4bcd47da21f2efa6704c06f1faf2b30abaf3f32f79",
+    "fingerprint": "sha256:7c82c24a0735bece114154169111482c2ea5a1f8d40961676ffc15912e5e3651",
+    "passedAt": "2026-12-25T09:19:33.626358Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+   "toTitle": "Respektvoll über Sexualität kommunizieren",
+   "to": {
+    "block": "respecting-personal-boundaries",
+    "unitId": "1028a67b-df2a-54a1-87c5-5f175eede4b0"
+   },
+   "turn": 61,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 55,
+   "goalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:17:52.439Z",
+   "endedAt": "2026-12-25T09:18:29.104Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:18:29.764Z",
+   "endedAt": "2026-12-25T09:19:52.782Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "91f62a7b-3b6a-5918-94ca-3f345f1f6584": "Veränderungen in der Pubertät",
+  "3c0f5267-4837-5c99-aa6d-bfb41ff70980": "Pubertät als Entwicklungsprozess einordnen",
+  "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7": "Ein Sommer auf der Bühne",
+  "d6727804-a8d4-5438-9b98-4aea8e7f4f80": "Respektvoll über Sexualität kommunizieren",
+  "7b09d025-8465-505e-b196-61e1811309db": "Verantwortungsbewusst handeln"
+ },
+ "cost": {
+  "coachUsd": 0.6439,
+  "learnerUsd": 0.1337,
+  "totalUsd": 0.7776
+ },
+ "startedAt": "2026-12-25T09:17:52.439Z",
+ "finishedAt": "2026-12-25T09:19:52.782Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Veränderungen in der Pubertät\n\nStell dir vor, im Chor singt Niko plötzlich viel tiefer als früher. Ali singt noch dieselben hohen Töne wie im letzten Winter. Beide sind gleich alt. Wie passt das zusammen?\n\nDie Pubertät beginnt bei jedem Menschen unterschiedlich früh und verläuft unterschiedlich schnell. Deshalb klingen und sehen Gleichaltrige oft verschieden aus. Bei Niko ist die Stimme schon tiefer geworden. Bei Ali kann das später passieren.\n\nBei den Veränderungen unterscheidet man zwei Arten von Geschlechtsmerkmalen:\n- **Primäre Geschlechtsmerkmale** sind Organe wie Hoden, Penis und Eierstöcke. Sie sind schon bei der Geburt da und wachsen und reifen in der Pubertät weiter.\n- **Sekundäre Geschlechtsmerkmale** entstehen erst in der Pubertät, zum Beispiel die wachsende Brust, der Bartwuchs, die tiefere Stimme und kräftigere Haare unter den Armen.\n\nHier ist eine Aufgabe, **Im Museum ist ein Schild verrutscht**:\n\nIn einem erfundenen Museum siehst du ein Modell eines Kindes und ein Modell derselben Person in der Pubertät. Am zweiten Modell sind die Hoden größer. Unter den Armen sind kräftige Haare dazugekommen, und auf der Stirn sitzen Pickel.\n\n1. Beschreibe für einen Hörführer, was sich an einem primären und was sich an einem sekundären Geschlechtsmerkmal verändert hat. Erkläre dabei, wie du die beiden unterscheidest.\n2. Ein Schild mit der Aufschrift „Sekundäres Geschlechtsmerkmal“ zeigt auf die Pickel. Wohin würdest du es versetzen?\n3. Warum reicht „in der Pubertät neu“ als Begründung nicht aus?\n\nSchreib mir gern, was dir dazu einfällt. Wenn du vorher etwas erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b09d025-8465-505e-b196-61e1811309db"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Veränderungen in der Pubertät\n\nStell dir vor, im Chor singt Niko plötzlich viel tiefer als früher. Ali singt noch dieselben hohen Töne wie im letzten Winter. Beide sind gleich alt. Wie passt das zusammen?\n\nSchreib mir gern deine Idee dazu, auch wenn du dir nicht sicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b09d025-8465-505e-b196-61e1811309db"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, bei Niko hat der Stimmbruch schon angefangen, und bei Ali noch nicht. Die Pubertät beginnt bei jedem zu einer anderen Zeit, auch wenn man gleich alt ist.",
+   "coach": [
+    "Genau, das stimmt. Die Pubertät beginnt unterschiedlich früh und verläuft unterschiedlich schnell. Deshalb wäre es falsch, Ali für jünger zu halten. Bei Niko wächst der Teil des Halses, in dem die Stimme entsteht, und die Stimme wird tiefer. Bei Ali passiert das vielleicht später.\n\nJetzt wende es selbst an:\n\n**Im Museum ist ein Schild verrutscht.** In einem erfundenen Museum siehst du ein Modell eines Kindes und ein Modell derselben Person in der Pubertät. Am zweiten Modell sind die Hoden größer. Unter den Armen sind kräftige Haare dazugekommen und auf der Stirn sitzen Pickel.\n\n1. Beschreibe für einen Hörführer, was sich an einem **primären** und was sich an einem **sekundären** Geschlechtsmerkmal verändert hat. Erkläre dabei, wie du die beiden unterscheidest.\n2. Ein Schild mit der Aufschrift „Sekundäres Geschlechtsmerkmal“ zeigt auf die Pickel. Wohin würdest du es versetzen? Warum reicht „in der Pubertät neu“ als Begründung nicht aus?\n\nAntworte in deinen eigenen Worten. Wenn du bei den Begriffen unsicher bist, sag Bescheid, dann erkläre ich sie dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Am zweiten Modell sind die Hoden größer geworden. Die Hoden gehören zu den primären Geschlechtsmerkmalen. Das sind die Organe, die direkt zur Fortpflanzung gehören und schon bei der Geburt da sind. Sekundäre Geschlechtsmerkmale sind dagegen die Merkmale, die nicht direkt zur Fortpflanzung gehören und erst in der Pubertät sichtbar werden. Hier sind das die kräftigen Achselhaare. Man erkennt sie von außen am Körper, aber sie sind keine Geschlechtsorgane.\n\n2. Ich würde das Schild gar nicht bei den Pickeln lassen, sondern zu den Achselhaaren versetzen. Die Pickel sind kein Geschlechtsmerkmal, sie entstehen nur, weil die Haut in der Pubertät durch die Hormone mehr Talg bildet. Sie sind also eine Begleiterscheinung der Hormone, aber sie zeigen nicht das Geschlecht an. Nur „in der Pubertät neu\" reicht deshalb nicht, weil Pickel zwar neu sind, aber bei Jungen und Mädchen gleich vorkommen und nichts mit dem Geschlecht zu tun haben. Ein sekundäres Geschlechtsmerkmal muss typisch für ein Geschlecht sein.\n\nKleine Unsicherheit: Bei den Achselhaaren bin ich nicht ganz sicher, weil die ja auch bei Mädchen wachsen. Zählen sie trotzdem dazu?",
+   "coach": [
+    "Sehr gut, das Lernziel „Veränderungen in der Pubertät“ ist aus meiner Sicht gemeistert und gespeichert.\n\n**Was du richtig gemacht hast:**\n- Du hast das Wachstum der Hoden als Veränderung eines Organs beschrieben, das schon bei der Geburt da ist. Das ist ein primäres Geschlechtsmerkmal.\n- Du hast die kräftigeren Achselhaare als sekundäres Geschlechtsmerkmal erkannt und das Schild dorthin versetzt.\n- Du hast begründet, dass „in der Pubertät neu“ nicht reicht. Pickel sind eine Hautveränderung durch Hormone und kein Geschlechtsmerkmal.\n\n**Zu deiner Frage:** Ja, Achselhaare zählen trotzdem dazu. Sie wachsen bei Mädchen und bei Jungen, und beide Gruppen haben sekundäre Geschlechtsmerkmale. Dein Satz „muss typisch für ein Geschlecht sein“ stimmt deshalb nicht ganz. Entscheidend ist, dass es ein äußeres Merkmal ist, das erst in der Pubertät entsteht und kein Geschlechtsorgan ist. Pickel erfüllen das nicht, weil sie nur eine Hautveränderung sind. Bartwuchs, wachsende Brust und tiefere Stimme sind weitere Beispiele.\n\nAls Nächstes schlage ich „Pubertät als Entwicklungsprozess einordnen“ vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91f62a7b-3b6a-5918-94ca-3f345f1f6584",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c0f5267-4837-5c99-aa6d-bfb41ff70980"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pubertät als Entwicklungsprozess einordnen\n\nStell dir vor, Lina tippt auf ein Zeichen am Handy. Schon hat sie rosa Haare und glatte Haut. Unter dem Foto steht jetzt „Bereit fürs erste Date!“ Seit Kurzem ist Lina oft verliebt. Treffen zu zweit sind ihr aber noch unangenehm. Passt das zusammen?\n\nWas meinst du dazu? Schreib mir gern deine erste Idee. Wenn du möchtest, erkläre ich dir vorher kurz, was Hormone in der Pubertät machen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d6727804-a8d4-5438-9b98-4aea8e7f4f80"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Du hast heute das Ziel „Veränderungen in der Pubertät“ gemeistert, das ist gespeichert. Mach's gut!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Pubertät als Entwicklungsprozess einordnen\n\nDu kennst schon die Veränderungen in der Pubertät. Jetzt geht es darum, sie als biologischen Entwicklungsprozess zu verstehen und Medienbilder dazu kritisch einzuordnen.\n\n**Aufgabe: Was fehlt in der Folge?**\n\nIn einer erfundenen Serie erzählt Esra, dass ihre Brust wächst und sie neuerdings oft für jemanden schwärmt. Für einen Werbefilm bleibt nur der Satz über die Brust übrig. „Endlich schön, endlich Lust aufs Händchenhalten!“, ruft eine Stimme.\n\n1. Wie passen Esras Veränderungen zur Entwicklung in der Pubertät? Erkläre, was Hormone damit zu tun haben.\n2. Vergleiche die Werbung mit Esras eigenen Worten. Was fügt die Werbung über Schönheit und den Wunsch nach Nähe hinzu?\n3. Schreibe einen Satz für den Werbefilm, der nur Esras beide Aussagen wiedergibt.\n\nSchreib einfach los, auch wenn du dir bei einem Teil unsicher bist. Wenn du magst, erkläre ich dir vorher kurz etwas dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d6727804-a8d4-5438-9b98-4aea8e7f4f80"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich versuche es mal.\n\n1. Esras Veränderungen passen gut zur Pubertät. In der Pubertät schüttet das Gehirn (die Hirnanhangsdrüse) Hormone aus, die die Eierstöcke anregen, Geschlechtshormone wie Östrogen zu bilden. Diese Hormone lassen bei Mädchen die Brust wachsen. Sie verändern auch das Gehirn und die Gefühle, deshalb kann man plötzlich für jemanden schwärmen. Das fängt bei jedem zu einer anderen Zeit an, bei Esra gerade jetzt.\n\n2. Esra beschreibt nur, was passiert: Die Brust wächst und sie schwärmt. Die Werbung bewertet das zusätzlich. „Endlich schön“ heißt, vorher sei man nicht schön gewesen und die Brust mache einen erst schön. „Endlich Lust aufs Händchenhalten“ klingt, als sei Nähe ein Ziel, das man erreichen muss. Esra sagt das gar nicht. So entsteht Druck, dass man in einer bestimmten Weise aussehen und fühlen soll.\n\n3. Satz für den Werbefilm: „Esra erzählt: ‚Meine Brust wächst, und ich schwärme neuerdings oft für jemanden.‘“\n\nHabe ich das bei Teil 2 richtig verstanden, dass die Werbung vor allem etwas wertet, was Esra nur beschreibt?",
+   "coach": [
+    "Ja, das hast du richtig verstanden. Esra beschreibt nur, was bei ihr passiert. Die Werbung bewertet es zusätzlich: „endlich schön“ und der Wunsch nach Nähe als Ziel.\n\n**Was du gezeigt hast:**\n- Du hast die Kette richtig erklärt: Hirnanhangsdrüse, Eierstöcke, Östrogen, Brustwachstum und veränderte Gefühle. Du hast auch gesehen, dass jeder Mensch in einem anderen Tempo beginnt.\n- Du hast klar getrennt, was Esra sagt und was die Werbung dazudichtet. Die Werbung erzeugt dabei Druck, auf eine bestimmte Weise aussehen und fühlen zu sollen.\n- Dein Satz für den Werbefilm gibt Esras beide Aussagen wieder, ohne etwas dazuzuerfinden.\n\nNach meiner Einschätzung hast du damit das Lernziel „Pubertät als Entwicklungsprozess einordnen“ gemeistert, und es ist gespeichert.\n\nAls Nächstes schlägt das System **„Ein Sommer auf der Bühne“** vor. Dabei deutest du Veränderungen bei zwei Theaterfiguren und prüfst, was eine Abstimmung über Schönheit und Verliebtsein aussagt. Es ist eine Prüfungsaufgabe. Passt es für dich, damit weiterzumachen, oder möchtest du noch bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c0f5267-4837-5c99-aa6d-bfb41ff70980",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Sommer auf der Bühne\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest sie allein und gibst sie am Ende einmal komplett ab. Vorher gebe ich keine Hinweise und prüfe keine Teilantworten. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A · Die Probe.** In einem erfundenen Stück treffen sich Juri und Finn jeden Sommer. Die beiden sind gleich alt. Die Kostümgruppe arbeitet mit diesen Beispieldaten.\n\n| Körpergröße | Letzten Sommer | Diesen Sommer |\n| --- | --- | --- |\n| Juri | ? | 157 cm |\n| Finn | 154 cm | 157 cm |\n\n1. In diesem Sommer wachsen Finn zum ersten Mal dunkle Haare über der Oberlippe. Welches neue sekundäre Geschlechtsmerkmal soll die Kostümgruppe zeigen? Beschreibe das Merkmal. Wie unterscheidet es sich von einem primären Geschlechtsmerkmal? Was hat sich an Finns Körpergröße verändert?\n2. Juri ist seit dem letzten Sommer 9 cm gewachsen. Um wie viel war Juri letzten Sommer kleiner als Finn? Rechne mit den Größen und dem Zuwachs aus der Aufgabe. Zeige am Wachstum beider Figuren, wie der Unterschied verschwunden ist.\n3. Juri sagt im Stück, dass ihm die Meinung seiner Freunde neuerdings viel wichtiger ist. Wie passen diese Veränderung und sein Wachstum zur Pubertät? Erkläre dabei, welche Rolle Hormone spielen und was sich aus der Größe über Finns Gefühle ablesen lässt.\n\n**B · Die Wahl.** Für das Plakat lässt die Theatergruppe im Netz abstimmen. Das Bild am Brunnen bekommt mehr Stimmen als jedes andere. Zur Wahl stehen nur Bilder mit einem muskulösen Jungen in der Hauptrolle. Auf jedem Bild küsst er jemanden. Bea sagt, das Bild am Brunnen sei bei der Wahl am besten angekommen. Damit sei klar, dass die Zuschauer nur muskulöse Jungen schön finden und dass zum Verliebtsein Küssen gehört.\n\n4. Was stimmt an Beas Aussage? Prüfe beide Schlüsse anhand der Wahlmöglichkeiten.\n5. Beschreibe ein zusätzliches Bild, das die Auswahl erweitert.\n\n---\n\nSchick mir deine Antworten gesammelt, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d6727804-a8d4-5438-9b98-4aea8e7f4f80"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Probe**\n\n**1.** Finn bekommt Bartwuchs, also dunkle Haare über der Oberlippe. Das ist ein neues sekundäres Geschlechtsmerkmal. Es entwickelt sich erst in der Pubertät und ist nicht direkt an der Fortpflanzung beteiligt. Primäre Geschlechtsmerkmale sind dagegen die Geschlechtsorgane, bei Jungen zum Beispiel Hoden und Penis, die schon bei der Geburt da sind. Finns Körpergröße hat sich von 154 cm auf 157 cm verändert. Er ist also 3 cm gewachsen.\n\n**2.** Rechnung: Juri ist jetzt 157 cm groß und ist 9 cm gewachsen. 157 − 9 = 148 cm. Letzten Sommer war Juri 148 cm groß. Finn war 154 cm groß. 154 − 148 = 6 cm. Juri war also 6 cm kleiner als Finn.\nWie der Unterschied verschwunden ist: Juri ist 9 cm gewachsen, Finn nur 3 cm. 9 − 3 = 6 cm, also genau der Unterschied vom letzten Sommer.\nProbe: 148 + 9 = 157 und 154 + 3 = 157. Beide sind jetzt gleich groß.\n\n**3.** In der Pubertät schüttet die Hirnanhangsdrüse Hormone aus. Sie regen die Hoden an, Geschlechtshormone wie Testosteron zu bilden. Diese Hormone lösen den Wachstumsschub aus, und sie verändern auch das Gehirn und die Gefühle. Dass Juri die Meinung seiner Freunde wichtiger wird, passt dazu. Dass er gerade stark wächst, passt ebenfalls. Außerdem beginnt jeder Mensch zu einer anderen Zeit, Juris Schub kam hier eben etwas früher als Finns.\nAus der Größe lässt sich über Finns Gefühle nichts ablesen. Die Zahlen zeigen nur, wie viel er gewachsen ist. Gefühle kann man nicht aus Zentimetern schließen, dafür müsste man ihn fragen oder sein Verhalten beobachten.\n\n**B · Die Wahl**\n\n**4.** Richtig ist: Das Bild am Brunnen hat unter den angebotenen Bildern die meisten Stimmen bekommen.\nSchluss 1 stimmt nicht. Es standen nur Bilder mit muskulösen Jungen zur Wahl. Die Zuschauer konnten also gar keinen anderen Körperbau wählen. Die Abstimmung sagt nichts darüber, ob sie nur muskulöse Jungen schön finden.\nSchluss 2 stimmt auch nicht. Auf jedem Bild wurde geküsst, also gab es keinen Vergleich mit Bildern ohne Kuss. Man kann daraus nicht ableiten, dass zum Verliebtsein Küssen gehört. Manche sind zum Beispiel verliebt und schwärmen nur oder halten Händchen.\n\n**5.** Zusätzliches Bild: Ein schmaler Junge und ein Mädchen sitzen am Brunnen, lachen zusammen und halten nur Händchen, ohne Kuss. Dann könnten die Zuschauer auch einen anderen Körperbau und eine andere Art von Nähe wählen. Erst dann sagt die Abstimmung etwas darüber aus, was ihnen gefällt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist „Ein Sommer auf der Bühne“ damit gemeistert und gespeichert.\n\n**Auswertung nach Teilen**\n\n- **A1 (3/3):** Du hast den Bartwuchs als sekundäres Geschlechtsmerkmal eingeordnet und gegen Geschlechtsorgane abgegrenzt, die schon bei der Geburt da sind. Du hast auch Finns Zuwachs von 3 cm genannt.\n- **A2 (3/3):** Du hast zweimal gerechnet (157 − 9 = 148 und 154 − 148 = 6). Dazu hast du gezeigt, dass 9 cm − 3 cm genau den Abstand von 6 cm ergeben. Die Probe mit 148 + 9 und 154 + 3 war ein guter Abschluss.\n- **A3 (3/3):** Du hast die Rolle der Hormone für Wachstum, Gehirn und Gefühle erklärt und das unterschiedliche Tempo erwähnt. Du hast außerdem richtig gesehen, dass man aus Zentimetern nichts über Finns Gefühle ablesen kann. Das stimmt mit der Musterlösung überein.\n- **B (3/3):** Du hast beide Schlüsse an den fehlenden Alternativen geprüft. Es gab nur muskulöse Jungen und nur Bilder mit Kuss. Dein zusätzliches Bild (schmaler Junge, Händchenhalten statt Kuss) erweitert die Auswahl in beiden Merkmalen.\n\nEin Unterschied zur Musterlösung: Dort bleibt der Hinweis auf das Verliebtsein bei „Küssen ist nicht notwendig“. Du hast zusätzlich gesagt, dass manche schwärmen oder Händchen halten. Das ist fachlich gleichwertig.\n\nAls Nächstes schlägt das System **„Respektvoll über Sexualität kommunizieren“** vor. Dabei geht es um respektvolle Sprache, Grenzen und den Umgang mit Belästigung oder abwertenden Worten. Passt es für dich, damit weiterzumachen, oder möchtest du noch bleiben und Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+      "expectedStateVersion": 47,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9a39d73e-bb9b-54ba-8712-160ee7bc0cb7",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d6727804-a8d4-5438-9b98-4aea8e7f4f80"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 14.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Respektvoll über Sexualität kommunizieren\n\nHier geht es darum, respektvoll über Körper und Nähe zu sprechen und Grenzen zu achten. Du musst dazu auch wissen, was du tun kannst, wenn jemand bedrängt wird.\n\n**Ein Beispiel zum Einstieg:** Kim bekommt im Klassenchat die Nachricht „Schick uns ein Nacktfoto, sonst fliegst du raus!“. Das ist sexuelle Belästigung. Wer mitliest, kann zum Beispiel:\n- im Chat widersprechen: „Stopp! Lasst Kim in Ruhe. Niemand muss so ein Bild schicken.“\n- Kim privat schreiben: „Du bist nicht schuld. Ich gehe mit dir zu einer Lehrerin, der du vertraust.“\n- die Nachricht melden und sich Hilfe holen\n- ein intimes Bild weder speichern noch weiterleiten\n\nWer helfen will, muss nichts Privates wissen. Nachfragen vor der Klasse, ob Kim so ein Bild schon einmal verschickt hat, setzt Kim nur wieder unter Druck. Auch in einer Beziehung darf eine Frage offenbleiben: Schweigen auf „Möchtest du mich küssen?“ heißt noch lange nicht Ja.\n\n**Aufgabe: Vor der Sprechstunde**\n\nAri begleitet seine Partnerin Doro in eine Arztpraxis. Doro möchte die Ärztin fragen, warum eine Brust schneller wächst als die andere. Im Wartezimmer fragt ein Mitschüler laut, ob Ari Doro schon nackt gesehen hat. Doro schweigt.\n\n1. Wie kann Ari dem Mitschüler antworten, ohne Doros Frage zu verraten?\n2. Was könnte er Doro leise fragen, statt einfach mit ins Zimmer zu gehen?\n3. Formuliere Doros Frage an die Ärztin so, dass klar ist, was sie besprechen möchte und wer dabei sein soll.\n\nSchreib gern in deinen eigenen Worten, wie die Sätze wirklich klingen würden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b09d025-8465-505e-b196-61e1811309db"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6727804-a8d4-5438-9b98-4aea8e7f4f80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2
+   }
+  }
+ ]
+}

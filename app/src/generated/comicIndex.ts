@@ -2082,6 +2082,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-06-tangente-normale.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vom Steigungsgraphen zur Stammfunktion: Warum steigt $F$ weiter, wenn $f$ über der Achse fällt?",
+        "path": "/comics/mathematik/q2-integral-bilanz/stammfunktionsgraph-und-konstante",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-01-stammfunktionsgraph.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-01-stammfunktionsgraph.de.thumb.webp"
+      },
+      "en": {
+        "title": "From Slope Graph to Antiderivative: Why Does $F$ Keep Climbing When $f$ Falls Above the Axis?",
+        "path": "/comics/mathematik/q2-integral-bilanz/stammfunktionsgraph-und-konstante/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-01-stammfunktionsgraph.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-01-stammfunktionsgraph.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "b559e2ea-60ef-4b3f-a37c-669b867ace29",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Einzelstreifen gegen null, Grenzwert trotzdem $15$? Von Produktsummen zum Integral",
+        "path": "/comics/mathematik/q2-integral-bilanz/produktsummen-zum-integral",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-02-produktsummen-grenzwert.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-02-produktsummen-grenzwert.de.thumb.webp"
+      },
+      "en": {
+        "title": "Each Strip Shrinks Toward Zero, Yet the Limit Is $15$? From Product Sums to the Integral",
+        "path": "/comics/mathematik/q2-integral-bilanz/produktsummen-zum-integral/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-02-produktsummen-grenzwert.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-02-produktsummen-grenzwert.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8675a3d8-9aaa-4f35-b4ed-383d1c93ea24",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Flächenbilanz ohne Streifenzählen? Warum beim Hauptsatz $F(b) - F(a)$ genügt",
+        "path": "/comics/mathematik/q2-integral-bilanz/hauptsatz-stammfunktion",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-03-hauptsatz.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-03-hauptsatz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Signed Area Without Counting Strips? Why $F(b) - F(a)$ Works in the Fundamental Theorem",
+        "path": "/comics/mathematik/q2-integral-bilanz/hauptsatz-stammfunktion/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-03-hauptsatz.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-03-hauptsatz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "23589682-2028-54cb-9034-b468b42688f1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "$\\cos(3x)$ integrieren: Woher kommt das $\\frac{1}{3}$ vor $\\sin(3x)$? Lineare Verkettungen verstehen",
+        "path": "/comics/mathematik/q2-integral-bilanz/lineare-verkettung-integrieren",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-04-lineare-verkettung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-04-lineare-verkettung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Integrating $\\cos(3x)$: Why the $\\frac{1}{3}$ Before $\\sin(3x)$? Understanding Linear Substitutions",
+        "path": "/comics/mathematik/q2-integral-bilanz/lineare-verkettung-integrieren/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-04-lineare-verkettung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-04-lineare-verkettung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Netto-Bilanz $-9$ oder Fläche $23$? Wann man an Nullstellen aufteilen muss",
+        "path": "/comics/mathematik/q2-integral-bilanz/flaeche-oder-bestandsaenderung",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-05-flaeche-vs-bilanz.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-05-flaeche-vs-bilanz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Net Balance $-9$ or Area $23$? When to Split an Integral at Zeros",
+        "path": "/comics/mathematik/q2-integral-bilanz/flaeche-oder-bestandsaenderung/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-05-flaeche-vs-bilanz.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-05-flaeche-vs-bilanz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wann sind $96$ Autos durchgefahren? Unbekannte Integrationsgrenzen und Parameter finden",
+        "path": "/comics/mathematik/q2-integral-bilanz/integrationsgrenzen-und-parameter",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-06-grenzen-parameter.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-06-grenzen-parameter.de.thumb.webp"
+      },
+      "en": {
+        "title": "When Have $96$ Cars Passed? Finding Unknown Integration Limits and Parameters",
+        "path": "/comics/mathematik/q2-integral-bilanz/integrationsgrenzen-und-parameter/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-06-grenzen-parameter.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-06-grenzen-parameter.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -2332,6 +2440,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/mathematik/e2-kurvenverlauf",
       "en": "/comics/mathematik/e2-kurvenverlauf/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "8dcbf549-a528-5b29-855d-632b57049a4f",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/q2-integral-bilanz",
+      "en": "/comics/mathematik/q2-integral-bilanz/en"
     },
     "coursePaths": {
       "de": "/comics/mathematik",

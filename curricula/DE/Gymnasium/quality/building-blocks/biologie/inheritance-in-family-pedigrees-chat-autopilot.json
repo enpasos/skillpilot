@@ -1,0 +1,769 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "4c43447c-5569-57b0-beb9-6d5e811e1591",
+ "label": "inheritance-in-family-pedigrees",
+ "title": "Vererbung im Familienstammbaum",
+ "taskId": "d7cbac0f-6390-52cb-86b2-53835a6d4dbf",
+ "contentSha256": "sha256:6e2f91e1c4231dad48f3cb16057cd5a1013ee5c16a62bd596ea35aafecc0b4a2",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 21: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb8aea64b974a16cfe84a6bac350d04c55bf73b68c86f13e987265c9a52a2f24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 10,
+  "sequence": [
+   "how-new-cells-receive-their-genetic-material",
+   "how-gametes-generate-diversity",
+   "inheritance-in-family-pedigrees",
+   "what-a-karyogram-can-reveal",
+   "where-genetic-changes-occur",
+   "comparing-genetic-and-environmental-effects",
+   "how-inherited-traits-become-more-common",
+   "similar-animals-different-species",
+   "tracing-humans-through-geological-time",
+   "what-people-learn-from-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 98,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-10/autopilot/walk-autopilot-transcript-98.json",
+   "finalSha256": "sha256:ba156d7dd9e3e323b1b54fd10c47efbb4c2c00715c18d12c7288dfaa6456b8f9",
+   "sha256": "sha256:21fe70716c2b6df94f5fb95f0492ffb49bc02edb0844362696187f7890525112",
+   "bytes": 335304,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 21,
+   "firstGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+   "chosenBy": "backend",
+   "startedInTurn": 20
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 5,
+   "stoppedAtGoalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d7cbac0f-6390-52cb-86b2-53835a6d4dbf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f79d1a83904f5032717b3f8a5744dd29cad81d5bd7246a5a0f5fd27eb4e91920",
+    "rubricRevision": "sha256:5e12ccca69393b1e16c2892d2f204e6d26586cde157a8cd8b0dda8eb4bd02c98",
+    "fingerprint": "sha256:f23a70b65237f8e42c58d8ff2b98ce3bf55b6a24cd1cdbea1e3162afccbb7731",
+    "passedAt": "2026-12-25T09:37:08.340528Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f79d1a83904f5032717b3f8a5744dd29cad81d5bd7246a5a0f5fd27eb4e91920",
+    "rubricRevision": "sha256:5e12ccca69393b1e16c2892d2f204e6d26586cde157a8cd8b0dda8eb4bd02c98",
+    "fingerprint": "sha256:f23a70b65237f8e42c58d8ff2b98ce3bf55b6a24cd1cdbea1e3162afccbb7731",
+    "passedAt": "2026-12-25T09:37:08.340528Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+   "toTitle": "Karyogramm und Chromosomenfehler",
+   "to": {
+    "block": "what-a-karyogram-can-reveal",
+    "unitId": "4448465a-1cd2-51e9-bd6e-8e075f61b71a"
+   },
+   "turn": 29,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 20,
+   "goalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "d7cbac0f-6390-52cb-86b2-53835a6d4dbf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:35:34.069Z",
+   "endedAt": "2026-12-25T09:36:08.860Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:36:09.557Z",
+   "endedAt": "2026-12-25T09:37:13.251Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b8fc739d-f5de-5f83-92fe-28dc6597add5": "Erbgänge einfacher Merkmale",
+  "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660": "Erbgang krankhafter Merkmale",
+  "d7cbac0f-6390-52cb-86b2-53835a6d4dbf": "Die Lücke im Zuchtbuch",
+  "74740709-fc77-5a54-88a6-bb14c3777941": "Karyogramm und Chromosomenfehler",
+  "703b090c-5002-521a-bc30-270b675c2b0f": "Die Jungen aus dem Teich"
+ },
+ "cost": {
+  "coachUsd": 0.5566,
+  "learnerUsd": 0.1475,
+  "totalUsd": 0.7041
+ },
+ "startedAt": "2026-12-25T09:35:34.069Z",
+ "finishedAt": "2026-12-25T09:37:13.251Z",
+ "transcript": [
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Jungen aus dem Teich**\n\n**A · Die Spur der Eizellen**\n\n*Ausrichtung der Paare:*\nBeim kurzen Paar haben Ria und Mio beide Stern. Beim mittleren Paar hat Ria Blitz und Mio Welle. In der ersten Reifeteilung trennen sich die homologen Chromosomen. Jedes Paar richtet sich in der Metaphase I unabhängig von den anderen aus, und welche Seite zur Eizelle wird, ist Zufall.\n- In Rias Meiose blieben Stern (kurz) und Blitz (mittel) auf der Eizellseite. Zur Gegenseite wanderten **Mond und Welle**, also die Gegenstücke der beiden Paare.\n- In Mios Meiose lag das mittlere Paar andersherum. Dort blieb Welle auf der Eizellseite, und Blitz wanderte zur Gegenseite.\n- So können aus denselben Eltern verschiedene Eizellen entstehen: Stern/Blitz bei Ria und Stern/Welle bei Mio.\n- Beim langen Paar gingen die übrigen Chromatiden zur Gegenseite, also der andere Teil des Paares mit dem Tauschprodukt.\n\n*Austausch am langen Paar:*\nMutter: KLMNP, Vater: RSMTU. Ria hat KLMTU.\n- Das sind die Zeichen K, L, M von der Mutter und T, U vom Vater. Es gab also einen Austausch zwischen je einem Chromatid des mütterlichen und des väterlichen Chromosoms.\n- Beteiligt waren zwei Nichtschwesterchromatiden. Die beiden anderen Chromatiden blieben unverändert (KLMNP und RSMTU).\n- Die Endstücke wurden gegenseitig getauscht. Auf dem anderen beteiligten Chromatid entstand daher **RSMNP**.\n- Kontrolle: Ich zähle die Zeichen beider getauschten Chromatiden zusammen, nämlich K, L, M, T, U und R, S, M, N, P. Das sind dieselben zehn Zeichen wie vorher (K, L, M, N, P und R, S, M, T, U), es ging also nichts verloren.\n\n*Eingrenzen der Tauschstelle:*\nDie möglichen Stellen sind:\n- zwischen K und L: ergäbe RLMNP / KSMTU, passt nicht\n- zwischen L und M: Mutter KL + Vater MTU = KLMTU, passt\n- zwischen M und T beziehungsweise N: Mutter KLM + Vater TU = KLMTU, passt\n- zwischen T und U beziehungsweise N und P: ergäbe KLMNU, passt nicht\n\nDer Austausch lag also **zwischen L und T**, entweder zwischen L und M oder zwischen M und T. M sitzt bei beiden Eltern an derselben Stelle und ist dieselbe Variante. Deshalb kann ich nicht sagen, von wem M auf Rias Chromosom stammt. **M ist nicht eindeutig einem Partner zuzuordnen.**\n\n**B · Ein Vater für die ganze Brut**\n\nDas Weibchen trägt auf einem Chromosom die Raute und auf dem anderen das Kreuz. Die Spermien des Vaters tragen alle dieselbe Variante, ich nenne sie V.\n\n*Geschlechtlich:*\n- In der Meiose werden Raute und Kreuz getrennt. Eine Eizelle trägt entweder Raute oder Kreuz.\n- Bei der Befruchtung mit V ergeben sich zwei Kombinationen: **Raute+V** oder **Kreuz+V**.\n- Die Nachkommen unterscheiden sich an dieser Stelle also, obwohl der Vater keine Unterschiede beisteuert.\n\n*Ungeschlechtlich:*\n- Die Eizelle entsteht durch Mitose und behält beide Chromosomensätze, also immer **Raute+Kreuz**.\n- Ohne Mutation sind alle Nachkommen gleich, nämlich Kopien der Mutter.\n\n*Prüfung des Schlusses:*\nDer Teichführer ist falsch. Dass der Vater keine Unterschiede beiträgt, stimmt. Die Unterschiede kommen aber von den Eizellen. Dort ist es eine Frage der Meiose, ob Raute oder Kreuz weitergegeben wird. Die Jungen eines Elternpaars sind dort deshalb nicht so einheitlich wie die ungeschlechtlichen Nachkommen. Die geschlechtliche Fortpflanzung erzeugt hier zwei verschiedene Nachkommentypen, die ungeschlechtliche nur einen.\n\n*Vorteil:*\n- Die erbliche Vielfalt ist größer. Das gilt auch bei einheitlichem Vater, und mit Crossing-over entstehen noch mehr Kombinationen.\n- Ändert sich die Umwelt, zum Beispiel durch eine Krankheit, sind einige Nachkommen vielleicht besser angepasst.\n- Bei der ungeschlechtlichen Vermehrung sind alle gleich, und es kann alle gleichzeitig treffen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast die Prüfung „Die Jungen aus dem Teich“ mit 12 von 12 Punkten bestanden.** Ich habe sie als gemeistert gespeichert.\n\n**A1 · Ausrichtung der Paare (3/3):** Du hast die unabhängige Ausrichtung der Paare in der ersten Reifeteilung richtig erklärt. Auch Mond und Welle als Gegenstücke bei Ria hast du genannt. Bei Ria blieben Stern und Blitz auf der Eizellseite, bei Mio Stern und Welle.\n\n**A2 · Austausch am langen Paar (3/3):** Du hast den Austausch zwischen Nichtschwesterchromatiden erklärt, also zwischen einem mütterlichen und einem väterlichen Chromatid. Das Gegenstück RSMNP stimmt. Dein Kontrollcheck mit den zehn Zeichen war eine gute Idee.\n\n**A3 · Tauschstelle eingrenzen (3/3):** Du hast jede mögliche Stelle durchgespielt und die Tauschstelle auf den Bereich zwischen L und T eingegrenzt. Du hast richtig geschlossen, dass die Herkunft von M offen bleibt, weil beide Partner dort dasselbe Zeichen tragen.\n\n**B · Teichführer (3/3):** Du hast den Schluss des Teichführers widerlegt. Die Unterschiede kommen von den Eizellen mit Raute oder Kreuz, nicht vom Vater. Bei der ungeschlechtlichen Vermehrung bleibt es dagegen durch Mitose immer bei Raute+Kreuz.\n\nIn A hast du den Satz „Beim langen Paar gingen die übrigen Chromatiden zur Gegenseite“ geschrieben. Er war etwas ungenau, hat aber keine Punkte gekostet.\n\nAls Nächstes steht „Erbgänge einfacher Merkmale“ an. Dabei geht es um dominante und rezessive Allele. Das Beispiel ist eine Kreuzung zweier lila blühender Pflanzen, aus der eine weiß blühende entsteht.\n\nMöchtest du damit weitermachen? Oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "703b090c-5002-521a-bc30-270b675c2b0f"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "703b090c-5002-521a-bc30-270b675c2b0f",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "703b090c-5002-521a-bc30-270b675c2b0f",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 24.2
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erbgänge einfacher Merkmale\n\nDu machst hier weiter, wo du aufgehört hast. Zuerst ein kurzer Einstieg:\n\nIm Schulgarten kreuzt eine Klasse zwei lila blühende Pflanzen. Aus einem der Samen wächst eine Pflanze mit weißen Blüten. Woher kommt das Weiß? Hast du schon eine Idee? Wenn nicht, erkläre ich es dir gern an diesem Beispiel.\n\nWenn du schon Vorwissen hast, kannst du direkt die Übungsaufgabe lösen.\n\n**Übung „Streifen auf dem Rücken“**\nIn einem erfundenen Käfermodell bestimmt ein Gen, ob der Rücken gestreift oder einfarbig ist. Für die Weitergabe der Allele und die Befruchtung gelten dieselben Regeln wie bei den Pflanzen. Das Weibchen hat SS und ist gestreift. Das Männchen hat ss und ist einfarbig. Alle Nachkommen sind gestreift.\n\n1. Welchen Genotyp haben die Nachkommen? Erkläre damit, welches Allel dominant ist.\n2. Ein gestreifter Sohn dieser Käfer bekommt mit einem einfarbigen Weibchen Nachwuchs. Welche Genotypen und Rückenmuster erwartest du in welchen Anteilen?\n3. Die ersten fünf Jungen sind alle einfarbig. Widerspricht das deiner Vorhersage? Begründe.\n\nHattest du diese Aufgabe schon einmal bearbeitet? Dann sag mir kurz, was du davon schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74740709-fc77-5a54-88a6-bb14c3777941"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+      "expectedStateVersion": "15"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Aufgabe noch nicht bearbeitet. Zum Garten vermute ich, dass beide lila Pflanzen ein verstecktes Allel für Weiß in sich tragen, das bei dieser einen Pflanze zufällig von beiden Eltern zusammenkam.",
+   "coach": [
+    "Genau, deine Vermutung stimmt. Du hast schon drei wichtige Dinge gesehen:\n\n- Die Pflanze mit weißen Blüten hat von **beiden** Eltern ein Allel für Weiß geerbt. Sie hat also den Genotyp aa.\n- Die lila Eltern zeigen das Weiß nicht. Es bleibt bei ihnen versteckt, weil es rezessiv ist.\n- Dass beide Allele zusammenkommen, ist Zufall.\n\nDaraus folgt der Genotyp der Eltern. Sie blühen lila, also haben sie mindestens ein A. Jede Elternpflanze hat außerdem ein a weitergegeben. Beide sind deshalb **Aa**.\n\nMit einem Kreuzungsschema siehst du, wie wahrscheinlich das ist. Jede Pflanze bildet Keimzellen mit A oder a, beide gleich wahrscheinlich:\n\n| | A | a |\n| --- | --- | --- |\n| **A** | AA | Aa |\n| **a** | Aa | aa |\n\nVier Felder sind gleich wahrscheinlich. Nur ein Feld ergibt aa. Die Chance auf weiße Blüten liegt also bei ¼ = 25 %. Das heißt nicht, dass von vier Nachkommen genau einer weiß blühen muss. Bei jeder Befruchtung entscheidet der Zufall neu.\n\nJetzt bist du dran, am Käfer-Beispiel. Du kannst die Teile nacheinander oder alle zusammen beantworten:\n\n1. Welchen Genotyp haben die Nachkommen von SS (gestreift) und ss (einfarbig)? Welches Allel ist dominant, und woran siehst du das?\n2. Ein gestreifter Sohn dieser Käfer bekommt mit einem einfarbigen Weibchen Nachwuchs. Welche Genotypen und Rückenmuster erwartest du, und in welchen Anteilen?\n3. Die ersten fünf Jungen sind alle einfarbig. Widerspricht das deiner Vorhersage? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Genotyp der Nachkommen:**\nDas Weibchen gibt immer S weiter, das Männchen immer s. Also haben alle Nachkommen den Genotyp **Ss**. Sie sind alle gestreift, obwohl sie auch das Allel s haben. Deshalb ist S dominant und s rezessiv.\n\n**2. Gestreifter Sohn (Ss) mit einfarbigem Weibchen (ss):**\nDer Sohn bildet Keimzellen mit S oder s, das Weibchen nur mit s.\n\n| | s | s |\n| --- | --- | --- |\n| **S** | Ss | Ss |\n| **s** | ss | ss |\n\nErwartet werden 50 % Ss (gestreift) und 50 % ss (einfarbig), also ein Verhältnis von 1 : 1.\n\n**3. Fünf einfarbige Junge:**\nDas widerspricht der Vorhersage nicht. Bei jeder Befruchtung entscheidet der Zufall neu, mit 50 % für ss. Die Chance, dass alle fünf Jungen einfarbig sind, ist (½)⁵ = 1/32, also etwa 3 %. Das ist selten, aber möglich. Bei so wenigen Nachkommen kann das Verhältnis stark vom erwarteten 1 : 1 abweichen. Erst bei sehr vielen Nachkommen nähert sich der Anteil 50 % an.\n\nKontrolle: Alle drei Antworten passen zusammen. Wenn S dominant ist, sind Ss gestreift und ss einfarbig, und das passt zu den Anteilen in Aufgabe 2.",
+   "coach": [
+    "Das war sauber gelöst, und ich habe das Lernziel **Erbgänge einfacher Merkmale** als gemeistert gespeichert.\n\n- **Genotyp und Dominanz:** Du hast aus SS × ss den Genotyp Ss abgeleitet und damit begründet, dass S dominant ist. Das war richtig.\n- **Nächste Generation:** Dein Schema für Ss × ss mit je 50 % Ss (gestreift) und ss (einfarbig) stimmt. Du hast die Anteile aus den Keimzellen hergeleitet.\n- **Fünf einfarbige Junge:** Du hast sie richtig als Zufall erklärt. Mit (½)⁵ = 1/32 hast du die Wahrscheinlichkeit sogar nachgerechnet. Außerdem hast du gesehen, dass bei wenigen Nachkommen das Verhältnis stark vom erwarteten 1 : 1 abweichen kann.\n\nAls Nächstes steht **Erbgang krankhafter Merkmale** an. Dabei deutest du Stammbäume genetisch bedingter Krankheiten. Es geht zum Beispiel darum, wie ein Kind erkrankt sein kann, obwohl beide Eltern gesund sind.\n\nPasst es dir, damit weiterzumachen? Oder möchtest du vorher noch etwas zum Käfer- oder Pflanzenbeispiel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8fc739d-f5de-5f83-92fe-28dc6597add5",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen! Dein Fortschritt zu „Erbgänge einfacher Merkmale“ ist gespeichert. Wenn du weitermachst, geht es mit „Erbgang krankhafter Merkmale“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erbgang krankhafter Merkmale\n\nWir machen mit Stammbäumen weiter. Du kennst schon die Erbgänge einfacher Merkmale. Jetzt wenden wir sie auf Krankheiten an.\n\n**Einstieg:** In einer erfundenen Familie hat die Tochter Mukoviszidose. Bei dieser Krankheit kann zäher Schleim die Atemwege verstopfen. Beide Eltern und der Bruder haben die Krankheit nicht. Wie kann ein Kind eine erbliche Krankheit haben, obwohl beide Eltern gesund sind?\n\nSchreib mir gern deine erste Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir auch Schritt für Schritt an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74740709-fc77-5a54-88a6-bb14c3777941"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vielleicht ist die Krankheit rezessiv. Dann haben die Eltern jeweils ein gesundes und ein krankes Allel, sind also Überträger, und merken nichts. Das Kind bekommt von beiden das kranke Allel und ist dann krank.",
+   "coach": [
+    "Genau, das ist der Kern. Die Eltern sind beide **Aa**. Sie tragen das Allel, ohne selbst zu erkranken. Die Tochter hat **aa**, weil sie von jedem Elternteil ein a bekommen hat.\n\nZwei Dinge fehlen noch. Du kannst sie gleich an einer neuen Aufgabe zeigen.\n\nEin Hinweis vorab: Der Bruder ist gesund. Er hat also nicht aa. Weißt du dann sicher, dass er AA hat?\n\n**Aufgabe: Reicht dieser Stammbaum?**\nIn einer erfundenen Familie haben Mira und ihre Tochter Doro dieselbe erbliche Krankheit. Doros Vater hat sie nicht. Im Modell gibt es für das Gen zwei Allele. Jedes Kind erbt von jedem Elternteil eines. Es entstehen keine neuen Allele. Der Genotyp legt fest, ob die Krankheit auftritt.\n\n1. Gib für Mira, Doro und Doros Vater je einen möglichen Genotyp an. Zeige damit, wie ein **dominanter** Erbgang die Angaben erklären könnte. Verwende D für das dominante krankheitsverursachende Allel.\n2. Passt auch ein **rezessiver** Erbgang? Verwende dafür r als krankheitsverursachendes Allel und prüfe wieder alle drei Personen.\n3. Nun steht fest, dass Doros Vater das krankheitsverursachende Allel **nicht trägt**. Welcher Erbgang bleibt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zur Frage vorab: Nein, das weiß ich nicht sicher. Der Bruder ist gesund, also nicht aa. Er kann AA oder Aa haben. Ob er Überträger ist, sieht man ihm nicht an.\n\n**1. Dominanter Erbgang**\n- Mira ist krank und hat Dd. Auch DD wäre möglich.\n- Doro ist krank und hat Dd. Von Mira hat sie D, vom Vater d.\n- Doros Vater ist gesund und hat dd.\n\nDas passt: Doro bekommt D von der Mutter und ist deshalb krank.\n\n**2. Rezessiver Erbgang**\n- Mira ist krank und hat rr.\n- Doro ist krank und hat rr. Sie hat von Mira r und muss auch vom Vater r bekommen haben.\n- Doros Vater ist gesund und hat Rr. Er ist Überträger.\n\nDas passt auch, aber nur, wenn der Vater ein r trägt.\n\n**3. Vater trägt das krankheitsverursachende Allel nicht**\nDann hat der Vater RR und kann nur R weitergeben. Doro hätte dann Rr und wäre gesund. Sie ist aber krank. Ein rezessiver Erbgang passt also nicht mehr. Es bleibt der dominante Erbgang. Dort bekommt Doro das D von Mira und ist krank, obwohl der Vater gesund ist (dd).\n\nPrüfung: Mit Vater dd und Mira Dd kann Doro Dd haben. Das passt zu den Angaben.",
+   "coach": [
+    "Das war sauber gelöst, und ich habe das Lernziel „Erbgang krankhafter Merkmale“ als gemeistert gespeichert.\n\n- **Bruder:** Du hast erkannt, dass er AA oder Aa haben kann. Ein leeres Zeichen im Stammbaum heißt nur „gesund“. Es heißt nicht „trägt das Allel nicht“.\n- **Dominant:** Du hast für alle drei Personen passende Genotypen angegeben, nämlich Mira Dd, Doro Dd und den Vater dd.\n- **Rezessiv:** Du hast Doros Genotyp rr genutzt. Daraus folgt, dass der Vater Rr haben muss, also Überträger ist.\n- **Ausschluss:** Mit dem Vater RR kann Doro nur Rr haben und wäre gesund. Der rezessive Erbgang scheidet damit aus, und der dominante bleibt.\n\nAls Nächstes steht bei dir eine **Prüfung** an, „Die Lücke im Zuchtbuch“. Sie wird wie eine Klassenarbeit bearbeitet: Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst einmal ab. Währenddessen gibt es keine Hinweise. Es sind maximal 12 Punkte zu erreichen.\n\nWillst du direkt weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8be0001b-4fe0-5ea1-9d61-b3c4bbb16660",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7cbac0f-6390-52cb-86b2-53835a6d4dbf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7cbac0f-6390-52cb-86b2-53835a6d4dbf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Zuchtbuch\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich nichts prüfen, bestätigen oder erklären. Du kannst maximal **12 Punkte** erreichen. Zeichnungen sind nicht verlangt, du kannst schriftlich oder mündlich antworten.\n\n---\n\nFelsgleiter sind erfundene Tiere. In ihrem Zuchtbuch steht, welche Jungen zu welchen Eltern gehören. Bei manchen Tieren sind die Augenlinsen von Geburt an trüb. Dafür ist in diesem Modell ein einziges Gen mit zwei Allelen verantwortlich. Jedes Tier erbt von jedem Elternteil ein Allel. Es entstehen keine neuen Allele. Der Erbgang ist entweder dominant oder rezessiv. Am Genotyp lässt sich die Linsentrübung sicher erkennen.\n\n**A · Die Familie von Rika.** Das Zuchtbuch vermerkt für jedes Tier, ob seine Linsen trüb oder klar sind. Ein Eintrag fehlt.\n\n| Mutter | Vater | Jungtiere |\n| --- | --- | --- |\n| Rika, trüb | Jaro, trüb | Fen, klar, und Suri, trüb |\n| Suri, trüb | Kio, klar | Piko, trüb, und Tami, Eintrag fehlt |\n\n1. Wie wird die Linsentrübung vererbt? Schließe den anderen Erbgang am Stammbaum aus. Lege fest, welcher Buchstabe für welches Allel steht.\n2. Welche Genotypen kommen für Suri infrage, solange der Eintrag fehlt? Verfolge für jede Möglichkeit die Allele von Rika und Jaro über Suri bis zu Piko. Gib auch Pikos Genotyp an.\n3. Du findest den fehlenden Eintrag. Bei welchem Eintrag steht Suris Genotyp eindeutig fest? Begründe deine Entscheidung für beide denkbaren Einträge. Nenne das Allel, das Tami sicher von Kio hat.\n\n**B · Ein anderer Eintrag.** Bei den Felsgleitern gibt es auch eine erbliche Muskelkrankheit. Sie folgt denselben Modellregeln, betrifft aber ein anderes Gen. Hier ist bekannt, dass die Krankheit rezessiv vererbt wird. Die Mutter eines Jungtiers hat die Muskelkrankheit. Das Jungtier selbst hat sie nicht.\n\nLea meint: „Das Junge hat mindestens ein Allel, das keine Muskelkrankheit verursacht. Vielleicht hat es sogar gar kein krankheitsverursachendes Allel.“\n\n4. Welcher Teil stimmt? Prüfe den zweiten Satz anhand der Mutter und begründe, was für das Junge feststeht.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7cbac0f-6390-52cb-86b2-53835a6d4dbf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Familie von Rika**\n\n**1. Erbgang**\nRika und Jaro sind beide trüb, ihr Junges Fen ist aber klar.\n- Wäre Trübung rezessiv, hätten beide Eltern rr. Sie könnten dann nur r weitergeben, und alle Jungen wären trüb. Fen ist aber klar, also passt das nicht.\n- Trübung wird also **dominant** vererbt, klare Linsen rezessiv.\n- Ich lege fest: **T** = Allel für trübe Linsen (dominant), **t** = Allel für klare Linsen (rezessiv).\n\nPrüfung: Rika und Jaro sind beide Tt. Fen ist tt und klar, Suri hat T und ist trüb. Das passt.\n\n**2. Mögliche Genotypen von Suri**\n- Fen ist tt. Er hat von jedem Elternteil ein t bekommen, also sind Rika und Jaro beide **Tt**.\n- Suri ist trüb, hat also mindestens ein T. Möglich sind **TT** oder **Tt**.\n- Möglichkeit TT: Suri hat T von Rika und T von Jaro.\n- Möglichkeit Tt: Suri hat T von Rika und t von Jaro, oder t von Rika und T von Jaro.\n- Kio ist klar, also tt, und gibt immer t weiter.\n- Piko ist trüb und hat t von Kio. Sein T muss von Suri kommen. Pikos Genotyp ist deshalb **Tt**. Das gilt bei beiden Möglichkeiten für Suri.\n\n**3. Der fehlende Eintrag**\nDer Eintrag bei Tami entscheidet es.\n- **Tami klar (tt):** Tami hat t von Kio und muss auch von Suri ein t haben. Also ist Suri **Tt**. Hier steht Suris Genotyp eindeutig fest.\n- **Tami trüb (Tt):** Tami hat t von Kio und T von Suri. Suri kann TT oder Tt sein, denn beide geben T weiter. Suris Genotyp bleibt offen.\n- Das Allel, das Tami sicher von Kio hat, ist **t**.\n\n**B · Ein anderer Eintrag**\n\n**4. Lea**\nIch nehme M für das gesunde Allel und m für das krankheitsverursachende Allel (rezessiv).\n- Die Mutter hat die Krankheit, also **mm**. Sie gibt immer m weiter.\n- Das Junge hat von ihr sicher ein m. Der zweite Satz ist falsch: Es kann nicht „gar kein krankheitsverursachendes Allel“ haben.\n- Das Junge ist gesund. Es braucht dafür mindestens ein M, und das kommt vom Vater. Der erste Satz stimmt.\n- Es steht fest: Das Junge hat **Mm**. Es ist gesund, trägt aber das Krankheitsallel (Überträger).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Die Lücke im Zuchtbuch“ bestanden. Ich habe sie als gemeistert gespeichert.\n\n**Auswertung**\n- **A1, Erbgang (3/3):** Du hast den rezessiven Erbgang über Fen widerlegt. Rika und Jaro sind beide trüb, Fen ist klar. Die Buchstaben T und t hast du eindeutig zugeordnet.\n- **A2, Suris Genotypen (3/3):** Du hast beide Möglichkeiten, TT und Tt, über die Allele von Rika und Jaro bis zu Piko verfolgt. Pikos Genotyp Tt hast du richtig angegeben.\n- **A3, fehlender Eintrag (3/3):** Ist Tami klar, braucht sie ein t von Suri, also ist Suri Tt. Ist Tami trüb, bleibt Suri offen. Kios Beitrag t hast du richtig genannt.\n- **B, Lea (3/3):** Der erste Satz stimmt, der zweite nicht. Die Mutter hat mm und gibt sicher ein m weiter. Das Junge hat deshalb genau ein Krankheitsallel, also Mm. Der Vater hat sein M beigesteuert.\n\nDein Weg entspricht der Musterlösung. Besonders gut war, dass du in beiden Fällen von Tami nicht zu viel behauptet hast.\n\nAls Nächstes steht **„Karyogramm und Chromosomenfehler“** an. Dabei geht es darum, ein Karyogramm zu lesen und Trisomien wie Trisomie 21 zu erkennen. Machen wir damit weiter, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d7cbac0f-6390-52cb-86b2-53835a6d4dbf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7cbac0f-6390-52cb-86b2-53835a6d4dbf",
+      "expectedStateVersion": 17,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7cbac0f-6390-52cb-86b2-53835a6d4dbf",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 12.1
+   }
+  }
+ ]
+}

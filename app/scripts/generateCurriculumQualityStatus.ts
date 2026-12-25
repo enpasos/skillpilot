@@ -1367,6 +1367,18 @@ export const routeProfileDefinitions: RouteProfile[] = [
     label: 'Sekundarstufe II',
     motivationAnchorGoalIds: [CANONICAL_GYM_BIOLOGY_MOTIVATION_GOAL_ID],
     terminalAutonomyClusterIds: CANONICAL_GYM_BIOLOGY_SEK2_PRACTICE_CLUSTER_IDS,
+    // These goals of single topics end in the closing task of their block, which stands beside its
+    // goals in the subject catalog and not in the collection of Abitur tasks.
+    terminalAutonomyGoalIds: [
+      '4b407d23-5cc9-5351-ba96-5c35bbb05ed3',
+      'e5dac9b7-1635-5049-942b-6acb89468229',
+      '2048c0d2-13d0-54be-8f6c-b09de36c7c2c',
+      '459f34a6-c9d7-511d-aa6f-62cf6ec43869',
+      '697381af-0bd8-5f48-a7a2-3fd895191a93',
+      '8fec7df6-0d34-5a8c-9a9b-ce55a120f465',
+      'f22d35e5-423f-5814-87bd-253bf8504857',
+      'e5aba706-3cfe-549c-985a-f8c8dc7e9eb3',
+    ],
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymBiologySek2Goal(goal)
       && !isMemoryGoal(goal)
@@ -2212,7 +2224,8 @@ function evaluateRouteEndpointCompositionVisibility(
   // Read the actual rendered targets for every isolated stage and every full course.
   const nationalSubject = profile.profileId === 'canonical-math-sek1' ? 'mathematik'
     : profile.profileId === 'canonical-physics-sek1' ? 'physik'
-      : profile.profileId === 'canonical-chemistry-sek2' ? 'chemie' : null
+      : profile.profileId === 'canonical-chemistry-sek2' ? 'chemie'
+        : profile.profileId === 'canonical-biology-sek2' ? 'biologie' : null
   const nationalTargets = new Map<string, Map<string, string>>()
   if (nationalSubject && (!compositionViewFiles || allViewEntries.some(({ view }) =>
     !view.scope.jurisdiction && view.landscapeId === profile.landscapeId))) {
@@ -6701,6 +6714,7 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-mathematik.json'))
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-physik.json'))
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-chemie.json'))
+  inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-biologie.json'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/explicitAtomicRouteEndpoints.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/compositionStageRouteMembership.ts'))
   inputs.readText(resolve(repoRoot, 'app/src/utils/learnerCompositionScopeMatching.ts'))

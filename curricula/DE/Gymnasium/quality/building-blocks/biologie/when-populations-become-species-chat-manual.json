@@ -1,0 +1,934 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "d493a9a6-1094-50ad-84dc-20bac857af2d",
+ "label": "when-populations-become-species",
+ "title": "Wann Populationen zu Arten werden",
+ "taskId": "0e36890b-245a-5e14-893a-c8253560b6c0",
+ "contentSha256": "sha256:ec388c9b1c1f451535247218677ba27a62a0b3fb88b525c3ef2e092ced3f8fad",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 55,
+   "firstGoalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 54
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+     "completed": true,
+     "turn": 56,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+     "completed": true,
+     "turn": 60,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 58,
+   "conversation": 11,
+   "stoppedAtGoalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 59,
+   "newLearningSession": true,
+   "resumedAtGoalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0e36890b-245a-5e14-893a-c8253560b6c0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dd46040d752c3a42ad19d5278c388de9ac2a3c4b51c841899c2c92a8dd2e9feb",
+    "rubricRevision": "sha256:6738efb8a51951e85c9f3ec377ad8e9e3224da599e351266ac1edb29824bf529",
+    "fingerprint": "sha256:f4c4c4648bacb10acd7197931a933c879e9cac5761159a752dd6a8d065d048b9",
+    "passedAt": "2026-12-25T08:40:44.001302Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 61,
+   "taskCoverage": 1,
+   "handedInTurn": 62,
+   "evaluatedInTurn": 62,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 62,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 62,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dd46040d752c3a42ad19d5278c388de9ac2a3c4b51c841899c2c92a8dd2e9feb",
+    "rubricRevision": "sha256:6738efb8a51951e85c9f3ec377ad8e9e3224da599e351266ac1edb29824bf529",
+    "fingerprint": "sha256:f4c4c4648bacb10acd7197931a933c879e9cac5761159a752dd6a8d065d048b9",
+    "passedAt": "2026-12-25T08:40:44.001302Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+   "toTitle": "Synthetische Evolutionstheorie auf Biodiversität und Artbildung anwenden",
+   "to": {
+    "block": "how-one-primate-species-becomes-two",
+    "unitId": "ec131638-c0cd-55a0-913d-8c3bc0cca390"
+   },
+   "turn": 63,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 54,
+   "goalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "0e36890b-245a-5e14-893a-c8253560b6c0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 63,
+   "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:38:18.551Z",
+   "endedAt": "2026-12-25T08:39:03.639Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:39:04.352Z",
+   "endedAt": "2026-12-25T08:41:08.326Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "40c4fcc3-eec6-5313-8bef-f7e98f9882f5": "Arten am Genfluss unterscheiden",
+  "002543f9-2d14-5c57-99b4-fb4bf7e53734": "Artbildungsmechanismen erklären",
+  "0e36890b-245a-5e14-893a-c8253560b6c0": "Zwei Düfte in den Dünen",
+  "435961b5-b02b-581c-b113-7368df2a44a9": "Synthetische Evolutionstheorie auf Biodiversität und Artbildung anwenden",
+  "19fe5734-ea3e-5e3f-bd69-692955787168": "Wissenschaftliche Wissensproduktion reflektieren"
+ },
+ "cost": {
+  "coachUsd": 0.8172,
+  "learnerUsd": 0.1976,
+  "totalUsd": 1.0148
+ },
+ "startedAt": "2026-12-25T08:38:18.551Z",
+ "finishedAt": "2026-12-25T08:41:08.326Z",
+ "transcript": [
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arten am Genfluss unterscheiden\n\nIm Zoo von Chester kam ein Elefantenkalb zur Welt. Die Mutter war eine Asiatische Elefantenkuh, der Vater ein Afrikanischer Savannenelefant. Gehören die Eltern damit zur selben Art?\n\nDie Geburt zeigt nur, dass diese Kreuzung möglich war. Beim populationsgenetischen Artbegriff fragst du etwas anderes: Wie weit reicht die Weitergabe von Allelen in der Natur? Regelmäßiger Austausch über fruchtbare Nachkommen spricht für eine gemeinsame Art. Die Frage ist also, ob das Jungtier die Allele beider Eltern selbst weitervererben kann.\n\nNoch eine Frage zur Methode: Woran erkennst du Austausch überhaupt? Flüge von Libellen zwischen zwei Teichen sagen wenig. Aussagekräftiger ist ein DNA-Vergleich vieler Abschnitte bei Jungen und Eltern. Nehmen wir an, bei 18 von 60 jungen Libellen am Westteich stammt ein Elternteil vom Ostteich. Das sind 18/60 = 30 %. Finden sich solche Familien auch in Gegenrichtung und pflanzen sich die Jungen mit beiden Gruppen fort, zählst du die Libellen trotz getrennter Teiche zu einer Art. Eine feste Prozentgrenze gibt es nicht, und eine kleine Stichprobe kann seltene Paarungen verpassen.\n\nJetzt bist du dran, mit der Aufgabe „Junge Fische im Schilf“:\n\nIn einem erfundenen See leben gestreifte und gefleckte Fische. Zwischen den Schilfstängeln finden sich in jedem Frühjahr auch Junge mit einem gestreiften und einem gefleckten Elternteil. Das zeigt ein DNA-Vergleich. Diese Jungen wachsen heran, bilden aber weder funktionsfähige Ei- noch Samenzellen. Innerhalb beider Gruppen sind die Nachkommen fruchtbar.\n\n1. Wie ordnest du die Fische nach dem populationsgenetischen Artbegriff ein? Prüfe dazu, wie weit ein Allel eines gestreiften Elternteils über die gemeinsamen Jungen weitergegeben werden kann.\n2. In einer zweiten Bucht kennt man bisher nur das Aussehen der Jungfische. Einige haben Streifen und Flecken. Wie weit trägt der Vergleich mit dem Schilf? Welche Daten würdest du dort erheben?\n\nWenn dir der Einstieg schwerfällt, sag Bescheid. Dann erkläre ich dir die Grundidee noch einmal an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Arten am Genfluss unterscheiden\n\nWillkommen zurück! Heute geht es um diese Frage: Wann gehören zwei Populationen nach dem **populationsgenetischen Artbegriff** zu einer Art?\n\n**Ausgangsfall:** Im Zoo von Chester kam ein Elefantenkalb zur Welt. Die Mutter war eine Asiatische Elefantenkuh, der Vater ein Afrikanischer Savannenelefant. Die Geburt zeigt, dass diese Kreuzung möglich war. Über die Fruchtbarkeit des Kalbs sagt sie aber nichts.\n\nBeim populationsgenetischen Artbegriff fragst du, wie weit Allele in der Natur zwischen Genpools weitergegeben werden. Ein regelmäßiger Austausch über fruchtbare Nachkommen spricht für eine gemeinsame Art.\n\nEin Beispiel dazu: Zwischen zwei Teichen fliegen Libellen hin und her. Bei 18 von 60 jungen Libellen am Westteich stammt ein Elternteil vom Ostteich. Das zeigt ein DNA-Vergleich vieler Abschnitte. Das sind 30 %. Solche Familien gibt es auch in Gegenrichtung, und die Jungen pflanzen sich mit beiden Gruppen fort. Das geht über viele Generationen so. Deshalb zählt man diese Libellen zu einer Art. Eine feste Prozentgrenze gibt es dafür nicht.\n\n**Deine Aufgabe: „Junge Fische im Schilf“**\n\nIn einem erfundenen See leben gestreifte und gefleckte Fische. Zwischen den Schilfstängeln finden sich jedes Frühjahr auch Junge mit einem gestreiften und einem gefleckten Elternteil. Das zeigt ein DNA-Vergleich. Diese Jungen wachsen heran, bilden aber weder funktionsfähige Ei- noch Samenzellen. Innerhalb beider Gruppen sind die Nachkommen fruchtbar.\n\n1. Wie ordnest du die Fische nach dem populationsgenetischen Artbegriff ein? Prüfe dazu, wie weit ein Allel eines gestreiften Elternteils über die gemeinsamen Jungen weitergegeben werden kann.\n2. In einer zweiten Bucht kennt man bisher nur das Aussehen der Jungfische. Einige haben Streifen und Flecken. Wie weit trägt der Vergleich mit dem Schilf? Welche Daten würdest du dort erheben?\n\nSchreib gern auf, was dir einfällt. Wenn du bei einem Teil unsicher bist, sag mir einfach, wo es hakt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+      "expectedStateVersion": 46
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einordnung der Fische**\n\nEs gibt zwar Junge mit einem gestreiften und einem gefleckten Elternteil, aber sie bilden keine funktionsfähigen Ei- oder Samenzellen. Ein Allel eines gestreiften Elternteils landet also in diesen Jungen und geht dort zu Ende. Es kann nicht an die nächste Generation weitergegeben werden, weder in die gestreifte noch in die gefleckte Gruppe. Das heißt: Es gibt keinen Genfluss zwischen den Genpools. Innerhalb jeder Gruppe sind die Nachkommen fruchtbar, dort fließen die Allele also weiter. Deshalb würde ich sagen: Es sind zwei getrennte Arten, obwohl sie sich verpaaren.\n\n**2. Zweite Bucht**\n\nDas Aussehen allein reicht nicht. Jungfische mit Streifen und Flecken könnten Mischlinge der ersten Generation sein, die unfruchtbar sind, wie im Schilf. Sie könnten aber auch fruchtbar sein und sich weiter verpaaren, dann gäbe es Genfluss und es wäre eine Art. Vom Aussehen kann ich das nicht unterscheiden. Der Vergleich mit dem Schilf trägt also nur, wenn auch dort die Jungen unfruchtbar sind.\n\nDaten, die ich erheben würde:\n- DNA-Vergleich vieler Abschnitte bei den Jungen und bei erwachsenen Fischen: Sind die Jungen wirklich Mischlinge, und gibt es auch erwachsene Tiere mit gemischten Allelen (zweite oder spätere Generation)?\n- Anteil der Mischlinge: Wie viele von z. B. 60 Jungen haben einen gestreiften und einen gefleckten Elternteil? Eine feste Prozentgrenze gibt es nicht, aber ich will sehen, ob es regelmäßig über mehrere Jahre passiert.\n- Fruchtbarkeit: Bilden die Mischlinge Keimzellen, und haben sie selbst Nachkommen? Das könnte man z. B. an den Geschlechtsorganen oder an Elternschaftstests der nächsten Generation prüfen.\n- Gibt es Mischlinge auch in Gegenrichtung, also gestreifte Mutter mit gefleckten Vater und umgekehrt?\n\nWenn die Mischlinge dort fruchtbar sind und ihre Allele über Generationen in beide Gruppen gelangen, würde ich sie zu einer Art zählen. Wenn nicht, wären es zwei Arten.",
+   "coach": [
+    "Sehr gut, das war stark. Nach meiner Einschätzung hast du das Ziel „Arten am Genfluss unterscheiden“ gemeistert, und ich habe es gespeichert.\n\n- **Allel-Weg:** Du hast erklärt, dass ein Allel des gestreiften Elternteils in den gemeinsamen Jungen ankommt und dort endet. Diese Jungen bilden keine funktionsfähigen Keimzellen. Zwischen den Genpools gibt es also keinen Genfluss.\n- **Zuordnung:** Du hast die Fische trotz natürlicher Paarungen als zwei Arten eingeordnet. Den Grund hast du in der fehlenden Fruchtbarkeit der Mischlinge gesehen.\n- **Grenzen in der zweiten Bucht:** Du hast erkannt, dass das Aussehen nichts über die Fruchtbarkeit sagt. Deine Daten waren passend: ein DNA-Vergleich vieler Abschnitte, der Anteil der Mischlinge über mehrere Jahre, Fruchtbarkeits- und Elternschaftstests und der Austausch in beide Richtungen.\n\nWie geht es weiter? Als Nächstes schlage ich **„Artbildungsmechanismen erklären“** vor: allopatrische und sympatrische Artbildung. Passt das für dich, oder möchtest du noch bei Fragen zu diesem Ziel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "40c4fcc3-eec6-5313-8bef-f7e98f9882f5",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "002543f9-2d14-5c57-99b4-fb4bf7e53734"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Artbildungsmechanismen erklären\n\nJetzt geht es darum, **wie** aus einer Population zwei Arten werden. Dafür gibt es zwei Wege.\n\n**Allopatrische Artbildung (mit räumlicher Trennung):** Grüne Vögel leben in einem Wald. Ein breiter Fluss teilt ihn, und die Vögel überqueren ihn nicht. Der Genfluss bricht ab. Auf jeder Seite entstehen durch Mutation und Rekombination neue erbliche Unterschiede. Am felsigen Ufer bevorzugen die Weibchen vielleicht violette Männchen, am bewaldeten Ufer bleiben grüne im Vorteil. Der Fluss allein macht die Gruppen noch nicht zu Arten. Ändert er seinen Lauf und die Gruppen treffen wieder aufeinander, kann die Partnerwahl den Genfluss dauerhaft begrenzen. Eine solche Barriere nennt man **Fortpflanzungsbarriere**.\n\n**Sympatrische Artbildung (im selben Gebiet):** Auf einer Wiese waren anfangs alle Vögel grün. Sie unterschieden sich aber erblich in ihrer Futtervorliebe, die einen für Beeren, die anderen für Blüten. Es paaren sich vor allem Tiere mit ähnlichen Vorlieben. Haben die Spezialisten mehr Junge als Tiere, die beide Quellen schlecht nutzen, verstärkt Selektion die Trennung. Bleibt der Genfluss gering, können im selben Gebiet neue Arten entstehen.\n\n**Vorsicht:** „Heute leben sie zusammen, also entstanden sie auch hier zusammen“ ist ein Fehlschluss. Getrennte Gruppen können später wieder aufeinandertreffen. Wo die Vorfahren lebten, verraten die heutigen Farben allein nicht.\n\n**Deine Aufgabe: „Wann zirpen die Grillen?“**\n\nBei erfundenen Grillen ist die Tageszeit der Paarung erblich mitbestimmt. Auf einer Wiese paaren sich einige Tiere nur in der Dämmerung, andere erst tief in der Nacht. Dazwischen jagen besonders viele Fledermäuse. Grillen, die dann zirpen, werden oft gefressen, bevor sie sich paaren.\n\n1. Erkläre einen sympatrischen Weg von einer Population zu zwei Arten.\n2. Wie könnte eine lange Trennung auf Inseln mit unterschiedlichen Jagdzeiten der Fledermäuse zu einem ähnlichen Ergebnis führen?\n3. In einem Vergleich treffen paarungsbereite Tiere beider Gruppen zur selben Zeit aufeinander. Sie paaren sich dann ebenso häufig miteinander wie Tiere derselben Gruppe und haben fruchtbare Junge. Was verrät dir das über die heutige Barriere und darüber, wo sie entstanden sein könnte?\n\nSchreib einfach los. Wenn du bei einem Teil unsicher bist, sag mir, wo es hakt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+      "expectedStateVersion": 48
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für heute! Du hast „Arten am Genfluss unterscheiden“ gemeistert, und das ist gespeichert. Die Grillen-Aufgabe liegt bereit, wenn du weitermachst. Starte dazu auf skillpilot.com einfach wieder „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Artbildungsmechanismen erklären\n\nDu hast schon Genfluss und die Grundprinzipien der Evolution gelernt. Darauf bauen wir jetzt auf.\n\n**Kurz zur Idee:** Eine neue Art entsteht, wenn der Genfluss zwischen Gruppen dauerhaft abbricht oder stark sinkt. Es gibt dafür zwei Wege:\n- **Allopatrisch:** Zuerst trennt ein Hindernis die Gruppen räumlich, zum Beispiel ein Fluss. Danach entwickeln sie sich getrennt weiter. Hält die Partnerwahl den Genfluss auch nach dem Wiedertreffen niedrig, ist eine Fortpflanzungsbarriere entstanden.\n- **Sympatrisch:** Die Gruppen leben im selben Gebiet. Erbliche Unterschiede, etwa bei der Nahrung, plus Selektion und Partnerwahl lassen den Genfluss sinken.\n\n**Aufgabe: Wann zirpen die Grillen?**\n\nBei erfundenen Grillen ist die Tageszeit der Paarung erblich mitbestimmt. Auf einer Wiese paaren sich einige Tiere nur in der Dämmerung, andere erst tief in der Nacht. Dazwischen jagen besonders viele Fledermäuse. Grillen, die dann zirpen, werden oft gefressen, bevor sie sich paaren.\n\n1. Erkläre einen sympatrischen Weg von einer Population zu zwei Arten.\n2. Wie könnte eine lange Trennung auf Inseln mit unterschiedlichen Jagdzeiten der Fledermäuse zu einem ähnlichen Ergebnis führen?\n3. In einem Vergleich treffen paarungsbereite Tiere beider Gruppen zur selben Zeit aufeinander. Sie paaren sich dann ebenso häufig miteinander wie Tiere derselben Gruppe und haben fruchtbare Junge. Was verrät dir das über die heutige Barriere und darüber, wo sie entstanden sein könnte?\n\nAntworte gern in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich dir genau diesen Teil."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+      "expectedStateVersion": 48
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Sympatrischer Weg:**\nAuf der Wiese gibt es erblich bedingt zwei Gruppen: Dämmerungs-Grillen und Nacht-Grillen. Die Fledermäuse fressen die Tiere, die dazwischen zirpen, also werden Zwischenformen selektiert. Übrig bleiben vor allem die beiden Extreme. Weil Dämmerungs-Grillen sich nur mit Dämmerungs-Grillen paaren können, weil sie zur gleichen Zeit aktiv sind, und Nacht-Grillen nur mit Nacht-Grillen, sinkt der Genfluss zwischen den Gruppen. Mit der Zeit sammeln sich in beiden Gruppen unterschiedliche Mutationen an, und die Gruppen werden genetisch immer verschiedener. Am Ende sind es zwei Arten, obwohl sie im selben Gebiet leben.\n\n**2. Allopatrischer Weg über Inseln:**\nAuf zwei getrennten Inseln gibt es keinen Genfluss. Jagen die Fledermäuse auf Insel A in der Dämmerung, werden dort die Dämmerungs-Grillen gefressen, und es setzen sich eher die Nacht-Grillen durch. Jagen sie auf Insel B tief in der Nacht, ist es umgekehrt. Dazu kommen unterschiedliche Mutationen und Zufall (Gendrift). So werden die Populationen über lange Zeit verschieden, und die Paarungszeiten passen irgendwann nicht mehr zusammen. Treffen die Gruppen später wieder aufeinander, paaren sie sich kaum noch miteinander, und es sind zwei Arten.\n\n**3. Was der Vergleich verrät:**\nWenn sich die Tiere bei gleicher Paarungszeit genauso oft miteinander paaren und fruchtbare Junge haben, gibt es keine Barriere in der Partnerwahl, im Körperbau oder bei der Fruchtbarkeit. Die einzige heutige Barriere ist die unterschiedliche Paarungszeit. Das ist eine zeitliche Isolation vor der Paarung. Genetisch sind die Gruppen also noch nicht so verschieden, dass sie sich nicht mehr kreuzen können. Die Barriere ist wahrscheinlich noch jung und wohl am ehesten sympatrisch entstanden, durch die Selektion der Fledermäuse auf der gleichen Wiese. Ganz sicher kann ich das aber nicht sagen, denn auch nach einer kurzen räumlichen Trennung könnte die Zeitverschiebung entstanden sein.",
+   "coach": [
+    "Das Lernziel „Artbildungsmechanismen erklären“ ist aus meiner Sicht gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Sympatrischer Weg:** Du hast die Selektion gegen die mittleren Paarungszeiten mit dem sinkenden Genfluss auf derselben Wiese verknüpft.\n- **Allopatrischer Weg:** Du hast die räumliche Trennung auf den Inseln sauber von der später wirksamen zeitlichen Barriere unterschieden.\n- **Vergleich:** Du hast richtig gefolgert, dass die heutige Barriere allein die Paarungszeit ist. Außerdem hast du selbst gemerkt, dass der Ursprungsort offen bleibt.\n\nEin kleiner Punkt zur Schärfung: Der Vergleich zeigt nur, welche Barriere heute wirkt. Dass sie „wohl jung“ ist oder „am ehesten sympatrisch“ entstand, lässt sich daraus nicht ableiten. Deine Einschränkung am Schluss war deshalb genau richtig. Du hättest die Vermutung auch ganz weglassen können.\n\nAls Nächstes schlägt das System die Aufgabe „Zwei Düfte in den Dünen“ vor. Das ist eine Prüfung, in der du Pflanzen nach dem Genfluss Arten zuordnest, eine Fortpflanzungsbarriere erschließt und Wege der Artbildung vergleichst. Passt das für dich, oder möchtest du erst noch Fragen zur Artbildung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+      "expectedStateVersion": 48
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0e36890b-245a-5e14-893a-c8253560b6c0"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Düfte in den Dünen\n\nDas ist eine Prüfung wie eine Klausur. Du kannst maximal **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie am Ende einmal gesammelt ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Du kannst schriftlich antworten. Zeichnungen sind nicht verlangt.\n\n---\n\nIn einem erfundenen Küstengebiet wachsen auf der Norddüne und der Süddüne Pflanzen mit Zitronenduft und Pflanzen mit Honigduft durcheinander. Der Duft ist erblich. Alle blühen gleichzeitig. Nur Insekten übertragen den Pollen, den Blütenstaub mit den männlichen Erbanlagen. Jede Pflanze braucht Pollen von einer anderen Pflanze, um Samen zu bilden. Aus den Samen wachsen die Jungpflanzen.\n\n**A · Wer hat mit wem Nachkommen?**\n\nEin Team bestimmt im Freiland über viele Generationen anhand der DNA die Eltern junger Pflanzen. Die Tabelle zeigt Beispieldaten und unterscheidet bei Eltern aus verschiedenen Gruppen nicht danach, welche Pflanze den Pollen lieferte.\n\n| Herkunft der Eltern | Untersuchte Jungpflanzen |\n| --- | --- |\n| gleiche Düne, gleicher Duft | 864 |\n| verschiedene Dünen, beide Zitrone | 156 |\n| verschiedene Dünen, beide Honig | 132 |\n| verschiedene Düfte, alle Standorte zusammen | 0 |\n\nIn beiden Duftgruppen gibt es in jeder Generation Jungpflanzen mit Eltern von verschiedenen Dünen. Diese Jungpflanzen geben ihre Erbanlagen später auch bei Kreuzungen mit anderen Pflanzen desselben Dufts auf beiden Dünen weiter.\n\n**Frage 1:** Wie würdest du die vier Gruppen nach dem populationsgenetischen Artbegriff ordnen? Begründe deine vorläufige Einteilung mit den Daten und gehe darauf ein, wie sicher sie ist. Nenne für jede Duftgruppe die Zahl der Jungpflanzen mit Eltern von verschiedenen Dünen.\n\nAuf beiden Dünen deckt das Team Blüten ab, damit keine Insekten an sie gelangen. Es überträgt Pollen von Hand und hält dabei Pollenmenge und Alter der Blüten vergleichbar. Bei gleichem Duft entstehen aus 180 bestäubten Blüten 144 Früchte mit Samen, bei verschiedenem Duft aus 180 Blüten 141. Ohne Pollen bleiben die abgedeckten Blüten ohne Frucht. Aus beiden Kreuzungen wachsen fruchtbare Pflanzen heran.\n\n**Frage 2:** Wo auf dem Weg vom Blütenbesuch bis zum fruchtbaren Nachwuchs liegt vermutlich die Barriere in der Natur? Begründe mit dem Vergleich und nenne eine Beobachtung an frei fliegenden Insekten, mit der du deine Vermutung prüfen könntest.\n\nFür die Vergangenheit nimmt das Team an, dass es auch Pflanzen mit einem erblichen Mischduft gab. Diese Blüten erhielten damals viel weniger Besuch als Blüten mit reinem Duft. Ob das für die Fortpflanzung einen Unterschied machte, ist offen.\n\n**Frage 3:** Wie könnte die Vorliebe von Insekten für bestimmte Düfte zur Artbildung geführt haben? Vergleiche einen sympatrischen mit einem allopatrischen Verlauf. Erkläre, unter welcher Bedingung weniger Besuche Pflanzen mit Mischduft bei der Fortpflanzung benachteiligen. Welcher Befund zur früheren Verteilung der Pflanzen würde eher für einen der Wege sprechen?\n\n**B · Eine Spur aus der Vergangenheit**\n\nIn beiden Duftgruppen kommt dasselbe seltene Allel für eine Blattform vor. Es ist schon in Proben der gemeinsamen Ausgangspopulation nachgewiesen. „Beide Gruppen tragen eine alte Genvariante“, sagt eine Schülerin. „Dass sie heute noch in beiden vorkommt, beweist, dass die Gruppen immer noch Erbanlagen austauschen.“\n\n**Frage 4:** Prüfe die Beweiskraft dieses Allels. Welcher Befund an im Freiland entstandenen Jungpflanzen und ihren Nachkommen würde belegen, dass Allele heute von einer Duftgruppe in die andere gelangen und dort weitervererbt werden?\n\n---\n\nSchick mir deine Antworten, wenn du fertig bist. Gib bitte an, ob es deine vollständige Abgabe ist. Wenn du nur einen Teil schickst, frage ich nach, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0e36890b-245a-5e14-893a-c8253560b6c0",
+      "expectedStateVersion": 49
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e36890b-245a-5e14-893a-c8253560b6c0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "435961b5-b02b-581c-b113-7368df2a44a9"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e36890b-245a-5e14-893a-c8253560b6c0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Frage 1: Einteilung nach dem populationsgenetischen Artbegriff**\n\nEine Art ist eine Gruppe von Populationen, die über Genfluss einen gemeinsamen Genpool teilen.\n\n- Zitronenduft von Nord- und Süddüne gehören zu einem Genpool. 156 Jungpflanzen haben Eltern von verschiedenen Dünen, und diese geben ihre Gene auf beiden Dünen weiter.\n- Honigduft von Nord- und Süddüne gehören ebenfalls zu einem Genpool. Hier sind es 132 Jungpflanzen mit Eltern von verschiedenen Dünen.\n- Zwischen den Duftgruppen gibt es in den Daten keinen Genfluss: 0 Jungpflanzen.\n\nDie vier Gruppen sind also zwei Fortpflanzungsgemeinschaften, nämlich Zitrone (Nord und Süd) und Honig (Nord und Süd).\n\nRechenweg: 864 + 156 + 132 = 1152 Jungpflanzen mit Eltern gleichen Dufts. Davon haben (156 + 132) / 1152 = 288 / 1152 = 25 % Eltern von verschiedenen Dünen. Der Genfluss über die Dünen hinweg ist also deutlich vorhanden. Bei verschiedenen Düften finde ich 0.\n\nWie sicher ist die Einteilung? Sie ist nur vorläufig.\n- 0 heißt „nicht beobachtet“, nicht „unmöglich“. Ein sehr kleiner Genfluss könnte in dieser Stichprobe unentdeckt bleiben.\n- Es sind Beispieldaten, und die Handbestäubung zeigt, dass Kreuzungen grundsätzlich möglich sind.\n- Nach dem populationsgenetischen Begriff zählt aber der tatsächliche Genfluss in der Natur, und der ist praktisch null.\n\n**Frage 2: Lage der Barriere**\n\nRechenweg:\n- Gleicher Duft: 144 / 180 = 0,80, also 80 %.\n- Verschiedener Duft: 141 / 180 = 0,783, also etwa 78 %.\n- Der Unterschied beträgt 3 Früchte, also 1,7 Prozentpunkte.\n- Bei 180 Blüten schwankt die Fruchtzahl allein durch Zufall um etwa √(180 · 0,8 · 0,2) ≈ 5 Früchte. Die 3 Früchte Unterschied sind also vermutlich Zufall.\n\nNach dem Pollentransfer gibt es demnach keine nennenswerte Barriere. Befruchtung, Samen- und Fruchtbildung klappen genauso gut, und die Nachkommen sind fruchtbar. Die Barriere liegt vermutlich vor dem Pollentransfer, nämlich im Verhalten der Insekten. Sie besuchen bevorzugt einen Duft und übertragen den Pollen so meist innerhalb der Duftgruppe. Das ist eine Barriere vor der Befruchtung.\n\nPrüfung: Ich beobachte frei fliegende Insekten und notiere, welche Blüte sie nach einer Zitronenblüte (bzw. Honigblüte) als Nächstes anfliegen. Meine Vermutung stimmt, wenn sie fast immer beim selben Duft bleiben und selten wechseln. Zusätzlich könnte ich den Pollen auf den Insekten untersuchen.\n\n**Frage 3: Insektenvorlieben und Artbildung**\n\nSympatrisch: Die Düfte entstehen auf derselben Düne. Insekten bevorzugen bestimmte Düfte, deshalb wird Pollen vor allem innerhalb des gleichen Dufts übertragen und der Genfluss sinkt. Mischduft-Pflanzen werden selten besucht. Das ist Selektion gegen die Zwischenform, sodass nur die zwei reinen Düfte übrig bleiben. Mutationen sammeln sich dann in beiden Gruppen getrennt an, bis zwei Arten entstehen.\n\nAllopatrisch: Nord- und Süddüne waren zeitweise getrennt, zum Beispiel mit verschiedenen Insekten. Auf jeder Düne setzte sich durch Selektion und Zufall (Gendrift) ein anderer Duft durch, ohne Genfluss dazwischen. Kommen die Gruppen später wieder zusammen, besuchen die Insekten weiter nach Duftvorliebe, und der Genfluss bleibt niedrig.\n\nBedingung für den Nachteil: Weniger Besuche schaden dem Mischduft nur, wenn die Fortpflanzung durch Pollen begrenzt ist. Wenn ein Besuch zu wenig Pollen bringt und deshalb weniger Samen entstehen, haben diese Pflanzen weniger Nachkommen. Hätten die Blüten trotz weniger Besuche genug Pollen, gäbe es keinen Nachteil und keine Selektion gegen den Mischduft.\n\nBefund zur früheren Verteilung:\n- Wenn alte Proben zeigen, dass beide Düfte (und der Mischduft) schon früh auf derselben Düne durcheinander wuchsen, spricht das eher für den sympatrischen Weg.\n- Wenn früher Zitrone nur auf einer Düne und Honig nur auf der anderen wuchs, spricht das eher für den allopatrischen Weg.\n\nEine heutige Mischung allein würde nichts beweisen, weil sie auch durch spätere Wiederbegegnung entstanden sein kann.\n\n**Frage 4: Beweiskraft des Allels**\n\nDas Allel beweist nichts. Es steckt schon in der gemeinsamen Ausgangspopulation und kann einfach von dort in beiden Gruppen erhalten geblieben sein, also durch gemeinsame Abstammung und nicht durch heutigen Austausch. Die Schülerin verwechselt gemeinsame Herkunft mit aktuellem Genfluss.\n\nEin Beleg wäre ein Marker-Allel, das nur in einer Duftgruppe vorkommt, zum Beispiel ein neues Allel, das erst nach der Trennung entstanden ist. Ich müsste es bei im Freiland entstandenen Jungpflanzen der anderen Duftgruppe finden, die laut DNA-Elternanalyse einen Elternteil aus der anderen Gruppe haben. Diese Pflanzen müssten dann blühen, fruchtbare Nachkommen haben und das Allel an ihre Nachkommen weitergeben, am besten an Rückkreuzungen mit ihrer eigenen Duftgruppe. Das müsste in mehreren Fällen vorkommen, damit Zufall und Neumutation ausgeschlossen sind. Dann wäre belegt, dass Allele heute von einer Gruppe in die andere gelangen und dort weitervererbt werden. Die Tabelle zeigt bisher 0 solche Jungpflanzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Zwei Düfte in den Dünen“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 · Einteilung | 3 / 3 | Du hast zwei Fortpflanzungsgemeinschaften nach Duft begründet, jeweils über Nord- und Süddüne hinweg. Dazu hast du 156 und 132 Jungpflanzen genannt. Dass die 0 nur „nicht beobachtet“ heißt, hast du als Grenze der Stichprobe benannt. |\n| A2 · Barriere | 3 / 3 | Du hast erkannt, dass 80 % zu 78 % Fruchtansatz keinen relevanten Unterschied zeigen. Deshalb liegt die Barriere vor der Pollenübertragung, also im Verhalten der Insekten. Deine Prüfidee war, zu beobachten, welchen Duft ein Insekt nach einer Blüte als Nächstes anfliegt. |\n| A3 · Wege der Artbildung | 3 / 3 | Du hast beide Wege klar gegenübergestellt. Außerdem hast du die Bedingung genannt, unter der weniger Besuche den Mischduft benachteiligen: Das gilt nur, wenn die Fortpflanzung durch Pollen begrenzt ist. Dazu hast du zwei Befunde zur früheren Verteilung genannt und betont, dass die heutige Mischung allein nichts beweist. |\n| B · Altes Allel | 3 / 3 | Du hast gemeinsame Herkunft von aktuellem Genfluss getrennt. Dein Beleg war ein Marker-Allel, das nur in einer Gruppe vorkommt. Du müsstest es bei Freilandpflanzen mit Eltern aus beiden Gruppen und in deren Nachkommen finden. |\n\n**Vergleich mit der Musterlösung:** Dein Gedankengang deckt sich mit ihr. Der Zufallsvergleich bei den Früchten (etwa ±5 bei 180 Blüten) war dein eigener, guter Zusatz. Die Musterlösung nennt als Beispiel für den allopatrischen Weg eine Meeresbucht. Du hast stattdessen die zeitweise Trennung von Nord- und Süddüne genommen. Das ist gleichwertig.\n\nAls Nächstes schlägt das System „Synthetische Evolutionstheorie auf Biodiversität und Artbildung anwenden“ vor. Möchtest du dort weitermachen, oder bleibst du noch für Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0e36890b-245a-5e14-893a-c8253560b6c0"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0e36890b-245a-5e14-893a-c8253560b6c0",
+      "expectedStateVersion": 50,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0e36890b-245a-5e14-893a-c8253560b6c0",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "435961b5-b02b-581c-b113-7368df2a44a9"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 40
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Synthetische Evolutionstheorie auf Biodiversität und Artbildung anwenden\n\nJetzt setzt du alles zusammen. Die synthetische Evolutionstheorie erklärt Artbildung als Zusammenspiel mehrerer Faktoren:\n- **Mutation und Rekombination** liefern erbliche Unterschiede.\n- **Selektion und genetische Drift** verändern die Häufigkeit von Allelen.\n- **Genfluss** gleicht Unterschiede zwischen Populationen aus.\n- **Isolation und Fortpflanzungsbarrieren** halten die Genpools getrennt.\n\nAm Beispiel von Eidechsen auf zwei Inseln: Solange noch Tiere auf Ästen zwischen den Inseln treiben, mischt der Genfluss die Populationen. Sind die Inseln isoliert, kann auf der einen Insel Selektion (Vögel entdecken grüne Tiere seltener) ein Allel häufiger machen. Auf der anderen kann Drift (nach einem Sturm bleiben nur wenige Tiere übrig) dasselbe Allel zufällig verlieren. Zwei Arten sind es erst, wenn die Gruppen bei erneutem Kontakt dauerhaft getrennte Fortpflanzungsgemeinschaften bleiben. Der Farbunterschied allein reicht dafür nicht.\n\n**Aufgabe: Käfer auf benachbarten Sträuchern**\n\nIn einem erfundenen Beispiel paaren sich Käfer dort, wo sie fressen und Eier legen. In derselben Hecke wachsen Sträucher mit weichen und mit zähen Blättern. Manche Käfer bevorzugen weiche Blätter, andere zähe. Die Vorliebe und die Fähigkeit der Larven, die Blätter zu verdauen, sind teilweise erblich.\n\nDie Beispieldaten zeigen, wie viele von jeweils 60 Larven erwachsen werden:\n\n| Was verdaut die Larve besonders gut? | auf weichen Blättern | auf zähen Blättern |\n| --- | --- | --- |\n| weiche Blätter | 42 | 12 |\n| zähe Blätter | 18 | 36 |\n\n1. Erkläre anhand der Daten, welche Kombinationen aus Vorliebe der Eltern und Verdauung der Larven beim Überleben im Vorteil sind. Wie könnten solche Kombinationen entstehen und zur Artbildung in der Hecke beitragen?\n2. Nun fliegen die Käfer zur Paarung alle an denselben Baum und wählen ihre Partner unabhängig von der Nahrung. Was ändert das an deiner Erklärung?\n\nAntworte gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich genau diesen Teil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+      "expectedStateVersion": 52
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

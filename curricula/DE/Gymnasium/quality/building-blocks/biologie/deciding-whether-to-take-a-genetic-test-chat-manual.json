@@ -1,0 +1,1142 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "1d58365a-49d9-5658-b20d-78f07a19f9ad",
+ "label": "deciding-whether-to-take-a-genetic-test",
+ "title": "Für oder gegen einen Gentest entscheiden",
+ "taskId": "f8cfc35f-810d-5877-8b85-60b34ff6cd53",
+ "contentSha256": "sha256:f7d0d3736948b86c8e5bcdef608a145e6a966b58e58b80f679002b486b2caeac",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5af96a18dcb57ac55e07f0549e9e24704a9230e07648b2bf3ee5e9e2f1c9a21e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 8,
+  "sequence": [
+   "how-cells-copy-their-dna",
+   "transcription-and-translation-in-eukaryotes",
+   "how-gene-mutations-change-traits",
+   "gene-activity-in-specialised-cells",
+   "inheritance-patterns-and-genetic-tests",
+   "which-values-matter-in-genetic-testing",
+   "deciding-whether-to-take-a-genetic-test",
+   "genetic-counselling-about-gene-therapy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-gk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:ab78c5ac151df1ed32091e61ea2c53aabdb58f87879d23ab2198a644824f4884",
+   "sha256": "sha256:f48cee96379f5f8543c8eab8804bceec5acaee79ac6004bdd6b55b70c236f422",
+   "bytes": 384025,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 73,
+   "firstGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 72
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+     "completed": true,
+     "turn": 75,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+     "completed": true,
+     "turn": 80,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9a0b6a24-2946-50ca-8a2a-703735650e5a",
+     "completed": true,
+     "turn": 82,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 77,
+   "conversation": 13,
+   "stoppedAtGoalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 78,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f8cfc35f-810d-5877-8b85-60b34ff6cd53",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a3fac58a615d1bedf9652f95e7c29e68ea299e15c354821c8246d2691dd7eb68",
+    "rubricRevision": "sha256:a1b88b9967ab33abf5cf007ad6706e579e0964999268c1495a3b734fbe604c25",
+    "fingerprint": "sha256:4bf8bacfba08c0fa5e6ed0e686b6f8be5542afbad498dd7b74412f79b627b341",
+    "passedAt": "2026-12-25T08:45:03.511652Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 83,
+   "taskCoverage": 1,
+   "handedInTurn": 84,
+   "evaluatedInTurn": 84,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 84,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 84,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a3fac58a615d1bedf9652f95e7c29e68ea299e15c354821c8246d2691dd7eb68",
+    "rubricRevision": "sha256:a1b88b9967ab33abf5cf007ad6706e579e0964999268c1495a3b734fbe604c25",
+    "fingerprint": "sha256:4bf8bacfba08c0fa5e6ed0e686b6f8be5542afbad498dd7b74412f79b627b341",
+    "passedAt": "2026-12-25T08:45:03.511652Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+   "toTitle": "Genetische Beratung",
+   "to": {
+    "block": "genetic-counselling-about-gene-therapy",
+    "unitId": "33bab32e-104a-5fbd-980f-8117d9e6d385"
+   },
+   "turn": 85,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 72,
+   "goalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 76,
+   "goalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 81,
+   "goalId": "9a0b6a24-2946-50ca-8a2a-703735650e5a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 83,
+   "goalId": "f8cfc35f-810d-5877-8b85-60b34ff6cd53",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 85,
+   "goalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:42:26.472Z",
+   "endedAt": "2026-12-25T08:43:08.861Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:43:09.556Z",
+   "endedAt": "2026-12-25T08:45:25.360Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f": "Evidenzbasiert biologisch argumentieren",
+  "f0969375-476b-5de3-91c0-3031de7c50d1": "Kriteriengeleitete Entscheidungen treffen",
+  "9a0b6a24-2946-50ca-8a2a-703735650e5a": "Bewertungsprozesse ethisch reflektieren",
+  "f8cfc35f-810d-5877-8b85-60b34ff6cd53": "Ein Eintrag im Kalender",
+  "9dc56d7d-3321-55b6-8988-cfc74abdc341": "Genetische Beratung",
+  "3891b735-9d0d-5eef-b653-6ad58b9181f6": "Gentherapie prinzipiell erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8966,
+  "learnerUsd": 0.2487,
+  "totalUsd": 1.1453
+ },
+ "startedAt": "2026-12-25T08:42:26.472Z",
+ "finishedAt": "2026-12-25T08:45:25.360Z",
+ "transcript": [
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Evidenzbasiert biologisch argumentieren\n\nHier geht es darum, im Gespräch über biologische Fragen mit **Belegen** und **Begründungen** zu argumentieren. Du prüfst, was Daten wirklich zeigen, und korrigierst deine Einschätzung, wenn neue Informationen kommen.\n\n**Beispiel:** Elif fragt in der Beratung: „Wenn ich das Gleiche geerbt habe wie mein Bruder, werde ich dann in den nächsten Jahren krank?“ Beispieldaten: Von 40 Menschen mit der Variante erkrankten 24, von 80 ohne sie erkrankten 8. Elif sagt: „Dreimal so viele, das ist eindeutig.“ Ihr Bruder wendet ein, die Gruppen seien verschieden groß.\n\n- **Beleg:** Für einen fairen Vergleich brauchst du die Anteile. Mit der Variante waren es 24/40 = 60 %, ohne sie 8/80 = 10 %.\n- **Begründung:** Der Anteil ist sechsmal so groß. Trotzdem erkrankten 16 Menschen mit der Variante nicht. Daraus folgt kein sicherer Verlauf für Elif selbst.\n\nEin Beleg sagt, was in den Daten steht. Die Begründung erklärt, was daraus folgt und was offenbleibt.\n\n**Deine Aufgabe:**\n\nLiv und ihr Cousin lesen einen erfundenen Bericht über Erwachsene mit derselben Genvariante. Untersucht wurde, wie viele von ihnen eine bestimmte Krankheit entwickeln. Zu Beginn hatte niemand Beschwerden. In der Kurzfassung steht, dass von 15 Personen mit Abschlussbefund 8 im Beobachtungszeitraum erkrankten. Ihr Cousin schreibt ihr: „Dann ist in dieser Zeit mehr als die Hälfte der ganzen Gruppe erkrankt.“\n\n1. Antworte als Liv. Für wen stimmt der Satz sicher? Welche Angabe fehlt dir, um ihn für die ganze Gruppe zu prüfen?\n2. Im vollständigen Bericht steht, dass anfangs 20 Personen teilnahmen. Über die übrigen gibt es keine Angaben zum Verlauf. Schreibe dem Cousin noch einmal. Prüfe deine erste Einschätzung und zeige mit zwei möglichen Erkrankungszahlen, was für die ganze Gruppe offenbleibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9dc56d7d-3321-55b6-8988-cfc74abdc341"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Evidenzbasiert biologisch argumentieren\n\nWeiter geht es mit einer Übung: **Wer fehlt in der Auswertung?**\n\nLiv und ihr Cousin lesen einen erfundenen Bericht über Erwachsene mit derselben Genvariante. Untersucht wurde, wie viele von ihnen eine bestimmte Krankheit entwickeln. Zu Beginn hatte niemand Beschwerden. In der Kurzfassung steht, dass von 15 Personen mit Abschlussbefund 8 im Beobachtungszeitraum erkrankten. Ihr Cousin schreibt ihr: „Dann ist in dieser Zeit mehr als die Hälfte der ganzen Gruppe erkrankt.“\n\n**Aufgabe 1:** Antworte als Liv. Für wen stimmt der Satz sicher? Welche Angabe fehlt dir, um ihn für die ganze Gruppe zu prüfen?\n\nSchreib mir gern zuerst deine Antwort. Wenn du lieber erst eine Erklärung hören möchtest, sag einfach Bescheid. Danach folgt der zweite Teil der Aufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9dc56d7d-3321-55b6-8988-cfc74abdc341"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hallo Cousin, der Satz stimmt sicher nur für die 15 Personen mit Abschlussbefund: 8 von 15 sind erkrankt, und das ist mehr als die Hälfte (7,5 wären genau die Hälfte). Für die ganze Gruppe kann ich ihn noch nicht prüfen, denn mir fehlt die Angabe, wie viele Personen insgesamt am Anfang dabei waren und was mit denen ohne Abschlussbefund passiert ist (ausgestiegen, umgezogen, erkrankt?). Wären es z. B. 20 gewesen, wären 8 von 20 nur 40 % und damit weniger als die Hälfte.",
+   "coach": [
+    "Das ist eine saubere Antwort. Der Satz stimmt sicher für die 15 Personen mit Abschlussbefund. Du nennst auch die fehlende Angabe, nämlich wie viele Personen insgesamt dabei waren und was mit den übrigen passiert ist.\n\n**Aufgabe 2:** Im vollständigen Bericht steht, dass anfangs **20 Personen** teilnahmen. Über die übrigen 5 gibt es keine Angaben zum Verlauf.\n\nSchreib dem Cousin noch einmal:\n- Prüfe deine erste Einschätzung am vollständigen Bericht.\n- Zeige mit **zwei möglichen Erkrankungszahlen für die ganze Gruppe von 20**, was offenbleibt.\n\nAchte dabei darauf, was die 5 Personen ohne Angaben jeweils für das Ergebnis bedeuten könnten. Deine 8 von 20 ist nur einer von mehreren möglichen Fällen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hallo Cousin,\n\nam vollständigen Bericht sehe ich: Meine erste Einschätzung bleibt richtig, aber nur für die 15 Personen mit Abschlussbefund. Dort sind 8 von 15 erkrankt, das ist mehr als die Hälfte. Für die ganze Gruppe von 20 stimmt dein Satz nicht sicher, weil über 5 Personen nichts bekannt ist. „Mehr als die Hälfte\" hieße hier mindestens 11 von 20 (die Hälfte wären 10).\n\nZwei mögliche Erkrankungszahlen:\n\n1. **Keine der 5 ist erkrankt:** Dann sind es 8 von 20 = 40 %. Das ist weniger als die Hälfte, dein Satz wäre falsch.\n2. **Alle 5 sind erkrankt:** Dann sind es 8 + 5 = 13 von 20 = 65 %. Das ist mehr als die Hälfte, dein Satz wäre richtig.\n\nWas offenbleibt: Die Zahl liegt irgendwo zwischen 8 und 13 Erkrankten, also zwischen 40 % und 65 %. Ob mehr als die Hälfte erkrankt ist, hängt davon ab, wie viele der 5 erkrankt sind. Bei 3 oder mehr wären es mindestens 11 und damit mehr als die Hälfte, bei 2 oder weniger nicht. Ohne Angaben zu den 5 kann ich deinen Satz für die ganze Gruppe also weder bestätigen noch widerlegen.",
+   "coach": [
+    "Sehr gut gemacht! Du hast die erste Einschätzung am vollständigen Bericht geprüft. Dabei hast du klar getrennt: Für die 15 Personen mit Abschlussbefund stimmt der Satz, für die ganze Gruppe von 20 nicht sicher. Mit 8 und 13 Erkrankten und der Grenze bei 11 hast du außerdem gezeigt, dass das Ergebnis davon abhängt, wie viele der 5 Personen ohne Angaben erkrankt sind. Aus meiner Sicht ist das Lernziel „Evidenzbasiert biologisch argumentieren“ damit gemeistert und gespeichert.\n\nAls Nächstes schlage ich **„Kriteriengeleitete Entscheidungen treffen“** vor. Dabei wägst du Handlungsoptionen anhand von Sachinformationen und Werten ab. Passt das für dich, oder möchtest du noch bleiben und Fragen zu diesem Ziel klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a9ee5c0-6196-5d16-ac65-dc516a3e0d0f",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f0969375-476b-5de3-91c0-3031de7c50d1"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kriteriengeleitete Entscheidungen treffen\n\nBei diesem Ziel geht es darum, eine Entscheidung anhand von Sachinformationen und deinen Werten zu begründen. Dazu vergleichst du die Möglichkeiten an denselben Kriterien und gewichtest sie.\n\n**Aufgabe: Vor dem Umzug**\n\nIm erfundenen Fall zieht der erwachsene Jan bald ins Ausland. Er kann sich jetzt auf die Variante seiner Mutter testen lassen oder erst nach dem Umzug. Das Ergebnis würde seine medizinische Betreuung bis dahin nicht verändern. Jan möchte die Ungewissheit loswerden. Bei einem belastenden Ergebnis hätte er aber gern seinen besten Freund bei sich. Der Freund lebt schon am neuen Wohnort.\n\n**Aufgabe 1:** Wie würdest du als Jan entscheiden? Vergleiche beide Zeitpunkte anhand von **zwei Kriterien** und begründe, welcher Wert für dich schwerer wiegt.\n\nSchreib mir gern deine Überlegung. Wenn du zuerst eine Erklärung oder ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9dc56d7d-3321-55b6-8988-cfc74abdc341"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist in Ordnung. Du kommst später bei „Kriteriengeleitete Entscheidungen treffen“ wieder dazu. Bis dahin alles Gute!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kriteriengeleitete Entscheidungen treffen\n\nHier ist ein kurzer Fall dazu:\n\nDer erwachsene Jan zieht bald ins Ausland. Er kann sich jetzt auf die Variante seiner Mutter testen lassen oder erst nach dem Umzug. Das Ergebnis würde seine medizinische Betreuung bis dahin nicht verändern. Jan möchte die Ungewissheit loswerden. Bei einem belastenden Ergebnis hätte er aber gern seinen besten Freund bei sich. Der Freund lebt schon am neuen Wohnort.\n\n**Aufgabe 1:** Wie würdest du als Jan entscheiden? Vergleiche beide Zeitpunkte (jetzt oder nach dem Umzug) anhand zweier Kriterien. Begründe, welcher Wert für dich schwerer wiegt. Belege deine Entscheidung mit einer Angabe aus dem Fall.\n\nWenn du magst, sag mir zuerst, wie du an so eine Abwägung herangehst. Wenn du unsicher bist, erkläre ich dir die Vorgehensweise an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9dc56d7d-3321-55b6-8988-cfc74abdc341"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+      "expectedStateVersion": 60
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde zuerst zwei Kriterien festlegen und beide Zeitpunkte dazu vergleichen. Dann entscheide ich, welches Kriterium mir wichtiger ist.\n\n**Kriterium 1: Ungewissheit loswerden.** Ein Test jetzt beendet die Ungewissheit sofort. Nach dem Umzug müsste Jan noch etwas warten.\n**Kriterium 2: Unterstützung bei einem belastenden Ergebnis.** Jetzt wäre Jan allein oder müsste sich mit anderen Menschen behelfen. Nach dem Umzug wäre sein bester Freund bei ihm.\n\n**Entscheidung:** Ich würde nach dem Umzug testen. Für mich wiegt die Unterstützung schwerer, weil ein belastendes Ergebnis allein viel schwerer zu verkraften wäre als eine kurze Wartezeit.\n\n**Beleg aus dem Fall:** Das Ergebnis würde Jans medizinische Betreuung bis dahin nicht verändern, und er zieht \"bald\" um. Das Warten kostet ihn also nichts Medizinisches und dauert nur kurz. Zugleich lebt sein Freund schon am neuen Wohnort.\n\nKurzer Check: Ich habe beide Zeitpunkte mit beiden Kriterien verglichen, einen Wert gewichtet und eine Angabe aus dem Fall genannt. Stimmt das so?",
+   "coach": [
+    "Ja, das stimmt. Du hast beide Zeitpunkte an zwei passenden Kriterien verglichen und eine klare Gewichtung genannt. Mit der kurzen Wartezeit und dem Freund am neuen Wohnort hast du das auch am Fall belegt.\n\nDie Aufgabe hat noch einen zweiten Teil.\n\n**Aufgabe 2:** Der Freund kündigt überraschend an, Jan beim Packen zu helfen und bis zum Umzug zu bleiben. Wie verändert das deine Abwägung? Zeige an deinen beiden Kriterien, welches Argument an Gewicht gewinnt oder verliert. Sag auch, ob du bei deiner Entscheidung bleibst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Kriterium 1: Ungewissheit loswerden.** Dieses Argument ändert sich nicht. Ein Test jetzt beendet die Ungewissheit sofort, nach dem Umzug muss Jan weiter warten. Die Wartezeit bleibt kurz, weil der Umzug bald ist.\n\n**Kriterium 2: Unterstützung bei einem belastenden Ergebnis.** Dieses Argument verliert für den Zeitpunkt \"nach dem Umzug\" an Gewicht, denn der Vorteil war ja, dass der Freund dann da ist. Jetzt wäre der Freund auch bei Jan, weil er bis zum Umzug bleibt. Der Unterschied zwischen beiden Zeitpunkten wird dadurch kleiner oder verschwindet ganz.\n\n**Gewichtung:** Das Argument \"Unterstützung\" spricht jetzt nicht mehr für das Warten. Das Argument \"Ungewissheit loswerden\" gewinnt dadurch an Gewicht, weil es als einziges noch einen Unterschied macht. Jan könnte sofort testen und hätte trotzdem seinen Freund bei sich.\n\n**Entscheidung:** Ich würde meine Entscheidung ändern und jetzt testen lassen. Beleg aus dem Fall: Der Freund bleibt bis zum Umzug. Ich würde aber vorher mit dem Freund klären, ob er auch wirklich da ist, wenn das Ergebnis kommt.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n- **Erster Teil:** Du hast beide Zeitpunkte an zwei zu Jans Wünschen passenden Kriterien verglichen. Du hast sie gewichtet und mit einer Angabe aus dem Fall belegt.\n- **Zweiter Teil:** Du hast gezeigt, dass das Kriterium „Unterstützung“ durch die Ankündigung des Freundes seinen Unterschied zwischen den Zeitpunkten verliert. „Ungewissheit loswerden“ gewinnt dadurch an Gewicht. Deine Entscheidung hast du daraufhin begründet geändert.\n- **Zusatz:** Dein Hinweis, vorher mit dem Freund zu klären, ob er beim Ergebnis wirklich da ist, war ein guter Gedanke.\n\nAls Nächstes schlägt das System **„Bewertungsprozesse ethisch reflektieren“** vor. Dabei geht es darum, den Prozess des Bewertens aus persönlicher, gesellschaftlicher und ethischer Sicht zu betrachten. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+      "expectedStateVersion": 60
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0969375-476b-5de3-91c0-3031de7c50d1",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9a0b6a24-2946-50ca-8a2a-703735650e5a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 5
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bewertungsprozesse ethisch reflektieren\n\nHier geht es darum, ein Urteil nicht nur zu fällen, sondern zu prüfen, wie es zustande kam. Dafür nimmst du drei Blickwinkel ein: den persönlichen, den gesellschaftlichen und den ethischen.\n\n**Fall „Ein Platz am Tisch“:**\nEine erfundene Beratungsstelle bittet Erwachsene, zum Gespräch über einen Gentest möglichst ein Familienmitglied mitzubringen. Bei einem Probelauf sagten mehrere Begleitpersonen, zu zweit könne man sich mehr merken. Die Leitung bewertet das Angebot deshalb als gelungen. Rika ging allein hin. Sie wollte offen über ihre Angst reden und fühlte sich beim Empfang ohne Begleitung fehl am Platz.\n\n**Aufgabe:**\n1. Wessen Sicht hat das Urteil der Leitung geprägt? Vergleiche das mit Rikas Erfahrung.\n2. Welche Folgen könnte die Bitte für Menschen ohne engen Familienkontakt haben? Begründe mindestens eine gesellschaftliche Folge.\n3. Nach welchem ethischen Maßstab würdest du das Angebot neu bewerten? Formuliere eine dazu passende Einladung.\n\nFang gern mit deiner eigenen Idee an. Wenn du unsicher bist, erkläre ich dir die Vorgehensweise an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9a0b6a24-2946-50ca-8a2a-703735650e5a",
+      "expectedStateVersion": 61
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9a0b6a24-2946-50ca-8a2a-703735650e5a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9dc56d7d-3321-55b6-8988-cfc74abdc341"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9a0b6a24-2946-50ca-8a2a-703735650e5a",
+      "expectedStateVersion": 62
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a0b6a24-2946-50ca-8a2a-703735650e5a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wessen Sicht hat das Urteil der Leitung geprägt?**\nDas Urteil der Leitung stützt sich auf die Aussagen der Begleitpersonen aus dem Probelauf. Das sind Menschen, die mit einem Familienmitglied gekommen sind und davon profitiert haben. Rikas Sicht fehlt dabei. Sie kam allein, weil sie offen über ihre Angst reden wollte, und fühlte sich beim Empfang fehl am Platz. Die Leitung hat also nur die Erfahrung derer berücksichtigt, bei denen die Bitte gut passte. Das Urteil „gelungen“ ist dadurch einseitig.\n\n**2. Gesellschaftliche Folge für Menschen ohne engen Familienkontakt**\nWer keine Familie hat, zu der er guten Kontakt hat, könnte sich ausgeschlossen oder als Außenseiter fühlen. Manche gehen dann vielleicht gar nicht zur Beratung oder nehmen sie nur mit Unbehagen wahr. Als gesellschaftliche Folge könnte das dazu führen, dass Beratung ungleich genutzt wird: Menschen mit enger Familie bekommen mehr Unterstützung, andere weniger. Außerdem könnte die Bitte die Vorstellung verstärken, dass „normale“ Menschen immer eine Familie dabeihaben.\n\n**3. Ethischer Maßstab und neue Einladung**\nIch würde das Angebot nach dem Maßstab der Selbstbestimmung und der Gleichbehandlung neu bewerten. Jede Person soll selbst entscheiden können, ob und wen sie mitbringt, ohne sich dafür rechtfertigen zu müssen.\n\nEinladung: „Sie können gern allein kommen oder eine Person Ihres Vertrauens mitbringen, zum Beispiel aus der Familie, aus dem Freundeskreis oder jemanden von uns. Beides ist willkommen, und Sie entscheiden, was für Sie passt.“\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n- **Grundlage des Urteils:** Du hast erkannt, dass die Leitung sich nur auf Begleitpersonen aus dem Probelauf gestützt hat. Rikas Erfahrung fehlte dabei, deshalb ist das Urteil einseitig.\n- **Gesellschaftliche Folge:** Du hast begründet, dass Menschen ohne engen Familienkontakt sich ausgeschlossen fühlen oder die Beratung seltener nutzen könnten. Dadurch würde Unterstützung ungleich verteilt. Dazu passt dein Hinweis auf das Bild vom „normalen“ Menschen mit Familie.\n- **Ethischer Maßstab:** Aus Selbstbestimmung und Gleichbehandlung hast du eine passende Einladung abgeleitet. Sie lässt offen, ob und wen man mitbringt.\n\nAls Nächstes schlägt das System die Prüfung **„Ein Eintrag im Kalender“** vor. Darin wägst du einen Gentest ab, erschließt die Bedeutung des Ergebnisses für eine Angehörige und überprüfst dein Urteil im Gespräch und am Beispiel einer Beratungsstelle. Du arbeitest sie wie eine schriftliche Prüfung allein ab. Alternativ gibt es **„Genetische Beratung“** und **„Gentherapie prinzipiell erklären“**.\n\nPasst es für dich, mit der Prüfung weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9a0b6a24-2946-50ca-8a2a-703735650e5a",
+      "expectedStateVersion": 62
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9a0b6a24-2946-50ca-8a2a-703735650e5a",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f8cfc35f-810d-5877-8b85-60b34ff6cd53"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Eintrag im Kalender\n\nDas ist eine Prüfung. Du arbeitest sie allein ab und gibst sie einmal komplett ab. Vorher kann ich nichts bestätigen, korrigieren oder besprechen und gebe auch keine Hinweise. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Es sind maximal **12 Punkte** erreichbar.\n\n**Aufgabe**\n\nIm folgenden erfundenen Fall hört die erwachsene Jule gut. Ihr Großvater mütterlicherseits hat eine erbliche Variante, bei der das Gehör nachlassen kann. Die Beispieldaten stammen von Erwachsenen, die anfangs gut hörten. Alle wurden gleich lange beobachtet und regelmäßig untersucht. Der Gentest erkennt die Variante im Modell fehlerfrei.\n\n| Gruppe | Personen insgesamt | Gehör ließ nach |\n| --- | --- | --- |\n| mit Variante | 75 | 42 |\n| ohne Variante | 150 | 18 |\n\nVon den 42 Personen mit Variante und nachlassendem Gehör hatten 27 beim ersten auffälligen Hörtest selbst noch nichts bemerkt. Jules Praxis bietet bei einem Nachweis zusätzliche Hörtests an. Jule möchte sich bei der Arbeit früh darauf einstellen können, wenn sie Kunden schlechter versteht. Sie befürchtet aber, nach einem Nachweis bei jedem Missverständnis an ihr Gehör zu denken.\n\n**A · Jules Entscheidung**\n\nEntscheide zunächst aus Jules Sicht zwischen Gentest und vorläufigem Verzicht. Wäge den möglichen Nutzen der Hörtests gegen Jules Sorge ab. Beziehe die Anteile in beiden Gruppen und die Beobachtung beim ersten auffälligen Hörtest ein. Welcher Wert wiegt für dich schwerer und warum? Zeige an den Daten auch eine Grenze der Vorhersage für Jule.\n\nJules Vater trägt die Variante sicher nicht. Im Modell kann Jule sie nur von einem Elternteil geerbt haben. Wer eine Kopie der Variante trägt, kann sie weitergeben, muss es aber nicht. Die Mutter hat sich nie testen lassen. Bei welchem Ergebnis von Jule ließe sich sicher auf die Variante bei der Mutter schließen? Begründe den Rückschluss und erkläre, was beim anderen Ergebnis offenbliebe.\n\nNimm für diesen Abschnitt an, dass Jule den Gentest machen möchte, auch wenn du oben anders entschieden hast. Jule sagt zunächst: „Ich erzähle dir einfach kein Ergebnis.“ Die Mutter antwortet: „Ich möchte auch über mich nichts erfahren. Wir tragen doch alle Praxistermine mit ihrem Zweck in unseren gemeinsamen Kalender ein. Bei so einem Termin stünde dort ausdrücklich ‚Zusatz-Hörtest‘.“ Nur wer die Variante trägt, bekommt die Zusatztermine angeboten. Die Teilnahme ist freiwillig. Antworte der Mutter respektvoll als Jule. Prüfe den Plan, nur das Ergebnis zu verschweigen, am Einwand der Mutter und am Ablauf in der Praxis. Was behältst du bei, was änderst du? Schlage eine konkrete Absprache vor.\n\n**B · Wann gelingt Beratung?**\n\nEine Beratungsstelle vergibt frei gewordene Termine sofort neu. Von 90 Ratsuchenden entschieden sich 81 nach dem ersten Gespräch für oder gegen einen Test. Ein Mitarbeiter meint: „Die meisten kommen gleich zu einer Entscheidung. Wenn wir keine zweiten Gespräche mehr anbieten, bekommen andere schneller einen Termin. Das wäre für alle gerechter.“\n\nPrüfe sein Urteil ausgehend von einem persönlichen Anliegen aus Teil A. Welche Folgen könnte der Vorschlag für Gruppen mit unterschiedlichem Beratungsbedarf haben? Bewerte seine Vorstellung von Gerechtigkeit. Welcher mögliche Vorteil für Wartende spricht für den Vorschlag?\n\nGib deine Antworten zu allen Teilen gesammelt ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f8cfc35f-810d-5877-8b85-60b34ff6cd53",
+      "expectedStateVersion": 63
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8cfc35f-810d-5877-8b85-60b34ff6cd53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9dc56d7d-3321-55b6-8988-cfc74abdc341"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8cfc35f-810d-5877-8b85-60b34ff6cd53",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Jules Entscheidung**\n\nRechenweg:\n- Mit Variante: 42 von 75 haben nachlassendes Gehör, das sind 42 : 75 = 0,56, also 56 %.\n- Ohne Variante: 18 von 150, das sind 18 : 150 = 0,12, also 12 %.\n- Beim ersten auffälligen Hörtest hatten 27 von 42 noch nichts bemerkt, das sind 27 : 42 ≈ 0,64, also etwa 64 %.\n- Probe: 56 % ist mehr als viermal so viel wie 12 %. Das passt zu den Zahlen.\n\nIch würde mich für den Gentest entscheiden. Das Risiko ist mit Variante deutlich höher (56 % gegenüber 12 %). Außerdem merkten etwa zwei Drittel der Betroffenen die Veränderung selbst noch nicht, als der Hörtest schon auffällig war. Mit einem Nachweis könnte Jule also früher etwas erfahren, als sie es selbst bemerken würde. Das ist genau ihr Ziel, sich bei der Arbeit früh darauf einzustellen.\n\nFür mich wiegt dieser Nutzen schwerer als ihre Sorge. Die Sorge nehme ich ernst. Ich würde ihr aber begegnen, indem Jule die Hörtests in festen Abständen macht und nicht bei jedem Missverständnis nach dem Gehör fragt.\n\nGrenze der Vorhersage:\n- 33 von 75 mit Variante (44 %) hörten weiter gut. Ein Nachweis heißt also nicht, dass das Gehör sicher nachlässt.\n- 18 von 150 ohne Variante (12 %) hatten trotzdem nachlassendes Gehör. Ein negatives Ergebnis heißt also nicht, dass sie sicher geschützt ist.\n- Der Test sagt auch nicht, wann es passiert.\n\nRückschluss auf die Mutter:\n- Der Vater trägt die Variante sicher nicht. Wenn Jule die Variante hat, muss sie sie also von der Mutter geerbt haben. Bei einem **positiven Ergebnis** trägt die Mutter die Variante sicher.\n- Bei einem **negativen Ergebnis** bleibt offen, ob die Mutter die Variante trägt. Sie kann eine Kopie haben und sie nur nicht weitergegeben haben. Sie kann aber auch keine haben.\n\nAntwort an die Mutter (als Jule):\n„Mama, danke, dass du das sagst. Dein Wunsch, nichts über dich zu erfahren, ist mir wichtig. Du hast recht: Wenn im gemeinsamen Kalender ‚Zusatz-Hörtest‘ steht, wüsstest du es auch, ohne dass ich ein Wort sage. Die Zusatztermine gibt es nur bei einem Nachweis. Dann könntest du daraus schließen, dass ich die Variante habe und sie von dir kommt. Dass ich dir das Ergebnis nicht erzähle, reicht also nicht.“\n\nWas ich beibehalte: Ich erzähle dir nichts von mir aus. Was ich ändere: Ich trage den Zweck dieser Termine nicht in den gemeinsamen Kalender ein.\n\nKonkrete Absprache:\n1. Termine, die mit dem Test zu tun haben, kommen nur in meinen eigenen Kalender. Im gemeinsamen Kalender steht dazu nichts, weder ein Zweck noch ein neutraler Eintrag. Ein Eintrag nur bei positivem Ergebnis würde ebenfalls etwas verraten.\n2. Die Praxis soll mir Erinnerungen nur privat schicken.\n3. Du fragst nicht nach, und ich sage nichts, solange du es nicht willst.\n4. Wenn du dich später doch erkundigen möchtest, sagst du es mir. Dann reden wir darüber, und ich entscheide mit dir zusammen, wie wir das machen.\n5. Die Zusatz-Hörtests sind freiwillig. Ich entscheide selbst, ob ich hingehe.\n\n**Teil B · Wann gelingt Beratung?**\n\nRechenweg: 81 von 90 entscheiden sich nach dem ersten Gespräch, das sind 81 : 90 = 0,9, also 90 %. 9 von 90 (10 %) entscheiden sich nicht. Probe: 81 + 9 = 90.\n\nPrüfung des Urteils: Der Mitarbeiter hat recht, dass die meisten (90 %) mit einem Gespräch auskommen. Aus dieser Mehrheit folgt aber nicht, dass ein zweites Gespräch für alle überflüssig ist.\n\nAnliegen aus Teil A: Jule muss klären, ob und wie sie ihre Mutter einbezieht. Dabei geht es um die Frage, ob sie ihr etwas sagt und wie sie mit der Kalenderfrage umgeht. Das ist nicht mit einem Gespräch erledigt. Sie bräuchte vermutlich Zeit und ein zweites Gespräch.\n\nFolgen für die Gruppen:\n- Wer schnell entscheidet, hat Vorteile: kürzere Wartezeit, mehr Termine.\n- Die rund 10 %, die mehr Zeit brauchen (zum Beispiel wegen Familienfragen, Angst oder Unsicherheit), würden benachteiligt. Sie müssten entweder unter Druck entscheiden, später neu einen ganzen Termin suchen oder die Beratung abbrechen.\n- Gerade bei diesen Menschen sind die Folgen einer Entscheidung oft groß, auch für andere (wie bei Jules Mutter).\n\nGerechtigkeit: Der Mitarbeiter versteht Gerechtigkeit als „für alle gleich“ und als möglichst viele Termine. Das ist zu kurz gedacht. Gerecht ist auch, dass jede Person das bekommt, was sie braucht, um frei und gut informiert zu entscheiden. Wenn alle gleich behandelt werden, aber manche dadurch nicht richtig beraten sind, ist das nicht gerecht. Außerdem sagt „90 % entscheiden“ nichts darüber, ob sie gut entschieden haben.\n\nVorteil für Wartende: Wenn keine zweiten Gespräche mehr nötig sind, werden mehr Termine frei. Wartende kommen früher dran und müssen weniger lange mit der Ungewissheit leben. Das spricht für den Vorschlag.\n\nMein Fazit: Zweite Gespräche sollten bleiben, aber nur auf Wunsch und eher kurz. So bekommen die Wartenden schneller einen Termin, und wer mehr Zeit braucht, wird nicht ausgeschlossen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten**. Nach meiner Einschätzung ist dieses Lernziel gemeistert, und das Ergebnis ist gespeichert.\n\n**Teil A · Jules Entscheidung (3 von 3 Punkten)**\n- Du hast die Anteile richtig berechnet (56 % gegenüber 12 %) und die 27 von 42 Fällen ohne eigene Wahrnehmung einbezogen. Daraus hast du eine begründete Entscheidung für den Test abgeleitet.\n- Die Sorge hast du ernst genommen und mit festen Hörtest-Abständen beantwortet.\n- Die Grenze der Vorhersage hast du in beide Richtungen gezeigt: 44 % mit Variante hörten weiter gut, 12 % ohne Variante hatten trotzdem Hörverlust.\n- Die Musterlösung entscheidet ebenfalls für den Test. Beide Gewichtungen waren möglich.\n\n**Rückwärtsfrage (3 von 3 Punkten)**\n- Positives Ergebnis: Die Mutter trägt die Variante sicher, weil der Vater ausscheidet.\n- Negatives Ergebnis: Es bleibt offen, ob die Mutter sie trägt. Sie kann sie haben und nicht weitergegeben haben, oder sie hat sie nie geerbt.\n\n**Antwort an die Mutter (3 von 3 Punkten)**\n- Du hast erkannt, dass der Kalendereintrag „Zusatz-Hörtest“ den Befund verrät. Deshalb reicht Schweigen allein nicht.\n- Deine Absprache ist konkret. Testtermine kommen nur in Jules eigenen Kalender, und die Praxis schickt Erinnerungen nur privat. Dein Hinweis, dass auch ein Eintrag nur bei positivem Ergebnis etwas verraten würde, geht über die Musterlösung hinaus.\n\n**Teil B · Beratung (3 von 3 Punkten)**\n- Du hast gezeigt, dass 90 % nicht auf den Bedarf aller schließen lassen. Das hast du an Jules Anliegen mit der Mutter festgemacht.\n- Deine Gerechtigkeitsvorstellung („jede Person bekommt, was sie für eine freie, informierte Entscheidung braucht“) ist gut begründet.\n- Den Zeitgewinn für Wartende hast du als berechtigten Punkt anerkannt. Dein Kompromiss, zweite Gespräche nur auf Wunsch und eher kurz anzubieten, verbindet beides.\n\nAls Nächstes schlägt das System **„Genetische Beratung“** vor. Dabei erläuterst du Prinzipien genetischer Beratung und Entscheidungsfindung. Alternativ gibt es **„Gentherapie prinzipiell erklären“**.\n\nPasst es für dich, mit „Genetische Beratung“ weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen zur Aufgabe oder Lösung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f8cfc35f-810d-5877-8b85-60b34ff6cd53"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f8cfc35f-810d-5877-8b85-60b34ff6cd53",
+      "expectedStateVersion": 64,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f8cfc35f-810d-5877-8b85-60b34ff6cd53",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9dc56d7d-3321-55b6-8988-cfc74abdc341"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 26.6
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genetische Beratung\n\nHier geht es darum, wie genetische Beratung abläuft und nach welchen Prinzipien sie arbeitet. Wichtig sind Vertraulichkeit, ergebnisoffene Beratung und eine informierte, freie Entscheidung.\n\n**Fall „Ein Anruf aus der Familie“:**\nDeniz hat einen Gentest machen lassen. Er möchte das Ergebnis erst nach seinen Abschlussprüfungen erfahren. Sein erwachsener Bruder ruft in der Praxis an. Beide Brüder wünschen sich Kinder. „Wir haben doch dieselben Eltern. Sagen Sie mir wenigstens, ob ich mir Sorgen machen muss.“ Deniz hat einer Weitergabe nicht zugestimmt.\n\n**Aufgabe:**\n1. Wie könnte die Ärztin dem Bruder antworten? Erkläre ihm, was sie zu seinem eigenen Anliegen beitragen kann und wo die Grenzen liegen.\n2. Die Praxis möchte mit Deniz vereinbaren, wie es weitergeht. Formuliere eine Frage, die ihm die Wahl lässt.\n3. Warum wäre es problematisch, Deniz vor den Prüfungen zu schreiben: „Sie brauchen sich wegen des Befunds keine Sorgen zu machen“?\n\nFang gern mit deiner eigenen Idee an. Wenn du unsicher bist, erkläre ich dir die Vorgehensweise an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+      "expectedStateVersion": 65
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3891b735-9d0d-5eef-b653-6ad58b9181f6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+      "expectedStateVersion": 66
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9dc56d7d-3321-55b6-8988-cfc74abdc341",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

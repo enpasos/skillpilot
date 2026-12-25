@@ -1,0 +1,1124 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "7ad1091a-f1da-5583-a4f8-beecde0c63a5",
+ "label": "presenting-success-rates-clearly",
+ "title": "Erfolgschancen verständlich darstellen",
+ "taskId": "29b85d78-779b-584f-b7ef-755096c23e00",
+ "contentSha256": "sha256:c5f23b8ede0a697da7372bdd38303c0556f10ffbadc08300b288803dbf16e64f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b05e3cd1c6f12589cd99921d24a7d17da1bb61a324bda13fc892934f463e8fef"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b10b05f7",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "presenting-success-rates-clearly"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-b10b05f7/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:e602abddded93cbbc552e42904bcedeecb107aa3778c513b756dcdcfc6683158",
+   "sha256": "sha256:6039a3818458c354c7aeee780d0b9ec20692b123e714e9edd6a35c29c1ca4247",
+   "bytes": 45070,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 3,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6d931dd9-11cf-5275-8d91-1c844e7960dc",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "29b85d78-779b-584f-b7ef-755096c23e00",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:abf39d39c142228a9f70a346f527b0d42cfdd9df7d5f0121fcad22a6e0afbfaf",
+    "rubricRevision": "sha256:8bbdfd5e5d0f5abbeb6ec83db54fe6b5dec543caa7799ffa26f80b9fca4e4fec",
+    "fingerprint": "sha256:1dc982d31d270f3d0cd8d922f234b876e2f57e7a0fee53a53e2995e0f0d1c1ec",
+    "passedAt": "2026-12-25T10:18:13.648895Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.987,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:abf39d39c142228a9f70a346f527b0d42cfdd9df7d5f0121fcad22a6e0afbfaf",
+    "rubricRevision": "sha256:8bbdfd5e5d0f5abbeb6ec83db54fe6b5dec543caa7799ffa26f80b9fca4e4fec",
+    "fingerprint": "sha256:1dc982d31d270f3d0cd8d922f234b876e2f57e7a0fee53a53e2995e0f0d1c1ec",
+    "passedAt": "2026-12-25T10:18:13.648895Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+   "toTitle": "Fortpflanzung und Entwicklung",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "6d931dd9-11cf-5275-8d91-1c844e7960dc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "29b85d78-779b-584f-b7ef-755096c23e00",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:15:42.576Z",
+   "endedAt": "2026-12-25T10:16:37.926Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:16:38.657Z",
+   "endedAt": "2026-12-25T10:18:55.777Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "12511dc3-b214-5f55-8d05-70cd2db784b9": "Informationen strukturieren und Darstellungen wechseln",
+  "13874fa5-1370-5c51-990a-7dfb5f583c70": "Informationen adressaten- und situationsgerecht verarbeiten",
+  "6d931dd9-11cf-5275-8d91-1c844e7960dc": "Biologische Ergebnisse mediengerecht präsentieren",
+  "29b85d78-779b-584f-b7ef-755096c23e00": "Ein Fund im Klinikarchiv",
+  "a6f2bcaf-df2d-5144-aa8f-49396b12d31b": "Fortpflanzung und Entwicklung",
+  "5a47f591-f2ac-5457-872a-22c89c2dbe93": "Quellen zu biologischen Fragestellungen auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.9123,
+  "learnerUsd": 0.2564,
+  "totalUsd": 1.1687
+ },
+ "startedAt": "2026-12-25T10:15:42.576Z",
+ "finishedAt": "2026-12-25T10:18:55.777Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel aktiviert und das Bild dazu geladen. Jetzt geht es los.\n\n**Dein aktives Lernziel: Informationen strukturieren und Darstellungen wechseln**\n\nEs geht darum, Angaben zu ordnen, zum Beispiel als Tabelle, Kurve oder Flussdiagramm, und daraus Schlüsse zu ziehen. Zwei Beispiele zeigen den Unterschied:\n\n- **Keimlinge im Schulgarten:** An drei Tagen werden 2, 4 und 6 Keimlinge gezählt. Alle bleiben im Kasten und werden am nächsten Tag wieder mitgezählt. Insgesamt gesehen wurden also 6 verschiedene Keimlinge, nicht 2+4+6 = 12.\n- **Kinderwunschbehandlung:** 100 Versuche → 80 mit Transfer → 28 mit Schwangerschaft → 22 mit Geburt. Die 22 stecken schon in den 28. Addierst du die Stufen, zählst du dieselben Versuche mehrfach. Die Antwort auf die Ausgangsfrage ist: 22 von 100 begonnenen Behandlungen führten zu einer Geburt.\n\n**Deine Aufgabe: Was steht auf den Zetteln im Schmetterlingshaus?**\n\nEine Klasse verfolgt die Entwicklung einer Gruppe von Eiern. Aus einem Ei kann eine Raupe schlüpfen. Die Raupe kann sich in eine Puppe verwandeln, aus der später der Schmetterling schlüpft. Die Beobachtung ist abgeschlossen. Auf den Zetteln steht:\n\n- Aus 88 Puppen schlüpften 79 Schmetterlinge.\n- Aus 110 Eiern schlüpften 99 Raupen.\n- Alle Puppen stammen von diesen Raupen.\n\n1. Ordne die Angaben in einem Flussdiagramm vom Ei bis zum Schmetterling. Eine beschriftete Pfeilfolge genügt, zum Beispiel: Eier → Raupen → Puppen → Schmetterlinge.\n2. Wie viele Eier blieben ohne Raupe, wie viele Raupen ohne Puppe und wie viele Puppen ohne Schmetterling?\n3. An welchen Übergängen ist der Rückgang in der Anzahl gleich groß? Prüfe, ob dort auch der gleiche Anteil der jeweiligen Ausgangsgruppe die nächste Stufe verfehlte.\n\nWenn du magst, schreib mir zuerst deine erste Idee. Wenn du unsicher bist, erkläre ich dir gern einen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "12511dc3-b214-5f55-8d05-70cd2db784b9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Lösung:\n\n**1. Flussdiagramm:**\n110 Eier → (99) Raupen → (88) Puppen → (79) Schmetterlinge\n\n**2. Rückgang an jedem Übergang (Rechenweg):**\n- Eier ohne Raupe: 110 − 99 = 11\n- Raupen ohne Puppe: 99 − 88 = 11\n- Puppen ohne Schmetterling: 88 − 79 = 9\n\nProbe: 110 − 11 = 99, 99 − 11 = 88, 88 − 9 = 79. Das passt.\n\n**3. Gleicher Rückgang, gleicher Anteil?**\nDie Anzahl ist gleich groß (11) beim Übergang Ei → Raupe und beim Übergang Raupe → Puppe. Die Anteile sind aber nicht gleich:\n- Ei → Raupe: 11 von 110 = 11/110 = 0,10, also 10 %\n- Raupe → Puppe: 11 von 99 = 11/99 ≈ 0,111, also etwa 11,1 %\n\nDie Ausgangsgruppe ist bei den Raupen kleiner (99 statt 110). Dieselben 11 sind deshalb ein größerer Anteil. Zum Vergleich: Puppe → Schmetterling sind 9 von 88 ≈ 10,2 %.\n\nInsgesamt wurden aus 110 Eiern 79 Schmetterlinge, also etwa 71,8 %. Die Rückgänge darf ich nicht addieren und mit den Ausgangszahlen vermischen, sondern muss immer auf die jeweilige Stufe davor beziehen.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt, und zwar vollständig.\n\n- **Flussdiagramm:** Deine Folge 110 → 99 → 88 → 79 ist richtig beschriftet.\n- **Rückgänge:** 11, 11 und 9 sind richtig, und deine Probe zeigt, dass es aufgeht.\n- **Anteile:** Du hast erkannt, dass gleiche Anzahlen nicht gleiche Anteile bedeuten. 11 von 110 sind 10 %, 11 von 99 sind etwa 11,1 %. Der Grund ist die kleinere Ausgangsgruppe.\n- **Gesamtergebnis:** 79 von 110 sind etwa 71,8 %. Du addierst die Rückgänge nicht und beziehst jeden Anteil auf die Stufe davor.\n\nDamit hast du das Ordnen, das Rechnen und das Deuten selbstständig gezeigt. Nach meiner Einschätzung ist dieses Lernziel gemeistert, und ich habe es gespeichert.\n\nAls Nächstes schlägt das System **„Informationen adressaten- und situationsgerecht verarbeiten“** vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "12511dc3-b214-5f55-8d05-70cd2db784b9",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "13874fa5-1370-5c51-990a-7dfb5f583c70"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Informationen adressaten- und situationsgerecht verarbeiten**\n\nDieselben Daten brauchen je nach Leserschaft eine andere Form. Besucher wollen schnell verstehen, was gemeint ist. Eine Fachgruppe will die Zählung später genau wiederholen können. Ein Beispiel:\n\nAm Teich steht auf einem Schild: „In den meisten Abschnitten haben wir Schnecken entdeckt.“ Dazu kann man fragen: „Habt ihr denn überall gesucht?“ Das Protokoll sagt: Das Ufer wurde in 40 gleich lange Abschnitte eingeteilt, 16 wurden untersucht, und in 12 davon fanden sich Wasserschnecken.\n\n- **Schild für Besucher:** „Wir haben das Ufer in 40 Abschnitte eingeteilt und 16 davon abgesucht. In 12 der untersuchten Abschnitte haben wir Wasserschnecken entdeckt.“ Hier ist klar, woher die Zahl kommt und dass nur ein Teil untersucht wurde.\n- **Protokoll für die Fachgruppe:** „Von 40 gleich langen Uferabschnitten wurden 16 untersucht. In 12 davon fanden wir Wasserschnecken (75 % der untersuchten Abschnitte).“ Dazu kommt ein Plan der untersuchten Abschnitte.\n- **Bezugsgruppe:** Die 75 % beziehen sich auf die 16 untersuchten Abschnitte, nicht auf alle 40. „Die übrigen Abschnitte sind schneckenfrei“ wäre zu viel behauptet. Dort hat niemand gesucht, und auch in den untersuchten Abschnitten kann man eine Schnecke übersehen.\n\n**Deine Aufgabe: Wo waren mehr Nistkästen belegt?**\n\nVogelkundler haben in zwei Parks im Frühjahr Nistkästen kontrolliert. Ein Kasten galt als belegt, wenn darin ein Nest mit Eiern oder Jungvögeln gefunden wurde.\n\n- Westpark: 18 von 30 kontrollierten Kästen waren belegt.\n- Ostpark: 27 von 60 kontrollierten Kästen waren belegt.\n\nDie Daten sind erfunden. In der Parkzeitung steht die Überschrift „Im Ostpark waren mehr Kästen belegt“.\n\n1. Schreibe einen kurzen Text für Spaziergänger. Er soll erklären, in welchem Sinn die Überschrift stimmt und in welchem sie täuschen kann.\n2. Die Gruppe will die Anteile im nächsten Frühjahr vergleichen. Schreibe dafür einen Protokolleintrag mit der Zählregel, den Anzahlen und den Anteilen in Prozent.\n3. Lässt sich aus den Daten auch ablesen, in welchem Park mehr Jungvögel geschlüpft sind? Begründe.\n\nSchreib einfach los. Wenn du an einer Stelle unsicher bist, erkläre ich dir gern einen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Das Lernziel „Informationen strukturieren und Darstellungen wechseln“ ist gespeichert. Die Nistkasten-Aufgabe bleibt offen, du kannst sie beim nächsten Mal angehen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Informationen adressaten- und situationsgerecht verarbeiten\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nWorum es geht: Dieselben Daten brauchen für Besucher und für eine Fachgruppe unterschiedliche Formulierungen. Entscheidend ist, auf welche Gruppe sich ein Anteil bezieht. Das war der Anteil der *untersuchten* Abschnitte und nicht der des ganzen Ufers.\n\n**Aufgabe: Wo waren mehr Nistkästen belegt?**\n\nIn zwei Parks hat eine Gruppe von Vogelkundlern im Frühjahr Nistkästen kontrolliert. Ein Kasten galt als belegt, wenn die Gruppe darin ein Nest mit Eiern oder Jungvögeln fand. Im Westpark waren 18 von 30 kontrollierten Kästen belegt, im Ostpark 27 von 60. Die Daten sind erfunden.\n\n1. Für die Parkzeitung steht als Überschrift „Im Ostpark waren mehr Kästen belegt“. Schreibe einen kurzen Text für Spaziergänger. Erkläre darin, in welchem Sinn die Überschrift stimmt und in welchem sie täuschen kann.\n2. Die Gruppe will die Anteile im nächsten Frühjahr vergleichen. Schreibe dafür einen Protokolleintrag mit der Zählregel, den Anzahlen und den Anteilen in Prozent.\n3. Lässt sich aus den Daten auch ablesen, in welchem Park mehr Jungvögel geschlüpft sind? Begründe.\n\nWenn du magst, schreib zuerst deine eigene Idee auf. Wenn du eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Bearbeitung:\n\n**1. Text für die Parkzeitung**\nIm Ostpark wurden mehr Nistkästen mit Nest gefunden: 27 gegenüber 18 im Westpark. Das stimmt, aber der Ostpark wurde auch doppelt so stark kontrolliert (60 Kästen gegenüber 30). Wer wissen will, in welchem Park die Kästen eher angenommen werden, muss den Anteil vergleichen. Im Westpark waren 18 von 30 Kästen belegt, das sind 60 %. Im Ostpark waren es 27 von 60, also 45 %. Die Überschrift täuscht, wenn man sie so liest, als würden die Vögel den Ostpark lieber mögen. Die Vögel nutzten im Westpark einen größeren Teil der kontrollierten Kästen.\n\n**2. Protokolleintrag**\nZählregel: Ein Kasten gilt als belegt, wenn darin ein Nest mit Eiern oder Jungvögeln gefunden wurde. Gezählt werden nur kontrollierte Kästen.\n- Westpark: 30 kontrolliert, 18 belegt, Anteil 18 : 30 = 0,60, also 60 %\n- Ostpark: 60 kontrolliert, 27 belegt, Anteil 27 : 60 = 0,45, also 45 %\n\nProbe: 60 % von 30 sind 18, und 45 % von 60 sind 27. Das passt.\n\n**3. Jungvögel**\nNein, das lässt sich nicht ablesen. Ein Kasten zählt schon als belegt, wenn nur Eier darin liegen. Ob die Eier schlüpften, steht nicht in den Daten. Auch wie viele Jungvögel pro Nest da waren, wurde nicht gezählt. Ein Kasten kann ein Ei oder mehrere Junge enthalten, deshalb sagt die Zahl der belegten Kästen nichts über die Zahl der geschlüpften Jungvögel.",
+   "coach": [
+    "Das hast du sehr gut gelöst. Meiner Einschätzung nach ist dieses Lernziel damit gemeistert, und ich habe es gespeichert.\n\n- **Zeitungstext:** Du hast die Zahl der belegten Kästen (27 gegenüber 18) vom Anteil (45 % gegenüber 60 %) getrennt. Du hast auch gesagt, in welchem Sinn die Überschrift täuscht: Der Ostpark wurde doppelt so stark kontrolliert.\n- **Protokolleintrag:** Du hast eine klare Zählregel formuliert, die sagt, dass nur kontrollierte Kästen zählen. Dazu hast du die Anzahlen und Prozentwerte je Park angegeben und mit einer Probe belegt.\n- **Jungvögel:** Dein Argument stimmt. „Belegt“ schließt auch Nester mit Eiern ein, und Jungvögel wurden nicht gezählt. Deshalb sagen die Daten dazu nichts.\n\nAls Nächstes schlägt das System „Biologische Ergebnisse mediengerecht präsentieren“ vor. Passt das für dich, oder möchtest du noch beim aktuellen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13874fa5-1370-5c51-990a-7dfb5f583c70",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6d931dd9-11cf-5275-8d91-1c844e7960dc"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biologische Ergebnisse mediengerecht präsentieren\n\nHier geht es darum, dieselben Ergebnisse für verschiedene Medien und Zielgruppen passend aufzubereiten. Ein Plakat muss im Vorbeigehen verständlich sein. Eine digitale Folie kann ihre Informationen Schritt für Schritt einblenden. Bei jeder Zahl muss klar bleiben, was gezählt wurde.\n\nEin Beispiel dazu: Eine Gruppe zählt am Schulfest Bienenbesuche. Sie hat 10 Blüten mit Besuch und 15 Landungen. Auf dem Plakat steht die Frage „Wie viele Blüten hatten Besuch?“ mit zwei Zeilen darunter. Auf der Folie erscheint zuerst die Zahl der besuchten Blüten, danach die Zahl der Landungen. Die Überschrift „15 besuchte Blüten“ wäre falsch, auch wenn 15 hier zufällig vorkommt.\n\n**Aufgabe: Ein Blick ins Labor**\n\nBei einem Infoabend zur Kinderwunschbehandlung fragt ein Gast: „Hat das Team bei allen befruchteten Eizellen bis zum Ende der Beobachtung eine Teilung gesehen?“ Für dieses Beispiel hat das Laborteam Daten von 50 Eizellen aus mehreren Behandlungen zusammengefasst. Davon wurden 36 befruchtet. Bei 27 der befruchteten Eizellen sah das Team bis zum Ende der Beobachtung eine erste Zellteilung. Es liegen keine späteren Beobachtungen vor.\n\n1. Gestalte für die Gäste eine Karte aus Papier. Stelle die Antwort mit einer Überschrift und einer kurzen Zahlenfolge dar. Eine Zeile je Feld genügt.\n2. Erstelle aus denselben Daten eine digitale Tabelle für die Laborbesprechung. Zeige für alle untersuchten Eizellen und für die befruchteten Eizellen jeweils die Anzahlen und den Anteil mit beobachteter Teilung.\n3. Was sagst du beim Einblenden der zweiten Zeile, um den Unterschied zu erklären?\n\nLeg gern los. Wenn du vorher eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6d931dd9-11cf-5275-8d91-1c844e7960dc",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d931dd9-11cf-5275-8d91-1c844e7960dc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6d931dd9-11cf-5275-8d91-1c844e7960dc",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d931dd9-11cf-5275-8d91-1c844e7960dc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Karte für die Gäste**\n\nÜberschrift: Bei allen befruchteten Eizellen eine Teilung gesehen? Nein.\n- Befruchtete Eizellen: 36\n- Mit erster Teilung bis zum Ende der Beobachtung: 27\n- Anteil: 27 von 36 (75 %)\n\n**2. Digitale Tabelle für die Laborbesprechung**\n\n| Gruppe | Anzahl | Mit beobachteter Teilung | Anteil mit Teilung |\n|---|---|---|---|\n| alle untersuchten Eizellen | 50 | 27 | 27 : 50 = 0,54, also 54 % |\n| befruchtete Eizellen | 36 | 27 | 27 : 36 = 0,75, also 75 % |\n\nProbe: 54 % von 50 sind 27, und 75 % von 36 sind 27. Das passt. Die 27 sind in beiden Zeilen gleich, nur die Bezugsgruppe ist anders. Eine Teilung kann nur bei befruchteten Eizellen vorkommen, deshalb passt die zweite Zeile zur Frage des Gasts.\n\n**3. Was ich beim Einblenden der zweiten Zeile sage**\n\n„In der ersten Zeile steht der Anteil bezogen auf alle 50 untersuchten Eizellen, das sind 54 %. Dieser Wert beantwortet die Frage nicht, weil 14 Eizellen gar nicht befruchtet wurden und sich deshalb nicht teilen konnten. Die Frage bezieht sich auf die befruchteten Eizellen, und das sind 36. Bei 27 davon sah das Team bis zum Ende der Beobachtung eine erste Teilung, das sind 75 %. Bei den übrigen 9 wurde bis zum Ende der Beobachtung keine Teilung gesehen. Ob sie sich später noch geteilt hätten, wissen wir nicht, weil es keine späteren Beobachtungen gibt. Die Antwort auf die Frage lautet also: Nein, nicht bei allen, sondern bei 27 von 36.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sehr stark. Meiner Einschätzung nach ist dieses Lernziel gemeistert, und ich habe es gespeichert.\n\n- **Papierkarte:** Die Überschrift beantwortet die Frage des Gasts direkt mit „Nein“. Die Zahlenfolge 36, 27 und 75 % nennt die richtige Bezugsgruppe, nämlich die befruchteten Eizellen.\n- **Digitale Tabelle:** Beide Bezugsgruppen stehen mit den richtigen Anzahlen und Anteilen drin (54 % und 75 %). Die Probe belegt die Rechnung, und du hast festgehalten, dass die 27 gleich bleibt und nur die Bezugsgruppe wechselt.\n- **Beim Einblenden:** Du hast erklärt, warum die 54 % die Frage nicht beantworten, weil 14 Eizellen gar nicht befruchtet waren. Du hast auch die Grenze der Daten benannt: Spätere Teilungen der übrigen 9 lassen sich nicht ausschließen.\n\nAls Nächstes schlägt das System die Prüfung „Ein Fund im Klinikarchiv“ vor. Es geht darin um Abschlussberichte zu Kinderwunschbehandlungen, eine Geburtenangabe und die Präsentation der Ergebnisse. Ist das okay, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d931dd9-11cf-5275-8d91-1c844e7960dc",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d931dd9-11cf-5275-8d91-1c844e7960dc",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "29b85d78-779b-584f-b7ef-755096c23e00"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Fund im Klinikarchiv\n\nDas ist eine Prüfung. Du arbeitest sie allein durch und gibst sie einmal komplett ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\nEine Beratungsstelle wertet die Unterlagen einer erfundenen Kinderwunschklinik aus. Für jeden begonnenen Versuch gibt es genau einen Abschlussbericht. Pro Versuch gab es höchstens einen Embryotransfer. Die Klinik erfasste nur Schwangerschaften, die nach einem solchen Transfer entstanden. Alle Ergebnisse sind bekannt.\n\n| Letzter Stand | Berichte |\n| --- | --- |\n| Schwangerschaft mit Geburt | 49 |\n| Kein Transfer | 64 |\n| Schwangerschaft ohne Geburt | 19 |\n| Transfer ohne festgestellte Schwangerschaft | 128 |\n\n**A · Vom Archiv in die Beratung**\n\n1. Erstelle für die Teambesprechung eine digitale Folie als Flussdiagramm. Zeige, wie viele Versuche begannen und wie viele davon jeweils zum Transfer, zur festgestellten Schwangerschaft und zur Geburt führten. Markiere den Übergang, bei dem die Zahl der Versuche am stärksten sinkt. Gib an, um wie viele Versuche sie dort sinkt. Eine beschriftete Pfeilfolge im Chat genügt.\n\n2. Auf einem abgerissenen Zettel steht für dieselben Daten „Geburtenanteil genau 25 %“. Als Bezugsgruppe kommen alle begonnenen Versuche, alle Versuche mit Transfer und alle mit festgestellter Schwangerschaft infrage. Welche Gruppe muss gemeint sein? Zeige deinen Rechenweg und ergänze die fehlende Beschriftung.\n\n3. Für ein Faltblatt zur ersten Beratung brauchst du einen Streifen mit kurzen Textfeldern. Zeige darauf in Alltagssprache, wie im Labor ein Embryo entsteht und wie er in die Gebärmutter gelangt. Hebe hervor, wie viele der begonnenen Versuche zu einer Geburt führten. Gib die Felder in Lesereihenfolge an. Nutze dafür diese ungeordneten Notizen aus dem Labor:\n   - Beim Transfer wird ein früher Embryo in die Gebärmutter übertragen.\n   - Durch wiederholte Teilung der befruchteten Eizelle entsteht ein mehrzelliger Embryo.\n   - Bei der Befruchtung verschmelzen Eizelle und Samenzelle.\n\n**B · Die Liste der Kinder**\n\nIn einem anderen Jahr begannen 380 Versuche. Die Kinderliste umfasst alle Geburten aus diesen Versuchen, mit einem Eintrag für jedes der 83 geborenen Kinder. Davon waren 14 Kinder Zwillinge. Alle übrigen kamen einzeln zur Welt. Pro Versuch gab es höchstens eine Geburt.\n\n4. Ein Redakteur schreibt dazu: „Für ein Zwillingspaar stehen zwei Kinder in der Liste. Also führten 83 von 380 Versuchen zu einer Geburt.“ Was stimmt an seiner Überlegung? Prüfe den Schluss mit einer Rechnung und schreibe den Ergebnissatz für das Faltblatt neu.\n\n---\n\nGib alle Teile zusammen in einer Abgabe ab, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "29b85d78-779b-584f-b7ef-755096c23e00",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "29b85d78-779b-584f-b7ef-755096c23e00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "29b85d78-779b-584f-b7ef-755096c23e00",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Archiv in die Beratung**\n\n**1. Flussdiagramm**\n\nRechenweg: Alle Berichte sind 49 + 64 + 19 + 128 = 260 begonnene Versuche. Ohne Transfer waren 64, also gab es 260 − 64 = 196 Transfers. Eine Schwangerschaft gab es bei 49 + 19 = 68 Versuchen. Zu einer Geburt kam es bei 49.\n\nBegonnene Versuche: 260\n→ (−64, kein Transfer)\nTransfer: 196\n→ (−128, Transfer ohne festgestellte Schwangerschaft) **← stärkster Rückgang**\nFestgestellte Schwangerschaft: 68\n→ (−19, Schwangerschaft ohne Geburt)\nGeburt: 49\n\nDie Zahl sinkt am stärksten beim Übergang vom Transfer zur festgestellten Schwangerschaft, und zwar um 128 Versuche. Die beiden anderen Rückgänge sind 64 und 19.\n\nProbe: 260 − 64 − 128 − 19 = 49. Das passt.\n\n**2. Zettel „Geburtenanteil genau 25 %“**\n\n- Alle begonnenen Versuche: 49 : 260 = 0,188, also etwa 18,8 %. Das passt nicht.\n- Alle Versuche mit Transfer: 49 : 196 = 0,25, also 25 %. Das passt.\n- Alle mit festgestellter Schwangerschaft: 49 : 68 = 0,72, also etwa 72 %. Das passt nicht.\n\nGemeint sein müssen die Versuche mit Transfer.\nFehlende Beschriftung: „Geburtenanteil: 25 % der Versuche mit Embryotransfer (49 von 196) führten zu einer Geburt.“\n\nProbe: 25 % von 196 = 49.\n\n**3. Streifen für das Faltblatt (Lesereihenfolge)**\n\nFeld 1: Im Labor kommen Eizelle und Samenzelle zusammen. Sie verschmelzen, das ist die Befruchtung.\nFeld 2: Die befruchtete Eizelle teilt sich immer wieder. So entsteht ein Embryo aus mehreren Zellen.\nFeld 3: Beim Transfer setzt das Team einen frühen Embryo in die Gebärmutter ein.\nFeld 4 (hervorgehoben): **49 von 260 begonnenen Versuchen führten zu einer Geburt, das sind etwa 19 %.** (49 : 260 = 0,188, also 18,8 %.)\n\n**B · Die Liste der Kinder**\n\n**4. Redakteur**\n\nRichtig ist: Ein Zwillingspaar steht mit zwei Kindern in der Liste, also zählt die Liste Kinder. Falsch ist der Schluss, denn gefragt ist nach Versuchen mit Geburt, und ein Zwillingspaar ist nur eine Geburt aus einem Versuch.\n\nRechenweg: 14 Zwillingskinder sind 14 : 2 = 7 Paare, also 7 Geburten. Die übrigen Kinder sind 83 − 14 = 69 Einzelkinder, also 69 Geburten. Zusammen sind das 69 + 7 = 76 Geburten, jede aus einem eigenen Versuch. Der Anteil ist 76 : 380 = 0,20, also 20 %. Der Redakteur kommt mit 83 : 380 auf etwa 21,8 %, das ist zu hoch.\n\nProbe: 20 % von 380 = 76. Das passt.\n\nErgebnissatz für das Faltblatt: „Von 380 begonnenen Versuchen führten 76 zu einer Geburt (20 %). Dabei kamen insgesamt 83 Kinder zur Welt, darunter 7 Zwillingspaare.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Meiner Einschätzung nach ist das Lernziel „Ein Fund im Klinikarchiv“ gemeistert, und ich habe es gespeichert.\n\n**Bewertung nach Teilen**\n- **A1, Flussdiagramm (3 von 3):** Deine Stufen stimmen: 260 → 196 → 68 → 49. Du hast sie rückwärts aus den Berichten hergeleitet. Den größten Rückgang hast du mit 128 Versuchen zwischen Transfer und festgestellter Schwangerschaft markiert. Deine Probe 260 − 64 − 128 − 19 = 49 ist stimmig.\n- **A2, Zettel mit 25 % (3 von 3):** Du hast alle drei Bezugsgruppen durchgerechnet. Nur die 196 Versuche mit Transfer ergeben genau 25 %. Deine Beschriftung nennt die Geburt als Ergebnis und den Transfer als Bedingung.\n- **A3, Faltblattstreifen (3 von 3):** Deine Felder folgen der richtigen Reihenfolge: Befruchtung, Zellteilungen, Embryo, Transfer. Die Aussage „49 von 260 Versuchen führten zu einer Geburt“ hast du hervorgehoben.\n- **B, Kinderliste (3 von 3):** Du hast gesehen, dass zwei Einträge je Zwillingspaar richtig sind, die Liste aber Kinder zählt und keine Geburten. Aus 7 Paaren und 69 Einzelkindern ergeben sich 76 Geburten, also 76 von 380 (20 %). Dein Ergebnissatz für das Faltblatt passt.\n\n**Vergleich mit der Musterlösung:** Dein Weg und die Musterlösung kommen zu denselben Zahlen. Die Musterlösung rechnet bei A2 über das Viertel (4 · 49 = 196), du über die Probe jeder Gruppe. Beides ist gleichwertig. Bei B zieht sie 7 von 83 ab, du rechnest 69 + 7. Das ergibt dasselbe Ergebnis.\n\nIm aktuellen Lernbereich ist jetzt kein weiteres Ziel mehr offen. Als Nächstes kannst du einen neuen Lernbereich wählen. Ich zeige dir dann die verfügbaren Bereiche. Möchtest du damit weitermachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "29b85d78-779b-584f-b7ef-755096c23e00",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "29b85d78-779b-584f-b7ef-755096c23e00",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "29b85d78-779b-584f-b7ef-755096c23e00",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich möchte gern weiterlernen und mit dem nächsten Lernbereich anfangen.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Vom Kinderwunsch zur Schwangerschaft:** Das ist der Bereich, in dem du gerade gearbeitet hast. Hier sind noch die Prüfungen „Die Anzeige im Programmheft“ und „Lücken im Entwicklungsprotokoll“ offen.\n2. **E2 · Einführungsphase:** Das ist der übergeordnete Bereich für die Einführungsphase.\n3. **Sekundarstufe II:** Das ist der gesamte Bereich der Oberstufe.\n4. **Biologie** (zwei Einträge): Das ist die gesamte Biologie und damit der breiteste Fokus.\n\nMeine Empfehlung ist der erste Bereich, „Vom Kinderwunsch zur Schwangerschaft“. Er knüpft direkt an deine bisherigen Themen an. Wenn du breiter lernen möchtest, kommen die größeren Bereiche in Frage. Welchen Bereich möchtest du wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle den ersten Bereich, „Vom Kinderwunsch zur Schwangerschaft“, so wie du es empfiehlst. Ich möchte dort mit einer der offenen Prüfungen weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf „Vom Kinderwunsch zur Schwangerschaft“. Die beiden offenen Prüfungen, „Die Anzeige im Programmheft“ und „Lücken im Entwicklungsprotokoll“, kann ich aber noch nicht starten. Beide sind aktuell nicht freigegeben, weil dir dafür noch Vorbereitung fehlt. Ich kann sie nicht umgehen.\n\nDiese beiden Lernziele kannst du jetzt direkt beginnen:\n\n1. **Fortpflanzung und Entwicklung** (Empfehlung): Du erklärst Zeugung, Empfängnis und die Entwicklung vor der Geburt. Das hilft dir beim Kursziel „Frühe Embryonalentwicklung skizzieren“. Es ist wahrscheinlich der kürzeste Weg zu den Prüfungen.\n2. **Quellen zu biologischen Fragestellungen auswerten:** Du wertest analoge oder digitale Quellen aus und berücksichtigst dabei, was die Quelle bezweckt. Das hilft dir beim Kursziel „Zu biologischen Fragestellungen zielgerichtet recherchieren“.\n\nMit welchem möchtest du anfangen? Wenn du „weiter“ sagst, beginne ich mit der Empfehlung, „Fortpflanzung und Entwicklung“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-gk:structure:cb81dc58-a0f9-5891-b693-e2c69f1ad347"
+      ],
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6f2bcaf-df2d-5144-aa8f-49396b12d31b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme die Empfehlung und beginne mit „Fortpflanzung und Entwicklung“. Das passt gut, weil ich die frühe Embryonalentwicklung für die beiden Prüfungen brauche.",
+   "coach": [
+    "Dein aktives Lernziel: Fortpflanzung und Entwicklung\n\nEs geht um eine Frage: Wie kann aus einer einzigen Zelle ein Mensch mit Händen, Herz und Augen entstehen? Das ist die Grundlage für die frühe Embryonalentwicklung, die du für die beiden Prüfungen brauchst.\n\n**Kurz erklärt**\n- **Der Weg:** Samenzellen gelangen in die Scheide und schwimmen durch die Gebärmutter in den Eileiter. Durch diesen dünnen Gang wandert die im Eierstock gereifte Eizelle zur Gebärmutter.\n- **Befruchtung (Empfängnis):** Im Eileiter kann eine Samenzelle mit der Eizelle verschmelzen. So wird ein Kind gezeugt.\n- **Teilung:** Die befruchtete Eizelle teilt sich: eine Zelle, dann zwei, dann vier. Die Zellzahl wächst, aber der kleine Zellhaufen wird zunächst kaum größer.\n- **Einnistung:** In der gesamten Zeit wandert der Zellhaufen weiter und teilt sich. In der Gebärmutter kann er sich in der weichen inneren Schicht festsetzen. Damit beginnt die Schwangerschaft.\n- **Später:** Im Zellhaufen steckt noch kein fertiges Baby. Aus einem Teil der Zellen entsteht das Kind. Manche Zellen bilden zum Beispiel Teile des Herzens, andere Teile der Hände.\n\n**Aufgabe: Ein Umweg über das Labor**\n\nIn einer erfundenen Geschichte bringt eine Ärztin eine Eizelle und Samenzellen in einer Schale im Labor zusammen. Eine Samenzelle verschmilzt mit der Eizelle. Einige Tage später setzt die Ärztin einen kleinen Zellhaufen in die Gebärmutter ein.\n\n1. Welchen Weg hätte die Samenzelle von der Scheide aus bis zur Befruchtung im Körper genommen?\n2. Erkläre, welche Schritte vom Zusammentreffen der Zellen bis zum Entstehen des Zellhaufens im Labor genauso abliefen wie im Körper.\n3. Hat das Einsetzen schon gezeigt, dass die Einnistung gelungen ist? Begründe.\n4. Beschreibe, wie aus einem Teil der Zellen später verschiedene Körperteile entstehen.\n\nSchreib gern zuerst deine eigenen Gedanken auf. Wenn du vorher etwas genauer erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a47f591-f2ac-5457-872a-22c89c2dbe93"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a6f2bcaf-df2d-5144-aa8f-49396b12d31b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2
+   }
+  }
+ ]
+}

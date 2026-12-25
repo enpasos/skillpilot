@@ -1174,7 +1174,7 @@ test('every school course of the configuration names a view, a catalog and learn
   const json = path => JSON.parse(readFileSync(url(path), 'utf8'))
   const config = json(WALKTHROUGH_CONFIG)
   const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
-  assert.deepEqual(Object.keys(config.schoolCourses).sort(), ['chemie', 'mathematik', 'physik'])
+  assert.deepEqual(Object.keys(config.schoolCourses).sort(), ['biologie', 'chemie', 'mathematik', 'physik'])
   for (const [name, { levels = {} }] of Object.entries(config.schoolCourses)) for (const level of [null, ...Object.keys(levels)]) {
     const { course, persona } = forCourse(config, name, level)
     const views = `${course.directory}/composition-views/${name}`

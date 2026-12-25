@@ -1,0 +1,934 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6eca5266-4e51-58fe-9c6c-d6c98dea05fc",
+ "label": "two-photosystems-and-the-path-of-electrons",
+ "title": "Zwei Fotosysteme und der Weg der Elektronen",
+ "taskId": "65e9fbf3-4d10-5b2d-b230-72d463d31fc9",
+ "contentSha256": "sha256:7d3d03eb320bc9cee9556ff311ad2ab9d791750178a56af88f5c428412fe3a44",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e9aa873f2fc1b5f4a822f49e0692ce5e9afe3a22c5b02abc1fa240a7e00136a9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "two-photosystems-and-the-path-of-electrons",
+   "the-path-of-carbon-in-maize-and-wheat",
+   "energy-levels-in-the-respiratory-chain",
+   "fermentation-in-yeast-and-muscle-cells",
+   "from-population-counts-to-growth-curves",
+   "nitrogen-in-air-soil-and-plants",
+   "hormonal-signals-in-rivers",
+   "the-land-and-water-area-our-consumption-needs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 76,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-lk/manual/walk-manual-transcript-76.json",
+   "finalSha256": "sha256:37321cd47e22fec8562cdd25d4e37ab289a627eafac170e31d1fb184de6c7d34",
+   "sha256": "sha256:ab780a4ff3dba02ed1d8df66db63b803bc3ba243e045f607983f23871d26eaf7",
+   "bytes": 317303,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "65e9fbf3-4d10-5b2d-b230-72d463d31fc9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:427be8f7746714fb5b12390931111edf378c2a21e3c65c4d2cf047997d76e9dd",
+    "rubricRevision": "sha256:37fd7e87853df48f3bda54efe1de98ec4ea4f5794c3aca5dba141bf821be0b16",
+    "fingerprint": "sha256:b29f6f84b9a91914f5dc8a2771eebe6e5ce3c90a9dfcbd2fb8b498fc5e8e196c",
+    "passedAt": "2026-12-25T09:55:38.171333Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:427be8f7746714fb5b12390931111edf378c2a21e3c65c4d2cf047997d76e9dd",
+    "rubricRevision": "sha256:37fd7e87853df48f3bda54efe1de98ec4ea4f5794c3aca5dba141bf821be0b16",
+    "fingerprint": "sha256:b29f6f84b9a91914f5dc8a2771eebe6e5ce3c90a9dfcbd2fb8b498fc5e8e196c",
+    "passedAt": "2026-12-25T09:55:38.171333Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+   "toTitle": "Tracer-Methoden anwenden",
+   "to": {
+    "block": "the-path-of-carbon-in-maize-and-wheat",
+    "unitId": "c54f7e43-7803-560c-a3c2-3bdea13d9fd4"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "65e9fbf3-4d10-5b2d-b230-72d463d31fc9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:53:09.568Z",
+   "endedAt": "2026-12-25T09:54:05.629Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:54:06.491Z",
+   "endedAt": "2026-12-25T09:55:59.635Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ec782ce3-475e-5628-b3fe-947d72e74a74": "Lichtsammelkomplexe beschreiben",
+  "6020a221-ad96-50dc-9b99-b0bf6815366f": "Z-Schema und zyklische Photophosphorylierung",
+  "65e9fbf3-4d10-5b2d-b230-72d463d31fc9": "Ein Lichtblitz an zwei Stellen",
+  "ce6550f0-4ec3-5dd9-ab02-0296da98a371": "Tracer-Methoden anwenden",
+  "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0": "C4-Pflanzen vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.8429,
+  "learnerUsd": 0.1798,
+  "totalUsd": 1.0227
+ },
+ "startedAt": "2026-12-25T09:53:09.568Z",
+ "finishedAt": "2026-12-25T09:55:59.635Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Lichtsammelkomplexe beschreiben\n\nDu kennst schon den Elektronenweg im Chloroplasten. Heute geht es darum, was davor passiert: Wie kommt die Energie des Lichts zum Reaktionszentrum?\n\n**Einstiegsfrage:** Ein Sonnenfleck wandert über ein Farnblatt. Ein blaues Lichtteilchen trifft einen *orangefarbenen* Blattfarbstoff. Kurz darauf gibt ein *Chlorophyllmolekül* im Reaktionszentrum ein Elektron ab. Wie kann das Chlorophyll auf Licht reagieren, das ein anderes Molekül aufgenommen hat?\n\nSchreib einfach deine erste Idee dazu auf. Sie muss nicht vollständig sein. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec782ce3-475e-5628-b3fe-947d72e74a74"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce6550f0-4ec3-5dd9-ab02-0296da98a371"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der orangefarbene Farbstoff die Energie des Lichts aufnimmt und sie dann an benachbarte Moleküle weitergibt, bis sie beim Chlorophyll im Reaktionszentrum ankommt. Dann würde das Chlorophyll gar nicht das Licht selbst aufnehmen, sondern nur die weitergeleitete Energie.",
+   "coach": [
+    "Das ist im Kern richtig. Du hast den wichtigsten Gedanken schon selbst gefunden: Die **Energie** wandert, nicht das Licht selbst. Ich ergänze noch drei Punkte.\n\n1. **Aufbau:** Proteine in der Thylakoidmembran halten viele Pigmente dicht beieinander und richten sie zueinander aus. Das ist der *Lichtsammelkomplex*, eine Art Antenne. Die Nähe und die Ausrichtung sind wichtig, damit die Energie von Pigment zu Pigment weitergegeben werden kann.\n2. **Was genau wandert:** Das Carotinoid wird angeregt, ein Elektron liegt also auf einem höheren Energieniveau. Es gibt diese Anregungsenergie an ein Nachbarpigment weiter, und sein eigenes Elektron fällt zurück. Im Nachbarn wird dadurch ein *anderes* Elektron angehoben. In der Antenne wechselt also die **Anregung** den Ort. Kein Elektron wandert mit.\n3. **Wo ein Elektron das Molekül wechselt:** Erst im Reaktionszentrum gibt ein angeregtes Chlorophyll ein Elektron an den ersten Elektronenakzeptor ab. Zurück bleibt eine positive Ladung. Antenne und Reaktionszentrum zusammen bilden ein Fotosystem.\n\nDie verschiedenen Pigmente nehmen unterschiedliche Lichtfarben gut auf, also ergänzen sie einander. Dass es so viele sind, erhöht die Chance, ein Lichtteilchen aufzufangen, besonders bei schwachem Licht.\n\n**Jetzt bist du dran:** Ein Modell vergleicht Lichtsammelkomplexe aus einem Bohnenblatt. In der Kontrolle sitzen alle Pigmente an ihren üblichen Plätzen. In der Vergleichsprobe hält ein verändertes Protein ein Pigment weiter von seinen Nachbarn entfernt. Ein Lichtblitz regt in jeder Probe nur dieses Pigment an. Es nimmt in beiden Proben gleich viel Licht auf. Der Abstand ist der einzige Unterschied.\n\nIn der Vergleichsprobe **leuchtet das Pigment stärker nach**, und der **Akzeptor im Reaktionszentrum erhält seltener ein Elektron**. (Ein angeregtes Pigment kann einen Teil der Energie als Licht abgeben.)\n\n- a) Erkläre beide Befunde mit dem Bau der Antenne. Gehe dabei auch auf die Rolle der Proteine ein.\n- b) Was erwartest du, wenn das Licht in beiden Proben das unveränderte Reaktionszentrum direkt und gleich stark anregt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Im Lichtsammelkomplex halten die Proteine die Pigmente dicht beieinander und richten sie passend zueinander aus. Nur so kann die Anregungsenergie von Pigment zu Pigment weitergegeben werden. In der Vergleichsprobe hat das veränderte Protein ein Pigment weiter von den Nachbarn weggehalten. Das Pigment wird zwar gleich stark angeregt, aber die Energie wird nicht mehr (oder viel schlechter) an den Nachbarn weitergegeben. Deshalb bleibt das Pigment länger angeregt und gibt einen größeren Teil der Energie selbst als Licht ab, es leuchtet also stärker nach. Weil weniger Anregungsenergie über die Kette der Pigmente zum Reaktionszentrum gelangt, wird dort seltener ein Chlorophyll angeregt. Der Akzeptor bekommt deshalb seltener ein Elektron. Der Abstand ist der einzige Unterschied, also hängt die Weitergabe vom Abstand und der Ausrichtung ab, und die Proteine sorgen dafür, dass beides stimmt.\n\nb) Ich erwarte, dass der Akzeptor in beiden Proben ungefähr gleich oft ein Elektron erhält. Wenn das Licht das Reaktionszentrum direkt anregt, spielt die Antenne keine Rolle, und das verschobene Pigment liegt nicht auf dem Weg. Der Abstand betrifft nur die Weitergabe zwischen den Pigmenten der Antenne, nicht die Elektronenabgabe im Reaktionszentrum selbst. Das Reaktionszentrum ist ja unverändert und wird gleich stark angeregt, also ist auch die Elektronenabgabe gleich. Das stärkere Nachleuchten des einen Pigments würde dann auch nicht zu einem Unterschied beim Akzeptor führen.",
+   "coach": [
+    "Sehr gut, das war eine starke Antwort. Ich habe das Lernziel „Lichtsammelkomplexe beschreiben“ als gemeistert gespeichert.\n\n**Was du gezeigt hast:**\n- **Bau:** Die Proteine halten die Pigmente dicht beieinander und richten sie aus. Deshalb kann die Anregungsenergie von Pigment zu Pigment weitergegeben werden.\n- **Beide Befunde:** Wird die Energie schlechter weitergegeben, bleibt das Pigment länger angeregt und gibt mehr davon als Licht ab. Es leuchtet also stärker nach. Gleichzeitig erreicht weniger Energie das Reaktionszentrum, und der Akzeptor erhält seltener ein Elektron.\n- **Transfer:** Bei direkter Anregung des Reaktionszentrums fällt der gestörte Übertragungsschritt in der Antenne weg. Deshalb erwartest du zu Recht keinen Unterschied beim Akzeptor.\n\nDie Unterscheidung zwischen *Anregung wandert in der Antenne* und *Elektron wechselt das Molekül im Reaktionszentrum* hast du dabei sauber gehalten.\n\n**Wie geht es weiter?** Als Nächstes schlage ich „Z-Schema und zyklische Photophosphorylierung“ vor. Dort ordnest du den Elektronenweg der Lichtreaktionen energetisch ein. Passt das für dich, oder möchtest du noch bei Lichtsammelkomplexen bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec782ce3-475e-5628-b3fe-947d72e74a74",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6020a221-ad96-50dc-9b99-b0bf6815366f"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Z-Schema und zyklische Photophosphorylierung\n\nDu kennst schon die Lichtsammelkomplexe und die chemiosmotische ATP-Bildung. Jetzt setzen wir beides zum Gesamtbild der Lichtreaktionen zusammen.\n\n**Einstiegsfrage:** Ein Moos gibt bei zwei Lichtfarben *zusammen* mehr Sauerstoff ab, als bei getrennter Beleuchtung insgesamt zusammenkommt. Wie kann das sein? Überlege, was jedes Elektron auf dem Weg vom Wasser bis zum NADPH braucht, und wo es dabei „Energie bekommt“ oder „Energie verliert“.\n\nSchreib deine erste Idee auf, auch unvollständig. Wenn dir das Z-Schema noch fremd ist, erkläre ich es dir gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce6550f0-4ec3-5dd9-ab02-0296da98a371"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute! Du hast „Lichtsammelkomplexe beschreiben“ gemeistert. Das Z-Schema bleibt als dein aktives Lernziel offen. Wenn du das nächste Mal weitermachst, steigen wir dort wieder ein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Z-Schema und zyklische Photophosphorylierung\n\nDu hast „Lichtsammelkomplexe“ und die „chemiosmotische ATP-Bildung“ schon gelernt. Darauf bauen wir jetzt auf.\n\n**Zum Einstieg:** Ein Moos gibt bei zwei Lichtfarben zusammen mehr Sauerstoff ab als bei getrennter Beleuchtung. Wie könnte das kommen? Was vermutest du, wenn du die Elektronen auf ihrem Weg vom Wasser bis zum NADPH verfolgst?\n\nSchreib einfach deine erste Idee, auch wenn du unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir gern Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce6550f0-4ec3-5dd9-ab02-0296da98a371"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das Moos zwei Lichtfarben braucht, weil es zwei Photosysteme gibt, die unterschiedliches Licht bevorzugt absorbieren (z. B. PS II bei etwa 680 nm, PS I bei etwa 700 nm). Wenn beide gleichzeitig angeregt werden, laufen die Elektronen vom Wasser bis zum NADPH ohne Stau durch, und deshalb wird mehr Wasser gespalten und mehr Sauerstoff frei.",
+   "coach": [
+    "Das ist eine gute Idee, und du hast den Kern erkannt. Die beiden Photosysteme werden von unterschiedlichen Lichtfarben unterschiedlich gut angeregt. Wenn das eine System den Fluss bremst, kommt das andere nicht weiter. Mit „ohne Stau“ meinst du genau das.\n\n**Eine Ergänzung:** Das lineare Modell sagt noch genauer, warum das so ist. Jedes Elektron muss an beiden Systemen angeregt werden, einmal am PSII und einmal am PSI. Deshalb bestimmt immer das schwächer angeregte System, wie viele Elektronen durchkommen. Das ist der kleinere Wert. Die Wellenlängen 680 nm und 700 nm sind die Absorptionsmaxima der Reaktionszentren. Die Lichtsammelkomplexe fangen dazu noch viele andere Farben ein.\n\n**Beispiel mit erfundenen Zahlen** (nur linearer Fluss, gleiche Messzeit):\n- Farbe A reicht am PSII für 12 Elektronen und am PSI für 8. Es kommen 8 durch, PSI bremst.\n- Farbe B reicht am PSII für 4 Elektronen und am PSI für 8. Es kommen 4 durch, PSII bremst.\n- Getrennt kommen also 8 + 4 = 12 Elektronen durch.\n- Zusammen reicht das PSII für 12 + 4 = 16 Elektronen und das PSI für 8 + 8 = 16. Es kommen 16 durch, und keines der beiden Systeme bremst.\n- Pro O₂ werden 4 Elektronen frei. Getrennt sind das 12 : 4 = 3 O₂, zusammen 16 : 4 = 4 O₂.\n\n**Jetzt bist du dran.** Dieses Modell hat noch einen zweiten Weg. Nach dem Anstieg am PSI kann ein Elektron abzweigen und zum PSI zurückkehren. Das ist der zyklische Weg.\n\n*Mehr ATP für ein Blatt:* In einem Modell für ein Kürbisblatt fließen zunächst 24 Elektronen vom Wasser bis zum NADP⁺. Dann steigt der Bedarf an ATP. In einem gleich langen zweiten Abschnitt bleibt der lineare Fluss gleich. Zusätzlich durchlaufen zehn Elektronen den zyklischen Weg, jedes einmal. Es ist genug Licht vorhanden.\n\n1. Stelle für den zweiten Abschnitt beide Wege als Z-Schema oder als Folge von Energiestufen in Worten dar. Gib dabei die Zahl der Elektronenabgaben je Fotosystem an.\n2. Berechne und vergleiche die Mengen an neu gebildetem Sauerstoff und NADPH in beiden Abschnitten.\n3. Begründe, wie der zusätzliche Weg hilft, den höheren ATP-Bedarf zu decken.\n\nProbier es gern allein. Ich sehe mir dann an, was du schon sicher kannst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Z-Schema im zweiten Abschnitt**\n\nLinearer Weg (24 Elektronen):\n- H₂O gibt Elektronen an PSII ab. Licht hebt sie auf eine hohe Energiestufe (Abgabe 1 am PSII).\n- Sie fließen über Plastochinon, den Cytochrom-b₆f-Komplex (hier werden Protonen gepumpt) und Plastocyanin abwärts zum PSI.\n- Licht hebt sie am PSI erneut an (Abgabe 2).\n- Sie fließen über Ferredoxin zur NADP⁺-Reduktase und reduzieren NADP⁺ zu NADPH.\n\nZyklischer Weg (10 Elektronen):\n- Das Elektron wird am PSI angeregt und geht über Ferredoxin nicht zum NADP⁺, sondern zurück zum Plastochinon.\n- Von dort läuft es über den Cytochrom-b₆f-Komplex (Protonen werden gepumpt) und Plastocyanin zurück zum PSI.\n- Es wird nicht neu aus Wasser nachgeliefert.\n\nElektronenabgaben im zweiten Abschnitt:\n- PSII: 24 (nur linear)\n- PSI: 24 (linear) + 10 (zyklisch) = 34\n\n**2. Mengen**\n\nAbschnitt 1 (nur linear):\n- O₂: 24 : 4 = 6\n- NADPH: 24 : 2 = 12\n\nAbschnitt 2:\n- Linear sind es weiter 24 Elektronen, also O₂ = 24 : 4 = 6 und NADPH = 24 : 2 = 12.\n- Die 10 zyklischen Elektronen stammen nicht aus Wasser und gehen nicht an NADP⁺. Sie bringen daher weder O₂ noch NADPH.\n\nVergleich: O₂ (6 zu 6) und NADPH (12 zu 12) sind in beiden Abschnitten gleich. Nur die Zahl der Durchgänge am PSI und am Cytochrom-b₆f-Komplex ist größer (24 zu 34 am PSI).\n\nKontrolle: 6 · 4 = 24 und 12 · 2 = 24, das passt.\n\n**3. Begründung**\n\nJedes zyklische Elektron durchläuft den Cytochrom-b₆f-Komplex und treibt dort zusätzlich Protonen vom Stroma in den Thylakoidinnenraum. Der Protonengradient wird größer, und die ATP-Synthase kann mehr ATP bilden. Dabei wird kein Wasser gespalten und kein NADPH gebildet. Das Verhältnis von ATP zu NADPH steigt also, ohne dass mehr NADPH anfällt. So kann das Blatt den höheren ATP-Bedarf decken, ohne NADPH zu verschwenden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine sehr gute Abgabe. Dein Ziel „Z-Schema und zyklische Photophosphorylierung“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Beide Wege:** Du hast den linearen und den zyklischen Weg mit den Lichtanregungen und den Energieabfällen dargestellt. Die Abgaben stimmen: am PSII 24, am PSI 24 + 10 = 34.\n- **Sauerstoff und NADPH:** Du hast richtig gerechnet, dass beide Mengen gleich bleiben (6 O₂ und 12 NADPH). Die zyklischen Elektronen kommen nicht aus Wasser und gehen nicht an NADP⁺. Deine Kontrollrechnung war sauber.\n- **ATP:** Du hast den Rückweg zum PSI mit dem zusätzlichen Protonenpumpen am Cytochrom-b₆f-Komplex verbunden. Dein Schluss, dass das ATP/NADPH-Verhältnis steigt, ohne dass mehr NADPH entsteht, ist genau der Kern.\n- **Zwei Lichtfarben:** Auch deine erste Idee zum Moos war schon richtig.\n\n**Wie es weitergehen kann:** Als Nächstes schlägt das System die Prüfung „Ein Lichtblitz an zwei Stellen“ vor. Dort rekonstruierst du Elektronenwege im Energiemodell und prüfst eine Vorhersage zur ATP-Bildung anhand zweier Protonenbilanzen. Du kannst stattdessen auch ein anderes Thema wählen, zum Beispiel „Tracer-Methoden anwenden“.\n\nMöchtest du mit diesem Vorschlag weitermachen, oder bleibst du noch bei Fragen zum Z-Schema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6020a221-ad96-50dc-9b99-b0bf6815366f",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "65e9fbf3-4d10-5b2d-b230-72d463d31fc9"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Lichtblitz an zwei Stellen\n\nDas ist eine Prüfung. Sie läuft wie eine Klausur. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst auch abgeben, was du bis dahin hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen. Maximal sind **12 Punkte** erreichbar.\n\n---\n\n**Aufgabe**\n\nEin Modell für die Thylakoidmembran einer Grünalge liefert die folgenden Beispieldaten. Einige Lichtsammelkomplexe können ihren Platz wechseln. Ein kurzer Lichtblitz regt gezielt ihre Pigmente an. Die Tabelle zeigt, wie oft die Anregung ein Reaktionszentrum erreicht. Beide Male nehmen die beweglichen Komplexe gleich viel Licht auf. Im Modell ändert sich nur ihre Lage.\n\n| Lage der beweglichen Komplexe | Treffer bei PSII | Treffer bei PSI |\n| --- | --- | --- |\n| überwiegend bei PSII | 78 | 18 |\n| überwiegend bei PSI | 29 | 67 |\n\n**A · Vom Blitz zum Elektronenfluss.**\nErkläre den Wechsel der Trefferzahlen mit dem Bau der Lichtsammelkomplexe. Verfolge dabei die Wirkung des Blitzes bis zur ersten Elektronenabgabe an einen Akzeptor. Vergleiche die beiden Summen der Treffer rechnerisch.\n\nIn einem Modelllauf wird zuerst nur PSII angeregt. Die Kette kann zunächst Elektronen aufnehmen. Dann wird auch PSI angeregt. Stelle den linearen Weg als Energieschema dar, gezeichnet oder in Worten. Zeige in beiden Phasen, wo die Energie steigt oder fällt. Erkläre, wo und warum die Elektronen zunächst nicht weiterkommen. Wo wird Sauerstoff frei?\n\nBei Dauerlicht erfasst ein Zähler jede erfolgreiche Elektronenabgabe am jeweiligen Reaktionszentrum, auch bei erneutem Durchlauf. In einem Zeitabschnitt zählt er bei PSII 64 und bei PSI 92. Im Modell kommen nur die Elektronenwege aus der Lektion vor. In jedem Fotosystem und auf jedem Überträger befinden sich am Ende genauso viele Elektronen wie zu Beginn. Rekonstruiere aus der Differenz den fehlenden Zweig im Energieschema bis zur ATP-Bildung. Wie viele Durchläufe entfallen auf ihn?\n\n**B · Mehr ATP?**\nVergleiche zwei gleich lange Modellläufe. Im ersten gelangen insgesamt 80 Protonen ins Lumen, im zweiten bei stärkerer Beleuchtung insgesamt 100. Am Ende sind im Lumen im ersten Lauf 15 Protonen mehr als zu Beginn, im zweiten 40 mehr. Protonen verlassen das Lumen nur durch die ATP-Synthase. Sie bildet in beiden Läufen pro durchströmendem Proton im Mittel gleich viel ATP.\n\n„Bei stärkerer Beleuchtung gelangen hier mehr Protonen ins Lumen. Also entsteht im zweiten Lauf mehr ATP.“\n\nPrüfe beide Sätze aus einem erfundenen Protokoll. Vergleiche die Rückströme rechnerisch. Wie trägt die Elektronenübertragung zwischen den Fotosystemen zum Transport ins Lumen bei?\n\n---\n\nWenn du zeichnest, schick mir gut lesbare Fotos im Chat. Alles andere kannst du schriftlich beantworten. Gib ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "65e9fbf3-4d10-5b2d-b230-72d463d31fc9",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "65e9fbf3-4d10-5b2d-b230-72d463d31fc9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce6550f0-4ec3-5dd9-ab02-0296da98a371"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "65e9fbf3-4d10-5b2d-b230-72d463d31fc9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Vom Blitz zum Elektronenfluss**\n\n*Trefferzahlen und Bau der Lichtsammelkomplexe*\n- Die Lichtsammelkomplexe enthalten Chlorophyll a und b sowie Carotinoide. Ein absorbiertes Photon regt ein Pigment an. Die Anregungsenergie wandert von Pigment zu Pigment (Resonanzenergietransfer), jeweils zu Pigmenten mit etwas längerer Wellenlänge. Am Ende erreicht sie das Chlorophyll-a-Paar im Reaktionszentrum (P680 bei PSII, P700 bei PSI). Dieses Paar geht in den angeregten Zustand über und gibt als erste Elektronenabgabe ein Elektron an den primären Akzeptor ab (Phäophytin bei PSII, A₀ bei PSI).\n- Die beweglichen Komplexe leiten ihre Energie an das System weiter, an das sie gerade gekoppelt sind. Liegen sie bei PSII, steigen dort die Treffer (78 gegenüber 29). Liegen sie bei PSI, steigen die Treffer bei PSI (67 gegenüber 18).\n- Summen: 78 + 18 = 96 und 29 + 67 = 96. Die Summen sind gleich. Das passt dazu, dass die beweglichen Komplexe in beiden Fällen gleich viel Licht aufnehmen. Nur die Verteilung ändert sich. Bei PSII-Lage gehen 78/96 ≈ 81 % an PSII und 19 % an PSI, bei PSI-Lage 29/96 ≈ 30 % an PSII und 70 % an PSI.\n\n*Modelllauf, linearer Weg als Energieschema*\n- Phase 1 (nur PSII angeregt): H₂O gibt Elektronen an P680 ab. Das Licht hebt sie auf P680* (Energie steigt stark). Sie fallen über Phäophytin und Plastochinon (PQ) zum Cytochrom-b₆f-Komplex und weiter zum Plastocyanin (PC). Die Energie fällt bei jedem Schritt.\n- Die Kette nimmt zunächst Elektronen auf, PQ, b₆f und PC werden reduziert. PSI ist aber nicht angeregt, deshalb ist P700 nicht oxidiert. Es gibt kein „Loch“, in das PC sein Elektron abgeben könnte. Die Elektronen stauen sich am Plastocyanin und am PQ-Pool. Wenn alles reduziert ist, kann auch PSII keine Elektronen mehr weitergeben und stoppt.\n- Phase 2 (auch PSI angeregt): P700 wird zu P700* angeregt (Energie steigt wieder). Das Elektron geht an A₀, dann an Ferredoxin und über die NADP⁺-Reduktase auf NADP⁺, es entsteht NADPH. P700⁺ nimmt Elektronen vom PC auf. Der Stau löst sich und der Fluss läuft durch.\n- Sauerstoff wird am PSII bei der Wasserspaltung frei (wasserspaltender Komplex auf der Lumenseite). In Phase 1 geschieht das nur kurz, solange die Kette noch Elektronen aufnehmen kann. In Phase 2 geschieht es dauerhaft.\n\n*Zähler*\n- Linear durchläuft jedes Elektron PSII und PSI je einmal. Die Zahl der linearen Elektronen ist also gleich der PSII-Zahl, 64. Das ergibt 64 Abgaben am PSI.\n- Differenz: 92 − 64 = 28. Diese 28 PSI-Abgaben gehören zum zyklischen Weg. Er hat kein PSII und kein Wasser, dafür ist die Elektronenzahl am Ende gleich wie am Anfang.\n- Der fehlende Zweig: P700* → A₀ → Ferredoxin → nicht zum NADP⁺, sondern zurück zum PQ → Cytochrom-b₆f (Protonen werden ins Lumen gepumpt, Energie fällt) → Plastocyanin → P700. Der Protonengradient treibt die ATP-Synthase an, es entsteht ATP.\n- **Auf den zyklischen Zweig entfallen 28 Durchläufe.** Kontrolle: 64 + 28 = 92 ✓.\n\n**Teil B: Mehr ATP?**\n\n*Rückströme (Protonen verlassen das Lumen nur durch die ATP-Synthase)*\n- Rückstrom = Einstrom − Zunahme im Lumen.\n- Lauf 1: 80 − 15 = 65\n- Lauf 2: 100 − 40 = 60\n- Pro Proton wird gleich viel ATP gebildet, also ist die ATP-Menge proportional zum Rückstrom. Lauf 2 liefert 60/65 ≈ 0,92 der ATP-Menge von Lauf 1, also etwa 8 % weniger.\n\n*Prüfung der Sätze*\n- Satz 1 („mehr Protonen gelangen ins Lumen“) stimmt: 100 > 80.\n- Satz 2 („also entsteht mehr ATP“) stimmt nicht. ATP entsteht nur beim Rückstrom durch die ATP-Synthase. Im zweiten Lauf bleibt ein größerer Teil der Protonen im Lumen (40 statt 15). Es fließen weniger Protonen zurück (60 statt 65), also entsteht etwas weniger ATP. Der Schluss von „mehr Einstrom“ auf „mehr ATP“ ist ein Fehlschluss.\n\n*Beitrag der Elektronenübertragung zwischen den Fotosystemen*\n- Am PSII nimmt PQ Elektronen und Protonen aus dem Stroma auf (PQH₂). Am Cytochrom-b₆f-Komplex gibt PQH₂ die Elektronen ab und setzt die Protonen ins Lumen frei. Zusätzlich pumpt der Komplex Protonen (Q-Zyklus). Pro 2 Elektronen kommen so bis zu 4 Protonen ins Lumen.\n- Die Wasserspaltung im Lumen liefert weitere Protonen: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻.\n- Auch der zyklische Weg läuft über den b₆f-Komplex und trägt so zum Protonentransport bei, ohne dass NADPH oder O₂ entstehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Lichtblitz an zwei Stellen“ mit **12 von 12 Punkten** bestanden. Für das Bestehen waren 10 Punkte nötig. Das Ergebnis ist gespeichert.\n\n**Bewertung der Teile**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 | 3 / 3 | Du hast beschrieben, wie die Anregungsenergie von Pigment zu Pigment bis zum Reaktionszentrum wandert und dort die erste Elektronenabgabe auslöst. Du hast ausdrücklich Energie wandern lassen, nicht Elektronen. Die gleiche Summe von 96 hast du belegt und die Verteilung in Prozent angegeben. |\n| A2 | 3 / 3 | Dein Energieschema zeigt beide Lichtanregungen und die Energieabfälle. Du hast erklärt, dass die Elektronen zunächst am Plastocyanin und am PQ-Pool stocken, weil ohne Anregung am PSI kein oxidiertes P700 als Elektronenakzeptor da ist. Den Sauerstoff hast du am PSII zugeordnet. |\n| A3 | 3 / 3 | Aus 92 − 64 = 28 hast du den zyklischen Zweig abgeleitet. Er läuft über Ferredoxin zurück zum PQ, über den b₆f-Komplex mit Protonentransport und zur ATP-Synthase, ohne NADPH. Deine Kontrolle 64 + 28 = 92 war sauber. |\n| B | 3 / 3 | Du hast die Rückströme 65 und 60 berechnet. Den Fehlschluss von „mehr Einstrom“ auf „mehr ATP“ hast du widerlegt. Außerdem hast du die Energiequelle für den Protonentransport zwischen den Fotosystemen benannt. |\n\n**Zur Musterlösung:** Sie stimmt in allen Kernpunkten mit deiner Lösung überein. Du bist an zwei Stellen darüber hinausgegangen. Du hast den Q-Zyklus und die Protonen aus der Wasserspaltung im Lumen erwähnt. Die Musterlösung begründet außerdem, warum im zweiten Lauf ein größerer Teil der Protonen im Lumen bleibt. Dein Satz „weniger Rückstrom, also weniger ATP“ trifft das genauso.\n\n**Wie es weitergehen kann:** Das System schlägt als Nächstes „Tracer-Methoden anwenden“ vor. Dabei geht es um Tracer-Versuche zur Aufklärung des Calvin-Zyklus. Du kannst auch ein anderes Thema wählen.\n\nPasst dir der Vorschlag, oder möchtest du vorher noch Fragen zur Prüfung oder zur Lösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "65e9fbf3-4d10-5b2d-b230-72d463d31fc9"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "65e9fbf3-4d10-5b2d-b230-72d463d31fc9",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "65e9fbf3-4d10-5b2d-b230-72d463d31fc9",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ce6550f0-4ec3-5dd9-ab02-0296da98a371"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 26.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tracer-Methoden anwenden\n\nGrünalgen bauen im Licht Zucker auf. In ihren Zellen steckt aber schon Zucker, bevor der Versuch beginnt. **Wie könntest du herausfinden, wo die Kohlenstoffatome aus der Luft gerade erst eingebaut wurden?**\n\nDu kennst schon die Kopplung von Lichtreaktion und Calvin-Zyklus. Überleg dir daher, wie man einzelne Kohlenstoffatome „markieren“ und später wiederfinden könnte. Schreib mir deine erste Idee, auch wenn sie noch grob ist. Wenn dir das Thema neu ist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "de5ba3a5-7c5f-5ee3-89d3-c97a0d4eeaf0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce6550f0-4ec3-5dd9-ab02-0296da98a371",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2.1
+   }
+  }
+ ]
+}

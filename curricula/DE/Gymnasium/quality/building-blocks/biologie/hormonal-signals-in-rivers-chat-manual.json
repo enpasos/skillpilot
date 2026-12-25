@@ -1,0 +1,771 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "cd1c8ed4-231a-513b-b3f5-6e3a4e65ebb7",
+ "label": "hormonal-signals-in-rivers",
+ "title": "Hormonsignale im Fluss",
+ "taskId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+ "contentSha256": "sha256:82f6907aeb48d7126cb06b308d3cea8cb6cd7c0ce1e66cff2ea9f41d8995b9c9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment hormonal-signals-in-rivers: 2 learner message(s) before the hand-in",
+  "pause Hormonsignale im Fluss: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e9aa873f2fc1b5f4a822f49e0692ce5e9afe3a22c5b02abc1fa240a7e00136a9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "two-photosystems-and-the-path-of-electrons",
+   "the-path-of-carbon-in-maize-and-wheat",
+   "energy-levels-in-the-respiratory-chain",
+   "fermentation-in-yeast-and-muscle-cells",
+   "from-population-counts-to-growth-curves",
+   "nitrogen-in-air-soil-and-plants",
+   "hormonal-signals-in-rivers",
+   "the-land-and-water-area-our-consumption-needs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 76,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-lk/manual/walk-manual-transcript-76.json",
+   "finalSha256": "sha256:37321cd47e22fec8562cdd25d4e37ab289a627eafac170e31d1fb184de6c7d34",
+   "sha256": "sha256:ab780a4ff3dba02ed1d8df66db63b803bc3ba243e045f607983f23871d26eaf7",
+   "bytes": 317303,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 60,
+   "firstGoalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 59
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+     "completed": true,
+     "turn": 61,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 63,
+   "conversation": 13,
+   "stoppedAtGoalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 64,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bcf37dd70d3f9beb18e813de3d152a3ed4f813f533a6c8a4d19e79810e742da2",
+    "rubricRevision": "sha256:c223ef6533df2411a6baa9740a3346cb07bd7cbba8cc02076070c266f8cd1f36",
+    "fingerprint": "sha256:e5e9f4ebeb451b9bf822f5330d953bd41009413a067830c8d7c7ef422e316715",
+    "passedAt": "2026-12-25T10:12:24.051307Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 62,
+   "taskCoverage": 1,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bcf37dd70d3f9beb18e813de3d152a3ed4f813f533a6c8a4d19e79810e742da2",
+    "rubricRevision": "sha256:c223ef6533df2411a6baa9740a3346cb07bd7cbba8cc02076070c266f8cd1f36",
+    "fingerprint": "sha256:e5e9f4ebeb451b9bf822f5330d953bd41009413a067830c8d7c7ef422e316715",
+    "passedAt": "2026-12-25T10:12:24.051307Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+   "toTitle": "Ökologischen Fußabdruck beurteilen",
+   "to": {
+    "block": "the-land-and-water-area-our-consumption-needs",
+    "unitId": "7818e40d-d59b-5a85-981d-c81499a6240a"
+   },
+   "turn": 66,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 59,
+   "goalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:11:02.400Z",
+   "endedAt": "2026-12-25T10:11:52.151Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:11:53.028Z",
+   "endedAt": "2026-12-25T10:12:51.499Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "71b21aef-796b-5506-a593-8d96b3d4b636": "Endokrine Umweltstoffe reflektieren",
+  "f8346c1d-0d8f-594b-8bd2-64a3f51549fd": "Die Larven im Schilfteich",
+  "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c": "Ökologischen Fußabdruck beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6687,
+  "learnerUsd": 0.1062,
+  "totalUsd": 0.7749
+ },
+ "startedAt": "2026-12-25T10:11:02.400Z",
+ "finishedAt": "2026-12-25T10:12:51.499Z",
+ "transcript": [
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Endokrine Umweltstoffe reflektieren\n\nUnterhalb mancher Kläranlagen finden Forschende im Blut männlicher Fische ungewöhnlich viel Vitellogenin. Das ist ein Eiweiß, aus dem Eidotter entsteht. Wie kommt es dort hinein?\n\n**Die Idee in Kürze**\n- **Normalfall beim Weibchen:** Das Hormon Östradiol gelangt mit dem Blut zur Leber und bindet dort an einen Rezeptor. Das ist ein Eiweiß, das das Signal aufnimmt. Die Leberzellen sind also Zielzellen. Sie bilden Vitellogenin und geben es ins Blut ab, und die Eizellen bauen daraus Dotter auf.\n- **Männchen:** Auch ihre Leberzellen haben diese Rezeptoren, bekommen aber normalerweise nur ein schwaches Signal.\n- **Abwasser:** Ethinylestradiol, ein künstliches Hormon aus manchen Verhütungsmitteln, kann denselben Rezeptor aktivieren. So bildet auch die Leber eines Männchens viel Vitellogenin. Das Eiweiß allein verrät aber weder, welcher Stoff das Signal ausgelöst hat, noch ob Spermien heranreifen.\n- **Folgen für die Fortpflanzung:** In einem kanadischen See mit Ethinylestradiol-Zusatz reiften die Spermien-Vorstufen bei den Männchen später. Es gab kaum noch Nachwuchs. Stehen beim Laichen zu wenige reife Spermien bereit, können Eier unbefruchtet bleiben.\n- **Drei Möglichkeiten für einen Umweltstoff:** Er kann den Rezeptor aktivieren, schwächer aktivieren als das Hormon oder die Bindungsstelle ohne Aktivierung blockieren. Die Bindung allein sagt noch nichts über die Stärke der Antwort.\n- **Rechenmodell:** Die Beiträge der besetzten Rezeptoren addieren sich. Ein Hormon liefert 7 pro Rezeptor, ein erfundener Stoff 2. Bei 3 Hormon- und 5 Stoff-Rezeptoren ergibt das 3·7 + 5·2 = 31. Dieselbe Signalstärke kann aber von einer anderen Belegung stammen.\n\n**Aufgabe: „Was passiert mit dem Schwanz der Kaulquappe?“**\n\nBei der Verwandlung zum Frosch baut die Kaulquappe ihren Schwanz ab. Ein Hormon aus der Schilddrüse regt diesen Vorgang an. Ein Labor prüft in Schwanzzellen, wie ein erfundener Stoff aus einem Graben das Signal verändert. Er bindet an dieselbe Stelle wie das Hormon.\n\nDie Tabelle zeigt Beispieldaten für jeweils 64 Rezeptoren. Im Modell hängt der Beitrag jedes Rezeptors zum Signal nur davon ab, was an ihm sitzt. Die Beiträge addieren sich. Freie Rezeptoren geben kein Signal. Bei gleichem Volumen enthält das Gemisch genauso viel Hormon wie der Test mit Hormon allein. Die ersten drei Zeilen sind die Kontrollen. An ihnen siehst du, wie die Zellen ohne Zusatz und auf jeden Stoff einzeln reagieren.\n\n| Zusatz | mit Hormon besetzt | mit Stoff besetzt | Signalstärke |\n| --- | --- | --- | --- |\n| keiner | keiner | keiner | kein Signal |\n| nur Hormon | 64 | keiner | 320 |\n| nur Stoff | keiner | 64 | kein Signal |\n| Hormon und Stoff | 16 | 48 | 80 |\n\n1. Wie verändert der Stoff die Wirkung des Hormons? Begründe mit den Kontrollen. Rechne für das Gemisch vor, welchen Beitrag jeder der beiden Stoffe zum Signal leistet.\n2. Ein zweites Gemisch aus denselben Stoffen liefert ein Signal von 240. Wie viele Rezeptoren sind mit Hormon besetzt? Im Modell beginnt der Abbau bei einer Signalstärke von mindestens 200. Vergleiche die Vorhersagen für beide Gemische.\n3. Im Graben selbst findet das Labor Kaulquappen mit langen Schwänzen. Weshalb reicht diese Beobachtung nicht als Beleg für eine Wirkung des Stoffs? Nenne einen passenden Vergleich.\n\nSchreib los, so gut du kannst. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid, dann erkläre ich dir die Stelle genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Endokrine Umweltstoffe reflektieren\n\nWir machen im Biologie-Leistungskurs bei den Hormonsignalen im Fluss weiter. Ein Beispiel dafür sind Fische unterhalb von Kläranlagen. Männliche Fische bilden dort Vitellogenin, ein Dotterprotein, das sonst nur Weibchen in größerer Menge bilden. Ursache ist ein künstliches Hormon im Abwasser. Es aktiviert denselben Rezeptor wie Östradiol.\n\nWichtig sind drei Punkte:\n- Ein Umweltstoff kann einen Rezeptor **aktivieren**, **schwächer aktivieren** als das Hormon oder die Bindungsstelle **blockieren**.\n- Dass ein Stoff bindet, sagt noch nichts darüber, wie stark die Antwort ausfällt.\n- Im Modell addieren sich die Signalbeiträge. Beispiel: 3 Hormon-Rezeptoren zu je 7 und 5 Stoff-Rezeptoren zu je 2 ergeben 3·7 + 5·2 = 31.\n\n**Aufgabe: Was passiert mit dem Schwanz der Kaulquappe?**\n\nBei der Verwandlung zum Frosch baut die Kaulquappe ihren Schwanz ab. Ein Hormon aus der Schilddrüse regt das an. Ein Labor prüft in Schwanzzellen, wie ein erfundener Stoff aus einem Graben das Signal verändert. Er bindet an dieselbe Stelle wie das Hormon.\n\nDie Tabelle zeigt Beispieldaten für jeweils 64 Rezeptoren. Im Modell hängt der Beitrag jedes Rezeptors nur davon ab, was an ihm sitzt. Die Beiträge addieren sich. Freie Rezeptoren geben kein Signal. Das Gemisch enthält genauso viel Hormon wie der Test mit Hormon allein. Die ersten drei Zeilen sind Kontrollen.\n\n| Zusatz | mit Hormon besetzt | mit Stoff besetzt | Signalstärke |\n| --- | --- | --- | --- |\n| keiner | keiner | keiner | kein Signal |\n| nur Hormon | 64 | keiner | 320 |\n| nur Stoff | keiner | 64 | kein Signal |\n| Hormon und Stoff | 16 | 48 | 80 |\n\n1. Wie verändert der Stoff die Wirkung des Hormons? Begründe mit den Kontrollen. Rechne für das Gemisch vor, welchen Beitrag jeder der beiden Stoffe zum Signal leistet.\n2. Ein zweites Gemisch aus denselben Stoffen liefert ein Signal von 240. Wie viele Rezeptoren sind mit Hormon besetzt? Im Modell beginnt der Abbau bei einer Signalstärke von mindestens 200. Vergleiche die Vorhersagen für beide Gemische.\n3. Im Graben selbst findet das Labor Kaulquappen mit langen Schwänzen. Warum reicht diese Beobachtung nicht als Beleg für eine Wirkung des Stoffs? Nenne einen passenden Vergleich.\n\nVersuch es gern zuerst allein. Wenn du irgendwo unsicher bist, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** \nKontrolle \"nur Hormon\": 320 : 64 = 5 pro Hormon-Rezeptor. \nKontrolle \"nur Stoff\": 64 Rezeptoren sind besetzt, aber es gibt kein Signal. Der Stoff liefert also pro Rezeptor 0. Er bindet, aktiviert aber nicht. \nGemisch: 16·5 + 48·0 = 80 + 0 = 80. Das passt zur Tabelle. \nDas Hormon liefert also 80 und der Stoff 0. Der Stoff blockiert die Bindungsstelle und verdrängt das Hormon von 64 auf 16 Rezeptoren. Das Signal sinkt von 320 auf 80, also auf ein Viertel. Er wirkt als Blocker (Antagonist).\n\n**Zu 2:** \nBeim zweiten Gemisch gilt 240 = n·5 + m·0, also n = 240 : 5 = 48. Es sind 48 Rezeptoren mit Hormon besetzt. Probe: 48·5 = 240. \nGemisch 1 hat 80, das liegt unter 200. Im Modell beginnt der Schwanzabbau nicht. \nGemisch 2 hat 240, das liegt über 200. Im Modell beginnt der Abbau. \nObwohl beide Gemische dieselben Stoffe enthalten, unterscheiden sie sich also in der Vorhersage. Das liegt daran, wie viele Rezeptoren der Stoff dem Hormon wegnimmt.\n\n**Zu 3:** \nLange Schwänze im Graben könnten viele Ursachen haben. Die Tiere könnten noch jung sein und die Verwandlung noch nicht begonnen haben. Auch Temperatur, Nahrung oder die Hormonmenge könnten eine Rolle spielen. Ohne Vergleich weiß man nicht, wie die Schwänze ohne den Stoff aussähen. \nEin passender Vergleich wäre eine Kontrollgruppe: Kaulquappen derselben Art und im gleichen Entwicklungsstadium, mit gleicher Temperatur und Nahrung, aber in Wasser ohne den Stoff. Man vergleicht dann die Schwanzlänge oder die Dauer bis zum Abbau. Noch besser wäre eine Reihe mit steigender Konzentration des Stoffs, bei der man prüft, ob der Effekt mit der Konzentration wächst.",
+   "coach": [
+    "Das war eine sehr saubere Lösung. Aus meiner Sicht ist das Lernziel „Endokrine Umweltstoffe reflektieren“ damit gemeistert und gespeichert.\n\n- **Zu 1:** Aus der Kontrolle „nur Hormon“ hast du 5 pro Rezeptor abgeleitet. Aus „nur Stoff“ hast du abgeleitet, dass der Stoff bindet, aber nicht aktiviert (Beitrag 0). Im Gemisch ergibt das 16·5 + 48·0 = 80. Dass der Stoff als Blocker das Hormon von 64 auf 16 Rezeptoren verdrängt, hast du richtig als Antagonismus eingeordnet.\n- **Zu 2:** 240 : 5 = 48 hormonbesetzte Rezeptoren. Gemisch 1 liegt mit 80 unter der Schwelle von 200, Gemisch 2 liegt mit 240 darüber. Deine Vorhersage stimmt also: Nur im zweiten Gemisch beginnt der Abbau.\n- **Zu 3:** Du hast alternative Erklärungen genannt, etwa das Entwicklungsstadium, die Temperatur und die Nahrung. Dazu passt eine Kontrollgruppe mit gleichen Bedingungen ohne den Stoff. Die Konzentrationsreihe ist ein guter Zusatz.\n\nAls Nächstes schlägt das System die Prüfung „Die Larven im Schilfteich“ vor. Sie überträgt das Gelernte auf Insektenlarven. Alternativ gibt es „Ökologischen Fußabdruck beurteilen“.\n\nMöchtest du mit der Prüfung weitermachen, lieber ein anderes Thema wählen oder noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71b21aef-796b-5506-a593-8d96b3d4b636",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f8346c1d-0d8f-594b-8bd2-64a3f51549fd"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Larven im Schilfteich\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist.\n\n---\n\nMit dem Abwasser gelangt Stoff X in einen Teich. Dort leben die Larven einer erfundenen Insektenart. Ihr Hormon H und der Umweltstoff X binden an dieselbe Stelle eines Rezeptors. Jeder Rezeptor hat Platz für jeweils nur ein Molekül.\n\n**A · Was geschieht in den Zielzellen?**\n\nEin Labor misst das Signal in gleich vielen Zellen mit insgesamt 120 Rezeptoren je Ansatz. Im Modell addieren sich die Beiträge der einzelnen Rezeptoren. Für jeden Stoff ist der Beitrag pro besetztem Rezeptor fest. Freie Rezeptoren geben kein Signal. Die Tabelle zeigt Beispieldaten.\n\n| Zusatz | Anteil besetzter Rezeptoren | Signalstärke |\n| --- | --- | --- |\n| keiner | keiner | 0 |\n| H | alle | 90 |\n| X | alle | 36 |\n| H und X | alle | 54 |\n\n1. Beschreibe, wie X allein auf den Rezeptor wirkt. Vergleiche dazu die passenden Ansätze und gib die Signalstärke von X als Anteil der von H an.\n2. Welchen Anteil der Rezeptoren besetzt H im Gemisch? Leite ihn aus dem Signal ab. Zeige mit einer Probe, wie viel beide Stoffe jeweils zum Messwert beitragen.\n3. Im Modell wächst die Larve anfangs normal, wenn das Signal mindestens 50 erreicht. Später verpuppt sie sich bei einem Signal unter 30. Erst aus der Puppe kann ein fortpflanzungsfähiges Insekt schlüpfen. In der Kontrolle wirkt anfangs nur H. Später fehlt H ganz. Die Vergleichsgruppe ist in beiden Phasen zusätzlich X ausgesetzt. Für jede Phase gelten die Werte der passenden Tabellenzeile. Alle anderen Bedingungen sind gleich.\n   In welcher Phase stört X die Entwicklung nach diesen Regeln? Begründe mit den Werten beider Phasen im Vergleich zur Kontrolle und erkläre die mögliche Folge für die Fortpflanzung.\n\n**B · Eine Wasserprobe**\n\nIn einer weiteren Probe fehlt H. Außer X kommt noch ein Stoff Z infrage. Besetzt Z alle Rezeptoren, beträgt die Signalstärke 72. Die Probe liefert im selben Zelltest 18. Wie viele Rezeptoren besetzt sind, ist unbekannt. Für Z gilt dieselbe Modellregel wie für X: Der Beitrag pro besetztem Rezeptor ist fest.\n\n„Mit X allein könnte ich den Wert erklären“, sagt Mira. „Damit ist X im Wasser nachgewiesen.“\n\nPrüfe beide Sätze rechnerisch. Zeige dazu, welche Rezeptorbelegung jeweils nötig wäre, wenn nur einer der Stoffe vorläge.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Die Prüfung „Die Larven im Schilfteich“ bleibt dein aktives Lernziel. Wenn du das nächste Mal weitermachst, starten wir sie von vorn. Dein gespeicherter Fortschritt, darunter das gemeisterte Lernziel zu den endokrinen Umweltstoffen, bleibt erhalten.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Die Larven im Schilfteich**\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vor der Abgabe prüfe oder bespreche ich keine Teilaufgabe und gebe keine Hinweise. Maximal erreichbar sind **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nMit dem Abwasser gelangt Stoff X in einen Teich. Dort leben die Larven einer erfundenen Insektenart. Ihr Hormon H und der Umweltstoff X binden an dieselbe Stelle eines Rezeptors. Jeder Rezeptor hat Platz für jeweils nur ein Molekül.\n\n**A · Was geschieht in den Zielzellen?**\n\nEin Labor misst das Signal in gleich vielen Zellen mit insgesamt \\(120\\) Rezeptoren je Ansatz. Im Modell addieren sich die Beiträge der einzelnen Rezeptoren. Für jeden Stoff ist der Beitrag pro besetztem Rezeptor fest. Freie Rezeptoren geben kein Signal. Die Tabelle zeigt Beispieldaten.\n\n| Zusatz | Anteil besetzter Rezeptoren | Signalstärke |\n| --- | --- | --- |\n| keiner | keiner | \\(0\\) |\n| H | alle | \\(90\\) |\n| X | alle | \\(36\\) |\n| H und X | alle | \\(54\\) |\n\n1. Beschreibe, wie X allein auf den Rezeptor wirkt. Vergleiche dazu die passenden Ansätze und gib die Signalstärke von X als Anteil der von H an.\n2. Welchen Anteil der Rezeptoren besetzt H im Gemisch? Leite ihn aus dem Signal ab. Zeige mit einer Probe, wie viel beide Stoffe jeweils zum Messwert beitragen.\n3. Im Modell wächst die Larve anfangs normal, wenn das Signal mindestens \\(50\\) erreicht. Später verpuppt sie sich bei einem Signal unter \\(30\\). Erst aus der Puppe kann ein fortpflanzungsfähiges Insekt schlüpfen. In der Kontrolle wirkt anfangs nur H. Später fehlt H ganz. Die Vergleichsgruppe ist in beiden Phasen zusätzlich X ausgesetzt. Für jede Phase gelten die Werte der passenden Tabellenzeile. Alle anderen Bedingungen sind gleich.\n   In welcher Phase stört X die Entwicklung nach diesen Regeln? Begründe mit den Werten beider Phasen im Vergleich zur Kontrolle und erkläre die mögliche Folge für die Fortpflanzung.\n\n**B · Eine Wasserprobe**\n\nIn einer weiteren Probe fehlt H. Außer X kommt noch ein Stoff Z infrage. Besetzt Z alle Rezeptoren, beträgt die Signalstärke \\(72\\). Die Probe liefert im selben Zelltest \\(18\\). Wie viele Rezeptoren besetzt sind, ist unbekannt. Für Z gilt dieselbe Modellregel wie für X: Der Beitrag pro besetztem Rezeptor ist fest.\n\n„Mit X allein könnte ich den Wert erklären“, sagt Mira. „Damit ist X im Wasser nachgewiesen.“ Prüfe beide Sätze rechnerisch. Zeige dazu, welche Rezeptorbelegung jeweils nötig wäre, wenn nur einer der Stoffe vorläge.\n\n---\n\nDu kannst schriftlich oder gesprochen antworten. Schick mir deine Lösung bitte als eine vollständige Abgabe. Wenn du nicht weiterkommst, kannst du auch den aktuellen Stand abgeben. Er wird dann so bewertet, wie er ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1:** Der Vergleich der Ansätze mit allen Rezeptoren besetzt zeigt: H gibt 90, X nur 36. 36/90 = 0,4, also 2/5. X bindet an dieselbe Stelle wie H und aktiviert den Rezeptor, aber nur schwach. Es ist ein partieller Agonist. Pro besetztem Rezeptor gibt H 90/120 = 0,75 und X 36/120 = 0,3.\n\n**A2:** Jeder Rezeptor trägt nur ein Molekül, und im Gemisch sind alle Rezeptoren besetzt. Wenn H den Anteil h besetzt, besetzt X den Anteil 1 − h.\n- 90·h + 36·(1 − h) = 54\n- 36 + 54h = 54\n- 54h = 18\n- h = 1/3\n\nH besetzt also ein Drittel der Rezeptoren.\n\nProbe: H besetzt 40 Rezeptoren, 40 · 0,75 = 30. X besetzt 80 Rezeptoren, 80 · 0,3 = 24. Die Summe ist 30 + 24 = 54, das passt zur Tabelle.\n\n**A3:**\n- Phase 1 (Wachstum, Schwelle ≥ 50): Die Kontrolle mit H allein hat 90, die Vergleichsgruppe mit H und X hat 54. Beide liegen ≥ 50, die Larven wachsen normal. X stört hier nicht.\n- Phase 2 (Verpuppung bei Signal < 30): In der Kontrolle fehlt H, das Signal ist 0 und liegt unter 30, also verpuppt sich die Larve. In der Vergleichsgruppe wirkt nur X mit 36. Das ist ≥ 30, also bleibt das Verpuppungssignal aus.\n\nX stört daher in Phase 2. Die Larven verpuppen sich nicht, es gibt keine Puppe und kein geschlüpftes Insekt. Dadurch gibt es keine fortpflanzungsfähigen Tiere, und die Population könnte langfristig schrumpfen.\n\n**Teil B**\n\nPro besetztem Rezeptor gibt Z 72/120 = 0,6 und X 0,3. Die Probe liefert 18.\n- Nur X: 18/0,3 = 60 Rezeptoren, also 50 %. Das ist möglich.\n- Nur Z: 18/0,6 = 30 Rezeptoren, also 25 %. Das ist ebenfalls möglich.\n\nMiras erster Satz stimmt: Mit X allein lässt sich der Wert erklären. Der zweite Satz stimmt nicht, denn Z allein erklärt den Wert genauso, und auch ein Gemisch wäre möglich. Der Wert 18 beweist X also nicht. Dafür müsste man die Rezeptorbelegung kennen oder X und Z getrennt nachweisen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkte. Bestanden.** Ich habe die Prüfung als gemeistert bewertet und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3/3):** Du hast die Ansätze mit voller Belegung richtig verglichen. X allein löst ein Signal aus, aber ein schwächeres als H. Die 40 % (36/90) hast du genannt. Die Signalstärke pro Rezeptor (0,75 und 0,3) war eine nützliche Ergänzung.\n- **A2 (3/3):** Dein Ansatz mit h und 1 − h führt sauber auf h = 1/3. Die Probe stimmt: 30 + 24 = 54, und du hast beide Beiträge einzeln ausgewiesen.\n- **A3 (3/3):** Die frühe Phase hast du richtig bewertet. Mit 90 und 54 liegen beide Werte über der Schwelle von 50. In der späten Phase bleibt das Signal mit X bei 36 und damit über 30, während es in der Kontrolle auf 0 fällt. Die Larve verpuppt sich dann nicht, und es schlüpft kein fortpflanzungsfähiges Tier.\n- **B (3/3):** Du hast beide Belegungen berechnet: 60 Rezeptoren (50 %) mit X allein und 30 Rezeptoren (25 %) mit Z allein. Miras erster Satz stimmt. Der zweite geht zu weit, weil Z allein den Wert genauso erklärt.\n\n**Vergleich mit der Musterlösung:** Die Musterlösung rechnet bei A2 anders. Sie tauscht gedanklich X gegen H aus und kommt auf (54 − 36)/(90 − 36) = 1/3. Dein Weg führt zum selben Ergebnis und zählt voll.\n\nAls Nächstes schlägt das System **„Ökologischen Fußabdruck beurteilen“** vor. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+      "expectedStateVersion": 48,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Ökologischen Fußabdruck beurteilen**\n\n**Einstieg:** Im Laden liegen Tomaten aus einem beheizten Gewächshaus am Stadtrand neben Tomaten aus einem wärmeren Land. Haben die Tomaten aus der Nähe immer den kleineren ökologischen Fußabdruck?\n\n**Die Idee in Kürze:**\n- Der ökologische Fußabdruck gibt an, wie viel biologisch produktive Fläche unser Konsum beansprucht. Dazu zählen Acker, Fischgründe, Wald und Siedlungsfläche.\n- Beim Verbrennen von Treibstoff entsteht CO₂. Die Meere nehmen einen Teil davon auf. Für den Rest rechnet man aus, wie viel Wald ihn binden müsste. Diese Fläche zählt zum Fußabdruck.\n- Die Biokapazität ist das, was die Flächen im selben Zeitraum liefern und aufnehmen können. Wenn der Fußabdruck sie dauerhaft übersteigt, schwinden Vorräte oder CO₂ reichert sich in der Luft an.\n- Die Flächen rechnet man auf eine gemeinsame Grundlage um, den globalen Hektar. Das ist ein Hektar mit der weltweit durchschnittlichen Produktivität.\n\n**Beispiel (je 100 kg Tomaten im Jahr, Modellfaktor Wald: 2 m²/kg):**\n\n| Herkunft | Anbau | CO₂ Heizung | CO₂ Transport |\n| --- | --- | --- | --- |\n| nah | 6 m² | 40 kg | 4 kg |\n| fern | 10 m² | keine Heizung | 12 kg |\n\n- **Nah:** 40 kg + 4 kg = 44 kg CO₂. Dafür braucht man 44 · 2 = 88 m² Wald. Mit dem Anbau sind das 6 + 88 = **94 m²**.\n- **Fern:** 10 m² + 12 · 2 m² = **34 m²**.\n\nDie nahen Tomaten können also den größeren Fußabdruck haben. Hier wiegt die Heizung schwerer als der kürzere Transport. Wer nur Emissionen vergleicht, übersieht die Anbaufläche. Ob dort genug Wasser zur Bewässerung bleibt, sagt die Bilanz allerdings nicht.\n\n---\n\n**Deine Aufgabe: „Saft für das Schulfrühstück“**\n\nIn einem Rechenbeispiel presst eine Schule jedes Jahr Saft aus 20 Kisten Äpfeln. Jede Kiste ergibt gleich viel Saft. Die Hütte mit der Presse belegt das ganze Jahr über 60 m². Pro Kiste braucht die Schule 8 m² Obstwiese. Beim Pressen und Kühlen fällt je Kiste 1 kg CO₂ an. Dafür setzt die Schule je Kiste weitere 2 m² Wald an. Alle Flächen sind auf dieselbe biologische Produktivität umgerechnet.\n\nBisher standen für den Saft umgerechnet 280 m² Biokapazität zur Verfügung. Wegen einer Dürre sinkt dieser Anteil im nächsten Jahr auf 230 m². Auf der eigenen Wiese erntet die Schule dann nur noch 16 Kisten Äpfel. Die Schule kann Äpfel zukaufen. In dieser Modellbilanz wird in beiden Jahren pro Kiste dieselbe Anbaufläche angesetzt. Das gilt auch für zugekaufte Äpfel.\n\n1. Wie verändert sich die Flächenbilanz, wenn die Schule gleich viel Saft presst? Zeige deine Rechnung.\n2. Durch Stromeinsparungen könnte die rechnerische Waldfläche sinken. Wie viel Waldfläche dürfte dann pro Kiste höchstens für das Pressen und Kühlen nötig sein, wenn alle 20 Kisten in den kleineren Flächenanteil passen sollen? Zeige, welche Flächen du zuerst abziehst.\n3. Die Schule hat noch keine Stromeinsparung eingeplant. Ein Vorschlag lautet, die fehlenden Äpfel zuzukaufen, damit jede Klasse ihre bisherige Menge Saft bekommt. Beurteile den Vorschlag aus Sicht der Schule. Welche Rolle spielen für dich der Flächenbedarf und die Verteilung des Safts?\n\nLeg gern los. Wenn du an einer Stelle unsicher bist, sag es, dann erkläre ich dir den Punkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

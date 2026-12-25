@@ -1,0 +1,918 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "42b8a077-8609-527d-96d7-7829e6badd08",
+ "label": "lift-in-birds-and-buoyancy-in-fish",
+ "title": "Auftrieb bei Vögeln und Fischen",
+ "taskId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+ "contentSha256": "sha256:6615e8d007edc1100fefe01c420fc8fb109dfff1e39be15f1299c4bab4f86017",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 111,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/manual/walk-manual-transcript-111.json",
+   "finalSha256": "sha256:6d33467e1c8ae0b50eb9c73e0db7d30f9d52f7552bbcc39b916ddb700532f571",
+   "sha256": "sha256:cb1e7bd2d774941226c6fbc44c817b510289c0657acc9cebbca0656fa1947317",
+   "bytes": 372116,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7451f81b0a99be0bbc9977bba522422f607530fe15c591fcbcec808015060ecd",
+    "rubricRevision": "sha256:34564e8375a1d41d056b44b5d01f00b557b3f576d5683c37e6b87e882f97f4f5",
+    "fingerprint": "sha256:a0c2201003d89f9500d54c9ca7d9e86384edeb62c11f5418eb7e39d59cdc3b14",
+    "passedAt": "2026-12-25T09:08:19.254728Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.983,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7451f81b0a99be0bbc9977bba522422f607530fe15c591fcbcec808015060ecd",
+    "rubricRevision": "sha256:34564e8375a1d41d056b44b5d01f00b557b3f576d5683c37e6b87e882f97f4f5",
+    "fingerprint": "sha256:a0c2201003d89f9500d54c9ca7d9e86384edeb62c11f5418eb7e39d59cdc3b14",
+    "passedAt": "2026-12-25T09:08:19.254728Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+   "toTitle": "Fortpflanzungsstrategien",
+   "to": {
+    "block": "how-young-animals-develop-inside-eggs",
+    "unitId": "0ae1ec78-1ff5-5069-8390-cce79763f2bf"
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:06:38.423Z",
+   "endedAt": "2026-12-25T09:07:25.583Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:07:26.316Z",
+   "endedAt": "2026-12-25T09:08:40.330Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8e1300bb-14a1-5155-884a-144c88f1c04b": "Leichtbau und Feder",
+  "8a56672b-b662-5bcd-9f43-8ffc4abc4f01": "Stromlinienform und Kiemen",
+  "e9155315-2c6f-5e90-b9dd-4e25aa8306cc": "Die Modelle vom See",
+  "4e12ba43-a58c-5611-8c43-3cc0c8465e33": "Fortpflanzungsstrategien",
+  "2f462b79-4ebc-5ab5-9e72-91135c5252c7": "Körpertemperatur regulieren"
+ },
+ "cost": {
+  "coachUsd": 0.6895,
+  "learnerUsd": 0.0896,
+  "totalUsd": 0.7791
+ },
+ "startedAt": "2026-12-25T09:06:38.423Z",
+ "finishedAt": "2026-12-25T09:08:40.330Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Leichtbau und Feder\n\nEin Bussard kreist minutenlang über einem Feld und schlägt kaum mit den Flügeln. Was hält ihn in der Luft? Und was haben seine Federn und seine Knochen damit zu tun?\n\nHier ist deine Aufgabe, **Die Lücke in der Taubenfeder**:\n\nEine Taube zieht eine lange Flügelfeder durch den Schnabel. Vorher klaffte mitten in der Feder ein Spalt. Jetzt ist er zu. Kein Teil der Feder ist abgebrochen.\n\n1. Wie kann der Spalt verschwinden?\n2. Was bringt das beim Fliegen?\n3. Erkläre an der Feder und an einem Knochen mit dünnen Stäben (den Streben), wie mit wenig Material eine stabile Fläche oder eine feste Wand entsteht.\n\nSchreib einfach auf, was du schon weißt. Wenn dir etwas noch unklar ist, sag Bescheid. Dann erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e1300bb-14a1-5155-884a-144c88f1c04b"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8a56672b-b662-5bcd-9f43-8ffc4abc4f01"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das weiß ich schon:\n\n1. Eine Feder hat in der Mitte einen Schaft. Daran sitzen viele Äste, und von denen gehen kleine Strahlen mit Häkchen ab. Die Häkchen greifen ineinander wie bei einem Klettverschluss. Wenn die Taube die Feder durch den Schnabel zieht, hakt sie die auseinandergerutschten Häkchen wieder ein. Der Spalt schließt sich also, ohne dass etwas fehlt.\n\n2. Beim Fliegen muss die Fahne eine geschlossene Fläche sein, damit die Luft nicht hindurchströmt. Dann kann der Flügel die Luft wegdrücken und es entsteht Auftrieb. Mit Lücken würde die Taube mehr Kraft brauchen.\n\n3. Bei der Feder entsteht die Fläche aus ganz vielen dünnen Ästen und Strahlen, die verhakt sind. Das ist leicht, aber trotzdem recht stabil. Bei den Vogelknochen weiß ich, dass sie innen hohl sind. Darin sind dünne Streben, die sich kreuzen, ähnlich wie bei einer Brücke aus Stäben. Sie stützen die Wand von innen, sodass der Knochen nicht so leicht bricht, obwohl er wenig wiegt.\n\nUnklar ist mir noch, warum Streben gerade schräg und über Kreuz stabiler sind als einfach eine dickere Wand. Kannst du mir das mit einem Beispiel erklären?",
+   "coach": [
+    "Das war sehr gut. Aus meiner Einschätzung ist dieses Lernziel (Leichtbau und Feder) gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Spalt schließen:** Die Häkchen an den Strahlen haken sich beim Durchziehen durch den Schnabel wieder ineinander. Die Feder ist also nicht beschädigt, sie war nur auseinandergerutscht.\n- **Fläche und Auftrieb:** Eine geschlossene Fahne lässt keine Luft durch. Der Flügel kann die Luft wegdrücken, dadurch entsteht Auftrieb. Mit Lücken bräuchte die Taube mehr Kraft.\n- **Leichtbau:** Bei der Feder entsteht die Fläche aus vielen dünnen, verhakten Ästen und Strahlen. Im Knochen stützen Streben die Wand von innen. Beides ist leicht und trotzdem stabil.\n\n**Deine Frage, warum schräge und über Kreuz liegende Streben besser sind als eine dickere Wand:**\nMaterial in der Mitte einer Wand trägt wenig, wenn sie sich biegt. Die äußeren Bereiche und die Verbindungen dazwischen tragen die Last. Eine Strebe, die schräg verläuft, bildet mit der Wand ein Dreieck. Ein Dreieck lässt sich nicht verschieben, ein Viereck klappt dagegen zur Raute zusammen. Kreuzen sich die Streben, fangen sie Druck aus mehreren Richtungen ab. Bei einer Brücke aus Stäben geht es ebenso, und sie wiegt viel weniger als ein Betonblock.\n\nAls nächstes würde ich dir **Stromlinienform und Kiemen** vorschlagen. Passt das für dich, oder möchtest du noch beim Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8a56672b-b662-5bcd-9f43-8ffc4abc4f01"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stromlinienform und Kiemen\n\nEin Karpfen schießt zwischen die Wasserpflanzen und steht dann fast reglos im Wasser. Was hält ihn in dieser Tiefe? Dazu gehören seine Körperform, seine Kiemen und ein Gassack im Körper.\n\nHier ist deine Aufgabe, **Die Forelle im Bach**:\n\nEine Forelle mit stromlinienförmigem Körper steht mit dem Kopf gegen die Strömung. Sie schlägt ab und zu mit dem Schwanz und bleibt über demselben Stein.\n\n1. Beschreibe die Körperform der Forelle. Wie hilft sie ihr in dieser Stellung?\n2. Beschreibe den Weg des Wassers durch den Kopf. Was nimmt der Fisch dabei auf?\n3. Stell dir vor, die Schwimmblase wird kleiner. Die Forelle war vorher auf gleichbleibender Höhe und ändert ihre Flossenbewegungen zunächst nicht. Steigt oder sinkt sie? Begründe.\n\nSchreib auf, was du schon weißt. Wenn dir etwas unklar ist, sag Bescheid. Dann erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e12ba43-a58c-5611-8c43-3cc0c8465e33"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute! „Leichtbau und Feder“ ist gespeichert. Bei „Stromlinienform und Kiemen“ machst du beim nächsten Mal weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stromlinienform und Kiemen\n\nStell dir einen Karpfen vor. Er schießt zwischen die Wasserpflanzen und steht dann fast reglos im Wasser. Was hält ihn in dieser Tiefe? Darum geht es heute: Stromlinienform, Kiemen und Schwimmblase.\n\nStarte mit dieser Aufgabe, **Die Forelle im Bach**:\n\nEine Forelle mit stromlinienförmigem Körper steht mit dem Kopf gegen die Strömung. Sie schlägt ab und zu mit dem Schwanz und bleibt über demselben Stein.\n\n1. Beschreibe die Körperform der Forelle. Wie hilft sie ihr in dieser Stellung?\n2. Beschreibe den Weg des Wassers durch den Kopf und was der Fisch dabei aufnimmt.\n3. Stell dir vor, die Schwimmblase wird kleiner. Die Forelle war vorher auf gleichbleibender Höhe und ändert ihre Flossenbewegungen zunächst nicht. Steigt oder sinkt sie? Begründe.\n\nSchreib einfach auf, was du schon weißt. Wenn du bei einem Teil unsicher bist, sag es mir. Dann erkläre ich dir diesen Teil mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e12ba43-a58c-5611-8c43-3cc0c8465e33"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Körperform:** Die Forelle ist langgestreckt und vorne und hinten spitz zulaufend, wie ein Tropfen oder Torpedo. Dadurch fließt das Wasser gut an ihr vorbei und bremst sie wenig (kleiner Strömungswiderstand). Mit dem Kopf gegen die Strömung muss sie darum nur wenig Kraft aufwenden, um am Stein zu bleiben, und ein paar Schwanzschläge reichen.\n\n**2. Weg des Wassers:** Die Forelle nimmt Wasser durchs Maul auf. Es fließt durch den Rachen an den Kiemen vorbei und tritt seitlich unter den Kiemendeckeln wieder aus. An den Kiemenblättchen sind ganz viele feine Blutgefäße. Dort geht Sauerstoff aus dem Wasser ins Blut über, und Kohlenstoffdioxid geht aus dem Blut ins Wasser. Aufgenommen wird also Sauerstoff.\n\n**3. Schwimmblase wird kleiner:** Ich denke, die Forelle sinkt. Die Schwimmblase ist mit Gas gefüllt. Wird sie kleiner, verdrängt der Fisch weniger Wasser, also bekommt er weniger Auftrieb. Sein Körper ist dann im Verhältnis schwerer als das Wasser, das er verdrängt, und er sinkt, solange er die Flossen nicht anders bewegt.\n\nDa bin ich mir bei Teil 3 nicht ganz sicher. Stimmt das mit dem verdrängten Wasser und dem Auftrieb so?",
+   "coach": [
+    "Das war eine sehr gute Antwort, und deine Frage zu Teil 3 kann ich mit Ja beantworten.\n\n- **Körperform:** Du hast die Stromlinienform beschrieben und ihren Vorteil erklärt. Das Wasser fließt gut vorbei, der Widerstand ist klein, und deshalb reichen der Forelle wenige Schwanzschläge.\n- **Wasserweg:** Das Wasser fließt durch das Maul und den Rachen an den Kiemen vorbei. Seitlich tritt es unter den Kiemendeckeln wieder aus. An den Kiemenblättchen geht Sauerstoff ins Blut über. Dass dabei auch Kohlenstoffdioxid abgegeben wird, hast du richtig ergänzt.\n- **Schwimmblase:** Deine Überlegung stimmt. Wird die Blase kleiner, verdrängt der Fisch weniger Wasser, der Auftrieb sinkt, und er sinkt, solange er seine Flossenbewegungen nicht ändert. Zusätzlich bleibt sein Gewicht fast gleich. Du hast also alle Teile selbstständig und richtig begründet.\n\nNach meiner Einschätzung hast du dieses Lernziel („Stromlinienform und Kiemen“) damit gemeistert, und der Fortschritt ist gespeichert.\n\nAls Nächstes schlägt das System **„Die Modelle vom See“** vor. Das ist eine Prüfung, in der du den Bau eines Vogelflügels erklärst und an Modellen deutest, wie ein Fisch schwimmt, atmet und seine Tiefe hält. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e9155315-2c6f-5e90-b9dd-4e25aa8306cc"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Modelle vom See\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal ab. Vorher kann ich zu keinem Teil etwas bestätigen oder Hinweise geben. Du kannst höchstens **12 Punkte** erreichen.\n\n**Aufgabe**\n\nIn einer erfundenen Ausstellung am See stehen Modelle einer Möwe und eines Flussbarschs.\n\n**A · Was passt zum Tier?**\n\n1. Ein Knochen am Möwenmodell hat eine feste Hülle mit dünnen Stützen, den Streben. An einer Stelle fehlt eine Strebe. Dort gibt die Hülle beim Drücken nach. Du kannst die fehlende Strebe einsetzen oder den ganzen Hohlraum mit demselben Material füllen. Welche Reparatur passt zum Leichtbau? Begründe deine Wahl und erkläre, was die eingesetzte Strebe an dieser Stelle bewirkt.\n\n2. Beim Barsch aus Knete geht der Kopf allmählich in den breiten Rumpf über. Hinten endet der breite Rumpf abrupt vor der Schwanzflosse. Was würdest du hinten ändern, damit das Wasser den Barsch beim Schwimmen weniger bremst? Erkläre, warum das hilft. Wie heißt die Form des ganzen Körpers nach der Änderung?\n\n3. Auf einem Schild am Modell stehen Beispieldaten. Das Wasser strömt vom Maul über ein verdecktes Organ. Vor dem Organ enthält jeder Liter Wasser 9 mg gelösten Sauerstoff. Direkt danach sind es noch 7 mg. Die Abkürzung mg steht für Milligramm. Welches Organ liegt unter der Abdeckung? Begründe mit dem Unterschied je Liter, was dort beim lebenden Barsch geschieht.\n\n**B · Wenn alles stillsteht.**\n\nAm Fischmodell lässt sich ein Beutel mit Gas füllen. Bei passender Füllung schwebt das Modell mitten im ruhigen Wasser. „Das ist wie bei der Schwimmblase“, meint ein Kind. „Die Möwe müsste mit ausgebreiteten Flügeln genauso still in ruhiger Luft hängen können.“ Prüfe beide Sätze. Erkläre dazu, wie die Größe der Schwimmblase das Schweben beeinflusst und welche Rolle die Federn beim Gleiten spielen.\n\nSchick mir deine vollständige Lösung gern in einer Nachricht. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e12ba43-a58c-5611-8c43-3cc0c8465e33"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1:** Ich setze die fehlende Strebe ein. Leichtbau heißt: feste Hülle, innen hohl, nur dünne Stützen. Das spart Gewicht, und die Möwe kann besser fliegen. Würde ich den ganzen Hohlraum füllen, wäre der Knochen viel schwerer. Die eingesetzte Strebe stützt die Hülle von innen, so gibt sie an der Stelle beim Drücken nicht mehr nach. Der Knochen wird stabiler, bleibt aber leicht.\n\n**A2:** Hinten würde ich den Rumpf nicht abrupt enden lassen, sondern allmählich schmaler machen und spitz zur Schwanzflosse auslaufen lassen. Dann kann das Wasser hinten glatt zusammenfließen, es entstehen weniger Wirbel hinter dem Fisch, und der Strömungswiderstand wird kleiner. Der ganze Körper hat dann Stromlinienform (tropfenförmig, torpedoförmig).\n\n**A3:** Unter der Abdeckung liegen die Kiemen. Rechnung: 9 mg − 7 mg = 2 mg je Liter. Das Wasser verliert also 2 mg Sauerstoff pro Liter. Prüfung: 7 ist kleiner als 9, das passt. Beim lebenden Barsch geht dieser Sauerstoff an den Kiemenblättchen durchs dünne Gewebe ins Blut über. Gleichzeitig gibt das Blut Kohlenstoffdioxid ans Wasser ab.\n\n**B:**\n- Satz 1 („Das ist wie bei der Schwimmblase“): Stimmt im Prinzip. Der Gasbeutel ändert, wie viel Wasser das Modell verdrängt. Ist er so gefüllt, dass der Auftrieb genauso groß ist wie das Gewicht, schwebt das Modell. Bei einer größeren Schwimmblase verdrängt der Fisch mehr Wasser, der Auftrieb wird größer, und er steigt. Bei einer kleineren Schwimmblase sinkt er. Bei genau passender Größe schwebt er.\n- Satz 2 (Möwe hängt still in ruhiger Luft): Stimmt nicht. Die Möwe hat keine Schwimmblase. Luft ist so dünn, dass der Auftrieb durch verdrängte Luft viel zu klein ist, und die Möwe ist deutlich schwerer als die Luft, die sie verdrängt. Mit ausgebreiteten Flügeln gleitet sie, aber in ruhiger Luft sinkt sie dabei langsam. Sie bleibt nur oben, wenn sie Aufwind nutzt oder mit den Flügeln schlägt.\n- Rolle der Federn: Die Federn bilden mit den Flügeln eine breite, leichte, glatte Fläche. Beim Gleiten trägt die Luft, die an dieser Fläche vorbeiströmt, die Möwe. So kommt sie mit wenig Kraftaufwand weit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist „Die Modelle vom See“ damit gemeistert, und der Fortschritt ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1 (3/3):** Du setzt die fehlende Strebe ein und begründest das mit dem Gewicht. Der Knochen bleibt hohl und leicht. Außerdem hast du erklärt, dass die Strebe die Hülle von innen stützt.\n- **A2 (3/3):** Du verschmälerst den Rumpf hinten allmählich. Das Wasser strömt dann glatt vorbei, und es entstehen weniger Wirbel. Du hast die Form richtig als Stromlinienform benannt.\n- **A3 (3/3):** Unter der Abdeckung liegen die Kiemen. Du hast den Unterschied von 9 mg − 7 mg = 2 mg Sauerstoff je Liter richtig berechnet. Dazu hast du erklärt, dass der Sauerstoff ins Blut übergeht.\n- **B (3/3):** Du hast beide Sätze richtig geprüft.\n  - Beim Fisch regelt die Größe der Schwimmblase den Auftrieb. Schweben ist möglich, wenn Auftrieb und Gewicht im Gleichgewicht sind.\n  - Bei der Möwe trägt nur die Luft, die an der Federfläche vorbeiströmt. In ruhiger Luft gibt es diese Strömung nicht, deshalb sinkt sie.\n\nDas passt zur Musterlösung. Auch deine Zusatzidee mit Aufwind und Flügelschlag ist fachlich richtig.\n\nAls Nächstes schlägt das System **„Fortpflanzungsstrategien“** vor. Dabei vergleichst du, wie Vögel oder Fische sich fortpflanzen. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4e12ba43-a58c-5611-8c43-3cc0c8465e33"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fortpflanzungsstrategien\n\nEin Rotkehlchen singt im Gebüsch. Später siehst du es mit einer Raupe im Schnabel am Nest. Der Gesang hat schon mit dem Nachwuchs zu tun. Er zeigt anderen Rotkehlchen, dass das **Revier** besetzt ist, und kann eine Partnerin anlocken (**Balz**). Danach folgt die **Brutpflege**. Das Weibchen wärmt die wenigen Eier, und beide Eltern bringen Futter.\n\nDer Flussbarsch macht es anders. Sein Weibchen legt sehr viele Eier in langen Bändern ab, und die Eltern bewachen sie nicht. Werden viele gefressen, schlüpfen aus den übrigen trotzdem Junge. Beide Wege kosten Kraft: einmal für die vielen Eier, einmal für die vielen Flüge mit Futter. Manche Fische betreiben aber doch Brutpflege. Deshalb lohnt sich bei jeder Art ein genauer Blick.\n\nHier ist deine Aufgabe, **Ein leeres Nest im Wasser**:\n\nBeim Dreistachligen Stichling bewacht das Männchen die Eier im Nest und fächelt ihnen Wasser zu. Das Weibchen des Nilbuntbarschs nimmt die frisch gelegten Eier aus dem Nest ins Maul und schwimmt weg. Die Jungen schlüpfen im Maul. Bei Gefahr können sie später noch ins Maul zurückkehren.\n\n1. Vergleiche bei beiden Arten, welcher Elternteil die Eier schützt und wo er das tut.\n2. Bei welcher Art bleiben die Eier auch beim Wegschwimmen des Elternteils geschützt?\n3. Was übersieht jemand, der nur die beiden Nestplätze beobachtet und bei einer Art keine Brutpflege findet?\n\nSchreib auf, was du dir überlegst. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2f462b79-4ebc-5ab5-9e72-91135c5252c7"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2
+   }
+  }
+ ]
+}

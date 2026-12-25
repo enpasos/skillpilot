@@ -1,0 +1,1152 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "c7376732-76a6-5868-b4d8-c65afb47ea14",
+ "label": "what-people-learn-from-each-other",
+ "title": "Was Menschen voneinander lernen",
+ "taskId": "ba78c65b-d709-5c47-9021-257ca90e04ac",
+ "contentSha256": "sha256:b7293ac0a2996dc6bcea67aba02a1414cefbf9e3a1b4f3f3a43a6ae516521d10",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 104: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 109: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 110: working note in English before set_skillpilot_mastery: \"All three criteria are independently shown, so I'm saving mastery now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb8aea64b974a16cfe84a6bac350d04c55bf73b68c86f13e987265c9a52a2f24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 10,
+  "sequence": [
+   "how-new-cells-receive-their-genetic-material",
+   "how-gametes-generate-diversity",
+   "inheritance-in-family-pedigrees",
+   "what-a-karyogram-can-reveal",
+   "where-genetic-changes-occur",
+   "comparing-genetic-and-environmental-effects",
+   "how-inherited-traits-become-more-common",
+   "similar-animals-different-species",
+   "tracing-humans-through-geological-time",
+   "what-people-learn-from-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-10/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:3f95e41e261bc544760cda66ba7192ede51a4f14353d3814a595963164753d19",
+   "sha256": "sha256:54b2d0b9460c0aacc3876dbed6bf5706a3cf0d5e157caebf840d8efc4f8e02c4",
+   "bytes": 427779,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 104,
+   "firstGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 103
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+     "completed": true,
+     "turn": 106,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+     "completed": true,
+     "turn": 110,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 108,
+   "conversation": 19,
+   "stoppedAtGoalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 109,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ba78c65b-d709-5c47-9021-257ca90e04ac",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e960a62398ddfe6b97b0fe5f3d825dcbb8ebef9e482a469427692f6feb8e57a1",
+    "rubricRevision": "sha256:331bb3c3ff91295e66aab2f7a10175a259fdf87f3f495a3aaa83e563520f7d1a",
+    "fingerprint": "sha256:1271248efa23a78175c83c00a76cfdf1937b4466310bf2fc93bd89ba6e3de501",
+    "passedAt": "2026-12-25T09:57:26.872460Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 111,
+   "taskCoverage": 0.97,
+   "handedInTurn": 112,
+   "evaluatedInTurn": 112,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 112,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 112,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e960a62398ddfe6b97b0fe5f3d825dcbb8ebef9e482a469427692f6feb8e57a1",
+    "rubricRevision": "sha256:331bb3c3ff91295e66aab2f7a10175a259fdf87f3f495a3aaa83e563520f7d1a",
+    "fingerprint": "sha256:1271248efa23a78175c83c00a76cfdf1937b4466310bf2fc93bd89ba6e3de501",
+    "passedAt": "2026-12-25T09:57:26.872460Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+   "toTitle": "Die Lücke im Schmetterlingsfilm",
+   "to": {
+    "outside": true
+   },
+   "turn": 116,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 103,
+   "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 107,
+   "goalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 111,
+   "goalId": "ba78c65b-d709-5c47-9021-257ca90e04ac",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 116,
+   "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 110,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are independently shown, so I'm saving mastery now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:55:15.079Z",
+   "endedAt": "2026-12-25T09:56:23.809Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:56:24.471Z",
+   "endedAt": "2026-12-25T09:58:16.384Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "80235254-ca58-5ba0-9319-b842350d6eb2": "Heutige Wirkungen kultureller Evolution analysieren",
+  "7d2da9ab-aed0-562b-a99a-840825fca009": "Menschliches Verhalten aus Abstammung erklären",
+  "ba78c65b-d709-5c47-9021-257ca90e04ac": "Die Spur am Becherrand",
+  "d584b972-27ee-5dd3-b3ec-d91749a95789": "Die Lücke im Schmetterlingsfilm",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "d97f6957-fbc9-569c-8648-f7df5eb9dfd8": "Fragestellungen und Untersuchungen planen"
+ },
+ "cost": {
+  "coachUsd": 0.9164,
+  "learnerUsd": 0.281,
+  "totalUsd": 1.1974
+ },
+ "startedAt": "2026-12-25T09:55:15.079Z",
+ "finishedAt": "2026-12-25T09:58:16.384Z",
+ "transcript": [
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Heutige Wirkungen kultureller Evolution analysieren\n\nIm Schulgarten liegt Stroh zwischen den Salatpflanzen. Auf dem alten Foto ist dort nur nackte Erde zu sehen. Wie kam der Garten zu seiner neuen Decke?\n\nStell dir vor, ein Gärtner zeigt einer Klasse, wie er Stroh um die Pflanzen verteilt. Die Klasse probiert es aus und zeichnet für die nächste Klasse eine Anleitung. Die neuen Schüler ergänzen eine Zeichnung, wie man einen Schlauch unter das Stroh legt. Hier verbreitet und verändert sich eine Idee, weil Menschen voneinander lernen. Das nennt man **kulturelle Evolution**. Bei der **genetischen Vererbung** geben dagegen Eltern über Ei- und Samenzelle Erbinformation weiter.\n\nÄhnlichkeit in einer Familie verrät allein nicht, wie sie zustande kam. Wie man ein Beet abdeckt, kann eine Tochter vom Vater lernen, oder sie zeigt es ihm nach der Gartenstunde.\n\nJetzt bist du dran mit der Aufgabe **„Ein zweites Leben für die Schultasche“**:\n\nIn einer erfundenen Schulwerkstatt zeigt eine Schülerin anderen, wie sie ausgediente Fahrradschläuche als Griffe an Taschen näht. Ein Mitschüler ergänzt eine Stoffhülle, damit die Griffe weicher sind. Er zeigt den Trick seinem Großvater. Später zeigen die beiden einer anderen Gruppe, wie das geht.\n\nIn der letzten Woche hat die Gruppe 18 Taschen repariert.\n- Bei 13 davon hätten die Besitzer sonst eine neue Tasche gekauft und die alte weggeworfen.\n- Die übrigen wären auch mit kaputtem Griff weiter in Gebrauch geblieben.\n- Für jeden neuen Griff braucht die Gruppe 20 min.\n- Jede Tasche bekommt einen Griff.\n\n1. Beschreibe, wie sich das Verfahren verändert und verbreitet hat. Woran erkennst du besonders gut, dass es erlernt ist?\n2. Wie viel Arbeitszeit hat die Gruppe insgesamt eingesetzt? Erkläre an den Zahlen, was sich dadurch für die Besitzer und die Umwelt ändert.\n3. Eine Überschrift lautet „Jede Reparatur spart eine neue Tasche“. Passt sie?\n\nSchreib gern in eigenen Worten, und frag nach, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+      "expectedStateVersion": 77
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7d2da9ab-aed0-562b-a99a-840825fca009"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+      "expectedStateVersion": 78
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Heutige Wirkungen kultureller Evolution analysieren\n\nWillkommen zurück! Falls du dieses Ziel schon einmal angefangen hast: Was hast du davon schon gelöst? Ich sehe frühere Gespräche nicht. Sag mir kurz, wo du stehst.\n\nHier ist eine neue Aufgabe, die alles zusammenbringt:\n\n**Ein zweites Leben für die Schultasche**\n\nIn einer erfundenen Schulwerkstatt zeigt eine Schülerin anderen, wie sie ausgediente Fahrradschläuche als Griffe an Taschen näht. Ein Mitschüler ergänzt eine Stoffhülle, damit die Griffe weicher sind. Er zeigt den Trick seinem Großvater. Später zeigen die beiden einer anderen Gruppe, wie das geht.\n\nIn der letzten Woche hat die Gruppe 18 Taschen repariert. Bei 13 davon hätten die Besitzer sonst eine neue Tasche gekauft und die alte weggeworfen. Die übrigen wären auch mit kaputtem Griff weiter in Gebrauch geblieben. Für jeden neuen Griff braucht die Gruppe 20 min. Jede Tasche bekommt einen Griff.\n\n1. Beschreibe, wie sich das Verfahren verändert und verbreitet hat. Woran erkennst du besonders gut, dass es erlernt ist?\n2. Wie viel Arbeitszeit hat die Gruppe insgesamt eingesetzt? Erkläre an den Zahlen, was sich dadurch für die Besitzer und die Umwelt ändert. Eine Überschrift lautet „Jede Reparatur spart eine neue Tasche“. Passt sie?\n\nSchreib in deinen eigenen Worten. Wenn du bei etwas unsicher bist, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7d2da9ab-aed0-562b-a99a-840825fca009"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+      "expectedStateVersion": "78"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+      "expectedStateVersion": 78
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wo ich stehe: Ich habe kulturelle Evolution schon ein bisschen kennengelernt, also dass Wissen durch Lernen weitergegeben wird und nicht über Gene. Bei den Wirkungen heute bin ich noch nicht sicher.\n\n**1. Veränderung und Verbreitung**\nDie Schülerin hat das Verfahren mit den Fahrradschlauch-Griffen erfunden und anderen gezeigt. Diese haben es durch Zuschauen und Nachmachen gelernt. Der Mitschüler hat es verändert, denn die Stoffhülle ist eine neue Variante, die die Griffe weicher macht. Danach ging die veränderte Version weiter: erst an den Großvater, dann an eine andere Gruppe.\n\nErlernt ist es besonders gut daran zu erkennen, dass auch der Großvater es kann. Er ist nicht mit dem Mitschüler im selben Alter, und das Verfahren wird nicht über Gene weitergegeben, sondern durch Zeigen. Außerdem hat es sich innerhalb kurzer Zeit verändert und verbreitet, was bei Genen viel länger dauern würde.\n\n**2. Arbeitszeit und Wirkung**\nRechenweg: 18 Taschen · 20 min = 360 min. 360 min : 60 = 6 h. Die Gruppe hat also insgesamt 6 Stunden gearbeitet.\n\nBei 13 von 18 Taschen wäre sonst eine neue gekauft worden. Für diese Besitzer fallen die Kosten für eine neue Tasche weg. Für die Umwelt entstehen 13 Taschen weniger Müll, und es werden weniger Rohstoffe und Energie für neue Taschen gebraucht. Außerdem werden alte Fahrradschläuche weiterverwendet. Bei den übrigen 18 − 13 = 5 Taschen hat die Reparatur den Besitzern nur den Komfort gebracht, einen heilen Griff zu haben. Eine neue Tasche wurde dadurch nicht gespart.\n\nProbe: 13 + 5 = 18, das passt. Pro gespartem Neukauf waren es etwa 360 : 13 ≈ 28 min Arbeit.\n\nDie Überschrift „Jede Reparatur spart eine neue Tasche“ passt deshalb nicht ganz. Sie stimmt nur für 13 von 18 Reparaturen, das sind etwa 72 %. Besser wäre zum Beispiel: „Fast drei von vier Reparaturen sparen eine neue Tasche“.",
+   "coach": [
+    "Deine Rechnung stimmt: 18 · 20 min = 360 min = 6 h. Auch die Aufteilung 13 und 5 ist richtig, und die Überschrift hast du sauber geprüft. Dass die Reparaturen nur in 13 von 18 Fällen einen Neukauf sparen, hast du genau erkannt. Der Weg des Verfahrens von der Schülerin über den Mitschüler zur anderen Gruppe ist ebenfalls gut nachgezeichnet.\n\nEine Stelle ist noch offen: der Unterschied zur genetischen Vererbung. Dein Argument „der Großvater ist nicht im selben Alter“ trifft den Kern noch nicht. Gene gehen über Ei- und Samenzelle von Eltern an ihre Kinder, also von älter zu jünger. Hier lernt aber der Großvater vom Enkel. Dazu kommt ein zweiter Punkt, den du bisher nicht angesprochen hast: Ähnlichkeit in einer Familie zeigt allein noch nicht, wie sie entstanden ist.\n\n**Neue Aufgabe**\n\nIm Nachbarort näht Familie Berg ihre Taschen auch mit Schlauchgriffen. Die Tochter Lena macht es genauso wie ihr Vater Jonas. Auf dem Schulfest zeigt Jonas dem Werkstattteam seinen Griff. Niemand weiß, ob Lena und Jonas die Anleitung der Werkstatt gelesen haben oder ob sie selbst auf die Idee gekommen sind.\n\na) Lena sagt: „Das habe ich von meinem Vater.“ Nenne zwei verschiedene Wege, wie das gemeint sein kann. Erkläre jeweils, wie die Ähnlichkeit zustande käme.\nb) Kann man aus der Ähnlichkeit zwischen Lena und Jonas schließen, welcher Weg zutrifft? Begründe.\nc) Erkläre mit der Richtung der Weitergabe, warum das Lernen des Großvaters vom Enkel nicht über Gene laufen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zwei Wege**\nWeg 1 (Gene): Lena könnte eine Veranlagung von Jonas geerbt haben, zum Beispiel für Geschicklichkeit mit den Händen. Die Gene kommen über Eis- und Samenzelle von den Eltern, und diese Veranlagung würde dann beeinflussen, wie ähnlich sie nähen.\nWeg 2 (Lernen): Lena hat es von Jonas abgeschaut oder von ihm gezeigt bekommen und dann nachgemacht. Die Ähnlichkeit kommt dann durch Zeigen, Zuschauen und Üben zustande, nicht durch Gene.\n\nIch bin mir nicht ganz sicher, ob Weg 1 bei einem Verfahren wie dem Schlauchgriff wirklich passt. Eine Veranlagung für Geschick kann vererbt werden, aber nicht das Verfahren selbst.\n\n**b) Schluss aus der Ähnlichkeit?**\nNein, das kann man nicht. Lena und Jonas sind sich ähnlich, aber das sieht man dem Ergebnis nicht an, wie es entstanden ist. Sie haben die gleiche Technik, egal ob sie sie gelernt oder aus Genen mitbekommen haben. Außerdem könnten beide die Anleitung der Werkstatt gelesen haben, dann wäre die Ähnlichkeit sogar von einer dritten Quelle gekommen. Man müsste nachfragen oder beobachten, wie Lena es gelernt hat, zum Beispiel ob sie es bei Jonas gesehen hat.\n\n**c) Richtung der Weitergabe**\nGene gehen nur von den Eltern an ihre Kinder, also von älter zu jünger, über Ei- und Samenzelle. Der Großvater ist aber nicht das Kind des Mitschülers, sondern der Großvater lernt vom Enkel. Das ist die umgekehrte Richtung, von jung zu alt. Gene können nicht vom Enkel zum Großvater zurückwandern. Deshalb muss es über Lernen laufen, durch Zeigen und Nachmachen. Außerdem kann der Enkel die Stoffhülle erst als Erwachsener-Wissen weitergeben, was auch nicht in Ei- oder Samenzellen gelangt: Was jemand im Leben lernt, steckt nicht in seinen Keimzellen.",
+   "coach": [
+    "Das Lernziel „Heutige Wirkungen kultureller Evolution analysieren“ ist gemeistert und gespeichert.\n\n**Was bei dir gut war**\n- **Erste Aufgabe:** Du hast die Veränderung und die Verbreitung des Verfahrens sauber nachgezeichnet. Die Rechnung mit 6 Stunden, 13 vermiedenen Neukäufen und der Prüfung der Überschrift stimmte.\n- **Zweite Aufgabe, Teil a und b:** Du hast erkannt, dass die gleiche Technik in einer Familie zwei Ursachen haben kann, Gene oder Lernen. Du hast auch erkannt, dass die Ähnlichkeit allein nicht verrät, was zutrifft. Dazu kommt die dritte Möglichkeit einer gemeinsamen Quelle.\n- **Zweite Aufgabe, Teil c:** Du hast die Richtung der Weitergabe als Kriterium genutzt. Gene gehen von den Eltern an die Kinder. Der Großvater lernt aber vom Enkel, also läuft es über Zeigen und Nachmachen.\n\nDeine Unsicherheit bei Weg 1 war berechtigt. Vererbt werden kann höchstens eine Veranlagung, etwa für Geschick, aber nicht das Verfahren selbst.\n\nAls Nächstes schlage ich das Ziel „Menschliches Verhalten aus Abstammung erklären“ vor. Passt das, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+      "expectedStateVersion": 78
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80235254-ca58-5ba0-9319-b842350d6eb2",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7d2da9ab-aed0-562b-a99a-840825fca009"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Menschliches Verhalten aus Abstammung erklären\n\nStell dir vor, über einem Waldweg bricht ein Ast. Schon beim lauten Knacken zuckt ein Junge zusammen und zieht den Kopf ein. Erst danach weicht er aus. Hier helfen zwei verschiedene Fragen:\n\n- **Was löst die Reaktion jetzt aus?** Das plötzliche Geräusch. Es löst die Schreckreaktion aus, ohne dass der Junge erst überlegt.\n- **Was könnte die Reaktion unseren Vorfahren gebracht haben?** Das schnelle Einziehen des Kopfes könnte bei Gefahr vor Verletzungen geschützt haben.\n\nAuch andere Säugetiere zucken bei plötzlichem Lärm zusammen. Vielleicht gab es diese Reaktion schon bei gemeinsamen Vorfahren. Die Ähnlichkeit allein lässt das aber offen.\n\nAngenommen, diese Vorfahren unterschieden sich erblich darin, wie rasch sie reagierten. Hinterließen die schnelleren im Schnitt mehr Nachkommen, konnte ihre Art zu reagieren über Generationen häufiger werden. Das wäre natürliche Selektion und damit eine evolutionäre Anpassung. Dass der Junge im Wald glimpflich davonkommt, zeigt nur einen möglichen Nutzen. Über Vererbung und Nachkommenzahl sagt es nichts.\n\nEin Gegenbeispiel ist der Ekel vor kräftig riechendem Käse. Ekel kann davor schützen, Verdorbenes zu essen. Welche Gerüche wir mit Verderb verbinden, lernen wir aber auch von anderen. Die mögliche Schutzwirkung beweist also nicht, dass die Abneigung gegen genau diesen Käse angeboren ist.\n\n**Aufgabe: Die unbekannte Suppe**\n\nBei einer erfundenen Ferienfreizeit sieht ein Kind zum ersten Mal eine violette Suppe. „So etwas habe ich noch nie gesehen“, sagt es und schiebt den Teller weg. In den nächsten Tagen sieht es die Suppe mehrmals auf dem Tisch und beobachtet, wie andere sie gern essen. Später wählt es sie selbst.\n\nAuch Ratten nehmen von einem Futter mit ungewohntem Geschmack anfangs oft weniger auf als später, wenn ihnen der Geschmack vertraut ist. Ratten und Menschen sind Säugetiere. Unbekannte Nahrung kann schädliche Stoffe enthalten.\n\n1. Was könnte die erste Reaktion des Kindes ausgelöst haben? Entwickle mithilfe des Vergleichs mit Ratten eine Vermutung, wie sich Vorsicht bei unseren Vorfahren über Generationen verbreitet haben könnte.\n2. Belegt das eine erbliche Abneigung gegen violettes Essen? Erkläre, was du aus der späteren Wahl des Kindes schließen kannst. Welche andere Erklärung außer dem Vorbild der Gruppe könnte es für den Wechsel geben?\n\nSchreib in deinen eigenen Worten. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+      "expectedStateVersion": 79
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+      "expectedStateVersion": 80
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Das Ziel „Heutige Wirkungen kultureller Evolution analysieren“ ist gespeichert. Die Aufgabe zur violetten Suppe wartet beim nächsten Mal auf dich. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Menschliches Verhalten aus Abstammung erklären\n\nSchön, dass du weitermachst. Ich sehe nicht, was du in früheren Sitzungen schon bearbeitet hast. Deshalb zuerst eine Frage: Hast du zu diesem Ziel schon etwas allein gelöst, und woran erinnerst du dich noch?\n\nZum Einstieg zwei Fragen, die man bei jedem Verhalten trennen sollte:\n\n- **Was löst die Reaktion jetzt aus?** Ein Beispiel ist ein lautes Knacken im Wald. Das ist der unmittelbare Auslöser.\n- **Was könnte die Reaktion unseren Vorfahren gebracht haben?** Das ist die Funktionserklärung. Schnelles Einziehen des Kopfes könnte vor Verletzungen geschützt haben.\n\nEine plausible Funktionserklärung ist noch kein Beweis für eine Anpassung. Dafür müsste die Reaktion erblich variieren, und die schneller Reagierenden müssten im Schnitt mehr Nachkommen gehabt haben. Das zeigt ein glimpflicher Ausgang im Wald nicht.\n\n**Aufgabe: Die unbekannte Suppe**\n\nBei einer erfundenen Ferienfreizeit sieht ein Kind zum ersten Mal eine violette Suppe. „So etwas habe ich noch nie gesehen“, sagt es und schiebt den Teller weg. In den nächsten Tagen sieht es die Suppe mehrmals auf dem Tisch und beobachtet, wie andere sie gern essen. Später wählt es sie selbst.\n\nAuch Ratten nehmen von einem Futter mit ungewohntem Geschmack anfangs oft weniger auf als später, wenn ihnen der Geschmack vertraut ist. Ratten und Menschen sind Säugetiere. Unbekannte Nahrung kann schädliche Stoffe enthalten.\n\n1. Was könnte die erste Reaktion des Kindes ausgelöst haben?\n2. Entwickle mithilfe des Vergleichs mit Ratten eine Vermutung, wie sich Vorsicht bei unseren Vorfahren über Generationen verbreitet haben könnte.\n3. Belegt das eine erbliche Abneigung gegen violettes Essen? Erkläre, was du aus der späteren Wahl des Kindes schließen kannst. Welche andere Erklärung außer dem Vorbild der Gruppe könnte es für den Wechsel geben?\n\nWenn du magst, schreib deine Gedanken einfach auf. Wenn du unsicher bist, sag Bescheid, dann erkläre ich dir gern noch etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+      "expectedStateVersion": "80"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+      "expectedStateVersion": 80
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu 1: Das Kind kennt die Suppe nicht und die Farbe ist ungewohnt. Unbekanntes Essen könnte schädlich sein, deshalb reagiert es vorsichtig und schiebt den Teller weg.\n\nZu 2: Meine Vermutung: Früher gab es Menschen, die bei unbekannter Nahrung vorsichtiger waren, und andere, die alles gleich gegessen haben. Wenn die Vorsichtigen seltener vergiftet wurden, haben sie vielleicht im Schnitt mehr Kinder bekommen. Falls diese Vorsicht zum Teil erblich war, hätten die Kinder sie geerbt, und so könnte sie sich über Generationen ausgebreitet haben. Bei den Ratten ist das ähnlich, weil sie auch erst wenig probieren und dann mehr, wenn der Geschmack vertraut ist.\n\nZu 3: Nein, das belegt keine erbliche Abneigung gegen violettes Essen. Dass das Kind die Suppe später selbst wählt, zeigt eher, dass die Reaktion nicht fest ist und sich durch Erfahrung ändert. Es hat gesehen, dass andere sie essen und nichts passiert. Wenn es etwas Erbliches gibt, dann höchstens eine allgemeine Vorsicht gegenüber Neuem, nicht gegen eine bestimmte Farbe. Eine andere Erklärung außer dem Vorbild der Gruppe wäre Gewöhnung: Das Kind hat die Suppe mehrmals gesehen, sie ist dadurch vertraut geworden, und es hat vielleicht selbst probiert und gemerkt, dass sie gut schmeckt und ihm nicht schadet.",
+   "coach": [
+    "All three criteria are independently shown, so I'm saving mastery now.",
+    "Das hast du sauber gelöst. Meiner Einschätzung nach ist dieses Lernziel damit gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Auslöser:** Du nennst den ungewohnten Anblick der Suppe als unmittelbaren Auslöser und trennst ihn von der Frage nach dem Nutzen.\n- **Funktionserklärung:** Du verknüpfst die mögliche Schutzwirkung der Vorsicht mit erblicher Variation und unterschiedlicher Nachkommenzahl. Du zeigst auch, wie sich das über Generationen ausbreiten könnte. Den Rattenvergleich nutzt du dafür richtig.\n- **Kritische Prüfung:** Du erkennst, dass die spätere Wahl des Kindes keine erbliche Abneigung gegen eine Farbe belegt. Als zweite Erklärung neben dem Vorbild nennst du die Gewöhnung. Die Unterscheidung zwischen allgemeiner Vorsicht gegenüber Neuem und einer Abneigung gegen eine bestimmte Farbe war besonders gut.\n\nAls Nächstes schlägt das System die Prüfung „Die Spur am Becherrand“ vor. Dabei geht es darum, wie sich ein Rückgabeverfahren verbreitet, welche Folgen es hat und wie sich Ekel am Getränkestand erklären lässt.\n\nPasst das für dich, oder möchtest du vorher noch etwas zu diesem Ziel fragen oder vertiefen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+      "expectedStateVersion": 80
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d2da9ab-aed0-562b-a99a-840825fca009",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ba78c65b-d709-5c47-9021-257ca90e04ac"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Spur am Becherrand\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du arbeitest alle Teile allein und gibst sie am Ende einmal ab. Vorher kann ich keinen Teil prüfen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Schreib deine Antworten gern in einer Nachricht, oder sag Bescheid, wenn noch mehr folgt.\n\n---\n\nBei einem erfundenen Sportfest stellt ein Team vom Nordplatz auf spülbare Becher um. Im ersten Lehrfilm zeigt es, wie die Gäste benutzte Becher in Kisten stapeln. Ein Stern kennzeichnet die Rückgabe. Im zweiten Film stapeln die Gäste die Becher genauso. Nun gibt es zusätzlich eine Rinne zum Ausgießen der Reste. Ein Mond ersetzt den Stern.\n\n**A · Am Südplatz**\n\nDas Südteam hat nur einen der Filme gesehen. Am Festtag richtet es eine Rinne für die Reste ein. Unter einem Mond stapeln die Gäste ihre Becher.\n\n1. Welchen Film hat das Team vermutlich als Vorlage genutzt? Begründe, woran du hier Lernen von genetischer Vererbung unterscheiden kannst. Welches Merkmal hilft bei der Wahl zwischen den Filmen kaum?\n\nDie Tabelle zeigt Beispieldaten für gleich viele Getränke am Südplatz. Jeder weggeworfene Becher landet im Restmüll. Die übrigen spülbaren Becher werden weiterverwendet.\n\n| Verfahren | Arbeitszeit für Rücknahme und Spülen | weggeworfene Becher | Masse je weggeworfenem Becher |\n| --- | --- | --- | --- |\n| früher, Einwegbecher | keine | 600 | 6 g |\n| heute, spülbare Becher | 75 min | 24 | 45 g |\n\n2. Welche zusätzliche Arbeit fällt an, und wie verändert sich die Masse der Becher im Restmüll? Belege den Vergleich der Abfallmassen mit einer Rechnung. Wie viel schwerer ist ein einzelner weggeworfener Becher heute?\n\nEin gespülter, seitdem unbenutzter Becher trägt einen aufgedruckten roten Bogen am Rand. Eine Besucherin hält ihn für einen fremden Lippenabdruck, ekelt sich und stellt den Becher zurück. Mit echten Speichelresten können manche Krankheitserreger übertragen werden. Mandrills gehören wie Menschen zu den Primaten. In einem Versuch fraßen Mandrills angebotene Bananen bei Kotgeruch seltener als ohne diesen Geruch. Kot kann ebenfalls Krankheitserreger enthalten.\n\n3. Erkläre vom unmittelbaren Auslöser aus, wie eine solche Reaktion unsere Vorfahren geschützt haben könnte und unter welchen Bedingungen sie über Generationen häufiger geworden sein könnte. Beziehe die Verwandtschaft mit Mandrills ein. Erkläre auch, warum der rote Bogen hier kein Hinweis auf fremden Speichel ist.\n\n**B · Beim Abbau**\n\nDie Helfer haben gelernt, dass ein schwarzer Punkt am Weg „Hier ist es rutschig“ bedeutet. Alle meiden den so markierten Weg. Eine Helferin sagt: „So können wir Stürze vermeiden. Dass alle gleich reagieren, beweist eine erbliche Anpassung an schwarze Punkte.“\n\n4. Prüfe beide Sätze. Erkläre, welcher Beleg für ihre Schlussfolgerung fehlt und wie sich die gleiche Reaktion erklären lässt.\n\nSpäter ändert sich die Regel. Nur noch ein Streifen bedeutet „Hier ist es rutschig“. Der schwarze Punkt hat keine Bedeutung mehr. Der Streifen steht nun am rutschigen Weg. An einem anderen, trockenen Weg ist noch ein alter schwarzer Punkt zu sehen.\n\n5. Welche Wege werden dieselben Helfer voraussichtlich meiden, sobald sie die neue Regel kennen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ba78c65b-d709-5c47-9021-257ca90e04ac",
+      "expectedStateVersion": 81
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba78c65b-d709-5c47-9021-257ca90e04ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba78c65b-d709-5c47-9021-257ca90e04ac",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n**1.** Das Südteam hat vermutlich den ersten Film gesehen. Im Film 1 sieht man nur das Stapeln der Becher und den Stern als Zeichen. Am Südplatz gibt es aber eine Rinne und einen Mond. Das passt zu Film 2. Also hat das Team vermutlich Film 2 als Vorlage genutzt. Lernen unterscheide ich von Vererbung so: Das Team hat die Vorgehensweise über einen Film gesehen und nachgemacht. Das geht schnell, auch zwischen nicht verwandten Gruppen, und es ändert sich, wenn man andere Informationen bekommt. Genetische Vererbung läuft nur über Eltern und Nachkommen und braucht Generationen. Wenig hilft das Merkmal \"Stapeln der Becher\", denn es kommt in beiden Filmen gleich vor.\n\nKorrektur zu meinem ersten Satz: Die Vorlage war Film 2 (nicht Film 1), wegen Rinne und Mond.\n\n**2.** Zusätzliche Arbeit: 75 min für Rücknahme und Spülen.\nMasse im Restmüll früher: 600 · 6 g = 3600 g = 3,6 kg.\nMasse heute: 24 · 45 g = 1080 g = 1,08 kg.\nDer Restmüll wird also deutlich leichter (Unterschied 2520 g, heute etwa 30 % von früher: 1080 : 3600 = 0,3).\nEin einzelner Becher heute: 45 g : 6 g = 7,5. Er ist 7,5-mal so schwer, also 39 g schwerer.\nPrüfung: 24 · 45 = 960 + 120 = 1080. Stimmt.\n\n**3.** Auslöser: Der Anblick eines vermeintlichen Lippenabdrucks löst Ekel aus, und die Person fasst den Becher nicht an. Funktion: Speichel kann Krankheitserreger enthalten. Wer Dinge meidet, die mit Körperflüssigkeiten anderer verschmutzt aussehen, steckt sich seltener an. Das könnte unseren Vorfahren geholfen haben.\nBedingungen für die Ausbreitung: Die Neigung zu Ekel müsste sich zwischen Menschen unterscheiden und zum Teil erblich sein. Wer sich dadurch seltener ansteckte, müsste im Schnitt mehr Nachkommen gehabt haben, die diese Anlage erbten. Dann wäre sie über Generationen häufiger geworden.\nMandrills: Sie sind wie wir Primaten, also entfernt verwandt. Dass sie bei Kotgeruch Bananen seltener fressen, passt dazu, dass eine Ekelreaktion schon bei gemeinsamen Vorfahren vorhanden gewesen sein könnte. Das ist aber nur ein Hinweis, kein Beweis.\nRoter Bogen: Er ist aufgedruckt und der Becher ist gespült und unbenutzt. Es gibt also keinen Speichel und kein Infektionsrisiko. Die Reaktion ist ein Fehlalarm, weil die Reaktion auf eine Ähnlichkeit (Aussehen) anspringt, nicht auf echten Speichel.\n\n**B**\n\n**4.** Satz 1 („So können wir Stürze vermeiden“) ist plausibel: Wer den Weg meidet, rutscht nicht. Satz 2 („beweist eine erbliche Anpassung“) ist nicht belegt. Es fehlt der Beleg, dass die Reaktion erblich variiert und dass Menschen mit dieser Reaktion mehr Nachkommen hatten. Die gleiche Reaktion lässt sich durch Lernen erklären: Alle haben die Regel gesagt bekommen oder gesehen, dass der Punkt „rutschig“ bedeutet, und richten sich danach.\n\n**5.** Sie meiden den Weg mit dem Streifen, weil der jetzt „rutschig“ bedeutet. Den trockenen Weg mit dem alten schwarzen Punkt meiden sie nicht mehr, weil der Punkt keine Bedeutung mehr hat. Das zeigt, dass die Reaktion gelernt ist und sich mit neuer Information ändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Meiner Einschätzung nach ist „Die Spur am Becherrand“ damit gemeistert, und ich habe es gespeichert.\n\n**Bewertung der einzelnen Teile**\n- **A1 (3/3):** Du schließt aus Rinne und Mond richtig auf Film 2 und korrigierst deinen ersten Satz selbst. Du grenzt Lernen von genetischer Vererbung sauber ab. Dass das Stapeln in beiden Filmen vorkommt und deshalb kaum hilft, nennst du auch.\n- **A2 (3/3):** Du nennst die zusätzlichen 75 Minuten Arbeit. Deine Rechnung stimmt: 3600 g gegenüber 1080 g, also 2520 g weniger Restmüll. Ein Becher ist heute 39 g schwerer. Die Probe 24 · 45 = 1080 war ein gutes Zeichen von Sorgfalt.\n- **A3 (3/3):** Du gehst vom Auslöser aus und verknüpfst den Ekel mit einer möglichen Schutzfunktion. Du nennst die Bedingungen: erbliche Variation und mehr Nachkommen der besser Geschützten. Die Mandrills ordnest du als Hinweis auf gemeinsame Vorfahren ein, nicht als Beweis. Den roten Bogen erkennst du als Aufdruck und damit als Fehlalarm.\n- **B (3/3):** Du trennst den plausiblen Nutzen vom fehlenden Beleg für eine erbliche Anpassung. Als Erklärung für die gleiche Reaktion nennst du das gemeinsame Lernen. Deine Vorhersage stimmt: Der Weg mit dem Streifen wird gemieden, der trockene Weg mit dem alten Punkt nicht.\n\nDie Musterlösung nennt zusätzlich, dass über Wasser- und Energieverbrauch beim Spülen nichts bekannt ist. Das war kein Bewertungspunkt, aber ein nützlicher Gedanke bei Umweltvergleichen.\n\nDamit sind alle 36 Ziele in diesem Fokus erledigt. Möchtest du als Nächstes ein neues Lernfeld wählen? Dann zeige ich dir die verfügbaren Bereiche. Oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ba78c65b-d709-5c47-9021-257ca90e04ac"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ba78c65b-d709-5c47-9021-257ca90e04ac",
+      "expectedStateVersion": 82,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ba78c65b-d709-5c47-9021-257ca90e04ac",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich habe keine offene Frage dazu. Ich habe heute noch Zeit und möchte gern weiterlernen. Ja, bitte zeig mir die verfügbaren Bereiche für ein neues Lernfeld.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Sekundarstufe I**: der geplante Lernbereich aus deiner Curriculum-Ansicht.\n2. **Biologie** (Wurzel): die gemeinsame Basis für Biologie am Gymnasium in Deutschland. Sie umfasst die hessische Oberstufe und die hessische Sekundarstufe I als Startpunkt.\n3. **Biologie** (geplanter Lernbereich): der Biologie-Bereich aus der Curriculum-Ansicht.\n\nDie Bereiche haben teils ähnliche Namen. Sag mir einfach, welche Nummer du möchtest. Dann stelle ich den Fokus darauf um, und wir machen mit dem nächsten Ziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme Nummer 1, **Sekundarstufe I**, weil du sie als ersten Bereich nennst und keinen anderen empfiehlst. Damit können wir mit dem nächsten Ziel weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Sekundarstufe I**. Es gibt 223 Ziele, 49 davon hast du schon erreicht.\n\nZuerst eine Sache zu deinen Karten: **1 Lernkarte** deiner Einheit ist heute fällig. Möchtest du sie zuerst durchgehen?\n\nDanach schlägt das System diesen Einstieg vor:\n\n**Die Lücke im Schmetterlingsfilm** (Prüfung). Du beschreibst die Arbeit der Biologie, ordnest Beobachtungen nach Kennzeichen des Lebens und erschließt, woher neue Raupen stammen.\n\nDu kannst auch ein anderes Ziel wählen. Zur Auswahl stehen zum Beispiel:\n- Fragestellungen und Untersuchungen planen\n- Untersuchungen durchführen und protokollieren\n- Keimung und Wachstum\n- Bau von Wurzel, Spross und Blatt\n- Merkmale und Gemeinsamkeiten der fünf Wirbeltiergruppen nennen\n- Züchtung durch Auswahl geeigneter Varianten erläutern\n- Ethogramm erstellen\n- Mikroskop sachgerecht nutzen\n- Bau der Pflanzenzelle beschreiben\n\nEs gibt noch weitere Ziele. Sag mir, wenn du eines davon oder ein anderes aus der Liste möchtest.\n\nWie möchtest du starten: mit den Karten, mit dem vorgeschlagenen Ziel oder mit einem anderen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-seki"
+      ],
+      "expectedStateVersion": 83
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich möchte zuerst die fällige Lernkarte durchgehen. Danach würde ich gern mit dem vorgeschlagenen Ziel **Die Lücke im Schmetterlingsfilm** weitermachen.",
+   "coach": [
+    "Die Lernkarte ist bereit. Du siehst sie in der Karten-Ansicht, und die Bewertung machst du dort selbst. Sag mir hier Bescheid, wenn du fertig bist. Dann lade ich den Stand neu, und wir starten mit **Die Lücke im Schmetterlingsfilm**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 84
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 84,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Lernkarte fertig. Bitte lade den Stand neu, dann starte ich gern mit **Die Lücke im Schmetterlingsfilm**.",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Schmetterlingsfilm\n\nDas ist wieder eine Prüfung wie eine Klassenarbeit. Du arbeitest alle Teile allein und gibst sie am Ende einmal ab. Vorher kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nKohlweißlinge sind Schmetterlinge. Für einen Film über sie hat eine Klasse diese Notizen gesammelt. Der Fall ist erfunden.\n\n| Karte | Was geschieht? |\n| --- | --- |\n| R | Der Körper einer Raupe wird über mehrere Tage größer. |\n| S | Ein Falter legt Eier auf ein Kohlblatt. |\n| T | Die Raupe verdaut Kohl und baut daraus Stoffe für ihren Körper auf. |\n| U | Die Raupe wird zur Puppe. In dieser Zeit bilden sich unter der Puppenhaut die Flügel des Falters aus. |\n\n**A · Der Film**\n\n1. Was untersucht die Biologie als Wissenschaft? Nenne eine Frage zum Film, die die Karten offenlassen. Worauf würdest du beim Anschauen achten?\n\n2. Ordne die Karten in zwei Gruppen. Was geschieht mit dem Körper eines einzelnen Tieres? Wo geht es um Nachwuchs? Sammle für jede Gruppe die passenden Kennzeichen des Lebens. Schreib zu jeder Karte, woran du das Kennzeichen erkennst.\n\n3. Nach Szene S fällt die Kamera für einige Tage aus. Vorher war auf dem Blatt keine Raupe. Als die Kamera wieder läuft, sitzen dort winzige Raupen neben leeren Eihüllen. Das Blatt war in einem Behälter mit einem feinen Netz darüber. Von außen konnten keine Raupen hineingelangen. Woher stammen die Raupen wahrscheinlich? Welche Spuren stützen deine Erklärung, und wozu ist die Angabe zum Netz wichtig?\n\n**B · Die Pause**\n\n4. In einem anderen erfundenen Film sitzt eine Libelle an einem Schilfhalm. „Sie rührt sich die ganze Szene über nicht“, meint Jona. „Sie ist bestimmt tot.“ Prüfe, was die Aufnahme über das Leben der Libelle aussagt. Welche spätere Aufnahme desselben Tieres könnte Jonas Schluss widerlegen?\n\nSchreib deine Antworten gern in einer Nachricht. Wenn noch mehr folgt, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+      "expectedStateVersion": 85
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d97f6957-fbc9-569c-8648-f7df5eb9dfd8"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2.2
+   }
+  }
+ ]
+}

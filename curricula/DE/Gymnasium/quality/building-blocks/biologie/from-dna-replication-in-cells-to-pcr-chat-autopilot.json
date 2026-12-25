@@ -1,0 +1,925 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "b1582fe4-ae8f-5685-ac2d-93db0d68ac3e",
+ "label": "from-dna-replication-in-cells-to-pcr",
+ "title": "Vom Kopieren in der Zelle zur PCR",
+ "taskId": "81d04d14-6bc1-5c17-93ec-da07b2a516ac",
+ "contentSha256": "sha256:2af1833cbb5dbb11e29f540b1b9f460aef37805ddac1e259813eba0ff95df608",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback from-dna-replication-in-cells-to-pcr: 11.5 of 12 points",
+  "connector: turn 24: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 24: working note in English before render_skillpilot_goal_visualization: \"I typed the tool name wrong. I'll use the registered name.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f69eb1fb082595a639a821261721d897d5b94d4a200502379c374c39bda2b6f0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "histones-and-rna-interference",
+   "cancer-and-personalised-treatment",
+   "from-dna-replication-in-cells-to-pcr",
+   "identifying-alleles-from-band-patterns",
+   "insulin-from-modified-bacteria",
+   "adding-or-editing-genes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 67,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-lk/autopilot/walk-autopilot-transcript-67.json",
+   "finalSha256": "sha256:6779fd0e3b29618c1e63974328be1f381bce13a69b25d248ece898322df54b13",
+   "sha256": "sha256:5c4eb7496921ea25b3b9afc7a4398315343e47096cb42b905e413f053c35a498",
+   "bytes": 257704,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 18,
+   "firstGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+   "chosenBy": "backend",
+   "startedInTurn": 17
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+     "completed": true,
+     "turn": 22,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+     "completed": true,
+     "turn": 26,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "76ad2d40-496b-5fa8-97e8-7711f9859738",
+     "completed": true,
+     "turn": 28,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 23,
+   "conversation": 5,
+   "stoppedAtGoalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 24,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "81d04d14-6bc1-5c17-93ec-da07b2a516ac",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9c39d6f117cbc8608b0130a42c8b1b01cc0d6b7592105a162b3a452266e97201",
+    "rubricRevision": "sha256:ee5bd7011d1b247ea39d56ac0f227500150fc959a795ec8abf1e6ceb4d4e89d3",
+    "fingerprint": "sha256:37e8e2223521893e365a6c695ae680db21fa4ccc964e710256a7ed3b78e86212",
+    "passedAt": "2026-12-25T09:59:23.640476Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 29,
+   "taskCoverage": 1,
+   "handedInTurn": 30,
+   "evaluatedInTurn": 30,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 30,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 30,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9c39d6f117cbc8608b0130a42c8b1b01cc0d6b7592105a162b3a452266e97201",
+    "rubricRevision": "sha256:ee5bd7011d1b247ea39d56ac0f227500150fc959a795ec8abf1e6ceb4d4e89d3",
+    "fingerprint": "sha256:37e8e2223521893e365a6c695ae680db21fa4ccc964e710256a7ed3b78e86212",
+    "passedAt": "2026-12-25T09:59:23.640476Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+   "toTitle": "Sequenzspezifische DNA-Spaltung erklären",
+   "to": {
+    "block": "identifying-alleles-from-band-patterns",
+    "unitId": "6a51f2f6-6935-5605-9767-804903c17cdd"
+   },
+   "turn": 30,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 17,
+   "goalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "76ad2d40-496b-5fa8-97e8-7711f9859738",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "81d04d14-6bc1-5c17-93ec-da07b2a516ac",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 30,
+   "goalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 24,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the tool name wrong. I'll use the registered name."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:56:20.773Z",
+   "endedAt": "2026-12-25T09:57:19.020Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:57:19.835Z",
+   "endedAt": "2026-12-25T09:59:29.674Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a3f483ce-126e-595c-999c-aa4d95106221": "PCR einsetzen",
+  "a515e493-6f90-5371-9470-28a0cf50f087": "DNA-Replikation und PCR als natürliche und technische Prozesse vergleichen",
+  "76ad2d40-496b-5fa8-97e8-7711f9859738": "DNA-Replikation, PCR und Reparaturenzyme vergleichen",
+  "81d04d14-6bc1-5c17-93ec-da07b2a516ac": "Ein Faden aus dem Museum",
+  "73a3419c-09a9-5415-a3c6-d56a3cdf5a29": "Sequenzspezifische DNA-Spaltung erklären",
+  "2048c0d2-13d0-54be-8f6c-b09de36c7c2c": "Zwei Gewebeproben im Vergleich"
+ },
+ "cost": {
+  "coachUsd": 0.7643,
+  "learnerUsd": 0.2852,
+  "totalUsd": 1.0495
+ },
+ "startedAt": "2026-12-25T09:56:20.773Z",
+ "finishedAt": "2026-12-25T09:59:29.674Z",
+ "transcript": [
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Spur des Schutzproteins**\n\n**1. Ursache**\nEs passt die erste Ursache: Ein Protein verdeckt den Startbereich und verhindert die Transkription.\n- Gesunde Zellen bilden in gleicher Zeit 38 neue W-Abschriften, die Tumorzellen keine. Es wird also schon das Abschreiben nicht durchgeführt. Bei einem Problem erst bei der Translation müssten trotzdem Abschriften entstehen, weil das Labor sie schon während der Transkription erfasst.\n- Nach Zugabe fertiger W-mRNA ist W vorhanden. Die Ribosomen können die normale mRNA also übersetzen. Die zweite Ursache ist damit ausgeschlossen.\n- Die intakte Basenfolge der zweiten Kopie passt dazu: Das Gen ist da, wird aber nicht abgelesen.\n\n**2. Zusammenspiel der Genbefunde**\n- W ist ein Tumorsuppressorgen. Es ist die Bremse vor der S-Phase und löst bei schweren Schäden den Zelltod aus. Eine Kopie fehlt, die andere wird nicht abgelesen. Daher fehlt W-Protein ganz.\n- D ist ein Protoonkogen, das durch die Mutation zum Onkogen wurde. Es ist ständig aktiv und aktiviert F ohne äußeres Signal. F treibt dann dauerhaft den Eintritt in die S-Phase an (gleichzeitig Gaspedal durchgedrückt).\n- Zusammen: Die Zellen werden dauernd zur Teilung angetrieben, und die Bremse fehlt. Zellen mit DNA-Schäden werden nicht angehalten und auch nicht per Zelltod beseitigt. Geschädigte Zellen überleben und teilen sich weiter, es sammeln sich weitere Mutationen. Eine intakte W-Kopie nützt nichts, weil sie nicht abgelesen wird.\n\n**3. Weg in die Lunge**\n- Krebszellen am Rand bilden ein Protein, das Fasern zwischen den Zellen (extrazelluläre Matrix) abbaut. So lösen sie sich aus dem Verband und dringen ins umliegende Gewebe ein.\n- Sie gelangen in Blutgefäße, werden mit dem Blut transportiert, bleiben in den feinen Gefäßen der Lunge hängen, wandern ins Gewebe und teilen sich dort. So entsteht eine Metastase.\n- Stützender Befund: Beide Herde tragen dieselbe seltene Kombination von DNA-Veränderungen, die in gesunden Zellen fehlt. Das spricht für denselben Zellursprung.\n\n**B · Derselbe Wirkstoff für beide Herde?**\n\n**4. Noahs Begründung**\nSeine Aussage ist nur teilweise richtig. H trifft sein Ziel D zwar in beiden Proben, aber ob die Teilung sinkt, hängt vom Signalweg ab.\n- Nierentumor: F hängt weiter von D ab. Teilung ohne H: 66/90 ≈ 73 %, mit H: 21/90 ≈ 23 %. Rückgang um 45 Zellen, also 50 Prozentpunkte.\n- Lungenknoten: F ist auch ohne D aktiv. Ohne H: 63/90 = 70 %, mit H: 61/90 ≈ 68 %. Rückgang nur um 2 Zellen, das liegt im Bereich des Zufalls.\n- H wirkt also nicht in beiden gleich gut. Die Hemmung des Ziels reicht nicht, wenn weiter unten im Signalweg (bei F) die Veränderung sitzt.\n\n**5. Welcher Herd?**\nDer Nierentumor, weil dort die Teilung deutlich sinkt (von 66 auf 21 von 90).\n\n**6. Grenze der Vorhersage**\nDer Test ist ein Laborversuch mit gezählten Zellen unter festen Bedingungen. Im Körper kann es anders sein: Der Wirkstoff muss den Tumor erreichen, er wird abgebaut, es gibt Nebenwirkungen, und einzelne Tumorzellen können weitere Veränderungen tragen und resistent sein oder werden. Ein Teil der Zellen teilt sich auch mit H noch (21 von 90). Ein passender Angriffspunkt garantiert daher keinen Therapieerfolg bei der erkrankten Person.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Zwei Gewebeproben im Vergleich“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 Ursache | 3 / 3 | Du hast aus den fehlenden Abschriften (0 gegenüber 38 bei den gesunden Zellen) auf einen verdeckten Startbereich geschlossen. Dass nach Zugabe der mRNA W vorhanden ist, hast du richtig als Beleg gegen ein Translationsproblem gewertet. |\n| A2 Tumorwachstum | 3 / 3 | W ist ein Tumorsuppressorgen und D ein Protoonkogen, das durch die Mutation zum Onkogen wurde. Das Dauersignal über D und F trifft auf fehlende Bremse und fehlenden Zelltod. |\n| A3 Metastase | 3 / 3 | Faserabbau, Invasion, Bluttransport und Teilung im Lungengewebe waren vollständig. Die gemeinsame seltene Veränderungskombination hast du als Beleg für den gemeinsamen Ursprung genannt. |\n| B Wirkstoff H | 3 / 3 | Du hast Noahs Schluss widerlegt, weil F im Lungenknoten auch ohne D aktiv bleibt. Mit den Zahlen (66→21 gegenüber 63→61) hast du den Nierentumor als den geeigneteren Herd benannt. Dazu kam eine sinnvolle Grenze der Übertragung auf die Person. |\n\nDeine Lösung deckt sich mit der Musterlösung. Gut war, dass du die Zahlen sauber in Prozent und Differenzen umgerechnet hast.\n\nAls Nächstes folgt **„PCR einsetzen“**. Dort geht es um Prinzip und Anwendungen der Polymerase-Kettenreaktion. Ist das für dich in Ordnung, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: PCR einsetzen\n\nVon zwei Giraffen liegt je eine winzige Gewebeprobe vor. Du willst bei beiden Tieren dieselbe Stelle der DNA vergleichen. Dafür brauchst du genug DNA von genau diesem Abschnitt. Die Polymerase-Kettenreaktion (PCR) liefert sie.\n\nFalls du schon eine Vorstellung hast, wie die PCR das macht, schreib sie gern auf. Wenn nicht, erkläre ich es dir an einem Beispiel.\n\n**Die Aufgabe: Was steckt im Kräutertee?**\n\nEine Teemischung soll Minze enthalten. Im Modell kommen mehrere Kräuter infrage. Nur bei Minze passen beide Primer so, dass das gesuchte DNA-Stück entsteht. Die Tabelle zeigt Beispieldaten aus einem Labor:\n\n| Probe | Gesuchtes Stück nach der PCR |\n| --- | --- |\n| reine Minze | vorhanden |\n| Mischung | vorhanden |\n| Wasser ohne DNA | fehlt |\n\n1. Beschreibe an der Mischung einen PCR-Zyklus. Erkläre auch, warum die Menge des gesuchten Stücks über viele Zyklen stark wächst.\n2. Welche Aussage über den Tee stützen die Ergebnisse? Wozu dienen die beiden Vergleichsproben?\n3. Wie weit käme man mit denselben Ergebnissen, wenn auch Zitronenmelisse das gesuchte Stück liefern könnte?\n\nDu kannst gern mit einer Frage anfangen. Wenn du magst, erkläre ich dir zuerst einen Zyklus Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73a3419c-09a9-5415-a3c6-d56a3cdf5a29"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, bitte erkläre mir zuerst einen Zyklus Schritt für Schritt. Ich weiß nur grob, dass die DNA dabei erhitzt und kopiert wird, aber nicht, wofür genau die Primer und die Temperaturwechsel da sind.",
+   "coach": [
+    "Gern. Ein PCR-Zyklus hat drei Schritte. Jeder Schritt hat eine eigene Temperatur, weil jeder etwas anderes erledigt.\n\n**Schritt 1: Erhitzen, DNA trennen**\n\nBei hoher Temperatur lösen sich die Wasserstoffbrücken zwischen den Basenpaaren. Der Doppelstrang trennt sich in zwei Einzelstränge. Jeder Strang bleibt dabei ganz und dient später als Vorlage.\n\n**Schritt 2: Abkühlen, Primer anlagern**\n\nDie DNA-Polymerase kann nicht bei null anfangen. Sie braucht wie in der Zelle ein kurzes Stück DNA, an dessen \\(3'\\)-Ende sie weiterbauen kann. Dieses Stück ist der Primer.\n\n- Es gibt zwei Primersorten, und von jeder sind sehr viele Exemplare im Ansatz.\n- Der eine Primer passt links an den einen Einzelstrang, der andere rechts an den Gegenstrang.\n- Ihre \\(3'\\)-Enden zeigen aufeinander zu.\n- Die Primer legen so fest, welcher Abschnitt kopiert wird. Nur der Bereich zwischen ihnen wird vervielfältigt.\n\nDie Abkühlung ist nötig, damit sich die Primer anlagern. Bei hoher Temperatur würden sie sofort wieder abfallen.\n\n**Schritt 3: Temperatur etwas erhöhen, verlängern**\n\nEine hitzestabile DNA-Polymerase hängt an jeden gebundenen Primer freie DNA-Nukleotide an. Welche das sind, gibt die Vorlage über die Basenpaarung vor. Hitzestabil muss das Enzym sein, weil es sonst bei der nächsten Erhitzung zerfallen würde.\n\n**Warum die Menge so stark wächst**\n\nAm Ende eines Zyklus liegt aus jedem Doppelstrang ein zweiter vor. Im nächsten Zyklus dienen auch die neu gebauten Stränge als Vorlagen. Die Kopien werden also selbst wieder kopiert. Im Idealfall verdoppelt sich die Menge dadurch in jedem Zyklus:\n\n\\(1 \\to 2 \\to 4 \\to 8 \\to \\dots\\)\n\nNach zehn Zyklen sind es \\(2^{10} = 1\\,024\\) Doppelstränge. In der Praxis gelingt nicht jede Verdopplung.\n\n**Eine Frage zum Mitdenken:** Warum braucht man bei der PCR zwei verschiedene Primersorten und nicht nur eine?\n\nWenn du magst, beantworte sie kurz. Danach kannst du die Teeaufgabe in deinen eigenen Worten bearbeiten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, mit nur einer Primersorte würde nur ein Strang kopiert, und zwar ab dem Primer bis irgendwohin. Mit zwei Primern, die an den beiden Gegensträngen sitzen und mit den 3'-Enden aufeinander zeigen, wird genau das Stück dazwischen von beiden Seiten kopiert. Die neuen Stränge dienen dann auch wieder als Vorlage, und die Menge wächst stark an. Stimmt das so?",
+   "coach": [
+    "Ja, das stimmt im Kern, und du hast zwei Punkte richtig erkannt.\n\n- **Eine Primersorte:** Es wird nur ein Strang kopiert, und die Kopie hat kein festgelegtes Ende. Der neue Strang kann aber nicht selbst als Vorlage für weitere Kopien des Abschnitts dienen, weil kein zweiter Primer an ihn bindet. Die Menge wächst dann nur schrittweise, jeder Zyklus liefert etwa gleich viele neue Stränge. Das ist kein exponentielles Wachstum.\n- **Zwei Primersorten:** Sie begrenzen den Abschnitt auf beiden Seiten. Beide Stränge werden kopiert, und die neuen Stränge sind selbst wieder Vorlagen. Dadurch verdoppelt sich die Menge im Idealfall pro Zyklus.\n\nEine Ergänzung zu den Enden: Die ersten Kopien können an einem Ende noch länger sein. Nach vielen Zyklen überwiegen Stücke, deren Enden genau durch die beiden Primer festgelegt sind.\n\nJetzt kannst du die Teeaufgabe in eigenen Worten lösen:\n\n1. Beschreibe an der Mischung einen PCR-Zyklus. Erkläre, warum die Menge des gesuchten Stücks über viele Zyklen stark wächst.\n2. Welche Aussage über den Tee stützen die Ergebnisse? Wozu dienen die beiden Vergleichsproben, also reine Minze und Wasser ohne DNA?\n3. Wie weit käme man mit denselben Ergebnissen, wenn auch Zitronenmelisse das gesuchte Stück liefern könnte?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ein PCR-Zyklus an der Mischung**\n- Schritt 1 (Erhitzen, ca. 95 °C): Die Wasserstoffbrücken zwischen den Basenpaaren lösen sich, der Doppelstrang wird zu zwei Einzelsträngen. Jeder dient als Vorlage.\n- Schritt 2 (Abkühlen, ca. 55–60 °C): Die beiden Primersorten lagern sich an ihre passenden Stellen an den Einzelsträngen an, mit den 3'-Enden zueinander. Das legt den Abschnitt fest, der kopiert wird.\n- Schritt 3 (etwas erhöhen, ca. 72 °C): Die hitzestabile DNA-Polymerase hängt an das 3'-Ende der Primer passende freie Nukleotide an, nach der Basenpaarung mit der Vorlage. Aus einem Doppelstrang werden zwei.\n\nWarum die Menge stark wächst: Die neuen Stränge dienen im nächsten Zyklus selbst wieder als Vorlage. Im Idealfall verdoppelt sich die Menge pro Zyklus: 1, 2, 4, 8 und so weiter. Nach n Zyklen sind es 2^n, nach 30 Zyklen also etwa eine Milliarde Kopien. Das ist exponentielles Wachstum. In der Praxis klappt nicht jede Verdopplung, deshalb ist es etwas weniger.\n\n**2. Aussage und Vergleichsproben**\nDie Ergebnisse stützen: In der Mischung ist DNA vorhanden, die zu beiden Primern passt, also sehr wahrscheinlich Minze. Das Stück kommt in der Mischung vor, wie bei reiner Minze.\n- Reine Minze ist die Positivkontrolle. Sie zeigt, dass die PCR mit diesen Primern funktioniert und das Stück bei Minze entsteht.\n- Wasser ohne DNA ist die Negativkontrolle. Weil hier nichts entsteht, wissen wir, dass die Reagenzien nicht verunreinigt sind. Das Stück in der Mischung stammt also nicht aus Verunreinigung.\n\n**3. Wenn auch Zitronenmelisse das Stück liefern könnte**\nDann wäre die Aussage schwächer. Das Stück in der Mischung könnte von Minze, von Zitronenmelisse oder von beiden kommen. Man könnte nur sagen: Minze oder Zitronenmelisse ist enthalten, aber nicht sicher Minze. Um das zu klären, bräuchte man andere Primer, die nur bei Minze passen, oder man müsste die Länge oder Sequenz des Stücks untersuchen, weil sie sich bei den beiden Arten vielleicht unterscheidet. Eine Kontrolle mit reiner Zitronenmelisse wäre auch nötig.",
+   "coach": [
+    "Das ist eine sehr gute Lösung. Du hast alle drei Teile richtig beantwortet:\n\n- **Zyklus:** Die Reihenfolge stimmt: trennen, Primer anlagern, verlängern. Die Rollen von Primern und Polymerase hast du richtig beschrieben.\n- **Wachstum:** Die neuen Stränge dienen im nächsten Zyklus selbst als Vorlage. Daraus ergibt sich das exponentielle Wachstum.\n- **Kontrollen:** Die Positivkontrolle zeigt, dass der Nachweis funktioniert. Die Negativkontrolle zeigt, dass keine Verunreinigung vorliegt.\n- **Grenze:** Mit denselben Ergebnissen könntest du Zitronenmelisse nicht von Minze unterscheiden. Dass du Primer oder die Sequenz als Lösung nennst, passt gut.\n\nEine Anwendung fehlt noch, und zwar die vom Anfang mit den Giraffen. Dort geht es nicht um einen Nachweis, sondern um einen Vergleich.\n\n**Neue Aufgabe:** Von zwei Giraffen liegt je eine winzige Gewebeprobe vor. Die Basenfolgen an den Rändern des interessanten Abschnitts sind bei beiden Tieren gleich und bekannt. Du führst die PCR mit demselben Primerpaar getrennt für beide Proben durch. Danach ist bei beiden Proben der Abschnitt reichlich vorhanden.\n\n1. Wozu hat die PCR hier gedient?\n2. Kannst du allein daraus sagen, ob die beiden Giraffen an dieser Stelle dieselbe Basenfolge haben? Begründe deine Antwort und nenne, was als Nächstes nötig wäre."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wozu hat die PCR hier gedient?**\nDie Gewebeproben enthalten nur sehr wenig DNA. Weil die Randsequenzen bei beiden Giraffen gleich und bekannt sind, passt dasselbe Primerpaar auf beide Proben. Die PCR vervielfältigt bei beiden Tieren genau den interessanten Abschnitt, bis genug DNA für eine weitere Untersuchung da ist. Sie dient also nur dazu, die Menge zu erhöhen.\n\n**2. Kann man schon sagen, ob die Basenfolge gleich ist?**\nNein. Die PCR liefert nur viele Kopien, sie liest die Basenfolge nicht aus. Primer passen an die Ränder, und die Basen zwischen den Primern können sich trotzdem unterscheiden. Die Kopien sind Abbilder der jeweiligen Vorlage. Hätte eine Giraffe an einer Stelle im Abschnitt eine andere Base, würde diese Variante ebenfalls vervielfältigt. Dass bei beiden Proben ein Produkt entsteht, sagt also nur, dass der Abschnitt bei beiden vorhanden ist.\n\nAls Nächstes wäre nötig: Die Basenfolge der vervielfältigten Abschnitte bestimmen (Sequenzierung) und dann die beiden Folgen Base für Base vergleichen. Erst dann sieht man, ob sie gleich sind oder sich an einzelnen Stellen unterscheiden. Dabei sollte man auch eine Negativkontrolle mitlaufen lassen, damit man sicher ist, dass keine fremde DNA mitkopiert wurde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „PCR einsetzen“ ist damit gemeistert und gespeichert.\n\nDeine Abgabe zeigt alle Teile des Lernziels:\n\n- **Prinzip:** Du hast die drei Schritte eines Zyklus richtig beschrieben und das exponentielle Wachstum erklärt.\n- **Nachweis:** Du hast begründet, wofür Positiv- und Negativkontrolle da sind. Du hast auch erkannt, dass die Aussage bei Zitronenmelisse schwächer wäre.\n- **Grenze der PCR:** Du hast erkannt, dass die PCR bei den Giraffen nur Material vervielfältigt. Dass die Basenfolgen gleich sind, lässt sich daraus nicht ableiten. Dafür braucht man die Sequenzierung.\n\nAls Nächstes steht „DNA-Replikation und PCR als natürliche und technische Prozesse vergleichen“ an. Dort vergleichst du, wie die Zelle ihre DNA kopiert und wie das Labor es mit der PCR macht.\n\nMöchtest du direkt dort weitermachen, oder bleibst du noch bei Fragen zur PCR?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt bei „PCR einsetzen“ ist gespeichert. Schönen Feiertag!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the tool name wrong. I'll use the registered name.",
+    "Dein aktives Lernziel: DNA-Replikation und PCR als natürliche und technische Prozesse vergleichen\n\nEin junges Blatt wächst. Bevor sich eine Zelle teilt, kopiert sie ihre DNA, und das ohne Temperaturwechsel. Ein Labor kopiert denselben Abschnitt in einem PCR-Gerät, das ständig heizt und kühlt. Heute vergleichen wir diese beiden Prozesse.\n\n**Aufgabe: Wo bleibt die Ligase?**\n\nEine Klasse vergleicht zwei Modelle. In einer Zelle öffnet sich die Replikationsgabel nach rechts. Der obere Vorlagenstrang verläuft von links nach rechts von 3' nach 5'. Im PCR-Modell liegt derselbe kurze Bereich nach dem Erhitzen auf beiden Strängen vollständig frei.\n\n1. An welcher Vorlage entsteht in der Zelle der Folgestrang? Begründe, warum dort eine Ligase gebraucht wird.\n2. Erkläre, weshalb die PCR denselben Bereich auch an dieser Vorlage ohne Ligase kopieren kann. Was bleibt an der Arbeit der Polymerase gleich?\n3. Ein Schüler schlägt vor, bei der PCR die Polymerase der Zelle zu verwenden. Sie verliert schon beim ersten Erhitzen dauerhaft ihre Form. Erkläre das Problem und eine Lösung.\n\nSchreib einfach, was du dazu weißt. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich dir gern die fehlende Stelle."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73a3419c-09a9-5415-a3c6-d56a3cdf5a29"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+      "expectedStateVersion": "17"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier meine Antworten:\n\n**1.** Der Folgestrang entsteht an der unteren Vorlage. Die Polymerase kann nur in 5'→3'-Richtung bauen und liest die Vorlage dabei von 3' nach 5'. Die obere Vorlage verläuft von links nach rechts 3'→5'. Dort läuft die Polymerase in dieselbe Richtung wie die sich öffnende Gabel, also nach rechts, und baut den Leitstrang durchgehend. Die untere Vorlage verläuft von links nach rechts 5'→3'. Dort muss die Polymerase entgegen der Gabelrichtung arbeiten. Sie baut kurze Stücke (Okazaki-Fragmente), jeweils von einem neuen Primer aus, immer wieder zurück zur Gabel hin. Diese Fragmente liegen getrennt nebeneinander. Die Ligase verknüpft sie zu einem durchgehenden Strang, nachdem die Primer ersetzt wurden.\n\n**2.** In der PCR ist der ganze Bereich nach dem Erhitzen auf beiden Strängen frei, es gibt keine Gabel, die sich erst nach und nach öffnet. Auf jedem Einzelstrang lagert sich ein Primer am Anfang des Bereichs an, und die Polymerase baut von dort aus in 5'→3'-Richtung bis zum Ende der Vorlage. Das geschieht ohne Unterbrechung, es entstehen keine Fragmente, und deshalb braucht man keine Ligase. Gleich bleibt: Die Polymerase braucht eine Vorlage und einen Primer mit freiem 3'-Ende. Sie hängt Nucleotide nur an dieses 3'-Ende an, baut also immer 5'→3', und die Basenpaarung bestimmt, welche Nucleotide eingebaut werden (A–T, G–C).\n\n**3.** Beim Denaturieren der DNA wird auf etwa 95 °C erhitzt. Die Zellpolymerase wird dabei dauerhaft denaturiert, sie verliert ihre Raumstruktur und damit das aktive Zentrum. Nach dem ersten Zyklus wäre sie also unbrauchbar. Man müsste in jedem Zyklus neue Polymerase zugeben. Die Lösung ist eine hitzestabile Polymerase, z. B. die Taq-Polymerase aus dem Bakterium *Thermus aquaticus*, das in heißen Quellen lebt. Sie übersteht die Hitze und arbeitet bei etwa 72 °C, sodass sie über viele Zyklen im Ansatz bleiben kann.\n\nBei Teil 1 bin ich mir nicht ganz sicher, ob ich die Richtung richtig gedeutet habe.",
+   "coach": [
+    "Das ist insgesamt sehr gut, und deine Unsicherheit bei Teil 1 war berechtigt, aber nur an einer Stelle.\n\n**Was stimmt:**\n- Der Folgestrang entsteht an der unteren Vorlage.\n- Du begründest das richtig. Die Polymerase baut nur 5'→3' und liest die Vorlage 3'→5'. Dadurch läuft die Synthese an der oberen Vorlage mit der Gabel (Leitstrang). An der unteren läuft sie entgegen der Gabelöffnung.\n- Die Okazaki-Fragmente, die Primer und die Rolle der Ligase sind richtig.\n- Teil 2 ist vollständig: freie Vorlage, Primer mit 3'-Ende, durchgehende Kopie und die gleich bleibende Arbeitsweise der Polymerase.\n- Teil 3 ist ebenfalls vollständig: Hitze, Formverlust, hitzestabile Polymerase.\n\n**Was nicht stimmt:** Du schreibst, die Fragmente würden \"zurück zur Gabel hin\" gebaut. Es ist umgekehrt. Die Gabel öffnet sich nach rechts. An der unteren Vorlage wächst der neue Strang 5'→3' nach links, also **von der Gabel weg**. Deshalb muss die Polymerase an jedem neu geöffneten Stück wieder von vorn beginnen. So entstehen die getrennten Fragmente.\n\nEine kurze Anschlussaufgabe, damit ich sehe, dass die Richtung sitzt:\n\nDie Replikationsgabel öffnet sich jetzt nach **links**. Der obere Vorlagenstrang verläuft von links nach rechts weiter von 3' nach 5'.\n\n1. Welche Vorlage ist jetzt die des Folgestrangs? Begründe das mit der Syntheserichtung des neuen Strangs.\n2. Wohin wächst ein Okazaki-Fragment dort im Verhältnis zur Gabel, und warum entstehen deshalb mehrere Fragmente?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Jetzt ist die **obere** Vorlage die des Folgestrangs. Sie verläuft von links nach rechts 3'→5'. Der neue Strang ist antiparallel dazu und wird nur 5'→3' gebaut. Er wächst an dieser Vorlage also von links nach rechts. Die Gabel öffnet sich aber nach links. Die Synthese läuft damit von der Gabel weg, und das ist das Kennzeichen des Folgestrangs. Die untere Vorlage verläuft 5'→3' von links nach rechts. Dort wächst der neue Strang nach links, also mit der Gabel, und das ist der Leitstrang.\n\n**2.** Ein Okazaki-Fragment wächst nach rechts, also **von der Gabel weg**. Die Polymerase kann nur dort bauen, wo die Vorlage schon offen ist. Die Gabel wandert aber weiter nach links und legt immer neue Vorlage frei. Dort muss ein neuer Primer binden und die Polymerase von vorn beginnen. Jedes Fragment endet am Primer des vorherigen. So entstehen viele kurze, getrennte Fragmente, die später durch die Ligase verbunden werden.\n\nDieses Mal habe ich mir die Richtung so gemerkt: Wächst der neue Strang in dieselbe Richtung, in die sich die Gabel öffnet, ist es der Leitstrang. Wächst er in die Gegenrichtung, ist es der Folgestrang.",
+   "coach": [
+    "Genau, das stimmt. Du hast die Richtung richtig begründet: Die Gabel öffnet sich jetzt nach links. Der Folgestrang entsteht daher an der oberen Vorlage, weil der neue Strang dort 5'→3' nach rechts von der Gabel weg wächst. Auch dein Merksatz zu Leit- und Folgestrang passt. Zusammen mit deinen Antworten zu Ligase, PCR ohne Fragmente und hitzestabiler Polymerase hast du alle Teile des Ziels selbstständig gezeigt.\n\nDas Ziel **„DNA-Replikation und PCR als natürliche und technische Prozesse vergleichen“** ist damit gemeistert und gespeichert.\n\nAls Nächstes steht **„DNA-Replikation, PCR und Reparaturenzyme vergleichen“** an. Dort geht es darum, was passiert, wenn die Polymerase einen falschen Baustein einfügt, und was die PCR ohne Reparatursystem daraus macht.\n\nMachen wir damit weiter, oder möchtest du vorher noch etwas zur Replikation und PCR fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a515e493-6f90-5371-9470-28a0cf50f087",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "76ad2d40-496b-5fa8-97e8-7711f9859738",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76ad2d40-496b-5fa8-97e8-7711f9859738",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: DNA-Replikation, PCR und Reparaturenzyme vergleichen\n\nWenn eine Wunde zuwächst, teilen sich Zellen am Wundrand und kopieren dabei immer wieder ihre DNA. Was passiert, wenn die Polymerase einmal den falschen Baustein einfügt? Im alten Strang steht ein G, im neuen landet gegenüber ein T.\n\n**Aufgabe: Zwei Zeitpunkte für die Kontrolle**\n\nIn einem Zellmodell entstehen beim Kopieren 40 Fehlpaarungen. Beim Korrekturlesen beseitigt die Polymerase 34 davon. Kurz danach entfernen Reparaturenzyme noch fünf weitere. Im Vergleichsmodell fehlt nur diese spätere Reparatur. Die Zahlen sind erfunden.\n\n1. Wie viele Fehlpaarungen bleiben in jedem der beiden Zellmodelle übrig? Erkläre, wie die spätere Reparatur eine bleibende Änderung verhindern kann.\n2. Im PCR-Modell entstehen beim Kopieren ebenfalls 40 Fehlpaarungen. Die Polymerase beseitigt beim Korrekturlesen genauso viele wie im Zellmodell. Wie viele bleiben nach dem Korrekturlesen ohne weitere Reparatur?\n3. Vergleiche die Trennung der Vorlagen in der Zelle und in der PCR. Welches Problem muss das PCR-Enzym dabei bewältigen?\n4. Warum können viele PCR-Kopien mit derselben Änderung auf einen einzigen Fehler zurückgehen?\n\nWenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich dir die fehlende Stelle."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "76ad2d40-496b-5fa8-97e8-7711f9859738",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76ad2d40-496b-5fa8-97e8-7711f9859738",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Zellmodell: 40 − 34 = 6 Fehlpaarungen bleiben nach dem Korrekturlesen. Mit der späteren Reparatur werden davon 5 entfernt, also bleibt 6 − 5 = 1 Fehlpaarung übrig. Im Vergleichsmodell ohne diese Reparatur bleiben alle 6 übrig.\nDie Reparaturenzyme erkennen die Fehlpaarung (z. B. G–T), weil die Base nicht zum Gegenstrang passt. Sie schneiden die falsche Base heraus und füllen die Lücke nach der Vorlage des alten Strangs wieder richtig auf. So wird der Fehler repariert, bevor die Zelle sich erneut teilt. Wird er nicht repariert, dient der falsche Strang bei der nächsten Replikation als Vorlage. Dann entsteht ein Paar, das richtig paart, aber die falsche Base enthält, und die Änderung ist dauerhaft (Mutation).\nKontrolle: 40 − 34 − 5 = 1, und 40 − 34 = 6. Das passt.\n\n**2.** In der PCR gibt es kein Reparatursystem. Nach dem Korrekturlesen bleiben 40 − 34 = 6 Fehlpaarungen. Das ist dieselbe Zahl wie im Vergleichsmodell ohne spätere Reparatur.\n\n**3.** In der Zelle öffnen Enzyme (Helikase) die DNA Stück für Stück an der Replikationsgabel, bei Körpertemperatur. In der PCR werden beide Stränge durch Erhitzen auf etwa 95 °C ganz auf einmal getrennt, indem die Wasserstoffbrücken aufbrechen. Das Problem für das PCR-Enzym ist die Hitze: Es darf dabei nicht denaturieren, sonst verliert es seine Form und sein aktives Zentrum. Deshalb nimmt man eine hitzestabile Polymerase wie die Taq-Polymerase. Sie arbeitet bei etwa 72 °C.\n\n**4.** In der PCR dient jede neue Kopie in den nächsten Zyklen selbst als Vorlage. Entsteht in einem frühen Zyklus ein Fehler und bleibt er bestehen, weil die PCR nicht repariert, wird er bei jeder weiteren Kopie dieses Strangs mitkopiert. Die Zahl der Kopien mit derselben Änderung verdoppelt sich dann mit jedem Zyklus. Viele gleiche veränderte Kopien können also auf einen einzigen Kopierfehler zurückgehen. Je früher der Fehler entsteht, desto größer ist sein Anteil an den Kopien.",
+   "coach": [
+    "Das Ziel **„DNA-Replikation, PCR und Reparaturenzyme vergleichen“** ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- Die Zahlen stimmen: 1 Fehlpaarung bleibt im Zellmodell, 6 im Vergleichsmodell und 6 in der PCR.\n- Du erklärst, wie die spätere Reparatur eine Mutation verhindert. Wird die Fehlpaarung nicht repariert, dient der falsche Strang bei der nächsten Replikation als Vorlage, und die Änderung wird dauerhaft.\n- Du vergleichst die Strangtrennung durch Helikase mit der Trennung durch Hitze und leitest daraus die hitzestabile Polymerase ab.\n- Du begründest, warum viele PCR-Kopien auf einen einzigen frühen Fehler zurückgehen können. Mit jedem Zyklus wird die Änderung mitkopiert.\n\nEin Hinweis für später: Entscheidend ist, dass die Reparatur den **neuen** Strang abbaut und nach dem alten ergänzt. Bei der Zelle kommen dafür Hinweise wie offene Stellen im neuen Strang ins Spiel. Auf diese Strangwahl kommt es auch in der nächsten Aufgabe an.\n\nAls Nächstes steht der Test **„Ein Faden aus dem Museum“** an. Das ist eine Prüfung wie eine schriftliche Klausur. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Ich gebe vorher keine Hinweise und prüfe keine Teilantworten.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zu Replikation, PCR oder Reparatur klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "76ad2d40-496b-5fa8-97e8-7711f9859738",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "76ad2d40-496b-5fa8-97e8-7711f9859738",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81d04d14-6bc1-5c17-93ec-da07b2a516ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81d04d14-6bc1-5c17-93ec-da07b2a516ac",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Faden aus dem Museum\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du arbeitest allein an allen Teilen und gibst einmal ab. Bis dahin kann ich keine Teile prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Du kannst schriftlich oder gesprochen antworten. Es gibt höchstens **12 Punkte**.\n\n---\n\nEin Museum hat in einem alten Faden Spuren von Pflanzen-DNA gefunden. Laut Etikett besteht der Faden aus Flachs. Im erfundenen Modell stammen Faden und DNA von derselben Pflanzenart. Nur Flachs und Hanf kommen infrage. Ein DNA-Abschnitt besteht aus den aufeinanderfolgenden Teilen W, X, Y und Z. In diesem Abschnitt unterscheiden sich die beiden Arten nur im Inneren von X. Die Basenfolgen beider Arten sind bekannt.\n\n**A · Die Spur im Faden.**\nBeschreibe an WXY, wie die PCR aus der Spur viele Kopien für die Prüfung des Etiketts liefert. Wie lässt sich danach zwischen Flachs und Hanf entscheiden?\n\nVergleiche den Start der Strangbildung in einer lebenden Pflanzenzelle mit dem Start bei dieser PCR. Wie löst das Labor dabei das Problem, aus der gesamten DNA gerade WXY auszuwählen? Gib auch die Richtung an, in der die neuen Stränge wachsen.\n\nDas Museum erhält folgende Beispieldaten. Jede Zeile steht für eine eigene PCR. Ein passendes Produkt entsteht im Modell genau dann, wenn mindestens ein Stück den ganzen geprüften Bereich zusammenhängend trägt. Alle Teilproben enthalten dieselben Arten von DNA-Stücken. Mit einer intakten Vergleichs-DNA gelingen alle Nachweise. Ohne DNA entsteht kein Produkt.\n\n| Geprüfter Bereich | Faden |\n| --- | --- |\n| WXY | Produkt |\n| XYZ | Produkt |\n| WXYZ | kein Produkt |\n\nVor der PCR enthält die Probe DNA von Molekülen, die im Bereich WXYZ entweder intakt oder an genau einer Grenze zwischen den Teilen durch beide Stränge gebrochen sind. Welche Bruchstellen müssen in der Probe vertreten sein? Begründe mit allen Befunden und gib an, was über die übrige Grenze offenbleibt.\n\n**B · Eine abweichende Kopie.**\nBetrachte nun eine andere Stelle in der DNA einer lebenden Pflanze. Nach der Replikation steht einem alten C ein neu eingebautes A gegenüber. In einer PCR-Kopie liegt ebenfalls ein A gegenüber einem C. An der PCR-Kopie ist im Modell nicht zu erkennen, welcher Strang neu ist. Eine Vergleichsfolge steht für diese Stelle nicht zur Verfügung.\n\n„In der Zelle können Reparaturenzyme die ursprüngliche Information noch retten“, sagt Mira. „Bei der PCR-Kopie reicht es auch, wenn ein Reparatursystem die Fehlpaarung erkennt. Dann ist klar, welche Base falsch ist.“\n\nPrüfe beide Aussagen. Erkläre dazu die Reparatur in der Zelle. Zeige an den möglichen Basenpaaren, welche Rolle die Wahl des Strangs spielt.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du sie in mehreren Nachrichten schickst, schreib dazu, wann alles vollständig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81d04d14-6bc1-5c17-93ec-da07b2a516ac",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**PCR an WXY:**\n1. Zwei Primer werden als Starter verwendet. Der Vorwärtsprimer passt zum Anfang von W an einem Strang. Der Rückwärtsprimer passt zum Ende von Y am Gegenstrang.\n2. Zyklus: Bei etwa 95 °C wird die DNA denaturiert und die Stränge trennen sich. Bei etwa 55 °C lagern sich die Primer an. Bei etwa 72 °C verlängert die hitzestabile Taq-Polymerase die Primer.\n3. Die neuen Stränge enthalten WXY, und jede Kopie dient im nächsten Zyklus selbst als Vorlage. Nach n Zyklen gibt es etwa 2ⁿ Kopien. Z wird nicht vervielfältigt.\n4. Entscheidung Flachs oder Hanf: Man sequenziert das Produkt oder prüft es mit einer artspezifischen Sonde. Man vergleicht das Innere von X mit den bekannten Basenfolgen. Passt es zu Flachs, stimmt das Etikett, passt es zu Hanf, nicht. W und Y sind bei beiden Arten gleich, nur X unterscheidet sie.\n\n**Vergleich des Starts:**\n- In der Zelle öffnet die Helikase die DNA an Startstellen. Die Primase baut kurze RNA-Primer, und die Polymerase hängt Nucleotide an deren 3'-Ende an.\n- In der PCR öffnet Hitze die DNA, und künstliche DNA-Primer ersetzen die RNA-Primer.\n- Die Auswahl von WXY aus der gesamten DNA leistet die Basenpaarung. Die Primer binden nur an den komplementären Stellen am Anfang von W und am Ende von Y. Nur dazwischen entsteht daher exponentiell Produkt.\n- Richtung: Die neuen Stränge wachsen immer 5'→3', ausgehend vom 3'-Ende der Primer. Sie wachsen aufeinander zu und über den Bereich dazwischen.\n\n**Bruchstellen:**\n- WXYZ ergibt kein Produkt, obwohl die Methode funktioniert (die intakte Vergleichs-DNA gelingt). In der Probe gibt es also kein Stück, das WXYZ zusammenhängend trägt. Es gibt demnach keine intakten Moleküle.\n- Jedes Molekül ist also an genau einer der Grenzen W|X, X|Y oder Y|Z gebrochen.\n- WXY ergibt ein Produkt. Es muss ein Stück mit WXY geben, das bei Y|Z gebrochen ist (Stücke WXY und Z). Y|Z ist also vertreten.\n- XYZ ergibt ein Produkt. Es muss ein Stück mit XYZ geben, das bei W|X gebrochen ist (Stücke W und XYZ). W|X ist also vertreten.\n- Offen bleibt die Grenze X|Y. Ein Bruch dort liefert nur WX und YZ. Diese Stücke tragen weder WXY noch XYZ und ändern deshalb keinen Befund. Ob solche Moleküle in der Probe sind, lässt sich aus den Daten nicht sagen.\n\n**Teil B**\n\n**Reparatur in der Zelle:**\n- Beim Kopieren steht einem alten C ein neues A gegenüber (C–A-Fehlpaarung). Das Reparatursystem erkennt, dass die Paarung nicht passt.\n- Entscheidend ist die Strangwahl. Das System erkennt den neuen Strang an Merkmalen wie Einzelstrangbrüchen bzw. Lücken. Es schneidet dort die falsche Base A heraus und ergänzt nach dem alten Strang ein G. Das ergibt wieder das ursprüngliche C–G-Paar. Die Information ist gerettet.\n- Wählt das System fälschlich den alten Strang, entfernt es das C und baut gegenüber von A ein T ein. Es entsteht ein A–T-Paar. Die Fehlpaarung ist weg, aber die Mutation C→T ist fest eingebaut.\n- Bleibt die Fehlpaarung unrepariert, entsteht bei der nächsten Replikation ein Tochterpaar C–G und ein Tochterpaar A–T. Ein Teil der Zellen trägt dann die Mutation.\n\n**Zu Miras Aussagen:**\n1. „In der Zelle können Reparaturenzyme die ursprüngliche Information noch retten“: Das stimmt bedingt. Es klappt nur, wenn die Reparatur vor der nächsten Replikation erfolgt und den neuen Strang erwischt. Sonst wird die Mutation fixiert.\n2. „Bei der PCR-Kopie reicht es, wenn ein Reparatursystem die Fehlpaarung erkennt“: Das ist falsch. In der PCR-Kopie steht A gegenüber C, und man weiß nicht, welcher Strang neu ist. Zwei Fälle sind möglich:\n   - Der alte Strang hatte C (ursprünglich C–G), und das A ist der Fehler. Richtig wäre G.\n   - Der alte Strang hatte A (ursprünglich A–T), und das C ist der Fehler. Richtig wäre T.\n   \n   Das Erkennen der Fehlpaarung sagt nur, dass ein Fehler da ist, nicht welche Base falsch ist. Eine Vergleichsfolge fehlt, und ein Markierungshinweis auf den neuen Strang gibt es nicht. Eine Reparatur wäre also Raten mit etwa 50 % Fehlerrisiko. Sie könnte aus der Fehlpaarung ein stabiles, aber falsches Paar machen (C–G oder A–T, je nachdem). Danach wäre der Fehler nicht mehr zu erkennen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 11,5 von 12 Punkten.** Die Prüfung „Ein Faden aus dem Museum“ ist gemeistert und gespeichert.\n\n**A1 · PCR-Kern (3 von 3):** Du beschreibst den Zyklus aus Trennen, Primerbindung und Verlängerung durch eine hitzestabile Polymerase. Du schreibst auch, dass die neuen Stränge im nächsten Zyklus selbst als Vorlage dienen. Den Unterschied zwischen Flachs und Hanf liest du richtig aus X ab, per Sequenzierung oder Sonde.\n\n**A2 · Start der Synthese (3 von 3):** Du vergleichst RNA-Primer der Primase mit den fertigen DNA-Primern. Du erklärst, dass sie an W und am Gegenstrang an Y binden und so gerade WXY auswählen. Du gibst die Wachstumsrichtung 5'→3' an.\n\n**A3 · Bruchstellen (3 von 3):** Deine Schlüsse stimmen:\n- Es gibt keine intakten Moleküle.\n- Y|Z muss vertreten sein, wegen des Produkts WXY.\n- W|X muss vertreten sein, wegen des Produkts XYZ.\n- Offen bleibt X|Y, weil ein Bruch dort keinen der beiden Befunde verändert.\n\n**B · Miras Aussagen (2,5 von 3):** Du prüfst beide Aussagen richtig.\n- In der Zelle wird der neue Strang erkannt, das A entfernt und ein G ergänzt.\n- Bei der PCR-Kopie sind beide Ausgangspaare möglich, C–G und A–T. Die Fehlpaarung allein sagt deshalb nicht, welche Base falsch ist.\n- Ein halber Punkt fehlt, weil du nicht erwähnt hast, dass die Ligase die letzte Unterbrechung schließt.\n\nAls Nächstes steht **„Sequenzspezifische DNA-Spaltung erklären“** an. Es geht darum, wie ein Restriktionsenzym DNA an seiner Erkennungssequenz schneidet und welche Fragmente dabei entstehen.\n\nMöchtest du damit weitermachen, oder gibt es vorher Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "81d04d14-6bc1-5c17-93ec-da07b2a516ac",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "81d04d14-6bc1-5c17-93ec-da07b2a516ac",
+      "expectedStateVersion": 19,
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "81d04d14-6bc1-5c17-93ec-da07b2a516ac",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73a3419c-09a9-5415-a3c6-d56a3cdf5a29",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 26.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,994 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "745c3a3c-a755-5a51-9007-2617d4ecac1d",
+ "label": "what-pays-off-in-courtship",
+ "title": "Was sich bei der Balz auszahlt",
+ "taskId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+ "contentSha256": "sha256:3df5af66b301d1cdb15006c106c46d4de183cb62b55cf1a45bd7ddf4da2255be",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 102: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 97,
+   "firstGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 96
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+     "completed": true,
+     "turn": 99,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+     "completed": true,
+     "turn": 103,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 101,
+   "conversation": 19,
+   "stoppedAtGoalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 102,
+   "newLearningSession": true,
+   "resumedAtGoalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7ac1dc6c3e04ba272cb9d401f7008227b7209c43baa23d2eac084c8b87b6607f",
+    "rubricRevision": "sha256:0d292f8607f3edfe8a983f8765811d823cf05300cba3ba8ab5cf038e13580ca7",
+    "fingerprint": "sha256:2406145b013cf320a84e53d5357c9c785024336ea6685a138a42b6f4b47a2ed7",
+    "passedAt": "2026-12-25T08:53:02.457867Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 104,
+   "taskCoverage": 1,
+   "handedInTurn": 105,
+   "evaluatedInTurn": 105,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 105,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 105,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7ac1dc6c3e04ba272cb9d401f7008227b7209c43baa23d2eac084c8b87b6607f",
+    "rubricRevision": "sha256:0d292f8607f3edfe8a983f8765811d823cf05300cba3ba8ab5cf038e13580ca7",
+    "fingerprint": "sha256:2406145b013cf320a84e53d5357c9c785024336ea6685a138a42b6f4b47a2ed7",
+    "passedAt": "2026-12-25T08:53:02.457867Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+   "toTitle": "Biologische Sachverhalte mit Basiskonzepten erschließen",
+   "to": {
+    "block": "why-cats-roll-in-catnip",
+    "unitId": "a05c5e1c-9c0a-5d14-a932-10b09880f196"
+   },
+   "turn": 106,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 96,
+   "goalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 100,
+   "goalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 104,
+   "goalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 106,
+   "goalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:50:57.530Z",
+   "endedAt": "2026-12-25T08:51:44.082Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:51:44.823Z",
+   "endedAt": "2026-12-25T08:53:22.530Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "258218b2-8b29-559b-b48f-9525b7cdefbc": "Verhaltensanpassungen",
+  "34b06272-e997-59af-b12b-0a5e05d7d45f": "Sexuelle Selektion",
+  "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf": "Die Tümpel auf dem Hochplateau",
+  "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a": "Biologische Sachverhalte mit Basiskonzepten erschließen",
+  "ce19b80f-d392-5851-ac92-750c85adfb3e": "Neuronaler Aufbau"
+ },
+ "cost": {
+  "coachUsd": 0.8044,
+  "learnerUsd": 0.1841,
+  "totalUsd": 0.9885
+ },
+ "startedAt": "2026-12-25T08:50:57.530Z",
+ "finishedAt": "2026-12-25T08:53:22.530Z",
+ "transcript": [
+  {
+   "index": 96,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhaltensanpassungen\n\nEin Rotkehlchen singt laut auf dem Zaunpfahl und verteidigt sein Revier. Das kostet Energie und Zeit, die ihm bei der Futtersuche fehlt. Warum lohnt sich das trotzdem?\n\n- **Revier:** Der Gesang zeigt Rivalen schon von weitem, dass der Platz besetzt ist. So spart der Vogel sich Kämpfe. Ein gutes Revier mit Futter in Nestnähe verkürzt außerdem die Wege zu den Jungen.\n- **Balz:** Derselbe Gesang kann Partner anlocken. Ob ein Rivale oder ein möglicher Partner reagiert, macht für die Erklärung einen Unterschied.\n- **Kooperation:** Beide Eltern füttern. Der Partner muss dafür nicht verwandt sein, denn beide geben Erbanlagen über die gemeinsamen Jungen weiter.\n- **Grenzen:** Ein größeres Revier ist nicht automatisch besser. Es kostet mehr Zeit für Futtersuche und Abwehr.\n- **Entstehung:** Ein solches Verhalten kann sich über viele Generationen durchsetzen, wenn Tiere mit der erblichen Neigung dazu im Mittel mehr Nachkommen haben, die selbst das Fortpflanzungsalter erreichen. Kein Vogel muss dafür wissen, wie viele Junge er haben wird.\n\n**Aufgabe: Ein Blatt am Bach**\n\nBei einer erfundenen Käferart verteidigt ein Männchen ein Blatt am Rand eines Bachs. Auf dem Blatt wirbt es mit einem Tanz um ein Weibchen. Nach der Paarung liegen die Eier an der Blattunterseite im Wasser. Ein Elternteil entfernt abgelagerten Schlamm von den Eiern, während der andere Nahrung sucht. Sie wechseln sich ab. Bleiben die Eier lange mit Schlamm bedeckt, sterben viele ab.\n\n1. Erkläre für **Tanz**, **Revierabwehr** und **Ablösung**, wie sich der jeweilige Aufwand für das Männchen über eigene Nachkommen auszahlen könnte.\n2. Auf breiten Blättern ist Platz für mehrere Gelege, also für die Eier mehrerer Weibchen. Verteidigt ein Männchen das Blatt nicht, erreichen im Modell im Mittel 16 seiner Jungen das Fortpflanzungsalter. Mit Abwehr wären es vor Abzug der Kosten 23. Wie viele eigene Junge müssten dem Männchen durch den Aufwand entgehen, damit beide Verhaltensweisen gleich günstig sind?\n3. In einem Abschnitt mit vielen freien Blättern kommen kaum Rivalen. Die Männchen unterscheiden sich erblich darin, wie lange sie die Blattränder absuchen. Welche Entwicklung erwartest du dort, wenn lange Rundgänge die Ablösung verzögern und dadurch weniger eigene Junge das Fortpflanzungsalter erreichen? Weitere Vorteile der Rundgänge gibt es dort nicht.\n\nSchreib mir deine Ideen. Wenn du erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+      "expectedStateVersion": 73
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34b06272-e997-59af-b12b-0a5e05d7d45f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+      "expectedStateVersion": 74
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 2
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verhaltensanpassungen\n\nSchön, dass du weitermachst. Heute geht es darum, Balz, Territorialität und Kooperation evolutionsbiologisch zu deuten. Dein Fortschritt in diesem Abschnitt liegt bei 50 von 75 Zielen.\n\n**Einstieg:** Ein Rotkehlchen singt auffällig auf einem Zaunpfahl und verteidigt sein Revier. Das kostet viel Energie, und beim Singen kann es kaum nach Futter suchen. Warum kann sich dieser Aufwand trotzdem lohnen? Schreib mir gern deine erste Idee, auch wenn sie noch unvollständig ist. Wenn dir das Thema neu ist oder du unsicher bist, erkläre ich es dir zuerst an einem Beispiel.\n\nDanach bekommst du eine Anwendungsaufgabe, in der es um eine erfundene Käferart an einem Bach geht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34b06272-e997-59af-b12b-0a5e05d7d45f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das Revier sichert dem Rotkehlchen Nahrung und einen guten Brutplatz. Wenn der Gesang Rivalen fernhält, muss es seltener kämpfen und kann langfristig mehr Nachkommen aufziehen, auch wenn das Singen gerade Energie kostet.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du verbindest den Aufwand (Gesang, Revierabwehr) mit dem Nutzen (Futter, Brutplatz, weniger Kämpfe) und mit dem Ziel, mehr Nachkommen aufzuziehen. Zwei Punkte fehlen noch:\n\n- Der Gesang kann auch einen **Partner** anlocken. Dann gehört er zur Balz.\n- Auf lange Sicht kann sich eine **erbliche Neigung** zu diesem Verhalten ausbreiten. Das geschieht nur, wenn die Tiere damit im Mittel mehr Nachkommen haben, die das Fortpflanzungsalter erreichen.\n\n**Aufgabe: „Ein Blatt am Bach“**\n\nBei einer erfundenen Käferart verteidigt ein Männchen ein Blatt am Rand eines Bachs. Auf dem Blatt wirbt es mit einem Tanz um ein Weibchen. Nach der Paarung liegen die Eier an der Blattunterseite im Wasser. Ein Elternteil entfernt abgelagerten Schlamm von den Eiern, während der andere Nahrung sucht. Sie wechseln sich ab. Bleiben die Eier lange mit Schlamm bedeckt, sterben viele ab.\n\n1. Erkläre für **Tanz, Revierabwehr und Ablösung**, wie sich der jeweilige Aufwand für das Männchen über eigene Nachkommen auszahlen könnte.\n2. Auf breiten Blättern ist Platz für mehrere Gelege, also für die Eier mehrerer Weibchen. Verteidigt ein Männchen das Blatt nicht, erreichen im Modell im Mittel 16 seiner Jungen das Fortpflanzungsalter. Mit Abwehr wären es vor Abzug der Kosten 23. Wie viele eigene Junge müssten dem Männchen durch den Aufwand entgehen, damit beide Verhaltensweisen gleich günstig sind?\n3. In einem Abschnitt mit vielen freien Blättern kommen kaum Rivalen. Die Männchen unterscheiden sich erblich darin, wie lange sie die Blattränder absuchen. Welche Entwicklung erwartest du dort, wenn lange Rundgänge die Ablösung verzögern und dadurch weniger eigene Junge das Fortpflanzungsalter erreichen? Weitere Vorteile der Rundgänge gibt es dort nicht.\n\nNimm dir Zeit und antworte in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erklärung für Tanz, Revierabwehr und Ablösung**\n\n- **Tanz:** Er kostet Energie und Zeit, lockt aber ein Weibchen an. Paart sich das Männchen, kann es Eier befruchten. Ohne Paarung hätte es gar keine eigenen Nachkommen.\n- **Revierabwehr:** Wenn das Männchen das Blatt verteidigt, bekommen seine Eier einen sicheren Platz. Rivalen stören nicht, und es kann mehrere Weibchen anlocken. So erreichen im Mittel mehr seiner Jungen das Fortpflanzungsalter.\n- **Ablösung:** Wenn das Männchen sich mit dem Weibchen abwechselt, werden die Eier öfter vom Schlamm befreit. Dann sterben weniger Eier ab. Das Männchen hat selbst Aufwand, aber es schützt damit seine eigenen Nachkommen.\n\n**2. Rechnung**\n\nMit Abwehr sind es vor Abzug der Kosten 23 Junge, ohne Abwehr 16 Junge.\n23 − x = 16, also x = 23 − 16 = 7.\nProbe: 23 − 7 = 16. Das stimmt.\nWenn dem Männchen durch den Aufwand 7 eigene Junge entgehen, sind beide Verhaltensweisen gleich günstig. Bei weniger als 7 lohnt sich die Abwehr, bei mehr als 7 nicht.\n\n**3. Erwartete Entwicklung**\n\nMännchen mit langen Rundgängen verzögern die Ablösung. Dadurch bleiben die Eier länger mit Schlamm bedeckt, und weniger eigene Junge erreichen das Fortpflanzungsalter. Weil es dort kaum Rivalen gibt und die Rundgänge keinen anderen Vorteil bringen, haben Männchen mit kürzeren Rundgängen im Mittel mehr Nachkommen. Da die Länge der Rundgänge erblich ist, geben sie diese Neigung häufiger weiter. Ich erwarte, dass der Anteil der Allele für lange Rundgänge über die Generationen abnimmt und die Männchen im Mittel kürzere Rundgänge machen. Das ist natürliche Selektion.",
+   "coach": [
+    "Sehr gut, das war eine vollständige und saubere Bearbeitung. Aus meiner Sicht ist **Verhaltensanpassungen** damit gemeistert und gespeichert.\n\n- **Teil 1:** Du hast für Tanz, Revierabwehr und Ablösung jeweils erklärt, wie der Aufwand über mehr eigene Nachkommen zurückkommen kann. Beim Tanz fehlt ohne Paarung jeder Nachwuchs. Bei der Revierabwehr gibt es einen sicheren Platz für die Eier. Bei der Ablösung schützt das Männchen seine eigenen Eier vor dem Schlamm.\n- **Teil 2:** Mit 23 − x = 16 kommst du auf x = 7. Deine Probe und die Einordnung (unter 7 lohnt sich die Abwehr, über 7 nicht) passen.\n- **Teil 3:** Du hast die erbliche Neigung mit dem Unterschied im Fortpflanzungserfolg begründet. Kürzere Rundgänge bringen mehr Nachkommen, deshalb nimmt der Anteil der Allele für lange Rundgänge ab.\n\nAls nächstes Thema schlägt SkillPilot **Sexuelle Selektion** vor. Dabei geht es darum, sexuelle Selektion und ihre Fitnessfolgen zu erklären. Passt das für dich, oder möchtest du noch bei Verhaltensanpassungen bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "258218b2-8b29-559b-b48f-9525b7cdefbc",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "34b06272-e997-59af-b12b-0a5e05d7d45f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sexuelle Selektion\n\nEin Pfau schlägt ein Rad. Daneben steht ein zweites Männchen mit zusammengelegten Federn, und eine Henne geht auf das erste zu. Hat der Pfau mit dem großen Rad damit schon einen Vorteil bei der Fortpflanzung?\n\nÜberlege kurz:\n- Was würde dir als Beleg reichen, dass Hennen das Rad wirklich bevorzugen? Eine einzelne Henne, die näher kommt, reicht wohl nicht.\n- Welche **zweite Möglichkeit** gibt es, wie ein Männchen zu mehr Paarungen kommt, ganz ohne Vorliebe der Hennen?\n\nSchreib mir deine Ideen. Wenn dir das Thema neu ist, erkläre ich es dir gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Lernrunde heute. „Verhaltensanpassungen“ ist gemeistert und gespeichert. Bei „Sexuelle Selektion“ machst du beim nächsten Mal weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Der Name war falsch; ich nutze den registrierten Handle.",
+    "Dein aktives Lernziel: Sexuelle Selektion\n\nEin Pfau schlägt ein Rad, daneben steht ein Männchen mit zusammengelegten Federn. Eine Henne geht auf das erste zu. Hat das Männchen mit dem großen Rad damit schon einen Vorteil bei der Fortpflanzung? Eine einzelne Henne beweist das noch nicht. Es gibt außerdem zwei Wege zu mehr Paarungen: die Wahl durch die Weibchen und die Konkurrenz unter den Männchen.\n\nHier ist eine Aufgabe, die du allein lösen kannst:\n\n**Wer bekommt einen Platz für die Eier?**\n\nBei einer erfundenen Fischart trägt jedes Männchen die Eier eines Weibchens in einer Hauttasche, bis die Jungen schlüpfen. Die Männchen mit freier Tasche sind knapp. Manche Weibchen haben breite Seitenflossen, andere schmale. Die Flossenbreite ist teilweise erblich.\n\nIn den Beispieldaten treffen jeweils ein Weibchen mit breiten und eines mit schmalen Flossen aufeinander. In 42 von 56 Begegnungen drängt das breitflossige Weibchen das andere vom Männchen weg. In den übrigen Fällen ist es umgekehrt. Das verbleibende Weibchen legt seine Eier in die Tasche. Wird jeweils nur ein Weibchen angeboten, nehmen die Männchen bei beiden Formen im gleichen Anteil der Fälle Eier an.\n\n1. Welchen Weg der sexuellen Selektion stützen die Beobachtungen? Begründe mit beiden Befunden.\n2. Warum bleibt offen, ob die Männchen bei freier Wahl eine Form bevorzugen?\n3. Breite Flossen erschweren in starker Strömung das Schwimmen. Welche Daten brauchst du, um zu beurteilen, ob sich breite Flossen auch dort über Generationen ausbreiten könnten?\n\nSchreib gern deine eigenen Ideen auf. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+      "expectedStateVersion": "76"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+      "expectedStateVersion": 76
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Beobachtungen stützen die Konkurrenz innerhalb eines Geschlechts, hier unter den Weibchen. Die Weibchen kämpfen um die knappen Männchen mit freier Tasche, und breitflossige Weibchen setzen sich in 42 von 56 Begegnungen durch, das sind 75 %. Der zweite Befund zeigt, dass es nicht an der Wahl der Männchen liegt. Wird nur ein Weibchen angeboten, nehmen die Männchen beide Formen im gleichen Anteil an. Also bevorzugen sie keine Form, zumindest nicht, wenn nur eine zur Verfügung steht.\n\n**2.** Wenn nur ein Weibchen angeboten wird, können die Männchen nicht zwischen zwei Formen wählen. Sie nehmen vielleicht jede Eiablage an, weil freie Taschen sonst ungenutzt bleiben. Bei freier Wahl zwischen beiden könnten sie trotzdem eine Form bevorzugen. Das hat man mit diesem Test nicht geprüft. Man müsste einem Männchen beide Weibchen gleichzeitig anbieten, ohne dass sie sich gegenseitig wegdrängen können, zum Beispiel getrennt durch eine Scheibe.\n\n**3.** Ich würde diese Daten brauchen:\n- In starker Strömung: Überlebensrate und Lebensdauer von breit- und schmalflossigen Weibchen im Vergleich.\n- Die Zahl der Nachkommen pro Weibchen in beiden Formen, also wie viele Eier in Taschen kommen und wie viele Junge schlüpfen und überleben.\n- Wie oft sich breitflossige Weibchen in der Strömung noch gegen die schmalflossigen durchsetzen.\n- Wie stark die Erblichkeit der Flossenbreite ist, also ob die Nachkommen wieder breite Flossen haben.\n- Wie viele Generationen man beobachtet und wie sich der Anteil breitflossiger Tiere verändert.\n\nAusbreiten könnten sich breite Flossen, wenn der Vorteil bei der Konkurrenz um die Männchen größer ist als der Nachteil beim Schwimmen, also wenn breitflossige Weibchen insgesamt mehr überlebende Nachkommen haben.",
+   "coach": [
+    "Das hast du sehr gut gelöst. Nach meiner Einschätzung ist dieses Lernziel (Sexuelle Selektion) damit gemeistert und gespeichert.\n\n- **Weg der Selektion:** Du hast die Konkurrenz unter Weibchen erkannt. Als Belege hast du die 42 von 56 Begegnungen (75 %) genannt und dazu den Befund, dass die Männchen bei einzeln angebotenen Weibchen beide Formen gleich oft annehmen.\n- **Offene Partnerwahl:** Du hast erklärt, dass ohne echte Wahlsituation nichts über eine Vorliebe der Männchen folgt. Dein Vorschlag mit der Trennscheibe wäre ein sauberer Test.\n- **Ausbreitung in starker Strömung:** Du hast die passenden Daten genannt: Überleben, überlebende Nachkommen, Erblichkeit und Anteil über Generationen. Dazu hast du die Bedingung formuliert, dass der Vorteil bei der Konkurrenz den Nachteil beim Schwimmen aufwiegen muss.\n\nAls Nächstes schlägt das System die Prüfung **„Die Tümpel auf dem Hochplateau“** vor. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei der sexuellen Selektion bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "34b06272-e997-59af-b12b-0a5e05d7d45f",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Tümpel auf dem Hochplateau\n\nDas ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher gebe ich weder Hinweise noch Rückmeldungen. Du kannst höchstens **12 Punkte** erreichen. Alle Teile sind schriftlich zu beantworten.\n\n---\n\n**Aufgabe**\n\nBei einer erfundenen Froschart verteidigen Männchen kleine Tümpel gegen Rivalen. Nur wer bei der Eiablage noch einen Tümpel hält, kann dort Junge zeugen. Jedes Tier erlebt nur eine Fortpflanzungszeit. Die folgenden Daten sind erfunden.\n\n**A · Die Wahl am Wasser.** In jedem Durchgang wählt ein anderes Weibchen zwischen zwei Männchen an gleichwertigen Tümpeln. Die Männchen sind voneinander getrennt. Sie können einander weder sehen noch hören. Das Weibchen hört ihre Balzrufe über Lautsprecher. Jedes Tier nimmt nur einmal teil. Die Rufe werden zunächst auf dieselbe Dauer gebracht. Das Los bestimmt dann, welcher Ruf verlängert wird. Die Lautstärke und Tonhöhe ändern sich dabei nicht. In 57 Fällen paart sich das Weibchen mit dem Männchen mit verlängertem Ruf, in 19 Fällen mit dem anderen.\n\nWelcher Weg der sexuellen Selektion kann hier längere Balzrufe begünstigen? Begründe mit dem Zahlenverhältnis und erkläre, welche Wechselwirkung zwischen den Männchen als Erklärung ausscheidet.\n\nIm Freiland verteidigt ein Männchen seinen Tümpel allein oder zusammen mit einem nicht verwandten Männchen. Zu zweit können sie an entgegengesetzten Ufern gleichzeitig Rivalen abfangen. Beide balzen. Im Modell stammt im Durchschnitt die Hälfte der Jungen eines solchen Tümpels von jedem der beiden Männchen. Die Ruflängen sind in beiden Gruppen gleich verteilt. Die Neigung zur gemeinsamen Abwehr ist teilweise erblich.\n\n| Abwehr | Männchen zu Beginn | Tümpel zu Beginn | Tümpel bei der Eiablage | Junge je gehaltenem Tümpel insgesamt |\n| --- | --- | --- | --- | --- |\n| allein | 48 | 48 | 15 | 12 |\n| zu zweit | 48 | 24 | 21 | 10 |\n\nGezählt sind alle Jungen, die selbst das Fortpflanzungsalter erreichen. Wer seinen Tümpel verliert, bleibt ohne Nachkommen. Weitere Unterschiede gibt es im Modell nicht.\n\nWelche Form der Revierverteidigung kann Selektion hier begünstigen? Erkläre das mit dem Erfolg je Männchen zu Beginn. Belege mit Zahlen, wie oft die Männchen ihre Tümpel halten und was das Teilen für den einzelnen Vater bedeutet.\n\nAuf einem zweiten Plateau ist die direkte Fitness der Einzelverteidiger höher als die der gemeinsam kämpfenden Männchen. Nur die Zahl der von Einzelverteidigern gehaltenen Tümpel ist in der Tabelle zu ersetzen. Wie viele müssen es bei der Eiablage mindestens sein? Begründe auch, warum ein Tümpel weniger nicht reicht.\n\n**B · Am Unterlauf.** Hier werden gleich große Gruppen von Männchen mit langen und mit kurzen natürlichen Rufen über ihr ganzes Leben verglichen. Die Ruflänge ist teilweise erblich. Die lang rufenden Männchen erreichen zusammen 98 Paarungen, die kurz rufenden 77. Von den eigenen Jungen erreichen in der ersten Gruppe 147, in der zweiten 154 das Fortpflanzungsalter. Die indirekte Fitness ist gleich.\n\nEin Schüler meint: „Die langen Rufe gehen hier mit mehr Paarungen einher. Damit haben diese Männchen die höhere Gesamtfitness. Schon das erklärt, warum sich lange Rufe am Unterlauf durchsetzen werden.“ Prüfe seine Argumentation mit beiden Zahlenpaaren. Unter welcher Bedingung könnte Selektion hier eine der beiden Ruflängen begünstigen?\n\n---\n\nSchick mir deine Antworten, wenn du fertig bist. Du kannst sie in einer oder in mehreren Nachrichten senden. Sag mir dann bitte, dass das deine vollständige Abgabe ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 Wahl am Wasser**\nHier kann die intersexuelle Selektion, also die Partnerwahl durch die Weibchen, lange Balzrufe begünstigen.\n- Zahlenverhältnis: 57 + 19 = 76 Durchgänge. 57/76 = 75 %, 19/76 = 25 %, das Verhältnis ist 3 : 1. Ohne Vorliebe wären etwa 38 zu 38 zu erwarten, und 57 weicht deutlich davon ab.\n- Das Los bestimmt, welcher Ruf verlängert wird, und Lautstärke und Tonhöhe bleiben gleich. Der Unterschied liegt also an der Ruflänge. Die Weibchen bevorzugen den längeren Ruf.\n- Ausgeschieden ist die Konkurrenz zwischen den Männchen (intrasexuelle Selektion), zum Beispiel Kämpfe, Drohen oder Verdrängen vom Tümpel. Die Männchen sind getrennt und können einander weder sehen noch hören, und die Tümpel sind gleichwertig. Die Männchen können sich also nicht gegenseitig beeinflussen. Nur das Weibchen entscheidet.\n\n**A2 Revierverteidigung**\nIch rechne den Erfolg je Männchen zu Beginn, also die Zahl der Jungen geteilt durch 48 Männchen.\n\nAllein:\n- Tümpel gehalten: 15 von 48, das sind 15/48 = 31,25 %.\n- Junge insgesamt: 15 · 12 = 180.\n- Je Männchen: 180/48 = 3,75 Junge.\n\nZu zweit:\n- 48 Männchen bilden 24 Paare und haben 24 Tümpel. Davon werden 21 gehalten, das sind 21/24 = 87,5 %.\n- Junge insgesamt: 21 · 10 = 210.\n- Jedem Vater gehört die Hälfte, also 5 Junge je gehaltenem Tümpel. Je Männchen sind das 210/48 = 4,375 Junge.\n\nBegünstigt wird die gemeinsame Verteidigung (4,375 > 3,75). Der einzelne Vater bekommt je gehaltenem Tümpel nur 5 statt 12 Junge. Dafür hält sein Tümpel mit 87,5 % statt 31,25 % viel öfter. Rechnerisch ist 0,875 · 5 = 4,375 gegenüber 0,3125 · 12 = 3,75. Das Teilen lohnt sich also, weil man dadurch viel seltener ganz leer ausgeht. Die Neigung dazu ist teilweise erblich, daher kann sie sich ausbreiten.\n\n**Zweites Plateau**\nDie Einzelverteidiger brauchen mehr als 4,375 Junge je Männchen, also mehr als 4,375 · 48 = 210 Junge insgesamt. Mit x gehaltenen Tümpeln gilt 12x > 210, also x > 17,5. Mindestens nötig sind **18 Tümpel**.\n- Probe: 18 · 12 = 216, und 216/48 = 4,5 ist größer als 4,375.\n- Mit 17 Tümpeln sind es 17 · 12 = 204 Junge, also 204/48 = 4,25. Das ist weniger als 4,375, also reicht ein Tümpel weniger nicht. Selbst bei 17,5 wäre es nur gleich. Da man nur ganze Tümpel zählen kann, braucht es 18.\n\n**Teil B Unterlauf**\nDie Argumentation des Schülers ist falsch.\n- Paarungen sind nicht die Fitness. Die direkte Fitness zählt die eigenen Jungen, die selbst das Fortpflanzungsalter erreichen. Lang: 98 Paarungen, aber nur 147 überlebende Junge. Kurz: 77 Paarungen und 154 überlebende Junge. Je Paarung sind das 147/98 = 1,5 gegenüber 154/77 = 2 Junge.\n- Die indirekte Fitness ist gleich. Die Gesamtfitness (direkt + indirekt) ist daher bei den kurz rufenden Männchen höher, weil 154 > 147 ist. Die lang rufenden haben mehr Paarungen, aber weniger Fitness. Das gilt auch, wenn die indirekte Fitness nicht null ist, weil sie in beiden Gruppen gleich ist.\n- Bedingung: Selektion kann hier die kurzen Rufe begünstigen, wenn der Unterschied von 7 Jungen nicht nur Zufall ist, sondern bei Wiederholung oder größeren Gruppen bleibt. Außerdem muss die Ruflänge erblich sein (das ist sie teilweise), damit kurze Rufe bei den Nachkommen häufiger werden. Lange Rufe würden nur dann begünstigt, wenn sich zeigt, dass diese Männchen am Ende doch mehr überlebende Junge haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist dieses Lernziel (Die Tümpel auf dem Hochplateau) damit gemeistert und gespeichert.\n\n**A1 Wahl am Wasser (3/3):** Du hast die Partnerwahl der Weibchen als Weg genannt und das Verhältnis 57 : 19 = 3 : 1 belegt. Das Los und die gleichen Rufeigenschaften zeigen, dass der Unterschied an der Ruflänge liegt. Konkurrenz unter den Männchen scheidet aus, weil sie einander nicht sehen oder hören.\n\n**A2 Revierverteidigung (3/3):** Du hast den Erfolg je Männchen zu Beginn berechnet: 180/48 = 3,75 gegenüber 210/48 = 4,375. Die Haltequoten hast du mit 15 von 48 und 21 von 24 belegt. Die geteilte Vaterschaft (5 statt 12 Junge) wiegt das seltenere Verlieren des Tümpels nicht auf. Deshalb wird die gemeinsame Abwehr begünstigt.\n\n**A3 Zweites Plateau (3/3):** Aus 12x > 210 folgt x > 17,5, also mindestens 18 Tümpel. Mit 18 · 12 = 216 reicht es, mit 17 · 12 = 204 nicht.\n\n**B Unterlauf (3/3):** Du hast den Schluss von mehr Paarungen auf mehr Fitness widerlegt. Es zählen die Jungen, die das Fortpflanzungsalter erreichen: 147 gegenüber 154. Die Gesamtfitness ist bei den kurzen Rufen höher. Dazu hast du als Bedingung genannt, dass der Vorsprung verlässlich und mit erblichen Unterschieden verbunden sein muss.\n\nZur Musterlösung: Dein Ansatz stimmt in allen Teilen mit ihr überein. Sie weist zusätzlich darauf hin, dass der Versuch in A1 allein noch keinen Vorteil bei der Zahl der Nachkommen zeigt. Er zeigt nur einen Paarungsvorteil.\n\nAls Nächstes schlägt das System **„Biologische Sachverhalte mit Basiskonzepten erschließen“** vor. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+      "expectedStateVersion": 78,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ab32dc99-90fd-5c9d-8a82-a2ee4e6220bf",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 21.5
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biologische Sachverhalte mit Basiskonzepten erschließen\n\nÜber einem Zweig am Baum hängt eine durchsichtige Tüte. Die Blätter sind außen trocken, aber die Folie beschlägt von innen. Wie kommt das Wasser aus dem Blatt an die Folie? „Der Zweig schwitzt“ klingt anschaulich, sagt aber wenig über den Weg des Wassers. Hier helfen **Basiskonzepte**, also Grundideen wie „Struktur und Funktion“ oder „Stoff- und Energieumwandlung“. Mit ihnen kannst du ganz verschiedene Lebewesen untersuchen.\n\nHast du eine erste Idee, wie das Wasser aus dem Blatt in die Tüte gelangt? Falls das Thema neu für dich ist, erkläre ich es dir gern kurz mit einem Beispiel. Dann starten wir mit einer Aufgabe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce19b80f-d392-5851-ac92-750c85adfb3e"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0beb4ca2-2437-557a-9db2-ccda1cbcfa0a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.9
+   }
+  }
+ ]
+}

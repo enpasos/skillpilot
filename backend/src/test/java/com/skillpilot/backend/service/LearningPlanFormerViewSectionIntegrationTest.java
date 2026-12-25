@@ -38,6 +38,7 @@ class LearningPlanFormerViewSectionIntegrationTest {
     static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
+    static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     static final String FREE_FALL = "09029573-864f-40ca-bf8a-cee7bf6dcb73";
     static final String CURRENT_VIEW = "merged:de-he-gym-physics-lk-g9+de-he-gym-physics-gk-g9";
     static final String FORMER_VIEW = "merged:de-he-gym-physics-lk+de-he-gym-physics-gk";
@@ -309,6 +310,48 @@ class LearningPlanFormerViewSectionIntegrationTest {
         }
     }
 
+    /**
+     * Twelve Länder read the Biology course without a Land for the lower stage and every Land read it for the basic
+     * course. Each has views of its own with the same sections since 25 December 2026. A plan from before keeps the
+     * section it names and a goal that no curriculum row of the Land carries or that belongs to the advanced course.
+     */
+    @ParameterizedTest
+    @CsvSource({
+        "DE-NI, SekI, seki-biology, biology-seki, 9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+        "DE-HB, SekI, seki-biology, biology-seki, 8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+        "DE-HE, CrossStage, biology-gk, biology-root, 49dbe8fa-7c4a-5ef5-9cd7-a40b60bf88dd",
+        "DE-TH, CrossStage, biology-gk, biology-root, 080b10c7-f308-57ff-b067-3bd189e37fea"
+    })
+    void aBiologyPlanOfALandKeepsItsSectionAndGoalInTheViewOfTheLand(
+            String land, String stage, String view, String node, String goal) throws Exception {
+        String current = "composition:" + land.toLowerCase(Locale.ROOT) + "-gym-" + view + ":structure:" + node;
+        String former = "composition:de-de-gym-" + view + ":structure:" + node;
+        String id = subjectLearner(BIOLOGY, land, stage, "GK");
+        LocalDate day = LocalDate.now(BERLIN);
+        String offered = learners.getLearningPlanFocusAtomicGoalIds(id, BIOLOGY, List.of(current)).iterator().next();
+        assertThat(plans.upsert(id, BIOLOGY, chemistryPlan(0L, current, List.of(offered), day), day).stale()).isFalse();
+        LearnerLearningPlan stored = planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, BIOLOGY).orElseThrow();
+        String captured = stored.getBlocksJson().replace(current, former).replace(offered, goal);
+        assertThat(captured).contains(former, goal).doesNotContain(current, offered);
+        stored.setBlocksJson(captured);
+        stored.setNationalCourseHistory(null);
+        planRepository.saveAndFlush(stored);
+
+        var read = plans.getPlan(id, BIOLOGY, day);
+
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).singleElement().satisfies(block -> {
+            assertThat(block.goalId()).isEqualTo(current);
+            assertThat(block.atomicGoalIds()).containsExactly(goal);
+        });
+        assertThat(learners.getPlanningScope(id, BIOLOGY).scopeAtomicGoalIds()).contains(goal);
+        assertThat(planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, BIOLOGY).orElseThrow().getBlocksJson())
+                .isEqualTo(captured);
+        // A new learner of the same course is not offered it.
+        assertThat(learners.getPlanningScope(subjectLearner(BIOLOGY, land, stage, "GK"), BIOLOGY).scopeAtomicGoalIds())
+                .doesNotContain(goal);
+    }
+
     private static String chemistrySection(String land, String course) {
         String view = land + "-gym-sekii-chemistry-";
         return "composition:" + ("GK+LK".equals(course) ? "merged:" + view + "lk+" + view + "gk" : view + course.toLowerCase(Locale.ROOT))
@@ -327,13 +370,18 @@ class LearningPlanFormerViewSectionIntegrationTest {
     }
 
     private String chemistryLearner(String land, String stage, String course) throws Exception {
+        return subjectLearner(CHEMISTRY, land, stage, course);
+    }
+
+    private String subjectLearner(String subject, String land, String stage, String course) throws Exception {
+        boolean lower = "SekI".equals(stage);
         Learner learner = learners.createLearner();
         learner.setSelectedCurriculum(ROOT);
         learner.setPersonalCurriculum(json.writeValueAsString(Map.of(
                 ROOT, Map.of("selected", true, "filterId", land, "stage", stage, "durationModel", "G9"),
-                "__skillpilot_stage_scope_sek1__", Map.of("selected", "CrossStage".equals(stage)),
-                "__skillpilot_stage_scope_sek2__", Map.of("selected", true),
-                CHEMISTRY, Map.of("selected", true, "filterId", course),
+                "__skillpilot_stage_scope_sek1__", Map.of("selected", !"SekII".equals(stage)),
+                "__skillpilot_stage_scope_sek2__", Map.of("selected", !lower),
+                subject, lower ? Map.of("selected", true) : Map.of("selected", true, "filterId", course),
                 "__skillpilotPersonalizationFlow",
                 Map.of("rootLandscapeId", ROOT, "completedOptionIds", List.of(), "migrationCompleted", true))));
         return learnerRepository.saveAndFlush(learner).getSkillpilotId();

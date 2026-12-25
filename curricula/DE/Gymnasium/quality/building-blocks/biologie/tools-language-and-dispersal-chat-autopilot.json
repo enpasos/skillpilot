@@ -1,0 +1,920 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "8340e467-0c3f-597e-a42d-a3468c21c118",
+ "label": "tools-language-and-dispersal",
+ "title": "Werkzeuge, Sprache und Ausbreitung",
+ "taskId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+ "contentSha256": "sha256:2ff01e109fb7d921a604dbfd20f79528407f7a47a327d92db4b9b1ee597e6f1f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 20: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 17: working note in English before render_skillpilot_goal_visualization: \"Render is next (pair unseen).\"",
+  "turn 20: working note in German before render_skillpilot_goal_visualization: \"Ich habe den Namen falsch geschrieben und versuche es mit dem richtigen Tool-Namen noch einmal.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5295340fc4e67e19fc5dc7e3a36c2e6465a7f1a70703064908f92bc56e5da113"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "mating-and-competition-in-primates",
+   "the-african-origins-of-our-species",
+   "tools-language-and-dispersal",
+   "how-sensory-cells-convert-stimuli",
+   "nerves-and-hormones-under-stress",
+   "how-excitation-and-inhibition-interact",
+   "how-learning-changes-connections",
+   "recording-and-imaging-neural-activity",
+   "when-signals-in-the-brain-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-lk/autopilot/walk-autopilot-transcript-79.json",
+   "finalSha256": "sha256:64c74adcd3c8545fdbcb0ddde889f403491d9424dc9f381691782bf470487cac",
+   "sha256": "sha256:32d67cb1ed7c9bee2e29604bd8f87523ebdf44a425c778acb2da4c63c4c7d613",
+   "bytes": 317929,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 17,
+   "firstGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+   "chosenBy": "backend",
+   "startedInTurn": 16
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+     "completed": true,
+     "turn": 18,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+     "completed": true,
+     "turn": 21,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+     "completed": true,
+     "turn": 24,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 19,
+   "conversation": 5,
+   "stoppedAtGoalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 20,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5e973be83638a171c45e277e0f45a10afffe8610e27aa8cfd5a1c6587d65d703",
+    "rubricRevision": "sha256:c59265e61fad7f4234e0b7bc30e81b2604ab308fa57c96d54e4649de22a3e976",
+    "fingerprint": "sha256:c6ca932e63dd1e87519925944d42ea5426dec1c8fd5898d80d617a21d134bb8e",
+    "passedAt": "2026-12-25T08:31:11.312452Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 25,
+   "taskCoverage": 0.93,
+   "handedInTurn": 26,
+   "evaluatedInTurn": 26,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 26,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 26,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5e973be83638a171c45e277e0f45a10afffe8610e27aa8cfd5a1c6587d65d703",
+    "rubricRevision": "sha256:c59265e61fad7f4234e0b7bc30e81b2604ab308fa57c96d54e4649de22a3e976",
+    "fingerprint": "sha256:c6ca932e63dd1e87519925944d42ea5426dec1c8fd5898d80d617a21d134bb8e",
+    "passedAt": "2026-12-25T08:31:11.312452Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+   "toTitle": "Rezeptorpotenziale und Sinneszellen",
+   "to": {
+    "block": "how-sensory-cells-convert-stimuli",
+    "unitId": "8f5b81fe-1059-542f-9fd3-eb1989487f7e"
+   },
+   "turn": 26,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 16,
+   "goalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 17,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Render is next (pair unseen)."
+  },
+  {
+   "turn": 20,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Ich habe den Namen falsch geschrieben und versuche es mit dem richtigen Tool-Namen noch einmal."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:28:27.011Z",
+   "endedAt": "2026-12-25T08:29:04.047Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:29:04.856Z",
+   "endedAt": "2026-12-25T08:31:18.864Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0c999ebb-b4cb-5da3-90a1-69e3c6614db1": "Kulturelle Evolution analysieren",
+  "c2f8c542-9386-5a18-bf7e-52698b932242": "Kulturelle Evolution als Selektionsvorteil erklären",
+  "3718c6fe-0b58-5ff7-996c-25ca45b609d2": "Menschliche Evolution vertiefen",
+  "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc": "Das Tor in der Bucht",
+  "78748ef2-93fb-5ec3-8c1e-90e42b9ea863": "Rezeptorpotenziale und Sinneszellen",
+  "ea01011c-ee1f-5c1e-aa67-ba18f659eda8": "Die Pässe ins Seebecken"
+ },
+ "cost": {
+  "coachUsd": 0.8249,
+  "learnerUsd": 0.2668,
+  "totalUsd": 1.0917
+ },
+ "startedAt": "2026-12-25T08:28:27.011Z",
+ "finishedAt": "2026-12-25T08:31:18.864Z",
+ "transcript": [
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Fossilgeschichte im Becken (zeitliche Reihenfolge):**\n1. Zahn, Höhle, 43 000 Jahre. Die Zuordnung zum modernen Menschen ist nicht sicher, und es gibt kein Erbgut.\n2. Kiefer H, Höhle, 39 000 Jahre. Sicher modern.\n3. Schädel S, Seeufer, 32 000 Jahre. Sicher modern.\n\nKnochen T (44 000 Jahre) stammt aus dem Tal und W aus Westasien. Beide gehören nicht zur Fossilgeschichte im Becken.\n\nDer sichere Nachweis unserer Art im Becken reicht bis 39 000 Jahre zurück (Kiefer H). Der Zahn kann das Bild vielleicht noch auf 43 000 Jahre vorverlegen, aber das ist unsicher.\n\nDie sicher zugeordneten Funde im Becken (H und S) umspannen 39 000 − 32 000 = 7 000 Jahre.\n\n**Stammbaum der DNA-Stücke von S, W, T und H:**\n- W trägt nur grün und kein rot. Rot haben T, H und S gemeinsam. W zweigt deshalb zuerst ab, und grün entstand in der W-Linie.\n- Die Linie mit rot teilt sich danach. T trägt rot und weiß, aber kein blau. T zweigt also vor H und S ab, und weiß ist sein eigener Ast.\n- Blau haben nur H und S. Sie sind deshalb Schwestern mit einem gemeinsamen Vorfahren, der rot und blau trug.\n- Violett trägt nur H, das ist H's eigener Ast.\n- Gelb trägt nur S. Es entstand erst nach der Trennung von H, im Ast von S. Auf die Reihenfolge der Verzweigungen hat gelb keinen Einfluss.\n\nSchreibweise: (W, (T, (H, S))).\n\n**Weg ins Becken:**\n- Die ersten modernen Menschen gingen von Afrika über Westasien ins Tal (vor 49 000 Jahren). Von dort führte der Weg über einen Pass ins Becken.\n- Der älteste sichere Nachweis ist H mit 39 000 Jahren. Der Südpass wurde erst vor 37 000 Jahren begehbar, also 2 000 Jahre nach H. H kann nicht über den Südpass gekommen sein.\n- Es bleibt der Nordpass. Er war von 46 000 bis 42 000 Jahren offen. Das Zeitfenster für den Übergang ist daher 46 000 bis 42 000 Jahre vor heute, also 4 000 Jahre. Es liegt nach der Ankunft im Tal (49 000).\n- Der Zahn (43 000) liegt in diesem Fenster. Das passt, ist aber nicht sicher.\n- Zwischen dem letzten möglichen Übergang (42 000) und dem ältesten sicheren Nachweis (39 000) liegen 42 000 − 39 000 = 3 000 Jahre.\n\nPrüfung: 39 000 − 32 000 = 7 000 und 42 000 − 39 000 = 3 000 stimmen.\n\n**Teil B**\n\n**Schluss 1: „Die Kopien gehen auf eine gemeinsame Kopie zurück.“** Das folgt. Die Veränderung entstand nur einmal und blieb in allen Nachkommen erhalten. Wer sie trägt, stammt deshalb von der Kopie ab, in der sie zuerst auftrat.\n\n**Schluss 2: „Also lebten ununterbrochen Menschen mit dieser Veränderung am See.“** Das folgt nicht. Die einmalige Entstehung sagt nur, dass es eine gemeinsame Vorfahrenlinie gab. Sie sagt nicht, wo diese Linie die ganze Zeit lebte.\n\n**Gegenbeispiel:** Die Veränderung entstand vor 42 000 Jahren oder früher. Der Mensch am See lebte kurz vor der Schließung des Nordpasses. Danach zog seine Gruppe oder ein Teil von ihr über den Nordpass zurück ins Tal, solange er noch offen war. Zwischen 42 000 und 37 000 Jahren waren beide Pässe zu. In diesen mindestens 5 000 Jahren (42 000 − 37 000) konnte niemand ins Becken oder heraus, und am See muss niemand mit der Veränderung gelebt haben. Nachfahren der Rückkehrer im Tal gingen nach 37 000 Jahren über den Südpass wieder ins Becken. Der spätere Mensch am See, der lange nach der Südpass-Öffnung lebte, kann so von ihnen abstammen. Beide tragen dieselbe Veränderung, obwohl es dazwischen eine Lücke gab.\n\n**Wo könnte die Veränderung entstanden sein?** Entweder im Becken am See, vor der Schließung des Nordpasses. Dann müssen Träger den See wieder verlassen haben. Oder schon im Tal, in einer Linie, deren Mitglieder zweimal ins Becken kamen, zuerst über den Nordpass und später über den Südpass. Beides passt zu den Daten, die DNA allein entscheidet das nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Pässe ins Seebecken“ mit **12 von 12 Punkten** bestanden. Aus meiner Bewertung folgt: Das Ziel ist gemeistert und gespeichert.\n\n**A1 – Fossilgeschichte (3/3):** Du hast die Reihenfolge Zahn, H, S richtig beschrieben und den Zahn als unsicher eingeordnet. Der sichere Nachweis reicht bis 39 000 Jahre zurück, und die sicheren Funde umspannen 7 000 Jahre. T und W hast du zu Recht aus der Fossilgeschichte des Beckens herausgehalten.\n\n**A2 – Stammbaum (3/3):** (W, (T, (H, S))) ist richtig. W zweigt zuerst ab, weil nur T, H und S Rot teilen. H und S sind das engste Paar, weil nur sie Blau teilen. Gelb gehört auf den eigenen Ast zu S.\n\n**A3 – Weg ins Becken (3/3):** Du hast den Südpass für H ausgeschlossen, weil er erst 2 000 Jahre nach H begehbar wurde. Der Weg führt von Afrika über Westasien und das Tal durch den Nordpass. Das Zeitfenster ist 46 000 bis 42 000 Jahre vor heute, und bis zu H vergingen 3 000 Jahre.\n\n**B – Ansatzprüfung (3/3):** Du hast beide Schlüsse getrennt geprüft. Die gemeinsame Abstammung folgt, die ununterbrochene Anwesenheit am See folgt nicht. Dein Gegenbeispiel passt zu den Öffnungszeiten: Rückkehr durch den Nordpass, danach mindestens 5 000 Jahre mit geschlossenen Pässen und Wiederkehr über den Südpass. Dazu hast du mögliche Entstehungsorte der Veränderung genannt.\n\nDie Musterlösung geht in die gleiche Richtung. Als Alternative nennt sie, dass die Veränderung im Tal entstand und die Gruppe am See ausstarb. Das ist gleichwertig zu deinem Gegenbeispiel.\n\nAls Nächstes steht „Kulturelle Evolution analysieren“ an. Dabei geht es um die Bedeutung von Werkzeuggebrauch und Sprache. Passt es dir weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ea01011c-ee1f-5c1e-aa67-ba18f659eda8",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 26.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render is next (pair unseen).",
+    "Dein aktives Lernziel: Kulturelle Evolution analysieren\n\nDu hattest dieses Ziel schon angefangen. Ich sehe nicht, was du früher dazu gelöst hast. Sag mir kurz, woran du dich erinnerst oder was du schon bearbeitet hast. Dann machen wir mit einer neuen Aufgabe weiter.\n\nHier ist ein Einstieg, falls du direkt loslegen willst:\n\n**Die Spur im Ton**\n\nIn einer erfundenen Töpferei zieht man mit einem Kamm Wellenlinien in feuchten Ton. Seine Zinken haben alle denselben Abstand. In zu weichem Ton laufen die Rillen wieder zusammen. In zu trockenem Ton brechen die Ränder ab. Die erfahrene Töpferin prüft an einem Reststück, ob ein Abdruck mit glattem Rand stehen bleibt.\n\n1. Was leistet der Kamm? Wie könnte die Töpferin jemandem ohne Vorführung erklären, wann der richtige Zeitpunkt gekommen ist?\n2. Warum hilft diese Erklärung mehr als die Angabe einer festen Wartezeit, wenn der Ton je nach Wetter unterschiedlich schnell trocknet?\n3. Aus einer alten Siedlung kennt man nur Scherben mit gleichmäßigen Wellenlinien. Prüfe, ob das belegt, dass dort jemand die Regel in Worten weitergegeben hat.\n\nSchreib einfach deine Ideen auf. Wenn du dir bei einem Teil unsicher bist, erkläre ich dir gern zuerst das Grundprinzip."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78748ef2-93fb-5ec3-8c1e-90e42b9ea863"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78748ef2-93fb-5ec3-8c1e-90e42b9ea863"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich erinnere mich nur grob: Bei kultureller Evolution werden Verhalten und Wissen durch Lernen weitergegeben, nicht über Gene. Dabei gibt es Variation, Selektion und Weitergabe. Ich starte gern direkt mit der Töpferei-Aufgabe.\n\n1. Der Kamm sorgt dafür, dass die Rillen immer gleich weit auseinander liegen, ohne dass man den Abstand jedes Mal neu abschätzen muss. Die Töpferin könnte als Regel sagen: \"Drück den Kamm in ein Reststück vom selben Ton. Wenn der Abdruck einen glatten Rand hat, die Rillen nicht zusammenlaufen und nichts abbricht, ist der Ton bereit.\"\n\n2. Diese Regel beschreibt ein Merkmal des Tons, das man direkt prüfen kann. Eine feste Wartezeit hängt dagegen vom Wetter ab, zum Beispiel von Feuchtigkeit, Temperatur und Wind. Dieselbe Zeit kann bei einem Wetter zu kurz und bei einem anderen zu lang sein. Die Probe passt sich automatisch an, weil sie den tatsächlichen Zustand des Tons zeigt.\n\n3. Nein, das belegt es nicht. Gleichmäßige Wellenlinien zeigen nur das Ergebnis, nicht den Weg der Weitergabe. Man kann so etwas auch durch Zuschauen, Nachmachen und Ausprobieren lernen, ganz ohne Worte. Außerdem erzwingt der Kamm mit seinen gleichen Zinkenabständen schon die Gleichmäßigkeit. Um sprachliche Weitergabe zu belegen, bräuchte man zusätzliche Hinweise, zum Beispiel Überlieferungen oder Darstellungen, die Anleitungen zeigen.\n\nBei Teil 3 bin ich mir nicht ganz sicher, ob ich noch etwas übersehen habe.",
+   "coach": [
+    "Das hast du sauber gelöst, und das Ziel „Kulturelle Evolution analysieren“ ist gemeistert und gespeichert.\n\n- **Kamm:** Du hast erklärt, dass die gleichen Zinkenabstände das Rillenmuster in einem Zug festlegen. Dein Prüfkriterium für den Ton (glatter Rand, Rillen laufen nicht zusammen, nichts bricht) hängt nicht vom Wetter ab.\n- **Vorteil gegenüber der Wartezeit:** Die Probe zeigt den tatsächlichen Zustand des Tons. Eine feste Zeit passt dagegen nur zu einem bestimmten Wetter.\n- **Teil 3:** Deine Antwort stimmt, und du hast nichts übersehen. Du hast beide Punkte genannt: Die Scherben belegen keine sprachliche Weitergabe, weil man auch durch Zuschauen und Ausprobieren lernen kann. Außerdem erzwingt der Kamm die Gleichmäßigkeit schon selbst. Dein Vorschlag, nach Überlieferungen oder Darstellungen von Anleitungen zu suchen, ist ein guter zusätzlicher Hinweis.\n\nAls Nächstes käme „Kulturelle Evolution als Selektionsvorteil erklären“. Dabei geht es um Selektionsvorteile durch gelernte Weitergabe und um die Ausbreitung des Menschen. Passt das für dich, oder möchtest du vorher noch etwas zum eben Gelernten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0c999ebb-b4cb-5da3-90a1-69e3c6614db1",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Bis zum nächsten Mal, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben und versuche es mit dem richtigen Tool-Namen noch einmal.",
+    "Dein aktives Lernziel: Kulturelle Evolution als Selektionsvorteil erklären\n\nKurz zum Einstieg: Menschen in kalten Regionen hatten kein dichtes Fell, trugen aber zusammengenähte Fellkleidung und bauten Dächer. Dieses Wissen wurde vor allem durch Sprache weitergegeben. Die Frage ist, wie sich daraus ein Vorteil beim Überleben und bei der Fortpflanzung ergeben kann. Außerdem geht es darum, was dabei erblich ist und was nur gelernt wird.\n\nHier ist eine Aufgabe, die du selbst lösen kannst: **Vorräte für die trockene Zeit**\n\nIn einem erfundenen Tal reifen viele Früchte gleichzeitig. Danach gibt es lange wenig Nahrung. Einige Menschen erklären anderen, wie sie dünne Fruchtscheiben trocknen und trocken aufbewahren. In diesem Beispiel bleiben die Scheiben so bis zur nächsten Ernte haltbar. Manche Familien besitzen bereits Vorräte, andere lernen das Verfahren erst nach der Ernte.\n\n| Familien | Elternpaare zu Beginn | Kinder, die erwachsen werden |\n| --- | --- | --- |\n| mit Vorrat | 16 | 40 |\n| noch ohne Vorrat | 20 | 40 |\n\n1. Vergleiche, wie viele Kinder je anfänglichem Paar erwachsen werden. Erkläre damit, wie die sprachliche Weitergabe die dauerhafte Besiedlung solcher Täler erleichtern könnte.\n2. Welche Änderung der Zusammenarbeit und welche Änderung der Technik wären bei einer größeren Ernte denkbar?\n3. In der nächsten Generation kennen alle das Verfahren. Nun wachsen bei den Nachkommen beider Gruppen im Mittel gleich viele Kinder je Paar auf. Was bedeutet das für die Vermutung, eine erbliche Fähigkeit zum schnellen Lernen habe in beiden Generationen einen Selektionsvorteil gebracht?\n\nWenn du magst, beginne mit deiner ersten Idee. Wenn dir etwas unklar ist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3718c6fe-0b58-5ff7-996c-25ca45b609d2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+      "expectedStateVersion": "15"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Ideen dazu:\n\n**1.** Kinder je Paar mit Vorrat: 40 : 16 = 2,5. Ohne Vorrat: 40 : 20 = 2,0. Der Unterschied beträgt 0,5 Kinder je Paar, also 25 % mehr. Prüfung: 16 · 2,5 = 40 und 20 · 2,0 = 40, das passt. Wer das Verfahren durch Sprache erfährt, übersteht die trockene Zeit besser, und mehr Kinder werden erwachsen. So können Gruppen in Tälern mit langer Mangelzeit dauerhaft bleiben, statt wegzuziehen oder auszusterben.\n\n**2.** Zusammenarbeit: Die Gruppe könnte Arbeit teilen, etwa Ernten, Schneiden, Trocknen und Lagern, und gemeinsame Vorratslager anlegen. Technik: Trockengestelle, Körbe oder Gefäße gegen Feuchtigkeit und Schädlinge, vielleicht auch Feuer oder Rauch zum schnelleren Trocknen.\n\n**3.** Wenn alle das Verfahren kennen und gleich viele Kinder je Paar aufwachsen, gibt es in der zweiten Generation keinen Unterschied im Fortpflanzungserfolg, also keine Selektion zwischen den beiden Gruppen. Der Unterschied in der ersten Generation kam vom Wissen, also von Kultur, nicht von Genen. Die Vermutung, eine erbliche Fähigkeit zum schnellen Lernen habe in beiden Generationen einen Selektionsvorteil gebracht, ist damit nicht gestützt. Für die erste Generation wissen wir nicht, ob die Gruppen sich genetisch unterschieden, und in der zweiten gibt es gar keinen Unterschied, der selektieren könnte.\n\nStimmt das so, oder verwechsle ich bei Teil 3 etwas?",
+   "coach": [
+    "Deine Antwort stimmt, und bei Teil 3 verwechselst du nichts.\n\n- **Teil 1:** Du hast richtig gerechnet: 40 : 16 = 2,5 gegen 40 : 20 = 2,0. Der Unterschied von 0,5 Kindern je Paar (25 % mehr) ist korrekt. Die Probe hast du auch gemacht. Dass sprachlich weitergegebenes Wissen Gruppen hilft, Mangelzeiten zu überstehen und im Tal zu bleiben, hast du sauber begründet.\n- **Teil 2:** Die Arbeitsteilung mit gemeinsamen Vorratslagern und die technischen Ideen (Trockengestelle, Gefäße, Rauch) passen gut.\n- **Teil 3:** Du hast die richtige Schlussfolgerung gezogen. Im Beispiel kommt der Unterschied vom Wissen, also von der Kultur, und nicht von den Genen. In der zweiten Generation gibt es keinen Unterschied, der selektieren könnte. Besonders gut finde ich, dass du die Grenze der Daten benannt hast. Ob sich die Gruppen genetisch unterschieden, wissen wir für die erste Generation nicht.\n\nNach meiner Einschätzung hast du dieses Lernziel („Kulturelle Evolution als Selektionsvorteil erklären“) beherrscht, und ich habe es gespeichert.\n\nAls Nächstes wäre „Menschliche Evolution vertiefen“ dran. Dabei geht es darum, wie gut Befunde eine Erklärung durch gemeinsame Abstammung oder durch kulturelle Weitergabe stützen. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c2f8c542-9386-5a18-bf7e-52698b932242",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Menschliche Evolution vertiefen\n\nStell dir vor, an zwei Fundplätzen liegen fast gleiche Steinspitzen neben ganz unterschiedlichen Schädeln. Waren die Menschen dort eng verwandt, oder haben sie voneinander gelernt? Genau das beurteilst du jetzt an einem erfundenen Beispiel.\n\n**Aufgabe: Hände und Schnüre**\n\nIn einer erfundenen Höhle liegen in jüngeren Schichten Reste fein gedrehter Schnüre. In älteren Schichten fehlen sie. Nur die jüngeren Schichten blieben trocken. Im feuchten Boden verrotten die verwendeten Fasern rasch. Aus beiden Zeiten gibt es Handknochen früher Menschen. Die jüngeren Daumenknochen sind im Mittel kräftiger. Ob das Drehen kräftige Daumen erfordert, ist unbekannt.\n\nZwei Teams vermuten, dass Menschen erst Schnüre drehten, als die jüngeren Schichten entstanden. Ein Team führt das auf eine Veränderung der Hand zurück. Das andere meint, die Menschen hätten die Technik damals voneinander gelernt. Ihre Hände hätten das Drehen schon früher zugelassen.\n\n1. Wäge beide Erklärungen anhand der Funde ab.\n2. Im feuchten Boden bleiben Abdrücke auf gebranntem Ton erhalten. Welcher Fund in einer sicher datierten älteren Schicht würde die Diskussion verändern?\n3. Welche Frage zum Lernen würde dieser Fund offenlassen?\n\nFang gern mit deiner ersten Einschätzung an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Einschätzung: Keine der beiden Erklärungen ist sicher belegt, denn dass die Schnüre in den älteren Schichten fehlen, kann auch an der Erhaltung liegen, weil dort der Boden feucht war. Die kräftigeren Daumen passen zwar zu beiden Erklärungen, aber ob Drehen überhaupt kräftige Daumen braucht, ist unbekannt.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast zwei wichtige Punkte erkannt:\n\n- **Fehlende Schnüre:** Dass sie in den älteren Schichten fehlen, ist wegen der Erhaltung kein Beweis. Es kann sein, dass es sie damals schon gab und sie nur verrottet sind.\n- **Kräftigere Daumen:** Der Knochenbefund allein stützt die Handhypothese nicht, solange unbekannt ist, ob das Drehen solche Daumen überhaupt braucht.\n\nBisher hast du beide Erklärungen zusammen bewertet. Es fehlt noch das Abwägen im Einzelnen und die Antwort auf die Fragen 2 und 3:\n\n1. **Handhypothese:** Was müsste gelten, damit die kräftigeren Daumen sie wirklich stützen? Was spricht in diesem Beispiel eher dagegen?\n2. **Lernhypothese:** Wie gut hält sie der Erhaltungseinwand aus? Genügt es, dass die Menschen früher schon hätten drehen können?\n3. **Der Fund:** Welcher Abdruck auf gebranntem Ton in einer sicher datierten älteren Schicht würde die Diskussion verändern? Welche Frage zum Lernen bliebe dann offen?\n\nAntworte gern in eigenen Worten und so ausführlich, wie du magst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Abwägen der Erklärungen**\n\n*Handhypothese:* Die kräftigeren Daumen würden sie nur stützen, wenn das Drehen von Schnüren wirklich kräftige Daumen braucht. Das ist hier unbekannt. Außerdem müsste gelten, dass die älteren Hände das Drehen nicht zuließen. Das sagt der Text aber nicht, im Gegenteil: Die Lernhypothese nimmt an, dass sie es schon konnten. Dagegen spricht auch, dass wir nur den Mittelwert der Daumenknochen kennen. Wir wissen nicht, wie stark die Werte streuen und ob die älteren Daumen für feine Arbeit zu schwach waren. Kräftigere Daumen können auch andere Gründe haben, zum Beispiel stärkere Belastung durch andere Tätigkeiten. Die Handhypothese ist also möglich, aber schwach gestützt.\n\n*Lernhypothese:* Der Erhaltungseinwand trifft eher sie nicht, sondern hilft ihr: Dass in den älteren Schichten keine Schnüre liegen, ist wegen des feuchten Bodens kein Beleg, dass es sie nicht gab. Aber es genügt nicht, dass die Menschen früher drehen *konnten*. Können heißt nicht, dass sie es auch taten. Dafür bräuchte man einen direkten Fund. Auch \"voneinander gelernt\" ist bisher nicht gezeigt, denn dafür müsste man eine Weitergabe belegen, zum Beispiel gleiche Machart an mehreren Orten. Die Lernhypothese ist damit plausibel, aber ebenfalls nicht belegt.\n\nMein Fazit: Die Funde lassen beide Erklärungen offen. Keine ist widerlegt. Die Lernhypothese braucht weniger zusätzliche Annahmen, weil sie nicht an den unklaren Daumenbefund gebunden ist.\n\n**2. Der Fund**\n\nEin Abdruck von gedrehter Schnur auf gebranntem Ton in einer sicher datierten älteren Schicht, aus der Zeit mit den schwächeren Daumen. Er würde zeigen, dass in dieser Zeit schon Schnüre gedreht wurden. Dann wäre die Annahme, dass erst die veränderte Hand das Drehen möglich gemacht hat, in diesem Beispiel kaum noch haltbar. Der Erhaltungseinwand wäre damit bestätigt. Die Daumenänderung bliebe als eigener Befund, der anders erklärt werden müsste.\n\n**3. Offene Frage zum Lernen**\n\nDer Abdruck zeigt nur, dass es Schnüre gab, aber nicht, wie das Wissen weitergegeben wurde. Offen bliebe: Wurde die Technik in dieser Gruppe einmal erfunden und dann durch Nachahmen und Sprache weitergegeben, oder wurde sie an mehreren Orten unabhängig erfunden? Und warum tauchen die Schnüre in den jüngeren Schichten dann so häufig auf: Hat sich die Technik erst später stärker verbreitet?",
+   "coach": [
+    "Sehr gut gemacht. Nach meiner Einschätzung hast du das Lernziel „Menschliche Evolution vertiefen“ beherrscht, und ich habe es gespeichert.\n\n- **Handhypothese:** Du hast den Daumenbefund geprüft und seine Grenzen benannt. Es ist unbekannt, ob das Drehen kräftige Daumen braucht, es gibt nur einen Mittelwert ohne Streuung, und andere Belastungen kämen als Ursache infrage.\n- **Lernhypothese:** Du hast gesehen, dass der Erhaltungseinwand ihr hilft. Du hast aber auch gesagt, dass „konnten“ nicht „taten“ heißt und dass eine Weitergabe einen eigenen Beleg braucht.\n- **Der Fund:** Mit dem Abdruck auf gebranntem Ton in einer älteren Schicht hast du einen aussagekräftigen Fund vorgeschlagen. Dazu hast du die offene Frage zum Lernen benannt, nämlich einmalige Erfindung mit Weitergabe gegen mehrfache unabhängige Erfindung.\n\nAls Nächstes folgt „Das Tor in der Bucht“. Das ist eine Prüfung mit einer schriftlichen Aufgabe in zwei Teilen und insgesamt 12 Punkten. Du arbeitest sie allein durch und gibst sie einmal komplett ab. Währenddessen gebe ich keine Hinweise.\n\nIst das für dich in Ordnung, oder möchtest du vorher noch etwas zu diesem Ziel fragen oder erst einmal pausieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Tor in der Bucht\n\nDas ist eine Prüfung. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Davor kommentiere oder bestätige ich keinen Teil und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen. Zeichnungen sind nicht verlangt, du kannst schriftlich oder gesprochen antworten.\n\n---\n\n**A · Die erste Saison.**\n\nIn diesem erfundenen Fall erreichen frühe Menschen eine Küste. Ein Zaun aus geflochtenen Zweigen sperrt eine Bucht zum Meer hin ab. Wasser fließt hindurch. Große Fische passen nur durch ein Tor. Sie schwimmen kurz vor dem höchsten Wasserstand hinein. Sobald der Wasserspiegel sinkt, schwimmen sie zurück. In der Bucht bleiben tiefe Tümpel.\n\nNeuankömmlinge haben bei niedrigem Wasserstand gesehen, wie andere den Zaun bauen und das Tor probeweise schließen. Ihren eigenen Zaun samt Tor bauen sie richtig nach. Trotzdem bleibt ihr Fang aus.\n\n1. Welche Regel für das Tor könnte ihnen gefehlt haben?\n2. Erkläre an der Wirkung dieser Fangvorrichtung, was sie durch Sprache schon bei niedrigem Wasserstand erfahren könnten.\n3. Gib ihnen einen Tipp für den Fall, dass sie erst nach dem Hinausschwimmen der Fische eintreffen.\n\nEinige Familien bekommen die Technik vorgemacht und zusätzlich erklärt. Nur dadurch fangen sie regelmäßig genug Fisch. Sonst sind die Bedingungen gleich. Die letzte Spalte zählt die Kinder aller anfänglichen Paare, die erwachsen werden.\n\n| Anleitung | Elternpaare zu Beginn | Paare, bei denen beide Eltern die erste Saison überleben | erwachsene Kinder aller anfänglichen Paare |\n| --- | --- | --- | --- |\n| nur Vormachen | 45 | 36 | 81 |\n| Vormachen und Erklären | 25 | 24 | 60 |\n\n4. Begründe mit der Nahrungslage und der Zahl erwachsener Kinder je anfänglichem Paar, unter welcher Bedingung die Fangtechnik eine erbliche Variante begünstigen könnte.\n5. Warum teilst du durch die Zahl der Paare zu Beginn und nicht durch die aus der mittleren Spalte?\n\nAn einer anderen Küste verteilen sich die Fische auf mehrere schmale Rinnen.\n\n6. Welchen Vorteil brachte es frühen Menschen, in Gruppen voneinander zu lernen, als sie neue Lebensräume besiedelten?\n7. Erkläre am Beispiel der Rinnen, wie die sprachliche Weitergabe über Generationen die Zusammenarbeit und die Fangtechnik verändern konnte.\n8. Zeige an einer Aufgabe für Neuankömmlinge, wie das zur weltweiten Ausbreitung des Menschen beitragen konnte.\n\n---\n\n**B · Spuren im Stein.**\n\nAn zwei anderen Orten finden sich durchbohrte Steinanhänger. Zu diesem erfundenen Fall gibt es folgende Befunde:\n\n- Im Süden bohrten Menschen erst von einer Seite und dann von der anderen. Im Norden bohrten sie zunächst nur von einer Seite. Später nutzten auch sie beide Seiten. Abfälle belegen die Herstellung vor Ort.\n- Das Bohren von beiden Seiten verringert bei diesem Stein die Gefahr, dass er beim Durchbruch splittert.\n- Aus der Zeit vor und nach dem Wechsel sind im Norden viele menschliche Skelette erhalten. Ihre DNA ähnelt sich über beide Zeiträume hinweg stark. Sie unterscheidet sich deutlich von der DNA gleich alter Skelette aus dem Süden.\n\n„Die neue Technik hat einen Vorteil“, meint ein Schüler. „Dass sie auch im Norden auftaucht, zeigt, dass Menschen aus dem Süden die dortige Bevölkerung vollständig ersetzt haben.“\n\n9. Prüfe den behaupteten Vorteil.\n10. Wäge anhand der Befunde den behaupteten Bevölkerungsaustausch gegen die Weitergabe der Technik und eine unabhängige Erfindung ab. Zeige, wie sicher dein Schluss ist.\n11. Begründe, welche zusätzliche Spur eher für einen Austausch von Wissen als für eine unabhängige Erfindung spräche.\n\n---\n\nSchick deine Lösung gern in einer oder mehreren Nachrichten. Ich frage nach, ob noch etwas folgt, und bewerte erst, wenn du alles abgegeben hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die erste Saison**\n\n**1.** Ihnen fehlte vermutlich die Regel zum Zeitpunkt. Das Tor muss offen sein, wenn die Fische kurz vor dem höchsten Wasserstand hineinschwimmen. Sobald das Wasser zu sinken beginnt, muss es geschlossen werden, bevor die Fische hinausschwimmen. Bei Niedrigwasser sahen die Neuankömmlinge nur den Bau und das probeweise Schließen, aber nicht den richtigen Moment.\n\n**2.** Die Wirkung der Falle zeigt sich erst bei steigendem und fallendem Wasser. Fische kommen hinein, bleiben beim Rückgang in den tiefen Tümpeln und sind dann leicht zu fangen. Durch Sprache lässt sich das schon bei Niedrigwasser erfahren, etwa so: \"Schließt das Tor, sobald das Wasser fällt, dann bleiben die Fische in den Tümpeln.\" Sprache vermittelt also Abläufe, Zeitpunkte und Zweck, die man in diesem Moment nicht sehen kann.\n\n**3.** Sie sollen den Zaun und das Tor stehen lassen und beim nächsten Gezeitenwechsel rechtzeitig vor dem höchsten Wasserstand da sein. Sie sollen das Tor offen halten und schließen, sobald das Wasser fällt. Eine Markierung am Zaun hilft, den Wasserstand zu beobachten. Danach prüfen sie die Tümpel auf Fische.\n\n**4.** Rechnung (Kinder je anfänglichem Paar):\n- nur Vormachen: 81 : 45 = 1,8\n- Vormachen und Erklären: 60 : 25 = 2,4\n- Probe: 45 · 1,8 = 81 und 25 · 2,4 = 60. Der Unterschied beträgt 0,6 Kinder je Paar, also etwa 33 % mehr.\n\nDie Fangtechnik kann eine erbliche Variante nur dann begünstigen, wenn drei Dinge zusammenkommen. Erstens ist die Nahrung knapp, sodass nur mit der Technik genug Fisch gefangen wird. Zweitens hängt es von einer erblichen Variante ab, ob jemand die Technik lernt oder nutzt, etwa von einer Variante, die das Verstehen von Erklärungen erleichtert. Drittens haben Träger dieser Variante dadurch dauerhaft mehr erwachsene Kinder. Im Beispiel kommt der Unterschied von der Anleitung, also von der Kultur. Ohne Hinweis auf genetische Unterschiede zwischen den Gruppen ist er kein Beleg für Selektion einer Variante.\n\n**5.** Wer die erste Saison nicht überlebt, zählt zum Fortpflanzungserfolg dazu, denn Selektion wirkt auch über den Tod vor der Fortpflanzung. Teilte man durch die Paare der mittleren Spalte, ließe man diese Verluste weg. Dann wäre 81 : 36 = 2,25 und 60 : 24 = 2,5, also nur 0,25 Unterschied. Das unterschätzt den Vorteil, denn die Überlebensraten sind 36 : 45 = 80 % gegenüber 24 : 25 = 96 %.\n\n**6.** Beim Besiedeln neuer Lebensräume konnten Gruppen bewährtes Wissen über Nahrung, Wasser und Gefahren sofort übernehmen. Sie mussten nicht alles durch eigene riskante Versuche herausfinden. So passten sie sich schnell an neue Bedingungen an, ohne auf genetische Veränderung zu warten, und weniger Menschen starben.\n\n**7.** Bei mehreren schmalen Rinnen kann eine einzelne Person nicht alle Tore im richtigen Moment bedienen. Die Zusammenarbeit verändert sich: Aufgaben werden geteilt, jede Rinne bekommt eine Wache, und man verständigt sich durch Zurufe über den Wasserstand. Die Technik verändert sich auch: Es entstehen kleinere Tore oder Reusen für die Rinnen. Durch Sprache wird jede Verbesserung weitergegeben und von der nächsten Generation weiterentwickelt, statt jedes Mal neu erfunden zu werden.\n\n**8.** Aufgabe für Neuankömmlinge: Sie erreichen eine neue Küste mit anderem Gezeitenrhythmus und mehreren Rinnen. Sie sollen aus den Erzählungen der Eltern ableiten, dass das Tor kurz vor Hochwasser offen sein muss, und den Zeitpunkt vor Ort prüfen. Dann bauen sie je Rinne ein passendes Tor. Das Wissen reist also mit und wird an neue Bedingungen angepasst. So konnten Menschen immer neue Küsten und Lebensräume besiedeln, und das trug zur weltweiten Ausbreitung bei.\n\n**B · Spuren im Stein**\n\n**9.** Der Vorteil ist technisch plausibel. Beidseitiges Bohren verringert bei diesem Stein das Splittern, es gibt also weniger Ausschuss. Dazu passt, dass im Norden die Technik später übernommen wurde. Das ist aber nur ein Vorteil in der Herstellung. Ein Vorteil für Überleben und Fortpflanzung ist nicht gezeigt, denn Anhänger sind vermutlich Schmuck. Der Vorteil gilt nur für diesen Stein, und wie stark er ist, wissen wir nicht.\n\n**10.** Die DNA der nördlichen Skelette ähnelt sich vor und nach dem Wechsel stark und unterscheidet sich deutlich vom Süden. Das spricht klar gegen einen vollständigen Bevölkerungsaustausch, denn dann müsste sich die DNA nach dem Wechsel dem Süden annähern. Die Abfälle zeigen, dass die Anhänger vor Ort gefertigt wurden. Es bleiben Weitergabe der Technik und unabhängige Erfindung. Beide passen zu den Befunden. Die Technik könnte nachgeahmt worden sein. Ebenso könnten die Menschen im Norden das Splittern bemerkt und selbst die zweite Seite gebohrt haben, da der Vorteil naheliegt.\n\nSicherheit: Gegen den vollständigen Austausch ist der Schluss recht sicher, weil viele Skelette vorliegen. Eine kleine Zuwanderung wäre damit aber nicht ausgeschlossen, und Skelette sind nur eine Stichprobe. Zwischen Weitergabe und Erfindung kann ich nicht entscheiden, das bleibt offen.\n\n**11.** Am ehesten spräche eine Spur ohne praktischen Nutzen für Wissensaustausch, etwa gleiche willkürliche Eigenheiten wie ein bestimmtes Verzierungsmuster, ein gleicher Lochdurchmesser oder die gleiche Bohrreihenfolge. Auch Steine aus dem Süden, die im Norden liegen, würden Kontakt zeigen. Dazu käme eine sichere Datierung, nach der die Technik im Süden eindeutig älter ist als im Norden. Eine Technik mit klarem Nutzen kann auch unabhängig entstehen, willkürliche Merkmale dagegen eher nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Das Tor in der Bucht“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und nach meiner Einschätzung ist dieses Lernziel beherrscht.\n\n**A1 (3 von 3 Punkten):** Du hast die Torregel richtig erschlossen. Es ist offen, wenn die Fische hereinschwimmen, und wird beim fallenden Wasser geschlossen, bevor sie umkehren. Du hast auch erklärt, was Sprache schon bei Niedrigwasser vermitteln kann. Dein Rat für verspätet Eintreffende (beim nächsten Gezeitenwechsel rechtzeitig da sein) war sinnvoll.\n\n**A2 (3 von 3 Punkten):** Die Rechnung stimmt: 81 : 45 = 1,8 gegen 60 : 25 = 2,4, und du hast die Probe gemacht. Dass die erlernte Regel nicht vererbt wird, hast du sauber getrennt. Eine erbliche Variante kann nur begünstigt werden, wenn sie das Lernen oder Nutzen der Technik erleichtert und ihren Trägern dauerhaft mehr erwachsene Kinder bringt. Zur Bezugsgröße hast du richtig argumentiert: Wer die erste Saison nicht überlebt, gehört zum Fortpflanzungserfolg dazu.\n\n**A3 (3 von 3 Punkten):** Du hast die Wache pro Rinne, die geteilten Aufgaben und die kleineren Tore oder Reusen als Folgen der Weitergabe über Generationen beschrieben. Die Aufgabe für Neuankömmlinge an einer neuen Küste hast du überzeugend mit der Ausbreitung verbunden.\n\n**B (3 von 3 Punkten):** Du hast den Vorteil geprüft und festgehalten, dass er nur für die Herstellung gilt. Die DNA-Befunde sprechen klar gegen einen vollständigen Austausch. Weitergabe und unabhängige Erfindung bleiben möglich. Du hast die Sicherheit eingeschätzt und bedacht, dass kleine Zuwanderung nicht ausgeschlossen ist. Als zusätzliche Spur hast du willkürliche gemeinsame Merkmale und eine sichere Datierung genannt.\n\nDie Musterlösung geht ähnlich vor. Zusätzlich nennt sie als Spur für Wissensaustausch Herstellungsabfälle an mehreren Orten auf dem Weg nach Norden, die eine zeitliche und räumliche Abfolge zeigen. Das ergänzt deine Spuren gut.\n\nAls Nächstes wäre „Rezeptorpotenziale und Sinneszellen“ dran. Dabei geht es um abgestufte Spannungsänderungen und um primäre und sekundäre Sinneszellen. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ed99acf2-20ca-5e91-9788-c1fec6fbb4cc",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 34.8
+   }
+  }
+ ]
+}

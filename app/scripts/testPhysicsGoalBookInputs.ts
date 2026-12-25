@@ -2702,7 +2702,7 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   // Undo the course additions on this local copy before replaying Path A.
   assert(registry.goalExercises)
   // Lessons and the exercises beside them grow with every block. They are teaching texts and touch no planning release.
-  assert(registry.goalLessons?.every(path => /^DE\/Gymnasium\/materials\/(?:chemie|mathematik|physics)\/lessons\/[a-z0-9-]+\.json$/u.test(path)))
+  assert(registry.goalLessons?.every(path => /^DE\/Gymnasium\/materials\/(?:biologie|chemie|mathematik|physics)\/lessons\/[a-z0-9-]+\.json$/u.test(path)))
   const besideLessons = new Set(registry.goalLessons.map(path => path.replace('/lessons/', '/')))
   besideLessons.delete('DE/Gymnasium/materials/mathematik/winnings-and-success-counts.json')
   registry.goalExercises = registry.goalExercises.filter(path => !besideLessons.has(path))

@@ -1,0 +1,715 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "97d3527d-c6be-5dd5-951d-e13b5086c918",
+ "label": "how-excitation-and-inhibition-interact",
+ "title": "Erregung und Hemmung im Zusammenspiel",
+ "taskId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+ "contentSha256": "sha256:144351d783342cb4274818112016a17805f9e92f9b8ab0eaa84449187cbb0ca9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5295340fc4e67e19fc5dc7e3a36c2e6465a7f1a70703064908f92bc56e5da113"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "mating-and-competition-in-primates",
+   "the-african-origins-of-our-species",
+   "tools-language-and-dispersal",
+   "how-sensory-cells-convert-stimuli",
+   "nerves-and-hormones-under-stress",
+   "how-excitation-and-inhibition-interact",
+   "how-learning-changes-connections",
+   "recording-and-imaging-neural-activity",
+   "when-signals-in-the-brain-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-lk/autopilot/walk-autopilot-transcript-79.json",
+   "finalSha256": "sha256:64c74adcd3c8545fdbcb0ddde889f403491d9424dc9f381691782bf470487cac",
+   "sha256": "sha256:32d67cb1ed7c9bee2e29604bd8f87523ebdf44a425c778acb2da4c63c4c7d613",
+   "bytes": 317929,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 42,
+   "firstGoalId": "e1117126-4e78-5a37-a645-2debc167219b",
+   "chosenBy": "backend",
+   "startedInTurn": 41
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e1117126-4e78-5a37-a645-2debc167219b",
+     "completed": true,
+     "turn": 43,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+     "completed": true,
+     "turn": 46,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 11,
+   "stoppedAtGoalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:427fc10d34bd4601f6fa72449646bd1ae864ddf126ae34037082d4f420628312",
+    "rubricRevision": "sha256:cc55ba228afbaa6f6783ce80e56aee192efab48a06b6367c2523aef8c7c3f9c4",
+    "fingerprint": "sha256:797a1281efdfb279db0047902e34102086719d1851075d87af275938d108be07",
+    "passedAt": "2026-12-25T08:37:05.527610Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 47,
+   "taskCoverage": 1,
+   "handedInTurn": 48,
+   "evaluatedInTurn": 48,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 48,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 48,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:427fc10d34bd4601f6fa72449646bd1ae864ddf126ae34037082d4f420628312",
+    "rubricRevision": "sha256:cc55ba228afbaa6f6783ce80e56aee192efab48a06b6367c2523aef8c7c3f9c4",
+    "fingerprint": "sha256:797a1281efdfb279db0047902e34102086719d1851075d87af275938d108be07",
+    "passedAt": "2026-12-25T08:37:05.527610Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+   "toTitle": "Zelluläre Lernprozesse",
+   "to": {
+    "block": "how-learning-changes-connections",
+    "unitId": "14721ec2-0988-5578-a443-f60edea6b399"
+   },
+   "turn": 48,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 41,
+   "goalId": "e1117126-4e78-5a37-a645-2debc167219b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 43,
+   "goalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:35:13.755Z",
+   "endedAt": "2026-12-25T08:35:45.839Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:35:46.747Z",
+   "endedAt": "2026-12-25T08:37:12.794Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e1117126-4e78-5a37-a645-2debc167219b": "Synaptische Integration analysieren",
+  "97b24279-def0-5ce6-8726-a1cac9cd38ad": "Gegebene neuronale Verschaltungen analysieren",
+  "c1262ffc-f072-53d4-b1ae-56a8b39dc81a": "Ein spitzer Stein unter der Pfote",
+  "347110a1-1d2e-5195-8acc-64e7e3893ce5": "Zelluläre Lernprozesse",
+  "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe": "Wenn das Geräusch wiederkehrt"
+ },
+ "cost": {
+  "coachUsd": 0.6336,
+  "learnerUsd": 0.1399,
+  "totalUsd": 0.7735
+ },
+ "startedAt": "2026-12-25T08:35:13.755Z",
+ "finishedAt": "2026-12-25T08:37:12.794Z",
+ "transcript": [
+  {
+   "index": 41,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1 – Weg vom Nervensignal zur Leberzelle**\nDas Nervensignal regt den Hypothalamus an, CRH auszuschütten. CRH gelangt zur Hypophyse und fördert dort die Abgabe von ACTH. ACTH wirkt auf die Nebennierenrinde, die daraufhin Corticosteron ausschüttet. Corticosteron fördert in den Leberzellen die Glucosefreisetzung, weil sie einen passenden Rezeptor haben. Die Vergleichszelle hat keinen Rezeptor für Corticosteron. Sie reagiert daher direkt nicht, obwohl das Hormon an ihr vorbeiströmt.\n\n**A2 – Sinkende Konzentration**\nRechnung: 32 + 6 − 14 = 24. Der Wert am Ende des Abschnitts ist 24.\nErklärung: Der Abbau (14) ist größer als die Ausschüttung (6). Netto sinkt der Wert um 8. Die Ausschüttung ist klein, weil das hohe Corticosteron als negative Rückkopplung Hypothalamus und Hypophyse hemmt. Dadurch gibt es weniger CRH und ACTH, und die Nebennierenrinde bekommt weniger Anregung. Der Abbau läuft weiter, also fällt die Konzentration.\nKontrolle: 32 − 8 = 24. Stimmt.\n\n**A3 – Ort und Richtung der Veränderung**\nAufbau des Tests: Die Hypophyse bekommt immer gleich viel CRH, unabhängig vom Hypothalamus. Der Hypothalamus kann den Unterschied im ACTH also nicht verursachen. Der Unterschied muss in der Hypophyse liegen. Dort hat sich die Empfindlichkeit verändert.\nRechnung: Grundmodell: 48 → 18, Abnahme 30 (30/48 = 62,5 %). Verändertes Modell: 48 → 36, Abnahme 12 (12/48 = 25 %).\nIm veränderten Modell hemmt hohes Corticosteron die ACTH-Abgabe viel weniger. Die Hypophyse reagiert also weniger empfindlich auf Corticosteron. Die Rückkopplung ist dort abgeschwächt.\nKontrolle: 48 − 30 = 18 und 48 − 12 = 36. Stimmt.\n\n**B4 – Wiederholtes Geräusch**\nPrüfung der Schüler-Erklärung: Wäre die Nebennierenrinde nach Wochen grundsätzlich kaum noch fähig, Hormon zu bilden, müsste auch der neue Ton nur einen kleinen Anstieg auslösen. Das ist nicht so: Beim neuen Ton liegt der Anstieg bei 41, fast so hoch wie am ersten Tag (43). Die Nebennierenrinde ist also intakt. Seine Erklärung stimmt nicht.\nWas sich verändert hat: Beim gleichen Geräusch nach Wochen nehmen die Nervensignale am Hypothalamus nur noch um 8 zu statt um 27. Das ist ein Rückgang um 19 (etwa 70 %). Die Gewöhnung liegt also schon bei den Nervensignalen. Wenn das vertraute Geräusch weniger anregende Signale schickt, wird weniger CRH und ACTH freigesetzt, und es wird weniger Corticosteron ausgeschüttet. Der Anstieg sinkt von 43 auf 12, also um 31 (etwa 72 %).\nZutreffender Teil: Die hormonelle Antwort auf das wiederkehrende Geräusch hat tatsächlich nachgelassen (43 → 12). Das stimmt mit den Zahlen überein. Die Ursache liegt aber in den schwächeren Nervensignalen und nicht in der Nebennierenrinde.\nZur Kontrolle: Beim neuen Ton sind Signale (26) und Anstieg (41) fast wie am ersten Tag (27 und 43). Das zeigt, dass die Kette bei neuem Reiz noch voll funktioniert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Wenn das Geräusch wiederkehrt“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und die Prüfung gilt als bestanden. Die Bestehensgrenze lag bei 10 Punkten.\n\n**Bewertung nach Aufgabenteilen**\n\n- **A1 (3/3):** Du hast den Weg Nervensignal → CRH → ACTH → Corticosteron → Rezeptorbindung in der Leber → Glucosefreisetzung vollständig beschrieben. Du hast auch richtig begründet, dass der bloße Blutkontakt nicht reicht. Die Vergleichszelle reagiert ohne Rezeptor nicht direkt.\n- **A2 (3/3):** Du hast erklärt, dass der Abbau (14) die durch Rückkopplung gedrosselte Ausschüttung (6) übersteigt. Die Rückkopplung wirkt dabei auf Hypothalamus und Hypophyse. Die Hemmung hast du nicht mit dem Abbau gleichgesetzt. Dein Endwert 32 + 6 − 14 = 24 stimmt.\n- **A3 (3/3):** Du hast aus der festen CRH-Zufuhr geschlossen, dass die Veränderung in der Hypophyse liegt. Sie reagiert weniger empfindlich auf Corticosteron. Die Abnahmen hast du richtig berechnet: 30 im Grundmodell und 12 im veränderten Modell.\n- **B (3/3):** Du hast die Schüler-Erklärung mit dem neuen Ton widerlegt (Anstieg 41, fast wie am ersten Tag mit 43). Die Ursache hast du bei den schwächeren Nervensignalen gesehen (8 statt 27). Den zutreffenden Teil hast du mit Zahlen belegt: Der Anstieg sank von 43 auf 12.\n\nDein Ansatz stimmt mit der Musterlösung überein. Außerdem hast du Rechnungen kontrolliert und eigenständig getrennt, was die Daten zeigen und was nicht.\n\nAls Nächstes folgt im Lernpfad das Ziel „Synaptische Integration analysieren“. Dabei geht es um zeitliche und räumliche Summation von EPSP und IPSP und darum, wann ein Aktionspotenzial entsteht.\n\nPasst es dir, damit weiterzumachen? Oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+      "expectedStateVersion": 23,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1117126-4e78-5a37-a645-2debc167219b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1117126-4e78-5a37-a645-2debc167219b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Synaptische Integration analysieren\n\nZwei leise Klicks folgen dicht aufeinander. Eine Nervenzelle in der Hörbahn antwortet mit einem Impuls. Liegt eine längere Pause dazwischen, bleibt sie bei beiden Klicks stumm. Wie kann das sein?\n\nEin Beispiel mit Zahlen: Die Zelle ruht bei −70 mV, die Schwelle am Axonanfang liegt bei −55 mV. Ein Klick hebt das Potenzial um 8 mV auf −62 mV an. Das EPSP klingt danach ab. Kommt der zweite Klick schnell, sind vom ersten noch +7 mV übrig, und dann gilt:\n\n- Beide Beiträge addieren sich zu +15 mV. Das Potenzial erreicht −55 mV, und die Zelle feuert. Das ist **zeitliche Summation**.\n- Beiträge verschiedener Synapsen überlagern sich ebenfalls. Das ist **räumliche Summation**.\n- Ein IPSP, zum Beispiel durch ausströmendes Kalium, zieht Spannung ab. Bei −5 mV bleiben nur +10 mV, das Potenzial liegt bei −60 mV, und es entsteht kein Impuls.\n\nEntscheidend ist also nicht die Summe aller Spitzen einer Kurve. Es zählt, was zur selben Zeit am Axonanfang ankommt.\n\nJetzt bist du dran. Hier ist die Aufgabe **„Zwei Lichtblitze“**:\n\nIm Modell einer Sehbahn löst jeder Blitz an derselben Synapse von S ein EPSP aus. Eine andere Synapse liefert ein IPSP. Die Tabelle zeigt die Beiträge am Axonanfang. Zwischen den Zeitpunkten verlaufen die Kurven geradlinig. Bis zum ersten Zeitpunkt steigt das erste EPSP stetig an, die anderen Beiträge sind bis dahin null. Nach dem letzten Zeitpunkt klingen alle Beiträge im gleichen Verhältnis ab. S braucht von der Ruhe aus einen Anstieg um 13 mV.\n\n| Zeit | erstes EPSP | zweites EPSP | IPSP |\n| --- | --- | --- | --- |\n| 5 ms | +9 mV | 0 mV | 0 mV |\n| 10 ms | +5 mV | +9 mV | −6 mV |\n| 15 ms | +2 mV | +6 mV | −1 mV |\n\n1. Wann wäre die Erregung allein am stärksten?\n2. Erkläre, wie die Hemmung den Zeitpunkt des höchsten Anstiegs gegenüber der Ruhe verschiebt und ob S mit Hemmung feuert.\n3. Welchen Beitrag dürfte das IPSP bei 10 ms haben, damit S dort gerade die Schwelle erreicht?\n\nProbiere es zuerst allein. Wenn du dir bei einem Teil unsicher bist, erkläre ich dir gern mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1117126-4e78-5a37-a645-2debc167219b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "347110a1-1d2e-5195-8acc-64e7e3893ce5"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e1117126-4e78-5a37-a645-2debc167219b",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1117126-4e78-5a37-a645-2debc167219b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich addiere nur die beiden EPSPs:\n- 5 ms: 9 + 0 = 9 mV\n- 10 ms: 5 + 9 = 14 mV\n- 15 ms: 2 + 6 = 8 mV\n\nZwischen den Zeitpunkten verlaufen die Kurven geradlinig, also liegt das Maximum bei einem der Messpunkte. Die Erregung allein ist bei **10 ms** am stärksten, mit +14 mV. Das liegt über den nötigen 13 mV.\n\n**2.** Jetzt kommt das IPSP dazu:\n- 5 ms: 9 + 0 − 0 = 9 mV\n- 10 ms: 5 + 9 − 6 = 8 mV\n- 15 ms: 2 + 6 − 1 = 7 mV\n\nDas IPSP ist bei 10 ms am stärksten (−6 mV) und zieht genau dort ab, wo die beiden EPSPs ihren Gipfel haben. Der höchste Anstieg verschiebt sich dadurch von 10 ms auf **5 ms**, und er beträgt nur noch +9 mV. Davor steigt die Kurve stetig an, und danach fällt sie. Die Schwelle liegt bei +13 mV, S **feuert also nicht**.\n\n**3.** Bei 10 ms gilt 5 + 9 + x = 13, also x = −1 mV. Das IPSP dürfte dort höchstens −1 mV betragen, also einen Betrag von höchstens 1 mV haben.\n\nProbe: Bei 5 ms bleibt es bei 9 mV, bei 15 ms sind es 8 − 1 = 7 mV. Das Maximum liegt dann bei 10 ms mit genau 13 mV, S erreicht also gerade die Schwelle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Abgabe ist vollständig richtig. Das Ziel **Synaptische Integration analysieren** ist damit gemeistert und gespeichert.\n\n- **Teil 1:** Du hast die beiden EPSP zu jedem Zeitpunkt addiert (9, 14 und 8 mV) und das Maximum bei 10 ms gefunden. Dass die Kurven dazwischen geradlinig verlaufen, hast du richtig genutzt. Das Maximum liegt deshalb an einem Messpunkt. Mit 14 mV liegt es über den nötigen 13 mV.\n- **Teil 2:** Du hast das IPSP zeitgleich verrechnet (9, 8 und 7 mV). Es greift bei 10 ms an, genau am Gipfel der beiden EPSP. Dadurch wandert das Maximum auf 5 ms und beträgt nur noch 9 mV. S feuert nicht.\n- **Teil 3:** Aus 5 + 9 + x = 13 folgt x = −1 mV. Deine Probe an den anderen Zeitpunkten hat das bestätigt.\n\nAls Nächstes steht **Gegebene neuronale Verschaltungen analysieren** an. Dabei vergleichst du die Potenziale in mehreren verschalteten Zellen. Du leitest ab, warum ein Netz erregende und hemmende Synapsen braucht. Möchtest du dort weitermachen, oder hast du erst noch Fragen zur synaptischen Integration?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e1117126-4e78-5a37-a645-2debc167219b",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e1117126-4e78-5a37-a645-2debc167219b",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Du hast heute das Ziel „Synaptische Integration analysieren“ gemeistert, und es ist gespeichert. Beim nächsten Mal geht es mit „Gegebene neuronale Verschaltungen analysieren“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gegebene neuronale Verschaltungen analysieren\n\nDu hast dieses Ziel schon begonnen. Die Voraussetzung „Synaptische Integration analysieren“ hast du bereits gemeistert. Jetzt geht es darum, ganze Schaltungen zu vergleichen.\n\n**Worum es geht:** Eine Handballerin schürft sich im Spiel das Knie auf und merkt den Schmerz erst in der Pause. Im Rückenmark können Signale also schon abgeschwächt werden. Dafür gibt es ein einfaches Modell.\n\n- Die Hautfasern erregen die Zellen E1 und E2. Beide leiten ihr Signal an dieselbe Zelle Z weiter.\n- Z braucht einen Anstieg um 15 mV, um einen Impuls zu senden.\n- E1 liefert +9 mV und E2 liefert +7 mV. Allein reicht keiner der beiden. Zusammen ergeben sie +16 mV, und Z feuert.\n- Eine absteigende Bahn aus dem Gehirn erregt die Zelle H. H hemmt Z mit −6 mV. Dann bleibt der Anstieg bei 10 mV, und Z feuert nicht.\n\nDie Bahn aus dem Gehirn erregt also nicht Z selbst. Sie erregt H, und erst H dämpft Z. Ohne die erregenden Eingänge käme kein Hautsignal an. Ohne die hemmende Synapse könnte das Gehirn die Weiterleitung nicht abschwächen.\n\n**Deine Aufgabe: „Wo berührt die Borste die Haut?“**\n\nEine Borste berührt die Haut nahe der Grenze zweier empfindlicher Bereiche.\n- Die linke Sinneszelle L erregt ihre Folgezelle X. Die rechte Sinneszelle R erregt ihre Folgezelle Y.\n- Zugleich erregt L eine Zelle, die Y hemmt. R erregt eine Zelle, die X hemmt.\n- X und Y brauchen jeweils einen Anstieg um 10 mV für einen Impuls.\n\nDie Berührung liegt etwas links der Grenze, und L wird stärker gereizt als R. Alle Beiträge beginnen bei null, ändern sich im gleichen Verhältnis und erreichen gleichzeitig ihre größte Stärke. Das sind ihre stärksten Beiträge am Axonanfang:\n\n| Ziel | direkter Beitrag | Beitrag über die hemmende Zelle |\n| --- | --- | --- |\n| X | +16 mV | −5 mV |\n| Y | +13 mV | −8 mV |\n\n1. Vergleiche die Potenzialänderungen in X und Y mit und ohne die beiden indirekten Wege.\n2. Warum braucht das Netz beide Synapsentypen, wenn nur die stärker gereizte Seite einen Impuls weitergeben soll?\n3. Bei derselben Berührung steigt das Potenzial in einer Modellvariante in Y nur um 5 mV, in X aber um 16 mV. Genau einer der indirekten Wege ist unterbrochen. Welcher? Begründe.\n\nSchreib mir gern zuerst deine eigene Idee. Wenn du bei einem Schritt nicht weiterkommst, erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "347110a1-1d2e-5195-8acc-64e7e3893ce5"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich der Potenzialänderungen** (Schwelle 10 mV)\n\nOhne die indirekten Wege:\n- X: +16 mV, das ist über 10 mV, also feuert X.\n- Y: +13 mV, das ist über 10 mV, also feuert auch Y.\n\nMit den indirekten Wegen:\n- X: 16 − 5 = +11 mV, das ist über 10 mV, also feuert X.\n- Y: 13 − 8 = +5 mV, das ist unter 10 mV, also feuert Y nicht.\n\nDer Unterschied zwischen X und Y war ohne Hemmung 16 − 13 = 3 mV. Mit Hemmung ist er 11 − 5 = 6 mV, also doppelt so groß. Ohne Hemmung feuern beide Zellen, mit Hemmung nur X.\n\n**2. Warum beide Synapsentypen?**\n\nDie erregenden Synapsen bringen das Signal überhaupt erst zu X und Y. Ohne sie käme gar nichts an. Die Hemmung allein würde nur abschwächen und nichts weiterleiten. Die hemmenden Synapsen (L hemmt Y, R hemmt X) machen aus dem kleinen Unterschied in der Reizstärke einen klaren Unterschied am Ausgang. Die stärker gereizte Seite hemmt die schwächere stärker, als sie selbst gehemmt wird. Dadurch liegt nur X über der Schwelle, und die Berührung wird links der Grenze lokalisiert.\n\n**3. Welcher indirekte Weg ist unterbrochen?**\n\n- In X steigt das Potenzial um 16 mV. Das ist genau der direkte Beitrag, also kommt die −5 mV Hemmung nicht an.\n- In Y sind es 5 mV, und das ist 13 − 8. Die Hemmung in Y funktioniert also.\n\nUnterbrochen ist deshalb der Weg von R über die hemmende Zelle zu X. Der Weg von L zu Y ist intakt.\n\nIch habe die Rechnung noch einmal geprüft: 16 − 5 = 11, 13 − 8 = 5 und 16 − 0 = 16 passen zu den Angaben.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist **„Gegebene neuronale Verschaltungen analysieren“ damit gemeistert und gespeichert.**\n\n**Was du gezeigt hast:**\n- **Vergleich der Schaltungen:** Du hast die Anstiege in beiden Zielzellen mit und ohne Hemmung berechnet. X steigt von 16 auf 11 mV und feuert weiter. Y fällt von 13 auf 5 mV und bleibt unter der Schwelle von 10 mV.\n- **Funktion beider Synapsentypen:** Die erregenden Synapsen bringen das Signal überhaupt erst an. Die Hemmung macht aus dem kleinen Unterschied in der Reizstärke einen klaren Unterschied am Ausgang. Dadurch wird die Berührung links der Grenze lokalisiert.\n- **Der unterbrochene Weg:** Aus den 16 mV in X hast du geschlossen, dass die Hemmung dort fehlt. Aus den 5 mV in Y hast du geschlossen, dass sie dort wirkt. Also ist der Weg von R über die hemmende Zelle zu X unterbrochen.\n\nDass du dein Ergebnis am Ende noch einmal gegengerechnet hast, ist eine gute Gewohnheit.\n\n**Wie geht es weiter?** Als Nächstes steht eine Prüfung an: „Ein spitzer Stein unter der Pfote“. Sie funktioniert wie eine schriftliche Klausur. Du bekommst alle Teile auf einmal und gibst deine Lösung einmal ab. Vorher gibt es keine Hinweise. Du kannst sie beliebig oft wiederholen, falls es nicht gleich klappt.\n\nPasst es für dich, mit dieser Prüfung weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "97b24279-def0-5ce6-8726-a1cac9cd38ad",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann geht es jetzt mit der Prüfung „Ein spitzer Stein unter der Pfote“ weiter. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keine Teile prüfen und keine Hinweise geben. Die Höchstpunktzahl ist 12.\n\nBei den Teilen zur Schaltung kannst du schriftlich oder mündlich antworten.\n\n---\n\n**Aufgabe**\n\nStell dir ein Tier vor, das auf einen spitzen Stein tritt und die Pfote zurückzieht. Wie kann der Körper die Stärke dieser Reaktion bei gleichem Druck ändern?\n\nIm Modell reagieren die Nervenzellen P und Q im Rückenmark auf den Druck. P und Q haben jeweils eine erregende Synapse an M und eine an N. M und N sind motorische Nervenzellen. Jede motorische Zelle aktiviert mit einem Impuls eine eigene Gruppe von Muskelfasern. Beide Gruppen zusammen ziehen stärker als eine allein. Eine Bahn aus dem Gehirn aktiviert die hemmende Zelle H. H gibt ihr Signal über genau eine Synapse weiter, entweder an M oder an N.\n\nDie Tabelle zeigt erfundene Beiträge zum Potenzial am Axonanfang, jeweils gegenüber der Ruhe. P und Q wirken an beiden Zellen gleich. Die letzte Spalte gilt nur am Ziel von H und nur bei aktiver Bahn. Ein Strich bedeutet keinen Beitrag.\n\n| Zeit | erster Impuls von P | zweiter Impuls von P | Q | H |\n| --- | --- | --- | --- | --- |\n| 18 ms | +7,5 mV | – | – | – |\n| 24 ms | +4,5 mV | +7,5 mV | +5,5 mV | −3,25 mV |\n\nAddiere im Modell die gleichzeitigen Beiträge. Die Kurven beginnen bei null und verlaufen geradlinig bis zum ersten und dann zum zweiten Wert. Danach klingen alle Beiträge im gleichen Verhältnis ab. M braucht einen Anstieg um 13,5 mV, N um 16,5 mV. Prüfe für M und N nur, ob die Summe irgendwann die Schwelle erreicht.\n\n**A · Die Bewegung.**\n- Die Bahn aus dem Gehirn ist zunächst still. Erkläre mit den Werten beider Zeitpunkte, welche der Zellen M und N feuern. Berücksichtige die räumliche und die zeitliche Summation. Gib auch an, wie viel der erste Beitrag von P bis zum zweiten Zeitpunkt verloren hat.\n- Bei aktiver Bahn zieht nur eine Muskelgruppe. Wo endet H? Vergleiche die Potenzialänderungen für beide möglichen Verschaltungen. Wie weit bleibt die stumme Zelle beim höchsten Potenzial unter ihrer Schwelle?\n- Erkläre anhand der aktiven Muskelgruppen, warum diese Schaltung sowohl Erregung als auch Hemmung braucht, um die Zugkraft bei gleichem Reiz zu verändern. Gib dazu auch den höchsten Anstieg bei stiller Bahn ohne die Synapsen von Q an.\n\n**B · Ein anderer Zeitpunkt.** In einem weiteren Modellversuch wirkt H früher. Bei 18 ms beträgt der Beitrag −3,25 mV, bei 24 ms noch −0,5 mV. Sonst bleibt alles gleich. „H senkt den ersten Messwert stärker als zuvor. Darum muss die Bewegung jetzt noch schwächer sein.“ Prüfe beide Sätze aus diesem fiktiven Bericht. Vergleiche dazu die Werte am Ziel von H mit denen bei aktiver Bahn aus Teil A.\n\n---\n\nSchick deine Lösung gern als eine zusammenhängende Abgabe. Wenn du nur einen Teil schickst, frage ich nach, ob noch etwas folgt. Ich bewerte erst, wenn du alles abgegeben hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: „Ein spitzer Stein unter der Pfote“**\n\n**A · Die Bewegung**\n\n*Bahn still, Summation:*\n- Bei 18 ms wirkt nur der erste Impuls von P: +7,5 mV. Das reicht weder für M (13,5 mV) noch für N (16,5 mV).\n- Bei 24 ms gilt: 4,5 + 7,5 + 5,5 = 17,5 mV.\n- Zwischen 18 und 24 ms steigt die Summe geradlinig von 7,5 auf 17,5 mV. Danach klingt sie ab. Der höchste Wert ist also 17,5 mV.\n- 17,5 ≥ 13,5, also feuert M. 17,5 ≥ 16,5, also feuert N. Beide Gruppen ziehen.\n- Die zeitliche Summation ist die Addition der beiden P-Impulse. Die räumliche Summation ist die Addition von P und Q an verschiedenen Synapsen.\n- Der erste Beitrag von P ist von 7,5 auf 4,5 mV gesunken. Er hat 7,5 − 4,5 = 3,0 mV verloren, das sind 40 %.\n\n*Bahn aktiv, Ende von H:*\n- Bei 24 ms gilt: 17,5 − 3,25 = 14,25 mV am Ziel von H. Bei 18 ms wirkt H nicht, dort bleibt es bei 7,5 mV.\n- Endet H an M, hat M 14,25 mV. Das ist über 13,5, also feuert M weiter. N hat 17,5 mV und feuert auch. Beide Gruppen ziehen, die Bahn würde nichts ändern.\n- Endet H an N, hat N 14,25 mV. Das ist unter 16,5, also feuert N nicht. M hat 17,5 mV und feuert. Nur eine Gruppe zieht.\n- Also endet H an N.\n- Die stumme Zelle N bleibt beim höchsten Potenzial 16,5 − 14,25 = 2,25 mV unter ihrer Schwelle.\n\n*Warum Erregung und Hemmung:*\n- Ohne Hemmung ziehen immer beide Gruppen. Die Zugkraft ließe sich dann nicht verringern.\n- Ohne Erregung gäbe es kein Signal, das H abschwächen könnte.\n- Ohne die Synapsen von Q gilt bei stiller Bahn: 4,5 + 7,5 = 12 mV. Das ist der höchste Anstieg. Er liegt unter 13,5 und unter 16,5, also zieht dann keine Gruppe. Q bringt also erst beide Gruppen über die Schwelle.\n- Erst die Hemmung durch H an N nimmt eine Gruppe wieder heraus. So wird die Kraft bei gleichem Reiz von „beide Gruppen“ auf „eine Gruppe“ verändert.\n\n**B · Ein anderer Zeitpunkt**\n\nAm Ziel von H gilt:\n- Bei 18 ms: 7,5 − 3,25 = 4,25 mV.\n- Bei 24 ms: 17,5 − 0,5 = 17,0 mV.\n- Dazwischen steigt die Summe geradlinig. Der höchste Wert ist 17,0 mV.\n\n*Satz 1: „H senkt den ersten Messwert stärker als zuvor.“* Das stimmt. In A war H bei 18 ms ohne Beitrag, jetzt sind es −3,25 mV. Der Messwert fällt von 7,5 auf 4,25 mV.\n\n*Satz 2: „Darum muss die Bewegung jetzt noch schwächer sein.“* Das stimmt nicht.\n- Entscheidend ist der höchste Wert bei 24 ms. Dort hemmt H nur noch mit −0,5 statt −3,25 mV.\n- Der höchste Wert am Ziel von H liegt jetzt bei 17,0 mV statt 14,25 mV.\n- Endet H an N, liegt N mit 17,0 mV um 0,5 mV über der Schwelle von 16,5 mV und feuert. Endet H an M, feuert M mit 17,0 mV erst recht.\n- In beiden Fällen feuern M und N, und beide Gruppen ziehen. Die Bewegung ist also nicht schwächer, sondern so stark wie bei stiller Bahn.\n- Der Schluss aus dem ersten Messwert ist falsch, weil das Feuern vom Maximum abhängt, nicht vom frühen Wert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und „Ein spitzer Stein unter der Pfote“ ist damit gemeistert.\n\n**Bewertung der Teile**\n\n- **A1, Summation (3 von 3):** Bei 18 ms reichen 7,5 mV für keine der beiden Zellen. Bei 24 ms ergibt 4,5 + 7,5 + 5,5 = 17,5 mV. Die zeitliche Summation (zwei P-Impulse) und die räumliche Summation (P und Q) hast du richtig getrennt. Der Verlust des ersten P-Beitrags beträgt 3,0 mV.\n- **A2, Ende von H (3 von 3):** Du hast beide Verschaltungen verglichen. Endet H an M, feuern M und N weiter. Das widerspricht der Beobachtung, dass nur eine Gruppe zieht. Also endet H an N, das 2,25 mV unter der Schwelle bleibt.\n- **A3, beide Synapsentypen (3 von 3):** Ohne Q bleibt der höchste Anstieg bei 12 mV, und keine Gruppe zieht. Ohne Hemmung würden immer beide Gruppen ziehen. Erst die gezielte Hemmung von N nimmt eine Gruppe heraus und stuft so die Kraft ab.\n- **B, Prüfung der beiden Sätze (3 von 3):** Der erste Satz stimmt, denn bei 18 ms bleiben nur 4,25 statt 7,5 mV. Der zweite Satz ist falsch. Entscheidend ist der Höchstwert bei 24 ms, und der liegt mit 17,0 mV über beiden Schwellen. Deshalb ziehen beide Gruppen.\n\nDie Musterlösung kommt zum selben Ergebnis wie du, auch bei den Zwischenwerten (14,25 mV, 2,25 mV, 12 mV, 4,25 mV und 17,0 mV). Besonders gut war, dass du in Teil B nicht auf den frühen Messwert hereingefallen bist und mit dem Maximum argumentiert hast.\n\n**Wie geht es weiter?** Das nächste Thema ist „Zelluläre Lernprozesse“. Es geht darum, was sich beim Üben zwischen zwei Nervenzellen verändern kann, zum Beispiel neue Kontakte, mehr Botenstoff oder mehr Rezeptoren. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c1262ffc-f072-53d4-b1ae-56a8b39dc81a",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "347110a1-1d2e-5195-8acc-64e7e3893ce5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 21.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,745 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "33e8abdf-0a99-5728-8884-2bf58454da74",
+ "label": "competition-and-ecological-niches",
+ "title": "Konkurrenz und ökologische Nischen",
+ "taskId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+ "contentSha256": "sha256:34395533f9f0ae8e70a82a29894d055e81afb280db2dbdc50bd2f161e7b638fd",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 63: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving the goal.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:80c6e1ad16daaa26a7749a83d0f8538d46258748c53b401bfa83e3f289f6e233",
+   "sha256": "sha256:381f7347fdb748a1327d150a2e26f9ecca6617b1fbcaf360c88807013161461c",
+   "bytes": 496405,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 59,
+   "firstGoalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+   "chosenBy": "backend",
+   "startedInTurn": 58
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+     "completed": true,
+     "turn": 60,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+     "completed": true,
+     "turn": 63,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 61,
+   "conversation": 15,
+   "stoppedAtGoalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 62,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3d630594c16cd9c6e62a54e4dfe72e5374dc1f4f3db64a749304c32476c9fa06",
+    "rubricRevision": "sha256:85e5de44db1b4399d06f7e31acf1d10f464131ae746cde842359e547546e1dd1",
+    "fingerprint": "sha256:39361a70113e3a36d65087190ad4d343a4e88ce906f878b19cdbb29b067d4908",
+    "passedAt": "2026-12-25T08:41:44.265711Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 64,
+   "taskCoverage": 1,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3d630594c16cd9c6e62a54e4dfe72e5374dc1f4f3db64a749304c32476c9fa06",
+    "rubricRevision": "sha256:85e5de44db1b4399d06f7e31acf1d10f464131ae746cde842359e547546e1dd1",
+    "fingerprint": "sha256:39361a70113e3a36d65087190ad4d343a4e88ce906f878b19cdbb29b067d4908",
+    "passedAt": "2026-12-25T08:41:44.265711Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+   "toTitle": "Trophische Beziehungen erklären",
+   "to": {
+    "block": "carbon-and-energy-in-food-webs",
+    "unitId": "e97ee57f-1a1a-5333-a22f-7c56b9e0a4d5"
+   },
+   "turn": 65,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 58,
+   "goalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 60,
+   "goalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 65,
+   "goalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 63,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I'm saving the goal."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:39:49.870Z",
+   "endedAt": "2026-12-25T08:40:24.434Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:40:25.152Z",
+   "endedAt": "2026-12-25T08:41:51.703Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f203fcdf-339e-5b76-be1d-fffa4706e506": "Beziehungen zwischen Lebewesen begründen",
+  "2d061f9f-bc88-51e0-af33-f6e8e00b2dee": "Ökologische Nische als Faktorengefüge erklären",
+  "8fec7df6-0d34-5a8c-9a9b-ce55a120f465": "Wer lebt unter der Rinde?",
+  "ea5d75af-d97f-593a-bea4-722a41d12eb8": "Trophische Beziehungen erklären",
+  "697381af-0bd8-5f48-a7a2-3fd895191a93": "Wenn das Meer zurückweicht"
+ },
+ "cost": {
+  "coachUsd": 0.6366,
+  "learnerUsd": 0.197,
+  "totalUsd": 0.8336
+ },
+ "startedAt": "2026-12-25T08:39:49.870Z",
+ "finishedAt": "2026-12-25T08:41:51.703Z",
+ "transcript": [
+  {
+   "index": 58,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Prüfung „Wenn das Meer zurückweicht\"**\n\n## A · Wasser in den Felsmulden\n\n**1. Toleranzkurve für K**\n\nRechenweg: Überlebende geteilt durch 300.\n- 39/300 = 13 %\n- 156/300 = 52 %\n- 258/300 = 86 %\n- 294/300 = 98 %\n- 273/300 = 91 %\n- 201/300 = 67 %\n- 57/300 = 19 %\n\nAchsen: x = Salzgehalt in g/L, y = Überlebende von K nach einer Woche in %.\n\nPunkte (Salz | Überleben): (5 | 0), (11 | 13), (17 | 52), (23 | 86), (29 | 98), (35 | 91), (41 | 67), (47 | 19), (53 | 0).\n\nDie Kurve ist glockenförmig, steigt bis 29 g/L an und fällt dann wieder.\n- **Minimum:** zwischen 5 und 11 g/L (bei 5 überlebt keiner, bei 11 noch 13 %).\n- **Optimum:** 29 g/L mit 98 %.\n- **Maximum:** zwischen 47 und 53 g/L (bei 47 überleben noch 19 %, bei 53 keiner).\n\nDie Grenzen lassen sich nur als Abschnitt von je 6 g/L angeben, weil zwischen den Testwerten nichts gemessen wurde. Ihr genauer Wert bleibt offen. Das Optimum ist nur auf die getesteten Stufen genau, es könnte knapp neben 29 liegen.\n\n**2. Becken mit R**\n\nBereiche für dauerhafte Fortpflanzung:\n- ohne R: 17 bis 41 g/L\n- mit R: 29 bis 41 g/L\n\nGesucht ist ein Wert, bei dem der Bestand ohne R hält und mit R fällt. Das trifft nur auf 17, 23 und 35 g/L zu, wobei von den Kandidaten nur 23 g/L dabei ist.\n- 11: fällt in beiden Fällen.\n- 23: hält ohne R, fällt mit R.\n- 41: hält in beiden Fällen.\n- 47: fällt in beiden Fällen.\n\nEs passt **23 g/L**.\n\nBegründung: Bei 23 g/L ist der Salzgehalt für K gut verträglich. Ohne R reicht der Nachwuchs, der Bestand hält. Mit R fressen beide denselben knappen Algenbelag. Wenn R dort besser mit dem Futter zurechtkommt, bekommt K weniger Nahrung. Dann gibt es weniger Nachwuchs, als die Eltern ersetzen müsste, und der Bestand fällt.\n\nDer Überlebenswert bei 23 g/L ist 86 %. Das heißt: Die einzelnen Tiere vertragen das Salz gut. Der Rückgang kommt also nicht vom Salzstress, sondern von der Konkurrenz. Das Überleben allein sagt nichts über die ökologische Potenz, denn die Potenz mit Konkurrenz ist enger.\n\n**3. Salzabgabe**\n\nDer Weg des Salzes: Es dringt in den Körper ein, löst sich in der Körperflüssigkeit und wird zur Haut transportiert. Die Hautzellen geben es nach außen ab.\n\n- **Morphologisch:** Die dünne Hautfläche liegt in vielen engen Falten. Das vergrößert die Fläche, durch die Salz abgegeben wird. Das ist der Bau.\n- **Physiologisch:** Die Hautzellen geben bei höherem Salzgehalt im Körper pro Stunde mehr Salz ab als zuvor. Das ist ein Vorgang, der sich nach dem Bedarf richtet.\n\nZusammenwirken: Die abgegebene Salzmenge ergibt sich ungefähr aus Fläche mal Abgabe pro Fläche und Stunde. Die Falten sorgen für viel Fläche, die Zellen für eine höhere Rate pro Fläche. Beides multipliziert sich.\n\nWirkung: Der Anstieg des Salzgehalts im Körper wird gebremst. Wenn Aufnahme und Abgabe gleich groß werden, bleibt der Salzgehalt im Körper etwa konstant und niedriger, als er ohne diese Anpassungen wäre. Bei sehr hohem Salzgehalt außen reicht das nicht mehr, deshalb gibt es ein Maximum.\n\n## B · Ein trockener Sommer\n\nRechenweg (Verdunstung 14 mm je Becken):\n- Flaches Becken: 14/38 = 0,368, also verliert es 36,8 % seines Wassers. Rest: 38 − 14 = 24 mm.\n- Tiefes Becken: 14/95 = 0,147, also verliert es 14,7 %. Rest: 95 − 14 = 81 mm.\n\nDie Salzmenge bleibt gleich, nur das Wasser wird weniger. Der Salzgehalt steigt deshalb um den Faktor Anfangstiefe durch Resttiefe:\n- Flach: 38/24 = 1,58, also etwa +58 %.\n- Tief: 95/81 = 1,17, also etwa +17 %.\n\nZur Anschauung bei 29 g/L Ausgangswert: Das flache Becken kommt auf 29 · 1,58 ≈ 46 g/L, das tiefe auf 29 · 1,17 ≈ 34 g/L.\n\nLeas Argument stimmt nur zur Hälfte. In beiden Becken steigt der Salzgehalt, das ist richtig. Gleich ist aber die **Menge** des verdunsteten Wassers (14 mm), nicht der **Anteil**. Die Anteile sind sehr unterschiedlich (37 % gegen 15 %). Für die Tiere steigt der Salzgehalt im flachen Becken also viel stärker.\n\nKlima und Beckentiefe wirken zusammen: Das Klima bestimmt, wie viel Wasser verdunstet. Die Tiefe bestimmt, wie stark sich das auf den Salzgehalt auswirkt. Im flachen Becken käme K mit 46 g/L nahe an das Maximum (zwischen 47 und 53 g/L), im tiefen blieben die Tiere im Bereich von Optimum und Potenz.\n\nGrenze der Vorhersage für den ganzen Sommer: Die Rechnung gilt nur für eine Regenpause mit 14 mm Verlust, ohne Zufluss, Regen oder Nachschub. Über einen ganzen Sommer können Regen, Hitze, Wellen bei Flut und die Tiere selbst alles verändern. Außerdem könnte das flache Becken ganz austrocknen, und dann stimmt die Rechnung nicht mehr. Der Salzgehalt in einem echten Becken ist auch nicht überall gleich.\n\n## C · Leben in Pflasterfugen\n\nIch habe den Versuch zu Hause in der Nähe gemacht.\n\n**Rohprotokoll**\n- Ort: ruhiger Fußweg im Park nahe meiner Wohnung\n- Datum und Zeit: 25.12.2026, 11:00 bis 11:30 Uhr\n- Wetter: bewölkt, etwa 6 °C, trocken, Boden leicht feucht\n- Abschnitte: je 2 m lang, beide im gleichen Licht (bewölkt, kein Schatten)\n- Suchzeit: je 10 Minuten\n- Messung der Fugenbreite mit Lineal an je 5 Stellen:\n  - Abschnitt 1 (schmal): 3, 3, 4, 3, 4 mm, Mittel 3,4 mm\n  - Abschnitt 2 (breit): 8, 9, 10, 9, 9 mm, Mittel 9,0 mm\n\nFunde:\n- Abschnitt 1: Moos an 6 Stellen. Keine Blütenpflanze.\n- Abschnitt 2: Moos an 9 Stellen, Breitwegerich 3 Rosetten, Vogelmiere 1 kleine Pflanze.\n\nAlles blieb stehen, ich habe nichts herausgerissen.\n\nWas schiefging: Beim ersten Abschnitt musste ich nach etwa 6 Minuten kurz unterbrechen, weil jemand vorbeiging. Ich habe die Zeit danach nachgeholt, sodass es 10 Minuten wurden. Im Winter sind viele Pflanzen klein und schwer zu bestimmen, die Bestimmung von Vogelmiere ist deshalb nur wahrscheinlich. Das Lineal misst nur auf etwa 1 mm genau.\n\n**Vergleich**\n- Schmale Fuge: 1 Gruppe (Moos).\n- Breite Fuge: 3 Gruppen (Moos, Breitwegerich, Vogelmiere).\n- Moos kommt in beiden vor, Blütenpflanzen nur in der breiten Fuge. Das passt zu den Beispieldaten (3 mm: nur Moos, 9 mm: Moos und Breitwegerich).\n\nEine mögliche Erklärung ist, dass in der breiten Fuge mehr Erde und Wasser liegen bleiben, sodass Wurzeln Platz finden. Das ist nur eine Vermutung, ich habe ja nur zwei Abschnitte an einem Weg verglichen, also kein Beweis.\n\nWeitere mögliche Einflussgröße: die Trittbelastung. Auf der Wegmitte treten mehr Leute als am Rand, und das schadet Pflanzen. Auch die Menge an Erde in der Fuge oder die Feuchtigkeit könnten eine Rolle spielen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Wenn das Meer zurückweicht“ mit **19,5 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung je Teil**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Toleranzkurve | 4 / 4 | Du hast die Prozentwerte richtig berechnet und die Achsen beschriftet. Optimum bei 29 g/L, Minimum zwischen 5 und 11 g/L, Maximum zwischen 47 und 53 g/L. Du hast auch begründet, dass die Grenzen nur als Abschnitt bestimmbar sind. |\n| A2 Rückwärtsfrage | 3,5 / 4 | Die Lösung 23 g/L, die Konkurrenz um den Algenbelag und die Einordnung des Überlebenswerts von 86 % stimmen. Abzug: Du schreibst, der Fall „hält ohne R, fällt mit R“ treffe auf 17, 23 und 35 g/L zu. Bei 35 g/L hält der Bestand aber auch mit R. |\n| A3 Salzabgabe | 4 / 4 | Die gefaltete Haut ist der Bau, die höhere Abgabe je Fläche ist der Vorgang im Körper. Du hast beides zusammengebracht und die Wirkung auf den Salzgehalt im Körper genannt. |\n| B Trockener Sommer | 4 / 4 | Die Wasseranteile stimmen: etwa 37 % im flachen und etwa 15 % im tiefen Becken. Lea setzt gleichen Pegelverlust mit gleichem Anteil gleich. Du hast außerdem eine sachliche Grenze der Prognose genannt. |\n| C Pflasterfugen | 4 / 4 | Dein eigenes Rohprotokoll enthält Ort, Zeit, Maße, Suchzeit und Funde. Der Vergleich passt, und du hast Trittbelastung und Erdmenge als weitere Einflussgrößen genannt. |\n\n**Zur Musterlösung:** Sie stimmt in allen Kernpunkten mit deiner Abgabe überein. Ein Detail ist knapper formuliert als bei dir. Bei 23 g/L sagt der hohe Überlebenswert wenig darüber, ob über Generationen genug Nachwuchs kommt. Das hast du im Kern auch so geschrieben.\n\nAls Nächstes käme das Lernziel „Beziehungen zwischen Lebewesen begründen“. Dort geht es um Konkurrenz, Räuber und Beute, Parasitismus und Symbiose. Passt das für dich, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+      "expectedStateVersion": 29,
+      "language": "de",
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "697381af-0bd8-5f48-a7a2-3fd895191a93",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 38.2
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen zwischen Lebewesen begründen\n\nDu hast die Grundlage „Beziehungen im Ökosystem“ schon belegt. Heute geht es darum, Beziehungen zwischen Lebewesen **anhand von Befunden zu begründen**. Es reicht nicht, ihnen nur einen Namen zu geben.\n\n**Kurz zur Idee:** Entscheidend sind drei Fragen:\n1. Welche Arten sind beteiligt (dieselbe oder verschiedene)?\n2. Wem nützt es, wem schadet es?\n3. Worum geht es dabei (etwas Knappes, Nahrung, enges Zusammenleben)?\n\nBeispiele vom Waldrand: Vertreiben sich Männchen vom knappen Nistplatz, spricht das für Konkurrenz. Gesang allein belegt das nicht, denn er kann auch Balz sein. Ein Vogel frisst eine Raupe: Räuber-Beute. Ein Darmwurm schädigt seinen lebenden Wirt: Parasitismus. Darmbakterien, die Nahrung bekommen und Vitamine liefern: Symbiose.\n\n**Deine Aufgabe: „Gedränge am Riff“**\n\nAm Korallenriff leben die erfundenen Fischarten S und T. Nur wenige Korallen bieten zwischen ihren Ästen Schutz. Fische der Art S vertreiben Artgenossen aus diesen Verstecken. Auch S und T jagen einander aus den Verstecken. Die Vertriebenen werden häufiger von einem größeren Fisch gepackt und verschluckt.\n\nEin kleiner Krebs lebt oft wochenlang bei demselben S. Er erhält Futterreste. Sein Warnsignal löst bei Gefahr die Flucht von S aus. Bei gleich vielen Angriffen entkommen S mit Krebs häufiger als S ohne Krebs. An manchen S sitzen außerdem kleine Fischläuse. Sie ernähren sich tagelang von der Haut und dem Schleim des lebenden Fisches. Befallene Fische verlieren dadurch an Masse.\n\na) Welche Beziehungen erkennst du am Streit um die Verstecke und bei den Angriffen? Begründe sie mit Arten und knapper Ressource.\nb) Vergleiche das Zusammenleben von S mit dem Krebs und mit den Fischläusen anhand der jeweiligen Folgen.\nc) Was könntest du über den Krebs noch sagen, wenn du nur wüsstest, dass er Futterreste erhält?\n\nProbiere es zuerst mit deinen eigenen Worten. Wenn du an einer Stelle unsicher bist, sag es, dann erkläre ich diesen Teil genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2d061f9f-bc88-51e0-af33-f6e8e00b2dee"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier mein Versuch:\n\n**a)**\n- Dass S Artgenossen aus den Verstecken vertreibt, ist **innerartliche Konkurrenz**. Es ist dieselbe Art, und die Ressource ist knapp, weil nur wenige Korallen Schutz bieten.\n- Dass S und T sich gegenseitig vertreiben, ist **zwischenartliche Konkurrenz**. Es sind zwei verschiedene Arten, die um dieselbe knappe Ressource (die Verstecke) streiten.\n- Der größere Fisch, der die Vertriebenen packt und verschluckt, steht in einer **Räuber-Beute-Beziehung** zu S und T. Er nutzt sie als Nahrung. Die Konkurrenz hat also eine Folge: Wer vertrieben wird, wird häufiger gefressen.\n\n**b)**\n- **Krebs und S:** Der Krebs bekommt Futterreste, S entkommt bei gleich vielen Angriffen häufiger. Beide haben einen Nutzen, und das Zusammenleben dauert wochenlang. Das spricht für **Symbiose** (+/+).\n- **Fischläuse und S:** Die Läuse ernähren sich tagelang von Haut und Schleim des lebenden Fisches. S verliert dadurch an Masse. Die Läuse haben einen Nutzen, S hat einen Schaden. Das ist **Parasitismus** (+/−).\n- **Vergleich:** In beiden Fällen leben die Partner eng zusammen, aber bei den Läusen schadet es S, beim Krebs nützt es beiden. Entscheidend sind also die Folgen für beide Seiten.\n\n**c)**\nWenn ich nur wüsste, dass der Krebs Futterreste erhält, wüsste ich nur, dass er einen Nutzen hat. Ob S einen Nutzen, einen Schaden oder gar keine Folge hat, wüsste ich nicht. Es könnte also eine Symbiose sein, aber auch eine Beziehung, bei der S weder nützt noch schadet. Parasitismus wäre eher unwahrscheinlich, weil der Krebs ja nur Reste nimmt und nicht vom lebenden Fisch frisst. Belegen kann ich aber keine der Beziehungen, solange ich die Folgen für S nicht kenne.",
+   "coach": [
+    "Das war sauber gearbeitet. Nach meiner Einschätzung ist dieses Lernziel („Beziehungen zwischen Lebewesen begründen“) damit gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Konkurrenz:** Du hast innerartliche und zwischenartliche Konkurrenz getrennt. Dabei hast du jeweils die Artzugehörigkeit und die knappen Verstecke als Grund genannt.\n- **Beutefang und Parasitismus:** Den größeren Fisch hast du als Räuber erkannt, der seine Beute verschluckt. Die Fischläuse hast du als Parasiten erkannt, die vom lebenden Fisch zehren und ihm schaden. Beide hast du über die Folgen für die Beteiligten begründet.\n- **Symbiose und ihre Grenze:** Beim Krebs hast du den Nutzen für beide Seiten belegt. Du hast auch gesehen, dass die Futterreste allein nur den Nutzen für den Krebs zeigen und die Folgen für S offenlassen.\n\nAls Nächstes steht „Ökologische Nische als Faktorengefüge erklären“ an. Es geht darum, wie biotische und abiotische Faktoren zusammen die Nische einer Art ausmachen und wer in einer Lebensgemeinschaft bleiben kann.\n\nPasst es dir, damit weiterzumachen, oder möchtest du noch bei Fragen zu den Beziehungen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f203fcdf-339e-5b76-be1d-fffa4706e506",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Dein Fortschritt ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ökologische Nische als Faktorengefüge erklären\n\nBei diesem Ziel geht es um ein Zusammenspiel. Biotische Faktoren (Räuber, Konkurrenten, Nahrungspflanzen) und abiotische Faktoren (Temperatur, Wasser) wirken gemeinsam auf ein Lebewesen. Aus diesem Gefüge ergibt sich die ökologische Nische einer Art. Sie bestimmt mit, welche Arten dauerhaft zur Biozönose gehören.\n\nDu hast die Voraussetzungen „Beziehungen im Ökosystem“ und „Abiotische Faktoren messen“ schon belegt. Darauf können wir aufbauen.\n\n**Aufgabe: Blüten in der Dämmerung**\n\nZwei erfundene Pflanzenarten, A und B, blühen auf derselben Geröllfläche. Bei beiden entstehen Samen nur, wenn ein Tier Pollen von einer anderen Pflanze derselben Art auf die Narbe überträgt (Fremdbestäubung).\n\n- Die Blüten von A sind nur abends offen, die von B nur morgens.\n- Der einzige Bestäuber ist ein Falter. Ab 16 °C fliegt er und bestäubt alle gerade offenen Blüten. Darunter ruht er.\n- Jede bestäubte Blüte bildet im Modell Samen.\n- Beide Pflanzenarten vertragen alle angegebenen Temperaturen.\n\nIn einem Jahr bildete nur A Samen. Zwei Tagesverläufe kommen infrage, und jeder wiederholt sich die ganze Blütezeit über:\n1. morgens 10 °C, abends 20 °C\n2. morgens und abends je 17 °C\n\n**Deine Fragen:**\n1. Welcher Verlauf passt zum Ergebnis? Begründe es.\n2. Erkläre an den Nischen der beiden Pflanzen, wie der Falter die Wirkung der Temperatur vermittelt.\n3. Beide Pflanzenarten leben nur einen Sommer, und ihre Samen keimen im nächsten Frühjahr. Im Boden liegen keine älteren Samen, und von außen kommen keine Pflanzen oder Samen hinzu. Wie verändert sich die Lebensgemeinschaft im Folgejahr, wenn die Samen von A keimen?\n\nSchreib mir gern deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir das Konzept mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ea5d75af-d97f-593a-bea4-722a41d12eb8"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welcher Verlauf passt?**\nVerlauf 1 passt. Morgens sind es nur 10 °C, also unter 16 °C. Der Falter ruht, und B (blüht nur morgens) wird nicht bestäubt, bildet also keine Samen. Abends sind es 20 °C, der Falter fliegt und bestäubt A. Bei Verlauf 2 wären es morgens und abends 17 °C, also beide Male über 16 °C. Dann würden A und B bestäubt und beide hätten Samen. Das passt nicht zum Ergebnis.\n\n**2. Wie vermittelt der Falter die Temperatur?**\nDie Temperatur wirkt nicht direkt auf die Pflanzen, denn beide vertragen alle Temperaturen. Sie wirkt über den Falter, einen biotischen Faktor. Die Nische von A umfasst die Blütezeit am Abend plus den Falter als Bestäuber. Die Nische von B umfasst die Blütezeit am Morgen plus denselben Falter. Ob die Bedingung erfüllt ist, hängt von der Temperatur zur jeweiligen Blütezeit ab. Bei 10 °C morgens fehlt B der Bestäuber, deshalb ist ihre Nische dann nicht erfüllt. A hat abends bei 20 °C alles, was sie braucht.\n\n**3. Folgejahr**\nIm Boden liegen nur Samen von A, und es kommen keine neuen von außen. Im Folgejahr keimt also nur A. B fehlt, weil sie keine Samen gebildet hat und einjährig ist. B stirbt damit auf der Geröllfläche aus. Die Biozönose besteht dann aus A und dem Falter (falls er dort bleibt). Ob A wieder Samen bildet, hängt davon ab, ob abends wieder mindestens 16 °C herrschen. Die Temperatur hat also über den Falter bestimmt, welche Art dauerhaft zur Lebensgemeinschaft gehört.\n\nIch bin mir bei Teil 3 nicht ganz sicher, ob der Falter im Modell wirklich bleibt, wenn B als Pflanze fehlt. Muss ich das annehmen?",
+   "coach": [
+    "All three criteria are met, so I'm saving the goal.",
+    "Starke Antwort: Dieses Lernziel („Ökologische Nische als Faktorengefüge erklären“) ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Temperaturverlauf:** Du hast Verlauf 1 richtig erschlossen. Bei 10 °C morgens ruht der Falter und B bleibt ohne Samen. Bei 20 °C abends fliegt er und bestäubt A. Bei Verlauf 2 hätten beide Arten Samen gebildet.\n- **Nischen und Falter:** Die Temperatur wirkt nicht direkt, denn beide Pflanzen vertragen sie. Sie wirkt über den Falter als biotischen Faktor, und zwar zur jeweiligen Blütezeit. Damit hast du abiotische und biotische Faktoren als Gefüge erklärt.\n- **Folgejahr:** Ohne Samen von B und ohne Zufuhr von außen keimt nur A. B stirbt dort aus, und die Biozönose verändert sich.\n\n**Zu deiner Rückfrage:** Du musstest nichts annehmen. Der Falter ist im Modell vorgegeben, und über sein Verhalten ist nichts angegeben. Es war richtig, ihn mit „falls er bleibt“ offen zu lassen.\n\n**Wie geht es weiter?** Das nächste Ziel ist „Wer lebt unter der Rinde?“. Es ist eine Prüfung mit 12 Punkten. Du bearbeitest sie allein und gibst sie einmal ab. Während der Bearbeitung gebe ich keine Hinweise. Ist es für dich okay, damit weiterzumachen, oder möchtest du vorher noch bei Fragen zur ökologischen Nische bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2d061f9f-bc88-51e0-af33-f6e8e00b2dee",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer lebt unter der Rinde?\n\nDas ist eine Prüfung mit maximal 12 Punkten. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Du kannst schriftlich antworten. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen.\n\n---\n\n**A · Brut unter der Rinde.** In diesem erfundenen Fall legen Weibchen der Käferarten K und L ihre Eier in Rindenspalten. Jedes Weibchen besetzt höchstens eine Spalte, in die dann kein anderes Weibchen mehr legen kann. Alle Spalten sind für beide Arten geeignet. Im Versuch werden nur die Zahl der Spalten und die Zahl und Art der Weibchen geändert. Die Beispieldaten zeigen, wie viele Weibchen in wiederholten Versuchen im Mittel zur Eiablage kamen.\n\n| Weibchen zu Beginn | bei 18 Spalten | bei 36 Spalten |\n| --- | --- | --- |\n| 12 K | 12 K | 12 K |\n| 12 L | 12 L | 12 L |\n| 24 K | 18 K | 24 K |\n| 12 K und 12 L | 11 K und 7 L | 12 K und 12 L |\n\nUnterscheide die Formen der Konkurrenz in den beiden letzten Reihen. Begründe sie mit den Chancen auf Eiablage im Vergleich zu den ersten Reihen. Wozu dient der Vergleich mit mehr Spalten?\n\nUnter der Rinde lebt auch die Milbe M. Sie saugt tagelang Körperflüssigkeit aus den lebenden Larven von K, den Jungtieren der Käfer. Befallene Larven wachsen langsamer. Eine zweite Milbenart P lebt während der Brutzeit eng mit K zusammen. Erwachsene K tragen P in neue Spalten, die P allein kaum erreicht. Dort tötet und frisst P viele M. Bei gleichem anfänglichem Befall überleben mit P mehr Larven von K als ohne P.\n\nOrdne die Beziehungen zwischen M und K, P und M sowie P und K anhand der Folgen für beide Partner ein. Erkläre dabei, warum ein Vorteil für P allein noch keine eindeutige Zuordnung erlaubt.\n\nIn einem weiteren Versuch starten gleich große Gruppen von K-Larven mit gleich vielen M je Larve. Kurze Zeit später sind nur noch in der Gruppe mit P wenige M übrig. In der Kontrollgruppe ohne P bleiben viele M. Beide Gruppen hatten dieselbe Temperatur. Sonst waren die Bedingungen gleich. P jagt im Modell bei Wärme und ruht bei Kühle. Nur wenn P jagt, verringert es die Zahl der M. Leite aus dem Vergleich ab, ob der Versuch unter warmen oder kühlen Bedingungen lief. Warum ist die anfänglich gleiche Zahl von M für diesen Schluss wichtig?\n\n**B · Alte Stämme.** In den Rindenspalten an lebenden und an abgestorbenen Stämmen schlüpfen Larven beider Käferarten. K-Larven fressen lebendes Gewebe unter der Rinde. L-Larven fressen einen Pilz, der erst an abgestorbenen Stämmen wächst. Auf einer sonnigen Fläche liegen Stämme, die schon länger abgestorben sind und an denen der Pilz wächst. Ihre Rinde wird tagsüber so heiß, dass L-Larven selbst bei genügend Futter sterben. Im Schatten bleibt sie kühl genug.\n\n„Beide Arten schlüpfen am selben Stamm“, meint Jona. „Sie haben also dieselbe ökologische Nische. Wenn wir die abgestorbenen Stämme beschatten, können sich dort beide Arten auf Dauer fortpflanzen.“ Prüfe Jonas Schluss. Erkläre anhand der biotischen und abiotischen Bedingungen für die Larven, wie die Nischen der Käfer die Lebensgemeinschaft an den beschatteten Stämmen mitbestimmen. Nenne eine Beobachtung, mit der du dauerhafte Fortpflanzung vor Ort von bloßem Zuzug unterscheiden könntest.\n\n---\n\nSag mir Bescheid, wenn du alles abgeben möchtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Wer lebt unter der Rinde?**\n\n**A · Brut unter der Rinde**\n\n**Konkurrenzformen (die beiden letzten Reihen)**\n\nIch vergleiche mit den ersten beiden Reihen, in denen jeweils nur eine Art mit 12 Weibchen vorkommt. Dort kommen bei 18 Spalten alle 12 Weibchen zur Eiablage, die Chance liegt bei 100 %.\n\n- **Reihe 3 (24 K bei 18 Spalten):** Nur 18 von 24 K kommen zum Zug, das sind 75 %. Gegenüber 100 % bei 12 K ist die Chance gesunken. Die Weibchen derselben Art konkurrieren um die knappen Spalten. Das ist **intraspezifische Konkurrenz**.\n- **Reihe 4 (12 K und 12 L bei 18 Spalten):** Es kommen 11 von 12 K (etwa 92 %) und 7 von 12 L (etwa 58 %) zum Zug. Beide Arten haben gegenüber den 100 % der Einzelversuche verloren. Die Arten konkurrieren also um dieselbe Ressource, und das ist **interspezifische Konkurrenz**. Sie ist ungleich verteilt: K verliert wenig, L verliert viel. K setzt sich also besser durch.\n\nBeides ist Konkurrenz um eine begrenzte Ressource, nämlich die Spalten. Jedes Weibchen belegt eine Spalte, danach ist sie für andere weg.\n\n**Wozu die 36 Spalten?** Bei 36 Spalten kommen in jeder Reihe alle Weibchen zur Eiablage, auch bei 24 K und bei 12 K plus 12 L. Die Spaltenzahl ist die einzige geänderte Bedingung. Der Vergleich zeigt also, dass die Knappheit der Spalten die Ursache der Verluste ist. Die Art, andere Eigenschaften oder der Zufall sind es nicht. Er dient als Kontrolle ohne Engpass.\n\n**Beziehungen M, K und P**\n\n- **M und K:** Die Milbe M saugt an lebenden Larven, die Larven überleben aber und wachsen nur langsamer. M profitiert (+), K wird geschädigt (−). Das ist **Parasitismus**.\n- **P und M:** P tötet und frisst M. P hat einen Vorteil (+), M einen Nachteil (−). Das ist **Räuber-Beute-Beziehung**.\n- **P und K:** K trägt P in neue Spalten, das nützt P (+). Mit P überleben mehr Larven von K, weil P die Milben M frisst, das nützt K (+). Beide haben also einen Vorteil, und die Beziehung ist **Mutualismus**. Der Vorteil für K kommt indirekt über die Verringerung von M zustande.\n\n**Warum reicht der Vorteil für P allein nicht?** Einen Vorteil hat P in mehreren Beziehungen. Bei Parasitismus nützt es P und schadet K. Bei Kommensalismus nützt es P und ist für K egal. Bei Mutualismus nützt es beiden. Erst die Folge für den Partner K entscheidet über die Zuordnung. Hier ist sie positiv.\n\n**Versuch mit P**\n\nDer Versuch lief unter **warmen** Bedingungen. Nur in der Gruppe mit P sind wenige M übrig, in der Kontrollgruppe ohne P bleiben viele. Die Abnahme geht also auf P zurück, und P muss gejagt haben. Laut Modell jagt P nur bei Wärme. Bei Kühle ruht P, und beide Gruppen hätten ähnlich viele M behalten. Die Temperatur war in beiden Gruppen gleich, deshalb erklärt sie den Unterschied nicht, sie ist nur die Bedingung, unter der P jagen kann.\n\n**Warum gleiche Anfangszahl M?** Nur wenn beide Gruppen mit gleich vielen M je Larve starten, lässt sich der Unterschied am Ende auf P zurückführen. Bei verschiedenen Startzahlen könnte der Unterschied schon vorher bestanden haben, und der Schluss auf Jagd und damit auf Wärme wäre nicht sicher.\n\n**B · Alte Stämme**\n\n**Jonas Schluss ist nicht richtig.** Dass beide Arten am selben Stamm schlüpfen, heißt nur, dass sie denselben Ort nutzen. Die ökologische Nische umfasst alle biotischen und abiotischen Faktoren, die eine Art braucht und verträgt. Der Ort ist nur ein Teil davon.\n\n- **Biotisch (Nahrung):** K-Larven fressen lebendes Gewebe unter der Rinde. Das gibt es an abgestorbenen Stämmen nicht mehr. L-Larven fressen den Pilz, der erst an abgestorbenen Stämmen wächst. Die Nischen unterscheiden sich also bei der Nahrung.\n- **Abiotisch (Temperatur):** Auf der sonnigen Fläche wird die Rinde so heiß, dass L-Larven sterben, auch bei genug Futter. Im Schatten ist es kühl genug, die Temperaturbedingung der L-Larven ist dort erfüllt.\n\n**Folgen für die beschatteten abgestorbenen Stämme:** Für L sind Pilz und Temperatur erfüllt, L kann sich dort dauerhaft fortpflanzen. Für K fehlt das lebende Gewebe, die Larven finden keine Nahrung, und K kann sich dort **nicht** dauerhaft fortpflanzen. Das Beschatten löst nur das Temperaturproblem von L, ändert aber nichts an der Nahrung von K. Beide Arten können also nicht auf Dauer dort leben. Die Lebensgemeinschaft dort besteht aus L (mit Pilz), die Nischen bestimmen also mit, wer dazugehört. Dass K-Weibchen vielleicht trotzdem dort Eier legen, ändert daran nichts, die Larven würden verhungern.\n\n**Beobachtung zur Unterscheidung:** Ich würde an den beschatteten Stämmen prüfen, ob dort Larven von L in verschiedenen Stadien vorkommen und ob aus ihnen Jungkäfer schlüpfen, die in der nächsten Generation selbst wieder Eier legen. Das ist dauerhafte Fortpflanzung. Bei bloßem Zuzug fänden sich nur erwachsene Käfer von außen, aber keine Larven und keine neue Generation.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten.** Die Prüfung „Wer lebt unter der Rinde?“ ist bestanden. In meiner Einschätzung ist das Lernziel gemeistert und gespeichert.\n\n**Bewertung der Teile**\n\n- **A1, Konkurrenzformen (3/3):** Du hast die Reihen mit den jeweiligen Einzelversuchen verglichen. Bei 24 K kommen nur 75 % zum Zug, das ist innerartliche Konkurrenz. In der gemischten Gruppe verlieren beide Arten Plätze, das ist zwischenartliche Konkurrenz. Dass sie bei L stärker ausfällt, hast du richtig bemerkt. Die 36 Spalten hast du als Kontrolle ohne Engpass erklärt.\n- **A2, Beziehungen (3/3):** M und K sind Parasitismus, P und M Räuber-Beute, P und K Symbiose. Bei dir heißt das Mutualismus, und das ist gleichwertig. Du hast die Einordnung an den Folgen für beide Partner begründet. Auch dass der Vorteil für P allein mehrdeutig ist, hast du richtig erklärt. Dein indirekter Weg über die Verringerung von M passt zur Musterlösung.\n- **A3, Rückwärtsschluss (3/3):** Der Versuch lief unter warmen Bedingungen, weil P nur dann jagt. Du hast außerdem begründet, dass die gleiche Anfangszahl M einen schon vorher bestehenden Unterschied ausschließt.\n- **B, Alte Stämme (3/3):** Du hast Jonas Gleichsetzung von „gleicher Ort“ und „gleiche Nische“ widerlegt. Dazu hast du Nahrung (Pilz gegenüber lebendem Gewebe) und Temperatur zusammen betrachtet. Danach kann L im Schatten Nachwuchs aufziehen, K aber nicht. Als Beobachtung hast du Larvenstadien und Jungkäfer mit eigener Eiablage genannt. Das trennt dauerhafte Fortpflanzung vor Ort vom Zuzug.\n\nDie Musterlösung wählt bei P und K den Begriff Symbiose und bei der Dauerhaftigkeit eine Verfolgung über mehrere Generationen. Beides ist mit deinen Antworten gleichwertig.\n\n**Wie geht es weiter?** Das nächste Ziel ist „Trophische Beziehungen erklären“. Dabei geht es um Nahrungsnetze, Energiefluss und die Folgen für Populationen. Ist es für dich okay, damit weiterzumachen, oder möchtest du vorher noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8fec7df6-0d34-5a8c-9a9b-ce55a120f465",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea5d75af-d97f-593a-bea4-722a41d12eb8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 30.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,941 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "859ca116-1981-5519-be2b-457dd7a2b14e",
+ "label": "mating-and-competition-in-primates",
+ "title": "Paarung und Konkurrenz bei Primaten",
+ "taskId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+ "contentSha256": "sha256:0d5094eca9481ba69189eb6a279c45761efa06ba523531bfe8729b025509b599",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5f4c9afb485d64ddd0695009773ddd653edb8893a513b5a5879cb4c8506d92aa"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-5945737d",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "mating-and-competition-in-primates",
+   "how-sensory-cells-convert-stimuli"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 22,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-5945737d/manual/walk-manual-transcript-22.json",
+   "finalSha256": "sha256:bd052c25e0e4b56f5bff07defdaeae297adf0144b4423fc7c2f5f9b38af0c0a9",
+   "sha256": "sha256:e79808ec5a3d203a97f308d5681f223bd6d617481bb86c767b7c2192f481fc7f",
+   "bytes": 91723,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:711b243d014033dff91c5093b3b670c5b50a1b5a1503747e23a7c41c333f74af",
+    "rubricRevision": "sha256:de601a16ac5b977cfd5c13d399319d4c1de03ae0351621034bfe5333be7dd2ca",
+    "fingerprint": "sha256:62f2f8575058efbe148e40e911b11e91a7f3c8a60db6d95ec0fd84dba75e1719",
+    "passedAt": "2026-12-25T10:21:49.649445Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:711b243d014033dff91c5093b3b670c5b50a1b5a1503747e23a7c41c333f74af",
+    "rubricRevision": "sha256:de601a16ac5b977cfd5c13d399319d4c1de03ae0351621034bfe5333be7dd2ca",
+    "fingerprint": "sha256:62f2f8575058efbe148e40e911b11e91a7f3c8a60db6d95ec0fd84dba75e1719",
+    "passedAt": "2026-12-25T10:21:49.649445Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+   "toTitle": "Rezeptorpotenziale und Sinneszellen",
+   "to": {
+    "block": "how-sensory-cells-convert-stimuli",
+    "unitId": "8f5b81fe-1059-542f-9fd3-eb1989487f7e"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:19:02.972Z",
+   "endedAt": "2026-12-25T10:20:18.134Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:20:18.934Z",
+   "endedAt": "2026-12-25T10:22:17.657Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a305bb18-69a3-5d92-9cfa-abf94b2eb051": "Sozialverhalten von Primaten untersuchen",
+  "89b627cd-ee66-5bd2-9c24-c513ec2f8560": "Primaten-Sozialverhalten für menschliches Verhalten kritisch analysieren",
+  "3458f275-72d0-54e4-abde-0a5ad4bb28e1": "Stimmen am Waldrand",
+  "78748ef2-93fb-5ec3-8c1e-90e42b9ea863": "Rezeptorpotenziale und Sinneszellen"
+ },
+ "cost": {
+  "coachUsd": 0.7935,
+  "learnerUsd": 0.2239,
+  "totalUsd": 1.0174
+ },
+ "startedAt": "2026-12-25T10:19:02.972Z",
+ "finishedAt": "2026-12-25T10:22:17.657Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sozialverhalten von Primaten untersuchen\n\nWir machen mit dem nächsten Ziel weiter. Es geht darum, wie man das Verhalten von Primaten erklärt.\n\nUnter einem Obstbaum sitzen Schimpansen. Einer teilt mit den Fingern das Fell eines anderen und sucht die Haare ab. Ein dritter sitzt daneben. Warum beginnt die Fellpflege gerade mit diesem Partner?\n\nZwei Begriffe helfen dir dabei:\n- **Exogen** heißt, der Einfluss kommt von außen. Ein Beispiel: Ein Partner rückt heran und dreht dem anderen den Rücken zu.\n- **Endogen** heißt, der Einfluss kommt aus dem Tier selbst. Beispiele sind die Erregung oder die Erinnerung an frühere Begegnungen.\n\nBeobachten kannst du nur, wer sich wem nähert und wer mit der Fellpflege beginnt. „Die beiden mögen sich“ kannst du nicht beobachten.\n\n**Erste Frage:** Welche äußeren und welche inneren Einflüsse könnten dafür sorgen, dass die Fellpflege gerade mit diesem Partner beginnt? Schreib einfach deine erste Idee auf. Wenn dir das Thema noch neu ist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a305bb18-69a3-5d92-9cfa-abf94b2eb051"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78748ef2-93fb-5ec3-8c1e-90e42b9ea863"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Äußere Einflüsse könnten sein, dass der Partner nah sitzt und sich zuerst nähert oder ihm den Rücken zuwendet, oder dass er in der Rangordnung hoch steht und die anderen in der Nähe sind. Innere Einflüsse wären die Erinnerung daran, dass dieser Partner früher schon Fellpflege erwidert hat, oder eine hohe Erregung bzw. Anspannung, die das Tier durch Kontakt abbauen will.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast äußere und innere Einflüsse sauber getrennt:\n- **Exogen:** die Nähe des Partners, seine Annäherung und sein Rang.\n- **Endogen:** die Erinnerung an frühere Fellpflege und die Anspannung.\n\nDie Erinnerung ist ein feiner Punkt. Die frühere Begegnung war ein äußeres Ereignis, die Erinnerung daran wirkt jetzt aber im Tier.\n\nAls Nächstes geht es darum, solche Erklärungen mit Daten zu prüfen. Hier eine Aufgabe dazu:\n\n**Ein Platz am Futter**\nBei einer erfundenen Affenart konkurrieren Gruppenmitglieder um Früchte. Das Obst steht einmal in einer einzelnen Schale bereit und einmal in mehreren weit verteilten Schalen. Eine durchsichtige Tür trennt die Tiere zunächst vom Obst. Die Menge an Obst bleibt gleich. Neben dem beobachteten Tier sitzt jeweils derselbe Artgenosse. Die Reihenfolge der beiden Schalenanordnungen wechselt nach dem Zufall. Vor dem Öffnen zählt man, wie viele Tiere dem Nachbarn die Zähne zeigen. Das gilt bei dieser Art als Drohen.\n\nVor der üblichen Fütterung drohen bei einer Schale 26 von 32 Tieren, bei verteilten Schalen 10 von 32. Nach der Fütterung sind es 19 von 32 und 17 von 32. Das sind Beispieldaten.\n\n1. Vergleiche die Zahlen. Erkläre die Unterschiede durch das Zusammenspiel einer äußeren Bedingung und eines möglichen inneren Zustands. Warum könnte sich das Drohen bei einer Schale eher lohnen?\n2. Immer morgens wurde vor dem Füttern beobachtet, immer abends danach. Erkläre das Problem und schlage einen Vergleich vor, der die Deutungen besser trennt, ohne eine Mahlzeit auszulassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich der Zahlen**\n\nVor der Fütterung drohen bei einer Schale 26 von 32 Tieren (ca. 81 %), bei verteilten Schalen nur 10 von 32 (ca. 31 %). Der Unterschied beträgt etwa 50 Prozentpunkte. Nach der Fütterung sind es 19 von 32 (ca. 59 %) und 17 von 32 (ca. 53 %). Der Unterschied ist dort nur etwa 6 Prozentpunkte, also fast verschwunden.\n\nErklärung: Die äußere Bedingung ist die Verteilung des Futters. Bei einer Schale ist das Futter an einem Ort konzentriert und lässt sich leicht von einem Tier beanspruchen. Wer den besten Platz bekommt, hat mehr davon. Der mögliche innere Zustand ist Hunger bzw. Erregung und Erwartung vor dem Fressen, vielleicht auch die Erinnerung, dass man sich den Platz früher gegen andere erkämpfen musste. Bei einer Schale kommen beide zusammen: Der Hunger ist hoch, und Drohen kann den Nachbarn vom Platz abhalten, deshalb lohnt es sich. Bei verteilten Schalen kann jedes Tier einfach ausweichen und sich eine eigene Schale suchen, Drohen bringt kaum etwas und kostet nur Energie und Risiko. Nach der Fütterung ist der Hunger gesunken, und die Schalenanordnung spielt für die Tiere weniger eine Rolle. Deshalb unterscheiden sich die Werte kaum. Dass nach dem Fressen trotzdem noch viel gedroht wird, könnte an anderen Gründen liegen, zum Beispiel an Rangkonflikten. Das kann ich aus den Daten allein aber nicht sagen.\n\n**2. Problem mit Morgen und Abend**\n\nDie Tageszeit ist mit dem Zustand vor bzw. nach der Fütterung vermischt (Störvariable). Wenn morgens mehr gedroht wird, kann das am Hunger liegen, aber genauso an der Tageszeit, etwa an Aktivität, Licht, Temperatur oder dem Rhythmus der Tiere. Ich kann beides nicht trennen, deshalb weiß ich nicht, ob der Hunger oder die Uhrzeit der Grund ist.\n\nVorschlag: Die Tageszeit konstant halten und nur den Hunger ändern. Alle Beobachtungen finden zur gleichen Tageszeit statt, zum Beispiel jeweils vor der Mahlzeit um 9 Uhr, aber an verschiedenen Tagen. Eine Gruppe von Tagen bekommt die Mahlzeit wie üblich, bei der anderen Gruppe wird die Mahlzeit etwas früher gegeben, sodass man vor oder nach dem Fressen zur gleichen Uhrzeit beobachtet. Alternativ wechselt man die Reihenfolge: An der Hälfte der Tage beobachtet man vor der Fütterung morgens und nach der Fütterung abends, an der anderen Hälfte wird die Fütterungszeit getauscht, sodass die Fütterung abends zuerst kommt. So sind Tageszeit und Fütterungszustand nicht mehr gekoppelt. Zusätzlich wiederholt man alles an mehreren Tagen und lässt die Reihenfolge nach Zufall wechseln, damit einzelne Tage keinen Ausschlag geben.",
+   "coach": [
+    "Diese Aufgabe hast du sehr gut gelöst:\n\n- **Zahlen:** Du hast Prozentwerte und Unterschiede korrekt verglichen. Vor der Fütterung sind es etwa 50 Prozentpunkte Unterschied, danach nur noch etwa 6.\n- **Verbindung von außen und innen:** Du hast die Verteilung des Futters (außen) mit Hunger und Erwartung (innen) verknüpft. Du hast auch erklärt, warum sich Drohen bei einer Schale eher lohnt.\n- **Vorsicht bei der Deutung:** Du hast gesagt, dass die Daten allein die restlichen Drohungen nach dem Fressen nicht erklären.\n- **Tageszeit:** Du hast sie als Störvariable erkannt. Außerdem hast du einen Vergleich entworfen, der Tageszeit und Fütterungszustand entkoppelt. Er arbeitet mit vertauschter Reihenfolge, Zufall und Wiederholung.\n\nDamit ist diese Aufgabe abgeschlossen. Für das ganze Lernziel fehlen noch zwei Aspekte:\n\n1. **Hormonmessung:** Bei wilden Schimpansen fand man im Urin im Mittel mehr Oxytocin nach der Fellpflege mit einem eng verbundenen Partner. Der Vergleich waren die Fellpflege mit einem Partner ohne enge Bindung und eine Zeit ohne Fellpflege.\n2. **Konkurrenz um Paarungen:** Hier kommt es auf Körper und Umgebung an.\n\n**Nächste Aufgabe:**\n\na) Jemand schließt aus dem Urinbefund: „Mehr Oxytocin hat die Fellpflege ausgelöst.“ Beurteile diesen Schluss. Nenne mindestens zwei alternative Deutungen, die zu denselben Daten passen würden.\n\nb) Bei manchen Primaten bleiben die Weibchen dicht beieinander. Bei anderen sind sie weit verstreut und gleichzeitig fruchtbar. Unter welcher Bedingung hat ein sehr großes, kräftiges Männchen einen Vorteil, und unter welcher nicht? Erkläre, warum. Sag auch, woran du diesen Vorteil messen würdest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Beurteilung des Schlusses**\n\nDer Schluss ist nicht gerechtfertigt. Der Urinbefund zeigt nur einen Zusammenhang: Nach der Fellpflege mit einem eng verbundenen Partner ist im Mittel mehr Oxytocin im Urin. Eine Ursache-Wirkung-Richtung kann man daraus nicht ablesen. Außerdem wird \"ausgelöst\" behauptet, obwohl nur nach der Fellpflege gemessen wurde.\n\nAlternative Deutungen, die zu denselben Daten passen:\n1. **Umgekehrte Richtung:** Schon vorher hohes Oxytocin könnte dazu führen, dass ein Tier mit einem vertrauten Partner Fellpflege beginnt. Die Fellpflege wäre dann die Folge, nicht die Ursache.\n2. **Dritte Größe:** Die enge Bindung selbst, also Vertrautheit, geringe Anspannung oder Nähe, könnte sowohl mehr Oxytocin als auch mehr Fellpflege bewirken. Die Fellpflege wäre dann nur ein Begleiter.\n3. **Andere Begleitumstände:** Körperkontakt, Ruhe oder Fressen in der Zeit der Fellpflege könnten das Oxytocin erhöhen, nicht die Fellpflege an sich. Dazu passt auch, dass die Vergleichszeit ohne Fellpflege sich in Ruhe, Nähe und Aktivität unterscheiden kann.\n\nUm die Richtung zu klären, bräuchte man Messungen vor und nach der Fellpflege bei denselben Tieren, am besten auch mit Vergleichen gleicher Situationen ohne Fellpflege.\n\n**b) Männchen und Konkurrenz um Paarungen**\n\n**Vorteil:** Wenn die Weibchen dicht beieinander bleiben, kann ein einzelnes großes, kräftiges Männchen sie gut kontrollieren. Es kann andere Männchen vertreiben und viele Weibchen gleichzeitig bewachen. Seine Größe und Kraft erhöhen dann die Zahl der Paarungen und damit seinen Fortpflanzungserfolg.\n\n**Kein Vorteil:** Wenn die Weibchen weit verstreut sind und gleichzeitig fruchtbar, kann ein Männchen nicht alle bewachen. Es muss weite Strecken zurücklegen, und ein großer Körper kostet mehr Energie. Dann bringt Kraft wenig, weil sich die Weibchen nicht monopolisieren lassen. Andere Eigenschaften wie Ausdauer oder gutes Finden der Weibchen könnten wichtiger sein.\n\n**Messung des Vorteils:** Ich würde den Fortpflanzungserfolg messen, also die Zahl der Nachkommen pro Männchen, z. B. mit Vaterschaftsanalysen aus Kot- oder Haarproben. Man vergleicht große und kleine Männchen in beiden Bedingungen. Als Zwischengröße kann man auch die Zahl beobachteter Paarungen zählen. Sie ist aber nur ein Näherungswert, weil nicht jede Paarung zu Nachwuchs führt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Abgabe zeigt alles, was dieses Lernziel verlangt. Aus meiner Sicht ist „Sozialverhalten von Primaten untersuchen“ damit gemeistert, und das ist gespeichert.\n\n**a) Hormonmessung**\n- Du hast den Schluss „Oxytocin hat die Fellpflege ausgelöst“ zurückgewiesen. Gemessen wurde nur danach, also zeigt der Befund einen Zusammenhang und keine Ursache.\n- Deine drei Alternativen passen zu den Daten: die umgekehrte Richtung, die enge Bindung als gemeinsame Ursache und andere Begleitumstände wie Ruhe oder Körperkontakt.\n- Als Lösung hast du Messungen vor und nach der Fellpflege bei denselben Tieren und Vergleiche in gleichen Situationen vorgeschlagen.\n\n**b) Konkurrenz um Paarungen**\n- Dicht beieinander bleibende Weibchen lassen sich von einem großen, kräftigen Männchen gut abschirmen.\n- Bei verstreuten, gleichzeitig fruchtbaren Weibchen geht das nicht, sodass Größe wenig bringt.\n- Als Maß hast du die Zahl der gezeugten Nachkommen gewählt, per Vaterschaftsanalyse. Beobachtete Paarungen hast du richtig nur als Näherung eingeordnet.\n\nAls Nächstes schlägt das System „Primaten-Sozialverhalten für menschliches Verhalten kritisch analysieren“ vor. Dabei wendest du das Gelernte auf menschliches Verhalten an und weist einseitig biologistische Erklärungen zurück. Alternativ gibt es „Rezeptorpotenziale und Sinneszellen“.\n\nPasst es für dich, mit dem vorgeschlagenen Thema weiterzumachen, oder möchtest du noch bei diesem Ziel bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a305bb18-69a3-5d92-9cfa-abf94b2eb051",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89b627cd-ee66-5bd2-9c24-c513ec2f8560"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Primaten-Sozialverhalten für menschliches Verhalten kritisch analysieren\n\nIn der Pause rückt Sam auf der Bank zur Seite, und Kim setzt sich dazu. Ein Mitschüler meint, die beiden seien eben „von Natur aus gesellig“. Würde das erklären, warum Sam gestern auf derselben Bank allein blieb?\n\nHier geht es darum, Beobachtungen an Affen vorsichtig auf Menschen zu übertragen und zu prüfen, wann eine „Natur“-Erklärung zu kurz greift.\n\n**Erste Frage:** Was spricht dagegen, Sams Verhalten allein mit „von Natur aus gesellig“ zu erklären? Welche äußeren und welche inneren Einflüsse könnten dazu beitragen, dass Sam mal Platz macht und mal nicht? Schreib einfach deine erste Idee auf. Wenn du möchtest, erkläre ich dir vorher, wie man solche Vergleiche mit Daten anstellt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78748ef2-93fb-5ec3-8c1e-90e42b9ea863"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute ein Lernziel gemeistert. Beim nächsten Mal können wir bei „Primaten-Sozialverhalten für menschliches Verhalten kritisch analysieren“ weitermachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Primaten-Sozialverhalten für menschliches Verhalten kritisch analysieren\n\nLos geht's mit einer kleinen Szene. In der Pause rückt Sam auf der Bank zur Seite, und Kim setzt sich dazu. Ein Mitschüler sagt, die beiden seien eben „von Natur aus gesellig“. Gestern blieb Sam auf derselben Bank allein. Erklärt „von Natur aus“ das wirklich?\n\nBei Affen lässt sich ähnlich fragen, ob der innere Zustand die Reaktion auf einen Artgenossen beeinflusst. Hier sind erfundene Daten. Gezählt wird, wie oft ein Tier sitzen bleibt, wenn sich ein anderes nähert:\n\n| Zustand | vertrautes Tier | fremdes Tier |\n| --- | --- | --- |\n| ausgeruht | 46 von 50 | 44 von 50 |\n| müde | 45 von 50 | 35 von 50 |\n\nVergleiche zuerst innerhalb jeder Zeile. Bei ausgeruhten Tieren beträgt der Unterschied nur 2 Fälle. Bei müden Tieren sind es 10 Fälle. Beim vertrauten Tier ändert sich wenig, beim fremden sinkt die Zahl von 44 auf 35. Vielleicht weichen müde Tiere einer ungewissen Begegnung eher aus. Das wäre ein Zusammenspiel von innerem Zustand (müde) und äußerem Reiz (fremd oder vertraut).\n\nDaraus ergibt sich eine Vermutung für Sam: Wenn Sam müde ist, könnte es stärker darauf ankommen, wer sich nähert. Dabei vergleichst du Anteile, nämlich Reaktionen geteilt durch Annäherungen. Allein zu bleiben kann auch heißen, dass gar niemand vorbeikam.\n\nZwei Warnungen:\n- Wer menschliches Verhalten allein mit einer vermeintlich angeborenen Eigenschaft erklärt, argumentiert **biologistisch**. Auch ein gleiches Muster bei Mensch und Affe belegt keine gemeinsame erbliche Ursache.\n- Eine erlernte Regel kann die Vorhersage umdrehen. Vielleicht gilt in Sams Klasse die Abmachung, Neuen immer einen Platz anzubieten. Dann rückt Sam gerade für Fremde zur Seite.\n\nEin Stolperstein: In Klasse A bekommen Fremde und Vertraute fast immer einen Platz, in Klasse B nur selten. In jeder Klasse sind die Anteile für beide Gruppen gleich. Fremde nähern sich meist in Klasse A, Vertraute meist in Klasse B. Dann bekommen Fremde insgesamt häufiger einen Platz. Deshalb vergleichst du zuerst Situationen mit derselben Regel und fasst erst danach zusammen.\n\n**Deine Aufgabe: „Wer zeigt den Weg?“**\n\nEine erfundene Affenart sucht in Gruppen nach Wasser. An einer Weggabelung schauen Jungtiere einem erfahrenen Tier nach. Auf einem vertrauten Weg folgen ihm 8 von 25, auf einem unbekannten 20 von 25. Die übrigen Jungtiere schlagen zunächst eine andere Richtung ein.\n\nBei einem Orientierungsspiel können Jugendliche einer Person folgen, die den Weg kennt. In einem bekannten Park folgen ihr 30 von 50, in einem fremden Park 19 von 25. Dort hatte die Spielleitung empfohlen, zusammenzubleiben. Alle Zahlen sind Beispieldaten.\n\n1. Vergleiche die Anteile in beiden Fällen.\n2. Erkläre mit einem inneren und einem äußeren Einfluss, warum das Muster bei den Affen auch beim Orientierungsspiel auftreten könnte.\n3. „Menschen folgen eben von Geburt an einem Anführer.“ Prüfe diese Aussage an den Daten. Welchen zusätzlichen Vergleich beim Spiel würdest du machen, um die Rolle der Empfehlung einzuschätzen?\n\nSchreib mir gern deine Gedanken. Wenn du unsicher bist, fang einfach mit Teil 1 an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78748ef2-93fb-5ec3-8c1e-90e42b9ea863"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Anteile**\n\nAffen:\n- vertrauter Weg: 8 : 25 = 0,32, also 32 %\n- unbekannter Weg: 20 : 25 = 0,80, also 80 %\n- Unterschied: 48 Prozentpunkte\n\nOrientierungsspiel:\n- bekannter Park: 30 : 50 = 0,60, also 60 %\n- fremder Park: 19 : 25 = 0,76, also 76 %\n- Unterschied: 16 Prozentpunkte\n\nProbe: 0,32 · 25 = 8 und 0,6 · 50 = 30. Das passt. In beiden Fällen folgen mehr Tiere bzw. Jugendliche im Unbekannten, aber der Unterschied ist beim Spiel viel kleiner.\n\n**Teil 2: Erklärung**\n\nInnerer Einfluss: Im unbekannten Gebiet fehlt dem Jungtier eigenes Wissen, es ist unsicher. Diese Unsicherheit könnte die Neigung erhöhen, sich an jemand Erfahrenem zu orientieren. Äußerer Einfluss: Der unbekannte Weg ist der Reiz, und das erfahrene Tier zeigt sichtbar eine Richtung. Beim Spiel könnte es genauso laufen. Im fremden Park sind die Jugendlichen unsicher, und die Person, die den Weg kennt, ist ein klarer Anhaltspunkt. Im bekannten Park wissen sie selbst, wo es langgeht, und brauchen die Person weniger.\n\n**Teil 3: Prüfung der Aussage**\n\nDie Daten stützen „von Geburt an“ nicht. Im bekannten Park folgen nur 60 %, und der Anteil hängt von der Situation ab. Ein angeborener Zwang müsste in beiden Parks ähnlich aussehen. Dazu kommt, dass ein gleiches Muster bei Affe und Mensch keine gemeinsame erbliche Ursache belegt. Das wäre biologistisch gedacht.\n\nBeim Spiel ist außerdem etwas vermischt. Die Empfehlung zusammenzubleiben gab es nur im fremden Park, der höhere Anteil dort kann also auch daran liegen. Ich würde deshalb beide Parks mit derselben Regel vergleichen. Entweder gibt es die Empfehlung in beiden Parks, oder sie fehlt in beiden. Am besten wäre ein Vergleich im fremden Park mit und ohne Empfehlung bei ähnlich großen Gruppen. Verändert die Empfehlung die Anteile stark, spielt eine erlernte Regel eine große Rolle. Erst danach würde ich die Ergebnisse zusammenfassen.",
+   "coach": [
+    "Sehr gut, das Lernziel „Primaten-Sozialverhalten für menschliches Verhalten kritisch analysieren“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Anteile:** Du hast alle vier Anteile richtig berechnet (32 % und 80 % bei den Affen, 60 % und 76 % beim Spiel). Mit Prozentpunkten und Probe hast du sie sauber verglichen. Dein Ergebnis, dass der Unterschied beim Spiel mit 16 Prozentpunkten viel kleiner ist als bei den Affen mit 48, stimmt.\n- **Innerer und äußerer Einfluss:** Du hast Unsicherheit im unbekannten Gebiet als inneren Einfluss genannt. Als äußeren Einfluss hast du den Reiz „unbekannter Weg“ und die sichtbare Richtung des Erfahrenen genannt. Außerdem hast du das als Hypothese auf das Spiel übertragen.\n- **Kritik am Biologismus:** Du hast „von Geburt an“ zurückgewiesen. Dein Argument war, dass der Anteil von der Situation abhängt und ein gleiches Muster bei Affe und Mensch keine gemeinsame erbliche Ursache belegt.\n- **Dein stärkster Punkt:** Du hast bemerkt, dass die Empfehlung nur im fremden Park galt, Park und Regel also vermischt sind. Dein Vorschlag, im fremden Park mit und ohne Empfehlung zu vergleichen, passt genau.\n\nAls Nächstes schlägt das System die Prüfung **„Stimmen am Waldrand“** vor. Alternativ kannst du mit **„Rezeptorpotenziale und Sinneszellen“** weitermachen. Möchtest du mit der Prüfung weitermachen, oder bleibst du noch bei diesem Thema und hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89b627cd-ee66-5bd2-9c24-c513ec2f8560",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3458f275-72d0-54e4-abde-0a5ad4bb28e1"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stimmen am Waldrand\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keine Teile prüfen oder besprechen und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Wenn du nur einen Teil abgibst, bewerte ich ihn so, wie er ist.\n\n---\n\n**Aufgabe**\n\nAm Waldrand lebt eine erfundene Affenart. Nähert sich ein fremdes Männchen, tritt ihm manchmal ein Männchen der Gruppe entgegen. Alle folgenden Daten und Aussagen sind erfunden.\n\n**A · Wer tritt vor?**\n\nEin Lautsprecher spielt den Ruf eines fremden Männchens ab. Ein zweiter spielt kurz davor entweder den Ruf eines vertrauten Verbündeten oder zur Kontrolle den Ruf eines vertrauten Gruppenmitglieds, das dieses Männchen gewöhnlich nicht unterstützt. Beide Rufe sind vom selben Ruftyp, gleich lang und gleich laut. Man nutzt Aufnahmen mehrerer Rufer in beiden Rollen. Die Bedingungen wechseln in zufälliger Reihenfolge. Vor beiden Geräuschen wird der Puls des ruhenden Gruppenmännchens erfasst. Ein schneller Puls kann auf innere Erregung hindeuten. Dieselben Männchen werden mehrfach getestet. Die Tabelle gibt die Zahl der Annäherungen je Versuchsbedingung an.\n\n| Puls vor dem Versuch | nach Kontrollruf | nach Ruf des Verbündeten |\n| --- | --- | --- |\n| langsam | 7 von 40 | 11 von 40 |\n| schnell | 9 von 40 | 31 von 40 |\n\nLässt sich die Reaktion allein mit dem Puls erklären? Begründe anhand der Zahlen, wie ein exogener und ein endogener Faktor zusammenwirken könnten. Warum bleibt die Rolle des inneren Zustands trotz der frühen Messung unsicher?\n\nGroße Männchen vertreiben Rivalen in direkten Begegnungen besonders oft. Die Weibchen halten sich weit voneinander entfernt auf. Ein Männchen kann jeweils nur bei einem Weibchen Rivalen fernhalten. Eine Paarung kann zu Nachwuchs führen, wenn das Weibchen gerade fruchtbar ist. In einem Gebiet sind viele Weibchen gleichzeitig fruchtbar, im anderen meist nacheinander. Nur darin unterscheiden sich die Gebiete im Modell. In jeder Gruppe wird ermittelt, wie viele Junge das größte Männchen gezeugt hat. Im Norden sind es über alle Gruppen hinweg 27 von 36 Jungen, im Süden 13 von 36.\n\nIn welchem Gebiet überschneiden sich die fruchtbaren Zeiten vermutlich stärker? Leite deine Zuordnung aus den Vaterschaften und der räumlichen Verteilung ab. Gib den Unterschied in der Zahl der gezeugten Jungen an.\n\nBei einem Schulturnier kann jemand einem strittigen Schiedsspruch widersprechen. Übertrage das Ergebnis des Lautsprecherversuchs auf diese Situation. Formuliere eine prüfbare Vorhersage für das Zusammenspiel von innerem Zustand und einem Signal aus dem Team. Nenne eine Turnierregel, die deine Vorhersage einschränken würde.\n\n**B · Wer spricht für die Mannschaft?**\n\nBei einem anderen Turnier wählt jedes Team aus seinen Kandidaten eine Person für das Gespräch mit der Spielleitung. Die Tabelle ordnet die Kandidaten nach Körpergröße und danach, ob sie vorher das Verhandeln geübt haben.\n\n| Kandidaten | davon gewählt, mit Übung | davon gewählt, ohne Übung |\n| --- | --- | --- |\n| größere | 18 von 24 | 3 von 12 |\n| kleinere | 9 von 12 | 6 von 24 |\n\n„Die Größeren werden insgesamt öfter gewählt“, schreibt ein Reporter. „Wie bei den Affen ist also angeboren, wer sich durchsetzt. Das Üben spielt keine Rolle.“\n\nPrüfe die Aussage anhand der Gesamtzahlen und der Vergleiche bei gleicher Übung. Erkläre, was der Vergleich mit den Affen hier leisten kann. Nenne einen Grund, weshalb auch die Wirkung der Übung unsicher bleibt.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Bei Fragen zur Aufgabe selbst kann ich dir nur sagen, dass ich vor der Abgabe nichts erklären oder bestätigen darf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78748ef2-93fb-5ec3-8c1e-90e42b9ea863"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Stimmen am Waldrand**\n\n**A · Wer tritt vor?**\n\n*Teil 1: Puls und Ruf*\n\nAnteile der Annäherungen:\n- Kontrollruf, langsamer Puls: 7 : 40 = 17,5 %\n- Kontrollruf, schneller Puls: 9 : 40 = 22,5 %\n- Ruf des Verbündeten, langsamer Puls: 11 : 40 = 27,5 %\n- Ruf des Verbündeten, schneller Puls: 31 : 40 = 77,5 %\n\nProbe: 0,775 · 40 = 31. Das passt.\n\nDer Puls allein erklärt die Reaktion nicht. Nach dem Kontrollruf unterscheiden sich schneller und langsamer Puls nur um 5 Prozentpunkte. Nach dem Ruf des Verbündeten sind es 50 Prozentpunkte. Der Ruf des Verbündeten (exogen) erhöht den Anteil bei langsamem Puls um 10 Prozentpunkte, bei schnellem Puls aber um 55 Prozentpunkte (77,5 − 22,5). Der äußere Reiz wirkt also viel stärker, wenn der innere Zustand (endogen) \"erregt\" ist. Das ist ein Zusammenspiel und keine Summe aus zwei getrennten Wirkungen.\n\nWarum der innere Zustand trotzdem unsicher bleibt:\n- Der Puls wurde nur gemessen und nicht gezielt verändert. Ein dritter Faktor könnte Puls und Annäherung gleichzeitig beeinflussen, zum Beispiel Rang, Alter oder Hunger.\n- Der Puls ist nur ein indirektes Maß für Erregung. Er kann auch von Bewegung oder Temperatur abhängen.\n- Er wurde vor dem Versuch gemessen. Bis zur Reaktion kann sich der Zustand geändert haben.\n- Dieselben Männchen wurden mehrfach getestet, die Versuche sind also nicht unabhängig. Vielleicht sind es einfach immer dieselben Tiere mit schnellem Puls und hoher Annäherungsbereitschaft.\n\n*Teil 2: Vaterschaften*\n\n- Norden: 27 : 36 = 75 %\n- Süden: 13 : 36 ≈ 36,1 %\n- Unterschied: 27 − 13 = 14 Junge, das sind etwa 39 Prozentpunkte.\n\nIm Süden überschneiden sich die fruchtbaren Zeiten vermutlich stärker. Die Weibchen sind weit verteilt, und ein Männchen kann nur bei einem Weibchen Rivalen fernhalten. Sind viele gleichzeitig fruchtbar, kann das größte Männchen nur eines bewachen, und bei den anderen zeugen kleinere Männchen. Das passt zu den nur 36 %. Im Norden sind die Weibchen meist nacheinander fruchtbar. Das größte Männchen kann sie der Reihe nach bewachen, und es zeugt 75 % der Jungen.\n\n*Teil 3: Übertragung auf das Schulturnier*\n\nVorhersage: Ein Teammitglied protestiert vorher lautstark (Signal aus dem Team). Spieler mit hohem Puls vor der Entscheidung widersprechen dann viel häufiger als ohne dieses Signal. Bei Spielern mit niedrigem Puls ist der Unterschied deutlich kleiner. Prüfen würde ich das so: Die Spielsituationen mit und ohne Protest werden zufällig verteilt, der Puls wird vorher gemessen, und für alle vier Gruppen werden die Anteile der Widersprechenden berechnet. Die Vorhersage stimmt, wenn der Unterschied durch das Signal bei hohem Puls deutlich größer ist als bei niedrigem, zum Beispiel 50 gegenüber 10 Prozentpunkten.\n\nEine Turnierregel, die das einschränkt: Nur die Kapitäne dürfen widersprechen, oder jeder Widerspruch wird mit einer Strafe belegt. Dann hängt das Verhalten von der Regel ab und kaum noch von Puls und Signal.\n\n**B · Wer spricht für die Mannschaft?**\n\nGesamtzahlen:\n- Größere: 18 + 3 = 21 von 36 = 58,3 %\n- Kleinere: 9 + 6 = 15 von 36 = 41,7 %\n\nDer Reporter hat also recht damit, dass Größere insgesamt öfter gewählt werden.\n\nBei gleicher Übung:\n- Mit Übung: Größere 18 : 24 = 75 %, Kleinere 9 : 12 = 75 %\n- Ohne Übung: Größere 3 : 12 = 25 %, Kleinere 6 : 24 = 25 %\n\nBei gleicher Übung gibt es keinen Unterschied durch die Größe. Dagegen wirkt die Übung stark: mit Übung 27 von 36 = 75 %, ohne Übung 9 von 36 = 25 %, also 50 Prozentpunkte Unterschied. Der Gesamtunterschied entsteht, weil die Größeren öfter geübt haben (24 von 36 = 67 %) als die Kleineren (12 von 36 = 33 %). Die Aussage \"Das Üben spielt keine Rolle\" ist daher falsch, und \"angeboren\" wird durch die Daten nicht gestützt. Für die Größe zeigen die Zahlen gar keinen eigenen Effekt.\n\nWas der Vergleich mit den Affen leisten kann: Er liefert eine Hypothese und eine Idee, welche Faktoren man prüfen könnte, zum Beispiel Körpergröße. Er belegt nicht, dass beim Menschen dieselbe erbliche Ursache wirkt. Ein gleiches Muster kann bei Mensch und Affe verschiedene Ursachen haben. Bei den Menschen beeinflussen erlernte Regeln und Übung das Ergebnis stark. Alles andere wäre biologistisch.\n\nWarum auch die Wirkung der Übung unsicher bleibt: Die Übung wurde nicht zufällig zugeteilt. Wer geübt hat, war vielleicht schon vorher motivierter oder redegewandter und wäre auch ohne Übung eher gewählt worden. Dieser Störfaktor ist in den Zahlen nicht getrennt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung ist die Prüfung „Stimmen am Waldrand“ gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n**Bewertung nach Aufgabenteilen**\n\n- **A, Puls und Ruf (3 von 3):**\n  - Du hast gezeigt, dass der Puls allein nicht reicht. Der Ruf des Verbündeten erhöht die Annäherungen bei langsamem Puls um 10 Prozentpunkte und bei schnellem Puls um 55. Das ist ein Zusammenspiel von äußerem Signal und innerer Erregung.\n  - Du hast gut begründet, warum der innere Zustand unsicher bleibt: Der Puls wurde nur gemessen und nicht verändert, ein dritter Faktor ist möglich, die Messung lag vor dem Versuch, und dieselben Tiere wurden mehrfach getestet. Die Musterlösung nennt als Beispiel einen Streit kurz zuvor. Das entspricht deinem Argument mit dem dritten Faktor.\n- **A, Vaterschaften (3 von 3):** Du hast richtig auf den Süden geschlossen. Dein Argument war, dass ein Männchen nur ein Weibchen bewachen kann, wenn mehrere gleichzeitig fruchtbar sind. Den Unterschied hast du mit 14 Jungen beziffert (75 % gegenüber etwa 36 %).\n- **A, Übertragung aufs Turnier (3 von 3):** Deine Vorhersage ist prüfbar. Du hast Zufallszuteilung, Pulsmessung vorher und einen Vergleich der vier Gruppen genannt. Die Einschränkung, dass nur Kapitäne widersprechen dürfen, passt.\n- **B, Wer spricht für die Mannschaft? (3 von 3):**\n  - Du hast gezeigt, dass bei gleicher Übung beide Größenklassen gleich oft gewählt werden (75 % und 25 %).\n  - Der Gesamtvorsprung der Größeren entsteht, weil unter ihnen mehr Kandidaten geübt haben (67 % gegenüber 33 %).\n  - Du hast beide Behauptungen des Reporters zurückgewiesen. Außerdem hast du die Grenze des Affenvergleichs benannt: Er liefert nur eine Hypothese. Dein Einwand zur Übung, dass Motivierte sich eher zum Üben melden, passt zur Musterlösung.\n\n**Zur Musterlösung:** Ein Punkt geht über deine Abgabe hinaus. Eine Wahl durch andere ist ein anderer Vorgang als das Vertreiben eines Rivalen. Auch das begrenzt den Affenvergleich. Deine Antwort war aber vollständig.\n\nAls Nächstes schlägt das System **„Rezeptorpotenziale und Sinneszellen“** vor. Möchtest du damit weitermachen, oder bleibst du noch bei der Prüfung und hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3458f275-72d0-54e4-abde-0a5ad4bb28e1",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "78748ef2-93fb-5ec3-8c1e-90e42b9ea863"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 26.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rezeptorpotenziale und Sinneszellen\n\n**Einstieg:** Eine Chilischote kommt direkt aus dem Kühlschrank. Warum kann sie im Mund trotzdem brennen wie heiße Suppe?\n\nIn der Mundschleimhaut enden Nervenzellen, die auf schmerzhafte Reize ansprechen. In der Membran mancher Endigungen sitzt der Ionenkanal **TRPV1**. Starke Hitze kann ihn öffnen. Das kann auch **Capsaicin**, der scharfe Stoff der Chili. Es bindet an den Kanal. In beiden Fällen strömen positiv geladene Natrium- und Calciumionen in die Nervenendigung. Das Zellinnere wird dort weniger negativ, die Membran **depolarisiert**.\n\n**Rezeptorpotenzial (RP)**\nDiese örtliche Änderung der Membranspannung durch einen Reiz heißt Rezeptorpotenzial.\n- Es ist **abgestuft**: Öffnen sich mehr Kanäle, weicht die Spannung stärker vom Ruhewert ab.\n- Schon eine kleine Änderung ohne Aktionspotenzial ist ein RP.\n- Wird das Zellinnere bei manchen Reizen negativer als in Ruhe, ist das auch ein RP.\n\n**Primäre Sinneszelle**\nDie Depolarisation breitet sich bis zu einer Stelle aus, an der Aktionspotenziale entstehen können. Erreicht die Spannung dort die Schwelle, öffnen sich spannungsabhängige Natriumkanäle. Ein Aktionspotenzial (AP) läuft am Axon entlang. Die Nervenzelle nimmt den Reiz hier selbst auf. Sie ist eine **primäre Sinneszelle**.\n\n**Sekundäre Sinneszelle**\nIm Innenohr bewegt der Schall feine Fortsätze einer inneren Haarzelle. In erregender Richtung wird das Zellinnere weniger negativ. An der Synapse öffnen sich mehr spannungsabhängige Calciumkanäle, Calcium strömt ein, und mehr Transmitter wird frei. Erst in der nächsten Nervenzelle entstehen die AP, die den Hörnerv entlanglaufen. Die Haarzelle ist eine **sekundäre Sinneszelle**.\n\nEntscheidend für die Unterscheidung ist, **wo die ersten AP entstehen**.\n\nDas Brennen heißt oft „Schärfe“. Daraus könnte man schließen, dass es eine eigene Geschmackszelle für „scharf“ gibt. Aber schon die Erregung derselben Nervenendigungen wie bei großer Hitze kann den brennenden Eindruck auslösen. Dazu muss die Chili den Mund gar nicht erwärmen.\n\n---\n\n**Deine Aufgabe: „Wo setzt die Übertragung aus?“**\n\nIn einem Modell reagieren die Zellen P und Q auf Berührung. Beide haben in Ruhe eine Membranspannung von −68 mV. Bei leichter Berührung misst man am gereizten Ort jeweils −62 mV, bei kräftiger Berührung −51 mV. Das sind Beispieldaten.\n\nBei kräftiger Berührung entstehen in einem Fortsatz von P Impulse. Q hat kein Axon. Bei ihr misst man die ersten Impulse in einer angrenzenden Nervenzelle, die nur von Q erregt wird.\n\n1. Was verraten die Spannungswerte über das Rezeptorpotenzial?\n2. Ordne P und Q begründet den beiden Sinneszelltypen zu.\n3. Im Modell fällt bei P und Q nur die Freisetzung von Transmitter aus. Welche durch die kräftige Berührung ausgelösten Signale misst man dann noch an den bisherigen Messorten? Vergleiche mit dem Zustand ohne Störung.\n\nProbier es gern in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, fang mit dem an, was du sicher weißt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78748ef2-93fb-5ec3-8c1e-90e42b9ea863",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

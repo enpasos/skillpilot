@@ -1,0 +1,735 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "019fa54f-ed78-5452-bb88-e302df5f61ad",
+ "label": "onion-cells-in-salt-water",
+ "title": "Zwiebelzellen im Salzwasser",
+ "taskId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+ "contentSha256": "sha256:2cf4d4b21bd8c27ed83c308d51bb2ce436c7da97acae0f6bdeb958351697bb9a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback onion-cells-in-salt-water: 19.5 of 20 points",
+  "connector: turn 41: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 41: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. The correct one is below.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 11,
+  "sequence": [
+   "what-a-single-cell-can-do",
+   "traces-of-bacteria-inside-cells",
+   "models-of-the-cell-membrane",
+   "water-and-salts-entering-a-root",
+   "onion-cells-in-salt-water",
+   "road-salt-in-soil-after-winter",
+   "how-an-enzyme-splits-lactose",
+   "enzymes-in-heat-and-acid",
+   "when-an-enzyme-slows-down",
+   "planning-a-starch-digestion-experiment",
+   "checking-starch-digestion-data"
+  ],
+  "leftOpen": [
+   "Enzymaktivität bei Substrat- und pH-Änderung"
+  ],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/autopilot/walk-autopilot-transcript-101.json",
+   "finalSha256": "sha256:3f7432dfe0d730564c55bbe9f9e11b31d413e6cbd97d8890fbae1241b1f1858d",
+   "sha256": "sha256:8c2546bec2906b557742e52b7c1034554fb5403389160992f0891ce174896b91",
+   "bytes": 405460,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 38,
+   "firstGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "chosenBy": "backend",
+   "startedInTurn": 37
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+     "completed": true,
+     "turn": 44,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 40,
+   "conversation": 9,
+   "stoppedAtGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 41,
+   "newLearningSession": true,
+   "resumedAtGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e052c714ad6f4c6ec90a13e9b50eda2da6bcb2dbb45d96143d5a6e3e81135bae",
+    "rubricRevision": "sha256:2b40f95a2c6a99a293e0ac07b989bc3955260ba86f91663bd996fba47eba40bc",
+    "fingerprint": "sha256:44288aded87cb2c32240a02887ebf98fb6273b42aa95c7c96a8ce33930df723e",
+    "passedAt": "2026-12-25T09:01:40.310877Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 46,
+   "evaluatedInTurn": 46,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 46,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 46,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e052c714ad6f4c6ec90a13e9b50eda2da6bcb2dbb45d96143d5a6e3e81135bae",
+    "rubricRevision": "sha256:2b40f95a2c6a99a293e0ac07b989bc3955260ba86f91663bd996fba47eba40bc",
+    "fingerprint": "sha256:44288aded87cb2c32240a02887ebf98fb6273b42aa95c7c96a8ce33930df723e",
+    "passedAt": "2026-12-25T09:01:40.310877Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+   "toTitle": "Labor- und Freilandtechniken sicher anwenden",
+   "to": {
+    "block": "road-salt-in-soil-after-winter",
+    "unitId": "f288c5a8-761e-53b2-883a-5856a6e0ad85"
+   },
+   "turn": 46,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 37,
+   "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 41,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. The correct one is below."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:59:04.929Z",
+   "endedAt": "2026-12-25T08:59:25.136Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:59:25.844Z",
+   "endedAt": "2026-12-25T09:01:47.262Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "861fbc18-06a1-56e3-8619-fd47534d7a5d": "Transportprozesse experimentell untersuchen",
+  "469e000c-774e-52a1-a9d4-05fb193c81b6": "Ein Blatt in zwei Bädern",
+  "19bcea3a-af7a-5feb-b083-d11bd51303a0": "Labor- und Freilandtechniken sicher anwenden",
+  "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238": "Was geschieht in der mittleren Kammer?"
+ },
+ "cost": {
+  "coachUsd": 0.6126,
+  "learnerUsd": 0.258,
+  "totalUsd": 0.8706
+ },
+ "startedAt": "2026-12-25T08:59:04.929Z",
+ "finishedAt": "2026-12-25T09:01:47.262Z",
+ "transcript": [
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1)** Der Carrier arbeitet ohne zusätzliche Energie, also passiv. S wandert daher nur vom höheren zum niedrigeren Wert. Für den Vergleich zählt nur die S-Zeile, weil M die Membranen nicht passieren kann und für S nur das eigene Gefälle zählt.\n- Links/Mitte: links 14, Mitte 26. S geht netto von der Mitte nach links.\n- Mitte/rechts: Mitte 26, rechts 38. S geht netto von rechts in die Mitte.\n- Die Mitte nimmt also rechts S auf und gibt links S ab.\n\nBei rechts 17: Mitte 26 ist größer als 17. Dann geht S auch an der rechten Membran von der Mitte nach rechts. Die Richtung an der rechten Membran kehrt sich um, und die Mitte verliert S an beiden Seiten. Links ändert sich nichts.\n\n**A2)** Wasser fließt zur höheren Teilchenkonzentration. Es zählen alle gelösten Teilchen zusammen (S + M).\n- Links: 14 + 49 = 63\n- Mitte: 26 + M\n- Rechts: 38 + 57 = 95\n- Links → Mitte: Die Mitte muss höher konzentriert sein. 26 + M > 63, also M > 37.\n- Mitte → rechts: Rechts muss höher konzentriert sein. 26 + M < 95, also M < 69.\n\nErgebnis: 37 < M < 69. Die Grenzwerte selbst sind nicht möglich. Bei M = 37 wäre die Mitte gleich konzentriert wie links, bei M = 69 gleich konzentriert wie rechts. Dann gäbe es dort keinen Netto-Wasserfluss, aber die Aufgabe sagt, dass er an beiden Membranen stattfindet.\n\n**A3)** Es gibt zwei Wege für S, beide an der linken Membran.\n- **Weg 1, Carrier:** S geht von der Mitte (26) nach links (14), also mit seinem Gefälle. Das ist passiv und braucht keine Energie.\n- **Weg 2, Protein P:** P befördert S zusammen mit dem Hilfsstoff. Der Hilfsstoff ist links höher konzentriert als in der Mitte, also läuft er von links in die Mitte, mit seinem Gefälle. S wird mit ihm in dieselbe Richtung mitgenommen, von links (14) in die Mitte (26), also gegen sein Gefälle. Das ist indirekt aktiver Transport. Die Energie kommt vom Gefälle des Hilfsstoffs, das die ATP-Pumpe aufrechterhält. P selbst spaltet kein ATP.\n\nDie Richtungen sind entgegengesetzt. Weil die Menge S in der Mitte konstant bleibt und es keine weiteren Wege gibt, müssen beide Nettoströme gleich groß sein, also im Verhältnis 1 : 1. Der Ausstrom durch den Carrier gleicht den Einstrom durch P genau aus. Das ist ein Fließgleichgewicht und kein Gleichgewicht ohne Energie, denn die Pumpe muss weiter ATP verbrauchen.\n\n**Teil B**\n\n- **Satz 1** ist als Messung richtig. Die Probe aus der Mitte enthält mehr S, die Konzentration ist also gestiegen.\n- **Satz 2** ist ein Fehlschluss. Konzentration = Menge / Volumen. Sie kann steigen, ohne dass S netto in die Mitte kommt, zum Beispiel wenn Wasser die Mitte verlässt und das Volumen sinkt.\n- **Beispiel:** Die Mitte hat 10 Volumeneinheiten mit 26 S pro Einheit, also 260 S insgesamt. Wasser fließt hinaus, das Volumen sinkt auf 5. Selbst wenn zugleich 40 S die Mitte verlassen, bleiben 220 S in 5 Einheiten, also 44 pro Einheit. Die Konzentration ist von 26 auf 44 gestiegen, obwohl S netto aus der Mitte hinausgegangen ist.\n- **Weitere Messgröße:** das Volumen der Mitte zu beiden Zeitpunkten. Dann kann man die Stoffmenge als Konzentration × Volumen berechnen und vergleichen. Erst die Mengen zeigen, ob netto S in die Mitte gelangt ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. In meiner Bewertung ist „Was geschieht in der mittleren Kammer?“ damit gemeistert und gespeichert.\n\n**A1 (3/3):** Du hast die Richtungen allein aus dem S-Gefälle abgeleitet: Mitte → links (26 > 14) und rechts → Mitte (38 > 26). Mit 17 rechts verliert die Mitte S an beiden Membranen, und links ändert sich nichts. Auch deine Begründung, warum nur die S-Zeile zählt, war richtig.\n\n**A2 (3/3):** Du hast die Gesamtkonzentrationen (63 links, 95 rechts) verglichen und daraus 37 < M < 69 hergeleitet. Außerdem hast du erklärt, dass an den Grenzwerten kein Nettofluss von Wasser bestünde. Die Grenzwerte sind deshalb nicht möglich.\n\n**A3 (3/3):** Du hast den passiven Ausstrom durch den Carrier mit dem aktiven Rücktransport durch P verglichen. Die Energie kommt indirekt vom Gefälle des Hilfsstoffs, das die ATP-Pumpe aufrechterhält. P selbst spaltet kein ATP, und du hast das nicht mit „passiv“ verwechselt. Die beiden Nettoströme sind gleich groß und entgegengesetzt. Dein Hinweis auf das Fließgleichgewicht war eine schöne Ergänzung.\n\n**B (3/3):** Dein Gegenbeispiel (260 S in 10 Einheiten, dann 220 S in 5 Einheiten, also 44 pro Einheit) zeigt, dass die Konzentration auch steigt, wenn netto S die Mitte verlässt. Das Volumen der Mitte zu beiden Zeitpunkten ist die richtige zusätzliche Messgröße. Die Musterlösung nutzt ein anderes Beispiel mit demselben Kern, nämlich Wasser, das die Mitte verlässt.\n\nAls Nächstes steht „Transportprozesse experimentell untersuchen“ an. Dabei geht es um Diffusion, Osmose und Plasmolyse im Experiment, mit Zwiebelhäutchen, Salzwasser und Gelwürfeln. Passt es dir weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+      "expectedStateVersion": 24,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1fbca8aa-b4f1-5b8a-ba0c-c115e5b60238",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Transportprozesse experimentell untersuchen\n\nStell dir vor, du legst ein Häutchen von einer roten Zwiebel in konzentriertes Salzwasser (4 g Kochsalz auf 96 g Wasser). Unter dem Mikroskop zieht sich das Rot in vielen Zellen zusammen, aber die Umrisse der Zellen bleiben gleich.\n\n**Einstiegsfrage:** Was ist hier kleiner geworden, und warum? Schreib mir einfach deine erste Idee, auch wenn du dir nicht sicher bist. Wenn du magst, erkläre ich dir stattdessen erst Schritt für Schritt, was da passiert.\n\nDanach gehen wir ein Praxisbeispiel durch, **„Zwei Farben auf dem Labortisch“**. Dabei geht es um zwei Gelwürfel, von denen einer in Farbstofflösung liegt, und um Rotkohl-Blatthaut in Zuckerlösung. Du planst und deutest die Versuche selbst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der rote Zellinhalt (die Vakuole mit dem Farbstoff) ist kleiner geworden, weil Wasser aus der Zelle ins Salzwasser rausgeht. Die Zellwand bleibt gleich, weil sie fest ist.",
+   "coach": [
+    "Genau, das stimmt. Das Wasser verlässt die Vakuole durch Osmose, und die feste Wand gibt weiter den Umriss vor.\n\nZwei Punkte fehlen noch:\n- **Warum** geht das Wasser nach außen? Es geht um die Teilchen pro Volumen und darum, was die Membran durchlässt.\n- Wie nennt man den Vorgang, bei dem sich der Zellinhalt von der Wand löst? Was sieht man dann zwischen Wand und Zellinhalt?\n\nJetzt kommt der Praxisteil, **„Zwei Farben auf dem Labortisch“**. Du führst den Versuch in Gedanken durch oder mit den Beispieldaten. Beantworte bitte diese Fragen:\n\n**Teil 1: Gelwürfel**\nZwei gleiche Würfel aus farblosem Agargel (etwa 1 cm Kantenlänge) liegen 20 min bedeckt in zwei Gläsern. Im einen Glas ist blaue Lebensmittelfarbe in Wasser gelöst, im anderen nur Wasser. Beide Flüssigkeiten haben dieselbe Temperatur. Danach werden die Würfel abgetupft und halbiert. Gemessen wird auf der Schnittfläche von der Mitte einer Außenkante senkrecht nach innen.\n- Welche Notizen machst du zu jedem Würfel?\n- Beispieldaten: Im Farbbad ist der Kern farblos und der blaue Rand etwa 1 mm breit. Im Wasser bleibt der ganze Würfel farblos. Wie deutest du das? Erkläre dabei, warum hier Diffusion der Grund ist und keine Strömung oder Osmose.\n\n**Teil 2: Rotkohl-Blatthaut**\nDu hast zwei dünne Stücke violetter Blatthaut vom selben Rotkohlblatt, Wasser und eine Zuckerlösung aus 30 g Zucker und 70 g Wasser. Der Zucker dringt kaum in die Zellen ein.\n- Plane einen Versuch, der prüft, ob sich die Wirkung der Zuckerlösung durch Spülen rückgängig machen lässt.\n- Was sagst du voraus, und warum? Welche Kontrolle wählst du, und wie behandelst du beide Präparate gleich?\n- Beobachtet werden dieselben Zellen vor dem Versuch, nach 4 min in der Zuckerlösung und 8 min nach dem Flüssigkeitswechsel. Was hältst du im Protokoll fest?\n\n**Teil 3: Deutung**\n- Jemand hat nur notiert, dass die violette Farbe dunkler geworden ist. Reicht das als Beleg für Plasmolyse? Was müsste man zusätzlich beobachten?\n\nAntworte gern in eigenen Worten und so ausführlich, wie du magst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Deine ersten Gedanken zur Plasmolyse waren schon gut. Wenn du weitermachst, steigen wir bei den Gelwürfeln und der Rotkohl-Blatthaut ein. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. The correct one is below.",
+    "Dein aktives Lernziel: Transportprozesse experimentell untersuchen\n\nDu hast Diffusion und Osmose schon erarbeitet. Jetzt wendest du beides im Experiment an.\n\n**Zum Einstieg:** Du legst ein Häutchen einer roten Zwiebel in konzentriertes Salzwasser. Unter dem Mikroskop zieht sich das Rot in vielen Zellen zusammen, aber die Umrisse bleiben gleich. **Was ist hier kleiner geworden, und warum?** Schreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich es dir an einem Beispiel.\n\n**Danach kommt eine Aufgabe, die du selbst bearbeitest: „Zwei Farben auf dem Labortisch“.**\n\n*Teil 1: Gelwürfel*\n- Zwei gleiche Agargel-Würfel (etwa 1 cm Kantenlänge) liegen 20 min in blauer Farblösung. Der andere liegt in reinem Wasser.\n- Beide Flüssigkeiten haben dieselbe Temperatur.\n- Die Würfel werden abgetupft und von einem Erwachsenen mit einer sauberen Klinge halbiert.\n- Du misst auf der Schnittfläche mit einem Lineal von der Mitte einer Außenkante senkrecht nach innen. Du notierst Zeit, Farbe und Breite des gefärbten Rands. Ist der Rand zu schmal zum Messen, notierst du das.\n- Wie deutest du den Vergleich der beiden Würfel?\n\n*Teil 2: Plasmolyse umkehren*\n- Du hast zwei dünne Stücke violetter Blatthaut vom selben Rotkohlblatt, Wasser und eine Zuckerlösung (30 g Zucker auf 70 g Wasser).\n- Die Zuckerlösung hat deutlich mehr gelöste Teilchen pro Volumen als der Zellsaft. Der Zucker dringt kaum in die Zellen ein.\n- Plane einen Versuch: Wie prüfst du, ob sich die Wirkung der Zuckerlösung durch Spülen rückgängig machen lässt?\n- Begründe deine Vorhersage und wähle eine Kontrolle, die zeigt, was ohne Verdünnen passiert.\n- Beide Präparate behandelst du gleich: Flüssigkeitswechsel auf dieselbe Weise und gleich warm.\n- Du beobachtest dieselben Zellen je Präparat vor dem Versuch, nach 4 min in der Zuckerlösung und 8 min nach dem Flüssigkeitswechsel.\n- Zu jedem Zeitpunkt zeichnest du dieselbe Zelle beschriftet oder beschreibst ihre sichtbaren Grenzen in Worten. Notiere dazu Vergrößerung und Flüssigkeiten.\n\n*Teil 3: Deutung*\n- Erkläre die Veränderungen mit Osmose, in beide Richtungen der Wasserbewegung.\n- Jemand hat nur die Stärke der violetten Farbe notiert. Reicht das als Beleg für Plasmolyse?\n\nTrag eine Schutzbrille und koste nichts. Falls dir der Fachraum fehlt, gebe ich dir Beispieldaten, mit denen du deine Protokolle und Deutungen erstellst.\n\nWomit möchtest du beginnen: mit deiner Idee zur Zwiebelzelle oder gleich mit der Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "expectedStateVersion": "25"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich fange mit der Zwiebelzelle an. Kleiner geworden ist der Protoplast mit der Vakuole, also das rote Innere, während die Zellwand stabil bleibt und die Umrisse gleich bleiben. Außen ist mehr Salz gelöst als im Zellsaft, deshalb geht Wasser durch die Membran nach außen (Osmose) und der Protoplast löst sich von der Wand.",
+   "coach": [
+    "Das ist richtig, und du hast die wichtigen Punkte genannt.\n\n- Der Protoplast mit der roten Vakuole wird kleiner. Die starre Zellwand gibt weiter den Umriss vor.\n- Außen sind mehr Teilchen pro Volumen gelöst, und Wasser tritt durch die Membran nach außen. Das ist Osmose.\n- Dadurch löst sich der Protoplast stellenweise von der Wand. Das heißt Plasmolyse.\n\nEine Ergänzung: Die Zellwand lässt die Salzlösung durch. Deshalb füllen sich die hellen Lücken zwischen Wand und Protoplast mit Salzlösung. Die Biomembranen lassen Wasser viel schneller durch als die Salzteilchen. Darum fließt Wasser aus der Zelle und das Salz bleibt außen.\n\nAls Nächstes kommt **Teil 1 der Aufgabe, die Gelwürfel**. Das ist eine Frage nach Diffusion, ohne dass Wasser strömt.\n\nDu hast zwei Möglichkeiten:\n- **Mit Fachraum:** Du führst den Versuch durch und gibst mir deine Messnotizen.\n- **Ohne Fachraum:** Hier sind Beispieldaten. Im Farbbad bleibt der Kern farblos, und der blaue Rand ist etwa 1 mm breit. Im Wasser bleibt der ganze Würfel farblos.\n\nBitte bearbeite dazu Folgendes:\n1. Schreib ein kurzes Protokoll für beide Würfel mit Zeit, Farbe und Breite des gefärbten Rands. Wenn du die Beispieldaten nutzt, schreib dazu, dass es Beispieldaten sind.\n2. Erkläre, wie die Farbe ins Gel gelangt. Warum spricht das Ergebnis im Gel für Diffusion und nicht für eine Strömung?\n3. Was würde sich ändern, wenn die Würfel deutlich länger als 20 min im Farbbad lägen? Begründe dein Ergebnis mit den Teilchenbewegungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe keinen Fachraum, deshalb nehme ich die Beispieldaten.\n\n**1. Protokoll (Beispieldaten, nicht selbst gemessen)**\nBeide Würfel: Agar, etwa 1 cm Kantenlänge, gleiche Temperatur, 20 min im Bad, abgetupft und halbiert. Gemessen wird auf der Schnittfläche von der Mitte einer Außenkante senkrecht nach innen.\n\n| Würfel | Flüssigkeit | Zeit | Farbe | Breite des gefärbten Rands |\n|---|---|---|---|---|\n| A | blaue Farblösung | 20 min | blauer Rand, Kern farblos | etwa 1 mm |\n| B | reines Wasser | 20 min | ganzer Würfel farblos | 0 mm |\n\nWürfel B ist die Kontrolle. Das Gel färbt sich nicht von selbst, die Farbe kommt aus der Lösung.\n\n**2. Wie die Farbe ins Gel kommt**\nDie Farbstoffteilchen bewegen sich ständig ungeordnet (Teilchenbewegung). Außen sind viele Farbstoffteilchen, im Gel am Anfang keine. Es wandern deshalb mehr Teilchen von außen nach innen als zurück. Netto geht der Farbstoff vom Ort hoher zum Ort niedriger Konzentration. Das ist Diffusion.\n\nFür Diffusion und gegen Strömung spricht:\n- Das Gel ist fest, in ihm fließt nichts.\n- Die Farbe liegt als Rand von außen nach innen vor, und der Kern bleibt farblos. Eine Strömung hätte die Farbe ungleichmäßig oder durch den ganzen Würfel getragen.\n- Der Farbstoff kommt nur langsam voran, nach 20 min erst etwa 1 mm.\n\n**3. Länger als 20 min im Farbbad**\nDer blaue Rand würde breiter, weil die Farbstoffteilchen bei ihrer zufälligen Bewegung immer weiter nach innen kommen. Je weiter der Rand schon ist, desto länger dauert jeder weitere Millimeter. Der Konzentrationsunterschied zwischen Rand und Kern ist dann kleiner, und die Wege sind länger. Irgendwann wäre der ganze Würfel gleichmäßig blau. Die Teilchen bewegen sich dann weiter, aber es wandern in beide Richtungen gleich viele, also gibt es netto keinen Unterschied mehr. Würfel B bliebe farblos, weil kein Farbstoff da ist.\n\nIch bin mir nicht sicher, ob das mit \"langsamer bei längeren Wegen\" so stimmt, wie ich es sage. Wenn du es genauer weißt, korrigiere mich gern.",
+   "coach": [
+    "Teil 1 ist gut gelungen.\n\n- Das Protokoll ist sauber, und du kennzeichnest die Daten als Beispieldaten.\n- Würfel B ist als Kontrolle erkannt.\n- Du erklärst Diffusion über die zufällige Teilchenbewegung. Mehr Teilchen wandern von außen nach innen als zurück, und am Ende gleichen sich beide Ströme aus.\n\nDeine Unsicherheit ist unbegründet. „Je weiter der Rand, desto langsamer geht es voran“ stimmt. Der Konzentrationsunterschied wird kleiner und die Wege werden länger. Ein Argument ist bei dir nicht ganz tragfähig. „Eine Strömung hätte die Farbe ungleichmäßig verteilt“ ist keine sichere Aussage. Entscheidend ist, dass das Gel kaum Strömung zulässt. Breitet sich die Farbe trotzdem aus, ist das ein Beleg für Diffusion.\n\n**Teil 2: Plasmolyse umkehren.** Plane den Versuch selbst, und zwar mit diesen Angaben:\n- Du hast zwei Stücke Rotkohl-Blatthaut, Wasser und die Zuckerlösung (30 g Zucker auf 70 g Wasser). Sie enthält deutlich mehr gelöste Teilchen pro Volumen als der Zellsaft. Der Zucker dringt kaum in die Zellen ein.\n- Wie prüfst du, ob sich die Wirkung der Zuckerlösung durch Spülen rückgängig machen lässt? Gib deine Vorhersage mit Begründung an.\n- Welche Kontrolle wählst du, damit man sieht, was ohne Verdünnen passiert?\n- Wie stellst du sicher, dass beide Präparate gleich behandelt werden?\n- Welche Zellen beobachtest du, zu welchen Zeitpunkten (vor dem Versuch, nach 4 min in der Zuckerlösung, 8 min nach dem Flüssigkeitswechsel) und wie hältst du das fest? Eine beschriftete Zeichnung in Worten reicht.\n\nWenn du magst, nimmst du danach die Beispieldaten. Sie sind: Der violette Bereich wird in der Zuckerlösung dunkler und kleiner, es öffnen sich helle Spalten zwischen Zellinhalt und Wand. Nach dem Spülen mit Wasser verschwinden die Spalten. Bei frischer Zuckerlösung bleiben sie.\n\n**Teil 3:** Erkläre die Veränderungen mit Osmose in beide Richtungen der Wasserbewegung. Jemand hat nur die Stärke der violetten Farbe notiert. Reicht das als Beleg für Plasmolyse? Begründe deine Antwort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 10,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe keinen Fachraum und kein Mikroskop, deshalb plane ich den Versuch und werte danach die Beispieldaten aus.\n\n**Teil 2: Versuchsplan**\n\nMaterial: zwei dünne Stücke Blatthaut vom selben Rotkohlblatt (Präparat A und B), Wasser, Zuckerlösung (30 g Zucker auf 70 g Wasser), Mikroskop, Objektträger, Deckgläser, Schutzbrille.\n\nAblauf:\n1. Beide Präparate zuerst in Wasser auflegen. Pro Präparat wähle ich 3 Zellen mit scharfer Wand und merke mir ihre Lage. Ich beobachte immer mit derselben Vergrößerung, zum Beispiel 100-fach, und notiere sie.\n2. Beide Präparate bekommen Zuckerlösung. Nach 4 min beobachte ich dieselben Zellen.\n3. Flüssigkeitswechsel auf dieselbe Weise (Flüssigkeit am Deckglasrand auftropfen und mit Filterpapier auf der Gegenseite absaugen), gleiche Menge, gleich warm:\n   - Präparat A (Versuch): Wasser.\n   - Präparat B (Kontrolle): wieder frische Zuckerlösung.\n4. Nach 8 min beobachte ich wieder dieselben Zellen.\n\nVorhersage: In der Zuckerlösung enthält die Außenlösung mehr gelöste Teilchen als der Zellsaft. Wasser verlässt die Vakuole, der Protoplast schrumpft und löst sich von der Wand. Bei A ist außen nach dem Spülen weniger gelöst als im Zellsaft. Wasser strömt wieder ein, und der Protoplast legt sich wieder an die Wand. Bei B bleibt die Plasmolyse bestehen, weil außen weiter mehr gelöste Teilchen sind. B zeigt, was ohne Verdünnen passiert, und dass sich die Zellen nicht von selbst erholen.\n\nGleich behandelt wird alles außer der Spülflüssigkeit: dasselbe Blatt, gleiche Flüssigkeitsmengen, gleiche Zeiten, gleiche Temperatur, gleiche Vergrößerung.\n\nProtokoll: Zu jedem Zeitpunkt zeichne ich dieselbe Zelle und beschrifte Zellwand, Protoplast, Vakuole und helle Lücke. Dazu notiere ich Vergrößerung, Flüssigkeit und Zeit. Wenn ich nicht zeichne, beschreibe ich die Grenzen in Worten, zum Beispiel: „Protoplast liegt an der Wand an“ oder „Protoplast von der Wand gelöst, helle Spalte“.\n\n**Auswertung der Beispieldaten (nicht selbst gemessen)**\n\n| Zeitpunkt | A (Wasser zum Spülen) | B (Kontrolle, frische Zuckerlösung) |\n|---|---|---|\n| vor Versuch | Protoplast an der Wand, violett | genauso |\n| 4 min Zuckerlösung | violetter Bereich dunkler und kleiner, helle Spalten zwischen Zellinhalt und Wand | genauso |\n| 8 min nach Wechsel | Spalten verschwunden | Spalten bleiben |\n\nDie Wirkung der Zuckerlösung lässt sich also durch Verdünnen rückgängig machen. Ohne Verdünnen bleibt sie bestehen.\n\n**Teil 3: Deutung**\n\n- In der Zuckerlösung ist außen die Teilchenkonzentration höher als im Zellsaft. Wasser geht durch die Membran von der Vakuole nach außen, da die Membran Wasser viel leichter durchlässt als Zucker. Der Protoplast wird kleiner und löst sich von der Wand. Der Farbstoff ist dann konzentrierter, daher wird es dunkler.\n- Beim Spülen ist außen weniger gelöst als im Zellsaft. Wasser geht jetzt von außen in die Vakuole. Der Protoplast wird größer und legt sich wieder an die Wand. Die Farbe wird wieder heller.\n- Nur die Stärke der Farbe reicht nicht als Beleg. Farbe kann sich auch aus anderen Gründen ändern, zum Beispiel durch Dicke des Präparats, Beleuchtung, Ausbleichen oder einen anderen pH-Wert. Sie zeigt auch nicht, wo die Grenzen liegen. Plasmolyse belegt man dadurch, dass sich der Protoplast sichtbar von der Zellwand löst, während die Zellwand ihre Form behält. Außerdem zeigt die Rückkehr nach dem Spülen und die Kontrolle ohne Spülen, dass Osmose die Ursache ist.",
+   "coach": [
+    "Das Lernziel „Transportprozesse experimentell untersuchen“ ist erreicht und gespeichert.\n\n**Das hast du gezeigt:**\n- **Gelwürfel:** Du hast ein sauberes Protokoll mit Kontrolle geschrieben. Du hast Diffusion über die zufällige Teilchenbewegung erklärt und begründet, warum die Ausbreitung im Gel gegen eine Strömung spricht. Dein Gedanke, dass der Rand langsamer breiter wird, stimmt.\n- **Plasmolyse umkehren:** Dein Versuchsplan war schlüssig. Du hattest Vorhersage und Kontrolle (Präparat B mit frischer Zuckerlösung), gleiche Behandlung beider Präparate und dieselben Zellen zu festen Zeitpunkten. Die Beispieldaten hast du richtig ausgewertet.\n- **Deutung:** Du hast Osmose in beide Richtungen erklärt. Dass die Farbstärke allein kein Beleg ist, hast du gut begründet. Der Beleg ist der sichtbar abgelöste Protoplast bei gleichbleibender Zellwand, dazu die Rückkehr nach dem Spülen und die Kontrolle.\n\nDu hast die Aufgabe nur mit Beispieldaten gelöst. Wenn du später Zugang zu einem Fachraum hast, probiere den Versuch ruhig selbst aus.\n\nAls Nächstes steht eine Prüfung an: **„Ein Blatt in zwei Bädern“**. Sie funktioniert wie eine Klausur. Du bekommst die ganze Aufgabe auf einmal, arbeitest allein und gibst alles einmal ab. Vorher bespreche ich keine Teile und gebe keine Hinweise.\n\nMöchtest du direkt damit weitermachen, oder hast du erst noch Fragen zu den Transportprozessen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "861fbc18-06a1-56e3-8619-fd47534d7a5d",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 17
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung **„Ein Blatt in zwei Bädern“**. Du kannst höchstens **20 Punkte** erreichen.\n\nDu arbeitest allein und gibst alles auf einmal ab. Vorher bespreche ich keine Teile und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen.\n\n---\n\nBeginne mit C. Während du wartest, kannst du A und B bearbeiten.\n\n**A · Was geschieht nach dem ersten Kontakt?**\nIm Fachraum liegen dünne Blätter der Wasserpest bereit. In ihren Zellen kannst du den Rand des Zellinhalts an den grünen Chloroplasten verfolgen. In Wasser liegt der Inhalt an der Wand an. Die Lösungen P und Q enthalten anfangs jeweils viel mehr gelöste Teilchen pro Volumen als der Zellsaft. Wasser passiert die Biomembranen viel schneller als beide gelösten Stoffe.\n\nPlane einen Vergleich mit Kontrolle für den Fachraum. Wie prüfst du unter dem Mikroskop, ob beide Lösungen zunächst Plasmolyse auslösen? Welchen Einfluss des Flüssigkeitswechsels kannst du mit der Wasserkontrolle erkennen?\n\nBeispieldaten für dieselben Zellen je Präparat. Die Außenlösungen bleiben unverändert. Von den beiden Stoffen kann nur einer während der Beobachtung in die Zellen diffundieren. Anfangs fehlt er innen. Die eigenen gelösten Stoffe bleiben in der Zelle. Andere Transporte spielen hier keine Rolle.\n\n| Bad | nach 3 min | nach 18 min |\n| --- | --- | --- |\n| P | heller Spalt an den Ecken | Inhalt liegt wieder an |\n| Q | heller Spalt an den Ecken | Spalt bleibt |\n| Wasser | kein Spalt | kein Spalt |\n\nWelcher Stoff konnte eindringen? Erkläre den späteren Verlauf in beiden Bädern mit der Bewegung der Teilchen und des Wassers.\n\nIn einem Modell trennt eine durchlässige Folie zwei gleich große Kammern. Auf beiden Seiten ist derselbe Stoff gleich stark konzentriert. Nur links tragen alle seine Teilchen eine nachweisbare Markierung. Sie verändert ihr Verhalten nicht. Die Flüssigkeit ruht. Später findet man die Markierung auch rechts. Mit einer undurchlässigen Folie bleibt sie links. Wie erklärt Diffusion diesen Befund bei gleichbleibender Gesamtkonzentration auf jeder Seite? Wozu dient der zweite Aufbau?\n\n**B · Die Ecke im Blick**\nBei einer weiteren Zelle bleibt der Abstand zwischen gegenüberliegenden Zellwänden gleich. Am Rand erscheinen helle Spalten. Die Abstände zwischen den Chloroplasten nehmen ab. Lina meint: „Die grünen Körnchen liegen jetzt dichter zusammen. Also ist die ganze Zelle samt Wand kleiner geworden.“ Prüfe beide Sätze. Erkläre dabei, wo jetzt die äußere Biomembran der Zelle liegt.\n\n**C · Wie fest bleibt ein Streifen?**\nLass einen Erwachsenen aus einer rohen Kartoffel sechs gleichartige Streifen schneiden, etwa 6 cm lang, 7 mm breit und 2 mm dick. Verteile sie abwechselnd auf zwei Schalen mit je 150 mL Wasser gleicher Temperatur. Löse vorher in einer davon 9 g Kochsalz. Koste nichts. Prüfe jeden Streifen vor dem Einlegen und nach 25 min, indem du ihn beide Male gleich vorsichtig biegst. Brich ihn nicht. Gieß danach beide Flüssigkeiten in den Ausguss und gib die Streifen in den Biomüll. Gib dein eigenes Rohprotokoll mit Ansätzen, Zeiten und Einzelbeobachtungen ab. Wie passt der Vergleich zum Druck des Zellinhalts auf die Wand?\n\nBeispieldaten nur für die Deutung, falls der Unterschied ausbleibt. Anfangs sind alle fest. Im Wasser bleiben alle fest, im Salzwasser lassen sich alle leichter biegen.\n\n---\n\nSchick deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Ein Blatt in zwei Bädern“**\n\nIch habe keinen Fachraum und kein Mikroskop. Deshalb plane ich A und werte die Beispieldaten aus. C habe ich zu Hause gemacht, mein Protokoll steht unten.\n\n---\n\n**A · Was geschieht nach dem ersten Kontakt?**\n\n**Plan (Fachraum):**\n- Material: drei dünne Blättchen derselben Wasserpest-Pflanze (Präparat P, Q, Wasser), Lösungen P und Q, Wasser, Mikroskop, Objektträger, Deckgläser, Filterpapier, Schutzbrille.\n- Ich lege alle drei Präparate zuerst in Wasser. Pro Präparat wähle ich 3 Zellen mit scharfer Wand und merke mir ihre Lage. Die Vergrößerung ist immer gleich, zum Beispiel 400-fach, und ich notiere sie. Bei 0 min liegt der Zellinhalt mit den Chloroplasten an der Wand an.\n- Dann wechsle ich bei allen drei Präparaten die Flüssigkeit auf dieselbe Weise (am Deckglasrand auftropfen, auf der Gegenseite absaugen). Menge, Temperatur und Zeit sind gleich. Es kommt P, Q oder bei der Kontrolle Wasser.\n- Ich beobachte nach 3 min und nach 18 min dieselben Zellen. Dabei zeichne ich oder beschreibe: Zellwand, Chloroplasten, helle Spalte, Abstand zwischen Chloroplasten und Wand. Dazu notiere ich Flüssigkeit, Zeit und Vergrößerung.\n- Plasmolyse liegt vor, wenn die Chloroplasten und der Inhalt sich von der Wand lösen und eine helle Spalte entsteht, während die Zellwand ihre Form behält.\n- Die Wasserkontrolle zeigt den Einfluss des Flüssigkeitswechsels selbst, also Absaugen, Strömung, Druck auf das Deckglas oder Licht. Entsteht im Wasser keine Spalte, liegt sie in P und Q an den gelösten Stoffen und nicht an der Technik.\n\n**Beispieldaten (nicht selbst gemessen):**\nNach 3 min zeigen P und Q eine helle Spalte an den Ecken, im Wasser gibt es keine. Beide Lösungen lösen also zunächst Plasmolyse aus, und der Wechsel allein bewirkt nichts. Nach 18 min liegt der Inhalt in P wieder an, in Q bleibt die Spalte.\n\n**Welcher Stoff konnte eindringen?** Der Stoff in P.\n\n**Erklärung:**\n- Nach 3 min: Außen sind in P und Q mehr gelöste Teilchen pro Volumen als im Zellsaft. Wasser passiert die Membran viel schneller als die gelösten Stoffe. Es geht deshalb durch Osmose aus der Vakuole nach außen, der Protoplast schrumpft und löst sich von der Wand. Die Spalte füllt sich mit Außenlösung.\n- In P: Der Stoff fehlt innen, außen ist er hoch konzentriert. Seine Teilchen bewegen sich zufällig. Es wandern mehr von außen nach innen als zurück, das ist Diffusion durch die Membran. Innen steigt die Teilchenzahl, der Unterschied zur Außenlösung wird kleiner. Dann strömt netto Wasser wieder in die Zelle, der Protoplast wird größer und legt sich wieder an die Wand. Die Zellwand begrenzt das Volumen.\n- In Q: Der Stoff kann nicht eindringen, außen bleibt mehr gelöst als innen. Wasser bleibt netto draußen und die Spalte bleibt.\n- Im Wasser: Außen ist weniger gelöst als innen. Wasser strömt höchstens ein, aber die Wand lässt den Protoplast nicht größer werden. Deshalb sieht man keine Spalte.\n\n**Modell mit der Markierung:**\n- Alle Teilchen bewegen sich zufällig, und die Folie lässt sie durch. Links gibt es markierte Teilchen, rechts keine. Deshalb wandern mehr markierte Teilchen von links nach rechts als umgekehrt.\n- Zugleich wandern unmarkierte Teilchen von rechts nach links. Auf jeder Seite gehen so viele Teilchen weg, wie dazukommen, und die Gesamtkonzentration bleibt gleich. Nur die Verteilung der Markierung gleicht sich aus, bis sie auf beiden Seiten gleich ist. Die Teilchen bewegen sich dann weiter, ohne dass sich netto etwas ändert.\n- Der zweite Aufbau mit undurchlässiger Folie ist die Kontrolle. Bleibt die Markierung links, wandert sie nur durch die Folie, nicht durch Strömung, Undichtigkeit oder Vermischen. Dazu dürfen die Markierung und die Flüssigkeit nichts anderes bewirken.\n\n---\n\n**B · Die Ecke im Blick**\n\n- Linas erster Satz stimmt: Die Chloroplasten liegen dichter, weil der Protoplast mit der Vakuole kleiner geworden ist.\n- Der zweite Satz stimmt nicht. Der Abstand zwischen gegenüberliegenden Zellwänden ist gleich geblieben. Die Zellwand ist starr und hat ihre Form behalten, nur der Protoplast ist geschrumpft.\n- Die äußere Biomembran (Plasmamembran) liegt am Rand des geschrumpften Protoplasten. Sie liegt also nicht an der Wand, sondern innerhalb der hellen Spalte. Die Spalte zwischen Membran und Wand ist mit Außenlösung gefüllt, weil die Wand sie durchlässt.\n\n---\n\n**C · Wie fest bleibt ein Streifen?**\n\n**Mein Rohprotokoll (selbst gemacht, mit einer erwachsenen Person, die geschnitten hat):**\n- Ansatz: 6 Kartoffelstreifen, etwa 6 cm × 7 mm × 2 mm, aus einer Kartoffel. Schale W: 150 mL Leitungswasser. Schale S: 150 mL Wasser mit 9 g Kochsalz. Beide hatten Zimmertemperatur (etwa 20 °C), das Salz war beim Einlegen fast ganz gelöst.\n- Verteilung abwechselnd: Streifen 1, 3, 5 in W, Streifen 2, 4, 6 in S. Es wurde nichts gekostet.\n- Biegetest: Ich habe jeden Streifen vor dem Einlegen und nach 25 min gleich vorsichtig zwischen Daumen und Zeigefinger gebogen, ohne ihn zu brechen. Ich habe nur nach Gefühl beurteilt.\n\n| Streifen | Schale | vor dem Einlegen | nach 25 min |\n|---|---|---|---|\n| 1 | W | fest, federt zurück | fest, federt zurück |\n| 3 | W | fest | fest |\n| 5 | W | fest | fest, eher etwas steifer |\n| 2 | S | fest | lässt sich leichter biegen |\n| 4 | S | fest | deutlich schlaff, biegt sich fast von selbst |\n| 6 | S | fest | leichter biegbar |\n\n**Was schiefging und Grenzen:**\n- Streifen 4 war etwas dünner geschnitten, das erklärt vermutlich, warum er am schlaffsten war.\n- Beim Herausnehmen lagen etwa 1 bis 2 min Unterschied zwischen den Streifen.\n- Ich habe nur nach Gefühl bewertet und wusste, welcher Streifen aus welcher Schale kam. Das ist nicht blind und nicht gemessen. Bessere Belege wären gemessene Durchhänge.\n- Es sind nur 3 Streifen pro Ansatz. Ein klarer Unterschied zeigte sich trotzdem, deshalb brauche ich die Beispieldaten nicht.\n- Entsorgung: Die Flüssigkeiten kamen in den Ausguss, die Streifen in den Biomüll.\n\n**Deutung:**\n- In Wasser nehmen die Zellen durch Osmose Wasser auf, weil innen mehr gelöst ist als außen. Die Vakuole drückt dann auf den Protoplasten und dieser auf die Zellwand, das ist der Zellinnendruck (Turgor). Die Wand gibt Gegendruck. Die Zellen sind prall, und der Streifen ist fest.\n- In Salzwasser sind außen mehr gelöste Teilchen als im Zellsaft. Wasser verlässt die Zellen, die Protoplasten schrumpfen und der Druck auf die Wand sinkt. Die Wand ist dann nicht mehr gespannt, es gibt Plasmolyse und der Streifen wird schlaff.\n- Der Vergleich ist nur wegen der Kontrolle aussagekräftig. Beide Schalen unterscheiden sich nur im Salz, und die Festigkeit wurde vorher und nachher geprüft. Der Unterschied kommt deshalb vom Salz, nicht vom Wasser oder von der Zeit.\n\n---\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast die Prüfung „Ein Blatt in zwei Bädern“ bestanden: 19,5 von 20 Punkten.** In meiner Bewertung ist das Ziel damit gemeistert und gespeichert.\n\n**Bewertung der Teile:**\n- **A1 (4 von 4):** Dein Vergleich mit Kontrolle war schlüssig. Du hattest dieselben Zellen, gleiche Vergrößerung und Temperatur, und das Wasser als Kontrolle für den Einfluss des Flüssigkeitswechsels.\n- **A2 (4 von 4):** Du hast richtig geschlossen, dass der Stoff aus P eindringt (Diffusion), danach strömt Wasser zurück und der Inhalt legt sich wieder an. In Q bleibt der Stoff draußen, deshalb bleibt die Spalte.\n- **A3 (4 von 4):** Du hast den Austausch gleich vieler Teilchen in beide Richtungen erklärt. Die dichte Folie hast du als Kontrolle gedeutet. Die Musterlösung nennt sie als Prüfung, ob die Markierung auch ohne Durchtritt nach rechts gelangt, etwa beim Befüllen. Das deckt sich mit deiner Deutung.\n- **B (4 von 4):** Du hast Linas zweiten Satz widerlegt, denn der Wandabstand bleibt gleich. Die Beobachtung der dichteren Chloroplasten hast du anerkannt. Die Membran liegt innerhalb der Spalte.\n- **C (3,5 von 4):** Dein Rohprotokoll war gut: Ansätze, Zeiten, Einzelbeobachtungen und ehrliche Grenzen wie Streifen 4 und das Beurteilen nach Gefühl. Die Deutung mit dem Turgor passt. Einen halben Punkt gibt es nicht, weil du aus dem Biegen auf „Plasmolyse“ schließt. Das kann man beim Biegen nicht sehen. Sicher ist nur, dass der Druck auf die Wände sinkt.\n\nAls Nächstes folgt **„Labor- und Freilandtechniken sicher anwenden“**. Dabei geht es um Bodenproben am Wegrand, Messen mit Waage und Leitfähigkeitssonde und die Frage, was Messwerte über Streusalz aussagen.\n\nIst das für dich in Ordnung, oder möchtest du erst noch Fragen zur Prüfung oder zu den Transportprozessen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "469e000c-774e-52a1-a9d4-05fb193c81b6"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+      "expectedStateVersion": 26,
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "469e000c-774e-52a1-a9d4-05fb193c81b6",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 36.3
+   }
+  }
+ ]
+}

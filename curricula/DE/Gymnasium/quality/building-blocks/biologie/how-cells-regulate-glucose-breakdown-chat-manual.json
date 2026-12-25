@@ -1,0 +1,1031 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "b1aff56b-58da-5645-be50-b663c627f666",
+ "label": "how-cells-regulate-glucose-breakdown",
+ "title": "Wie Zellen den Glucoseabbau regeln",
+ "taskId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+ "contentSha256": "sha256:8f21a4844812a293cfd704a0fd3e40884bab8584d6d11fc10ecf49a95a9fb10d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 52: working note in English before set_skillpilot_mastery: \"All criteria are met, so I'm saving mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 146,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/manual/walk-manual-transcript-146.json",
+   "finalSha256": "sha256:23aefd3951133c3ae9c1766c0c71dcf211eabc6c53e912e8d703a596d355136a",
+   "sha256": "sha256:5dd864e1f4999f74fff83962423750e1edecf8942e36572f7403958fa8d675a4",
+   "bytes": 672724,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 50,
+   "firstGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 49
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+     "completed": true,
+     "turn": 52,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+     "completed": true,
+     "turn": 58,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 54,
+   "conversation": 11,
+   "stoppedAtGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 55,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a4eefb5b8afc9cbf0637a2754e8e332c493ac0a51ba954af1f064935878e06ae",
+    "rubricRevision": "sha256:23c00fc87013c913a56bba5d82c9ce1d7edc1290872b47b2eb66b295cba88175",
+    "fingerprint": "sha256:c075cea599248eb8dfeb95446c2a0305eaf32a4a54945c713bf9c23dfae8d2e3",
+    "passedAt": "2026-12-25T08:39:59.107589Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 59,
+   "taskCoverage": 1,
+   "handedInTurn": 60,
+   "evaluatedInTurn": 60,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 60,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 60,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a4eefb5b8afc9cbf0637a2754e8e332c493ac0a51ba954af1f064935878e06ae",
+    "rubricRevision": "sha256:23c00fc87013c913a56bba5d82c9ce1d7edc1290872b47b2eb66b295cba88175",
+    "fingerprint": "sha256:c075cea599248eb8dfeb95446c2a0305eaf32a4a54945c713bf9c23dfae8d2e3",
+    "passedAt": "2026-12-25T08:39:59.107589Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+   "toTitle": "Ökosystem praktisch untersuchen",
+   "to": {
+    "block": "temperature-and-species-in-a-meadow",
+    "unitId": "04527890-4693-59ea-994d-e05d682766fe"
+   },
+   "turn": 61,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 49,
+   "goalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 52,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria are met, so I'm saving mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:37:18.586Z",
+   "endedAt": "2026-12-25T08:38:19.447Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:38:20.154Z",
+   "endedAt": "2026-12-25T08:40:25.831Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cdd2247b-0ac6-5457-a5b9-26c6d0139906": "Enzyme als Stoffwechselregulatoren erklären",
+  "3cb5f199-3c9a-5f01-a4ba-373bdef0112e": "Metabolische Netzwerke",
+  "cc01b16a-6ffe-5ede-bbb7-4eea5489e043": "Wie wächst ein Pollenschlauch?",
+  "ac4a650d-45a9-519d-9e4d-1f87910f8844": "Ökosystem praktisch untersuchen",
+  "80a61704-a372-5ba3-adb8-340fbde05433": "Abiotische Faktoren und Klima"
+ },
+ "cost": {
+  "coachUsd": 0.9397,
+  "learnerUsd": 0.266,
+  "totalUsd": 1.2057
+ },
+ "startedAt": "2026-12-25T08:37:18.586Z",
+ "finishedAt": "2026-12-25T08:40:25.831Z",
+ "transcript": [
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Enzyme als Stoffwechselregulatoren erklären\n\nStell dir eine Katze vor, die in der Sonne liegt und plötzlich auf die Gartenmauer springt. Ihre Muskeln verbrauchen jetzt viel schneller ATP. Für den Bau vieler neuer Enzyme reicht die Zeit kaum. Wie kann der Glucoseabbau trotzdem so schnell zunehmen?\n\nDie Antwort liegt darin, wie schnell die vorhandenen Enzyme arbeiten. Dafür schauen wir wieder auf die Phosphofructokinase-1 (PFK) in der Glykolyse. Sie überträgt ein Phosphat von ATP auf einen Zucker. Dort ist ATP ein Substrat am aktiven Zentrum. Bei hoher Konzentration bindet ATP aber auch an einer zweiten Stelle und bremst das Enzym. Das ist allosterische Hemmung. Sie wirkt als negative Rückkopplung: Viel Produkt bremst die weitere Bildung. Beim Sprung steigt der ATP-Verbrauch, und die AMP-Konzentration nimmt deutlich zu. AMP schwächt die Hemmung der PFK ab, und die Glykolyse läuft schneller.\n\nVorab eine Frage, bevor wir zur Aufgabe kommen: Was meinst du, was passiert, wenn die Katze nach der Landung wieder ruht und viel ATP, aber wenig AMP vorliegt? Beschreib kurz, wie die Zelle darauf reagiert.\n\nDanach folgt diese Aufgabe:\n\n**Ein Baustein bleibt übrig.** Ein Bakterium bildet aus Zucker und einer Stickstoffquelle in mehreren Schritten die Aminosäure M. Es baut M in Proteine ein. In einem erfundenen Modell gibt es zwei Varianten des ersten Enzyms. Bei der Variante H ist eine Bindungsstelle außerhalb des aktiven Zentrums verändert.\n\nEin Labor prüft gleiche Mengen der beiden Varianten getrennt bei stets gleicher Zuckerkonzentration. Die Zahlen geben an, wie viele Einheiten Zucker pro Minute umgesetzt werden. Nach dem Entfernen von M sind alle anderen Bedingungen wieder wie zu Beginn.\n\n| Versuch | ursprüngliches Enzym | Variante H |\n| --- | --- | --- |\n| ohne M | 38 | 38 |\n| mit viel M | 11 | 37 |\n| nach Entfernen von M | 38 | 38 |\n\n1. Welchen Einfluss hat M auf das ursprüngliche Enzym? Begründe mit allen drei Messungen, weshalb eine dauerhafte Zerstörung des Enzyms den Verlauf schlecht erklärt.\n2. Nun baut das Bakterium vorübergehend kaum noch Proteine auf. Dabei ändert sich zunächst nur der Verbrauch von M. Erkläre für beide Varianten, wie sich das bei reichlichem Zucker auf den Verbrauch von Zucker für die Herstellung von M auswirken dürfte. Welche Rolle spielt dabei die veränderte Bindungsstelle?\n3. Lässt sich allein aus den Daten schließen, dass H gar kein M mehr bindet? Begründe.\n\nSchreib gern zuerst deine Idee zur Frage oben, dann die Aufgabe. Oder sag mir, wo du lieber eine Erklärung hättest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac4a650d-45a9-519d-9e4d-1f87910f8844"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Enzyme als Stoffwechselregulatoren erklären\n\nEine Katze liegt in der Sonne und springt plötzlich auf die Gartenmauer. Ihre Muskeln verbrauchen jetzt viel schneller ATP. Für den Bau neuer Enzyme reicht die Zeit kaum, und trotzdem nimmt der Glucoseabbau rasch zu. Entscheidend ist also, wie schnell die vorhandenen Enzyme arbeiten.\n\nWir schauen uns dazu die Phosphofructokinase-1 (PFK) an. Sie ist ein Schlüsselenzym der Glykolyse. Vor dem ersten Beispiel hätte ich gern deine Ausgangsidee:\n\n**Wie könnte die Zelle bei plötzlichem ATP-Verbrauch die Glykolyse beschleunigen, ohne neue Enzyme zu bauen?** Dein Vorwissen zur allosterischen Hemmung hilft dir dabei. Schreib einfach auf, was du schon weißt. Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt.\n\nDanach gebe ich dir eine Aufgabe mit Messwerten. Darin geht es um ein Bakterium, das eine Aminosäure herstellt, und um zwei Enzymvarianten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac4a650d-45a9-519d-9e4d-1f87910f8844"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Zelle die vorhandenen Enzyme einfach aktiver macht. Vielleicht binden Stoffe, die bei ATP-Mangel entstehen, wie ADP oder AMP, an einer anderen Stelle am Enzym und verändern dessen Form, sodass es schneller arbeitet. Bei viel ATP würde es dann eher gehemmt, das wäre die allosterische Hemmung. Genau sicher bin ich aber nicht.",
+   "coach": [
+    "Das ist eine gute Ausgangsidee. Du hast drei Dinge richtig erkannt:\n\n- Die Zelle macht vorhandene Enzyme aktiver, sie baut keine neuen.\n- Stoffe, die bei ATP-Mangel entstehen, binden an einer anderen Stelle als dem aktiven Zentrum und ändern die Form des Enzyms.\n- Viel ATP bremst die PFK, das ist allosterische Hemmung.\n\nZwei Dinge möchte ich präzisieren:\n\n1. **AMP wirkt hier so:** AMP *schwächt die Hemmung* der PFK ab. Der Effekt ist also eine Enthemmung, und AMP aktiviert nicht direkt. Dass AMP so wichtig ist, liegt an einem Zahlenverhältnis. Zwei ADP können zu einem ATP und einem AMP reagieren. Verbraucht die Zelle nur einen kleinen Teil ihres ATP, steigt die AMP-Konzentration deshalb schon deutlich, weil AMP vorher nur in winziger Menge vorliegt.\n2. **ATP hat zwei Rollen an der PFK.** Als Substrat bindet es am aktiven Zentrum und wird umgesetzt. Bei hoher Konzentration bindet es zusätzlich an einer zweiten Stelle und hemmt. Deshalb stimmt der Satz \"je weniger ATP, desto schneller die Glykolyse\" nicht. Ohne ATP als Substrat würde die PFK gar nichts umsetzen.\n\nNach der Landung läuft es umgekehrt. Es liegt wieder viel ATP und wenig AMP vor, ATP bremst die PFK stärker, und die ATP-Bildung wird gedrosselt. Das nennt man **negative Rückkopplung**.\n\nJetzt kommt die Aufgabe, die du allein bearbeitest.\n\n**Ein Baustein bleibt übrig**\n\nEin Bakterium bildet aus Zucker und einer Stickstoffquelle in mehreren Schritten die Aminosäure M. Es baut M in Proteine ein. In einem erfundenen Modell gibt es zwei Varianten des ersten Enzyms. Bei der Variante H ist eine Bindungsstelle außerhalb des aktiven Zentrums verändert.\n\nEin Labor prüft gleiche Mengen der beiden Varianten getrennt bei stets gleicher Zuckerkonzentration. Die Zahlen geben an, wie viele Einheiten Zucker pro Minute umgesetzt werden. Nach dem Entfernen von M sind alle anderen Bedingungen wieder wie zu Beginn.\n\n| Versuch | ursprüngliches Enzym | Variante H |\n| --- | --- | --- |\n| ohne M | 38 | 38 |\n| mit viel M | 11 | 37 |\n| nach Entfernen von M | 38 | 38 |\n\n1. Welchen Einfluss hat M auf das ursprüngliche Enzym? Begründe mit allen drei Messungen, weshalb eine dauerhafte Zerstörung des Enzyms den Verlauf schlecht erklärt.\n2. Nun baut das Bakterium vorübergehend kaum noch Proteine auf. Dabei ändert sich zunächst nur der Verbrauch von M. Erkläre für beide Varianten, wie sich das bei reichlichem Zucker auf den Verbrauch von Zucker für die Herstellung von M auswirken dürfte. Welche Rolle spielt dabei die veränderte Bindungsstelle?\n3. Lässt sich allein aus den Daten schließen, dass H gar kein M mehr bindet? Begründe.\n\nNimm dir Zeit und schreib deine Antworten in eigenen Worten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einfluss von M auf das ursprüngliche Enzym**\nOhne M setzt das Enzym 38 Einheiten Zucker pro Minute um, mit viel M nur noch 11. M hemmt das Enzym also stark. Nach dem Entfernen von M sind es wieder 38. Eine dauerhafte Zerstörung erklärt das schlecht: Wäre das Enzym zerstört, müsste es nach dem Entfernen von M weiter bei etwa 11 liegen. Weil es sich vollständig erholt, ist die Hemmung reversibel. M bindet vermutlich vorübergehend an einer Stelle außerhalb des aktiven Zentrums, ändert die Form des Enzyms und löst sich wieder. Das ist allosterische Hemmung durch das Endprodukt, also negative Rückkopplung.\n\n**2. Weniger Proteinaufbau, also weniger Verbrauch von M**\nWenn kaum noch Proteine entstehen, wird weniger M verbraucht. Bei gleich bleibender Herstellung sammelt sich M an, die Konzentration steigt.\n- Ursprüngliches Enzym: Mehr M bindet an der Regulationsstelle, das Enzym wird stärker gehemmt, die Umsetzung sinkt Richtung 11. Der Zuckerverbrauch für die Herstellung von M geht also zurück. Die Zelle stellt nicht unnötig M her, das ist die Regelung.\n- Variante H: Die Bindungsstelle ist verändert, deshalb hemmt M kaum (37 statt 38). Das Enzym arbeitet weiter fast so schnell, der Zuckerverbrauch bleibt hoch. M häuft sich weiter an, und die Zelle verschwendet Zucker und Energie, weil die Rückkopplung fehlt.\n\nDie veränderte Bindungsstelle ist die Stelle, an der M normalerweise das Enzym hemmt. Ohne funktionierende Stelle kann das Signal \"genug M da\" nicht weitergegeben werden.\n\n**3. Bindet H gar kein M mehr?**\nNein, das lässt sich aus den Daten allein nicht sicher schließen. Die Aktivität sinkt bei H mit viel M leicht von 38 auf 37. Das könnte eine sehr schwache Bindung sein, die kaum Wirkung hat. Es könnte aber auch sein, dass M zwar noch bindet, die Bindung aber die Form des Enzyms nicht mehr verändert. Die Messung zeigt nur die Wirkung auf die Umsatzgeschwindigkeit, nicht, ob M gebunden ist. Außerdem wurde nur eine einzige M-Konzentration getestet. Bei noch mehr M könnte die Hemmung vielleicht stärker werden. Um die Bindung direkt zu prüfen, bräuchte man eine andere Messung, zum Beispiel mit markiertem M.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All criteria are met, so I'm saving mastery.",
+    "Das war eine starke Abgabe. Nach meiner Einschätzung ist das Lernziel „Enzyme als Stoffwechselregulatoren erklären“ damit gemeistert, und der Fortschritt ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Reversible Hemmung:** Du hast alle drei Messwerte genutzt (38, dann 11, dann wieder 38). Du hast begründet, dass eine dauerhafte Zerstörung nicht passt, weil sich das Enzym vollständig erholt. Außerdem hast du die Hemmung richtig als allosterisch und als negative Rückkopplung eingeordnet.\n- **Rückkopplung bei beiden Varianten:** Beim ursprünglichen Enzym sammelt sich M an und bremst den Zuckerverbrauch. Bei Variante H fehlt dieses Signal, weil die Bindungsstelle verändert ist. Deshalb läuft die Herstellung weiter und verschwendet Zucker.\n- **Schwache Hemmung oder fehlende Bindung:** Du hast sauber getrennt, was die Daten zeigen (die Wirkung auf die Umsatzgeschwindigkeit) und was nicht (ob M gebunden ist). Auch dein Hinweis auf die einzige getestete Konzentration und auf eine direkte Bindungsmessung war gut.\n\nDas nächste vorgeschlagene Thema ist **„Metabolische Netzwerke“**. Dabei stellst du Stoffwechselwege als vernetzte Systeme dar und erkennst regulative Knoten. Das passt direkt an dein Wissen zur PFK an.\n\nMöchtest du damit weitermachen, oder bleibst du noch bei Enzymen, falls du Fragen hast?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cdd2247b-0ac6-5457-a5b9-26c6d0139906",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3cb5f199-3c9a-5f01-a4ba-373bdef0112e"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Metabolische Netzwerke\n\nStell dir einen heranreifenden Rapssamen vor. In ihm entsteht Öl, und gleichzeitig verbrauchen die Zellen ATP, zum Beispiel für den Stofftransport. Der Zucker ist also Energielieferant und Baustoff zugleich. Wie kann die Pflanze bei steigendem Energiebedarf mehr Zucker abbauen und trotzdem weiter Öl aufbauen?\n\nDer Kohlenstoff nimmt dabei diesen Weg:\n- Die Blätter bilden im Calvin-Zyklus Zuckerbausteine, daraus entsteht Saccharose. Sie gelangt in den Samen und wird dort in Glucose und Fructose gespalten.\n- Der Weg geht weiter von Glucose über Pyruvat zu Acetyl-CoA. Jeder Pfeil kann mehrere Schritte zusammenfassen.\n- Bei Acetyl-CoA verzweigt sich das Netz. Ein Teil läuft in den Citratzyklus und die Atmungskette, ein anderer Teil liefert Kohlenstoff für Fettsäuren und damit für Lipide wie Öl.\n- In der Zelle trennen sich die Wege früher. Acetyl-CoA entsteht für den Citratzyklus in den Mitochondrien und für neue Fettsäuren in den Plastiden.\n\nEine Verzweigung allein beweist noch keine Regelung. Eine **Regelstelle** erkennst du daran, dass ein Signal die Aktivität eines Enzyms verändert. In unserem Modell hemmt viel ATP ein frühes Enzym der Glykolyse, also einen Schritt vor der Verzweigung. Wenn die Zelle mehr ATP verbraucht, sinkt dessen Konzentration, die Hemmung lässt nach, und der Glucoseabbau kann bei genügend Zucker schneller laufen.\n\nPrüfen kann man das mit einem Vergleich. Dieselbe Enzymmenge setzt bei wenig ATP 29 Einheiten Zucker pro Minute um, bei viel ATP nur 16. Der Umsatz sinkt also um 13 Einheiten pro Minute, was für eine Hemmung durch ATP spricht. Wo ATP bindet, zeigt dieser Vergleich allein aber noch nicht.\n\nJetzt bist du dran, und zwar mit einer Aufgabe.\n\n**Zucker für die Nacht**\n\nEin Blatt gibt tagsüber Zucker an den Rest der Pflanze ab und speichert zugleich Stärke. Für ein vereinfachtes Modell der Blattzelle gelten folgende Angaben. Aus Produkten des Calvin-Zyklus entsteht der Zwischenstoff T. Ein Teil von T bleibt im Chloroplasten und liefert über das Enzym S Stärke. Ein anderer Teil gelangt ins Cytosol. Dort leitet das Enzym F die Bildung von Saccharose aus diesem Anteil ein.\n\n1. Stelle das Netz mit Reaktionsorten als Pfeilschema, Tabelle oder in Worten dar. Kennzeichne den Schritt, bei dem ein Stoff eine Membran passieren muss.\n2. Im Modell kann ein Signalstoff K die Enzyme beeinflussen. Bei gleicher Enzymmenge und gleichem Angebot des jeweiligen Substrats ergeben getrennte Tests folgende Beispieldaten. Die Zahlen geben den Umsatz pro Minute in gleichen Einheiten an.\n\n   | Zusatz | S | F |\n   | --- | --- | --- |\n   | ohne K | 22 | 34 |\n   | mit K | 33 | 34 |\n\n   Wo ist eine Regelung belegt? Ergänze die Wirkung von K im Netz. Kannst du aus dem unveränderten Messwert für F schließen, dass im Blatt gleich viel Saccharose entsteht?\n3. In einer Minute gelangen 80 Einheiten Kohlenstoff aus dem Calvin-Zyklus in T. Davon gelangen 32 in Stärke. Der Vorrat an T bleibt konstant, und es gibt nur die beiden Wege. Berechne, welcher Anteil des Zuflusses in jeden der beiden Wege fließt. Was müsstest du zusätzlich erfahren, wenn der Vorrat wächst?\n\nSchreib deine Antworten in eigenen Worten auf. Wenn du bei einem Punkt hängst, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac4a650d-45a9-519d-9e4d-1f87910f8844"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Das Lernziel „Enzyme als Stoffwechselregulatoren erklären“ ist gespeichert. „Metabolische Netzwerke“ bleibt dein aktives Lernziel, und die Aufgabe „Zucker für die Nacht“ wartet auf dich, wenn du weitermachst.\n\nDein Lernkontext kann sich über skillpilot.com mit „Lernen starten“ wieder öffnen lassen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Metabolische Netzwerke\n\nWillkommen zurück! Ich kann nicht sehen, was du in früheren Sitzungen schon gelöst hast. Deshalb meine Frage vorab: Hast du zu diesem Thema schon Aufgaben bearbeitet, und wenn ja, welche?\n\n**Worum es geht:** In einem reifenden Rapssamen entsteht Öl. Gleichzeitig verbrauchen die Zellen ATP, zum Beispiel für den Stofftransport. Steigt der Energiebedarf, soll die Pflanze mehr Zucker abbauen. Derselbe Zucker liefert aber auch den Baustoff für das Öl. Wie geht beides zugleich?\n\n**Kurz erklärt:**\n- Der Kohlenstoff läuft von Saccharose über Glucose und Pyruvat zu Acetyl-CoA. Dort verzweigt sich das vereinfachte Stoffnetz. Ein Zweig führt in den Citratzyklus und die Atmungskette, der andere zu den Fettsäuren und damit zum Öl.\n- In der Zelle trennen sich die Wege schon früher. Acetyl-CoA für den Citratzyklus entsteht in den Mitochondrien, Acetyl-CoA für neue Fettsäuren in den Plastiden. Dafür müssen Zwischenprodukte Membranen passieren.\n- Eine Verzweigung allein beweist noch keine Regelung. Eine Regelstelle erkennst du daran, dass ein Signal die Aktivität eines Enzyms verändert.\n- Beispiel: Bei wenig ATP setzt ein Enzym 29 Einheiten Zucker pro Minute um, bei viel ATP nur 16 (gleiche Enzymmenge, sonst gleiche Bedingungen). Der Umsatz sinkt um 29 − 16 = 13 Einheiten pro Minute. Das spricht für eine Hemmung durch ATP. Wo ATP bindet, sagt der Vergleich allein nicht.\n\n**Deine Aufgabe: „Zucker für die Nacht“**\n\nEin Blatt gibt tagsüber Zucker an den Rest der Pflanze ab und speichert zugleich Stärke. Für ein vereinfachtes Modell der Blattzelle gilt: Aus Produkten des Calvin-Zyklus entsteht der Zwischenstoff T. Ein Teil von T bleibt im Chloroplasten und liefert über das Enzym S Stärke. Ein anderer Teil gelangt ins Cytosol. Dort leitet das Enzym F die Bildung von Saccharose aus diesem Anteil ein.\n\n1. Stelle das Netz mit den Reaktionsorten als Pfeilschema, Tabelle oder in Worten dar. Kennzeichne den Schritt, bei dem ein Stoff eine Membran passieren muss.\n2. Im Modell kann ein Signalstoff K die Enzyme beeinflussen. Bei gleicher Enzymmenge und gleichem Angebot des jeweiligen Substrats ergeben getrennte Tests diese Umsätze pro Minute:\n\n| Zusatz | S | F |\n| --- | --- | --- |\n| ohne K | 22 | 34 |\n| mit K | 33 | 34 |\n\n   Wo ist eine Regelung belegt? Ergänze die Wirkung von K im Netz. Kannst du aus dem unveränderten Messwert für F schließen, dass im Blatt gleich viel Saccharose entsteht?\n3. In einer Minute gelangen 80 Einheiten Kohlenstoff aus dem Calvin-Zyklus in T. Davon gehen 32 in Stärke. Der Vorrat an T bleibt konstant, und es gibt nur die beiden Wege. Berechne, welcher Anteil des Zuflusses in jeden der beiden Wege fließt. Was müsstest du zusätzlich wissen, wenn der Vorrat wächst?\n\nWenn du magst, fang mit Teil 1 an. Du kannst auch zuerst Fragen stellen oder dir etwas genauer erklären lassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac4a650d-45a9-519d-9e4d-1f87910f8844"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu diesem Thema habe ich noch keine Aufgaben bearbeitet, das ist neu für mich. Ich fange mit Teil 1 an:\n\n**Pfeilschema mit Orten:**\n\nChloroplast (Stroma): Calvin-Zyklus → T\n- Weg 1 (bleibt im Chloroplasten): T → (Enzym S) → Stärke\n- Weg 2: T → **Membran der Chloroplastenhülle (Transport)** → T im Cytosol → (Enzym F) → Saccharose\n\n**Membranpassage:** Der Schritt T vom Chloroplasten ins Cytosol. Dafür braucht T vermutlich einen Transporter in der Hülle des Chloroplasten, denn T kann nicht einfach so durch die Membran.\n\n**Verzweigung:** T ist der Verzweigungspunkt. Dort teilt sich der Kohlenstofffluss in Stärke (Speicher im Blatt) und Saccharose (Abgabe an die Pflanze).\n\nPasst das so? Ich bin nicht sicher, ob ich bei T auch das Enzym F schon im Chloroplasten verorten müsste. Ich habe es ins Cytosol gesetzt, weil in der Aufgabe steht, dass F dort die Saccharosebildung einleitet.",
+   "coach": [
+    "Dein Schema für Teil 1 passt, und deine Unsicherheit kannst du streichen.\n\n**Was stimmt:**\n- Die Orte sind richtig: Calvin-Zyklus, T und Enzym S liegen im Chloroplasten (Stroma), das Enzym F liegt im Cytosol.\n- Die Membranpassage sitzt am richtigen Schritt. T muss die Chloroplastenhülle durchqueren, um ins Cytosol zu kommen.\n- Du hast T als Verzweigungspunkt erkannt.\n- Dein Gedanke zum Transporter ist sinnvoll. Geladene oder polare Stoffe kommen meist nicht frei durch eine Biomembran.\n\n**Zu deiner Frage:** Du musst F nicht im Chloroplasten verorten. In der Aufgabe steht, dass F im Cytosol die Saccharosebildung einleitet. Dieselbe Quelle verlangt auch, dass T erst durch die Membran muss, bevor F es umsetzen kann. Das hast du richtig verknüpft.\n\n**Zum Weiterdenken:** Dein Schema zeigt noch keine Regelung, sondern nur die Verzweigung. Das ist der Unterschied, um den es im nächsten Schritt geht.\n\nTeil 1 ist damit erledigt. Als Nächstes kommt Teil 2 mit der Tabelle. Zwei Fragen dazu:\n- Bei welchem Enzym ändert K den Umsatz, und bei welchem nicht?\n- Was heißt das für die Wirkung von K im Netz? Du kannst K als Pfeil oder Balken in dein Schema einzeichnen.\n\nDann kommt die Frage, ob der unveränderte Messwert für F schon sagt, dass im Blatt gleich viel Saccharose entsteht. Denk dabei an die Bedingungen in den getrennten Tests und an das, was im Blatt gleichzeitig passiert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 2:**\n\n**Welches Enzym ändert sich?**\n- S: ohne K 22, mit K 33. Der Umsatz steigt um 33 − 22 = 11 Einheiten pro Minute. Das ist eine Aktivierung durch K.\n- F: ohne K 34, mit K 34. Keine Änderung, also keine Wirkung von K auf F in diesem Test.\n\n**Wo ist eine Regelung belegt?**\nBei S. Dort verändert ein Signal (K) die Aktivität eines Enzyms bei gleicher Enzymmenge und gleichem Substratangebot. Bei F ist im Test keine Regelung durch K belegt.\n\n**Ergänzung im Netz:**\nK → (aktiviert, Pfeil mit Plus) Enzym S im Chloroplasten, also den Weg T → Stärke.\nWo K bindet, sagt der Vergleich allein nicht.\n\n**Kann man aus dem unveränderten Wert für F schließen, dass im Blatt gleich viel Saccharose entsteht?**\nNein, glaube ich. Die Tests waren getrennt und mit gleichem Substratangebot für jedes Enzym. Im Blatt teilen sich S und F aber dasselbe T. Wenn K S aktiviert, nimmt S mehr T auf, und dann bleibt vielleicht weniger T für den Weg zu F übrig. Dann könnte der Fluss durch F im Blatt sinken, obwohl das Enzym F selbst gleich aktiv bleibt. Der Messwert zeigt nur, dass F bei gleichem Angebot gleich viel umsetzt. Wie viel T im Cytosol ankommt, steht nicht in der Tabelle.\n\nIst das so richtig gedacht? Dann würde ich mit Teil 3 weitermachen.",
+   "coach": [
+    "Ja, das ist richtig gedacht, und du hast es sauber begründet.\n\n**Was stimmt:**\n- S ist die belegte Regelstelle. K aktiviert S, der Umsatz steigt um 33 − 22 = 11 Einheiten pro Minute. Du hast dabei die Bedingungen genannt, die den Vergleich tragen: gleiche Enzymmenge, gleiches Substratangebot.\n- Für F ist keine Regelung durch K belegt. Mehr sagt der Test nicht aus.\n- Du hast auch die Grenze der Aussage gesehen: Der Vergleich zeigt nicht, wo K bindet.\n- Deine Antwort zur Saccharose ist die indirekte Wirkung, die ich gemeint habe. S und F konkurrieren um dasselbe T. Wenn S mit K mehr T abzieht, kann im Cytosol weniger ankommen. Dann sinkt der Fluss durch F, obwohl das Enzym F selbst unverändert ist.\n\nEin Punkt noch zur Genauigkeit: Ob der Fluss durch F tatsächlich sinkt, hängt auch vom T-Angebot und vom Transport über die Membran ab. Die Tabelle belegt das nicht, deshalb war dein „vielleicht“ genau richtig.\n\n**Teil 3:** In einer Minute gelangen 80 Einheiten Kohlenstoff aus dem Calvin-Zyklus in T. Davon gehen 32 in Stärke. Der Vorrat an T bleibt konstant, und es gibt nur die beiden Wege.\n- Berechne, welcher Anteil des Zuflusses in jeden der beiden Wege fließt.\n- Was müsstest du zusätzlich wissen, wenn der Vorrat wächst?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 3:**\n\nZufluss in T: 80 Einheiten pro Minute. Der Vorrat an T bleibt konstant, also fließt genauso viel ab, wie hineinkommt.\n\n- Weg 1 (Stärke): 32 Einheiten pro Minute\n- Weg 2 (Saccharose): 80 − 32 = 48 Einheiten pro Minute, weil es nur die zwei Wege gibt\n\nAnteile:\n- Stärke: 32 / 80 = 0,4, das sind 40 %\n- Saccharose: 48 / 80 = 0,6, das sind 60 %\n\nKontrolle: 32 + 48 = 80 und 40 % + 60 % = 100 %. Das passt.\n\n**Wenn der Vorrat an T wächst:**\nDann fließt nicht mehr alles, was hineinkommt, in die beiden Wege ab. Es gilt: Zufluss = Abfluss in beide Wege + Zunahme des Vorrats. Ich müsste zusätzlich wissen, wie schnell der Vorrat wächst, also um wie viele Einheiten pro Minute. Oder ich müsste den Fluss in den zweiten Weg direkt kennen. Wären es zum Beispiel 10 Einheiten pro Minute Zunahme, blieben für Saccharose nur 80 − 32 − 10 = 38 Einheiten, also 38/80 = 47,5 %. Das Beispiel habe ich nur zur Veranschaulichung gewählt, es steht nicht in der Aufgabe.\n\nStimmt das so?",
+   "coach": [
+    "Ja, Teil 3 stimmt. Damit hast du das Ziel „Metabolische Netzwerke“ geschafft. Es ist als gemeistert gespeichert.\n\n**Teil 3:**\n- Bei konstantem Vorrat fließt so viel ab, wie zufließt. Für Saccharose bleiben also 80 − 32 = 48 Einheiten pro Minute.\n- Die Anteile sind 40 % für Stärke und 60 % für Saccharose. Deine Kontrollrechnung dazu war gut.\n- Bei wachsendem Vorrat gilt: Zufluss = Abfluss in beide Wege + Zunahme des Vorrats. Du brauchst dann die Wachstumsrate oder den Fluss in den zweiten Weg. Dein Zahlenbeispiel mit 38 Einheiten, also 47,5 %, war korrekt gerechnet und richtig als Beispiel gekennzeichnet.\n\n**Was du gezeigt hast:**\n- Du hast das verzweigte Netz mit den Reaktionsorten und der Membranpassage dargestellt.\n- Du hast S anhand der Messwerte als Regelstelle identifiziert. Dabei hast du erklärt, warum der unveränderte F-Wert nichts über den Fluss im Blatt aussagt.\n- Du hast die Kohlenstoffanteile berechnet und einen wachsenden Vorrat in der Bilanz berücksichtigt.\n\nAls Nächstes schlägt das System die Prüfung „Wie wächst ein Pollenschlauch?“ vor. Dort stellst du den Zuckerstoffwechsel eines Pollenschlauchs als Netz dar und erklärst anhand von Enzymdaten, wie die Zelle auf den Bedarf an ATP und Zellwandbausteinen reagiert. Das passt direkt zu dem, was du gerade gemacht hast.\n\nMöchtest du damit weitermachen, oder bleibst du noch für Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3cb5f199-3c9a-5f01-a4ba-373bdef0112e",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cc01b16a-6ffe-5ede-bbb7-4eea5489e043"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie wächst ein Pollenschlauch?\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du arbeitest alleine und gibst am Ende **einmal alles gesammelt** ab. Vorher kann ich keine Teile prüfen, bestätigen oder Hinweise geben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder ohne Wertung abbrechen. Maximal gibt es **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nAus einem Pollenkorn wächst ein Schlauch durch das Gewebe einer Blüte. An der Spitze entsteht neue Zellwand. Gleichzeitig verbrauchen Pumpen in der Biomembran ATP, um Ionen zu transportieren. Der Pollenschlauch kann Zucker aus dem umliegenden Gewebe aufnehmen.\n\n**A · Zwei Verwendungen für Zucker**\n\nIm folgenden erfundenen Modell nimmt der Pollenschlauch Glucose auf. Das Enzym G bildet daraus den Zwischenstoff X. Das Enzym R leitet den weiteren Abbau von X über Pyruvat ein. Die Zellatmung liefert ATP. Das Enzym W leitet die Umwandlung von X in den Baustein Z ein. Die Zelle baut Z in die Wand ein.\n\nStelle das Netz mit beiden Verwendungen der Glucose dar. Du kannst Pfeile, eine Tabelle oder Worte verwenden. Ordne G, R und W ihren Reaktionsschritten zu. Gib am Ende der beiden Wege an, wofür die Zelle ATP und Z jeweils nutzt.\n\nEin Labor prüft die Enzyme einzeln. Die Tabelle zeigt, wie viel jedes Enzym pro Minute umsetzt, in vergleichbaren Einheiten. Die Enzymmengen und die Konzentrationen der jeweiligen Substrate bleiben gleich. Für ADP und Z gibt es jeweils nur die Stufen „wenig“ und „viel“. Nur diese Konzentrationen ändern sich. Beide Stoffe können als Signale an den Enzymen wirken. Im Modell beeinflussen sie sich dabei nicht gegenseitig.\n\n| ADP | Z | G | R | W |\n| --- | --- | --- | --- | --- |\n| wenig | viel | 91 | 27 | 14 |\n| viel | viel | 91 | 63 | 14 |\n| wenig | wenig | 91 | 27 | 49 |\n\nBei einer weiteren Messung unter sonst gleichen Bedingungen setzt R 63 Einheiten um und W 49. Welche Kombination von ADP und Z muss vorgelegen haben? Begründe die Zuordnung mit passenden Zeilenpaaren. Markiere an den betroffenen Enzymen im Netz, welches Signal den Umsatz wie verändert. Was zeigen die Daten für G?\n\nNun verbrauchen die Pumpen ATP schneller, als es zunächst nachgebildet wird. Auch Z wird schneller in die Zellwand eingebaut, als neues entsteht. X und Sauerstoff sind reichlich vorhanden. Die folgenden Reaktionen können mit einem höheren Umsatz in beiden Zweigen mithalten. Erkläre im Modell, wie die Zelle den Abbau und den Aufbau ab X an den gleichzeitigen Mehrbedarf anpasst. Was geschieht mit der Wirkung von Z, wenn das Wachstum nachlässt und sich Z ansammelt?\n\n**B · Wohin fließt der Kohlenstoff?**\n\nDas Labor misst in zwei gleich langen Zeitabschnitten den Zufluss von Kohlenstoff zu X und die Menge, die davon in den Abbau gelangt. Alle Zahlen geben Kohlenstoffmengen in derselben Einheit an. Es gibt keine weiteren Abzweigungen. Der Vorrat an X bleibt gleich.\n\n| Abschnitt | Zufluss zu X | davon in den Abbau |\n| --- | --- | --- |\n| früh | 84 | 42 |\n| spät | 144 | 90 |\n\n„Später fließt ein größerer Anteil in den Abbau“, meint eine Schülerin. „Also bleibt für den Weg zur Zellwand weniger Kohlenstoff übrig.“ Prüfe beide Aussagen rechnerisch. Nenne eine Bedingung für den Zufluss, unter der bei unverändertem Vorrat ein größerer Abbauanteil sicher weniger Kohlenstoff für die Wand bedeutet.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Du kannst schreiben oder sprechen. Ein Schema darfst du auch in Worten oder als Tabelle darstellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac4a650d-45a9-519d-9e4d-1f87910f8844"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung: Wie wächst ein Pollenschlauch?**\n\n**A · Zwei Verwendungen für Zucker**\n\nNetz (Pfeilschema in Worten):\n- Glucose wird aufgenommen und mit **Enzym G** zu X umgesetzt (Verzweigungspunkt ist X).\n- **Weg 1 (Abbau):** X → (**Enzym R** leitet ein) → Pyruvat → Citratzyklus und Atmungskette → **ATP**. Die Zelle nutzt ATP für die Pumpen in der Biomembran (Ionentransport).\n- **Weg 2 (Aufbau):** X → (**Enzym W** leitet ein) → Baustein **Z**. Die Zelle baut Z an der Spitze in die neue Zellwand ein.\n\n**Zuordnung der Kombination (R = 63, W = 49):**\n- Zeile 1 und Zeile 2 unterscheiden sich nur im ADP (wenig → viel, Z bleibt viel). R steigt von 27 auf 63, also um 36. W bleibt bei 14. Viel ADP aktiviert also R und wirkt nicht auf W.\n- Zeile 1 und Zeile 3 unterscheiden sich nur im Z (viel → wenig, ADP bleibt wenig). W steigt von 14 auf 49, also um 35. R bleibt bei 27. Viel Z hemmt also W und wirkt nicht auf R.\n- R = 63 gehört zu viel ADP, W = 49 gehört zu wenig Z. Es muss also **ADP viel und Z wenig** vorgelegen haben. Diese Zeile steht nicht in der Tabelle. Weil sich die Signale im Modell nicht gegenseitig beeinflussen, darf ich die beiden Wirkungen kombinieren.\n\n**Markierung im Netz:**\n- ADP → **+** auf R (aktiviert).\n- Z → **−** auf W (hemmt).\n\n**G:** G setzt in allen drei Zeilen 91 um. ADP und Z verändern G in diesem Test nicht. Für G ist hier keine Regelung durch diese Signale belegt.\n\n**Mehrbedarf an ATP und Z:**\n- Die Pumpen verbrauchen mehr ATP, also steigt ADP. Viel ADP aktiviert R, der Abbau von X läuft schneller und liefert mehr ATP.\n- Gleichzeitig wird Z schneller eingebaut, also sinkt seine Konzentration. Weniger Z hemmt W weniger, W setzt mehr um und es entsteht mehr Z.\n- X ist reichlich vorhanden und die folgenden Reaktionen halten mit. Deshalb können beide Zweige gleichzeitig mehr umsetzen und konkurrieren nicht um X. Jeder Zweig wird durch sein eigenes Signal geregelt.\n\n**Wachstum lässt nach:** Z sammelt sich an und hemmt W stärker. Es entsteht weniger Z und W spart X. Das ist eine negative Rückkopplung (Endprodukthemmung).\n\n**B · Wohin fließt der Kohlenstoff?**\n\nBei konstantem Vorrat und ohne weitere Abzweigungen gilt: Zufluss = Abbau + Wand, also Wand = Zufluss − Abbau.\n\n- **früh:** Abbau 42/84 = 0,50, also 50 %. Wand: 84 − 42 = 42, also 50 %.\n- **spät:** Abbau 90/144 = 0,625, also 62,5 %. Wand: 144 − 90 = 54, also 37,5 %.\n- Kontrolle: 42 + 42 = 84 und 90 + 54 = 144.\n\n**Aussage 1** („größerer Anteil in den Abbau“) stimmt, denn der Anteil steigt von 50 % auf 62,5 %.\n\n**Aussage 2** („weniger Kohlenstoff für die Wand“) ist **falsch**. Die Menge für die Wand steigt von 42 auf 54, also um 12. Nur der Anteil sinkt (50 % → 37,5 %). Der Zufluss ist von 84 auf 144 gestiegen. Deshalb kann die Wand absolut mehr bekommen, obwohl ihr Anteil kleiner ist.\n\n**Bedingung:** Der Zufluss zu X muss in beiden Zeiträumen **gleich** sein (konstant). Dann gilt: Ein größerer Abbauanteil bedeutet mehr Abbau in absoluten Zahlen. Weil der Gesamtfluss gleich bleibt, bleibt dann sicher weniger für die Wand übrig. Beispiel mit Zufluss 144: bei 50 % Abbau sind es 72 und die Wand bekommt 72. Bei 62,5 % Abbau sind es 90 und die Wand bekommt 54.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Wie wächst ein Pollenschlauch?“ ist bestanden und als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 – Netz (3/3):** Du hast das Netz mit der Verzweigung bei X dargestellt. G, R und W waren richtig zugeordnet. Auch die Verwendung von ATP (Pumpen) und Z (Zellwand) hast du genannt.\n- **A2 – Rückwärtsfrage (3/3):**\n  - Du hast die Wirkungen mit den passenden Zeilenpaaren belegt: Zeile 1 und 2 für ADP auf R, Zeile 1 und 3 für Z auf W.\n  - Du hast beide Wirkungen im Netz markiert (ADP aktiviert R, Z hemmt W).\n  - Daraus hast du richtig auf viel ADP und wenig Z geschlossen. Dabei hast du die Annahme genannt, dass sich die Signale nicht beeinflussen.\n  - Bei G hast du richtig gefolgert, dass keine Regelung belegt ist.\n- **A3 – Mehrbedarf (3/3):**\n  - Du hast erklärt, dass mehr ADP R aktiviert und weniger Z die Hemmung von W lockert.\n  - Du hast beide Zweige als unabhängig geregelt beschrieben, weil X reichlich vorhanden ist.\n  - Außerdem hast du die erneute Hemmung von W bei Anreicherung von Z als Endprodukthemmung erläutert.\n- **B – Kohlenstoff (3/3):**\n  - Du hast die Anteile und Restmengen richtig berechnet: 50 % → 62,5 % für den Abbau und 42 → 54 Einheiten für die Wand.\n  - Damit hast du die Schlussfolgerung der Schülerin widerlegt, weil du Anteil und absolute Menge getrennt hast.\n  - Deine Bedingung „gleicher Zufluss“ ist richtig.\n\n**Vergleich mit der Musterlösung:** Sie nennt zusätzlich, dass die ATP-Bildung ADP verbraucht, sodass der ADP-Vorrat wieder sinkt, sobald sie mehr ADP umsetzt, als durch den ATP-Verbrauch entsteht. Das ist eine Ergänzung, kein Fehler bei dir. Für B nennt sie auch, dass bei sinkendem Zufluss der Schluss ebenfalls sicher stimmt. Bei genau diesen Anteilen genügt sogar ein später Zufluss unter 112 Einheiten. Deine Bedingung ist damit richtig, aber enger gefasst.\n\nAls Nächstes schlägt das System „Ökosystem praktisch untersuchen“ vor. Dabei geht es darum, ein Ökosystem feldbiologisch zu untersuchen und Daten auszuwerten.\n\nMöchtest du damit weitermachen, oder bleibst du noch für Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+      "expectedStateVersion": 42,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc01b16a-6ffe-5ede-bbb7-4eea5489e043",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ac4a650d-45a9-519d-9e4d-1f87910f8844"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 18.2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ökosystem praktisch untersuchen\n\nAm Rand einer Wiese blüht Rotklee. Wächst er auch weiter draußen, wo die Sonne länger auf den Boden scheint? Vom Weg aus siehst du dort fast nur Gräser. Wie prüfst du deinen ersten Eindruck? Dazu gehören zwei Dinge, die du immer zusammen festhältst.\n\n**Kurz erklärt:**\n- Zu einer Wiese gehören das Biotop (der Lebensraum mit seinen unbelebten Bedingungen) und die Biozönose (die Lebensgemeinschaft aller Arten). Zusammen mit ihren Wechselwirkungen bilden sie ein Ökosystem. Im Freiland hältst du beides am selben Ort fest. Zu jeder Artenliste gehören also die Messwerte genau dieser Stelle.\n- Lege vor der Suche fest, wo du nachsiehst. Du kannst zum Beispiel entlang einer Schnur in gleichen Abständen gleich große Quadrate untersuchen. In jedem suchst du gleich lange, mit einer Bestimmungshilfe. Wenn du unsicher bist, schreibst du das dazu.\n- Miss die Lufttemperatur in gleicher Höhe über dem Boden. Schirme den Fühler vor direkter Sonne ab und warte, bis sich der Wert kaum noch ändert. Notiere auch Ort, Zeit und Licht.\n- Beispiel für ein Rohprotokoll, also die ursprünglichen Notizen vor der Auswertung:\n\n| Lage am Vormittag | Luft | Funde |\n| --- | --- | --- |\n| Rand, schattig | 16 °C | Rotklee, Gänseblümchen |\n| Mitte, sonnig | 21 °C | Rotklee, Grasart unklar |\n\n- Der Rotklee wächst also auch in der sonnigen Mitte. Beim Gänseblümchen geht „In der Mitte fehlt es“ zu weit. Du hast es nur in einem einzigen Quadrat dort nicht gefunden. Weitere Quadrate an beiden Stellen zeigen dir, ob sich das Muster wiederholt.\n\n**Deine Aufgabe: „Unter der Hecke“**\n\nWelche Pflanzen findest du unter dem Rand einer Hecke und auf dem offenen Rasen daneben? Untersuche das vom Weg aus in etwa einer Viertelstunde.\n- Wähle vorher je ein Quadrat mit 50 cm Seitenlänge.\n- Suche in jedem vier Minuten mit einer Bestimmungshilfe.\n- Lass alle Pflanzen stehen und greif nicht in die Hecke.\n- Miss während der Suche mit einem Thermometer die Lufttemperatur in gleicher Höhe über dem Boden. Schirme den Fühler vor direkter Sonne ab und warte, bis sich der Wert kaum noch ändert.\n- Halte in deinem Rohprotokoll Ort, Zeit, Fläche, Suchdauer, Licht, Temperatur und Funde fest.\n\nVergleiche dann die Listen zusammen mit den Messwerten. Wie würdest du prüfen, ob der Unterschied auch an anderen Hecken auftritt?\n\nFalls du keine brauchbaren Werte erhältst, kannst du diese Beispieldaten auswerten: Unter der Hecke im Schatten sind es 20 °C, dort wachsen Efeu und ein unbekanntes Gras. Auf dem sonnigen Rasen sind es 22 °C, dort wachsen Weißklee und ein unbekanntes Gras. Für die Durchführung zählt aber nur dein eigenes Protokoll.\n\nSchick mir dein Rohprotokoll und deinen Vergleich, wenn du so weit bist. Fragen kannst du jederzeit stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "80a61704-a372-5ba3-adb8-340fbde05433"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac4a650d-45a9-519d-9e4d-1f87910f8844",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2
+   }
+  }
+ ]
+}

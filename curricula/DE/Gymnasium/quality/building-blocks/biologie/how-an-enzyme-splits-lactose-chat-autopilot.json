@@ -1,0 +1,725 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "b4e7d108-ce61-586c-9bd9-54c8cc6f7b26",
+ "label": "how-an-enzyme-splits-lactose",
+ "title": "Wie ein Enzym Milchzucker spaltet",
+ "taskId": "0f620624-d005-5310-ac02-c58665eceb81",
+ "contentSha256": "sha256:58432177240a2d418bd3bde9e7a680062df31fd776bb347ad97f283d36af039f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 11,
+  "sequence": [
+   "what-a-single-cell-can-do",
+   "traces-of-bacteria-inside-cells",
+   "models-of-the-cell-membrane",
+   "water-and-salts-entering-a-root",
+   "onion-cells-in-salt-water",
+   "road-salt-in-soil-after-winter",
+   "how-an-enzyme-splits-lactose",
+   "enzymes-in-heat-and-acid",
+   "when-an-enzyme-slows-down",
+   "planning-a-starch-digestion-experiment",
+   "checking-starch-digestion-data"
+  ],
+  "leftOpen": [
+   "Enzymaktivität bei Substrat- und pH-Änderung"
+  ],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/autopilot/walk-autopilot-transcript-101.json",
+   "finalSha256": "sha256:3f7432dfe0d730564c55bbe9f9e11b31d413e6cbd97d8890fbae1241b1f1858d",
+   "sha256": "sha256:8c2546bec2906b557742e52b7c1034554fb5403389160992f0891ce174896b91",
+   "bytes": 405460,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 55,
+   "firstGoalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+   "chosenBy": "backend",
+   "startedInTurn": 56
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+     "completed": true,
+     "turn": 58,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+     "completed": true,
+     "turn": 61,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 59,
+   "conversation": 13,
+   "stoppedAtGoalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 60,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0f620624-d005-5310-ac02-c58665eceb81",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2497af19cde5528461e98a24f103926a1f0fcdebe1d9cd1db13a9d4119b09e44",
+    "rubricRevision": "sha256:976f37a9be2a34b858b5a8f4f0690c2c74700e1447ee89a89ee0f4bd782772c8",
+    "fingerprint": "sha256:dd7f876f42e15f549a16c83af596e3f9e4db7ea57ebe22e24fd8b56c1d3265b7",
+    "passedAt": "2026-12-25T09:07:18.477270Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 62,
+   "taskCoverage": 1,
+   "handedInTurn": 63,
+   "evaluatedInTurn": 63,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 63,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 63,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2497af19cde5528461e98a24f103926a1f0fcdebe1d9cd1db13a9d4119b09e44",
+    "rubricRevision": "sha256:976f37a9be2a34b858b5a8f4f0690c2c74700e1447ee89a89ee0f4bd782772c8",
+    "fingerprint": "sha256:dd7f876f42e15f549a16c83af596e3f9e4db7ea57ebe22e24fd8b56c1d3265b7",
+    "passedAt": "2026-12-25T09:07:18.477270Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+   "toTitle": "Temperaturabhängigkeit der Enzymaktivität deuten",
+   "to": {
+    "block": "enzymes-in-heat-and-acid",
+    "unitId": "66ef3544-de4a-5b01-8bd5-47a18810adb5"
+   },
+   "turn": 63,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 56,
+   "goalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "0f620624-d005-5310-ac02-c58665eceb81",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:04:52.164Z",
+   "endedAt": "2026-12-25T09:06:07.578Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:06:08.268Z",
+   "endedAt": "2026-12-25T09:07:25.302Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "28850d2e-062d-5341-ac66-bd787a8fc84f": "Proteinaufbau modellieren",
+  "0dbe758c-73c8-530b-bbbd-fb55540f942f": "Enzymkatalyse beschreiben",
+  "0f620624-d005-5310-ac02-c58665eceb81": "Wann wird der Faden blau?",
+  "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad": "Temperaturabhängigkeit der Enzymaktivität deuten",
+  "bbbc9609-ee7e-5849-956e-047b7a753ce9": "Blattgewebe und Ursprung der Zellorganellen",
+  "d5548c48-7c0a-562e-b09b-b101c6ed732b": "Fragestellungen aus Phänomenen entwickeln"
+ },
+ "cost": {
+  "coachUsd": 0.5903,
+  "learnerUsd": 0.1713,
+  "totalUsd": 0.7616
+ },
+ "startedAt": "2026-12-25T09:04:52.164Z",
+ "finishedAt": "2026-12-25T09:07:25.302Z",
+ "transcript": [
+  {
+   "index": 55,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Blattgewebe und Ursprung der Zellorganellen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDas aktive Ziel ist eine Prüfung. Sie läuft wie eine Klausur: Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher gebe ich keine Hinweise und bespreche keine Teilaufgaben. Die Höchstpunktzahl beträgt 38 Punkte.\n\n---\n\n**Kontext:**\nEine Lerngruppe untersucht den Aufbau eines Laubblatts und vergleicht Zellstrukturen mit Merkmalen heutiger Bakterien.\n\n**Material 1 (Blatt und Mikroskopie):**\nDas Laubblatt gehört zu einer ganzen Pflanze. Ein Schnitt durch das Blatt zeigt Palisadengewebe aus vielen ähnlich gebauten Zellen. In diesen Zellen liegen zahlreiche Chloroplasten; außerdem sind Mitochondrien vorhanden.\n\n**Material 2 (schematische elektronenmikroskopische Befunde):**\n- Struktur X ist oval, von zwei Membranen umgeben und besitzt starke Faltungen der inneren Membran.\n- Struktur Y ist ebenfalls doppelt umhüllt und enthält Stapel innerer Membranen mit Fotosynthesepigmenten.\n\n**Material 3 (weitere Befunde):**\nX und Y enthalten eigene ringförmige DNA, besitzen bakterienähnliche Ribosomen und vermehren sich durch Teilung. Eine direkte Beobachtung ihrer Entstehung vor sehr langer Zeit liegt nicht vor.\n\n**Material 4 (drei Organisationsformen):**\nU ist eine einzeln lebende Grünalgenzelle. V besteht aus dauerhaft zusammenhängenden Algenzellen; spezialisierte Gewebe sind bei V nicht nachgewiesen. W ist die Pflanze aus Material 1 mit unterschiedlichen Geweben und Organen.\n\n**Aufgaben:**\n1. Ordnen Sie X und Y den beiden Zellorganellen zu. Nennen Sie für jede Zuordnung ein Baumerkmal und eine zentrale Funktion. (6 BE)\n2. Ordnen Sie Zelle, Palisadengewebe, Blatt und ganze Pflanze als Organisationsstufen. Erklären Sie, wie Zellen das Gewebe und dieses das Organ bilden. (8 BE)\n3. Erklären Sie mit der Endosymbiontentheorie schrittweise, wie aus aufgenommenen Bakterien Mitochondrien beziehungsweise Chloroplasten einer eukaryotischen Zelle hervorgegangen sein können. (8 BE)\n4. Wählen Sie zwei Befunde aus Material 2 oder 3 aus, die das Modell stützen, und erläutern Sie, weshalb die Befunde Indizien, aber keine direkte Beobachtung des historischen Vorgangs sind. (8 BE)\n5. Vergleichen Sie U, V und W hinsichtlich Zellzahl, dauerhaftem Zusammenhalt und Arbeitsteilung. Begründen Sie, weshalb V anhand der vorliegenden Angaben nicht schon als Vielzeller mit Organen eingeordnet werden darf. (8 BE)\n\n---\n\nSchick mir deine vollständige Bearbeitung in einer Nachricht, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es vorliegt. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28850d2e-062d-5341-ac66-bd787a8fc84f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\nX ist das Mitochondrium. Baumerkmal: zwei Membranen, die innere ist stark gefaltet (Cristae), was die Oberfläche vergrößert. Funktion: Zellatmung, also ATP-Bildung durch Abbau von Glucose mit Sauerstoff.\nY ist der Chloroplast. Baumerkmal: doppelte Hülle und innen Stapel von Membranen (Thylakoide, Grana) mit Chlorophyll. Funktion: Fotosynthese, also Bildung von Glucose aus CO₂ und Wasser mit Lichtenergie.\n\n**Aufgabe 2**\nDie Stufen von klein nach groß: Zelle, Palisadengewebe, Blatt (Organ), ganze Pflanze (Organismus).\nViele gleich gebaute Zellen, die dieselbe Aufgabe haben (hier Fotosynthese, weil viele Chloroplasten), bilden zusammen ein Gewebe, das Palisadengewebe. Die Zellen sind miteinander verbunden und arbeiten zusammen. Mehrere verschiedene Gewebe wie obere Epidermis, Palisadengewebe, Schwammgewebe, Leitbündel und untere Epidermis mit Spaltöffnungen bilden zusammen das Organ Blatt. Das Blatt ist dann mehr als nur ein Gewebe, weil die Gewebe sich ergänzen: Epidermis schützt, Palisadengewebe macht Fotosynthese, Leitbündel transportieren, Spaltöffnungen regeln den Gasaustausch. Mehrere Organe (Blatt, Spross, Wurzel) bilden die ganze Pflanze.\n\n**Aufgabe 3**\n1. Eine frühe eukaryotische Zelle nahm durch Phagocytose (Einstülpen der Membran) ein aerobes Bakterium auf.\n2. Das Bakterium wurde nicht verdaut, sondern blieb in der Zelle erhalten. Beide hatten einen Vorteil: Die Wirtszelle bekam ATP, das Bakterium Schutz und Nährstoffe (Endosymbiose).\n3. Das Bakterium vermehrte sich mit der Zelle durch Teilung und wurde bei der Zellteilung an die Tochterzellen weitergegeben.\n4. Im Lauf der Evolution gingen viele Gene auf den Zellkern über, das Bakterium wurde abhängig und wurde zum Mitochondrium.\n5. Später nahm eine Zelle mit Mitochondrien ein Cyanobakterium auf, das Fotosynthese betreibt. Auch dieses blieb erhalten und wurde nach denselben Schritten zum Chloroplasten. Daraus entstanden die Pflanzenzellen und Algen.\n6. Die doppelte Hülle erklärt sich so: Die innere Membran stammt vom Bakterium, die äußere von der Vakuolenmembran der Wirtszelle, die es umschloss.\n\n**Aufgabe 4**\nBefund 1: Mitochondrien und Chloroplasten haben eigene ringförmige DNA, so wie Bakterien. Das passt dazu, dass sie von Bakterien abstammen.\nBefund 2: Sie haben bakterienähnliche Ribosomen und vermehren sich durch Teilung, wie Bakterien durch Zweiteilung.\nDas sind nur Indizien, weil man heute Ähnlichkeiten sieht, aber nicht beobachten kann, wie es vor sehr langer Zeit passiert ist (Material 3 sagt das auch). Ähnlichkeit kann auch andere Gründe haben, und die Aufnahme ist ein einmaliges Ereignis in der Vergangenheit. Man schließt also aus heutigen Merkmalen auf die Entstehung zurück. Eine direkte Beobachtung wäre ein Video oder Fossil des Vorgangs selbst, das gibt es nicht. Das Modell ist deshalb gut gestützt, aber nicht bewiesen.\n\n**Aufgabe 5**\n- U: eine einzige Zelle, kein Zusammenhalt mit anderen Zellen, keine Arbeitsteilung, die Zelle macht alles selbst.\n- V: viele Zellen, dauerhaft zusammenhängend, aber Arbeitsteilung nicht nachgewiesen, also keine spezialisierten Gewebe.\n- W: sehr viele Zellen, dauerhaft zusammenhängend, deutliche Arbeitsteilung mit verschiedenen Geweben und Organen.\n\nV darf nicht als Vielzeller mit Organen eingeordnet werden, weil in den Angaben steht, dass spezialisierte Gewebe nicht nachgewiesen sind. Organe bestehen aus mehreren verschiedenen Geweben, ohne Gewebe gibt es also keine Organe. V ist nur eine Zellkolonie, die dauerhaft zusammenhängt. Dass Gewebe nicht nachgewiesen sind, heißt zwar nicht, dass es sie sicher nicht gibt, aber aus den vorliegenden Angaben kann man es nicht schließen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Herzlichen Glückwunsch, du hast die Prüfung bestanden: **38 von 38 Punkten**. Das Lernziel „Blattgewebe und Ursprung der Zellorganellen“ ist gemeistert und gespeichert.\n\n**Bewertung nach Aufgaben**\n1. **Zuordnung X und Y (6/6):** Mitochondrium und Chloroplast sind richtig zugeordnet. Du nennst jeweils ein passendes Baumerkmal (Cristae, Thylakoide/Grana) und die zentrale Funktion (Zellatmung, Fotosynthese).\n2. **Organisationsstufen (8/8):** Die Reihenfolge Zelle, Gewebe, Organ, Organismus stimmt. Besonders gut finde ich, dass du die Arbeitsteilung der Gewebe im Blatt mit Epidermis, Palisadengewebe, Leitbündel und Spaltöffnungen konkret erklärst.\n3. **Endosymbiontentheorie (8/8):** Du erklärst die Schritte folgerichtig. Sie reichen von der Aufnahme des aeroben Bakteriums über den gegenseitigen Vorteil und die Weitergabe bei der Teilung bis zur Genverlagerung. Danach folgt die zweite Aufnahme eines Cyanobakteriums für den Chloroplasten. Auch die Erklärung der doppelten Hülle ist ein schöner Zusatz.\n4. **Indizien (8/8):** Ringförmige DNA und bakterienähnliche Ribosomen sind gut gewählt. Du grenzt sie sauber von einer direkten Beobachtung ab, denn aus heutigen Merkmalen wird auf ein historisches Ereignis zurückgeschlossen.\n5. **U, V und W (8/8):** Dein Vergleich nach Zellzahl, Zusammenhalt und Arbeitsteilung stimmt. Du begründest außerdem, warum V nicht als Vielzeller mit Organen gelten darf. Dein Hinweis, dass „nicht nachgewiesen“ nicht „nicht vorhanden“ heißt, ist wissenschaftlich genau.\n\nIm Vergleich mit der Musterlösung fehlt nichts Wesentliches. Dein Ansatz mit Zellkolonie statt Organismus mit Organen deckt sich mit ihr.\n\nAls Nächstes steht „Proteinaufbau modellieren“ an. Dabei geht es um Peptidbindungen und die vier Strukturebenen von Proteinen. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+      "expectedStateVersion": 30,
+      "language": "de",
+      "earnedPoints": 38
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bbbc9609-ee7e-5849-956e-047b7a753ce9",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proteinaufbau modellieren\n\nEin Haar ist hauchdünn und trotzdem sehr reißfest. Seine Festigkeit kommt von Fasern aus dem Protein Keratin. Wie wird aus kleinen Molekülen eine lange Faser? Das baust du jetzt im Modell nach.\n\n**Der Grundbaustein.** Stell dir jede Aminosäure als Karte mit zwei Enden vor. Links steht die Aminogruppe, rechts die Carboxylgruppe. In der Mitte steht der Name, und seitlich ragt eine Seitenkette ab. Sie unterscheidet die Aminosäuren voneinander.\n\n**Die Kette.** Legst du Glycin, Alanin und Serin aus und verbindest die Carboxylgruppe des Glycins mit der Aminogruppe des Alanins, entsteht eine Peptidbindung. Dasselbe machst du zwischen Alanin und Serin. Die Folge liest du vom freien Aminoende her: Gly–Ala–Ser. Drei Bausteine ergeben zwei Bindungen. Viele Bausteine ergeben eine Polypeptidkette.\n\n**Die Strukturebenen.**\n- **Primärstruktur:** die genaue Reihenfolge der Aminosäuren.\n- **Sekundärstruktur:** örtliche Formen wie die α-Helix (Schraube) oder das β-Faltblatt (gefaltete Fläche), gehalten durch Wasserstoffbrücken.\n- **Tertiärstruktur:** die Lage aller Abschnitte einer Kette im Raum. Die Seitenketten tragen dazu bei, zum Beispiel ziehen sich entgegengesetzt geladene Seitenketten an.\n- **Quartärstruktur:** das Zusammenlagern mehrerer Ketten. Ein häufiger Irrtum ist, jede weitere Windung schon dazuzuzählen. Folge dem Weg der Peptidbindungen: Eine einzelne Kette hat keine Quartärstruktur, egal wie oft sie sich windet.\n\n**Deine Aufgabe: „Ein Schnitt durch eine Schleife“**\n\nEin Modellprotein besteht aus einer einzigen Kette. In einer Schleife liegen vom Aminoende her die Aminosäuren Leucin (Leu), Glycin (Gly), Serin (Ser), Valin (Val) und Alanin (Ala) direkt hintereinander.\n\n1. Stelle diesen Abschnitt in Worten oder als Skizze dar. Kennzeichne alle Peptidbindungen. Welche Atomgruppen verbindest du dabei zwischen Serin und Valin?\n2. Vor der Schleife liegt eine Helix, dahinter ein Faltblatt. Das Protein ist so gefaltet, dass die Helix auf dem Faltblatt liegt. Erläutere an diesem Modell die Strukturebenen, die du vor dem Schnitt unterscheiden kannst.\n3. Nun wird die Peptidbindung zwischen Serin und Valin getrennt. Die Stücke bleiben als funktionsfähiges Paar fest aneinander haften. An der räumlichen Lage von Helix und Faltblatt ändert sich nichts. Wie beschreibst du jetzt die Lage der Helix auf dem Faltblatt? Begründe mit dem Verlauf der Kette.\n\nSchreib einfach los. Wenn du unsicher bist, sag es, dann erkläre ich dir etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.2
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\nDer Abschnitt lautet vom freien Aminoende her: Leu – Gly – Ser – Val – Ala.\nSkizze: H₂N–[Leu]–CO–NH–[Gly]–CO–NH–[Ser]–CO–NH–[Val]–CO–NH–[Ala]–COOH\nFünf Bausteine ergeben vier Peptidbindungen: Leu–Gly, Gly–Ser, Ser–Val und Val–Ala. Jede Bindung ist eine –CO–NH–Gruppe.\nZwischen Serin und Valin verbinde ich die Carboxylgruppe (–COOH) des Serins mit der Aminogruppe (–NH₂) des Valins. Dabei wird Wasser abgespalten, und es entsteht die Peptidbindung –CO–NH–. Die Seitenketten von Serin und Valin sind an dieser Bindung nicht beteiligt.\n\n**Aufgabe 2**\nVor dem Schnitt unterscheide ich drei Ebenen:\n- **Primärstruktur:** die Aminosäuresequenz der ganzen Kette, mit der Schleife Leu–Gly–Ser–Val–Ala als Teil davon.\n- **Sekundärstruktur:** die Helix und das Faltblatt als örtliche Formen, die durch Wasserstoffbrücken gehalten werden.\n- **Tertiärstruktur:** Die Helix liegt auf dem Faltblatt. Das ist die Raumlage verschiedener Abschnitte *derselben* Kette, mitgeprägt durch Wechselwirkungen der Seitenketten.\n\nEine Quartärstruktur gibt es nicht, weil es nur eine einzige Kette ist. Dass sich die Kette windet und faltet, macht noch keine Quartärstruktur.\n\n**Aufgabe 3**\nNach dem Trennen der Peptidbindung zwischen Ser und Val gibt es zwei getrennte Polypeptidketten. Die erste enthält die Helix und endet mit Leu–Gly–Ser, die zweite beginnt mit Val–Ala und enthält das Faltblatt. Es verläuft jetzt keine durchgehende Kette mehr von der Helix zum Faltblatt, denn die beiden Stücke sind nur noch durch Wechselwirkungen (Seitenketten, Wasserstoffbrücken) aneinander gelagert und nicht mehr durch Peptidbindungen.\nDeshalb beschreibe ich die Lage der Helix auf dem Faltblatt jetzt als **Quartärstruktur**, also als Zusammenlagerung zweier Ketten zu einem funktionsfähigen Paar. Die Räumlichkeit hat sich nicht geändert, aber die Ebene, auf der ich sie beschreibe, hat sich geändert, weil ich dem Weg der Peptidbindungen folge.\nJede der beiden Ketten hat weiterhin ihre eigene Primär- und Sekundärstruktur. Die Tertiärstruktur betrifft nur noch die Faltung innerhalb jeder einzelnen Kette.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das passt, „Proteinaufbau modellieren“ ist gemeistert und gespeichert.\n\n- **Aufgabe 1:** Du hast die Folge Leu–Gly–Ser–Val–Ala mit vier Peptidbindungen dargestellt. Zwischen Serin und Valin verbindest du die Carboxylgruppe mit der Aminogruppe und spaltest dabei Wasser ab. Das ist richtig.\n- **Aufgabe 2:** Du ordnest Primär-, Sekundär- und Tertiärstruktur richtig zu. Außerdem begründest du, dass eine einzelne Kette keine Quartärstruktur hat, egal wie stark sie gefaltet ist.\n- **Aufgabe 3:** Du folgst dem Weg der Peptidbindungen. Nach dem Schnitt gibt es zwei Ketten, und die Lage von Helix und Faltblatt zueinander ist jetzt Quartärstruktur. Dein Satz, dass sich die Raumlage nicht geändert hat, wohl aber die Ebene der Beschreibung, trifft den Kern.\n\nAls Nächstes kommt „Enzymkatalyse beschreiben“. Dabei erklärst du an einem Beispiel, wie ein Enzym eine Reaktion beschleunigt. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Proteinstrukturen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28850d2e-062d-5341-ac66-bd787a8fc84f",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Heute hast du zwei Ziele geschafft: die Prüfung zu den Zellorganellen mit voller Punktzahl und den Proteinaufbau. Beim nächsten Mal geht es mit „Enzymkatalyse beschreiben“ weiter. Starte dafür auf skillpilot.com einfach wieder über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Enzymkatalyse beschreiben\n\nDu hast schon gelernt, wie Verdauungsenzyme mit Energie- und Schlüssel-Schloss-Modell funktionieren. Darauf baut das heutige Ziel auf. Es geht um die Frage, warum Laktase den Milchzucker spaltet, den Haushaltszucker in derselben gesüßten Milch aber nicht.\n\n**Kurz zum Einstieg:**\n- Laktase hat ein **aktives Zentrum**, eine Tasche aus Aminosäure-Seitenketten. Die Lactose (das Substrat) bindet dort an mehreren Stellen und bildet mit dem Enzym den **Enzym-Substrat-Komplex**.\n- Im Komplex liegt die zu spaltende Bindung genau dort, wo die Seitenketten die Spaltung erleichtern. Sie stabilisieren die kurzlebige Anordnung der Atome. Dadurch sinkt die **Aktivierungsenergie**, und bei gleicher Temperatur schaffen es mehr Teilchen pro Sekunde über die Hürde. Das Enzym liefert also keine Energie.\n- Die Produkte lösen sich, das aktive Zentrum ist wieder frei, und das Enzym kann erneut spalten.\n- Saccharose hat einen anderen Baustein (Fructose) und eine andere Verknüpfung. Sie passt deshalb nicht so ins aktive Zentrum, dass die Bindung gespalten wird. Dafür gibt es die Saccharase.\n\n**Deine Aufgabe: „Wo bleibt der Duft?“**\n\nIn einem erfundenen Beispiel entsteht ein Duftstoff, wenn sich die Bausteine X und Y verbinden. Ein Labor vergleicht bei gleicher Temperatur und mit gleichen Mengen von X und Y zwei Formen eines Enzyms. Von beiden setzt es gleich viel ein.\n\n| Probe | Lage von X und Y im aktiven Zentrum | Duftstoff nach 6 min |\n| --- | --- | --- |\n| ohne Enzym | kein aktives Zentrum | 1 mg |\n| Form R | Die Enden, die sich verbinden können, berühren sich. | 32 mg |\n| Form S | Beide binden, doch Y zeigt mit dem falschen Ende zu X. | 1 mg |\n\n1. Erkläre, wie R die Bildung des Duftstoffs von der Bindung bis zur Freisetzung beschleunigen kann. Beziehe die Aktivierungsenergie ein. Welcher Messwertvergleich zeigt die Beschleunigung?\n2. Ein Schüler hält S für ebenso wirksam, weil beide Bausteine binden. Prüfe das mit den Daten. Welche Änderung der Lage von Y könnte bei S helfen?\n\nSchreib mir deine Antwort in eigenen Worten. Wenn du an einer Stelle unsicher bist, sag es mir. Dann erkläre ich dir diesen Teil genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d5548c48-7c0a-562e-b09b-b101c6ed732b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Form R:**\nZuerst bindet X an das aktive Zentrum und Y auch, beide an mehreren Stellen. Dadurch entsteht der Enzym-Substrat-Komplex. Bei R liegen die Enden, die sich verbinden können, direkt nebeneinander. Die Seitenketten im aktiven Zentrum stabilisieren die kurzlebige Anordnung der Atome beim Verbinden. Dadurch sinkt die Aktivierungsenergie. Bei gleicher Temperatur schaffen es dann mehr Teilchen pro Sekunde über die Hürde. Das Enzym liefert keine Energie, es macht den Weg leichter. Danach löst sich der Duftstoff, das aktive Zentrum ist wieder frei und kann neue Bausteine X und Y binden.\nDer Messwertvergleich ist: ohne Enzym 1 mg, mit R 32 mg nach 6 min. Das ist 32-mal so viel, also läuft die Reaktion mit R deutlich schneller ab.\n\n**2. Form S:**\nDer Schüler hat nicht recht. Bei S sind es nach 6 min 1 mg, genauso viel wie ohne Enzym (1 mg). Das heißt, S beschleunigt gar nicht, obwohl beide Bausteine binden. Binden allein reicht also nicht. Es kommt darauf an, dass die richtigen Enden zueinander zeigen und die zu verbindende Stelle dort liegt, wo die Seitenketten helfen.\nWas helfen könnte: Y müsste um 180° gedreht werden, sodass das richtige Ende zu X zeigt und sich die Enden berühren, so wie bei R. Dann könnte die Aktivierungsenergie auch bei S sinken.\n\nUnsicher bin ich nur bei einem Punkt: Ich weiß nicht genau, ob es reicht, dass sich die Enden berühren, oder ob die Seitenketten auch noch an einer bestimmten Stelle sitzen müssen. Kannst du mir das kurz erklären?",
+   "coach": [
+    "Sehr gut. In deiner Einschätzung ist das Ziel „Enzymkatalyse beschreiben“ damit gemeistert, und das ist gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Bindung und Ausrichtung bei R:** Du hast erklärt, dass X und Y gemeinsam im aktiven Zentrum binden und dass sich bei R genau die Enden berühren, die sich verbinden können.\n- **Aktivierungsenergie:** Die Seitenketten stabilisieren die kurzlebige Anordnung der Atome, die Hürde sinkt, und mehr Teilchen schaffen sie pro Sekunde. Du hast auch festgehalten, dass das Enzym keine Energie liefert. Die Freisetzung des Produkts und das freie aktive Zentrum hast du ebenfalls genannt.\n- **Datenvergleich:** 1 mg ohne Enzym gegen 32 mg mit R nach 6 min zeigt die Beschleunigung.\n- **Form S:** Mit 1 mg wie ohne Enzym widerlegst du den Schüler an den Daten. Dein Fazit „Binden allein reicht nicht“ passt. Y um 180° zu drehen ist ein passender Vorschlag.\n\n**Zu deiner Frage:** Beides gehört zusammen. Die reagierenden Enden müssen sich berühren, und die Seitenketten müssen gleichzeitig an der richtigen Stelle sitzen, nämlich dort, wo die Bindung gebildet oder gespalten wird. Nur wenn beides stimmt, kann das aktive Zentrum die Übergangsanordnung stabilisieren und die Aktivierungsenergie senken.\n\nDas nächste Ziel ist eine Prüfung mit dem Titel „Wann wird der Faden blau?“. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zur Enzymkatalyse?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0dbe758c-73c8-530b-bbbd-fb55540f942f",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f620624-d005-5310-ac02-c58665eceb81",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f620624-d005-5310-ac02-c58665eceb81",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wann wird der Faden blau?\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du arbeitest alles allein und gibst am Ende einmal ab. Vorher bespreche, prüfe oder bestätige ich keinen Teil und gebe keine Hinweise. Die Höchstpunktzahl ist 12. Schreibe die Antworten in Worten. Beim Kettenmodell in Teil A darfst du eine Skizze als Foto schicken.\n\n---\n\n**Aufgabe**\n\nIn einer erfundenen Färberei soll ein farbloser Stoff einen Faden blau färben. Dazu muss sich ein kleiner Anhang vom Farbstoff lösen. Das Enzym F beschleunigt diese Spaltung mit Wasser. Es besteht aus den Aminosäureketten P und Q.\n\n**A · Zwei Formen von F.** Aus verschiedenen Kopien von P kennt man Stücke, die sich überlappen. Zusammen decken sie einen Abschnitt von P vollständig ab. Jedes Kürzel steht für eine Aminosäure, die in diesem Abschnitt nur einmal vorkommt. Alle Stücke sind vom Aminoende her gelesen.\n\n| Stück | Folge |\n| --- | --- |\n| rot | Ser, Val, Lys, Gly |\n| gelb | Gly, Thr, Leu |\n| grau | Ala, Asp, Ser |\n\nStelle den ganzen Abschnitt als Kettenmodell in Worten oder als Skizze dar. Kennzeichne die Peptidbindungen, beschreibe eine davon an den beteiligten Atomgruppen und gib die Zahl der Peptidbindungen innerhalb des Abschnitts an.\n\nBei F hell und F dunkel sind die Aminosäurefolgen gleich. Eine Markierung sitzt fest auf einer Helix von P und eine auf einem Faltblatt von Q, jeweils an derselben Stelle in beiden Formen. Jede Kette behält ihre gesamte räumliche Form. Beide Ketten hängen weiterhin zusammen. Die Abstände sind in Nanometern angegeben, also in Milliardstel Metern. Die Farbtests laufen unter sonst gleichen Bedingungen. Ohne F bleibt der Faden im Test fast weiß.\n\n| Beispieldaten | F hell | F dunkel |\n| --- | --- | --- |\n| Abstand der Markierungen | 8,6 nm | 1,4 nm |\n| Farbe des Fadens nach gleicher Zeit | fast weiß | tiefblau |\n\nWas muss sich am Bau von F geändert haben? Erläutere deinen Schluss anhand aller vier Strukturebenen. Belege ihn mit den beiden Abständen und grenze ihn von einer Änderung der Faltung in P ab.\n\nIn F dunkel hält P den Farbstoffteil fest. Eine Seitenkette von Q liegt genau an der Bindung zum Anhang und erleichtert dort die Reaktion mit Wasser. Erkläre die Spaltung von der Bindung bis zur Freisetzung der Produkte. Gehe darauf ein, wie P und Q zusammenwirken und was das für die Aktivierungsenergie bedeutet.\n\n**B · Im zweiten Bad.** In einem Bad mit F dunkel entsteht nach einiger Zeit kein weiterer blauer Farbstoff. Jona meint: „Die Menge an blauem Farbstoff bleibt gleich. Damit steht fest, dass das Enzym aufgebraucht ist.“\n\nDas Labor holt F aus diesem Bad zurück und entfernt alle anderen Stoffe. Es gibt das zurückgewonnene F in ein frisches Bad. Hier sind die Beispieldaten für gleich lange Tests mit gleich viel farblosem Stoff unter sonst gleichen Bedingungen. Jede Messung kann um bis zu 2 mg vom tatsächlichen Wert abweichen.\n\n| Zusatz | neu gebildeter blauer Farbstoff |\n| --- | --- |\n| keiner | 9 mg |\n| zurückgewonnenes F | 43 mg |\n| frisches F in gleicher Menge wie das zurückgewonnene | 45 mg |\n\nPrüfe Jonas Aussage am Vergleich mit dem Bad ohne Enzym. Was stimmt daran? Nenne einen anderen möglichen Grund für den Stillstand im ersten Bad. Lässt sich im Vergleich mit frischem F ein teilweiser Verlust der Aktivität sicher erkennen? Begründe das mit der möglichen Messabweichung.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du sie in mehreren Nachrichten schickst, sag mir, wann alles dabei ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f620624-d005-5310-ac02-c58665eceb81",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zwei Formen von F**\n\n**Kettenmodell:** Die Stücke überlappen so: grau endet mit Ser, rot beginnt mit Ser. Rot endet mit Gly, gelb beginnt mit Gly. Daraus ergibt sich der Abschnitt vom Aminoende her gelesen:\n\nH₂N – Ala – Asp – Ser – Val – Lys – Gly – Thr – Leu – COOH\n\nJeder Strich zwischen zwei Aminosäuren ist eine Peptidbindung. Das sind 8 Aminosäuren und damit **7 Peptidbindungen**. Ich habe es nachgezählt: Ala-Asp, Asp-Ser, Ser-Val, Val-Lys, Lys-Gly, Gly-Thr, Thr-Leu.\n\n**Eine Peptidbindung, z. B. Ser–Val:** Das Kohlenstoffatom der Carboxylgruppe (–COOH) von Ser ist mit dem Stickstoffatom der Aminogruppe (–NH₂) von Val verbunden. Dabei entsteht die Gruppe –CO–NH–, und es wird ein Wasser abgespalten (Kondensation).\n\n**Was hat sich bei F geändert?**\n- **Primärstruktur:** Die Aminosäurefolgen sind gleich, hier hat sich nichts geändert.\n- **Sekundärstruktur:** Die Markierungen sitzen fest auf einer Helix von P und einem Faltblatt von Q. Beide Elemente bleiben erhalten, also ist auch das unverändert.\n- **Tertiärstruktur:** Jede Kette behält ihre gesamte räumliche Form. Auch das ist unverändert.\n- **Quartärstruktur:** Das bleibt als einzige Ebene übrig. Die Ketten P und Q hängen weiter zusammen, haben sich aber gegeneinander verschoben oder gedreht.\n\nDer Abstand der Markierungen sinkt von 8,6 nm (F hell) auf 1,4 nm (F dunkel), also um 7,2 nm. Die Markierungen sitzen in beiden Formen an derselben Stelle ihrer Kette. Wenn sich der Abstand trotzdem ändert, müssen sich die Ketten als Ganze zueinander bewegt haben. Das ist eine Änderung der Anordnung der Untereinheiten.\n\n**Abgrenzung von einer Faltungsänderung in P:** Wäre P selbst anders gefaltet, würde sich die Tertiärstruktur ändern. Das ist laut Aufgabe ausgeschlossen. Die Markierung auf P bewegt sich also nur mit P als Ganzem, nicht durch eine Umfaltung in P.\n\n**Zusammenhang mit der Farbe:** Bei F hell ist Q mit 8,6 nm zu weit weg. Die Seitenkette von Q liegt nicht an der Bindung, der Faden bleibt fast weiß, ähnlich wie ohne Enzym. Bei F dunkel ist Q nah genug (1,4 nm), und der Faden wird tiefblau.\n\n**Spaltung bei F dunkel:**\n1. Der farblose Stoff bindet mit dem Farbstoffteil an P, an mehreren Stellen im aktiven Zentrum. Es entsteht der Enzym-Substrat-Komplex.\n2. Die Seitenkette von Q liegt genau an der Bindung zum Anhang. P und Q wirken zusammen: P hält und richtet das Substrat aus, Q erleichtert die Reaktion mit Wasser an der richtigen Stelle.\n3. Die Seitenketten stabilisieren die kurzlebige Übergangsanordnung der Atome. Dadurch sinkt die **Aktivierungsenergie**. Bei gleicher Temperatur schaffen es mehr Teilchen pro Sekunde über die Hürde, die Reaktion läuft schneller ab. Das Enzym liefert keine Energie.\n4. Die Bindung zum Anhang wird mit Wasser gespalten (Hydrolyse). Der blaue Farbstoff und der Anhang lösen sich als Produkte.\n5. Das aktive Zentrum ist wieder frei, und F ist unverändert und kann neu spalten.\n\n**B · Im zweiten Bad**\n\n**Jonas Aussage:** Richtig ist, dass im ersten Bad nichts Neues mehr entsteht. Daraus folgt aber nicht, dass das Enzym aufgebraucht ist. Enzyme werden bei der Reaktion nicht verbraucht. Die Daten zeigen es: Das zurückgewonnene F bildet im frischen Bad 43 mg, ohne Enzym entstehen nur 9 mg. Der Unterschied von 34 mg liegt weit über der Messabweichung von 2 mg. Das F ist also noch klar aktiv.\n\n**Anderer möglicher Grund für den Stillstand:** Der farblose Stoff (das Substrat) ist im ersten Bad aufgebraucht. Ohne Substrat kann auch ein aktives Enzym nichts mehr umsetzen. Denkbar wäre auch, dass sich Bedingungen wie der pH-Wert im Bad geändert haben.\n\n**Teilweiser Aktivitätsverlust?** Das lässt sich nicht sicher erkennen. Zurückgewonnenes F bildet 43 mg, frisches F 45 mg, die Differenz beträgt 2 mg. Jede Messung kann um bis zu 2 mg abweichen. Der wahre Wert liegt also bei 41 bis 45 mg (zurückgewonnen) und 43 bis 47 mg (frisch), und beide Bereiche überlappen. Die Werte könnten auch tatsächlich gleich sein. Ein kleiner Verlust ist möglich, aber mit diesen Daten nicht belegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Wann wird der Faden blau?“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, das Ziel gilt als gemeistert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Kettenmodell (3 von 3):** Du hast die Stücke richtig überlappend zusammengesetzt: Ala–Asp–Ser–Val–Lys–Gly–Thr–Leu. Die Überlappungen Ser und Gly hast du nur einmal gezählt. Die Peptidbindung hast du an Carboxyl- und Aminogruppe beschrieben, und 7 Peptidbindungen sind korrekt.\n- **A2, Strukturebenen (3 von 3):** Du hast Primär-, Sekundär- und Tertiärstruktur als unverändert begründet. Die Änderung hast du als andere Anordnung von P und Q zueinander gedeutet, also als Quartärstruktur. Die Abstände 8,6 nm und 1,4 nm hast du richtig zugeordnet. Eine Umfaltung von P hast du sauber ausgeschlossen.\n- **A3, Katalyse (3 von 3):** Du bist den Ablauf von der Bindung bis zur Freisetzung durchgegangen. P hält und richtet das Substrat aus, die Seitenkette von Q unterstützt die Spaltung, und die Aktivierungsenergie sinkt. Du hast auch betont, dass das Enzym keine Energie liefert.\n- **B, Jonas Aussage (3 von 3):** Der Vergleich 43 mg gegen 9 mg zeigt, dass das Enzym nicht verbraucht ist. Als anderen Grund hast du das aufgebrauchte Substrat genannt. Mit der Messabweichung von 2 mg hast du richtig gefolgert, dass ein teilweiser Aktivitätsverlust offen bleibt.\n\nDie Musterlösung deckt sich mit deiner Argumentation. Besonders gut finde ich deine Intervallüberlegung (41–45 mg gegen 43–47 mg). Sie begründet genau, warum man einen kleinen Verlust nicht ausschließen, aber auch nicht belegen kann.\n\nDas nächste Ziel ist „Temperaturabhängigkeit der Enzymaktivität deuten“. Es geht darum, aus Daten zu erkennen, wann eine Denaturierung vorliegt. Passt es dir weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0f620624-d005-5310-ac02-c58665eceb81",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f620624-d005-5310-ac02-c58665eceb81",
+      "expectedStateVersion": 33,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f620624-d005-5310-ac02-c58665eceb81",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f539fe51-1f6f-5e04-abfe-af3d2e4d2aad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 23.4
+   }
+  }
+ ]
+}

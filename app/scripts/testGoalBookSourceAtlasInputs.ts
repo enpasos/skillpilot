@@ -192,14 +192,14 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   const hasBiologyReductions = prerequisiteReductionContext !== undefined
     && verifiedPrerequisiteReductionSummary(prerequisiteReductionContext)!.affectedGoalIds
       .some(id => id.startsWith('08a43a1b-d97e-522c-9dfa-c950a493364e:'))
-  if (hasBiologyReductions) {
-    assert.throws(() => buildGoalBookSourceAtlasInputs(readGoalBookSourceAtlasInputConfig(biologyConfigPath, root), root),
-      /Stale semantic-kind binding/, 'The real reduced Biology source remains stale without a verified context')
-  }
+  // Every Biology goal with changed prerequisites has a fresh semantic-kind binding since 25 December 2026,
+  // so the atlas holds on the current goals alone. The verified context must not change what it says.
+  assert.deepEqual(checkGoalBookSourceAtlasInputs(biologyConfigPath, root).receipt,
+    checkGoalBookSourceAtlasInputs(biologyConfigPath, root, prerequisiteReductionContext).receipt)
   const biology = checkGoalBookSourceAtlasInputs(biologyConfigPath, root, prerequisiteReductionContext)
-  // The reviewed current universe has four new atoms and two former atoms
-  // converted to clusters. The source atlas must publish the current397 atoms.
-  assert.deepEqual(biology.receipt.counts, { canonicalCurricularAtomicGoals: 397, publishedCurricularAtomicGoals: 397, sourceViews: 24, unresolvedSourceScopeDecisions: 0, omittedGoals: 0 })
+  // The atlas publishes the 397 atoms an official row supports. The 13 atoms the
+  // course added on 25 December 2026 have no such row and stay out.
+  assert.deepEqual(biology.receipt.counts, { canonicalCurricularAtomicGoals: 410, publishedCurricularAtomicGoals: 397, sourceViews: 24, unresolvedSourceScopeDecisions: 0, omittedGoals: 13 })
   const reflectionGoalId = '55036b74-af78-5217-9e43-c5bdc975c958'
   const hbReflectionSourceId = 'hb-biology-seki-bp2006-2022-3-1-koerperleistungen-gesundheit-037-a47d64cd'
   const hbAddictionSourceId = 'hb-biology-seki-bp2006-2022-3-2-sinne-wahrnehmung-051-a74ab90c'

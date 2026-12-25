@@ -1,0 +1,1202 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "627c2557-5458-51cf-b6dd-c18b603a042a",
+ "label": "gene-activity-in-specialised-cells",
+ "title": "Genaktivität in spezialisierten Zellen",
+ "taskId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+ "contentSha256": "sha256:ff22b3f5a2c391c1d3281af64ca20751749313487402c93d5bf02f78d55e8d17",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 34: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 38: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 34: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. The correct one is below.\"",
+  "turn 38: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name, so I'm retrying with the right one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5af96a18dcb57ac55e07f0549e9e24704a9230e07648b2bf3ee5e9e2f1c9a21e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 8,
+  "sequence": [
+   "how-cells-copy-their-dna",
+   "transcription-and-translation-in-eukaryotes",
+   "how-gene-mutations-change-traits",
+   "gene-activity-in-specialised-cells",
+   "inheritance-patterns-and-genetic-tests",
+   "which-values-matter-in-genetic-testing",
+   "deciding-whether-to-take-a-genetic-test",
+   "genetic-counselling-about-gene-therapy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-gk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:ab78c5ac151df1ed32091e61ea2c53aabdb58f87879d23ab2198a644824f4884",
+   "sha256": "sha256:f48cee96379f5f8543c8eab8804bceec5acaee79ac6004bdd6b55b70c236f422",
+   "bytes": 384025,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 34,
+   "firstGoalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 33
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+     "completed": true,
+     "turn": 35,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+     "completed": true,
+     "turn": 41,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+     "completed": true,
+     "turn": 44,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 7,
+   "stoppedAtGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:34bd63be20fde77b64130aa3264d74415d10cfac04a3e6c36f24be6cc0a4e576",
+    "rubricRevision": "sha256:1330c54577eb59dae33564697162f4ce7c96b1ba05bba1ec23385479b2c51e81",
+    "fingerprint": "sha256:c45ff9dad03f5812242081aa45d6b2e3a78a1af54a37dc1af89b54e05673c2e8",
+    "passedAt": "2026-12-25T08:35:51.998319Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 46,
+   "evaluatedInTurn": 46,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 46,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 46,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:34bd63be20fde77b64130aa3264d74415d10cfac04a3e6c36f24be6cc0a4e576",
+    "rubricRevision": "sha256:1330c54577eb59dae33564697162f4ce7c96b1ba05bba1ec23385479b2c51e81",
+    "fingerprint": "sha256:c45ff9dad03f5812242081aa45d6b2e3a78a1af54a37dc1af89b54e05673c2e8",
+    "passedAt": "2026-12-25T08:35:51.998319Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+   "toTitle": "Stammbäume analysieren",
+   "to": {
+    "block": "inheritance-patterns-and-genetic-tests",
+    "unitId": "09bec40e-24c8-56be-9611-e0a048efc469"
+   },
+   "turn": 47,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 33,
+   "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 42,
+   "goalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 45,
+   "goalId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 47,
+   "goalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 34,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. The correct one is below."
+  },
+  {
+   "turn": 38,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name, so I'm retrying with the right one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:33:02.878Z",
+   "endedAt": "2026-12-25T08:33:44.904Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:33:45.615Z",
+   "endedAt": "2026-12-25T08:36:12.526Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "946ce2e7-c30d-5670-839d-003b0619c284": "Transkriptionsfaktoren bei Eukaryoten erklären",
+  "0ac51522-352c-50d1-8b95-8d3992b4db15": "DNA-Methylierung bei Eukaryoten erklären",
+  "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865": "Genaktivität für Zelldifferenzierung und Anpassung erklären",
+  "0c82b702-3747-5373-809d-ef2a3154b87d": "Wenn das Eisen im Wasser knapp wird",
+  "440854be-7f06-5678-91cb-ba8dcab56959": "Stammbäume analysieren",
+  "e36bebef-d7e3-57d0-bf01-236799d41cb7": "Genetische Diagnostik erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.9693,
+  "learnerUsd": 0.3131,
+  "totalUsd": 1.2824
+ },
+ "startedAt": "2026-12-25T08:33:02.878Z",
+ "finishedAt": "2026-12-25T08:36:12.526Z",
+ "transcript": [
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Transkriptionsfaktoren bei Eukaryoten erklären\n\nIn der Mittagssonne wird ein Blatt heiß. Seine Zellen können daraufhin mehr von einem Protein bilden, das anderen Proteinen hilft, ihre Form zu behalten. Woher kommt so schnell die zusätzliche mRNA dafür?\n\n**Kurze Erklärung:** Bei Eukaryoten beginnt die Transkription damit, dass mehrere Proteine der RNA-Polymerase helfen, am Promotor (dem Startbereich des Gens) anzusetzen. Ein **Transkriptionsfaktor** ist ein Protein, das diesen Start beeinflusst.\n\n- Er erkennt eine bestimmte Basenfolge in einem **regulatorischen Bereich** der DNA. Über diesen Abschnitt steuert die Zelle, wie oft ein Gen abgeschrieben wird.\n- Ein Signal (zum Beispiel Wärme) aktiviert den Faktor, und er bindet an die passende Stelle. Die DNA kann sich biegen, sodass der Faktor über andere Proteine Kontakt zum Promotor bekommt. Das erleichtert der Polymerase den Start, und es entstehen zum Beispiel drei mRNA-Moleküle statt einem.\n- Ein Faktor kann auch **hemmen**, etwa indem er einem aktivierenden Faktor die Bindungsstelle versperrt. Dann startet die Polymerase seltener.\n- Der Faktor ist nicht selbst die Polymerase. Er erleichtert oder hemmt nur ihren Start. Erkennt derselbe Faktor passende Stellen bei mehreren Genen, kann ein Signal mehrere Proteine gleichzeitig verändern.\n\n**Deine Aufgabe: Seide für einen Kokon**\n\nEine Raupe spinnt im Modell feine und dicke Fäden aus unterschiedlichen Seidenproteinen. Die Gene für diese Proteine haben je eine Bindungsstelle für den aktivierenden Faktor A. Nur am Gen für die feinen Fäden kann auch der hemmende Faktor H dieselbe Stelle besetzen. Solange H dort sitzt, kommt A nicht zum Zug.\n\n1. Vor dem Spinnen löst sich H von der DNA. A ist schon vorher aktiv. Erkläre für **jedes Gen**, wie sich die Häufigkeit der Transkriptionsstarts dadurch ändert.\n2. Bei einer zweiten Raupe löst sich H ebenfalls. A bindet jetzt an beiden Genen. Trotzdem entstehen nur wenige neue Abschriften für die feinen Fäden. Dafür gibt es zwei Vermutungen:\n   - (a) A erkennt seine Bindungsstelle dort nicht mehr.\n   - (b) Am Promotor fehlt ein Protein, das den Kontakt zwischen A und der Polymerase vermittelt.\n\n   Welche Erklärung passt zu den Befunden? Begründe.\n\nSchreib einfach deine Gedanken auf. Wenn du irgendwo unsicher bist, helfe ich dir gern weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. The correct one is below.",
+    "Dein aktives Lernziel: Transkriptionsfaktoren bei Eukaryoten erklären\n\nKurz zur Einordnung: In der Mittagssonne wird ein Blatt heiß, und seine Zellen bilden schnell mehr von einem Schutzprotein. Die zusätzliche mRNA dafür entsteht nicht von selbst. Die Zelle steuert, wie oft ein Gen abgeschrieben wird, und Transkriptionsfaktoren sind dabei zentral.\n\nWir üben das an einem Beispiel:\n\n**Seide für einen Kokon**\n\nEine Raupe spinnt im Modell feine und dicke Fäden aus unterschiedlichen Seidenproteinen. Die Gene für diese Proteine haben je eine Bindungsstelle für den aktivierenden Faktor A. Nur am Gen für die feinen Fäden kann auch der hemmende Faktor H dieselbe Stelle besetzen. Solange H dort sitzt, kommt A nicht zum Zug.\n\n1. Vor dem Spinnen löst sich H von der DNA. A ist schon vorher aktiv. Erkläre für jedes Gen, wie sich die Häufigkeit der Transkriptionsstarts dadurch ändert.\n2. Bei einer zweiten Raupe löst sich H ebenfalls. A bindet jetzt an beiden Genen. Trotzdem entstehen nur wenige neue Abschriften für die feinen Fäden. Dafür gibt es zwei Vermutungen:\n   - A erkennt seine Bindungsstelle dort nicht mehr.\n   - Am Promotor fehlt ein Protein, das den Kontakt zwischen A und der Polymerase vermittelt.\n\n   Welche Erklärung passt zu den Befunden? Begründe.\n\nHast du schon eine erste Idee? Wenn das Thema neu für dich ist, erkläre ich dir zuerst gern die Grundlagen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+      "expectedStateVersion": "34"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: In 1 steigt die Zahl der Transkriptionsstarts beim Gen für die feinen Fäden, weil A jetzt an die freie Bindungsstelle kann. Beim Gen für die dicken Fäden ändert sich nichts, weil A dort schon vorher binden konnte. In 2 passt, glaube ich, die zweite Vermutung: A bindet ja an beiden Genen, aber am Promotor der feinen Fäden fehlt wohl das vermittelnde Protein, deshalb wird die Polymerase nicht angelockt. Stimmt das so ungefähr?",
+   "coach": [
+    "Evidenz reicht aus; ich speichere.",
+    "Ja, das stimmt, und zwar in allen drei Punkten:\n\n- **Teil 1:** Du hast richtig erkannt, dass H und A um dieselbe Bindungsstelle konkurrieren. Wenn H sich löst, kann A beim Gen für die feinen Fäden binden, und die Zahl der Transkriptionsstarts steigt. Beim Gen für die dicken Fäden ändert sich nichts, weil A dort schon vorher an eine freie Stelle binden konnte.\n- **Teil 2:** Deine Begründung passt genau zu den Befunden. A bindet an beiden Genen, also erkennt es die Bindungsstelle. Damit ist die erste Vermutung widerlegt. Es bleibt der fehlende Vermittler am Promotor, und deshalb wird die Polymerase nicht angelockt. Ein Transkriptionsfaktor wirkt also nur, wenn die Bindung auch zum Promotor weitergegeben wird.\n\nNach meiner Einschätzung hast du dieses Lernziel (Transkriptionsfaktoren bei Eukaryoten erklären) damit gemeistert. Es ist gespeichert.\n\nAls Nächstes schlägt das System **DNA-Methylierung bei Eukaryoten erklären** vor. Passt das für dich, oder möchtest du noch bei den Transkriptionsfaktoren bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "946ce2e7-c30d-5670-839d-003b0619c284",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0ac51522-352c-50d1-8b95-8d3992b4db15"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: DNA-Methylierung bei Eukaryoten erklären\n\nZum Einstieg: Am Flügel eines Vogels wächst eine Feder. Zwei Zellen tragen dasselbe Gen für ein Färbeprotein, und der aktivierende Faktor ist in beiden vorhanden. Trotzdem entsteht in einer Zelle weniger mRNA. Woran kann das liegen?\n\nEine mögliche Antwort ist die **DNA-Methylierung**. Enzyme heften an manchen Stellen eine Methylgruppe an die Base Cytosin. Die Basenfolge bleibt gleich, aber die Markierung kann die Proteinbindung erschweren. Das baut auf dem auf, was du eben zu Transkriptionsfaktoren gezeigt hast.\n\n**Aufgabe: Wo sitzt die Markierung?**\n\nIn einem Modell von Linsenzellen bindet ein aktivierender Faktor am Promotor eines Gens für ein Linsenprotein. Methylierung an seiner Kontaktstelle erschwert die Bindung. Die Beispieldaten stammen von sonst gleichen Zellen. Gezählt wurden neue Abschriften pro Zelle in gleicher Zeit.\n\n| Probe | markierte Stellen am Promotor | markierte Stellen weit dahinter | neue mRNA |\n| --- | --- | --- | --- |\n| K | keine | keine | 48 |\n| L | vier, darunter die Kontaktstelle | keine | 12 |\n| M | keine | vier | 48 |\n\n1. Welche Vergleiche zeigen, ob es auf die Zahl oder die Lage der Markierungen ankommt? Belege deine Antwort mit den Messwerten. Erkläre den Unterschied mit dem Start der Transkription.\n2. In einer weiteren Probe findet man wenig mRNA. Diesmal wurde aber die gesamte vorhandene mRNA des Gens erfasst. Lässt sich daraus auf die Markierung der Kontaktstelle schließen? Begründe und nenne eine passende Prüfung.\n\nWie würdest du anfangen? Wenn du magst, erkläre ich dir vorher noch etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Bis zum nächsten Mal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name, so I'm retrying with the right one.",
+    "Dein aktives Lernziel: DNA-Methylierung bei Eukaryoten erklären\n\nSchön, dass du weitermachst! Ich weiß nicht, was du in früheren Sitzungen schon bearbeitet hast. Was davon hast du bereits selbst gelöst?\n\n**Zum Einstieg ein Gedankenexperiment:** Zwei Zellen in der Vogelfeder tragen dasselbe Gen und haben denselben aktivierenden Faktor. In Zelle 1 sind am Promotor 2 Stellen methyliert, und es entstehen 3 neue mRNA-Moleküle. In Zelle 2 sind es 5 methylierte Stellen, und es entsteht nur 1 mRNA. Die Basenfolge ist in beiden Zellen gleich.\n\nWie erklärst du dir diesen Unterschied? Schreib einfach deine erste Idee auf. Wenn das Thema neu für dich ist, sag Bescheid. Dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+      "expectedStateVersion": "36"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Methylierung am Promotor hat etwas damit zu tun, dass das Gen weniger abgelesen wird. Je mehr Stellen methyliert sind, desto schlechter kann der aktivierende Faktor wohl binden, deshalb gibt es in Zelle 2 nur 1 mRNA statt 3.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du hast erkannt, dass die Methylierung die Bindung des aktivierenden Faktors erschwert. Dadurch startet die Transkription seltener, und es entsteht weniger mRNA.\n\nAn einer Stelle ist deine Aussage aber noch zu allgemein: **„Je mehr Stellen methyliert sind, desto schlechter bindet der Faktor.“** Entscheidend ist nicht nur die Zahl der Markierungen, sondern vor allem, **wo** sie sitzen. Im Federmodell gehört die Kontaktstelle des Faktors zu den zusätzlich markierten Stellen. Liegen die Markierungen weit entfernt von allen wichtigen Kontaktstellen, kann die Wirkung ganz ausbleiben.\n\nProbier es an dieser Aufgabe aus. Es geht um Linsenzellen im Auge. Ein aktivierender Faktor bindet am Promotor eines Gens für ein Linsenprotein. Methylierung an seiner Kontaktstelle erschwert die Bindung. Die Zellen sind sonst gleich. Gezählt wurden neue mRNA-Moleküle pro Zelle in gleicher Zeit.\n\n| Probe | markierte Stellen am Promotor | markierte Stellen weit dahinter | neue mRNA |\n| --- | --- | --- | --- |\n| K | keine | keine | 48 |\n| L | vier, darunter die Kontaktstelle | keine | 12 |\n| M | keine | vier | 48 |\n\n1. Welche Vergleiche zeigen, ob es auf die **Zahl** oder die **Lage** der Markierungen ankommt? Belege deine Antwort mit den Messwerten und erkläre den Unterschied mit dem Start der Transkription.\n2. In einer weiteren Probe findet man wenig mRNA. Diesmal wurde aber die **gesamte vorhandene** mRNA des Gens erfasst. Kannst du daraus auf die Markierung der Kontaktstelle schließen? Begründe deine Antwort und nenne eine passende Prüfung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleiche:**\n- K gegen M: In M sind vier Stellen markiert, aber weit hinter dem Promotor. Die mRNA bleibt bei 48, genau wie bei K. Die Zahl der Markierungen allein ändert also nichts.\n- K gegen L: In L sind ebenfalls vier Stellen markiert, aber die Kontaktstelle gehört dazu. Die mRNA sinkt von 48 auf 12, also auf ein Viertel.\n- L gegen M: Beide haben vier Markierungen, aber 12 gegen 48 mRNA. Die Zahl ist gleich, nur die Lage ist anders. Also kommt es auf die Lage an.\n\nErklärung: Ist die Kontaktstelle methyliert, kann der aktivierende Faktor schlechter binden. Dann wird die Transkription seltener gestartet, und es entsteht weniger mRNA. Sitzen die Markierungen weit weg, stören sie die Bindung nicht, und der Start läuft wie bei K.\n\n**2. Gesamte mRNA erfasst:**\nNein, daraus kann ich nicht sicher auf die Markierung der Kontaktstelle schließen. Die gesamte vorhandene mRNA hängt nicht nur davon ab, wie oft die Transkription startet, sondern auch davon, wie schnell die mRNA abgebaut wird. Wenig mRNA könnte also auch an einem schnellen Abbau liegen, obwohl die Kontaktstelle frei ist. In der Tabelle wurden dagegen nur neue mRNA-Moleküle gezählt, das sagt direkt etwas über den Start der Transkription.\n\nPassende Prüfung: Man misst die neu gebildete mRNA in gleicher Zeit, zum Beispiel mit markierten Bausteinen, die nur in neue mRNA eingebaut werden. Zusätzlich prüft man direkt, ob die Kontaktstelle methyliert ist, indem man die DNA dieser Stelle auf Methylgruppen untersucht. Dann vergleicht man beides miteinander.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine sehr gute Abgabe.\n\n- **Vergleiche:** K gegen M, K gegen L und L gegen M sind sauber mit Werten belegt. Du hast klar gezeigt, dass es auf die Lage der Markierung ankommt und nicht auf die Zahl.\n- **Erklärung:** Die erschwerte Bindung des Faktors führt zu selteneren Transkriptionsstarts. Das passt.\n- **Teil 2:** Du trennst vorhandene mRNA, die auch vom Abbau abhängt, von neu gebildeter mRNA. Als Prüfung nennst du neu gebildete mRNA in gleicher Zeit und die direkte Analyse der Methylierung an der Kontaktstelle. Das ist überzeugend.\n\nEin Fall aus diesem Lernziel fehlt noch: Es kommt auch darauf an, **welche Aufgabe das Protein hat**, dessen Bindung erschwert wird.\n\n**Neue Aufgabe:** In einem erfundenen Modell von Hautzellen bindet am Promotor eines Gens ein **hemmender** Faktor (Repressor) an eine Kontaktstelle. Methylierung dieser Kontaktstelle erschwert seine Bindung. Die Zellen sind sonst gleich, gezählt wurden neue mRNA-Moleküle pro Zelle in gleicher Zeit.\n\n| Probe | Kontaktstelle des Repressors | neue mRNA |\n| --- | --- | --- |\n| P | nicht methyliert | 10 |\n| Q | methyliert | 40 |\n\n1. Erkläre, warum Q mehr neue mRNA bildet als P. Beziehe dich dabei auf die Aufgabe des Faktors.\n2. Eine Mitschülerin sagt: „Methylierung am Promotor schaltet ein Gen immer ab.“ Widerlege das mit deinen Ergebnissen aus beiden Aufgaben. Nenne mindestens zwei Gründe, bei denen sich die Aussage als zu allgemein erweist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum Q mehr neue mRNA bildet:**\nDer Repressor ist ein hemmender Faktor. Wenn er an seine Kontaktstelle bindet, behindert er den Start der Transkription. In P ist die Kontaktstelle nicht methyliert, der Repressor bindet gut, und es entstehen nur 10 neue mRNA. In Q ist die Kontaktstelle methyliert, deshalb bindet der Repressor schlechter. Die Hemmung ist schwächer, die Transkription startet öfter, und es entstehen 40 neue mRNA, also viermal so viel wie in P.\n\n**2. Widerlegung der Aussage „Methylierung am Promotor schaltet ein Gen immer ab\":**\n- Grund 1: Es kommt auf die Aufgabe des Faktors an, dessen Bindung erschwert wird. Bei einem aktivierenden Faktor (Linsenzellen) sinkt die mRNA durch Methylierung von 48 auf 12. Bei einem Repressor (Hautzellen) steigt sie dagegen von 10 auf 40. Die Methylierung kann also die Transkription auch erhöhen.\n- Grund 2: Es kommt auf die Lage der Markierung an. In Probe M waren vier Stellen methyliert, aber weit weg von der Kontaktstelle, und die mRNA blieb bei 48, genau wie bei K ohne Methylierung. Methylierung allein schaltet also nichts ab.\n- Grund 3: Auch die Zahl der Markierungen ist nicht entscheidend. Vier Markierungen in M hatten keine Wirkung, vier Markierungen in L mit der Kontaktstelle senkten die mRNA auf ein Viertel.\n\nZusammengefasst: Ob Methylierung ein Gen abschwächt, verstärkt oder gar nichts ändert, hängt davon ab, ob die Kontaktstelle betroffen ist und ob der Faktor aktiviert oder hemmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war stark, und das Lernziel **„DNA-Methylierung bei Eukaryoten erklären“** ist jetzt als gemeistert gespeichert.\n\n**Was du gezeigt hast:**\n- Du hast mit den Messwerten von K, L und M belegt, dass die Lage der Markierung entscheidet und nicht ihre Zahl.\n- Du hast den Mechanismus erklärt: Eine methylierte Kontaktstelle erschwert die Bindung des Faktors, und die Transkription startet seltener.\n- Du unterscheidest vorhandene mRNA, die auch vom Abbau abhängt, von neu gebildeter mRNA. Außerdem hast du eine passende Prüfung genannt.\n- Beim Repressor hast du erkannt, dass Methylierung die Transkription auch erhöhen kann. Die Aussage „Methylierung schaltet immer ab“ hast du mit zwei Gegenbeispielen widerlegt.\n\nAls Nächstes schlage ich **„Genaktivität für Zelldifferenzierung und Anpassung erklären“** vor. Dabei geht es darum, wie Zellen mit gleichem Erbgut unterschiedliche Eigenschaften bekommen und sich an die Umwelt anpassen.\n\nPasst das für dich, oder möchtest du noch bei der Methylierung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0ac51522-352c-50d1-8b95-8d3992b4db15",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genaktivität für Zelldifferenzierung und Anpassung erklären\n\nEine Leberzelle gibt das Protein Albumin ins Blut ab. Eine Hautzelle bildet viel Keratin. Beide Zellen besitzen dieselben Gene. Warum bilden sie trotzdem unterschiedliche Proteine?\n\nDenk dabei an das, was du über Transkriptionsfaktoren und Methylierung schon weißt. Dazu kommt ein neuer Baustein, das **Chromatin**. Das ist die DNA samt ihren Verpackungsproteinen im Zellkern. Es kann an manchen Stellen locker und an anderen dicht gepackt sein.\n\nWas ist deine erste Idee? Wie könnte die Verpackung der DNA dazu beitragen, dass Leber- und Hautzellen verschiedene Proteine bilden? Wenn dir das noch unklar ist, sag Bescheid. Dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, in der Leberzelle ist die DNA beim Albumin-Gen locker verpackt, sodass Transkriptionsfaktoren und die RNA-Polymerase gut herankommen. Beim Keratin-Gen ist sie dort wohl dicht gepackt und damit abgeschaltet, in der Hautzelle ist es genau umgekehrt.",
+   "coach": [
+    "Genau, das ist der Kern: Gleiche Gene, aber unterschiedliche **Zugänglichkeit**. Wo das Chromatin locker ist, kommen Faktoren und Polymerase heran, und es entsteht viel mRNA und Protein. Wo es dicht gepackt ist, bleibt das Gen kaum aktiv.\n\nEine Feinheit: „abgeschaltet“ ist im Modell etwas zu stark. Ein dicht gepacktes Gen wird nur **kaum** abgelesen, weil die Faktoren schlecht an ihre Bindungsstelle kommen. Außerdem hat die Hautzelle das Albumin-Gen nicht verloren. Sie besitzt es, nutzt es aber kaum.\n\nJetzt wendest du das auf einen neuen Fall an.\n\n**Ein Fisch wechselt das Gewässer (erfundenes Modell)**\nIm Kiemengewebe entstehen aus gleichen Vorläuferzellen **Salzzellen** und **Schleimzellen**. Salzzellen geben überschüssiges Salz ans Wasser ab. Schleimzellen bilden einen Schutzfilm. Während der Entwicklung bleibt in Salzzellen der DNA-Bereich für ein Transportprotein zugänglich. In Schleimzellen ist er danach dicht verpackt. Diese Unterschiede in der Verpackung bleiben beim Wechsel des Gewässers bestehen. Beide Zelltypen besitzen dieselben Gene.\n\n1. Der Fisch wechselt in salzigeres Wasser. In beiden Zelltypen wird ein aktivierender Faktor für das Transportgen wirksam. Erkläre, warum trotzdem vor allem die Salzzellen mehr Salz abgeben können. Verfolge den Weg von der Faktorbindung über mRNA und Protein bis zur Salzabgabe.\n2. Später kehrt der Fisch zurück, und der Faktor wird wieder inaktiv. Eine Schülerin vermutet, die Salzzellen würden dadurch zu Schleimzellen. Prüfe ihre Vermutung. Erkläre, warum sich die Zelltypen auch nach der Rückkehr bei gleicher Erbinformation unterscheiden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum vor allem die Salzzellen mehr Salz abgeben:**\nIm salzigeren Wasser wird in beiden Zelltypen der aktivierende Faktor wirksam. Er kann aber nur dort an die Bindungsstelle am Promotor des Transportgens binden, wo der DNA-Bereich zugänglich ist.\n- Salzzellen: Das Chromatin ist locker. Der Faktor bindet, die RNA-Polymerase kann starten, die Transkription läuft oft an. Es entsteht viel mRNA, daran werden viele Transportproteine gebildet und in die Membran eingebaut. Mehr Transportproteine pumpen mehr Salz ans Wasser ab.\n- Schleimzellen: Der Bereich ist dicht verpackt. Der Faktor kommt schlecht an seine Bindungsstelle, die Transkription startet kaum. Es entsteht wenig mRNA, wenig Transportprotein und kaum Salzabgabe. Das Gen ist aber nicht verloren, es wird nur kaum genutzt.\n\n**2. Vermutung der Schülerin:**\nDie Vermutung stimmt nicht. Wird der Faktor wieder inaktiv, bindet er nicht mehr, und die Transkription des Transportgens sinkt in den Salzzellen wieder. Das ändert aber nicht die Verpackung. Die Unterschiede im Chromatin bleiben, wie in der Aufgabe beschrieben, bestehen. Der Bereich bleibt in Salzzellen zugänglich und in Schleimzellen dicht gepackt. Daher haben beide Zelltypen weiterhin verschiedene Eigenschaften, und die Salzzellen würden bei erneutem Salzreiz sofort wieder reagieren. Die Basenfolge ist in beiden Zelltypen gleich. Der Unterschied liegt in der Zugänglichkeit der Gene und damit darin, welche Gene bei Signalen tatsächlich abgelesen werden können. Eine Salzzelle wird also nicht zur Schleimzelle, nur weil das Transportgen kurzzeitig weniger abgelesen wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel **„Genaktivität für Zelldifferenzierung und Anpassung erklären“** ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- Du hast erklärt, dass Zellen bei gleicher DNA unterschiedliche Eigenschaften haben, weil sich die Zugänglichkeit des Chromatins unterscheidet. Das entsteht in der Entwicklung.\n- Du hast die Reaktion auf salzigeres Wasser Schritt für Schritt verfolgt: Faktorbindung, mRNA, Transportprotein, Salzabgabe.\n- Die Vermutung der Schülerin hast du widerlegt. Der Faktor wirkt nur vorübergehend, der Unterschied in der Verpackung bleibt bestehen.\n\nAls Nächstes schlägt das System **„Wenn das Eisen im Wasser knapp wird“** vor. Das ist eine **Prüfung**. Du bekommst die ganze Aufgabe auf einmal und gibst deine Lösung einmal ab, ohne Hilfen vorher. Es geht darum, Daten zur Genregulation zu deuten und zu erklären, wie ein Basenaustausch die Eisenaufnahme stören kann.\n\nPasst das für dich, oder möchtest du noch Fragen zum Thema stellen? Du kannst auch eines der anderen Ziele wählen, zum Beispiel „Stammbäume analysieren“ oder „Genetische Diagnostik erläutern“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6f6ee02f-65f4-5fb4-b859-8f8c8fda0865",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0c82b702-3747-5373-809d-ef2a3154b87d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wenn das Eisen im Wasser knapp wird\n\nDas ist eine **Prüfung** und funktioniert wie eine Klausur. Du arbeitest allein und gibst alles **einmal komplett** ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Maximal gibt es **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nEine erfundene vielzellige Alge bildet eine dünne Scheibe. Alle Zellen haben Kontakt zum Wasser und können Eisen aufnehmen. Protein L löst Eisen aus Verbindungen an der Oberfläche. Protein T transportiert das freie Eisen in die Zelle. Bei knappem Angebot braucht die Alge viel von beiden Proteinen. Fehlt es an einem, nimmt sie zu wenig Eisen auf.\n\nIm Zellkern hat jedes der Gene L und T eine Bindungsstelle für den aktivierenden Faktor F und eine für den hemmenden Faktor H. Gebundenes H verhindert die Wirkung von F. Bei Eisenmangel wird F aktiv, bei guter Versorgung bleibt er inaktiv. In allen Zellen, die H besitzen, ist H aktiv.\n\n**A · Die Oberfläche der Alge**\n\nDie Beispieldaten zeigen, wie viele neue mRNA-Moleküle von Gen T im Mittel pro Zelle in gleicher Zeit entstehen. Die Vergleichszellen unterscheiden sich nur in den angegebenen Bedingungen. Eine Markierung durch Methylierung erschwert an einer der beiden Stellen die Bindung des jeweiligen Faktors. Die andere Stelle ist immer unmarkiert. Die Markierung wirkt im Modell nur über die Bindung des jeweiligen Faktors. In den Kontrollen ohne H entstehen umso weniger Abschriften, je seltener aktives F bindet.\n\n| Zelle | Eisenangebot | Markierung | H vorhanden | neue mRNA |\n| --- | --- | --- | --- | --- |\n| P | gut | ja | ja | 7 |\n| Q | knapp | ja | ja | 63 |\n| R | knapp | nein | ja | 9 |\n| S | knapp | nein | nein | 63 |\n| U | knapp | ja | nein | 63 |\n\n1. Erkläre mit P und Q, wie das Eisenangebot über F den Start der Transkription beeinflusst. Gib auch an, um welchen Faktor sich die Zahl der neuen Abschriften ändert.\n2. An welcher Bindungsstelle sitzt die Markierung? Leite das aus den Messwerten bei Eisenmangel ab. Beziehe die Kontrollen ohne H ein und erkläre, was gegen die andere Stelle spricht.\n3. Die Algenzellen sind anfangs gleich. Während der Entwicklung erhalten nur die Zellen am Rand die Markierung an beiden Genen. Sie bleibt bei wechselndem Eisenangebot erhalten. Die Basenfolgen sind in allen Zellen gleich. Gen L reagiert wie Gen T. Für jedes Gen ist in allen Zellen gleich, wie schnell die mRNA abgebaut wird, wie viel Protein pro mRNA entsteht und wie schnell das Protein abgebaut wird. Bei Eisenmangel kann eine Zelle umso mehr Eisen aufnehmen, je mehr sie von L und T hat. Erkläre, wie sich die Zellen auf die Eisenaufnahme spezialisieren und dabei auf Eisenmangel reagieren können. Wie verändern sich am Rand die Zahl neuer Abschriften und die Mengen von L und T, wenn wieder reichlich Eisen vorhanden ist?\n\n**B · Eine andere Alge**\n\nIm Gen für F ist eine einzige Base ausgetauscht. Dadurch sitzt in der Kontaktfläche zur DNA eine andere Aminosäure. Das veränderte Protein erreicht bei Eisenmangel den Zellkern, bindet aber an keiner seiner Zielstellen. Die übrigen Gene und die Markierungen sind unverändert.\n\nEine Schülerin meint, die Aminosäurefolgen von L und T blieben gleich. Deshalb könne die Alge bei knappem Angebot noch genauso viel Eisen aufnehmen. Prüfe beide Teile ihrer Überlegung. Erkläre den Weg von der veränderten Kontaktfläche bis zur Eisenversorgung der Alge.\n\n---\n\nSchreib deine Lösung zu allen Teilen auf und sende sie dann gesammelt ab. Wenn du fertig bist, schreib das dazu."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1**\nP (Eisen gut): F ist inaktiv und bindet nicht am Promotor, es entstehen nur 7 neue mRNA. Q (Eisen knapp): F wird aktiv, bindet an seine Bindungsstelle und die RNA-Polymerase startet die Transkription häufiger. Es entstehen 63 neue mRNA. Rechnung: 63 : 7 = 9. Die Zahl der neuen Abschriften steigt also um den Faktor 9.\n\n**A2**\nDie Markierung sitzt an der Bindungsstelle des hemmenden Faktors H.\n- Ohne H gilt: S (keine Markierung) hat 63, U (Markierung) hat ebenfalls 63. Wäre die F-Stelle markiert, würde F schlechter binden, und U müsste weniger als S haben. Das ist nicht der Fall. Gegen die F-Stelle spricht also U = S.\n- Mit H gilt: R (keine Markierung) hat nur 9, Q (Markierung) hat 63. In R bindet H und verhindert die Wirkung von F. In Q ist die H-Stelle markiert, H bindet schlecht, und F wirkt wie in den Kontrollen ohne H (63).\n- Kontrolle: 63 : 9 = 7. Die Hemmung durch H senkt die Abschriften auf ein Siebtel, und die Markierung hebt sie auf.\n\n**A3**\nAlle Zellen haben dieselben Gene und denselben Faktor F. Nur die Randzellen tragen die Markierung an der H-Stelle von Gen L und Gen T. Bei Eisenmangel wird F in allen Zellen aktiv.\n- Randzellen: H bindet schlecht, F wirkt ungehindert. Es entstehen viele Abschriften (etwa 63), also viel mRNA und viel L und T. Die Zellen nehmen viel Eisen auf.\n- Innenzellen: Ohne Markierung bindet H und hemmt F. Es entstehen nur etwa 9 Abschriften, also wenig L und T und wenig Eisenaufnahme.\n\nSo spezialisieren sich die Randzellen auf die Eisenaufnahme, und alle Zellen können über F auf Eisenmangel reagieren. Die Markierung bleibt bei wechselndem Eisenangebot erhalten, die Spezialisierung ist deshalb stabil.\n\nBei reichlich Eisen wird F wieder inaktiv. In den Randzellen sinkt die Zahl neuer Abschriften von etwa 63 auf etwa 7, also auf ein Neuntel. Da mRNA- und Proteinabbau konstant sind, nehmen die Mengen an L und T nicht sofort ab. Sie sinken allmählich und stellen sich auf ein niedriges Niveau von etwa einem Neuntel ein. Die Markierung bleibt bestehen, die Randzellen bleiben spezialisiert und können bei erneutem Mangel wieder viel L und T bilden.\n\n**B**\nTeil 1 der Schülerin stimmt. Der Basenaustausch liegt im Gen für F, nicht in L oder T. Deren Basenfolge und damit ihre Aminosäurefolge bleiben gleich, die Proteine L und T sind also intakt.\n\nTeil 2 stimmt nicht. Die Alge kann bei Mangel nicht genauso viel Eisen aufnehmen. Der Weg:\n1. Die Base ist ausgetauscht, daher sitzt in der Kontaktfläche eine andere Aminosäure.\n2. Die Form der Kontaktfläche ändert sich, und F bindet nicht mehr an die DNA, obwohl es im Zellkern ist.\n3. Bei Eisenmangel startet die Transkription von L und T nicht häufiger. Es entsteht nur wenig mRNA, wie bei P (etwa 7 statt 63), und damit wenig L und T.\n4. Es wird zu wenig Eisen gelöst und aufgenommen, die Alge ist schlecht mit Eisen versorgt.\n\nAuch in den Randzellen hilft die Markierung nicht, denn sie senkt nur die Hemmung durch H. Ohne bindendes F fehlt der Aktivator trotzdem.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Wenn das Eisen im Wasser knapp wird“** mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung der Teile:**\n- **A1 (3/3):** Du hast erklärt, dass bei Eisenmangel F aktiv wird, an die DNA bindet und die Polymerase häufiger startet. Der Anstieg um das Neunfache (63 : 7) stimmt.\n- **A2 (3/3):** Du hast die Markierung an der H-Stelle richtig abgeleitet. Mit H haben R 9 und Q 63 Abschriften. Ohne H haben S und U beide 63. Wäre die F-Stelle markiert, müsste U kleiner als S sein.\n- **A3 (3/3):** Die Randzellen haben die Markierung an der H-Stelle, deshalb wirkt F dort ungehindert, und es entstehen viel L und T. Bei guter Versorgung sinkt die Zahl neuer Abschriften trotz bleibender Markierung. Die Mengen von L und T gehen erst mit Verzögerung zurück, weil mRNA und Protein abgebaut werden.\n- **B (3/3):** Du hast beide Teile der Schülerin geprüft. Die Aminosäurefolgen von L und T bleiben gleich, weil der Basenaustausch nur im Gen für F liegt. Trotzdem sinkt die Eisenaufnahme, denn das veränderte F bindet nicht mehr, es entsteht weniger mRNA und damit weniger L und T.\n\nEine Kleinigkeit zum Vergleich mit der Musterlösung: Dort heißt es, dass die Mengen von L und T bei reichlich Eisen „mit der Zeit“ sinken. Das hast du genauso beschrieben.\n\nAls Nächstes schlägt das System **„Stammbäume analysieren“** vor. Dabei analysierst du Familienstammbäume zu einem Merkmal und begründest, welche Erbgänge plausibel sind. Passt das für dich, oder möchtest du erst noch Fragen zur Prüfung besprechen? Du kannst auch ein anderes Ziel wählen, zum Beispiel „Genetische Diagnostik erläutern“ oder „Gentherapie prinzipiell erklären“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0c82b702-3747-5373-809d-ef2a3154b87d"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0c82b702-3747-5373-809d-ef2a3154b87d",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stammbäume analysieren\n\nStell dir einen erfundenen Stammbaum vor. Zwei Eltern zeigen ein Hautmerkmal nicht. Sie haben einen Sohn und zwei Töchter. Nur eine der Töchter zeigt das Merkmal. Kann das Merkmal trotzdem vererbt sein?\n\nWir arbeiten mit dem einfachen Modell: ein Gen, zwei Allele, keine neuen Allele. Wer die entsprechende Allelkombination hat, zeigt das Merkmal immer.\n\nWas ist deine erste Idee? Überleg zum Beispiel, ob das Merkmal dominant oder rezessiv vererbt sein könnte und ob das Gen auf einem Geschlechtschromosom oder auf einem anderen Chromosom liegen könnte. Wenn dir das noch unklar ist, sag Bescheid. Dann erkläre ich es dir zuerst Schritt für Schritt an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e36bebef-d7e3-57d0-bf01-236799d41cb7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "440854be-7f06-5678-91cb-ba8dcab56959",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

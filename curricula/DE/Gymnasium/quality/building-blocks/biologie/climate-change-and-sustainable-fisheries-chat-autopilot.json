@@ -1,0 +1,799 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "32471e6a-01fa-58a8-a3e0-2eb2681ed877",
+ "label": "climate-change-and-sustainable-fisheries",
+ "title": "Klimawandel und nachhaltige Fischerei",
+ "taskId": "b267dad2-347d-5bfa-bb9e-e484dac58f30",
+ "contentSha256": "sha256:7d5384b253596b6ea29b061c212b7b990809698e32ba64425c90c36a386ac0a4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"I typed the tool name wrong. I'll call it again with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:77f4d25eb8c43221ff8d870317d16837b2d9c9b0244ecb4e1587f6d712a2fc88"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4d46cc1b",
+  "focus": "Gewässer nutzen und schützen",
+  "blocks": 2,
+  "sequence": [
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 20,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-4d46cc1b/autopilot/walk-autopilot-transcript-20.json",
+   "finalSha256": "sha256:cdc5360ebba5758b491911cf50c6443a0a5bd688057966c20e265a4a1a54943b",
+   "sha256": "sha256:9203078fa3c272abbfb18aba0516f3a20ceaa8e052d3ec56bd5d5bf398114ef4",
+   "bytes": 82318,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ae3f50bf-33c7-535f-8d13-191ee330c0fa",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b267dad2-347d-5bfa-bb9e-e484dac58f30",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9147fd4721f9c6eae5a7429d9cd4dd3b3919b46e5110d89863238da57b0249f3",
+    "rubricRevision": "sha256:7b78db7e7ed40515ef5f2f833e937cdfc726102ea8b6013d14c0603f5a20854f",
+    "fingerprint": "sha256:b90db1f27687930b1f4963fa1f29fe85a5c09c17c792d3b3e1f372d3913cd7e5",
+    "passedAt": "2026-12-25T10:21:32.641763Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9147fd4721f9c6eae5a7429d9cd4dd3b3919b46e5110d89863238da57b0249f3",
+    "rubricRevision": "sha256:7b78db7e7ed40515ef5f2f833e937cdfc726102ea8b6013d14c0603f5a20854f",
+    "fingerprint": "sha256:b90db1f27687930b1f4963fa1f29fe85a5c09c17c792d3b3e1f372d3913cd7e5",
+    "passedAt": "2026-12-25T10:21:32.641763Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+   "toTitle": "Biodiversität schützen",
+   "to": {
+    "block": "how-does-a-floodplain-forest-regain-its-species",
+    "unitId": "3b7709ff-75cf-5660-a816-8685641638fb"
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "ae3f50bf-33c7-535f-8d13-191ee330c0fa",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "b267dad2-347d-5bfa-bb9e-e484dac58f30",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the tool name wrong. I'll call it again with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:19:06.550Z",
+   "endedAt": "2026-12-25T10:19:43.586Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:19:44.299Z",
+   "endedAt": "2026-12-25T10:21:40.050Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f": "Anthropogene Eingriffe analysieren",
+  "ca6d4912-f4d2-5c57-86d9-70aa090cc32f": "Klimafolgen für Biodiversität",
+  "ae3f50bf-33c7-535f-8d13-191ee330c0fa": "Nachhaltige Nutzung planen",
+  "b267dad2-347d-5bfa-bb9e-e484dac58f30": "Was bleibt bei Ebbe?",
+  "05ff76d0-5850-5984-9855-45e77f06a94e": "Biodiversität schützen"
+ },
+ "cost": {
+  "coachUsd": 0.6188,
+  "learnerUsd": 0.2043,
+  "totalUsd": 0.8231
+ },
+ "startedAt": "2026-12-25T10:19:06.550Z",
+ "finishedAt": "2026-12-25T10:21:40.050Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the tool name wrong. I'll call it again with the correct one.",
+    "Dein aktives Lernziel: Anthropogene Eingriffe analysieren\n\nDu hast in diesem Ziel schon etwas Vorarbeit, und ein Teil davon ist bereits gespeichert. Ich sehe aber nicht, was du früher bearbeitet hast. Was hast du zu diesem Ziel schon allein gelöst?\n\nZum Einstieg ein Rätsel. Früh am Morgen schnappen Fische an der Oberfläche eines Sees nach Luft. Am Ufer liegt ein frisch gepflügter Acker, aus einem Rohr fließt Abwasser, und der Sommer ist ungewöhnlich warm. Wie könnte das alles zusammenhängen?\n\n**Aufgabe: Der Weg zum Jagdgebiet**\n\nIn einem erfundenen Dorf fliegen lichtscheue Fledermäuse im Schutz einer Hecke vom Schlafplatz zu einem Teich. Dort jagen sie nachts Insekten. Die Larven, also die jungen Entwicklungsstadien vieler dieser Insekten, leben im Wasser.\n\nFür ein Gewerbegebiet wird ein Stück Hecke gerodet. Starke Lampen beleuchten den Weg die ganze Nacht. Dieses künstliche Licht kann Tiere stören und gilt dann als Lichtverschmutzung. In der Region dauern sommerliche Trockenzeiten seit Jahrzehnten immer länger. Der flache Teich trocknet öfter aus, bevor die Insekten ihre Entwicklung abgeschlossen haben.\n\n1. Beschreibe für Landnutzung, Lichtverschmutzung und Klimawandel jeweils eine mögliche Folge für die Jagd der Fledermäuse.\n2. In einem trockenen Sommer sind bei kurzen Zählungen am Teich weniger Fledermäuse gleichzeitig zu sehen. Wie könntest du durch Beobachtungen unterscheiden, ob vor allem der Weg zum Teich oder das Nahrungsangebot zum Problem geworden ist? Nenne für beide Vermutungen einen passenden Befund.\n\nWenn du beim Einstieg unsicher bist, sag es mir. Dann erkläre ich es dir zuerst mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae3f50bf-33c7-535f-8d13-191ee330c0fa"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu deiner ersten Frage: Ich weiß gerade nicht genau, was ich in diesem Ziel schon allein gelöst habe. Fang bitte lieber mit dem Rätsel und der Aufgabe an.\n\n**Rätsel:** Warmes Wasser kann weniger Sauerstoff lösen. Dünger vom Acker und Abwasser bringen Nährstoffe in den See, dadurch wachsen viele Algen. Wenn sie absterben, verbrauchen Bakterien beim Abbau viel Sauerstoff, und die Fische müssen an der Oberfläche nach Luft schnappen.\n\n**Aufgabe 1:**\n- Landnutzung: Die Hecke wird gerodet. Fledermäuse orientieren sich oft an Hecken und finden dort Schutz. Ohne sie ist der Weg zum Teich unterbrochen oder gefährlicher, und sie kommen schwerer zum Jagdgebiet.\n- Lichtverschmutzung: Die lichtscheuen Fledermäuse meiden den beleuchteten Weg. Sie kommen später oder gar nicht am Teich an und haben weniger Zeit zum Jagen.\n- Klimawandel: Der Teich trocknet bei langen Trockenzeiten aus, bevor die Larven fertig entwickelt sind. Es schlüpfen weniger Insekten, also gibt es weniger Nahrung.\n\n**Aufgabe 2:** Ich würde am Schlafplatz, entlang des Wegs und am Teich beobachten, zum Beispiel mit einem Fledermausdetektor, und das Ganze mit einem Vergleichsteich oder einem unbeleuchteten Weg vergleichen.\n- Der Weg ist das Problem: Viele Tiere fliegen vom Schlafplatz los, aber nur wenige kommen am Teich an. Am beleuchteten Abschnitt drehen sie um oder fliegen Umwege. Wenn sie am Teich ankommen, jagen sie dort normal.\n- Das Nahrungsangebot ist das Problem: Die Fledermäuse erreichen den Teich ohne Schwierigkeiten, jagen aber kaum. Man hört wenig Fangrufe, sie fliegen schnell wieder weg, und über dem Wasser sind nur wenige Insekten. Der Teich ist fast trocken, und im Wasser findet man kaum Larven.",
+   "coach": [
+    "Dieses Lernziel ist abgeschlossen. Nach meiner Einschätzung hast du „Anthropogene Eingriffe analysieren“ gemeistert, und das ist gespeichert.\n\nDu hast alle drei Eingriffe getrennt und mit eigener Begründung auf die Fledermäuse bezogen:\n- **Landnutzung:** Die gerodete Hecke nimmt Deckung und Orientierung, deshalb ist der Weg zum Teich unterbrochen oder gefährlicher.\n- **Lichtverschmutzung:** Lichtscheue Tiere meiden den beleuchteten Weg und haben weniger Zeit zum Jagen.\n- **Klimawandel:** Der Teich trocknet aus, bevor die Larven fertig sind. Daraus folgt weniger Nahrung. Diese Kette hast du vollständig erklärt.\n\nBesonders stark war deine Unterscheidung bei Aufgabe 2. Du hast für „Weg“ und „Nahrung“ jeweils einen eigenen, überprüfbaren Befund genannt. Außerdem hast du den Vergleichsteich und den unbeleuchteten Weg als Kontrolle vorgeschlagen.\n\nAls Nächstes steht das Ziel „Klimafolgen für Biodiversität“ an. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Dein Fortschritt ist gespeichert. Wenn du weitermachst, steht als Nächstes „Klimafolgen für Biodiversität“ an. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Klimafolgen für Biodiversität\n\nStell dir eine Bergwiese vor. Die ersten Blumen blühen schon, während in den Mulden noch Schnee liegt. Die Hummeln, die sonst ihre Blüten besuchen, sind noch kaum unterwegs. Was bedeutet ein früher Frühling für diese Wiese?\n\nBei der Erwärmung verschieben sich günstige Bedingungen im Raum und in der Zeit.\n\n- **Raum:** Steinböcke können an heißen Tagen weiter oben am Berg kühlere Stellen aufsuchen. Ob sie dort genug Futter finden, hängt auch davon ab, wie viel Wiese zwischen den Felsen wächst. Die Temperatur allein sagt noch nicht, wie viel geeigneter Lebensraum bleibt.\n- **Zeit:** Hummeln holen Nahrung aus Blüten. Dabei kann Pollen auf die Narbe einer anderen Blüte derselben Art gelangen. Diese Bestäubung kann zur Samenbildung führen. Verschieben sich Blüte und Hummelflug gleich weit nach vorn, treffen beide weiter zusammen.\n\n**Rechenbeispiel:** Früher blühte die Pflanze vom 1. bis zum 12. Mai. Die Hummeln flogen täglich ab dem 5. Mai. Das ergibt vom 5. bis zum 12. Mai einschließlich beider Tage 8 gemeinsame Tage. In wärmeren Jahren verschiebt sich die ganze Blüte um 6 Tage nach vorn und endet am 6. Mai. Fliegen die Hummeln weiterhin erst ab dem 5. Mai, bleiben nur 2 gemeinsame Tage. Die Blüte dauert gleich lang, aber es gibt weniger Gelegenheiten zur Bestäubung.\n\n**Ein Urteil braucht ein Kriterium.** Willst du die Pflanzenart erhalten, zählt zum Beispiel, ob aus Samen genug Jungpflanzen nachwachsen. Für das Ökosystem fragst du zusätzlich, wie sich das Nahrungsangebot der Hummeln verändert.\n\n- Sind Hummeln die einzigen Bestäuber und blüht später kaum etwas anderes, wiegt die Verschiebung für beide schwer.\n- Fliegen früh schon andere Bestäuber und finden die Hummeln später andere Blüten, fällt das Urteil milder aus.\n\nWeniger gemeinsame Tage heißen also nicht, dass die Art verschwindet. Dafür fehlen zum Beispiel Zählungen der Jungpflanzen über mehrere Jahre.\n\n**Deine Aufgabe: „Ein kühler Zufluss“**\n\nIn einem erfundenen Flusstal werden die Sommer seit Jahrzehnten wärmer. Eine Fischart verträgt warmes Wasser nur kurz. Die erwachsenen Fische können in einen kühlen Seitenbach schwimmen. Die Jungfische erreichen ihn wegen einer hohen Stufe im Bachbett kaum. Im Hauptfluss fressen die Fische viele Insektenlarven. Andere Tiere fressen dort nur wenige dieser Larven.\n\nDie Beispieldaten gelten für gleich lange Sommerabschnitte mit derselben Zählmethode. Sie zeigen die mittlere Zahl erwachsener Fische:\n\n| Zeitraum | Hauptfluss | Seitenbach |\n| --- | --- | --- |\n| früher | 120 | 20 |\n| später | 55 | 75 |\n\n1. Welche Veränderung des Aufenthaltsorts passt zu den Zahlen? Begründe auch, was die Summen über die Wanderung einzelner Fische aussagen.\n2. Bewerte die mögliche Klimafolge für den Fortbestand der Fischart im Tal und für das Nahrungsnetz im Hauptfluss. Wäge den Nutzen des Seitenbachs gegen ein langfristiges Risiko ab.\n3. Welche weitere Zählung würde dein Urteil über den Fortbestand absichern?\n\nWenn du magst, schreib zuerst deine erste Idee. Wenn du Hilfe brauchst, erkläre ich dir gern einzelne Schritte."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae3f50bf-33c7-535f-8d13-191ee330c0fa"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die erwachsenen Fische weichen im Sommer vom wärmeren Hauptfluss in den kühlen Seitenbach aus, denn dort sind es später 75 statt 20, im Hauptfluss nur noch 55 statt 120. Die Jungfische kommen wegen der Stufe kaum in den Seitenbach, deshalb könnte der Nachwuchs trotzdem ein Problem werden, und im Hauptfluss würden vermutlich mehr Insektenlarven übrig bleiben.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast die Verschiebung mit den Zahlen aus beiden Gewässern belegt. Du hast außerdem eine Folge für das Nahrungsnetz abgeleitet: Weniger jagende Fische im Hauptfluss lassen mehr Insektenlarven übrig.\n\nEs fehlen noch drei Dinge:\n\n1. **Die Summen:** Rechne früher und später jeweils beide Gewässer zusammen. Was sagen diese Summen über die Wanderung einzelner Fische aus? Kannst du aus den Zahlen sicher schließen, dass genau diese Fische umgezogen sind?\n2. **Das Urteil zum Fortbestand:** Du schreibst, der Nachwuchs „könnte“ ein Problem werden. Wäge es konkret ab. Was nützt der Seitenbach den erwachsenen Fischen, und welches langfristige Risiko entsteht durch die Stufe für die Jungfische? Wie fällt dein Gesamturteil für die Art im Tal aus, und woran machst du es fest?\n3. **Die weitere Zählung:** Welche zusätzliche Zählung würde dein Urteil über den Fortbestand absichern? Nenne sie genau: Was wird gezählt, wo, und wie lange?\n\nSchreib ruhig knapp zu diesen drei Punkten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Summen: früher 120 + 20 = 140, später 55 + 75 = 130. Die Summen sind fast gleich (10 weniger). Das passt dazu, dass viele erwachsene Fische vom Hauptfluss in den Seitenbach gewechselt sind. Sicher beweisen kann ich es aber nicht, weil die Zahlen nur Mittelwerte pro Ort sind. Man hat keine einzelnen Fische verfolgt. Es könnten auch andere Fische gestorben oder neu dazugekommen sein. Die 10 fehlenden Fische könnten gestorben oder abgewandert sein.\n\n2. Urteil: Der Seitenbach nützt den erwachsenen Fischen, weil er kühl ist und sie dort das warme Wasser im Sommer meiden können. Deshalb sind sie dort geschützt und die Summe sinkt kaum. Das Risiko ist, dass die Jungfische wegen der Stufe kaum in den Seitenbach kommen. Müssen sie im warmen Hauptfluss bleiben, vertragen sie das warme Wasser nur kurz und könnten verstärkt sterben. Dann wachsen zu wenig neue erwachsene Fische nach. Kurzfristig sind die Erwachsenen gerettet, langfristig könnte die Art im Tal abnehmen, wenn die Alten wegsterben und kein Nachwuchs nachkommt. Mein Gesamturteil: Der Fortbestand ist gefährdet, aber nicht sicher verloren, denn ich weiß nicht, wie viele Jungfische überleben. Dazu fehlen Daten. Fürs Nahrungsnetz: Im Hauptfluss fressen weniger Fische die Insektenlarven und andere Tiere fressen nur wenige, deshalb nehmen die Larven vermutlich zu.\n\n3. Weitere Zählung: Ich würde die Jungfische zählen, und zwar im Hauptfluss und im Seitenbach, jeweils in gleich langen Sommerabschnitten mit derselben Methode wie bei den Erwachsenen. Das sollte über mindestens 5 bis 10 Jahre laufen, damit man sieht, ob aus den Jungfischen genug erwachsene Fische nachwachsen. Zusätzlich würde ich die Insektenlarven im Hauptfluss zählen, um zu prüfen, ob sie wirklich zunehmen.",
+   "coach": [
+    "Dein Lernziel „Klimafolgen für Biodiversität“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n- **Summen:** Du hast beide Zeitpunkte zusammengerechnet (140 und 130). Du hast erkannt, dass die Mittelwerte pro Ort keine Wanderung einzelner Fische beweisen. Auch Sterben oder Zuwanderung würden die Zahlen erklären.\n- **Abwägung:** Der kühle Seitenbach schützt die erwachsenen Fische kurzfristig. Langfristig bedroht die Stufe den Nachwuchs. Dein Urteil „gefährdet, aber nicht sicher verloren“ hast du mit fehlenden Daten begründet.\n- **Nahrungsnetz:** Weniger Fische im Hauptfluss lassen vermutlich mehr Insektenlarven übrig.\n- **Zählung:** Du schlägst vor, Jungfische in beiden Gewässern über 5 bis 10 Jahre zu zählen. Dabei bleiben Methode und Sommerabschnitte gleich. Die Larven im Hauptfluss würdest du zusätzlich zählen.\n\nAls Nächstes steht „Nachhaltige Nutzung planen“ an. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ca6d4912-f4d2-5c57-86d9-70aa090cc32f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae3f50bf-33c7-535f-8d13-191ee330c0fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae3f50bf-33c7-535f-8d13-191ee330c0fa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nachhaltige Nutzung planen\n\nEin Hof am Bach lässt einen Streifen Land unbestellt. Dort wachsen Gräser und Blumen, und der Hof erntet auf weniger Fläche. Wie kann das auf Dauer sinnvoll sein?\n\n**Ziel, Maßnahme, Kontrolle:** Der Hof will auch künftig auf fruchtbarem Boden ernten und das Bachwasser sauber halten. Der bewachsene Streifen bremst abfließendes Regenwasser, und ein Teil der Erde bleibt hängen. Ob das reicht, lässt sich messen. Nach vergleichbaren Regenfällen prüft man, wie viel Boden vom Feld in den Bach gelangt. Bleibt der Verlust hoch, kann der Hof den Streifen verbreitern. Nachhaltige Nutzung heißt also: Ziel, Maßnahme und Kontrolle gehören zusammen. Auch künftige Generationen sollen die Lebensgrundlage nutzen können.\n\n**Ein Beispiel vom Meer:** Reicht es zum Schutz der Pinguine, weniger Krill zu fangen, wenn zugleich das Meereis schwindet? Wo das Meer wärmer wird, kann die Eisdecke früher aufbrechen. Dann verlieren Eisalgen Lebensraum. Sie können für jungen Krill im Winter wichtige Nahrung sein. Das Eis schützt die Jungtiere auch vor Fressfeinden. Geht es zurück, überleben womöglich weniger Jungtiere.\n\nEine Fangquote legt fest, wie viel höchstens gefangen werden darf. Die Beispieldaten gelten für ein kleines Gebiet und den jährlichen Zuwachs an Krillmasse. Die Boote schöpfen ihre Quote jeweils aus. Was Fressfeinde fressen und was sonst natürlich verloren geht, ist schon abgezogen.\n\n- Bei 92 t Zuwachs und 60 t Fang bleiben 32 t zusätzlich.\n- Sinkt der Zuwachs auf 35 t und der Fang auf 40 t, fehlen gegenüber dem Jahresbeginn 5 t. Die neue Quote ist kleiner und trotzdem noch zu hoch, um den Bestand zu erhalten.\n\nWeniger Fang kann den Pinguinen mehr Beute lassen. Das allein sichert aber noch nicht ihre Nahrung. Entscheidend ist auch, ob sie beim Füttern der Küken genug Krill in Reichweite finden. In der Brutzeit kann man Fangpausen nahe den Brutplätzen einlegen und dort regelmäßig die Krillmenge und den Bruterfolg prüfen. Bei weiterem Rückgang müsste man die Regeln neu bewerten.\n\n**Deine Aufgabe: „Brennholz aus dem Gemeindewald“**\n\nEine Gemeinde möchte dauerhaft Brennholz verkaufen und alte Bäume mit Höhlen als Nistplätze erhalten. Solche Höhlen entstehen oft erst nach vielen Jahren. Nach Abzug abgestorbener Bäume wächst der Vorrat an lebendem Holz in einem Beispieljahr um 180 m³. Zur Wahl stehen zwei Pläne:\n\n- **Plan Nord:** Die Gemeinde verkauft 160 m³ Holz aus lebenden Bäumen. Darunter sind alle Höhlenbäume.\n- **Plan Süd:** Sie verkauft 125 m³. Alle Höhlenbäume und einige jüngere Bäume als künftiger Ersatz bleiben stehen.\n\nDer Erlös je Kubikmeter ist gleich.\n\n1. Welchen Plan würdest du nach beiden Zielen wählen? Berechne die Änderung des Holzvorrats für jeden Plan und benenne den kurzfristigen Nachteil deiner Wahl.\n2. Erläutere, wie die Gemeinde beide Ziele in den nächsten Jahren prüfen kann.\n3. Nach einer Dürre wächst der Holzvorrat nach Abzug natürlicher Verluste nur noch um 80 m³. Zugleich gibt es weniger Höhlenbäume. Was sollte die Gemeinde ändern?\n\nSchreib gern zuerst deine erste Idee. Wenn du Hilfe brauchst, erkläre ich dir einzelne Schritte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ae3f50bf-33c7-535f-8d13-191ee330c0fa",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae3f50bf-33c7-535f-8d13-191ee330c0fa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Plan Süd passt wohl besser zu beiden Zielen, weil er die Höhlenbäume und etwas Ersatz stehen lässt. Plan Nord nimmt dagegen fast den ganzen Zuwachs weg.\n\n1. Rechnung:\n- Plan Nord: 180 − 160 = +20 m³ Vorrat.\n- Plan Süd: 180 − 125 = +55 m³ Vorrat.\n\nIch wähle Plan Süd. Der Vorrat wächst um 55 m³ und die Höhlenbäume bleiben als Nistplätze erhalten. Auch jüngere Bäume stehen als späterer Ersatz, denn Höhlen entstehen erst nach vielen Jahren. Der kurzfristige Nachteil: Die Gemeinde verkauft 35 m³ weniger Holz (160 − 125), und weil der Erlös je m³ gleich ist, bekommt sie entsprechend weniger Geld. Kontrolle: 160 − 125 = 35, und 55 − 20 = 35, das passt.\n\n2. Prüfung: Für das Holzziel messen wir jedes Jahr den Holzvorrat mit derselben Methode und vergleichen ihn mit dem Vorjahr. Er sollte nicht sinken. Für das Naturschutzziel zählen wir jedes Jahr die Höhlenbäume und kontrollieren in der Brutzeit, wie viele Höhlen besetzt sind. Das Gleiche machen wir auch in einem Vergleichsstück, damit man Schwankungen von Jahr zu Jahr besser einordnen kann. Bleibt die Zahl der Höhlenbäume und der besetzten Höhlen über mehrere Jahre gleich oder steigt sie, spricht das für den Plan.\n\n3. Nach der Dürre: Der Zuwachs liegt nur noch bei 80 m³. Würde die Gemeinde weiter 125 m³ verkaufen, sänke der Vorrat um 125 − 80 = 45 m³. Das wäre nicht nachhaltig. Die Gemeinde sollte den Verkauf auf höchstens 80 m³ senken. Weil die Höhlenbäume weniger werden, würde ich sogar etwas weniger verkaufen, zum Beispiel 60 m³, dann wüchse der Vorrat um 20 m³. Außerdem sollte sie die verbliebenen Höhlenbäume ganz schützen, mehr jüngere Bäume als Ersatz stehen lassen und danach Vorrat und Höhlenbäume weiter zählen. Bleibt der Zuwachs niedrig, muss sie die Menge neu festlegen.",
+   "coach": [
+    "Dein Lernziel „Nachhaltige Nutzung planen“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n- **Rechnung:** Plan Nord ergibt +20 m³ Vorrat, Plan Süd +55 m³. Deine Gegenprobe über die Differenz von 35 m³ stimmt.\n- **Begründung:** Du wählst Plan Süd, weil dieser Plan Holzverkauf und Nistplätze verbindet. Als kurzfristigen Nachteil nennst du 35 m³ weniger Verkauf und damit weniger Erlös.\n- **Kontrolle:** Du prüfst das Holzziel über den jährlichen Vorrat mit gleicher Methode. Das Naturschutzziel prüfst du über Höhlenbäume und besetzte Höhlen, dazu mit einem Vergleichsstück.\n- **Nach der Dürre:** Bei 125 m³ Verkauf würde der Vorrat um 45 m³ sinken. Du senkst deshalb die Menge, schützt die Höhlenbäume, lässt mehr Ersatzbäume stehen und legst die Menge nach erneutem Zählen neu fest.\n\nAls Nächstes folgt die Prüfung „Was bleibt bei Ebbe?“ (12 Punkte). Sie funktioniert wie eine schriftliche Klausur. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Während der Bearbeitung gibt es keine Hinweise. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae3f50bf-33c7-535f-8d13-191ee330c0fa",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae3f50bf-33c7-535f-8d13-191ee330c0fa",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b267dad2-347d-5bfa-bb9e-e484dac58f30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b267dad2-347d-5bfa-bb9e-e484dac58f30",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was bleibt bei Ebbe?\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Du arbeitest allein und gibst alle Teile einmal gemeinsam ab. Bis dahin kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\nIm folgenden erfundenen Küstengebiet leben Miesmuscheln dicht nebeneinander in Muschelbänken. Bei Flut filtern sie Nahrung aus dem Wasser. Bei Ebbe liegen manche Bänke frei. Erhitzen sich die Muscheln zu stark, sterben sie. Zwischen lebenden Muscheln finden junge Strandkrabben Schutz vor Fressfeinden.\n\n**A · Die Küste im Sommer**\n\nIn einer Bucht wird für einen Parkplatz ein Teil des Felsufers mit einer Muschelbank zugeschüttet. Angespülte Plastikfolien liegen auch bei Flut dicht über Teilen einer Bank und verhindern dort den Wasseraustausch. Mit dem Klimawandel werden heiße Tage häufiger. Deshalb fallen in dieser Bucht öfter Ebbe und große Hitze zusammen.\n\nBeschreibe, wie sich Landnutzung, Verschmutzung und Klimawandel jeweils auf die Muscheln auswirken. Gib für jede Folge den Grund an. Erkläre dabei, warum die Tageszeit der Ebbe eine Rolle spielt.\n\nZwei Felsstufen weiter draußen sind frei von Aufschüttungen und Folien. Dort erntet niemand Muscheln. Eine liegt bei Ebbe länger in der Mittagssonne, die andere bleibt meist im Schatten. Sonst sind die Bedingungen vergleichbar. Die Beispieldaten zeigen Mittelwerte am Sommerende aus zwei gleich langen Zeiträumen. Im späteren Zeitraum gab es deutlich mehr Hitzetage. Auf den verbliebenen Flächen sitzen die Muscheln zum Teil in mehreren Schichten.\n\n| Felsstufe | dicht besiedelte Fläche früher | Fläche später | Masse lebender Muscheln früher | Masse später |\n| --- | --- | --- | --- | --- |\n| X | 84 m² | 39 m² | 310 kg | 290 kg |\n| Y | 66 m² | 63 m² | 260 kg | 280 kg |\n\nWelche Stufe liegt vermutlich länger in der Mittagssonne? Begründe deine Zuordnung mit den Flächenänderungen beider Stufen und erkläre, warum die Zuordnung unsicher bleibt.\n\nWie schwer wiegen die möglichen Klimafolgen für die Muscheln und ihre Funktion im Ökosystem beider Stufen zusammen? Wäge die Gesamtmasse gegen die gesamte Schutzfläche ab. Berechne dazu beide Summen für beide Zeiträume. Nimm für dieses Beispiel an, dass die Zahl der Verstecke für junge Krabben von der dicht besiedelten Grundfläche abhängt. Zusätzliche Muschelschichten vergrößern diese Schutzfläche nicht. Begründe, welches Kriterium für dein Urteil mehr Gewicht hat.\n\n**B · Die Ernte**\n\nIn einer anderen Bucht wächst die Muschelmasse nach Abzug natürlicher Verluste in diesem Jahr im Norden um 7 t und im Süden um 23 t. Betrachte die Bänke getrennt. Etwaiger Zuzug von jungen Muscheln ist im jeweiligen Zuwachs bereits enthalten.\n\nEin Betrieb schlägt im erfundenen Beispiel vor, auf jeder Bank 14 t zu ernten. „Wir ernten insgesamt weniger, als nachwächst. Damit erhalten wir beide Bestände auf Dauer.“\n\nPrüfe die Gesamtrechnung und beurteile, ob der Vorschlag zu den angegebenen Zuwächsen jeder Bank passt. Erläutere eine Ernteregel, die beide Bestände auch bei wechselndem Zuwachs schont. Gib an, was dafür vor jeder Ernte neu geprüft werden muss.\n\n---\n\nWenn du nur Teile abgibst, bestätige ich den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b267dad2-347d-5bfa-bb9e-e484dac58f30",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Küste im Sommer**\n\n**Folgen für die Muscheln**\n- **Landnutzung (Parkplatz):** Die zugeschüttete Muschelbank ist direkt zerstört. Die Muscheln dort sterben, und die Schutzverstecke der jungen Krabben gehen ebenfalls verloren.\n- **Verschmutzung (Folien):** Die Folien verhindern den Wasseraustausch. Die Muscheln darunter können bei Flut nicht filtern und bekommen keine Nahrung, vermutlich auch zu wenig Sauerstoff. Sie verhungern oder ersticken, obwohl die Bank noch da ist.\n- **Klimawandel:** Heiße Tage werden häufiger, und bei Ebbe liegen die Muscheln trocken in der Luft. Fällt die Ebbe auf Mittag oder Nachmittag, erhitzen sie sich durch Sonne und Lufttemperatur zu stark und sterben. Bei Ebbe nachts oder früh am Morgen ist es kühler, und die Gefahr ist viel kleiner. Deshalb spielt die Tageszeit der Ebbe eine Rolle.\n\n**Welche Stufe liegt länger in der Mittagssonne?**\n- Stufe X: 84 − 39 = 45 m² weniger, das sind etwa 54 % Verlust.\n- Stufe Y: 66 − 63 = 3 m² weniger, das sind etwa 4,5 % Verlust.\n- Vermutlich liegt X länger in der Mittagssonne, denn dort ging bei mehr Hitzetagen viel Fläche verloren. Y blieb fast gleich, was zu viel Schatten passt.\n- Unsicher bleibt das, weil es nur Mittelwerte aus zwei Zeiträumen sind. Die Sonnendauer wurde nicht gemessen, und andere Gründe wie Wellen, Strömung oder Fressfeinde könnten den Unterschied erklären. Nur Hitzetage als Ursache zu nehmen, ist eine Vermutung.\n\n**Gesamtmasse gegen Schutzfläche**\n- Masse früher: 310 + 260 = 570 kg. Masse später: 290 + 280 = 570 kg. Die Masse ist also gleich geblieben.\n- Fläche früher: 84 + 66 = 150 m². Fläche später: 39 + 63 = 102 m². Das sind 48 m² weniger, etwa 32 % Verlust.\n- Die Masse blieb gleich, weil die Muscheln auf X in mehr Schichten sitzen. Auf X stieg die Masse pro m² von etwa 3,7 auf etwa 7,4 kg (310 : 84 und 290 : 39), auf Y von etwa 3,9 auf 4,4 kg.\n- Das Kriterium Schutzfläche hat mehr Gewicht. Für die jungen Krabben zählt nach der Annahme nur die Grundfläche, und die schrumpft um etwa ein Drittel. Die gleiche Masse täuscht darüber hinweg, weil zusätzliche Schichten keine Verstecke schaffen.\n- Mein Urteil: Die möglichen Klimafolgen wiegen für die Funktion als Krabbenschutz schwer, vor allem auf X. Für das Filtern spricht die gleiche Masse eher für wenig Veränderung. Sicher ist das nicht, weil Krabben und Filterleistung nicht gezählt wurden.\n\n**B · Die Ernte**\n\n- Gesamtrechnung: Zuwachs 7 + 23 = 30 t, Ernte 14 + 14 = 28 t. Die Rechnung stimmt, 28 t sind weniger als 30 t.\n- Die Bänke sind aber getrennt zu betrachten. Im Norden werden 14 t geerntet, es wachsen nur 7 t nach, der Bestand sinkt also um 14 − 7 = 7 t. Im Süden wachsen 23 t nach und 14 t werden geerntet, der Bestand steigt um 9 t.\n- Der Überschuss im Süden gleicht den Norden nicht aus, denn es sind getrennte Bestände. Der Vorschlag passt nicht, weil der Nordbestand bei jeder solchen Ernte schrumpft.\n- **Ernteregel:** Auf jeder Bank wird höchstens so viel geerntet wie dort in diesem Jahr nachwächst, besser mit etwas Sicherheitsabstand. Das wäre zum Beispiel Nord höchstens 7 t (eher 5 t) und Süd höchstens 23 t (eher 20 t). Bei wechselndem Zuwachs wird die Menge jedes Jahr neu festgelegt.\n- **Vor jeder Ernte neu prüfen:** den aktuellen Zuwachs jeder Bank nach Abzug der natürlichen Verluste. Dazu wird die Muschelmasse mit gleicher Methode gemessen und mit dem Vorjahr verglichen. Außerdem sollte man nach Hitzetagen und Schäden durch Folien oder Ähnliches schauen und die dicht besiedelte Fläche kontrollieren, damit die Verstecke für Krabben erhalten bleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was bleibt bei Ebbe?“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert. Bestehen hätte ab 10 Punkten gereicht.\n\n**A1 – Folgen für die Muscheln (3/3):** Du hast alle drei Wirkungswege mit Begründung beschrieben. Die Aufschüttung zerstört die Bank. Die Folien verhindern Wasseraustausch, Nahrung und Sauerstoff. Die Hitze trifft die Muscheln bei Ebbe besonders um die Mittagszeit. Der Unterschied zur kühleren Ebbe nachts oder früh morgens fehlte nicht.\n\n**A2 – Welche Stufe liegt länger in der Sonne (3/3):** Du hast den Flächenverlust auf X (45 m²) mit dem auf Y (3 m²) verglichen und X als wahrscheinlich sonniger eingeordnet. Du hast klar benannt, warum das unsicher bleibt: Es sind Mittelwerte, die Besonnung wurde nicht gemessen, und Wellen oder Fressfeinde könnten mitspielen.\n\n**A3 – Masse gegen Schutzfläche (3/3):** Beide Summen stimmen (570 kg und 570 kg, 150 m² und 102 m²). Du hast erkannt, dass gleiche Masse bei geringerer Fläche für Schichtung spricht. Die Schutzfläche für die Krabben gewichtest du stärker, und das hast du begründet. Zusätzlich hast du die Masse pro Quadratmeter auf Stufe X berechnet.\n\n**B – Ernte (3/3):** Die Gesamtrechnung (30 t gegenüber 28 t) stimmt. Du hast gezeigt, dass der Norden um 7 t schrumpft und der Süden um 9 t wächst, und dass sich getrennte Bestände nicht verrechnen lassen. Deine Regel lautet: je Bank höchstens den aktuellen Zuwachs ernten, mit Sicherheitsabstand und neuer Schätzung vor jeder Ernte.\n\nDer Vergleich mit der Musterlösung ergänzt nur Kleinigkeiten. Dort wird vorgeschlagen, bei ausbleibendem Zuwachs oder stark geschrumpftem Bestand die Ernte ganz auszusetzen. Als Messung für die Sonnenlage dient die Dauer der direkten Einstrahlung bei Ebbe.\n\nAls Nächstes steht „Biodiversität schützen“ an. Passt es für dich, damit weiterzumachen? Oder möchtest du zur Prüfung noch Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b267dad2-347d-5bfa-bb9e-e484dac58f30",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b267dad2-347d-5bfa-bb9e-e484dac58f30",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b267dad2-347d-5bfa-bb9e-e484dac58f30",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05ff76d0-5850-5984-9855-45e77f06a94e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 21.1
+   }
+  }
+ ]
+}

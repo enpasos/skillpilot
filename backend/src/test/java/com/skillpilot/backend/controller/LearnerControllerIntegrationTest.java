@@ -2488,6 +2488,25 @@ public class LearnerControllerIntegrationTest {
                 removals.add("79db6d68-b402-5563-a348-f2784fed8867");
             }
         }
+        if (CANONICAL_BIOLOGY_ID.equals(landscapeId) && "SekI".equals(stage)) {
+            // The basic level of the KMK standards decides the Grundkurs since 25 December 2026. The curricula of these
+            // Länder name four of its goals for the lower stage already.
+            if (Set.of("DE-MV", "DE-SN", "DE-ST", "DE-TH").contains(jurisdiction)) {
+                additions.addAll(Set.of(
+                        "5f01403c-6560-5515-aa76-03860aa52315", // proteins and gene action chains for traits
+                        "8fb0e4eb-9822-564a-9c2d-f3a16f86a7f6", // genome mutations from karyograms
+                        "80a61704-a372-5ba3-adb8-340fbde05433", // abiotic factors and climate
+                        "ca6d4912-f4d2-5c57-86d9-70aa090cc32f")); // consequences of climate change for biodiversity
+            }
+            // The vertebrate cards apply where their goal does.
+            if (Set.of("DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-NW", "DE-SH", "DE-SL").contains(jurisdiction)) {
+                additions.add("b00dd3d9-8589-584c-a8cf-12efb4856dfe");
+            }
+            // The curricula name neither the ethogram (NI) nor the shape and gills of fish (HB), and no target needs
+            // them any more.
+            if ("DE-NI".equals(jurisdiction)) removals.add("9263ee6c-bf62-531c-bb09-78a4a51b8ed7");
+            if ("DE-HB".equals(jurisdiction)) removals.add("8a56672b-b662-5bcd-9f43-8ffc4abc4f01");
+        }
         // The basic level of the KMK standards names the product rule, simple compositions of functions and parameters
         // in context. The three goals are regular in the Grundkurs since 24 December 2026.
         String parameterGoal = "91e2f564-3bc8-4924-af85-2a3fa84c1471";
@@ -2807,22 +2826,22 @@ public class LearnerControllerIntegrationTest {
         // acquisition placements never become source seeds by being earlier.
         String[][] scopes = {
                 { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BW", "83", "83" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BY", "131", "131" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BY", "132", "132" },
                 // Reviewed HB reflection target adds one atom in both duration models.
                 { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HB", "99", "99" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HE", "130", "130" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NI", "109", "109" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HE", "131", "131" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NI", "108", "108" },
                 { "Biologie", CANONICAL_BIOLOGY_ID, "DE-RP", "80", "80" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SL", "61", "61" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SL", "62", "62" },
                 { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BB", "82", "82" },
                 { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BE", "82", "82" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HH", "78", "78" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-MV", "155", "155" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NW", "102", "102" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SH", "96", "96" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SN", "169", "169" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-ST", "166", "166" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-TH", "171", "171" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HH", "79", "79" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-MV", "159", "159" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NW", "103", "103" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SH", "97", "97" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SN", "173", "173" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-ST", "170", "170" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-TH", "175", "175" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BB", "94", "94" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BE", "94", "94" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BW", "85", "85" },

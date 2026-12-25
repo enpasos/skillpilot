@@ -1,0 +1,976 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "ec131638-c0cd-55a0-913d-8c3bc0cca390",
+ "label": "how-one-primate-species-becomes-two",
+ "title": "Wie aus einer Affenart zwei werden",
+ "taskId": "00dbfb11-81b9-5c57-823f-ce17f7fb5192",
+ "contentSha256": "sha256:bca3f7a1ae5a62f733a04e7c7ab9b1440326a897c26d2ee1bdaf213a3d0548f4",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 64: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 64: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'm retrying with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 64,
+   "firstGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 63
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+     "completed": true,
+     "turn": 66,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+     "completed": true,
+     "turn": 70,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 13,
+   "stoppedAtGoalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "00dbfb11-81b9-5c57-823f-ce17f7fb5192",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:41b27c83a5461149c91452c932c97c1afb4f38a639fc8431223794a21d1da685",
+    "rubricRevision": "sha256:70a0da3595a59dbcf7a227d370dbf492e767a20fad8e46f64ee7569995f99577",
+    "fingerprint": "sha256:2af23a522aa1278bdd5fe80f5e71a8d84c935b9c85890b94c5613b617bf8b702",
+    "passedAt": "2026-12-25T08:43:38.137844Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 71,
+   "taskCoverage": 1,
+   "handedInTurn": 72,
+   "evaluatedInTurn": 72,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 72,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 72,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:41b27c83a5461149c91452c932c97c1afb4f38a639fc8431223794a21d1da685",
+    "rubricRevision": "sha256:70a0da3595a59dbcf7a227d370dbf492e767a20fad8e46f64ee7569995f99577",
+    "fingerprint": "sha256:2af23a522aa1278bdd5fe80f5e71a8d84c935b9c85890b94c5613b617bf8b702",
+    "passedAt": "2026-12-25T08:43:38.137844Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+   "toTitle": "Wissenschaftliche Wissensproduktion reflektieren",
+   "to": {
+    "block": "testing-evolution-with-elephant-data",
+    "unitId": "c3badf9f-5caa-5986-b8b1-6e4e64629143"
+   },
+   "turn": 73,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 63,
+   "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 71,
+   "goalId": "00dbfb11-81b9-5c57-823f-ce17f7fb5192",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 73,
+   "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 64,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'm retrying with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:41:09.077Z",
+   "endedAt": "2026-12-25T08:42:16.114Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:42:16.809Z",
+   "endedAt": "2026-12-25T08:44:03.499Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "435961b5-b02b-581c-b113-7368df2a44a9": "Synthetische Evolutionstheorie auf Biodiversität und Artbildung anwenden",
+  "1e78d6eb-1f49-59c1-9617-6ea445d3fe65": "Synthetische Evolutionstheorie auf Biodiversität und Primaten anwenden",
+  "00dbfb11-81b9-5c57-823f-ce17f7fb5192": "Begegnungen am Bergpass",
+  "19fe5734-ea3e-5e3f-bd69-692955787168": "Wissenschaftliche Wissensproduktion reflektieren",
+  "a0166445-9d3a-5ea3-a681-44f350501834": "Verhaltensweisen über Gesamtfitness erklären"
+ },
+ "cost": {
+  "coachUsd": 0.826,
+  "learnerUsd": 0.2141,
+  "totalUsd": 1.0401
+ },
+ "startedAt": "2026-12-25T08:41:09.077Z",
+ "finishedAt": "2026-12-25T08:44:03.499Z",
+ "transcript": [
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Synthetische Evolutionstheorie auf Biodiversität und Artbildung anwenden\n\nJetzt setzt du alles zusammen. Die synthetische Evolutionstheorie erklärt Artbildung als Zusammenspiel mehrerer Faktoren:\n- **Mutation und Rekombination** liefern erbliche Unterschiede.\n- **Selektion und genetische Drift** verändern die Häufigkeit von Allelen.\n- **Genfluss** gleicht Unterschiede zwischen Populationen aus.\n- **Isolation und Fortpflanzungsbarrieren** halten die Genpools getrennt.\n\nAm Beispiel von Eidechsen auf zwei Inseln: Solange noch Tiere auf Ästen zwischen den Inseln treiben, mischt der Genfluss die Populationen. Sind die Inseln isoliert, kann auf der einen Insel Selektion (Vögel entdecken grüne Tiere seltener) ein Allel häufiger machen. Auf der anderen kann Drift (nach einem Sturm bleiben nur wenige Tiere übrig) dasselbe Allel zufällig verlieren. Zwei Arten sind es erst, wenn die Gruppen bei erneutem Kontakt dauerhaft getrennte Fortpflanzungsgemeinschaften bleiben. Der Farbunterschied allein reicht dafür nicht.\n\n**Aufgabe: Käfer auf benachbarten Sträuchern**\n\nIn einem erfundenen Beispiel paaren sich Käfer dort, wo sie fressen und Eier legen. In derselben Hecke wachsen Sträucher mit weichen und mit zähen Blättern. Manche Käfer bevorzugen weiche Blätter, andere zähe. Die Vorliebe und die Fähigkeit der Larven, die Blätter zu verdauen, sind teilweise erblich.\n\nDie Beispieldaten zeigen, wie viele von jeweils 60 Larven erwachsen werden:\n\n| Was verdaut die Larve besonders gut? | auf weichen Blättern | auf zähen Blättern |\n| --- | --- | --- |\n| weiche Blätter | 42 | 12 |\n| zähe Blätter | 18 | 36 |\n\n1. Erkläre anhand der Daten, welche Kombinationen aus Vorliebe der Eltern und Verdauung der Larven beim Überleben im Vorteil sind. Wie könnten solche Kombinationen entstehen und zur Artbildung in der Hecke beitragen?\n2. Nun fliegen die Käfer zur Paarung alle an denselben Baum und wählen ihre Partner unabhängig von der Nahrung. Was ändert das an deiner Erklärung?\n\nAntworte gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich genau diesen Teil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+      "expectedStateVersion": 52
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'm retrying with the correct one.",
+    "Dein aktives Lernziel: Synthetische Evolutionstheorie auf Biodiversität und Artbildung anwenden\n\nWir bleiben bei den Eidechsen auf den zwei Inseln, bei denen am Ende die Frage steht: Sind aus einer Art zwei geworden? Dafür brauchst du das Zusammenspiel von Mutation und Rekombination, Genfluss, Selektion, Drift und Isolation. Das wendest du gleich selbst an einem Beispiel an.\n\n**Aufgabe: Käfer auf benachbarten Sträuchern**\n\nIn einem erfundenen Beispiel paaren sich Käfer dort, wo sie fressen und Eier legen. In derselben Hecke wachsen Sträucher mit weichen und mit zähen Blättern. Manche Käfer bevorzugen weiche Blätter, andere zähe. Die Vorliebe und die Fähigkeit der Larven, die Blätter zu verdauen, sind teilweise erblich.\n\nDie Beispieldaten zeigen, wie viele von jeweils 60 Larven erwachsen werden:\n\n| Was verdaut die Larve besonders gut? | auf weichen Blättern | auf zähen Blättern |\n| --- | --- | --- |\n| weiche Blätter | 42 | 12 |\n| zähe Blätter | 18 | 36 |\n\n1. Erkläre anhand der Daten, welche Kombinationen aus Vorliebe der Eltern und Verdauung der Larven beim Überleben im Vorteil sind.\n2. Wie könnten solche Kombinationen entstehen und zur Artbildung in der Hecke beitragen?\n3. Nun fliegen die Käfer zur Paarung alle an denselben Baum und wählen ihre Partner unabhängig von der Nahrung. Was ändert das an deiner Erklärung?\n\nWenn du magst, beginn mit deiner ersten Idee. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir das an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+      "expectedStateVersion": "52"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+      "expectedStateVersion": 52
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee zu Teil 1: Ich rechne die Anteile aus. Larven, die weiche Blätter gut verdauen, überleben auf weichen Blättern zu 42/60 = 70 %, auf zähen nur zu 12/60 = 20 %. Larven, die zähe Blätter gut verdauen, überleben auf zähen zu 36/60 = 60 % und auf weichen zu 18/60 = 30 %. Im Vorteil sind also die passenden Kombinationen: weich/weich und zäh/zäh. Die unpassenden haben ein deutlich geringeres Überleben.\n\nZu Teil 2 vermute ich: Käfer paaren sich dort, wo sie fressen. Dadurch paaren sich meist Tiere vom gleichen Strauchtyp, und der Genfluss zwischen den beiden Gruppen wird kleiner. Die Selektion fördert in jeder Gruppe die passende Verdauung. Mutation und Rekombination liefern dafür neue Varianten, und mit der Zeit könnten sich die Gruppen genetisch immer weiter auseinanderentwickeln.\n\nZu Teil 3 denke ich: Wenn sich alle am selben Baum treffen und zufällig paaren, mischen sich die Gene wieder. Das würde den Genfluss erhöhen und die Aufspaltung bremsen oder verhindern. Die Selektion würde zwar weiter wirken, aber die Rekombination würde die Anpassungen immer wieder durchmischen. Ob das wirklich so ist, bin ich mir nicht sicher.",
+   "coach": [
+    "Dein Teil 1 stimmt vollständig. Du hast alle vier Überlebensanteile berechnet und richtig gefolgert, dass die passenden Kombinationen im Vorteil sind (70 % und 60 % gegenüber 20 % und 30 %).\n\nAuch Teil 2 trägt schon viel. Du hast den Paarungsort als Ursache für weniger Genfluss erkannt und Selektion, Mutation und Rekombination richtig eingeordnet. Dein Teil 3 geht ebenfalls in die richtige Richtung: Gemeinsame Paarung erhöht den Genfluss und bremst die Aufspaltung. Dabei hast du die Selektion aber nur kurz erwähnt und noch nicht mit dem Genfluss verknüpft. Deine Unsicherheit liegt genau dort, deshalb gibt es dazu eine gezielte Aufgabe.\n\n**Nachfrage:** Stell dir vor, alle Käfer paaren sich am gemeinsamen Baum, unabhängig von der Nahrung. Verfolge eine Generation:\n\n- Ein Käfer, der weiche Blätter bevorzugt und dessen Larven weiche Blätter gut verdauen, paart sich mit einem Käfer vom „zähen“ Typ. Was erben die Nachkommen, und wie ergeht es ihnen, wenn sie auf weichen oder zähen Blättern landen?\n- Welche zwei Kräfte wirken in jeder Generation gegeneinander, und wovon hängt ab, ob die beiden Gruppen trotzdem unterscheidbar bleiben oder verschmelzen?\n\nWenn du magst, hilft dir diese Überlegung auch für Teil 2: Warum ist es für eine Aufspaltung wichtig, dass Vorliebe und Verdauung zusammenpassen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zur ersten Frage: Die Nachkommen erben von beiden Eltern etwas, also durch Rekombination oft Mischungen. Manche bekommen zum Beispiel die Vorliebe für weiche Blätter, aber die Verdauung für zähe. Landet so eine Larve auf weichen Blättern, überlebt sie nur zu etwa 30 % statt 70 %. Landet sie auf zähen, überlebt sie zu 20 % statt 60 %. Nachkommen mit passender Kombination haben dagegen wieder 60 bis 70 %.\n\nZur zweiten Frage: Gegeneinander wirken der Genfluss mit der Rekombination, die die Gruppen jede Generation neu mischt, und die Selektion, die schlecht passende Kombinationen aussortiert. Ob die Gruppen unterscheidbar bleiben, hängt vermutlich davon ab, wie stark die Selektion im Verhältnis zur Durchmischung ist. Ist der Überlebensunterschied groß (etwa 70 % gegen 20 %) und die Mischung gering, bleiben die Typen getrennt. Bei zufälliger Paarung und schwacher Selektion verschmelzen sie eher.\n\nFür Teil 2 heißt das: Wenn Vorliebe und Verdauung zusammenpassen, landen die Larven auf dem Blatt, das sie vertragen, und die Anpassung bleibt erhalten. Passen sie nicht zusammen, wird die Kombination durch Selektion bestraft, und die Aufspaltung kommt schlechter voran. Sicher bin ich mir nicht, ob die Selektion allein eine Aufspaltung schaffen kann, wenn alle sich am selben Baum paaren. Das würde ich gern noch verstehen.",
+   "coach": [
+    "Aus meiner Sicht hast du das Lernziel **Synthetische Evolutionstheorie auf Biodiversität und Artbildung anwenden** gemeistert, und es ist gespeichert.\n\nDas hat mich überzeugt:\n- **Teil 1:** Du hast die Überlebensanteile richtig berechnet und begründet, warum weich/weich und zäh/zäh im Vorteil sind.\n- **Teil 2:** Du hast den Weg zur Artbildung hergeleitet. Mutation und Rekombination liefern die Varianten. Die Selektion fördert die passende Verdauung. Der Paarungsort am Fraßplatz senkt den Genfluss. Dadurch driften die Gruppen auseinander.\n- **Teil 3:** Du hast Genfluss und Rekombination der Selektion gegenübergestellt. Du hast erkannt, dass die Stärke der Selektion im Verhältnis zur Durchmischung darüber entscheidet, ob die Gruppen getrennt bleiben oder verschmelzen.\n\nDeine offene Frage ist berechtigt. Selektion allein schafft bei zufälliger Paarung am selben Baum meist keine stabile Aufspaltung, weil die Rekombination die passenden Kombinationen in jeder Generation wieder auflöst. Eine Aufspaltung braucht in der Regel zusätzlich etwas, das die Paarung nach Typ sortiert, zum Beispiel den Paarungsort am Fraßplatz.\n\nAls Nächstes schlägt das System **Synthetische Evolutionstheorie auf Biodiversität und Primaten anwenden** vor. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch bei deiner Frage zur Selektion bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+      "expectedStateVersion": 52
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "435961b5-b02b-581c-b113-7368df2a44a9",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1e78d6eb-1f49-59c1-9617-6ea445d3fe65"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Synthetische Evolutionstheorie auf Biodiversität und Primaten anwenden\n\nHier geht es um Primaten. In Kamerun leben nördlich des Flusses Sanaga Drills und südlich davon Mandrills. Beide Arten haben gemeinsame Vorfahren, und ein Fluss könnte zur Trennung beigetragen haben. Du wendest dieselben Evolutionsfaktoren wie bei den Käfern an, diesmal mit räumlicher Trennung und Rufen als Partnersignal.\n\n**Aufgabe: Rufe im Nebelwald**\n\nEin erfundener Fall bei Primaten beginnt mit einer einzigen Population. Als sich offenes Grasland ausbreitet, bleiben ein dichter Nebelwald und ein lichter Hangwald getrennt zurück. Die Tiere meiden offenes Gelände. Im Nebelwald erreichen tiefe Rufe mehr mögliche Partner, am Hang hohe. Tonhöhe und Vorliebe für bestimmte Rufe sind teilweise erblich.\n\n1. Erkläre, wie sich die Rufe über viele Generationen auseinanderentwickeln könnten. Erkläre außerdem, welche weitere Entwicklung die beiden Gruppen auch nach dem Zusammenwachsen der Wälder als zwei Arten getrennt halten könnte.\n2. Nach dem Zusammenwachsen der Wälder paaren sich die Tiere fast nur innerhalb ihrer Herkunftsgruppe. Sie bleiben aber meist in ihrem bisherigen Waldteil. Warum lässt sich daraus noch keine Vorliebe für bestimmte Rufe ableiten?\n3. Wie könntest du prüfen, ob die Rufhöhe die Partnerwahl beeinflusst? Nenne ein Ergebnis, das für diese Erklärung spräche.\n\nBeginn gern mit deiner ersten Idee. Wenn du bei einem Teil unsicher bist, erkläre ich dir das an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+      "expectedStateVersion": 53
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+      "expectedStateVersion": 54
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Das Ziel zur Artbildung bei den Eidechsen und Käfern hast du geschafft. Die Aufgabe „Rufe im Nebelwald“ bleibt offen, du kannst jederzeit weitermachen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Synthetische Evolutionstheorie auf Biodiversität und Primaten anwenden\n\nDu hast die Artbildung schon an einem früheren Fall angewendet. Jetzt geht es um Primaten, und wir bauen darauf auf.\n\n**Beispiel Sanaga:** In Kamerun leben nördlich des Flusses Drills, südlich davon Mandrills. Beide gehören zu den Primaten. Ein Fluss, der schwerer zu überqueren wird, kann den Genfluss fast zum Erliegen bringen. Danach können sich die Populationen unabhängig verändern. Dafür sorgen Mutation, Rekombination, Selektion und Zufall. Nach langer Zeit kann daraus eine Fortpflanzungsbarriere entstehen. Die heutige Verbreitung allein belegt diesen Ablauf aber nicht.\n\n**Deine Aufgabe: Rufe im Nebelwald**\n\nEin erfundener Fall bei Primaten beginnt mit einer einzigen Population. Als sich offenes Grasland ausbreitet, bleiben ein dichter Nebelwald und ein lichter Hangwald getrennt zurück. Die Tiere meiden offenes Gelände. Im Nebelwald erreichen tiefe Rufe mehr mögliche Partner, am Hang hohe. Tonhöhe und Vorliebe für bestimmte Rufe sind teilweise erblich.\n\n1. Erkläre, wie sich die Rufe über viele Generationen auseinanderentwickeln könnten. Erkläre außerdem, welche weitere Entwicklung auch nach dem Zusammenwachsen der Wälder zwei Arten getrennt halten könnte.\n2. Nach dem Zusammenwachsen der Wälder paaren sich die Tiere fast nur innerhalb ihrer Herkunftsgruppe. Sie bleiben aber meist in ihrem bisherigen Waldteil. Warum lässt sich daraus noch keine Vorliebe für bestimmte Rufe ableiten?\n3. Wie könntest du prüfen, ob die Rufhöhe die Partnerwahl beeinflusst? Nenne ein Ergebnis, das für deine Erklärung spräche.\n\nAntworte gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Punkt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+      "expectedStateVersion": 54
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Auseinanderentwicklung der Rufe:**\nDurch die Trennung gibt es kaum noch Genfluss zwischen den beiden Populationen. Im Nebelwald haben Tiere mit tieferen Rufen mehr Paarungserfolg, weil ihre Rufe weiter getragen werden. Sie haben mehr Nachkommen und geben ihre Allele häufiger weiter (Selektion). Über viele Generationen wird die mittlere Rufhöhe dort tiefer. Am Hang passiert das Gleiche mit hohen Rufen. Dazu kommen Mutationen, Rekombination und Zufall (Gendrift), die auch unabhängig voneinander wirken.\n\nWeil auch die Vorliebe für bestimmte Rufe teilweise erblich ist, könnten die Weibchen im Nebelwald tiefe Rufe bevorzugen und die am Hang hohe. Wenn die Wälder wieder zusammenwachsen, könnte genau das die Arten getrennt halten: Die Tiere erkennen die Rufe der anderen Gruppe nicht als passend, paaren sich kaum miteinander, und es gibt keinen Genfluss mehr. Das wäre eine Fortpflanzungsbarriere (Verhaltensisolation / Rufpräferenz). Hybride könnten zusätzlich einen mittleren Ruf haben, den keine Seite mag. Das würde die Trennung verstärken.\n\n**2. Warum noch keine Vorliebe ableitbar ist:**\nWenn die Tiere in ihrem Waldteil bleiben, treffen sie fast nur Tiere aus ihrer eigenen Gruppe. Dass sie sich nur dort paaren, kann also einfach an der räumlichen Trennung liegen und nicht daran, dass sie bestimmte Rufe wählen. Ohne Wahlmöglichkeit sieht man keine Präferenz. Man weiß nicht, ob sie auch Partner der anderen Gruppe nehmen würden, wenn sie ihnen begegnen.\n\n**3. Prüfung:**\nIch würde einen Wahlversuch mit Rufwiedergabe machen (Playback): Weibchen hören über zwei Lautsprecher gleichzeitig einen tiefen und einen hohen Ruf, die sonst gleich laut und gleich lang sind. Ich beobachte, zu welchem Lautsprecher sie sich hinwenden oder hinlaufen. Dabei sollte ich die Seiten der Lautsprecher vertauschen und mehrere Tiere testen, damit nicht der Platz oder ein Einzeltier das Ergebnis bestimmt. Außerdem sollte ich Weibchen aus beiden Waldteilen testen.\n\nEin Ergebnis, das für meine Erklärung spräche: Weibchen aus dem Nebelwald wenden sich deutlich häufiger dem tiefen Ruf zu, Weibchen vom Hang dem hohen, auch wenn beide Gruppen nebeneinander getestet werden und die Tiere im selben Gelände sind. Dann zeigt sich die Vorliebe unabhängig vom Ort.",
+   "coach": [
+    "Dein Lernziel ist gemeistert und gespeichert: **Synthetische Evolutionstheorie auf Biodiversität und Primaten anwenden**. Damit hast du jetzt 41 von 75 Zielen in diesem Bereich.\n\n**Rückmeldung zu deinen Antworten:**\n- **Auseinanderentwicklung der Rufe:** Du hast den eingeschränkten Genfluss, die erbliche Variation und den unterschiedlichen Fortpflanzungserfolg richtig verbunden. Dazu hast du Mutation, Rekombination und Gendrift als unabhängige Faktoren genannt.\n- **Dauerhafte Artgrenze:** Du hast die Rufpräferenz als Verhaltensisolation abgeleitet. Dass Hybride mit einem mittleren Ruf von keiner Seite bevorzugt würden, verstärkt die Trennung zusätzlich. Das war ein guter eigener Gedanke.\n- **Begegnung und Vorliebe trennen:** Dein Argument stimmt. Die räumliche Trennung allein erklärt, dass sich die Tiere nur innerhalb ihrer Gruppe paaren.\n- **Prüfung:** Dein Playback-Wahlversuch ist sauber kontrolliert. Du hast Lautstärke und Dauer gleich gehalten, die Lautsprecherseiten vertauscht und Weibchen aus beiden Waldteilen getestet. Auch die Vorhersage passt: Nebelwald-Weibchen wählen tiefe Rufe, Hang-Weibchen hohe, und das auch im selben Gelände.\n\nWie geht es weiter? Als nächstes Ziel schlägt das System die Prüfung **„Begegnungen am Bergpass“** vor. Dabei prüfst du an DNA- und Fortpflanzungsdaten, wie aus gemeinsamen Vorfahren verschiedene Primatenarten hervorgegangen sein können. Passt das für dich, oder möchtest du noch bei Fragen zu diesem Thema bleiben? Du kannst auch ein anderes Ziel wählen, zum Beispiel „Sexuelle Selektion“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+      "expectedStateVersion": 54
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e78d6eb-1f49-59c1-9617-6ea445d3fe65",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "00dbfb11-81b9-5c57-823f-ce17f7fb5192"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Begegnungen am Bergpass\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder besprechen, und Hinweise gibt es auch nicht. Besprechen können wir die Aufgabe nach der Bewertung. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Beispiel leben kleine Primaten im Westwald und im Ostwald eines Gebirges. Ein Felssturz versperrte viele Generationen lang den Pass, der beide Wälder verband. Heute können die Tiere den Pass wieder nutzen.\n\n**A · Die Geschichte der Waldbewohner**\n\nEin Team vergleicht die DNA der West- und Osttiere mit der eines entfernter verwandten Primaten. Für die untersuchten Stellen ist bei ihm der ursprüngliche Zustand erhalten. An jeder Stelle prüft das Team, ob dort ein bestimmtes zusätzliches Stück DNA sitzt. Dass dasselbe Stück unabhängig genau an derselben Stelle hinzukommt, ist sehr selten.\n\n| Herkunft | Stelle P | Stelle Q | Stelle R |\n| --- | --- | --- | --- |\n| Westwald | vorhanden | vorhanden | fehlt |\n| Ostwald | vorhanden | fehlt | fehlt |\n| Vergleichsart | fehlt | fehlt | fehlt |\n\n**(1)** Welche Stelle spricht für eine gemeinsame Abstammung der West- und Osttiere nach der Trennung von der Vergleichslinie? Begründe deine Wahl und erkläre, was die andere Übereinstimmung zwischen West und Ost aussagt.\n\nDie Zeit der Paarungsbereitschaft ist teilweise erblich. Die Zeit von der Paarung bis zur Geburt ist bei allen gleich. Wenn die Mütter ihre Jungen säugen, fressen sie besonders viele Früchte. Diese reifen im Westen früh im Jahr, im Osten spät. Die Tabelle zeigt für die Zeit der Trennung, wie viele von jeweils 48 Weibchen ein Junges bis zur Selbstständigkeit aufzogen. Das Muster wiederholte sich über viele Jahre.\n\n| Paarungszeit | Westwald | Ostwald |\n| --- | --- | --- |\n| früh | 39 | 14 |\n| spät | 16 | 37 |\n\n**(2)** Erkläre mit der synthetischen Evolutionstheorie, wie sich aus einer Population am Pass zwei Linien mit verschiedenen Paarungszeiten entwickeln konnten. Gehe vom Ursprung der erblichen Unterschiede aus. Nutze beide Zahlenpaare und schlage eine mögliche Rolle der Früchte vor.\n\nHeute begegnen sich die Linien am Pass. Ihre Paarungszeiten überschneiden sich etwas. Keines der 31 erwachsenen Tiere mit Eltern aus verschiedenen Linien hat trotz vieler Paarungen eigenen Nachwuchs. Von 53 gleichaltrigen Tieren mit Eltern aus derselben Linie haben unter gleichen Bedingungen 45 eigenen Nachwuchs. Das Team hat alle Tiere über ihre gesamte Fortpflanzungszeit verfolgt.\n\n**(3)** Beurteile anhand der Fortpflanzungsdaten, ob aus der ursprünglichen Population zwei Arten hervorgegangen sein könnten. Zeige dabei, an welcher Stelle auf dem Weg von der Begegnung bis zu den Enkeln der Genfluss in den beobachteten Fällen stockt. Nenne eine Grenze dieses Schlusses.\n\n**B · Die kleine Gruppe**\n\nEinige Osttiere besiedeln einen abgelegenen Hain. In der ersten dort geborenen Generation ist ein vorher seltenes Allel häufig. Zur Zahl der Jungen je Elterntier fehlen Angaben. Im Heft steht folgender Kommentar:\n\n> „In einer kleinen Gruppe kann sich die Häufigkeit rasch ändern. Der Anstieg zeigt, dass das Allel im Hain nützlich ist.\"\n\n**(4)** Prüfe beide Sätze. Erkläre dazu einen möglichen Ablauf bei der Besiedlung.\n\n---\n\nSchick deine Bearbeitung, wenn du fertig bist, gern in einer Nachricht. Wenn du sie in mehreren Teilen schickst, sag mir bitte, wann alles komplett ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "00dbfb11-81b9-5c57-823f-ce17f7fb5192",
+      "expectedStateVersion": 55
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "00dbfb11-81b9-5c57-823f-ce17f7fb5192",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00dbfb11-81b9-5c57-823f-ce17f7fb5192",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A (1)**\nStelle P spricht für gemeinsame Abstammung. West- und Osttiere haben dort das zusätzliche DNA-Stück, die Vergleichsart nicht. Das Stück ist also ein neues Merkmal. Da dasselbe Stück unabhängig an genau derselben Stelle sehr selten entsteht, ist es am wahrscheinlichsten einmal bei einem gemeinsamen Vorfahren von West und Ost entstanden, nachdem sich die Vergleichslinie abgespalten hatte.\n\nDie andere Übereinstimmung ist Stelle R. Dort fehlt das Stück bei West und Ost, aber auch bei der Vergleichsart. Das ist der ursprüngliche Zustand, der einfach erhalten blieb. Er sagt nichts darüber, ob West und Ost näher miteinander verwandt sind als mit der Vergleichsart.\n\nStelle Q trägt nur der Westwald. Das ist ein neues Merkmal der Westlinie und spricht nicht für eine Verwandtschaft von West und Ost.\n\n**A (2)**\nDer Ursprung der erblichen Unterschiede sind Mutationen und Rekombination. Dadurch gab es in der Ausgangspopulation schon früh und spät paarungsbereite Tiere, und die Paarungszeit ist teilweise erblich.\n\nRechnung zum Fortpflanzungserfolg:\n- Westwald: früh 39/48 ≈ 81 %, spät 16/48 ≈ 33 %\n- Ostwald: früh 14/48 ≈ 29 %, spät 37/48 ≈ 77 %\n\nIm Westen ziehen früh paarende Weibchen etwa 2,4-mal so oft ein Junges groß, im Osten die spät paarenden etwa 2,6-mal so oft. Mögliche Rolle der Früchte: Die Zeit von der Paarung bis zur Geburt ist gleich lang. Wer früh paart, säugt also früh. Im Westen fällt das Säugen dann in die frühe Fruchtreife, im Osten bei später Paarung in die späte. Die Mütter haben dann genug Nahrung, und mehr Junge überleben.\n\nDadurch geben Tiere mit passender Paarungszeit ihre Allele öfter weiter (Selektion). Im Westen nehmen die Allele für früh zu, im Osten die für spät. Das Muster wiederholte sich über viele Jahre, die Selektion wirkte also dauerhaft in dieselbe Richtung. Der Felssturz hielt den Genfluss gering. Sonst würden Zuwanderer die Unterschiede wieder ausgleichen. Zufall (Gendrift) kann zusätzlich mitwirken. Einzelne Tiere ändern ihre Paarungszeit nicht, es verschiebt sich die Allelhäufigkeit der Population über viele Generationen.\n\n**A (3)**\nRechnung:\n- Eltern aus verschiedenen Linien: 0/31 = 0 % der Kinder haben Nachwuchs.\n- Eltern aus derselben Linie: 45/53 ≈ 85 %.\n\nDie Paarungen finden statt, und die Mischlinge wachsen zu erwachsenen Tieren heran. Der Genfluss stockt also nicht bei der Begegnung, bei der Paarung oder der Entwicklung der Jungen, sondern erst eine Generation später: Die Mischlinge (F1) bekommen keine eigenen Jungen, es gibt keine Enkel. Das ist eine Barriere nach der Zygotenbildung (Hybridunfruchtbarkeit). Allele der einen Linie kommen so nicht in die andere. Nach dem biologischen Artkonzept (keine fruchtbaren Nachkommen) spricht das dafür, dass aus der Ursprungspopulation zwei Arten hervorgegangen sein könnten.\n\nGrenze des Schlusses: Die Daten zeigen nur den heutigen Zustand. Sie belegen nicht, dass die Unfruchtbarkeit durch die Trennung am Pass entstand und warum sie besteht. Außerdem sind es nur 31 Mischlinge und eine Beobachtung an einem Ort.\n\n**B (4)**\nSatz 1 ist richtig. In kleinen Gruppen schwanken die Allelhäufigkeiten zufällig stark (Gendrift).\n\nSatz 2 ist nicht belegt. Ein möglicher Ablauf, der ohne Nutzen auskommt (Gründereffekt): Nur wenige Tiere besiedeln den Hain. Zufällig tragen darunter ein paar das seltene Allel, in der Gründergruppe ist es dann schon häufiger als im Ostwald. Bei der Fortpflanzung wird es zufällig noch weitergegeben oder nicht, und so ist es in der ersten Generation häufig. Das braucht keinen Vorteil des Allels.\n\nFür Selektion müssten Träger im Mittel mehr Junge großziehen als andere. Genau dazu fehlen die Angaben. Man müsste den Fortpflanzungserfolg von Trägern und Nichtträgern vergleichen und prüfen, ob das Allel in mehreren Gruppen oder Generationen wieder zunimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Die Prüfung „Begegnungen am Bergpass\" ist bestanden.** Nach meiner Bewertung ist das Ziel gemeistert, und der Fortschritt ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A (1) · 3 von 3:**\n  - Du hast Stelle P als Beleg gewählt, weil das zusätzliche DNA-Stück dort bei West und Ost sitzt und bei der Vergleichsart fehlt. Dass dieselbe Veränderung unabhängig an derselben Stelle entsteht, ist sehr selten. Also ist sie am wahrscheinlichsten einmal bei einem gemeinsamen Vorfahren entstanden.\n  - Stelle R hast du als erhaltenen Urzustand eingeordnet, der nichts über engere Verwandtschaft aussagt.\n  - Stelle Q hast du zusätzlich richtig als neues Merkmal der Westlinie erkannt.\n- **A (2) · 3 von 3:**\n  - Du hast von Mutation und Rekombination als Ursprung der Variation ausgehend argumentiert, mit gegensätzlicher Selektion bei geringem Genfluss.\n  - Mit deinen Anteilen (West: 81 % gegenüber 33 %, Ost: 29 % gegenüber 77 %) hast du beide Zahlenpaare genutzt.\n  - Die Rolle der Fruchtreife hast du schlüssig über die gleich lange Tragzeit begründet. Den Hinweis, dass sich die Allelhäufigkeit der Population verschiebt und nicht das einzelne Tier, fand ich sehr präzise.\n- **A (3) · 3 von 3:**\n  - Du hast gezeigt, dass der Genfluss erst in der Generation der Enkel stockt: Die Mischlinge (F1) werden erwachsen, bekommen aber keinen eigenen Nachwuchs (0 von 31 gegenüber 45 von 53).\n  - Als Grenze hast du genannt, dass die Daten nur den heutigen Zustand zeigen, die Ursache offenlassen und nur 31 Tiere an einem Ort umfassen.\n- **B (4) · 3 von 3:**\n  - Du hast bestätigt, dass sich die Häufigkeit in kleinen Gruppen rasch ändern kann.\n  - Den Schluss auf einen Nutzen hast du mit dem Gründereffekt entkräftet.\n  - Außerdem hast du gesagt, welcher Vergleich den Nutzen prüfen würde: der Fortpflanzungserfolg von Trägern und Nichtträgern, und ob das Allel in mehreren Gruppen oder Generationen wieder zunimmt.\n\n**Vergleich mit der Musterlösung:** Deine Lösung stimmt in allen Kernpunkten mit ihr überein. Die Musterlösung nennt zusätzlich, dass die beobachtete Trennung für eine Zunahme der Artenvielfalt spricht. Das passt zu deiner Schlussfolgerung auf zwei Arten.\n\nWie geht es weiter? Als nächstes Ziel wird **„Wissenschaftliche Wissensproduktion reflektieren\"** vorgeschlagen. Dabei geht es um Kriterien wie Evidenzbasierung und Theorieorientierung. Passt das für dich, oder möchtest du noch Fragen zur Prüfung oder zur Musterlösung besprechen? Du kannst auch ein anderes Ziel wählen, zum Beispiel „Sexuelle Selektion\"."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "00dbfb11-81b9-5c57-823f-ce17f7fb5192"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "00dbfb11-81b9-5c57-823f-ce17f7fb5192",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "00dbfb11-81b9-5c57-823f-ce17f7fb5192",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "19fe5734-ea3e-5e3f-bd69-692955787168"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 27.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wissenschaftliche Wissensproduktion reflektieren\n\nHier geht es darum, wie man in der Biologie eine Erklärung an Daten prüft. Als Beispiel dienen Elefanten.\n\n**Beispiel Gorongosa:** Manche Weibchen des Afrikanischen Savannenelefanten entwickeln keine Stoßzähne. Im Gorongosa-Nationalpark stieg ihr Anteil während einer Zeit starker Wilderei. Wer Elfenbein jagt, jagt vor allem Tiere mit Stoßzähnen. Daraus folgt eine prüfbare Vorhersage. Bei Wilderei müsste der Überlebensvorteil der Weibchen ohne Stoßzähne größer sein als ohne Wilderei. Sinnvoll ist es, zwei Schritte zu trennen: Wer überlebt? Wer hinterlässt mehr Nachkommen, die das Merkmal erben? Wilderei lässt sich außerdem nicht als Versuch anordnen. Deshalb vergleicht man Zeiträume und Gebiete.\n\n**Deine Aufgabe: Als neue Weibchen hinzukamen**\n\nIn einem erfundenen Gebiet leben vor einer Phase starker Wilderei 120 erwachsene Elefantenweibchen, davon 24 ohne Stoßzähne. Hinterher sind noch 75 der ursprünglichen Weibchen dort, davon 15 ohne Stoßzähne. Alle übrigen ursprünglichen Weibchen sind nachweislich gestorben. In zugewanderten Familiengruppen kommen 25 erwachsene Weibchen hinzu, davon 13 ohne Stoßzähne. In allen Gruppen zählen nur Tiere als stoßzahnlos, die nie Stoßzähne entwickelt haben.\n\n1. Jemand vermutet, dass Weibchen ohne Stoßzähne die Wilderei häufiger überlebt haben. Welche Vorhersage folgt daraus für die ursprünglichen Tiere? Nenne auch einen möglichen Gegenbefund.\n2. Erkläre die Veränderung des Anteils der Weibchen ohne Stoßzähne im gesamten Bestand. Prüfe mit den Daten, ob Unterschiede im Überleben, Zuwanderung oder beides dazu beigetragen haben. Welche Daten brauchst du, um zusätzlich eine erbliche Veränderung in der nächsten Generation zu prüfen?\n3. Lässt sich die Aussage „Was auch passiert, die Herde entwickelt sich genau so, wie es ihr bestimmt ist\" mit denselben Daten prüfen? Begründe.\n\nAntworte gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Punkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+      "expectedStateVersion": 57
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0166445-9d3a-5ea3-a681-44f350501834"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+      "expectedStateVersion": 58
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

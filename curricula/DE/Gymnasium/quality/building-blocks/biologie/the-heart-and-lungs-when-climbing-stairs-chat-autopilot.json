@@ -1,0 +1,985 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "b84abd49-58e0-5754-b67e-d4d2c0c45212",
+ "label": "the-heart-and-lungs-when-climbing-stairs",
+ "title": "Herz und Lunge beim Treppensteigen",
+ "taskId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+ "contentSha256": "sha256:1a1b19bfdde70d71942be03854616688261c3afe579286d1ab710d2d8b37821e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 91 the backend offered d97f6957-fbc9-569c-8648-f7df5eb9dfd8 with AutoPilot on but named no choice (6 unit cards due, card step offered); the coach started it at the learner's request",
+  "connector: turn 81: set_skillpilot_mastery answered INVALID_INPUT, repaired in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 92,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/autopilot/walk-autopilot-transcript-92.json",
+   "finalSha256": "sha256:eb4060069e0d8b224b1c452c4d81f24322498d85fa12b16ff1971b0230c81707",
+   "sha256": "sha256:f8db92a1463d551aee20461c35d362849a8bac9f3542a287216a973ee7b5fede",
+   "bytes": 295880,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 82,
+   "firstGoalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+   "chosenBy": "backend",
+   "startedInTurn": 81
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+     "completed": true,
+     "turn": 83,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+     "completed": true,
+     "turn": 86,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 84,
+   "conversation": 19,
+   "stoppedAtGoalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 85,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ecbec47af8e697e50559d910642b07af4a4df25028a2a92e36e43791d6a240d2",
+    "rubricRevision": "sha256:beafaeefabee45d6330f66f621bbe716217d48f64fc61fa782f3091b71708332",
+    "fingerprint": "sha256:7ad6aaa73c160f1bc0c332ec779f839faba4878cf20ebc50f3a02c2ba6494e29",
+    "passedAt": "2026-12-25T09:24:36.581012Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 87,
+   "taskCoverage": 1,
+   "handedInTurn": 88,
+   "evaluatedInTurn": 88,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 88,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 88,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ecbec47af8e697e50559d910642b07af4a4df25028a2a92e36e43791d6a240d2",
+    "rubricRevision": "sha256:beafaeefabee45d6330f66f621bbe716217d48f64fc61fa782f3091b71708332",
+    "fingerprint": "sha256:7ad6aaa73c160f1bc0c332ec779f839faba4878cf20ebc50f3a02c2ba6494e29",
+    "passedAt": "2026-12-25T09:24:36.581012Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+   "toTitle": "Fragestellungen und Untersuchungen planen",
+   "to": {
+    "outside": true
+   },
+   "turn": 91,
+   "by": "coach",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 81,
+   "goalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 83,
+   "goalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 86,
+   "goalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 91,
+   "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 6,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:23:01.443Z",
+   "endedAt": "2026-12-25T09:23:33.563Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:23:34.227Z",
+   "endedAt": "2026-12-25T09:25:32.495Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d773ac89-37ef-51cd-a6ee-a75a6b10c43b": "Blutkreislauf und Atmung",
+  "6de6ad3b-1099-5f51-848d-96de4119ed01": "Gesundheitsbezogene Verhaltensweisen abwägen",
+  "acf0a1ce-bb13-53af-873a-5429400f9ce6": "Im Drachenboot",
+  "d97f6957-fbc9-569c-8648-f7df5eb9dfd8": "Fragestellungen und Untersuchungen planen",
+  "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7": "Das Angebot am Frühstücksstand",
+  "d584b972-27ee-5dd3-b3ec-d91749a95789": "Die Lücke im Schmetterlingsfilm",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.7799,
+  "learnerUsd": 0.2183,
+  "totalUsd": 0.9982
+ },
+ "startedAt": "2026-12-25T09:23:01.443Z",
+ "finishedAt": "2026-12-25T09:25:32.495Z",
+ "transcript": [
+  {
+   "index": 81,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1**\n- Das Eiweiß muss in seine Bausteine, die Aminosäuren, zerlegt worden sein. Die großen Eiweißteilchen sind verdaut worden.\n- Im Magen wird das Eiweiß mit Magensaft vermischt und angedaut, also in kleinere Stücke gespalten. Im Dünndarm wird es mit Verdauungssäften fertig zu Aminosäuren zerlegt.\n- Die Bausteine sind im Dünndarm ins Blut gelangt. Man erkennt das daran, dass die Markierung im Blut, das den Dünndarm verlässt, in kleinen Bausteinen steckt. Im Blut, das dort ankommt, fehlt sie noch. Dazwischen, also in der Dünndarmwand, wurden sie aufgenommen.\n\n**A2**\nSam isst Maisfladen, atmet beim Radfahren schneller und schwitzt.\n- Energie: Die Stärke wird bei der Verdauung zu Traubenzucker zerlegt. Der gelangt über das Blut in die Muskelzellen und wird dort mit Sauerstoff abgebaut (Zellatmung). Die frei werdende Energie braucht Sam für die Muskelbewegung.\n- Aufbau: Die Aminosäuren aus den Linsen gelangen über das Blut zu den Zellen. Dort baut Sam daraus eigenes Eiweiß auf, zum Beispiel für Muskeln. Die Energie dafür kommt aus dem Traubenzucker.\n- Austausch: Sam atmet Sauerstoff ein und Kohlenstoffdioxid aus. Bei der Zellatmung entsteht auch Wasser. Ein Teil der Energie wird als Wärme frei und über die Haut abgegeben, beim Schwitzen auch mit Wasser. Er nimmt Stoffe (Essen, Wasser, Sauerstoff) auf und gibt Stoffe und Wärme ab. Das ist ein offenes System.\n\n**A3**\n- Tag 1 (Füllung mit Linsen): Die Füllung liefert viel Eiweiß, aber wenig Vitamin C. Darum ergänzt die Paprika besser, weil sie viel Vitamin C liefert.\n- Tag 2 (Füllung mit Paprika): Die Füllung liefert viel Vitamin C, aber wenig Eiweiß. Darum ergänzt der Linsendip besser, weil er viel Eiweiß liefert.\n\n**B4**\nTeil 1: Doppelpack 18 g, Einzelpack 11 g. 18 g > 11 g, der Vergleich stimmt, aber es sind zwei Fladen gegen einen.\nTeil 2: Eiweiß pro Fladen im Doppelpack: 18 g ÷ 2 = 9 g. Der Nachbar hat 11 g pro Fladen. Probe: 9 g · 2 = 18 g. Stimmt.\n9 g < 11 g. Der einzelne Fladen vom Stand hat also weniger Eiweiß als der vom Nachbarn. Die Schlussfolgerung „in jedem einzelnen Fladen mehr Eiweiß“ ist falsch.\n\n**B5**\nDer Stand vergleicht eine Packung mit zwei Fladen mit einer Packung mit einem Fladen. So wirkt das eigene Angebot besser, obwohl pro Fladen weniger Eiweiß drin ist. Die Absicht ist, mehr zu verkaufen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Das Ergebnis ist gespeichert, das Lernziel „Das Angebot am Frühstücksstand“ ist gemeistert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1, Eiweißverdauung (3 von 3):** Du hast erklärt, dass das Eiweiß in Magen und Dünndarm in Aminosäuren zerlegt wird. Den Aufnahmeort hast du richtig belegt. Im ankommenden Blut fehlt die Markierung, im abfließenden Blut ist sie da. Also wurden die Bausteine dazwischen in der Dünndarmwand aufgenommen.\n- **A2, offenes System (3 von 3):** Du hast die Stärke als Energielieferant beschrieben und die Aminosäuren als Baustoff für eigenes Eiweiß. Du hast außerdem Sauerstoff, Kohlenstoffdioxid und Wasser eingebaut. Auch die Wärmeabgabe über die Haut und das Schwitzen hast du genannt.\n- **A3, Beilagen (3 von 3):** Du hast an beiden Tagen die passende Beilage gewählt und mit der Füllung begründet. Zur Linsenfüllung passt die Paprika wegen des Vitamin C. Zur Paprikafüllung passt der Linsendip wegen des Eiweißes.\n- **B, Werbeschild (3 von 3):** Du hast die Rechnung gezeigt und die Probe gemacht. Der Doppelpack hat 18 g, das sind 9 g pro Fladen. Der Fladen vom Nachbarn hat 11 g, also ist der zweite Teil der Werbung falsch. Als Absicht hast du erkannt, dass der Stand eine Packung mit zwei Fladen mit einer Packung mit einem Fladen vergleicht, um mehr zu verkaufen.\n\nDas passt zur Musterlösung. Bei dir gab es keine Abzüge.\n\nAls Nächstes steht „Blutkreislauf und Atmung“ an. Dabei geht es darum, wie Herz, Blut und Lunge zusammenarbeiten. Ist es für dich in Ordnung weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+      "expectedStateVersion": 37,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "INVALID_INPUT",
+      "message": "clientRequestId must be a UUID."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+      "expectedStateVersion": 37,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Blutkreislauf und Atmung\n\nJule radelt regelmäßig und hält dadurch länger durch. Auf der Schultreppe kommt sie bei gleichem Tempo trotzdem weniger außer Atem als früher. Heute geht es darum, wie Atmung und Blutkreislauf dabei zusammenarbeiten.\n\nHier ist eine Aufgabe zum Einstieg. Wenn du magst, sag mir vorher kurz deine Idee, warum Jule weniger außer Atem kommt. Du kannst auch eine Erklärung von mir bekommen, wenn dir das Thema neu ist.\n\n**Mit dem Roller bergauf**\n\nAmir fährt mit dem Tretroller erst auf ebener Strecke und dann bergauf. Er hält sein Tempo. Am Hang stößt er sich kräftiger ab und atmet schneller.\n\n1. Amir sagt, die Luft ströme jetzt bis in seine Wade. Was gelangt wirklich aus der Luft zum Wadenmuskel? Beschreibe den Weg dorthin und den Rückweg des Blutes bis zur Lunge. Welches Gas gelangt dabei aus dem Blut in die Ausatemluft?\n2. Ein Messgerät zählt am Hang in einer Minute 110 Herzschläge. Mit jedem Schlag pumpt Amirs Herz im Schnitt 55 ml Blut in den Körper. Wie viel Blut pumpt das Herz in dieser Minute in den Körper? Erkläre, wozu der arbeitende Muskel das Blut braucht.\n3. Nach vielen regelmäßigen Fahrten atmet Amir am selben Hang ruhiger. Diesmal fährt er aber langsamer. Warum lässt sich daran allein noch nicht erkennen, ob sich seine Ausdauer verbessert hat?\n\nAntworte gern in eigenen Worten. Ich bin gespannt auf deine Ideen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6de6ad3b-1099-5f51-848d-96de4119ed01"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Bei Jule kommt durch das Training mit jedem Herzschlag mehr Blut und damit mehr Sauerstoff zu den Muskeln, deshalb muss sie nicht so schnell atmen.\n\n**1.** Die Luft kommt nicht bis in die Wade. Es gelangt nur Sauerstoff dorthin. Er kommt so zum Muskel:\n- Die Luft strömt durch Nase und Mund, die Luftröhre und die Bronchien bis in die Lungenbläschen.\n- Dort geht der Sauerstoff ins Blut über und wird von den roten Blutkörperchen transportiert.\n- Das Blut fließt über die Lungenvene zum Herzen, wird von dort in die Aorta und die Arterien gepumpt und kommt über die Kapillaren in der Wade an.\n- In den Kapillaren gibt das Blut Sauerstoff an die Muskelzellen ab.\n\nDer Rückweg des Blutes: Die Kapillaren führen in die Venen, dann zur Hohlvene, zum rechten Herzen und über die Lungenarterie zur Lunge. Dort geht Kohlenstoffdioxid aus dem Blut in die Lungenbläschen über und wird ausgeatmet.\n\n**2.** Rechnung: 110 · 55 ml = 5500 ml + 550 ml = 6050 ml, also etwa 6 Liter pro Minute. Probe: 6050 : 55 = 110. Das passt.\n\nDer arbeitende Muskel braucht das Blut für Sauerstoff und Nährstoffe wie Traubenzucker. Damit gewinnen die Zellen Energie für die Bewegung. Außerdem transportiert das Blut das entstehende Kohlenstoffdioxid ab.\n\n**3.** Weil Amir langsamer fährt, ist die Belastung geringer. Dass er ruhiger atmet, kann also allein daran liegen. Für einen fairen Vergleich müsste er am selben Hang mit gleichem Tempo fahren und man müsste Atmung oder Puls messen. Nur dann zeigt ein niedrigerer Wert, dass sich seine Ausdauer verbessert hat.",
+   "coach": [
+    "Das war stark. Nach meiner Einschätzung hast du dieses Lernziel (Blutkreislauf und Atmung) gemeistert, und es ist gespeichert.\n\n- **Weg des Sauerstoffs:** Du bist die ganze Strecke gegangen: Atemwege, Lungenbläschen, Blut, Herz, Arterien, Kapillaren, Muskelzellen. Du hast auch klargestellt, dass nur der Sauerstoff in der Wade ankommt und nicht die Luft.\n- **Rückweg des CO₂:** Venen, Hohlvene, rechtes Herz, Lungenarterie, Lunge, Ausatmung.\n- **Rechnung:** 110 · 55 ml = 6050 ml, also etwa 6 Liter pro Minute. Deine Probe mit der Umkehrrechnung war ein guter Check.\n- **Fairer Vergleich:** Du hast gesehen, dass das langsamere Tempo allein die ruhigere Atmung erklären kann. Gleiches Tempo und gleicher Hang wären nötig, um die Ausdauer zu beurteilen.\n- **Jule:** Deine Anfangsidee, dass das Herz pro Schlag mehr Blut pumpt, trifft den Kern.\n\nAls Nächstes wäre das Thema „Gesundheitsbezogene Verhaltensweisen abwägen“ dran. Dabei wägst du Vor- und Nachteile von Verhaltensweisen für die Gesundheit ab. Passt das für dich, oder möchtest du noch bei Blutkreislauf und Atmung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Dein Fortschritt bei „Blutkreislauf und Atmung“ ist gespeichert. Wenn du weitermachen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gesundheitsbezogene Verhaltensweisen abwägen\n\nBei diesem Ziel geht es darum, Folgen von Verhalten für die Gesundheit gegeneinander abzuwägen und daraus eine begründete Entscheidung zu treffen.\n\n**Kleines Beispiel:** Lea tanzt gern und möchte mehr Ausdauer. Sie könnte abends zusätzlich in einer Gruppe tanzen. Dafür spricht die zusätzliche Bewegung. Dagegen spricht, dass sie dann später ins Bett käme und morgens Schlaf fehlen würde. Sie könnte sich in der Schule schlechter konzentrieren. Gut abwägen heißt hier, Vor- und Nachteile zu benennen und zu begründen, was für die Person schwerer wiegt.\n\n**Deine Aufgabe: „Eine Haltestelle früher“**\n\nNele und Sam fahren nach der Schule mit dem Bus nach Hause. Nele würde gern öfter zu Fuß gehen. Sam geht gern mit, hat aber dienstags und donnerstags kurz nach Schulschluss Musikunterricht.\n\nNele schlägt vor, jeden Tag eine Haltestelle früher auszusteigen. Von dort könnten beide zügig durch den Park gehen. An den Tagen mit Musikstunde müsste Sam dann den ganzen Weg durch den Park rennen. Sam käme völlig erschöpft an.\n\n1. Was kann Neles Vorschlag für die Ausdauer bringen? Welchen Nachteil hat er für Sam?\n2. Wäge beides ab. Welchen Plan würdest du Sam für die Schulwoche vorschlagen? Erkläre, was dir bei deiner Entscheidung besonders wichtig ist.\n3. Jetzt fällt die Musikstunde am Donnerstag weg. Würdest du deinen Plan ändern? Begründe.\n\nSchreib mir gern deine Gedanken. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Neles Vorschlag bringt mehr Bewegung im Alltag. Wenn man regelmäßig zügig geht, trainiert man Herz, Kreislauf und Muskeln, und die Ausdauer wird mit der Zeit besser. Für Sam ist der Nachteil, dass er an den Musiktagen rennen müsste und völlig erschöpft ankäme. Das ist zu anstrengend, und vielleicht kann er sich danach beim Musikunterricht schlechter konzentrieren. Außerdem schwitzt er und hat vielleicht Stress wegen der Zeit.\n\n2. Mein Plan für Sam: Montag, Mittwoch und Freitag steigt er mit Nele eine Haltestelle früher aus und geht zügig durch den Park. Dienstag und Donnerstag fährt er den ganzen Weg mit dem Bus und rennt nicht. So bekommt er dreimal pro Woche Bewegung, ohne dass er sich überanstrengt. Mir ist besonders wichtig, dass der Plan zu Sams Alltag passt und er ihn lange durchhält. Regelmäßige, mäßige Bewegung bringt für die Ausdauer mehr als einzelne Tage, an denen man sich völlig auspowert. Außerdem soll er beim Musikunterricht fit und pünktlich sein.\n\n3. Wenn die Musikstunde am Donnerstag wegfällt, würde ich den Plan ändern. Dann hat Sam am Donnerstag Zeit und kann mit Nele zu Fuß gehen. Er hätte dann viermal pro Woche Bewegung (Mo, Mi, Do, Fr). Nur dienstags bleibt er beim Bus, weil da die Musikstunde ist. Der Nachteil von vorher fällt am Donnerstag weg, deshalb spricht dort nur noch der Vorteil für die Ausdauer dafür.",
+   "coach": [
+    "Alle drei Kriterien sind erfüllt, deshalb speichere ich jetzt.",
+    "Dieses Lernziel ist nach meiner Einschätzung erreicht, und ich habe es gespeichert. Gut gemacht!\n\n**Das hast du gezeigt:**\n- **Ausdauertraining und Folgen:** Du hast erklärt, dass regelmäßiges zügiges Gehen Herz, Kreislauf und Muskeln trainiert. Du hast auch den Nachteil für Sam benannt: Erschöpfung, Konzentrationsprobleme und Zeitstress.\n- **Wochenplan:** Du hast einen Plan mit dreimal Bewegung pro Woche vorgeschlagen und ihn gut begründet. Er passt zu Sams Alltag, ist durchhaltbar, und Sam bleibt für den Musikunterricht fit. Dein Argument, dass regelmäßige mäßige Bewegung mehr bringt als einzelne Tage, an denen man sich völlig auspowert, war stark.\n- **Änderung bei neuer Lage:** Du hast den Plan für den freien Donnerstag angepasst und begründet. Dort fällt der Nachteil weg, es bleibt nur der Vorteil für die Ausdauer.\n\nAls Nächstes steht eine Prüfung an: **„Im Drachenboot“**. Sie behandelt das Zusammenspiel von Atmung und Blutkreislauf, die Deutung von Beispieldaten und Entscheidungen zum gemeinsamen Ausdauertraining. Sie läuft wie eine Klassenarbeit ab. Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst einmal ab.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6de6ad3b-1099-5f51-848d-96de4119ed01",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Im Drachenboot\n\nDas ist eine Prüfung wie eine schriftliche Arbeit. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Wenn du nur einen Teil schickst, bestätige ich nur den Empfang und frage, ob noch etwas folgt.\n\n---\n\n**A · Auf dem See.** In dieser erfundenen Geschichte trainieren Kim und Jo im Drachenboot. Beim Paddeln arbeiten Kims Armmuskeln kräftig.\n\nKim legt den Weg des Blutes mit Schnüren nach. Blau steht für Blut mit wenig Sauerstoff, Rot für Blut mit viel Sauerstoff.\n\n- Beschreibe den Weg der Schnüre in Worten, vom Armmuskel bis zurück zum selben Muskel.\n- Welche Herzhälfte pumpt das Blut jeweils weiter?\n- Wo und warum wechselt die Farbe?\n- Erkläre an der Lunge, wie beim Atmen Sauerstoff ins Blut und Kohlenstoffdioxid in die Ausatemluft gelangt.\n\nAn einem Paddelgerät macht Kim vor und nach einigen Monaten Training denselben Test. Das Gerät ist gleich eingestellt. Kim paddelt beide Male gleich schnell und gleich kräftig. Die Beispieldaten gelten jeweils für zwei Minuten.\n\n| Zeitpunkt | Herzschläge | Blutmenge, die das Herz in den Körper pumpt |\n| --- | --- | --- |\n| vor Beginn des Trainings | \\(260\\) | \\(15\\,600\\,\\mathrm{ml}\\) |\n| danach | \\(240\\) | \\(15\\,600\\,\\mathrm{ml}\\) |\n\n- Wie hat sich die Blutmenge pro Herzschlag im Durchschnitt verändert?\n- Begründe mit der Tabelle, warum das zu regelmäßigem Ausdauertraining passt.\n- Rechne beide Mengen pro Schlag aus.\n\nEin Kind klopft leicht auf eine Trommel und gibt so den Takt vor. Das strengt kaum an. Alle anderen paddeln kräftig. Jo bietet an, bei jeder Fahrt zu trommeln. Kim schlägt vor, dass Jo und Kim nach jeder Runde am Steg die Rollen tauschen.\n\n- Versetz dich in Kims Lage. Ihr wollt beide eure Ausdauer verbessern. Würdest du mit Jo tauschen?\n- Wäge bei deiner Entscheidung ab, was der Wechsel für euer Ausdauertraining bedeutet.\n- Wann könntest du dich beim Wechsel etwas erholen?\n\n**B · Im selben Takt.** Bei einer Fahrt trommelt ein anderes Kind. Kim und Jo paddeln im selben Takt. Kim kann dabei noch ganze Sätze sprechen. Jo muss schon nach wenigen Wörtern Luft holen.\n\n„Wir machen gleich viele Paddelschläge in der Minute“, sagt Kim. „Also ist es für uns beide gleich anstrengend. Wir können die ganze Fahrt so weiterpaddeln.“\n\n- Was stimmt an Kims Aussage?\n- Entscheide, welchen Takt du für die lange Fahrt vorschlägst.\n- Begründe deine Entscheidung damit, was du an der Atmung der beiden erkennst.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Auf dem See**\n\n**Weg der Schnüre:**\nVom Armmuskel fließt das sauerstoffarme Blut (blau) durch die Kapillaren in die Venen und zurück zum Herzen. Es kommt in den rechten Vorhof und in die rechte Herzkammer. Von dort geht es durch die Lungenarterie zur Lunge. In der Lunge fließt es durch die Kapillaren an den Lungenbläschen vorbei. Danach ist es sauerstoffreich (rot) und fließt durch die Lungenvenen in den linken Vorhof und in die linke Herzkammer. Dann geht es durch die Aorta und die Arterien zurück zu den Kapillaren im Armmuskel.\n\n**Herzhälften:**\nDie rechte Herzhälfte pumpt das Blut zur Lunge. Die linke Herzhälfte pumpt es in den Körper, also auch zum Armmuskel.\n\n**Farbwechsel:**\n- In der Lunge wechselt die Farbe von blau zu rot. Das Blut nimmt dort Sauerstoff auf und gibt Kohlenstoffdioxid ab.\n- Im Armmuskel wechselt sie von rot zu blau. Die Muskelzellen brauchen den Sauerstoff für die Energiegewinnung und geben Kohlenstoffdioxid ans Blut ab.\n\n**Gasaustausch an der Lunge:**\nBeim Einatmen kommt frische Luft in die Lungenbläschen. Ihre Wand ist sehr dünn und von Kapillaren umgeben. In der Luft ist mehr Sauerstoff als im ankommenden Blut, deshalb geht Sauerstoff durch Diffusion ins Blut. Im Blut ist mehr Kohlenstoffdioxid als in der Luft der Lungenbläschen, deshalb geht es dorthin über und wird ausgeatmet.\n\n**Tabelle:**\n\nRechenweg:\n- Vorher: 15 600 ml : 260 Schläge = 60 ml pro Schlag\n- Danach: 15 600 ml : 240 Schläge = 65 ml pro Schlag\n- Probe: 260 · 60 = 15 600 und 240 · 65 = 15 600, das stimmt.\n\nDie Blutmenge pro Herzschlag ist im Durchschnitt um 5 ml gestiegen, von 60 auf 65 ml.\n\nDas passt zu regelmäßigem Ausdauertraining. Kim paddelt gleich kräftig, der Körper bekommt in zwei Minuten dieselbe Blutmenge (15 600 ml). Das Herz braucht dafür aber 20 Schläge weniger, weil jeder Schlag mehr Blut befördert. Das Herz arbeitet also sparsamer.\n\n**Trommeln und Rollentausch:**\nIch würde mit Jo tauschen. Wer immer trommelt, trainiert kaum Ausdauer, und das wollen wir beide. Beim Wechsel paddeln beide gleich viel und es ist fair.\n\nAbwägung: Jeder paddelt dadurch nur etwa die Hälfte der Zeit und trainiert insgesamt etwas weniger. Dafür kann man danach wieder kräftig paddeln und hält besser durch. Gute Technik und volle Kraft bringen mehr als Paddeln, wenn man schon erschöpft ist.\n\nErholen kann ich mich in der Zeit, in der ich trommle, denn das strengt kaum an. Atmung und Puls können sich dann etwas beruhigen.\n\n**B · Im selben Takt**\n\n**Was stimmt:**\nBeide machen gleich viele Paddelschläge pro Minute, der Takt ist für beide gleich. Das ist im Boot wichtig, damit alle zusammen paddeln.\n\n**Was nicht stimmt:**\n„Gleich anstrengend“ stimmt nicht. Kim kann noch ganze Sätze sprechen, die Belastung ist für Kim also mäßig. Jo muss schon nach wenigen Wörtern Luft holen, Jo ist also deutlich stärker belastet. Jo atmet schneller und das Herz muss mehr leisten.\n\n**Mein Vorschlag für die lange Fahrt:**\nIch schlage einen etwas langsameren Takt vor, bei dem auch Jo noch in kurzen Sätzen sprechen kann. Dann paddeln beide im Dauertakt, ohne dass Jo zu früh erschöpft ist.\n\n**Begründung:**\nDie Atmung zeigt, wie stark der Körper belastet ist. Jos schnelle Atmung heißt, dass Jos Körper bei diesem Takt kaum genug Sauerstoff liefern kann. Das hält man auf einer langen Fahrt nicht durch. Kim hat noch Reserve und kann etwas kräftiger ziehen, damit Kim trotzdem trainiert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten.** Du hast die Prüfung „Im Drachenboot“ bestanden. Nach meiner Einschätzung ist das Lernziel erreicht, und ich habe es gespeichert.\n\n**Bewertung der Teile**\n\n- **A · Blutkreislauf (3/3):** Dein Weg stimmt: Muskel → Venen → rechter Vorhof und rechte Kammer → Lungenarterie → Lunge → Lungenvenen → linke Herzhälfte → Aorta → Muskel. Du hast die Herzhälften richtig zugeordnet. Du hast erklärt, dass das Blut in der Lunge Sauerstoff aufnimmt und Kohlenstoffdioxid abgibt, und dass der Farbwechsel im Muskel durch die Sauerstoffabgabe entsteht. Dein Gasaustausch über Diffusion an den dünnen Wänden der Lungenbläschen war klar begründet.\n- **A · Tabelle (3/3):** Du hast richtig gerechnet, 60 ml und 65 ml pro Schlag. Du hast aus gleicher Blutmenge bei weniger Schlägen auf mehr Blut pro Schlag geschlossen. Das hast du als Trainingswirkung erklärt, und zwar als „sparsameres“ Herz. Deine Probe war ein schöner Zusatz.\n- **A · Rollentausch (3/3):** Du hast die Entscheidung abgewogen: Wer immer trommelt, trainiert kaum Ausdauer. Außerdem hast du das Trommeln als Erholungsphase genannt. Die Musterlösung begründet etwas anders, nämlich mit der Fairness beim Training für beide. Dein Weg wird aber gleichwertig gewertet, weil du schlüssig abgewogen hast.\n- **B · Im selben Takt (3/3):** Du hast richtig gesehen, dass der gleiche Takt nur in der Schlagzahl gleich ist. Die Anstrengung ist es nicht, denn Jo atmet deutlich häufiger. Dein Vorschlag eines langsameren Takts mit Sprechen in kurzen Sätzen ist gut begründet.\n\nDu hast in diesem Fach jetzt alle 34 Lernziele des aktuellen Bereichs gemeistert. Im aktuellen Fokus ist nichts mehr zu starten.\n\nMöchtest du einen neuen Lernbereich auswählen, oder möchtest du vorher noch etwas zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage hätte ich noch: Du schreibst, die Musterlösung begründet den Rollentausch mit der Fairness beim Training für beide. Ich habe stattdessen mit dem Ausdauertraining und der Erholung argumentiert. Fehlt in meiner Antwort etwas Wichtiges, wenn ich die Fairness nicht ausdrücklich als Grund genannt habe?\n\nDanach würde ich heute gern weiterlernen und einen neuen Lernbereich auswählen.",
+   "coach": [
+    "Nein, bei dir fehlt nichts Wichtiges. Ich muss aber meine Formulierung korrigieren: Die Musterlösung nennt „Fairness“ nicht als Wort. Sie argumentiert so: Wenn Jo immer trommelt, trainiert Kim viel, Jo aber kaum. Beim Tausch gibt Kim etwas Paddelzeit ab, und dafür können beide Ausdauer trainieren. Kim erholt sich beim Trommeln. Ihr Kernpunkt ist also, dass beide ihre Ausdauer verbessern können.\n\nDas hast du abgedeckt. Du hast geschrieben, dass wer immer trommelt kaum Ausdauer trainiert und dass beide das wollen. Du hast abgewogen, dass jeder dadurch etwas weniger paddelt, und das Trommeln als Erholung genannt. „Fair“ kam bei dir sogar kurz vor. Der Kern der Aufgabe war die Abwägung für das Ausdauertraining beider, und die hast du schlüssig begründet. Dein Argument, dass Technik und volle Kraft mehr bringen als Paddeln im erschöpften Zustand, war ein zusätzlicher guter Punkt.\n\nJetzt schaue ich nach, welche Lernbereiche zur Auswahl stehen.",
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Sekundarstufe I** ist der geplante Lernbereich aus deinem Curriculum. Er deckt die Biologie der Sekundarstufe I ab, also vermutlich die offenen Ziele, die du noch vor dir hast.\n2. **Biologie** (Gymnasium Deutschland) ist die gemeinsame Wurzel für das ganze Fach. Sie umfasst auch die Oberstufe.\n3. **Biologie** (geplanter Lernbereich) ist der Einstieg über die Curriculum-Ansicht.\n\nDa du in der Sekundarstufe I unterwegs bist und dort noch viele Ziele offen sind, würde ich **Sekundarstufe I** empfehlen. Welchen Bereich möchtest du wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das hilft mir! Dann wähle ich **Sekundarstufe I**, so wie du es empfiehlst.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Sekundarstufe I**. Vorab sind in dieser Einheit **7 Lernkarten fällig**. Du kannst sie jetzt in der Karten-Ansicht üben. Sag mir danach einfach Bescheid, dann machen wir weiter.\n\nDanach hast du diese Möglichkeiten für dein nächstes Lernziel, zum Beispiel:\n\n- **Fragestellungen und Untersuchungen planen**\n- **Untersuchungen durchführen und protokollieren**\n- **Keimung und Wachstum**\n- **Bau von Wurzel, Spross und Blatt**\n- **Zellatmung als Energieumwandlung erklären**\n- **Körperhaltung und Bewegung**\n\nEs stehen noch weitere Ziele zur Auswahl. Außerdem gibt es die Prüfung **„Die Lücke im Schmetterlingsfilm“**. Sag mir nach den Karten, womit du anfangen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-seki"
+      ],
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe eine Lernkarte geübt und bewertet. Dann würde ich gern mit dem Lernziel **Fragestellungen und Untersuchungen planen** weitermachen, weil du es als Erstes genannt hast.",
+   "coach": [
+    "Dein aktives Lernziel: Fragestellungen und Untersuchungen planen\n\nHier lernst du, aus einer Beobachtung eine prüfbare Frage abzuleiten und einen fairen Versuch dazu zu planen.\n\n**Beispiel mit der Bohne:** Eine junge Bohne am Fenster hat kräftig grüne Blätter. Bei einer anderen Bohne weiter hinten im Zimmer sind die neuen Blätter blass. Liegt das am Licht?\n\n- **Frage:** Bleiben die neuen Blätter bei sehr wenig Licht blasser als bei viel Licht?\n- **Hypothese:** Das ist eine begründete Vermutung, die man prüfen kann. Hier lautet sie: Im Schatten bleiben die Blätter blasser, weil ich das hinten im Zimmer gesehen habe.\n- **Versuch:** Du nimmst mehrere gleich alte Bohnenpflanzen derselben Sorte. Eine Gruppe bekommt viel Licht. Sie ist die **Kontrolle**, also die Gruppe zum Vergleichen. Bei der anderen Gruppe hält ein Schirm den größten Teil des Lichts ab. Erde, Feuchtigkeit und Temperatur bleiben gleich. Du vergleichst gleich weit entwickelte neue Blätter.\n- **Warum nicht in den kalten Keller?** Dann änderst du auch die Temperatur. Bei einem Unterschied wüsstest du nicht, woran er lag.\n\n**Deine Aufgabe: „Am kühlen Fenster“**\n\nStell dir zwei Schalen mit Bohnen auf feuchter Erde vor. Neben der kalten Fensterscheibe siehst du noch keine Wurzeln, auf dem warmen Tisch schon.\n\n1. Welche Frage zur Temperatur ergibt sich daraus? Formuliere eine Vermutung mit Grund.\n2. Plane einen Vergleich mit einer Kontrolle. Was würdest du jeden Tag prüfen?\n3. Warum wäre ein sonniger Tisch neben der Heizung kein guter Vergleich mit einem schattigen Fensterplatz?\n\nSchreib mir gern deine Antworten. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d97f6957-fbc9-569c-8648-f7df5eb9dfd8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 2.2
+   }
+  }
+ ]
+}

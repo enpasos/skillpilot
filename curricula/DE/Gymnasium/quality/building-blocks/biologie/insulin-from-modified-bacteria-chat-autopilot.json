@@ -1,0 +1,1054 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6ed084e5-6df0-5287-be2e-c05179e72247",
+ "label": "insulin-from-modified-bacteria",
+ "title": "Insulin aus veränderten Bakterien",
+ "taskId": "50d82e92-f83a-58eb-8a74-ccb2929cec69",
+ "contentSha256": "sha256:e57d6f5869576891b07b49df9521416e132a1d0d87226d3baeda16a38c30a8a5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 38: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f69eb1fb082595a639a821261721d897d5b94d4a200502379c374c39bda2b6f0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "histones-and-rna-interference",
+   "cancer-and-personalised-treatment",
+   "from-dna-replication-in-cells-to-pcr",
+   "identifying-alleles-from-band-patterns",
+   "insulin-from-modified-bacteria",
+   "adding-or-editing-genes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 67,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-lk/autopilot/walk-autopilot-transcript-67.json",
+   "finalSha256": "sha256:6779fd0e3b29618c1e63974328be1f381bce13a69b25d248ece898322df54b13",
+   "sha256": "sha256:5c4eb7496921ea25b3b9afc7a4398315343e47096cb42b905e413f053c35a498",
+   "bytes": 257704,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 38,
+   "firstGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+   "chosenBy": "backend",
+   "startedInTurn": 37
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+     "completed": true,
+     "turn": 41,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+     "completed": true,
+     "turn": 45,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+     "completed": true,
+     "turn": 48,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "50108500-7958-5954-b493-e89273649f8f",
+     "completed": true,
+     "turn": 51,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 46,
+   "conversation": 9,
+   "stoppedAtGoalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 47,
+   "newLearningSession": true,
+   "resumedAtGoalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "50d82e92-f83a-58eb-8a74-ccb2929cec69",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8a4962b80a56e450883ede3dc48af9a5e62b1246c158f72c05ae14d613f1a36e",
+    "rubricRevision": "sha256:2d406fd083d2066293d87eea93b8ee4e651055af8064c58d0b454cc1040a590a",
+    "fingerprint": "sha256:714c5b20b354b6526ba24a94db739b55dfa80d433d4a6b3e80257de00560793d",
+    "passedAt": "2026-12-25T10:05:25.823929Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 52,
+   "taskCoverage": 1,
+   "handedInTurn": 53,
+   "evaluatedInTurn": 53,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 53,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 53,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8a4962b80a56e450883ede3dc48af9a5e62b1246c158f72c05ae14d613f1a36e",
+    "rubricRevision": "sha256:2d406fd083d2066293d87eea93b8ee4e651055af8064c58d0b454cc1040a590a",
+    "fingerprint": "sha256:714c5b20b354b6526ba24a94db739b55dfa80d433d4a6b3e80257de00560793d",
+    "passedAt": "2026-12-25T10:05:25.823929Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1d0c84df-8040-5cab-8a7c-359366937e44",
+   "toTitle": "Insulinproduktion zwischen Restriktionskarte und Plasmidnachweis",
+   "to": {
+    "outside": true
+   },
+   "turn": 53,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 37,
+   "goalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 45,
+   "goalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "50108500-7958-5954-b493-e89273649f8f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 51,
+   "goalId": "50d82e92-f83a-58eb-8a74-ccb2929cec69",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 53,
+   "goalId": "1d0c84df-8040-5cab-8a7c-359366937e44",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:01:29.261Z",
+   "endedAt": "2026-12-25T10:03:21.742Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:03:22.562Z",
+   "endedAt": "2026-12-25T10:05:32.193Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "528a3cd3-4a4d-550d-939a-8dc8656446e4": "DNA gezielt verändern",
+  "374e6de5-0747-57cb-99e3-e50ccb371124": "Passende Bedingungen für rekombinante Proteinexpression erklären",
+  "27b22c33-908c-5fa8-9d9f-a08aff8da143": "Biotechnologische Medikamentenproduktion",
+  "50108500-7958-5954-b493-e89273649f8f": "Gentechnisch veränderte Organismen bewerten",
+  "50d82e92-f83a-58eb-8a74-ccb2929cec69": "Ein Wirkstoff für ein Wundgel",
+  "1d0c84df-8040-5cab-8a7c-359366937e44": "Insulinproduktion zwischen Restriktionskarte und Plasmidnachweis",
+  "4b407d23-5cc9-5351-ba96-5c35bbb05ed3": "Verblasste Schilder im Obstgarten",
+  "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b": "CRISPR/Cas erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.8812,
+  "learnerUsd": 0.4271,
+  "totalUsd": 1.3083
+ },
+ "startedAt": "2026-12-25T10:01:29.261Z",
+ "finishedAt": "2026-12-25T10:05:32.193Z",
+ "transcript": [
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A**\n\n**1. Schnittstelle und Bindungen**\n- E erkennt nur 5'-GAT ATC-3'. Die Folge GAC ATC unterscheidet sich an der dritten Base (C statt T). Dort passt die Erkennungsstelle nicht, also schneidet E nicht.\n- E schneidet beide Stränge genau in der Mitte, zwischen GAT und ATC. Dabei trennt es die Phosphodiesterbindungen im Zucker-Phosphat-Rückgrat, die Basenpaarung nicht. Es entstehen glatte Enden.\n\n**2. Fragmentlängen** (Gesamtlänge 960 bp)\n- Allel R: Es schneidet bei 210 und 510 (GAT ATC), bei 450 und 750 nicht (GAC). Die Fragmente sind 210, 300 (510−210) und 450 (960−510) bp.\n  Kontrolle: 210 + 300 + 450 = 960.\n- Allel S: Es schneidet bei 450 und 750. Die Fragmente sind 450, 300 (750−450) und 210 (960−750) bp.\n  Kontrolle: 450 + 300 + 210 = 960.\n- Allel T: Es schneidet bei 210 und 750. Die Fragmente sind 210, 540 (750−210) und 210 (960−750) bp.\n  Kontrolle: 210 + 540 + 210 = 960.\n\nR und S ergeben also im Gel dieselben Banden (450, 300, 210). T ergibt 540 und 210.\n\n**3. Reihenfolge der Marker**\n- DNA ist durch die Phosphatgruppen im Rückgrat negativ geladen. Sie wandert im elektrischen Feld von den Taschen am Minuspol zum Pluspol.\n- Das Gel wirkt wie ein Sieb. Lange Fragmente werden stärker gebremst und bleiben nahe an den Taschen. Kurze Fragmente wandern weiter.\n- Von den Taschen aus liegen die Marker daher in der Reihenfolge 540, 450, 300, 210 bp.\n\n**4. Genotypen**\n- P hat Banden bei 540 und 210 bp, aber nicht bei 450 und 300.\n  - 540 bp kommt nur bei T vor, also ist T vorhanden.\n  - R und S würden 450 und 300 bp liefern, die fehlen. Beide Kopien sind also T.\n  - P ist **TT**. Die zwei 210-bp-Fragmente pro Kopie liegen auf einer Höhe.\n- Q hat alle vier Banden (540, 450, 300, 210).\n  - 540 bp verlangt T.\n  - 450 und 300 bp verlangen R oder S.\n  - 210 bp passt zu allen Allelen.\n  - Möglich sind **RT** oder **ST**. Aus den Banden lässt sich nicht entscheiden, welches. RS, TT, RR und SS scheiden aus. RS hätte kein 540, TT hätte kein 450 und 300, RR und SS hätten kein 540.\n- Die am weitesten gewanderte Bande (210 bp) tritt bei R, S und T auf. Sie verrät nur, dass bei beiden Bäumen mindestens ein Allel 210-bp-Fragmente liefert, was immer der Fall ist. Zum Genotyp sagt sie nichts. Da die Helligkeit nicht erfasst wurde, hilft auch die Bandenstärke nicht.\n\n**Aufgabe B**\n\n**5. Verzeichnis-Eintrag**\n- F schneidet nur R, und zwar nach 360 bp. Das gibt Fragmente von 360 und 600 bp (Kontrolle: 360 + 600 = 960). S und T bleiben mit 960 bp ungeschnitten.\n- U hat Banden bei 960, 600 und 360 bp.\n- **Satz 1 („U trägt R“) stimmt.** 600 und 360 bp können nur aus einem geschnittenen R stammen, weil S und T keine Erkennungsstelle für F haben.\n- **Satz 2 („die 960-bp-Bande beweist, dass R nur einmal vorkommt“) ist nicht belegt.** Die 960-bp-Bande kann aus zwei Quellen stammen:\n  - von einem Allel S oder T, das nie geschnitten wird, oder\n  - von R-Exemplaren, die F nicht geschnitten hat. Das ist laut Aufgabe unbekannt.\n- Mögliche Genotypen sind daher **RS, RT und RR**. RR gilt nur, wenn F einen Teil der R-Exemplare nicht geschnitten hat. Wäre die Spaltung vollständig, blieben nur RS und RT. Zwischen S und T kann man mit F nicht unterscheiden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten.** Die Prüfung ist bestanden. Nach meiner Bewertung ist „Verblasste Schilder im Obstgarten“ gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **Fragmentlängen (3/3):** Du hast richtig erkannt, dass E nur bei GAT ATC schneidet. Bei GAC ATC fehlt durch das C an der dritten Stelle die Erkennungsstelle. Du hast die Phosphodiesterbindungen im Zucker-Phosphat-Rückgrat als Schnittstelle genannt. Die Längen sind richtig: R mit 210, 300 und 450 bp, S mit 450, 300 und 210 bp, T mit 210, 540 und 210 bp. Die Summen hast du für alle drei Allele geprüft. Das war mehr als verlangt.\n- **Bandenreihenfolge (3/3):** Du hast die negative Ladung auf die Phosphatgruppen zurückgeführt. Dazu kommt die Wanderung zum Pluspol und das Bremsen der langen Stücke durch die Gelporen. Die Reihenfolge 540, 450, 300 und 210 bp ist damit richtig begründet.\n- **Genotypen von P und Q (3/3):** P ist TT. Dafür hast du 540 bp als Beleg für T genutzt. Das Fehlen von 450 und 300 bp schließt R und S aus. Bei Q bleiben RT und ST, und du hast die übrigen Kombinationen einzeln ausgeschlossen. Die 210-bp-Bande kommt bei allen Allelen vor und sagt deshalb allein nichts über den Genotyp.\n- **Baum U (3/3):** Die Banden bei 360 und 600 bp belegen R. Satz 1 stimmt also. Die 960-bp-Bande kann von S oder T stammen. Sie kann aber auch von R-Exemplaren stammen, die F nicht geschnitten hat. Satz 2 ist deshalb nicht belegt. Du hast RS, RT und RR als mögliche Genotypen angegeben und die Bedingung für RR genannt.\n\nMit der Musterlösung gab es keine inhaltlichen Abweichungen. Die Abgabe war vollständig und gut begründet.\n\nAls Nächstes steht das Lernziel „DNA gezielt verändern“ an. Dabei geht es darum, wie Fremd-DNA mit Plasmiden oder Viren in Wirtszellen gelangt und wie daraus Klone entstehen. Passt das für dich, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b407d23-5cc9-5351-ba96-5c35bbb05ed3",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe mich im Toolnamen vertippt. Ich versuche es mit dem richtigen Namen noch einmal.",
+    "Dein aktives Lernziel: DNA gezielt verändern\n\nKurz zum Kontext: In der Apotheke gibt es Insulin, das manche Hersteller mit Bakterien gewinnen. Wie kommt ein Bakterium an ein Stück menschlicher Erbinformation? Und warum tragen später so viele seiner Nachkommen dasselbe Stück?\n\nHier ist die Aufgabe dazu:\n\n**Zwei Familien von Hefezellen**\n\nIn einem erfundenen Modell nimmt eine Hefezelle ein Plasmid mit einem fremden Gen auf. Das Gen enthält die Bauanleitung für ein Protein, das an der Bildung eines Farbstoffs mitwirkt. Bei der ersten Teilung erhält nur die Tochterzelle P Plasmide. Die andere Tochterzelle Q erhält keines. Die Ringe bleiben eigenständig. Danach bekommt jede Tochter einer Zelle mit Plasmiden Kopien der Ringe. Von außen kommt keine DNA hinzu.\n\n1. Wie kam das Gen in die erste Zelle?\n2. Wie wird es danach in einer der beiden Familien kloniert?\n3. Warum zeigt eine Untersuchung allein der Chromosomen beider Familien den Unterschied hier nicht?\n\nDu kannst gern mit deiner ersten Idee anfangen. Wenn du unsicher bist, erkläre ich dir die Begriffe Plasmid, Vektor und Klon zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f53d0a0b-d9b8-5012-92b5-3a021ab6c30b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+      "expectedStateVersion": "23"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei 1 wurde das Gen wohl mit einem Plasmid als Vektor in die Hefezelle gebracht, vielleicht mit Restriktionsenzymen und Ligase in das Plasmid eingebaut und dann von der Zelle aufgenommen. Bei 2 vermehrt sich die Zelle mit Plasmid durch Teilung, und die Plasmide werden vorher kopiert, sodass die Nachkommen (Klon) dasselbe Gen tragen. Bei 3 bin ich unsicher, vermutlich weil das Gen nicht auf den Chromosomen liegt, sondern auf dem Plasmid. Kannst du mir Plasmid, Vektor und Klon trotzdem kurz an einem Beispiel erklären?",
+   "coach": [
+    "Deine ersten Ideen gehen schon in die richtige Richtung. Hier die drei Begriffe an einem Beispiel.\n\n**Beispiel: ein Rezeptzettel in einem Kopierer-Umschlag**\n- **Plasmid:** Der kleine DNA-Ring neben dem Chromosom. Stell dir einen Zettel vor, der in einem eigenen Umschlag steckt. Die Zelle kann ihn kopieren, ohne das dicke Rezeptbuch (das Chromosom) anzufassen.\n- **Vektor:** Das Transportmittel für fremde DNA. Ein Plasmid (oder ein verändertes Virus) wird zum Vektor, wenn man ein fremdes Gen in den Ring einbaut. Es ist wie ein Umschlag, in den man ein zusätzliches Rezept legt, bevor man ihn zustellt. Der Ring mit dem Einbau heißt dann rekombinantes Plasmid. Die Zelle, die ihn aufnimmt, ist die Wirtszelle.\n- **Klon:** Alle Nachkommen, die von einer einzigen Zelle abstammen und denselben Ring geerbt haben. Der Ring wird bei jeder Teilung kopiert, und mit ihm der eingefügte Abschnitt.\n\n**Zu deiner dritten Frage:** Dein Gedanke stimmt schon. Das Gen sitzt auf dem Ring und nicht auf dem Chromosom. Das Ergebnis erkennst du nur, wenn du erklärst, was ein Chromosomenvergleich in P-Familie und Q-Familie findet. Die Aufgabe sagt dazu: Die Ringe bleiben eigenständig, und von außen kommt keine DNA hinzu.\n\nVersuch es jetzt gern noch einmal in deinen eigenen Worten. Du kannst deine Antworten auf 1 und 2 dabei schärfen und 3 vollständig begründen:\n- Wie genau kam das Gen in die Zelle? Du hast Restriktionsenzym und Ligase genannt. Sag dazu, wo das Gen danach liegt.\n- Warum tragen die Nachkommen von P das Gen, aber die von Q nicht?\n- Was würde ein Vergleich der Chromosomen beider Familien zeigen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier ein neuer Versuch in meinen Worten:\n\n**1. Wie kam das Gen in die erste Zelle?**\nDas fremde Gen wurde mit einem Restriktionsenzym aus seiner DNA herausgeschnitten. Das Plasmid wurde mit demselben Enzym aufgeschnitten, sodass passende Enden entstehen. Die Ligase hat das Gen dann in den Ring eingefügt. So entsteht ein rekombinantes Plasmid. Die Hefezelle (die Wirtszelle) hat diesen Ring aufgenommen. Das Gen liegt danach auf dem Plasmid, also im Zellplasma, und nicht in einem Chromosom.\n\n**2. Wie wird es danach klont?**\nVor jeder Teilung wird das Plasmid kopiert, und damit auch das Gen. Bei der Teilung der Zelle mit Plasmiden bekommen beide Töchter Kopien der Ringe. Alle Nachkommen dieser Zelle bilden einen Klon, weil sie von einer einzigen Zelle abstammen und dasselbe Gen tragen. Das ist die P-Familie. Q bekam bei der ersten Teilung kein Plasmid. Weil von außen keine DNA hinzukommt, kann Q das Gen nicht mehr bekommen, und auch ihre Nachkommen haben es nicht.\n\n**3. Warum zeigt der Chromosomenvergleich den Unterschied nicht?**\nDie Ringe bleiben eigenständig. Das Gen wurde also nicht in ein Chromosom eingebaut. Die Chromosomen von P und Q sind deshalb gleich, weil beide Familien von derselben Ausgangszelle abstammen und die gleichen Chromosomen geerbt haben. Der Unterschied liegt nur im Plasmid. Den Unterschied sieht man erst, wenn man die Plasmide untersucht oder prüft, ob der Farbstoff gebildet wird. P bildet ihn, Q nicht.\n\nHabe ich das so richtig begründet?",
+   "coach": [
+    "Ja, das ist gut begründet, und du hast es selbstständig zusammengesetzt. Das stimmt daran:\n\n- **Aufnahme:** Das Gen liegt als Teil des rekombinanten Plasmids in der Zelle. Restriktionsenzym und Ligase hast du richtig eingeordnet.\n- **Klonierung:** Das Plasmid wird kopiert und an beide Töchter weitergegeben. Q geht leer aus, und weil keine DNA von außen kommt, bekommen auch ihre Nachkommen das Gen nicht.\n- **Chromosomenvergleich:** Die Chromosomen von P und Q sind gleich. Der Unterschied liegt nur im Ring und zeigt sich am Farbstoff.\n\nEine kleine Schärfung: Bei P ist nicht jede spätere Zelle zwingend gleich \"ausgestattet\". Entscheidend ist, dass jede Zelle den Ring von ihrer Mutterzelle erben muss. Das hast du im Kern schon so beschrieben.\n\nEine Lücke bleibt noch. Fremd-DNA kommt nicht nur mit Plasmiden in Wirtszellen, sondern auch mit veränderten Viren. Dazu die nächste Aufgabe:\n\n**Ein Virus als Fähre**\n\nIn einem erfundenen Modell wird ein Virus so verändert, dass es ein fremdes Gen trägt. Es infiziert eine Wirtszelle und gibt seine DNA mit dem Gen in die Zelle ab. Die Zelle kopiert diese DNA und teilt sich, und die Töchter erhalten das Gen.\n\n1. Wie gelangt das Gen mit dem Virus in die Wirtszelle? Welche Rolle hat das Virus, und wie heißt es in diesem Zusammenhang?\n2. Warum entsteht aus der infizierten Zelle ein Klon, der das Gen trägt, und warum tragen es nicht alle Zellen in der Umgebung?\n3. Was ist die Gemeinsamkeit mit dem Plasmid-Beispiel? Nenne außerdem einen Unterschied beim Weg in die Zelle."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wie gelangt das Gen mit dem Virus in die Wirtszelle?**\nDas fremde Gen wird in die DNA des Virus eingebaut, wahrscheinlich wieder mit Restriktionsenzym und Ligase. Das Virus heftet sich an die Wirtszelle, infiziert sie und gibt seine DNA mit dem Gen in die Zelle ab. Hier ist das Virus der Vektor, also das Transportmittel (eine Art Fähre) für das Gen. Es ist ein veränderter Virus, der keine eigene Krankheit auslösen soll, sondern nur das Gen liefert.\n\n**2. Warum entsteht ein Klon, und warum haben nicht alle Zellen in der Umgebung das Gen?**\nDie Zelle kopiert die Virus-DNA mit dem Gen vor der Teilung, und bei der Teilung erhalten beide Töchter eine Kopie. Alle Nachkommen dieser einen infizierten Zelle tragen das Gen und bilden damit einen Klon. Die Nachbarzellen wurden nicht infiziert, haben also keine Virus-DNA erhalten. Von außen kommt sonst keine DNA hinzu, und die Gen-Kopien werden nur an die Töchter der infizierten Zelle weitergegeben. Deshalb tragen es nicht alle Zellen in der Umgebung.\n\n**3. Gemeinsamkeit und Unterschied zum Plasmid-Beispiel**\nGemeinsamkeit: In beiden Fällen ist der Vektor das Transportmittel für das fremde Gen, und das Gen wird zusammen mit der Vektor-DNA kopiert und an die Töchter weitergegeben. Dadurch entsteht ein Klon. Unterschied beim Weg in die Zelle: Das Plasmid wird von der Wirtszelle als DNA-Ring aufgenommen. Das Virus dagegen infiziert die Zelle aktiv, indem es sich an sie bindet und seine DNA hineinbringt.\n\nBin ich damit richtig, oder fehlt noch etwas Wichtiges, zum Beispiel ob die Virus-DNA im Plasma bleibt oder in ein Chromosom eingebaut wird?",
+   "coach": [
+    "Ja, das ist richtig begründet, und ich habe das Lernziel „DNA gezielt verändern“ als gemeistert gespeichert.\n\n**Was du allein gezeigt hast:**\n- **Plasmid:** Du hast erklärt, wie das Gen mit Restriktionsenzym und Ligase in den Ring kommt und warum es dann nicht im Chromosom liegt. Außerdem hast du begründet, warum P einen Klon bildet und Q nicht. Deshalb zeigt der Chromosomenvergleich den Unterschied nicht.\n- **Virus:** Du hast beschrieben, wie ein verändertes Virus als Vektor das Gen in die Zelle bringt. Die Nachbarzellen bekommen das Gen nicht, weil sie nicht infiziert wurden.\n- **Vergleich:** Gemeinsam ist beiden Vektoren, dass das Gen zusammen mit der Vektor-DNA kopiert und weitergegeben wird. Beim Weg in die Zelle nimmt die Zelle das Plasmid als Ring auf, während das Virus die Zelle aktiv infiziert.\n\n**Zu deiner Rückfrage:** Ob die Virus-DNA im Plasma bleibt oder in ein Chromosom eingebaut wird, hängt vom Virus-Modell ab. Das war für diese Aufgabe nicht nötig. Wenn sie ins Chromosom eingebaut wird, wird sie mit diesem kopiert und weitergegeben. Das ist ein guter Gedanke für später.\n\nAls Nächstes steht „Passende Bedingungen für rekombinante Proteinexpression erklären“ an. Dabei geht es darum, warum ein Bakterium mit dem Gen das Protein noch nicht bilden muss. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "528a3cd3-4a4d-550d-939a-8dc8656446e4",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Passende Bedingungen für rekombinante Proteinexpression erklären\n\nStell dir eine Insulinfabrik vor, die zwei Bakterienarten untersucht. Beide tragen dasselbe Plasmid mit der Bauanleitung für eine Insulinvorstufe. Trotzdem findet man die Vorstufe nur in der Probe einer Art. Wie kann das sein?\n\nHier ist die Aufgabe dazu:\n\n**Ein dunkler Fleck**\n\nEin Bakterium trägt im Modell ein Plasmid mit dem Gen für ein Leuchtprotein. Die RNA-Polymerase erkennt den Promotor. Die Ribosomen können an der mRNA starten. Das Protein leuchtet aber erst, wenn es richtig gefaltet ist. Ein Fleck aus solchen Zellen bleibt im Test dunkel.\n\n1. Erkläre, wie die Signale auf dem Weg von der DNA zur Aminosäurekette wirken.\n2. Beweist der dunkle Fleck trotz nachgewiesener DNA, dass keine Kette entstanden ist?\n3. Ein weiterer Test erkennt die vollständige Kette unabhängig von ihrer Faltung. Welcher Befund würde die Vermutung „Es fehlt nur die richtige Faltung“ stützen, und was bliebe unsicher?\n\nFang gern mit deiner ersten Idee an. Wenn du möchtest, erkläre ich dir vorher Promotor und Startsignal an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Der Promotor lässt die RNA-Polymerase die mRNA herstellen und das Startsignal lässt das Ribosom die Aminosäurekette bauen. Der dunkle Fleck beweist deshalb wohl nicht, dass keine Kette entstanden ist, weil sie auch falsch gefaltet sein könnte. Bei Teil 3 bin ich unsicher. Kannst du mir bitte Promotor und Startsignal vorher kurz an einem Beispiel erklären?",
+   "coach": [
+    "Deine Ideen stimmen im Kern. Hier die Erklärung an einem Beispiel.\n\n**Beispiel: Eine Küche mit Rezeptbuch**\n- **Promotor:** Das ist das Lesezeichen vor dem Rezept. Die RNA-Polymerase (mit ihren Helfern) setzt dort an und schreibt das Rezept als Abschrift, die mRNA, ab. Wird das Lesezeichen nicht erkannt, gibt es keine Abschrift, und es entsteht gar keine mRNA.\n- **Startsignal auf der mRNA:** Das ist die Markierung „Hier anfangen zu kochen“. Eine Bindungsstelle hilft dem Ribosom, das richtige Startcodon zu finden. Dort beginnt es, Aminosäuren zur Kette zu verknüpfen. Verfehlt das Ribosom den Start, gibt es mRNA, aber keine Kette.\n- **Faltung:** Die fertige Kette ist wie Teig, der noch in die richtige Form muss. Manche Proteine, etwa ein Leuchtprotein, funktionieren erst, wenn sie richtig gefaltet sind. Eine Kette kann also vorhanden sein, ohne dass der Fleck leuchtet.\n\n**Zu deiner ersten Idee:** Du hast die Rollen richtig verteilt. Der Promotor gehört zum Abschreiben (Transkription), das Startsignal zum Übersetzen (Translation). Der Satz „Der dunkle Fleck beweist nicht, dass keine Kette entstanden ist“ stimmt. Begründe das noch, indem du die Aussagekraft der drei Befunde unterscheidest:\n- DNA nachgewiesen\n- Kette nachgewiesen\n- Leuchten\n\n**Zu Teil 3:** Überlege, was der Kettentest zeigen kann:\n- Ist die Kette vorhanden, obwohl nichts leuchtet?\n- Ist sie nicht vorhanden?\n- Was folgt jeweils für die Vermutung „Es fehlt nur die richtige Faltung“?\n- Was wäre dann noch nicht geklärt, zum Beispiel ob die Kette tatsächlich falsch gefaltet ist?\n\nVersuch es noch einmal in eigenen Worten, als zusammenhängende Antwort auf 1 bis 3."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wie wirken die Signale auf dem Weg von der DNA zur Aminosäurekette?**\nDie RNA-Polymerase erkennt den Promotor vor dem Gen und schreibt das Gen als mRNA ab (Transkription). Ohne erkannten Promotor gäbe es keine mRNA. Das Ribosom bindet an der Bindungsstelle der mRNA, findet das Startcodon und verknüpft ab dort Aminosäuren zur Kette (Translation). Ohne dieses Startsignal gäbe es mRNA, aber keine Kette. In der Aufgabe sind beide Signale in Ordnung, also kann eine Kette entstehen. Danach muss sie noch richtig gefaltet werden, sonst leuchtet sie nicht.\n\n**2. Beweist der dunkle Fleck, dass keine Kette entstanden ist?**\nNein. Die drei Befunde sagen Unterschiedliches:\n- DNA nachgewiesen: Das Gen ist in den Zellen vorhanden. Es sagt nichts darüber, ob es abgelesen wird.\n- Kette nachgewiesen: Transkription und Translation haben stattgefunden. Es sagt aber nichts über die Faltung.\n- Leuchten: Die Kette ist vorhanden und richtig gefaltet.\n\nDunkel heißt also nur: nicht funktionsfähig leuchtend. Ursachen können sein: keine mRNA, keine Kette oder eine falsch gefaltete Kette. Der dunkle Fleck allein entscheidet das nicht.\n\n**3. Was sagt der Kettentest?**\n- Kette vorhanden, aber nichts leuchtet: Das stützt die Vermutung „Es fehlt nur die Faltung“, denn Promotor und Start haben dann funktioniert. Unsicher bleibt, ob die Kette wirklich falsch gefaltet ist. Es könnte auch eine andere Ursache geben, etwa dass die Kette verändert oder unvollständig funktionsfähig ist, obwohl der Test sie erkennt. Das müsste man mit einem weiteren Test klären.\n- Keine Kette: Die Vermutung wäre widerlegt. Dann liegt das Problem früher, bei Transkription oder Translation. Weil laut Aufgabe Promotor und Start erkannt werden, wäre das überraschend, und man müsste nach einer anderen Ursache suchen, zum Beispiel dass die Kette sofort abgebaut wird.\n\nIst das so richtig begründet?",
+   "coach": [
+    "Ja, das ist gut begründet. Du hast Promotor mit Transkription und Startsignal mit Translation richtig verbunden. Außerdem hast du DNA-Nachweis, Kettennachweis und Leuchten sauber nach Aussagekraft getrennt. Auch deine Überlegung zu Teil 3 stimmt. Ist die Kette vorhanden, stützt das die Faltungs-Vermutung. Ob die Faltung wirklich die Ursache ist, bleibt aber offen.\n\nNoch nicht gezeigt hast du, warum der **Wirt** zum Vektor passen muss. Dazu die nächste Aufgabe:\n\n**Zwei Bakterienarten, ein Plasmid**\n\nIm Modell tragen zwei Bakterienarten, A und B, dasselbe Plasmid mit dem Gen für eine Insulinvorstufe. Ein Test, der gezielt die Vorstufe als Protein nachweist, ist nur bei A positiv. Bei B ist er negativ, obwohl der DNA-Nachweis für das Plasmid positiv ist.\n\n1. Nenne eine mögliche Ursache bei B, die den Promotor betrifft. Erkläre, warum dann auch das intakte Ribosom nichts bilden kann.\n2. Das Gen stammt aus menschlicher DNA. Warum würde man für das Bakterium eher die cDNA der reifen mRNA statt des Gens mit Introns einsetzen?\n3. Wie würdest du mit dem Proteintest absichern, dass das Signal wirklich von der Vorstufe kommt? Welche Kontrollproben nimmst du, und was soll jede zeigen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ursache bei B (Promotor)**\nMöglich ist, dass der Promotor auf dem Plasmid zu A passt, aber nicht zur RNA-Polymerase von B. Dann setzt die Polymerase dort nicht an, und es entsteht keine mRNA. Das Ribosom kann trotzdem nichts bilden, auch wenn es und das Startsignal intakt sind. Es braucht die mRNA als Matrize und liest nur, was abgeschrieben wurde. Der positive DNA-Nachweis zeigt nur, dass das Plasmid in B vorhanden ist, nicht, dass das Gen abgelesen wird.\n\n**2. Warum cDNA statt Gen mit Introns?**\nMenschliche Gene haben Introns, die in der Zelle beim Spleißen aus der Prä-mRNA herausgeschnitten werden. Bakterien haben dafür in der Regel keine passende Spleiß-Maschinerie. Mit dem Gen samt Introns bliebe die mRNA unreif. Die Introns könnten das Leseraster verschieben oder ein Stoppcodon enthalten, sodass keine richtige Vorstufe entsteht. Die cDNA wird mit reverser Transkriptase aus der reifen mRNA hergestellt und enthält nur die Exons. Das Bakterium kann sie direkt ablesen. Dazu braucht sie noch einen Promotor und eine Ribosomen-Bindungsstelle, die zum Bakterium passen.\n\n**3. Absicherung mit dem Proteintest**\n- **Positivkontrolle:** gereinigte Insulinvorstufe oder eine bekannte positive Probe. Sie soll zeigen, dass der Test die Vorstufe überhaupt erkennt.\n- **Negativkontrolle 1:** Bakterien derselben Art ohne Plasmid. Sie sollen zeigen, dass keine Eigenproteine des Wirts ein Signal geben.\n- **Negativkontrolle 2:** Bakterien mit einem Plasmid ohne das Gen (leerer Vektor). Es soll zeigen, dass nicht das Plasmid selbst das Signal macht, sondern das Gen.\n- **Leerprobe:** nur Puffer, um zu prüfen, ob der Test von selbst ein Signal gibt.\n- **Größenkontrolle:** Wenn der Test das erlaubt, prüfe ich, ob das Signal bei der erwarteten Größe der Vorstufe liegt. Ein Signal an einer anderen Stelle würde auf etwas anderes hinweisen.\n\nWenn A positiv und alle Negativkontrollen negativ sind, kommt das Signal von der Vorstufe. Dass B negativ ist, würde ich dann nicht als „kein Gen“ deuten, sondern als „nicht abgelesen“, zum Beispiel wegen des Promotors. Das ließe sich mit einem zu B passenden Promotor weiter prüfen.\n\nIst das so richtig begründet, oder fehlt noch etwas Wichtiges?",
+   "coach": [
+    "Ja, das ist richtig begründet. In meiner Einschätzung ist das Lernziel „Passende Bedingungen für rekombinante Proteinexpression erklären“ damit gemeistert, und ich habe es gespeichert.\n\n**Was du allein gezeigt hast:**\n- **Promotor und Wirt:** Der Promotor muss zur RNA-Polymerase des Wirts passen. Sonst entsteht keine mRNA, und das intakte Ribosom hat keine Vorlage. Der DNA-Nachweis zeigt nur, dass das Plasmid vorhanden ist.\n- **cDNA:** Bakterien können Introns nicht herausschneiden. Deshalb nimmt man die cDNA der reifen mRNA, die nur Exons enthält. Auch Promotor und Ribosomen-Bindungsstelle müssen zum Bakterium passen.\n- **Nachweis:** Mit Positiv-, Negativ- und Leerkontrollen sowie dem Größenvergleich sicherst du ab, dass das Signal wirklich von der Vorstufe kommt.\n- **Aussagekraft:** DNA-Befund, Kettennachweis und Leuchten sagen Unterschiedliches. Ein negativer Befund bei B bedeutet deshalb „nicht abgelesen“ und nicht „Gen fehlt“.\n\nAls Nächstes steht „Biotechnologische Medikamentenproduktion“ an. Es geht darum, wie aus einer Insulinvorstufe im Tank ein geprüftes Arzneimittel wird. Passt es für dich weiterzumachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "374e6de5-0747-57cb-99e3-e50ccb371124",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Lernzeit heute. Du hast zwei Lernziele geschafft. Wenn du weitermachen möchtest, starte einfach wieder über skillpilot.com mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biotechnologische Medikamentenproduktion\n\nDu kannst an dieser Stelle weiterlernen. Hier ist die Aufgabe dazu.\n\n**Ein Protein für Augentropfen**\n\nIn einem erfundenen Beispiel bilden veränderte Hefezellen in einem Tank ein Protein für Augentropfen. Das Protein bleibt in den Zellen. In einem Test schützt es einen empfindlichen Stoff vor dem Zerfall.\n\n- Bei gleichem Ausgangswert bleiben ohne Protein 15 % des Stoffes erhalten.\n- Mit einem bekannten, wirksamen Protein bleiben 85 % erhalten.\n- Mit einer gleich großen Menge des gereinigten Proteins aus dem Tank bleiben 82 % erhalten.\n- Alle übrigen Bedingungen sind gleich.\n\n**Deine Aufgabe:**\n1. Erläutere den Weg vom eingefügten Gen bis zum gereinigten Protein.\n2. Was zeigen die beiden Vergleiche über die Wirkung?\n3. Warum sagen die Daten noch nicht, wie wirksam die fertigen Tropfen am Auge wären?\n\nSchreib einfach auf, was du schon weißt. Wenn du an einer Stelle unsicher bist, erkläre ich dir gern den fehlenden Teil."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "50108500-7958-5954-b493-e89273649f8f"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg vom Gen zum gereinigten Protein**\n\n- Zuerst wird das Gen für das Protein isoliert oder synthetisiert und mit Restriktionsenzymen in einen Vektor (z. B. ein Plasmid) eingebaut. Ligasen verbinden die Enden. Der Vektor trägt auch einen Promotor, der in Hefe funktioniert, und meist ein Markergen.\n- Dann wird der Vektor in die Hefezellen eingebracht (Transformation). Zellen, die ihn aufgenommen haben, werden über den Marker ausgewählt, z. B. durch eine Resistenz oder einen Nährstoff, den sie selbst herstellen können.\n- In den Hefezellen wird das Gen abgelesen (Transkription zur mRNA). Die mRNA wird an den Ribosomen in das Protein übersetzt (Translation). Hefe ist ein Eukaryot, daher kann sie das Protein auch gut falten und verändern.\n- Die Zellen vermehren sich im Tank (Fermenter) bei kontrollierter Temperatur, Nährstoffzufuhr und Belüftung.\n- Weil das Protein in den Zellen bleibt, müssen die Zellen danach abgetrennt (z. B. Zentrifugation) und aufgeschlossen werden. Dann trennt man Zellreste ab und reinigt das Protein, z. B. durch Chromatografie.\n\n**2. Was die beiden Vergleiche zeigen**\n\n- Ohne Protein bleiben 15 % erhalten, mit dem gereinigten Protein 82 %. Das Protein schützt den Stoff also deutlich: +67 Prozentpunkte. Der Effekt kommt vom Protein, weil alle übrigen Bedingungen gleich sind.\n- Mit dem bekannten Protein bleiben 85 % erhalten, mit dem Tank-Protein 82 %. Das sind 3 Prozentpunkte Unterschied. Das Tank-Protein wirkt also fast so gut wie das bekannte, ist wahrscheinlich funktionsfähig und richtig gefaltet. Ob die 3 Punkte ein echter Unterschied sind oder nur Messschwankung, kann ich ohne Wiederholungen nicht sagen.\n\n**3. Warum das noch nichts über die Tropfen am Auge sagt**\n\n- Der Test lief nur im Reagenzglas mit einem Stoff. Am Auge gibt es Tränenflüssigkeit, Enzyme, einen anderen pH-Wert, Temperatur und Blinzeln, das die Tropfen verdünnt und abtransportiert.\n- Die fertigen Tropfen enthalten noch Zusatzstoffe (z. B. Konservierung, Puffer), die das Protein beeinflussen könnten. Auch die Haltbarkeit bei Lagerung ist offen.\n- Unklar sind außerdem Verträglichkeit und Sicherheit: Reste von Hefe-Bestandteilen könnten Reizungen oder Immunreaktionen auslösen. Dafür braucht es Tests an Zellen und klinische Studien am Menschen.\n- Auch die Dosis am Auge und die Wirkdauer sind nicht bekannt.\n\nDas ist meine Antwort. Wo bin ich unsicher? Bei Punkt 2 bin ich mir nicht sicher, ob man die 3 Prozentpunkte so einordnen darf.",
+   "coach": [
+    "Das Lernziel „Biotechnologische Medikamentenproduktion“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Vom Gen zum Protein:** Du hast den ganzen Weg erklärt. Er reicht von Gen, Vektor und Transformation über Transkription und Translation in vielen vermehrten Hefezellen bis zum gereinigten Protein. Dass das Protein in den Zellen bleibt, hast du richtig als Grund dafür genannt, die Zellen abzutrennen und aufzuschließen.\n- **Beide Vergleiche:** Du hast sie sauber ausgewertet. Die 67 Prozentpunkte gegenüber „ohne Protein“ zeigen die Wirkung. Die 3 Punkte Abstand zum bekannten Protein hast du vorsichtig eingeordnet.\n- **Grenze der Aussage:** Du hast klar begründet, warum der Test nichts über die fertigen Tropfen am Auge sagt. Dazu nanntest du Tränenflüssigkeit, Zusatzstoffe, Verträglichkeit und Dosis.\n\nZu deiner Unsicherheit bei Punkt 2: Deine Einordnung der 3 Prozentpunkte stimmt. Ohne Wiederholungsmessungen lässt sich nicht sagen, ob der Unterschied echt ist oder nur Messschwankung. Mehr als „fast so wirksam“ geben diese Daten nicht her.\n\nAls Nächstes steht „Gentechnisch veränderte Organismen bewerten“ an. Dabei geht es darum, ein Beispiel wie insulinproduzierende Bakterien zu analysieren und zu bewerten. Passt es dir, damit weiterzumachen, oder möchtest du noch beim jetzigen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27b22c33-908c-5fa8-9d9f-a08aff8da143",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50108500-7958-5954-b493-e89273649f8f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50108500-7958-5954-b493-e89273649f8f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gentechnisch veränderte Organismen bewerten\n\nHier geht es darum, ein Beispiel wie insulinproduzierende Bakterien zu analysieren und zu bewerten. Zuerst trennst du die Fragen sauber. Danach liest du die Daten vorsichtig und fällst ein begründetes Urteil.\n\n**Ein Protein für Käse**\n\nEin erfundener Betrieb gewinnt aus Kälbermägen ein Protein. Es lässt Milch bei der Käseherstellung fest werden. Veränderte Hefen können dasselbe Protein ebenfalls bilden.\n\n- Für die gleiche Menge gereinigten Proteins kostet der bisherige Weg 140 EUR, der neue 165 EUR.\n- Beide Produkte wirken gleich gut.\n- Bei der Hefe entfällt der Einsatz von Kälbermägen.\n- Über den Energiebedarf ist nichts bekannt.\n\n**Deine Aufgabe:**\n1. Welche Folgen hätte ein Wechsel für die Kosten und für die Nutzung tierischer Rohstoffe?\n2. Würdest du wechseln? Begründe, welche Folge dir wichtiger ist.\n3. Lässt sich schon sagen, dass das neue Verfahren die Umwelt weniger belastet?\n\nSchreib auf, wie du es siehst. Es gibt hier kein einzig richtiges Urteil. Wichtig ist, dass du zeigst, was die Angaben hergeben und was noch fehlt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "50108500-7958-5954-b493-e89273649f8f",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50108500-7958-5954-b493-e89273649f8f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Folgen eines Wechsels**\n\n- Kosten: Der neue Weg kostet 165 EUR statt 140 EUR. Das sind 25 EUR mehr, also etwa 17,9 % (25 : 140 ≈ 0,179). Rechnung: 165 − 140 = 25. Das gilt für die gleiche Menge gereinigten Proteins.\n- Tierische Rohstoffe: Bei der Hefe entfällt der Einsatz von Kälbermägen. Das Protein ist dasselbe und wirkt gleich gut, also entsteht kein Nachteil bei der Qualität.\n\n**2. Würde ich wechseln?**\n\nIch würde wechseln, wenn der Betrieb den Mehrpreis tragen kann. Mir ist wichtiger, dass keine Kälbermägen mehr gebraucht werden, denn das ist ein klarer Vorteil, während 25 EUR Mehrkosten bei gleicher Wirkung überschaubar sind. Das ist aber eine Wertung. Wer stark auf den Preis achten muss, kann anders entscheiden. Die Angaben sagen nicht, wie viel Protein der Betrieb braucht. Bei großen Mengen summieren sich die 25 EUR. Ich würde deshalb vorsichtig starten, etwa mit einem Teil der Produktion. Ob Käse mit dem Hefeprotein gleich schmeckt und von Kunden akzeptiert wird, ist ebenfalls nicht angegeben.\n\n**3. Weniger Umweltbelastung?**\n\nNein, das lässt sich noch nicht sagen. Der Wegfall der Kälbermägen ist nur ein Teil. Bei der Hefe brauchen Tank, Nährstoffe, Belüftung, Temperaturkontrolle und Reinigung Energie, und über den Energiebedarf ist nichts bekannt. Es fehlen auch Angaben zu Wasserverbrauch, Nährstoffen für die Hefe (woher kommt der Zucker?), Abfällen und dem Energiebedarf des bisherigen Wegs. Außerdem sind Kälbermägen ein Nebenprodukt der Fleischerzeugung. Dass sie wegfallen, spart also nicht automatisch Tiere ein, denn die Kälber werden ohnehin geschlachtet. Der höhere Preis könnte auf mehr Aufwand hindeuten, ist aber kein Beweis für eine höhere Umweltbelastung. Für eine Aussage bräuchte man einen Vergleich beider Verfahren über den ganzen Weg, zum Beispiel Energie, Wasser und Treibhausgase pro Menge Protein.",
+   "coach": [
+    "Diese Aufgabe hast du gut gelöst.\n\n- **Gegenüberstellung:** Du hast 165 − 140 = 25 EUR, also etwa 17,9 % Mehrkosten für die gleiche Menge, dem Wegfall der Kälbermägen gegenübergestellt.\n- **Gewichtung:** Du hast dich entschieden und offen gesagt, dass das eine Wertung ist.\n- **Grenze des Umwelturteils:** Du hast sie an fehlenden Angaben gezeigt, etwa Energie, Wasser und Herkunft des Zuckers. Dass Kälbermägen ein Nebenprodukt sind, ist ein starker Zusatzgedanke.\n\nFür das ganze Lernziel fehlt noch ein Teil. Im Käse-Beispiel steckt am Ende nur das gereinigte Protein. Beim Insulin-Betrieb geht es auch um die lebenden Bakterien im Bioreaktor. Diese Trennung hast du noch nicht gezeigt.\n\n**Nächste Aufgabe: Der Betrieb am Bach**\n\nEine Klinik braucht regelmäßig Insulin. Ein Betrieb verspricht mit veränderten Bakterien eine zuverlässigere Lieferung. In der Nähe des Betriebs fließt ein Bach.\n\n- Bisher kamen von zwölf bestellten Lieferungen neun pünktlich.\n- Im Probelauf mit dem neuen Verfahren kamen elf von zwölf pünktlich.\n- Ob die Anlage lebende Bakterien zuverlässig zurückhält, wurde noch nicht geprüft.\n\nEin Kollege sagt: „Das Insulin vermehrt sich dann im Bach.“\n\n**Deine Aufgabe:**\n1. Was ist an dem Satz des Kollegen falsch? Trenne dafür, was im Fläschchen steckt und was im Bioreaktor lebt. Sag auch, worauf sich die Sorge um den Bach tatsächlich richten müsste.\n2. Was sagen die Lieferdaten aus und was nicht? Hast du einen Grund, nicht allein den Bakterien die Verbesserung zuzuschreiben?\n3. Fälle ein eigenes Urteil: Würdest du die Umstellung befürworten? Begründe, was dir wichtiger ist und welches Wissen noch fehlt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50108500-7958-5954-b493-e89273649f8f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Der Satz des Kollegen**\n\n- Im Fläschchen steckt nur das gereinigte Insulin. Das ist ein Protein, also ein Stoff, kein Lebewesen. Es kann sich nicht vermehren, denn dafür braucht man Zellen mit Erbinformation und Stoffwechsel. Im Bach wird es verdünnt und von Mikroorganismen abgebaut.\n- Im Bioreaktor leben dagegen die veränderten Bakterien. Sie tragen das Insulin-Gen und vermehren sich dort.\n- Die Sorge müsste sich also darauf richten, ob lebende veränderte Bakterien aus der Anlage entweichen könnten, zum Beispiel über Abwasser, Filterausfall oder bei einem Unfall. Dann könnten sie im Bach überleben und sich vielleicht vermehren, und das Gen oder ein Resistenzmarker könnte auf andere Bakterien übertragen werden. Wie wahrscheinlich das ist, wurde laut Angabe nicht geprüft. Nötig wären also Rückhaltetechnik, Abwasserbehandlung (Abtöten, Filtern) und Kontrollproben.\n\n**2. Lieferdaten**\n\n- Bisher: 9 von 12 pünktlich, das sind 75 %. Neu: 11 von 12, das sind etwa 91,7 %. Unterschied: 16,7 Prozentpunkte, also 2 Lieferungen mehr.\n- Aussage: Im Probelauf kamen mehr Lieferungen pünktlich. Nicht aussagen kann man, ob das wirklich am Verfahren liegt. Mit nur 12 Lieferungen kann ein Unterschied von 2 Lieferungen leicht Zufall sein.\n- Gründe, nicht allein den Bakterien die Verbesserung zuzuschreiben: Pünktlichkeit hängt auch von Transport, Lagerhaltung, Wetter, Personal und Planung ab. Ein Probelauf wird oft besonders sorgfältig betreut. Es ist auch nicht gesagt, dass die Zeiträume und Bedingungen gleich waren. Die Bakterien sind also höchstens ein möglicher Grund.\n\n**3. Mein Urteil**\n\nIch würde die Umstellung unter Bedingungen befürworten. Mir ist wichtiger, dass kein lebender veränderter Organismus in die Umwelt gelangt, als die bessere Liefer-Quote, denn eine Freisetzung wäre schwer rückgängig zu machen, und die Lieferdaten sind dünn. Ich würde die Umstellung erst nach einer Prüfung der Rückhaltung (z. B. Tests des Abwassers auf lebende Bakterien) und mit regelmäßigen Proben aus dem Bach umsetzen. Dann spricht für das neue Verfahren, dass eine Klinik Insulin zuverlässig braucht.\n\nEs fehlt noch Wissen über: Rückhalteleistung der Anlage und Notfallplan, Überlebensfähigkeit der Bakterien im Bach, ob Resistenzgene enthalten sind, mehr Lieferdaten über einen längeren Zeitraum, Gründe für die Verspätungen bisher, Kosten und Energiebedarf.",
+   "coach": [
+    "Das Lernziel „Gentechnisch veränderte Organismen bewerten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Trennung von Produkt und Organismus:** Das Insulin im Fläschchen ist ein Protein und kann sich nicht vermehren. Die lebenden, veränderten Bakterien im Bioreaktor können das. Die Umweltsorge gilt deshalb dem möglichen Entweichen lebender Bakterien, etwa über Abwasser oder bei einem Filterausfall. Auch den möglichen Gentransfer hast du genannt.\n- **Datenlesen:** Du hast 75 % gegen etwa 91,7 % gerechnet und erkannt, dass 12 Lieferungen für eine Ursache zu wenig sind. Transport, Planung und die besondere Betreuung im Probelauf sind weitere mögliche Gründe.\n- **Begründetes Urteil:** Du hast dich unter Bedingungen für die Umstellung entschieden. Dein Argument war, dass eine Freisetzung schwer rückgängig zu machen ist. Dazu hast du klar benannt, welches Wissen noch fehlt.\n\nAls Nächstes steht eine Prüfung an: „Ein Wirkstoff für ein Wundgel“. Sie läuft wie eine schriftliche Klausur. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Vorher gibt es keine Hinweise. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "50108500-7958-5954-b493-e89273649f8f",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "50108500-7958-5954-b493-e89273649f8f",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50d82e92-f83a-58eb-8a74-ccb2929cec69",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50d82e92-f83a-58eb-8a74-ccb2929cec69",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Wirkstoff für ein Wundgel\n\nDas ist eine Prüfung. Sie läuft wie eine schriftliche Klausur: Du arbeitest allein an allen Teilen und gibst einmal komplett ab. Vorher gebe ich keine Hinweise und bespreche keine Teile. Es gibt maximal 20 Punkte.\n\n---\n\nEin erfundener Betrieb untersucht einzellige Algen als mögliche Quelle für das Protein W in einem Wundgel. Die Algen haben von sich aus kein W-Gen. In ihnen kann ein bestimmtes Plasmid kopiert werden.\n\n**A · Die Spur von W**\n\nIn einer einzelnen Alge findet man einen DNA-Ring. Der Ring wurde außerhalb der Zelle zusammengesetzt. Auf ihm liegt das vollständige fremde W-Gen zwischen den Plasmidabschnitten L und R. Im ursprünglichen Ring grenzten L und R direkt aneinander. Aus dieser Alge geht ein großer Klon hervor. Jede Zelle darin enthält einen solchen Ring. Es kam keine weitere DNA von außen hinzu.\n\nWie gelangte das Gen nach dem Plasmidmodell in die erste Alge und wie entstanden die vielen Genkopien im Klon? Nutze die Lage von L und R. Erkläre auch, was aus einem einzigen Ring ohne Kopieren bei der ersten Teilung würde.\n\nDas Labor vergleicht nun die Algenlinien K, M und T. Jede Linie stammt von einer anderen Ausgangszelle ab. Alle tragen dasselbe Plasmid. Im Modell können sich die Linien darin unterscheiden, ob ihre RNA-Polymerase mit ihren Helfern den Promotor erkennt. Unabhängig davon kann sich unterscheiden, ob ihre Ribosomen das Startsignal auf der W-mRNA nutzen können. Damit ist hier die Information gemeint, die den Ribosomen den Beginn der Übersetzung am richtigen Startcodon ermöglicht. Alle weiteren Schritte funktionieren. Die Tests erfassen hier jedes gebildete Produkt zuverlässig.\n\n| Linie | W-DNA | W-mRNA | neu gebildetes W |\n| --- | --- | --- | --- |\n| K | ja | nein | nein |\n| M | ja | ja | nein |\n| T | ja | ja | ja |\n\nWelche Signale können die Wirte jeweils nutzen? Begründe mit den Aufgaben der Zellbestandteile, was sich sicher erschließen lässt und was offenbleibt. Was belegt der DNA-Test allein? Beziehe dich auf die Tabelle.\n\nDie produzierenden Zellen geben W in die Flüssigkeit ab. Im Tank ist W an einen Stoff gebunden, der seine Wirkung blockiert. Der Stoff lässt sich abtrennen. Nur freies W spaltet in einem Prüftest einen farblosen Stoff. Dabei entsteht ein blauer Farbstoff. Das Gel soll frei von Algen und Blockierstoff sein.\n\nWie stellst du aus dem Tankinhalt Gel mit aktivem W her? Begründe, welchen Teil des Tankinhalts du nach dem Abtrennen der Zellen behältst. Beschreibe, wie du die Aktivität von W vor dem Einmischen ins Gel prüfst und welches Ergebnis du bei einer passenden Kontrolle erwartest.\n\n**B · Die neue Anlage**\n\nDie Anlagen Nord und Süd nutzen veränderte Algen und liefern Gel gleicher Qualität. Pro Woche liefert Nord 84 kg Gel bei 630 l Frischwasserverbrauch, Süd 60 kg bei 360 l. Wasser ist knapp. Bei Nord ist noch ungeklärt, ob lebende Algen mit dem Abwasser entweichen. Bei Süd fand man in den bisherigen Abwasserproben keine lebenden Algen.\n\nEine Planerin meint im Modell, Nord liefere mehr Gel. Deshalb nutze Nord auch das knappe Wasser besser und sollte den Auftrag bekommen. Prüfe ihre Aussagen zur Liefermenge und zum Wasserverbrauch mit Zahlen. Vergleiche dazu den Wasserverbrauch je Kilogramm Gel. Welche Anlage würdest du vorläufig wählen? Wäge die Versorgung gegen den Schutz der Umwelt ab. Sage, was für dich schwerer wiegt und wie weit die Abwasserbefunde reichen.\n\n---\n\nDu kannst schriftlich antworten oder sprechen. Wenn du fertig bist, gib bitte alles zusammen ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50d82e92-f83a-58eb-8a74-ccb2929cec69",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Ein Wirkstoff für ein Wundgel, meine Abgabe**\n\n**A · Die Spur von W**\n\n**Teil 1: Wie kam das Gen in die Alge, und wie entstanden die Kopien?**\n- Im ursprünglichen Ring grenzen L und R direkt aneinander. Dort wurde der Ring außerhalb der Zelle mit einem Restriktionsenzym aufgeschnitten.\n- Das W-Gen wurde mit demselben Enzym aus seiner DNA geschnitten. So passen die Enden zusammen. Eine Ligase hat das Gen zwischen L und R eingefügt und den Ring wieder geschlossen. Daher liegt W jetzt zwischen L und R.\n- Dieser rekombinante Ring wurde dann von der ersten Alge aufgenommen (Transformation). Weitere DNA kam nicht hinzu.\n- Der Ring wird in der Zelle unabhängig vom Chromosom kopiert, denn das Plasmid kann in diesen Algen kopiert werden. Vor jeder Zellteilung entstehen neue Ringe, und jede Tochterzelle bekommt Kopien. So entsteht ein Klon, in dem jede Zelle den Ring mit W trägt, also viele Genkopien.\n- Ohne Kopieren gäbe es bei der ersten Teilung nur einen Ring. Er ginge in eine Tochterzelle, die andere hätte keinen. Nach n Teilungen hätte nur noch eine von 2ⁿ Zellen den Ring. Das Gen ginge im Klon verloren.\n\n**Teil 2: Welche Signale nutzen K, M und T?**\n- **K:** DNA ist da, aber keine mRNA. Die Transkription findet nicht statt. Die RNA-Polymerase mit ihren Helfern erkennt den Promotor nicht. Alle anderen Schritte funktionieren, also liegt es hier. Ob die Ribosomen das Startsignal nutzen könnten, bleibt offen. Ohne mRNA gibt es nichts, was man testen könnte.\n- **M:** mRNA ist da, also wird der Promotor erkannt. Es entsteht aber kein W. Weil alle übrigen Schritte funktionieren, können die Ribosomen das Startsignal auf der mRNA nicht nutzen. Die Übersetzung beginnt nicht am Startcodon.\n- **T:** Beide Signale werden genutzt. Es gibt mRNA und W.\n- **Was der DNA-Test allein belegt:** Er zeigt nur, dass das W-Gen in der Zelle vorhanden ist. Das gilt für alle drei Linien. Ob das Gen abgelesen oder übersetzt wird, zeigt er nicht. K und M haben das Gen und bilden trotzdem kein W.\n\n**Teil 3: Vom Tankinhalt zum Gel mit aktivem W**\n- Die Zellen geben W in die Flüssigkeit ab. Ich trenne die Algen ab (Zentrifugation, Filtern) und behalte die Flüssigkeit (Überstand). Die Zellen mit ihrem Inhalt verwerfe ich.\n- Das W in der Flüssigkeit ist an den Blockierstoff gebunden und noch unwirksam. Ich trenne den Blockierstoff ab, sodass freies, aktives W vorliegt. Danach filtriere ich die Lösung steril, damit sie frei von Algen ist.\n- **Aktivitätstest vor dem Einmischen:** Ich gebe eine Probe der behandelten Lösung zum farblosen Stoff. Bei gleicher Temperatur und Zeit entsteht bei aktivem W der blaue Farbstoff. Die Stärke der Blaufärbung zeigt, wie viel aktives W vorliegt.\n- **Kontrollen:**\n  - Positivkontrolle: bekanntes aktives W ergibt Blau.\n  - Negativkontrolle: nur Puffer oder Flüssigkeit von nicht veränderten Algen ergibt keine Färbung.\n  - Probe vor dem Abtrennen des Blockierstoffs: sie sollte nicht oder kaum blau werden.\n- Nur wenn die Probe blau wird, mische ich die Lösung ins Gel.\n\n**B · Die neue Anlage**\n\n**Teil 1: Zahlen**\n- Liefermenge: Nord 84 kg gegen Süd 60 kg. Nord liefert 24 kg mehr, das sind 40 % mehr. Die Aussage zur Liefermenge stimmt.\n- Wasser je kg: Nord 630 l : 84 kg = 7,5 l/kg. Süd 360 l : 60 kg = 6 l/kg.\n- Süd braucht 1,5 l/kg weniger, also 20 % weniger als Nord. Die Aussage zum Wasser stimmt nicht. Mehr Gel bedeutet nicht bessere Wassernutzung. Nord verbraucht insgesamt 270 l mehr und je kg ebenfalls mehr.\n\n**Teil 2: Meine Wahl**\n- Ich wähle vorläufig Süd.\n- Süd braucht weniger Wasser je kg, und dort fand man keine lebenden Algen im Abwasser. Bei Nord ist das ungeklärt.\n- Gegen Süd spricht, dass es 24 kg pro Woche weniger liefert. Das ist ein Nachteil für die Versorgung, wenn der Bedarf größer ist. Wie groß der Bedarf ist, steht nicht in den Angaben.\n- Mir wiegt der Schutz der Umwelt schwerer. Entwichene lebende veränderte Algen lassen sich kaum zurückholen. Ein Lieferengpass lässt sich eher beheben, zum Beispiel durch mehr Lieferzeit oder später durch Nord, wenn dessen Rückhaltung geprüft ist.\n- **Wie weit reichen die Abwasserbefunde?** „Keine lebenden Algen gefunden“ in den bisherigen Proben heißt nicht, dass nie welche entweichen. Es hängt von der Zahl der Proben, dem Zeitraum und der Nachweisgrenze ab. Auch Störfälle sind nicht abgedeckt. Bei Süd sind weitere regelmäßige Proben nötig. Bei Nord fehlt der Befund ganz, sodass nichts über dessen Rückhaltung gesagt werden kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Wirkstoff für ein Wundgel“ mit **20 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n| Kriterium | Punkte |\n|---|---|\n| A1 – Gen gelangt über das aufgenommene rekombinante Plasmid in die Alge, belegt mit der Lage von L und R | 4/4 |\n| A2 – Klonierung durch Kopieren und Weitergabe des Rings, ein einzelner Ring erreicht nur eine Tochterzelle | 4/4 |\n| A3 – Signale bei K, M und T aus den Befunden erschlossen, Aussage des DNA-Tests allein | 4/4 |\n| A4 – Weg zum aktiven Gel mit Überstand, Blockierstoff, Aktivitätstest und Kontrollen | 4/4 |\n| B – Zahlen, Wahl der Anlage und Reichweite der Abwasserbefunde | 4/4 |\n\n**Was besonders gut war**\n- **A3:** Bei K hast du offengelassen, ob die Ribosomen das Startsignal nutzen könnten, weil es dort gar keine mRNA gibt. Genau diese Unterscheidung fordert die Musterlösung.\n- **A4:** Deine Kontrollen entsprechen der Musterlösung. Die Positivkontrolle mit bekanntem W wird blau. Die Negativkontrolle ohne W bleibt farblos. Die Probe vor dem Abtrennen des Blockierstoffs zeigt nicht oder kaum Blau.\n- **B:** Du hast die Planerin mit Zahlen widerlegt. Nord liefert 40 % mehr, braucht aber mit 7,5 l/kg gegenüber 6 l/kg mehr Wasser je Kilogramm. Außerdem hast du eingegrenzt, was „keine lebenden Algen gefunden“ bei Süd aussagt und was bei Nord offen bleibt.\n\nNach meiner Einschätzung ist dieses Lernziel damit gemeistert und gespeichert.\n\nAls Nächstes steht die Prüfung „Insulinproduktion zwischen Restriktionskarte und Plasmidnachweis“ an. Sie hat vier Aufgaben mit zusammen 30 Punkten und läuft ebenfalls wie eine Klausur. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch die Aufgabe, die Musterlösung oder die Bewertung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "50d82e92-f83a-58eb-8a74-ccb2929cec69"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "50d82e92-f83a-58eb-8a74-ccb2929cec69",
+      "expectedStateVersion": 27,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "50d82e92-f83a-58eb-8a74-ccb2929cec69",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d0c84df-8040-5cab-8a7c-359366937e44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d0c84df-8040-5cab-8a7c-359366937e44",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 28
+   }
+  }
+ ]
+}

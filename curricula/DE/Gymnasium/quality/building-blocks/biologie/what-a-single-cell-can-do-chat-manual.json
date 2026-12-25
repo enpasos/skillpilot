@@ -1,0 +1,1153 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "106bc16a-0795-5538-8674-2ff740d7cf5a",
+ "label": "what-a-single-cell-can-do",
+ "title": "Was eine einzelne Zelle leisten kann",
+ "taskId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
+ "contentSha256": "sha256:1244bf0af21c3fb661ea9325cf960cb00387b4c63e8b3e33a9712de01580c335",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 6: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 11,
+  "sequence": [
+   "what-a-single-cell-can-do",
+   "traces-of-bacteria-inside-cells",
+   "models-of-the-cell-membrane",
+   "water-and-salts-entering-a-root",
+   "onion-cells-in-salt-water",
+   "road-salt-in-soil-after-winter",
+   "how-an-enzyme-splits-lactose",
+   "enzymes-in-heat-and-acid",
+   "when-an-enzyme-slows-down",
+   "planning-a-starch-digestion-experiment",
+   "checking-starch-digestion-data"
+  ],
+  "leftOpen": [
+   "Enzymaktivität bei Substrat- und pH-Änderung"
+  ],
+  "status": "complete",
+  "turns": 131,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/manual/walk-manual-transcript-131.json",
+   "finalSha256": "sha256:1f09613e0cc10af7855f129fea5dfc9c423ea5fbdfc61a60b1a07bae262a39de",
+   "sha256": "sha256:4a23f6efd3642e4622ad5c7f3c392cd1c3e947f0074a204d54eb5b42bb17dbb9",
+   "bytes": 534934,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6199e4c7-06d1-559a-98ab-acf805a478ba",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:033c72f70bb8a6827cb5fd761106c32258e5ce7e0731a331784124293d5e3d94",
+    "rubricRevision": "sha256:15db16a7756148eff34f302649ea590d0c513f8224531cf8266958c8f2dc05ad",
+    "fingerprint": "sha256:82bcc01c7c16e6ed9e89a13317a85bacf560d03c4ccd45a7d94de20a87c7d58d",
+    "passedAt": "2026-12-25T08:52:26.927912Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:033c72f70bb8a6827cb5fd761106c32258e5ce7e0731a331784124293d5e3d94",
+    "rubricRevision": "sha256:15db16a7756148eff34f302649ea590d0c513f8224531cf8266958c8f2dc05ad",
+    "fingerprint": "sha256:82bcc01c7c16e6ed9e89a13317a85bacf560d03c4ccd45a7d94de20a87c7d58d",
+    "passedAt": "2026-12-25T08:52:26.927912Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
+   "toTitle": "Zelltypen unterscheiden",
+   "to": {
+    "block": "traces-of-bacteria-inside-cells",
+    "unitId": "7d0a21dc-4d80-5ca7-86a1-36276959fe96"
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "6199e4c7-06d1-559a-98ab-acf805a478ba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 9,
+   "goalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 11,
+   "goalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 6,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I'm saving mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:49:46.288Z",
+   "endedAt": "2026-12-25T08:50:49.180Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:50:49.895Z",
+   "endedAt": "2026-12-25T08:52:50.474Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "11e90f71-a9a4-5a57-b619-ad5d81e81f96": "Kennzeichen des Lebens erläutern",
+  "d71e2310-2331-5e66-b7df-c2807fccb329": "Organisationsstufen eines Vielzellers erläutern",
+  "6199e4c7-06d1-559a-98ab-acf805a478ba": "Vom Einzeller zum Vielzeller",
+  "e035e99d-fb96-5543-b3d9-d946bdbeaf88": "Filme aus dem Hafenbecken",
+  "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f": "Zelltypen unterscheiden",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "19bcea3a-af7a-5feb-b083-d11bd51303a0": "Labor- und Freilandtechniken sicher anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.9725,
+  "learnerUsd": 0.1814,
+  "totalUsd": 1.1539
+ },
+ "startedAt": "2026-12-25T08:49:46.288Z",
+ "finishedAt": "2026-12-25T08:52:50.474Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render required next.",
+    "Dein aktives Lernziel: Kennzeichen des Lebens erläutern\n\nStell dir eine junge Bohnenpflanze auf der Fensterbank vor. Ihr Stängel krümmt sich zum Fenster. Ein Foto zeigt nur die Krümmung. Den Vorgang dahinter siehst du erst im Zeitraffer:\n\n- **Reizreaktion:** Eine Lampe scheint von links, und die Spitzen krümmen sich nach links. Wechselt die Lampe nach rechts, krümmen sie sich nach rechts. Bei Licht von oben wachsen die Pflanzen gerade. Der Reiz ist hier das einseitige Licht.\n- **Wachstum:** Auf der Schattenseite wächst der Stängel stärker in die Länge. Beispiel: Beide Seiten messen anfangs 10 mm. Später misst die Schattenseite 14 mm (+4 mm) und die Lichtseite 12 mm (+2 mm). Die längere Seite liegt außen am Bogen, deshalb biegt sich der Stängel zum Licht. Beim Wachstum bildet die Pflanze neue Körpersubstanz.\n- **Stoffwechsel:** In den grünen Blättern entsteht mit Lichtenergie aus Kohlenstoffdioxid und Wasser Zucker, und Sauerstoff wird frei (Fotosynthese). Aus Zucker baut die Pflanze z. B. Zellwände auf.\n- **Fortpflanzung:** Aus Blüten werden Hülsen mit Samen, und aus jedem keimfähigen Samen kann eine neue Pflanze wachsen. Neue Blätter an derselben Pflanze sind dagegen nur Wachstum.\n\nManche Kennzeichen zeigen sich erst im Lauf der Entwicklung. Die junge Pflanze lebt auch ohne Samen.\n\n**Deine Aufgabe: „Was verrät die volle Speisekammer?“**\n\nIn einem erfundenen Naturfilm trägt ein Eichhörnchen im Herbst Nüsse in seine Verstecke. Bis zum Winter verdoppelt sich die Masse der Vorräte. Ein Rückblick zeigt, wie die Beinknochen des jungen Tiers im Sommer länger wurden. Eine Untersuchung zeigt, dass sein Körper aus Bestandteilen der Nahrung Fett herstellt. Im folgenden Frühjahr zieht das Tier Junge auf, die es selbst geboren hat.\n\n1. Erläutere an diesen Beobachtungen Wachstum, Stoffwechsel und Fortpflanzung.\n2. Warum wäre die Messung an den Vorräten für sich allein ein schlechter Beleg für Wachstum?\n\nSchreib gern in eigenen Worten. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "11e90f71-a9a4-5a57-b619-ad5d81e81f96"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d71e2310-2331-5e66-b7df-c2807fccb329"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wachstum, Stoffwechsel, Fortpflanzung**\n\n- **Wachstum:** Die Beinknochen des jungen Eichhörnchens werden im Sommer länger. Das Tier bildet also neue Körpersubstanz und wird größer. Das ist ein dauerhafter Zuwachs am eigenen Körper.\n- **Stoffwechsel:** Der Körper stellt aus Bestandteilen der Nahrung Fett her. Er nimmt also Stoffe auf, wandelt sie um und baut daraus körpereigene Stoffe auf. Dabei wird auch Energie genutzt.\n- **Fortpflanzung:** Im Frühjahr zieht das Tier Junge auf, die es selbst geboren hat. Es entstehen neue Individuen, die Art bleibt also erhalten. Das ist etwas anderes als das Wachstum des eigenen Körpers.\n\n**2. Warum ist die Messung an den Vorräten allein ein schlechter Beleg für Wachstum?**\n\nDie Vorräte sind nicht der Körper des Tieres. Wenn sich ihre Masse verdoppelt, liegt das daran, dass das Eichhörnchen mehr Nüsse einträgt. Es wächst dabei nicht selbst. Die Nüsse sind nur Nahrungsvorrat und kein Teil des Tieres. Ein Beleg für Wachstum müsste am Körper messen, zum Beispiel Knochenlänge oder Körpermasse über die Zeit. Das zeigt der Rückblick mit den Beinknochen.",
+   "coach": [
+    "Das war eine saubere Antwort. Nach meiner Einschätzung ist das Lernziel „Kennzeichen des Lebens erläutern“ damit gemeistert und gespeichert.\n\n- **Wachstum:** Du hast das Längenwachstum der Beinknochen als neue Körpersubstanz erkannt. Du hast es klar von der Zunahme der Vorräte getrennt.\n- **Stoffwechsel:** Die Fettbildung aus Nahrungsbestandteilen hast du als Aufnahme, Umwandlung und Aufbau körpereigener Stoffe erläutert.\n- **Fortpflanzung:** Die Geburt eigener Junger hast du als Entstehung neuer Individuen beschrieben. Du hast sie vom Wachstum des eigenen Körpers abgegrenzt.\n- **Beleg für Wachstum:** Die Vorräte sind nicht Teil des Tieres. Ein Beleg muss deshalb am Körper selbst messen, etwa an Knochenlänge oder Körpermasse über die Zeit.\n\nAls Nächstes sind 1 Lernkarte aus dieser Einheit fällig. Ich würde dir zuerst die Karte anbieten. Danach käme das Lernziel „Organisationsstufen eines Vielzellers erläutern“.\n\nPasst das für dich, oder möchtest du noch bei „Kennzeichen des Lebens“ bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "11e90f71-a9a4-5a57-b619-ad5d81e81f96",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d71e2310-2331-5e66-b7df-c2807fccb329"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Sie steht in der Karten-Ansicht, und die Bewertung machst du dort.\n\nSag mir danach einfach Bescheid, zum Beispiel mit „weiter“. Dann geht es mit „Organisationsstufen eines Vielzellers erläutern“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-e1",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Karten-Ratings ändern den Zustand, also zuerst neu laden.",
+    "Dein aktives Lernziel: Organisationsstufen eines Vielzellers erläutern\n\nWir folgen dem Weg des Wassers in einem Apfelbaum, vom Blatt aus rückwärts:\n\n- **Zelle:** Dicht unter der oberen Blatthaut stehen längliche Palisadenzellen wie die Pfähle eines Zauns. Sie enthalten viele Chloroplasten, in denen die Fotosynthese stattfindet.\n- **Gewebe:** Viele Palisadenzellen bilden zusammen das Palisadengewebe. Ein Gewebe besteht aus Zellen, die gemeinsam eine Aufgabe erfüllen. Das Palisadengewebe fängt Licht ein und bildet Zucker. Das Leitgewebe in den Blattadern bringt das Wasser heran.\n- **Organ:** Das Blatt vereint verschiedene Gewebe. Dazu gehören Palisadengewebe, Leitgewebe und die schützende Blatthaut mit den Spaltöffnungen, durch die Kohlenstoffdioxid eindringt. Eine solche Einheit heißt Organ.\n- **Organismus:** Erst der ganze Apfelbaum ist das einzelne Lebewesen. Die Wurzeln nehmen Wasser und Mineralstoffe auf, und das Leitgewebe führt sie bis ins Blatt. Zucker wandert umgekehrt aus den Blättern bis in die Wurzeln.\n\nDaraus kannst du auch rückwärts schließen. Kommt Wasser noch im Zweig an, aber nicht mehr in den Röhren des Blattes, suchst du die Störung zuerst am Übergang vom Zweig ins Blatt. Dass die Wurzeln kein Wasser aufnehmen, erklärt das allein nicht, solange im Zweig frisches Wasser nachströmt.\n\nMehrere Organe, die zusammenarbeiten, nennt man Organsystem. Beispiel: Herz und Blutgefäße bilden das Kreislaufsystem.\n\n**Deine Aufgabe: „Wohin fließt das Blut der Amsel?“**\n\nIm Herzen einer Amsel können sich einzelne Muskelzellen verkürzen. Viele davon bilden eine dicke Schicht. Wenn sie sich gemeinsam verkürzen, pressen die Herzwände Blut aus dem Herzen. Klappen an den Ausgängen des Herzens enthalten anderes Gewebe und verhindern, dass Blut zurückfließt. Das Blut bringt Sauerstoff zu den Flugmuskeln.\n\n1. Erläutere an diesem Beispiel die Beziehung zwischen Zelle, Gewebe, Organ und Organismus.\n2. In einem vereinfachten Modell verkürzt sich die dicke Schicht wie gewohnt. Trotzdem fließt ein Teil des Blutes zurück. Welche Stelle würdest du zuerst prüfen?\n3. Begründe, warum eine Aufnahme einer einzelnen Muskelzelle die Frage nicht klärt.\n\nSchreib gern in eigenen Worten. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d71e2310-2331-5e66-b7df-c2807fccb329"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute! Du hast „Kennzeichen des Lebens erläutern“ abgeschlossen, und die Amsel-Aufgabe wartet beim nächsten Mal auf dich.\n\nWenn du weitermachen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com. Bis bald und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Organisationsstufen eines Vielzellers erläutern\n\nWir bleiben beim Apfelbaum. Dort liegen die Palisadenzellen im Blatt, und jede von ihnen enthält Chloroplasten. Viele solche Zellen bilden zusammen das Palisadengewebe. Mehrere Gewebe bilden das Blatt, das ein Organ ist. Der ganze Baum ist der Organismus.\n\nJetzt bist du dran, mit einem neuen Beispiel:\n\n**Wohin fließt das Blut der Amsel?**\n\nIm Herzen einer Amsel können sich einzelne Muskelzellen verkürzen. Viele davon bilden eine dicke Schicht. Wenn sie sich gemeinsam verkürzen, pressen die Herzwände Blut aus dem Herzen. Klappen an den Ausgängen des Herzens enthalten anderes Gewebe und verhindern, dass Blut zurückfließt. Das Blut bringt Sauerstoff zu den Flugmuskeln.\n\n1. Erläutere an diesem Beispiel die Beziehung zwischen Zelle, Gewebe, Organ und Organismus.\n2. In einem vereinfachten Modell verkürzt sich die dicke Schicht wie gewohnt. Trotzdem fließt ein Teil des Blutes zurück. Welche Stelle würdest du zuerst prüfen?\n3. Begründe, warum eine Aufnahme einer einzelnen Muskelzelle diese Frage nicht klärt.\n\nSchreib einfach auf, was dir dazu einfällt. Wenn du bei einem Teil unsicher bist, erkläre ich dir gern etwas dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die einzelnen Herzmuskelzellen sind die kleinste Einheit, die sich verkürzen kann. Viele gleichartige Zellen bilden zusammen das Herzmuskelgewebe, also die dicke Schicht. Die Klappen bestehen aus einem anderen Gewebe. Das Herz ist das Organ, weil mehrere Gewebe zusammenarbeiten und gemeinsam Blut pumpen. Der ganze Organismus ist die Amsel. Das Blut aus dem Herzen versorgt die Flugmuskeln mit Sauerstoff.\n\n2. Ich würde zuerst die Klappen an den Ausgängen prüfen. Die Muskelschicht verkürzt sich ja normal, also liegt es wahrscheinlich daran, dass die Klappen nicht richtig schließen und Blut zurückfließt.\n\n3. Eine einzelne Muskelzelle zeigt nur, dass sie sich verkürzen kann. Die Klappen sind ein anderes Gewebe und kommen auf der Aufnahme gar nicht vor. Ob das Blut zurückfließt, hängt davon ab, wie die Gewebe im ganzen Organ zusammenwirken. Das sieht man erst auf der Ebene des Organs, nicht auf der Ebene der Zelle.",
+   "coach": [
+    "All three criteria are met, so I'm saving mastery.",
+    "Das hast du sauber gezeigt:\n\n- **Zelle → Gewebe:** Du gehst von der einzelnen Herzmuskelzelle, die sich verkürzen kann, zum Herzmuskelgewebe, also der dicken Schicht, die gemeinsam Blut auspresst.\n- **Gewebe → Organ → Organismus:** Das Herz ist ein Organ, weil Muskelgewebe und Klappengewebe zusammenarbeiten. Das Blut versorgt über die Amsel als Organismus die Flugmuskeln.\n- **Fehlersuche:** Die Muskelschicht arbeitet normal, also prüfst du zuerst die Klappen. Eine einzelne Muskelzelle kann diese Frage nicht klären, weil die Klappen aus anderem Gewebe bestehen. Ob Blut zurückfließt, zeigt sich erst auf der Ebene des Organs.\n\nNach meiner Einschätzung ist dieses Lernziel (Organisationsstufen eines Vielzellers erläutern) damit gemeistert und gespeichert.\n\nAls Nächstes sind 1 Lernkarte aus dieser Einheit fällig. Möchtest du zuerst die Lernkarte machen? Danach käme als nächstes Thema „Vom Einzeller zum Vielzeller“. Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d71e2310-2331-5e66-b7df-c2807fccb329",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6199e4c7-06d1-559a-98ab-acf805a478ba"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vom Einzeller zum Vielzeller\n\nEine Grünalge im Teichwasser besteht aus einer einzigen Zelle. Sie nimmt Stoffe selbst auf, reagiert auf Licht und vermehrt sich durch Teilung. Eine einzelne Blattzelle aus einem Baum kann das meist nicht, weil ihr ohne Wurzeln und Leitgewebe die Versorgung fehlt. Dazwischen gibt es Zellverbände (Kolonien), bei denen die Zellen kaum Aufgaben aufteilen. Bei Vielzellern wie dem Süßwasserpolypen arbeiten die Zellen dauerhaft zusammen und hängen voneinander ab. Die Zellzahl allein verrät den Unterschied nicht. Wichtig ist, wie lange die Zellen verbunden bleiben und welche Aufgaben sie füreinander übernehmen.\n\n**Gleich große Kugeln**\n\nIn einem erfundenen Modell schwimmen drei gleich große Kugeln im Wasser:\n\n- **R** besteht aus einer einzigen frei lebenden Zelle.\n- **S** besteht aus vielen Zellen, die dauerhaft verbunden bleiben. Jede Zelle kann schwimmen, Nahrung aufnehmen und eine neue Kugel bilden.\n- **T** besteht ebenfalls aus vielen dauerhaft verbundenen Zellen. Kleine Außenzellen bewegen die Kugel. Nur große Innenzellen bilden Nachkommen. Die Innenzellen sind für die Fortbewegung auf die Außenzellen angewiesen.\n\nAufgaben:\n\n1. Vergleiche die Organisation der Zellen bei R, S und T. Welche Form passt jeweils am besten (Einzeller, Zellverband oder Vielzeller)? Begründe es.\n2. In einer weiteren Kugel sehen alle Zellen gleich aus. Welche Beobachtung könnte trotzdem für eine Arbeitsteilung wie bei T sprechen?\n\nSchreib auf, was dir dazu einfällt. Wenn du irgendwo unsicher bist, erkläre ich dir gern mehr."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6199e4c7-06d1-559a-98ab-acf805a478ba",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6199e4c7-06d1-559a-98ab-acf805a478ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6199e4c7-06d1-559a-98ab-acf805a478ba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. R ist ein Einzeller: Die eine Zelle erledigt alles selbst, also Stoffaufnahme, Bewegung und Vermehrung.\n\nS ist am ehesten ein Zellverband (Kolonie). Zwar sind viele Zellen dauerhaft verbunden, aber jede kann alles und es gibt keine Arbeitsteilung. Die Zellen hängen nicht voneinander ab, denn jede könnte vermutlich auch allein eine neue Kugel bilden.\n\nT ist ein Vielzeller: Die Zellen bleiben dauerhaft verbunden und teilen die Aufgaben auf. Die Außenzellen sorgen für die Bewegung, die Innenzellen für die Nachkommen. Die Innenzellen sind auf die Außenzellen angewiesen, also hängen die Zellen voneinander ab.\n\nDie Zellzahl allein entscheidet nicht, denn S und T haben beide viele Zellen und sind trotzdem verschieden organisiert.\n\n2. Auch wenn alle Zellen gleich aussehen, könnte man beobachten, dass nur manche Zellen Nachkommen bilden, während andere nur schwimmen. Oder dass die Kugel nicht mehr lebt, wenn man einzelne Zellen abtrennt, weil diese allein nicht überleben. Dann würden die Zellen unterschiedliche Aufgaben übernehmen und voneinander abhängen, auch wenn man es ihnen äußerlich nicht ansieht.",
+   "coach": [
+    "Das war eine überzeugende Antwort:\n\n- **R, S und T eingeordnet:** R ist ein Einzeller, weil eine Zelle alles selbst erledigt. S ist ein Zellverband, weil die Zellen zwar dauerhaft verbunden sind, aber keine Aufgaben aufteilen und nicht voneinander abhängen. T ist ein Vielzeller, weil Außen- und Innenzellen Aufgaben teilen und aufeinander angewiesen sind.\n- **Zellzahl:** Du hast richtig erkannt, dass S und T beide viele Zellen haben und die Zellzahl allein den Unterschied nicht erklärt.\n- **Gleich aussehende Zellen:** Deine Beobachtungen passen. Nur manche Zellen bilden Nachkommen, und abgetrennte Zellen überleben allein nicht. Beides zeigt Arbeitsteilung und Abhängigkeit, auch wenn man es den Zellen nicht ansieht.\n\nNach meiner Einschätzung ist dieses Lernziel (Vom Einzeller zum Vielzeller) damit gemeistert und gespeichert.\n\nAls Nächstes ist 1 Lernkarte aus dieser Einheit fällig. Möchtest du zuerst die Lernkarte machen? Danach käme als nächstes Thema die Prüfung „Filme aus dem Hafenbecken“. Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6199e4c7-06d1-559a-98ab-acf805a478ba",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6199e4c7-06d1-559a-98ab-acf805a478ba",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e035e99d-fb96-5543-b3d9-d946bdbeaf88"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Filme aus dem Hafenbecken\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst am Ende einmal ab. Vor der Abgabe kann ich keine Teile prüfen, bestätigen oder kommentieren. Die Höchstpunktzahl beträgt 12 Punkte.\n\n**A · Wie reagiert und frisst eine Muschel?**\n\nFür einen Film über das Leben im Hafen gibt es folgende erfundene Beobachtungsprotokolle.\n\nBei einer jungen Miesmuschel kommen neue Muskelzellen hinzu. Der Muskel wird länger und dicker. Für den Vergleich entscheidet der Zufall, welche der Miesmuscheln eine Erschütterung erleben. Zu Beginn jedes Ausschnitts ist die Schale offen. Jede Muschel wird einmal gefilmt. In 24 Ausschnitten bebt der Untergrund zu Beginn kurz und in 18 davon schließt sich die Schale. Von 24 gleich langen Ausschnitten unter sonst gleichen Bedingungen ohne Erschütterung zeigen 3 einen Schalenschluss.\n\nErläutere je ein Kennzeichen des Lebens am Muskelbefund und am Verhalten der Muscheln. Wie viele zusätzliche Abschnitte mit Schalenschluss gab es bei Erschütterung? Nutze den Vergleich in deiner Begründung.\n\nEin Mundlappen der Muschel ist ein kleiner Körperteil zwischen Kieme und Mund. Eine Nahaufnahme zeigt feine bewegliche Härchen auf einer seiner Zellen. Viele solche Zellen bilden eine zusammenhängende Schicht. Ihre Härchen schlagen so, dass Nahrungsteilchen über den Mundlappen in eine Rinne und von dort zum Mund gelangen. Darunter liegt eine Schicht aus Zellen und Fasern, die den Mundlappen stützt.\n\nErkläre vom einzelnen Härchen bis zur Ernährung der Muschel, wie Zelle, Gewebe, Organ und Organismus zusammenhängen. Welche Rolle spielt die Schicht aus Zellen und Fasern?\n\nIm Wasser vor der Kieme sind außerdem Ansammlungen winziger Zellen zu sehen. Die Kamera erfasst bei P und Q jeweils 42 Zellen rund um ein Stück Futter. Bei P sitzen sie in Gruppen an verzweigten Stielen. Bei Q gibt es keine Stiele. Bis das Futter abgetrieben ist, entstehen in keiner Aufnahme neue Stiele, und es kommt keine Zelle hinzu oder geht verloren. Von beiden Filmen fehlt das Ende. Nur diese Notiz ist geblieben.\n\n„Als das Futter abtrieb, waren in einem Film 42 einzelne Schwimmer zu sehen. Jeder lebte für sich weiter und vermehrte sich einzeln. Im anderen Film waren es nur 6 getrennte Gebilde mit gleich vielen Zellen je Gebilde. Hier blieben die Zellen auch bei späteren Teilungen über die Stiele verbunden. Jede Zelle fing selbst Nahrung und konnte sich teilen.\"\n\nRekonstruiere aus der Notiz, welche Gruppe sich auflöste. Vergleiche dazu P, Q und die Muschel nach Zusammenhalt und Arbeitsteilung. Welche Organisationsform passt jeweils am besten? Wie viele Zellen hatte jede getrennte Einheit bei P und bei Q, als das Futter gerade abgetrieben war?\n\n**B · Die erste Aufnahme**\n\nEin weiterer Zeitraffer beginnt kurz nachdem Ei- und Samenzelle der Muschel verschmolzen sind. Die befruchtete Eizelle teilt sich. Die Zellen bleiben auch nach weiteren Teilungen verbunden. Aus dem ganzen Gebilde entwickelt sich eine einzige junge Muschel.\n\n„Bei jeder Teilung nimmt die Zahl der Zellen zu. Also hat sich die Muschel in diesem Film schon mehrfach fortgepflanzt\", heißt es im erfundenen Filmkommentar. Prüfe beide Sätze. Begründe dein Urteil damit, was du im Film jeweils zählen müsstest.\n\nSchick deine Lösung gesammelt ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Filme aus dem Hafenbecken\"**\n\n**A · Wie reagiert und frisst eine Muschel?**\n\n*Kennzeichen des Lebens*\n- **Muskelbefund:** Neue Muskelzellen kommen hinzu, und der Muskel wird länger und dicker. Das ist das Kennzeichen **Wachstum und Entwicklung**.\n- **Verhalten:** Die Muscheln schließen die Schale nach einer Erschütterung. Das ist das Kennzeichen **Reizbarkeit** (Reaktion auf einen Reiz aus der Umwelt).\n\n*Zusätzliche Abschnitte mit Schalenschluss*\n- Mit Erschütterung: 18 von 24, also 75 %.\n- Ohne Erschütterung: 3 von 24, also 12,5 %.\n- Beide Gruppen haben 24 gleich lange Ausschnitte, deshalb kann ich direkt subtrahieren: 18 − 3 = **15 zusätzliche Abschnitte** mit Schalenschluss.\n- Begründung mit dem Vergleich: Auch ohne Erschütterung schließt sich die Schale manchmal (3 von 24). Die Erschütterung ist also nicht der einzige Auslöser. Weil der Zufall entscheidet, welche Muscheln erschüttert werden, und die Bedingungen sonst gleich sind, spricht der große Unterschied (75 % gegenüber 12,5 %) dafür, dass die Erschütterung den Schalenschluss auslöst.\n\n*Mundlappen*\n- **Zelle:** Ein Härchen sitzt auf einer Zelle. Sein Schlagen bewegt Nahrungsteilchen.\n- **Gewebe:** Viele gleichartige Zellen mit Härchen bilden die zusammenhängende Schicht, also ein Flimmerepithel. Ihre Härchen schlagen so, dass die Teilchen zur Rinne und zum Mund gelangen.\n- **Stützschicht:** Die Schicht aus Zellen und Fasern ist ein anderes Gewebe (Stütz- bzw. Bindegewebe). Sie gibt dem Mundlappen Halt und Form, damit die Flimmerschicht an ihrem Platz bleibt und die Nahrung gerichtet transportiert wird.\n- **Organ:** Der Mundlappen ist ein Organ, weil mehrere Gewebe zusammenarbeiten.\n- **Organismus:** Die Muschel ist der Organismus. Der Mundlappen sorgt zusammen mit Kieme, Mund und weiteren Organen dafür, dass sie sich ernährt.\n\n*P, Q und die Muschel*\n- **Auflösung:** Die Gruppe **Q** löste sich auf. Dort gab es keine Stiele und damit keinen dauerhaften Zusammenhalt. Die 42 einzelnen Schwimmer, die für sich lebten und sich einzeln vermehrten, passen dazu. Bei P blieben die Zellen über die Stiele verbunden.\n- **Q:** Der Zusammenhalt ist nur locker und es gibt keine Arbeitsteilung. Passende Form: **Einzeller**, die nur zufällig zusammen waren.\n- **P:** Die Zellen bleiben über Stiele dauerhaft verbunden, aber jede fängt selbst Nahrung und teilt sich. Es gibt keine Arbeitsteilung und keine gegenseitige Abhängigkeit. Passende Form: **Zellverband (Kolonie)**.\n- **Muschel:** Die Zellen sind dauerhaft verbunden, haben unterschiedliche Aufgaben (Muskel-, Flimmer-, Stützzellen) und hängen voneinander ab. Passende Form: **Vielzeller**.\n- **Zellen je Einheit beim Abtreiben des Futters:**\n  - Q: 42 einzelne Schwimmer, also **1 Zelle** je Einheit.\n  - P: 42 Zellen verteilt auf 6 gleich große Gebilde, also 42 : 6 = **7 Zellen** je Einheit.\n  - Probe: 6 · 7 = 42 und 42 · 1 = 42. Es ging keine Zelle verloren und keine kam hinzu.\n\n**B · Die erste Aufnahme**\n\n- **Satz 1** („Bei jeder Teilung nimmt die Zahl der Zellen zu\") ist **richtig**. Aus 1 Zelle werden 2, dann 4, dann 8 usw. Dafür müsste ich die Zellen im Gebilde zählen.\n- **Satz 2** („Also hat sich die Muschel schon mehrfach fortgepflanzt\") ist **falsch**. Fortpflanzung heißt, dass neue Individuen entstehen. Hier bleiben alle Zellen verbunden und bilden eine einzige junge Muschel. Die Teilungen sind also Wachstum und Entwicklung.\n- Dafür müsste ich die **getrennten Organismen** zählen. Es bleibt bei 1, obwohl die Zellzahl steigt. Mehr Zellen bedeuten also nicht mehr Nachkommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung ist dieses Lernziel (Filme aus dem Hafenbecken) damit gemeistert und gespeichert.\n\n**A, Muskelbefund und Schalenschluss (3 von 3):**\n- Du hast den Muskelbefund als Wachstum und die Reaktion auf die Erschütterung als Reizbarkeit erkannt.\n- Du hast die 15 zusätzlichen Abschnitte mit Schalenschluss richtig berechnet (18 − 3).\n- Du hast sauber begründet: Der Zufall entscheidet, wer erschüttert wird, und sonst sind die Bedingungen gleich. Deshalb spricht der große Unterschied für die Erschütterung als Auslöser. Dass sich auch ohne Erschütterung manche Schalen schließen, hast du ebenfalls berücksichtigt.\n\n**A, Mundlappen (3 von 3):**\n- Deine Kette von der Zelle mit Härchen über das Flimmergewebe und das Organ Mundlappen bis zur Ernährung der Muschel war vollständig.\n- Die Schicht aus Zellen und Fasern hast du richtig als stützendes Gewebe eingeordnet.\n\n**A, P, Q und die Muschel (3 von 3):**\n- Du hast Q als aufgelöste Ansammlung von Einzellern erkannt, P als Zellverband und die Muschel als Vielzeller. Dafür hast du Zusammenhalt und Arbeitsteilung verglichen und nicht die Zellzahl.\n- Du hast die Zellzahlen richtig angegeben: 7 Zellen je Einheit bei P und 1 Zelle bei Q. Die Probe 6 · 7 = 42 war ein guter Abschluss.\n\n**B (3 von 3):**\n- Du hast bestätigt, dass die Zellzahl mit jeder Teilung wächst.\n- Du hast den Schluss auf Fortpflanzung widerlegt, weil nur ein einziges Tier entsteht. Dafür müsste man getrennte Organismen zählen. Das entspricht der Musterlösung.\n\nZur Musterlösung: Bei P ist nur ein einfacher Zellverband belegt, weil wir keine weiteren Aufgaben der Zellen kennen. Das hast du ebenso formuliert.\n\nAls Nächstes ist 1 Lernkarte aus der Einheit „Einführungsphase\" fällig. Möchtest du zuerst die Lernkarte machen? Danach käme als nächstes Thema „Zelltypen unterscheiden\". Oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
+      "expectedStateVersion": 17,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 21
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zelltypen unterscheiden\n\nUnter dem Lichtmikroskop sieht man bei der Wasserpest winzige Stäbchen und daneben viel größere Blattzellen. In keinen von beiden erkennt man einen Zellkern. Gleich gebaut sind sie trotzdem nicht. Das zeigt erst ein Zellmodell, das auch Dinge zeigt, die im Präparat kaum zu sehen sind.\n\n- **Prokaryotisch:** Bei einem Bakterium liegt die DNA frei im Zellinneren. Es gibt keine Kernhülle und damit keinen Zellkern. Außen hat es Zellmembran und Zellwand.\n- **Eukaryotisch:** Bei Pflanzen- und Tierzellen umschließt eine Kernhülle aus Biomembranen den größten Teil der DNA.\n- **Pflanzenzelle:** Sie hat Zellwand, Vakuole und Chloroplasten mit Chlorophyll für die Fotosynthese.\n- **Tierzelle:** Sie hat eine Zellmembran, aber keine Zellwand und keine Chloroplasten.\n\nEin Kern kann im Mikroskop auch einfach zu blass sein, oder der Schnitt ging an ihm vorbei. Deshalb braucht man zusätzlich das Modell.\n\n**Nirgends ein grünes Körnchen**\n\nFür ein Lernspiel wurden drei Präparate aus dem Fachraum beschrieben. Es sind Zellen aus einer Zwiebelhaut im Inneren der Zwiebel, aus der Leber eines Huhns und aus einem Präparat mit Bakterien.\n\n| Präparat | Lichtmikroskop | Zellmodell |\n| --- | --- | --- |\n| D | Lange, farblose Zellen mit geraden Wänden und einem Kern nahe dem Rand | Große Vakuole, außen eine Wand um die Zellmembran |\n| E | Vieleckige Zellen mit rundem Kern, keine grünen Körnchen | Zellmembran ohne Wand, keine große zentrale Vakuole |\n| F | Kleine gebogene Stäbchen | DNA ohne Kernhülle, Zellmembran und Wand |\n\nAufgaben:\n\n1. Vergleiche die Zellen anhand der Beobachtungen und Modelle. Welche sind prokaryotisch, welche eukaryotisch?\n2. Ordne jedem Präparat seine Herkunft zu (Zwiebelhaut, Hühnerleber oder Bakterien) und begründe es.\n3. Wie erklärst du, dass ausgerechnet die Pflanzenzellen hier keine grünen Körnchen haben? Die Zwiebel speichert im Dunkeln Vorräte.\n\nSchreib auf, was dir dazu einfällt. Wenn du bei einem Teil unsicher bist, erkläre ich dir gern mehr."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.8
+   }
+  }
+ ]
+}

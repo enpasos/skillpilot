@@ -1,0 +1,1487 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "3a907f81-d99c-55cb-824c-0c0e7f2d8725",
+ "label": "where-do-woodlice-live-in-the-forest",
+ "title": "Wo leben Asseln im Wald?",
+ "taskId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+ "contentSha256": "sha256:8e4a1f7a50000de1420a87992ce57c27672fadda9fbb82765867fdc89d1b7e5a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 125: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 147,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/manual/walk-manual-transcript-147.json",
+   "finalSha256": "sha256:46c244e13218f239762073419d0f383f84f2b53ba699799cbb01d2ce57954af2",
+   "sha256": "sha256:7946240295022de3340d58ad107cd3c91f91ec0d32b34153db5359d169fd4b20",
+   "bytes": 507562,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 109,
+   "firstGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 108
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+     "completed": true,
+     "turn": 113,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+     "completed": true,
+     "turn": 117,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+     "completed": true,
+     "turn": 124,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "55036b74-af78-5217-9e43-c5bdc975c958",
+     "completed": true,
+     "turn": 126,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 119,
+   "conversation": 17,
+   "stoppedAtGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 120,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4d32c7b95822749d7b5528e82a82481b87c45f6f9178312a5d02c5db309c00b3",
+    "rubricRevision": "sha256:ba14d32d5b6ea09e48db8bbbcdf29e9bed83ffaa076e94081ccdf862362fb27c",
+    "fingerprint": "sha256:c3d4d0ddfde145cb582d2897d527e277c2dc83343b3660f2bfea1d25b475b536",
+    "passedAt": "2026-12-25T09:49:01.482086Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 127,
+   "taskCoverage": 1,
+   "handedInTurn": 128,
+   "evaluatedInTurn": 128,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 128,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 128,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4d32c7b95822749d7b5528e82a82481b87c45f6f9178312a5d02c5db309c00b3",
+    "rubricRevision": "sha256:ba14d32d5b6ea09e48db8bbbcdf29e9bed83ffaa076e94081ccdf862362fb27c",
+    "fingerprint": "sha256:c3d4d0ddfde145cb582d2897d527e277c2dc83343b3660f2bfea1d25b475b536",
+    "passedAt": "2026-12-25T09:49:01.482086Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+   "toTitle": "Individuum und Population unterscheiden",
+   "to": {
+    "block": "the-forest-food-web",
+    "unitId": "4a87c0ab-7676-5b7d-a063-ce77b551bc11"
+   },
+   "turn": 129,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 108,
+   "goalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 114,
+   "goalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 118,
+   "goalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 125,
+   "goalId": "55036b74-af78-5217-9e43-c5bdc975c958",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 127,
+   "goalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 129,
+   "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:44:49.224Z",
+   "endedAt": "2026-12-25T09:46:33.288Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:46:33.917Z",
+   "endedAt": "2026-12-25T09:49:23.821Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ebf5730d-4e40-5d16-ae93-05106bcd2f70": "Lebensräume typisieren",
+  "f95b3b49-dacd-5d17-be2d-98b404b709c3": "Typische Pflanzen und Tiere zuordnen",
+  "8e7f50cb-bad6-5356-b142-b7d026b7f374": "Abiotische Faktoren messen",
+  "55036b74-af78-5217-9e43-c5bdc975c958": "Ekelreaktionen beim Umgang mit Naturobjekten reflektieren",
+  "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9": "Die Aufnahme vom Steg",
+  "d137e36c-bcdd-5e81-98fa-59af778f1439": "Individuum und Population unterscheiden",
+  "a8af382c-0410-5aef-8908-b72b2fb8a476": "Beziehungen im Ökosystem"
+ },
+ "cost": {
+  "coachUsd": 1.2403,
+  "learnerUsd": 0.4637,
+  "totalUsd": 1.704
+ },
+ "startedAt": "2026-12-25T09:44:49.224Z",
+ "finishedAt": "2026-12-25T09:49:23.821Z",
+ "transcript": [
+  {
+   "index": 108,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lebensräume typisieren\n\nEin Blatt fällt aus einer Baumkrone und landet zwischen alten Blättern am Boden. Hat es auf dem Weg nach unten den Wald verlassen? Was meinst du?\n\nWenn du magst, erkläre ich dir danach, wie man einen Lebensraum und seine Teilbereiche einordnet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "55036b74-af78-5217-9e43-c5bdc975c958"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Hallo! Schön, dass du weiterlernst. Zu dieser Einheit sind 4 Lernkarten fällig. Möchtest du zuerst die Karten üben, oder starten wir direkt mit dem Lernziel?\n\nDein aktives Lernziel ist **Lebensräume typisieren**. Dabei geht es darum, ein Gebiet erst als Ganzes einzuordnen, zum Beispiel als Wald, Wiese oder Teich. Danach unterscheidest du Teilbereiche wie Krone und Boden im Wald oder Ufer und freies Wasser im Teich."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "55036b74-af78-5217-9e43-c5bdc975c958"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "55036b74-af78-5217-9e43-c5bdc975c958"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir mit dem Lernziel **Lebensräume typisieren**.\n\nZuerst eine Frage zum Einstieg: Ein Blatt fällt aus einer Baumkrone und landet zwischen alten Blättern am Boden. Hat es dabei den Wald verlassen? Was denkst du, und woran machst du das fest?\n\nWenn du dir unsicher bist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht, dass das Blatt den Wald verlassen hat. Es ist nur von der Krone auf den Boden gefallen, und das sind zwei Teilbereiche, die beide zum Wald gehören.",
+   "coach": [
+    "Genau, das stimmt. Krone und Boden sind verschiedene Teilbereiche desselben Waldes. Das Blatt ist also im Wald geblieben.\n\nJetzt eine Aufgabe, die du allein löst:\n\n**Ein Schatten mitten im Gras**\nAuf einer großen Fläche wachsen fast überall Gräser und niedrige blühende Pflanzen. Sie wird regelmäßig gemäht. Mitten darin steht ein einzelner großer Baum. Unter seinen Ästen bleibt es mittags schattig. Weiter draußen bescheint die Sonne die Halme.\n\n1. Gehört die Fläche eher zum Typ Wiese oder zum Typ Wald? Begründe das.\n2. Unterscheide am Boden zwei Teilbereiche nach dem Licht.\n3. Am nächsten Tag ist der Himmel bedeckt. Woran erkennst du noch, wo die beiden Bereiche vom Vortag liegen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Fläche gehört eher zum Typ Wiese. Dort wachsen fast überall Gräser und niedrige blühende Pflanzen, und sie wird regelmäßig gemäht. Ein Wald wäre von vielen Bäumen geprägt, hier steht nur ein einzelner Baum.\n\n2. Am Boden gibt es einen schattigen Bereich unter den Ästen des Baumes und einen sonnigen Bereich weiter draußen, wo die Sonne auf die Halme scheint.\n\n3. Bei bedecktem Himmel sehe ich das nicht mehr am Licht. Ich erkenne es aber am Baum: Der schattige Bereich liegt unter seiner Krone. Vielleicht unterscheiden sich die Bereiche auch an den Pflanzen oder am Boden, zum Beispiel ist es unter dem Baum vielleicht feuchter und es wachsen dort andere Pflanzen. Bin ich damit richtig?",
+   "coach": [
+    "Ja, damit liegst du richtig. Du hast die Fläche über den vorherrschenden Bewuchs als Wiese eingeordnet. Dass ein einzelner Baum sie nicht zum Wald macht, hast du gut begründet. Außerdem hast du den Schatten unter der Krone vom besonnten Bereich unterschieden. Bei bedecktem Himmel hast du den Bereich über den Baum selbst gefunden, also über eine räumliche Grenze. Das ist genau der Punkt. Dass dort vielleicht auch andere Pflanzen wachsen, ist eine passende Zusatzidee.\n\nAls Nächstes geht es um Gewässer. Hier die Aufgabe:\n\n**Wellen am Wasser**\nAn einem windigen Tag treibt der Wind kleine Wellen über eine Wasserfläche. Das Wasser bleibt aber im Ganzen an seinem Ort stehen. Am Rand geht Land ins Wasser über. Weiter draußen schwimmt ein Fisch.\n\n1. Ordne die Wasserfläche ein: Stillgewässer (zum Beispiel Teich) oder Fließgewässer (zum Beispiel Bach)? Begründe, und erkläre, warum die Wellen dafür nicht entscheidend sind.\n2. Nenne für zwei Funde, nämlich eine Wasserpflanze direkt am Rand und den Fisch weit draußen, jeweils Lebensraum und Teilbereich in der Form „Lebensraum, Teilbereich“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Wasserfläche ist ein Stillgewässer, zum Beispiel ein Teich. Das Wasser bleibt im Ganzen an seinem Ort stehen und fließt nicht in eine Richtung wie in einem Bach. Die Wellen entstehen nur durch den Wind an der Oberfläche. Sie bewegen das Wasser kurz auf und ab, aber das Wasser strömt nicht weg. Deshalb sind sie nicht entscheidend.\n\n2. \n- Wasserpflanze direkt am Rand: Teich, Ufer\n- Fisch weit draußen: Teich, freies Wasser",
+   "coach": [
+    "Das hast du sauber gelöst. Das Lernziel **Lebensräume typisieren** ist damit gemeistert und gespeichert.\n\n- Du hast Wiese und Wald am vorherrschenden Bewuchs unterschieden. Einen einzelnen Baum hast du dabei nicht als Wald gezählt.\n- Du hast Teilbereiche nach dem Licht getrennt und sie bei bedecktem Himmel über den Baum wiedergefunden.\n- Du hast den Teich als Stillgewässer eingeordnet. Dass die Wellen dabei nicht zählen, hast du richtig begründet.\n- Deine Angaben „Teich, Ufer“ und „Teich, freies Wasser“ haben die richtige Form: erst der Lebensraum, dann der Teilbereich.\n\nZu dieser Einheit sind noch 4 Lernkarten fällig. Danach käme als nächstes Thema **Typische Pflanzen und Tiere zuordnen**. Passt es dir, mit den Karten weiterzumachen, oder möchtest du noch Fragen zu diesem Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f95b3b49-dacd-5d17-be2d-98b404b709c3"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Typische Pflanzen und Tiere zuordnen**\n\nHier geht es darum, Pflanzen und Tiere eines Waldes oder Gewässers an ihren Merkmalen zu bestimmen. Ein Beispiel: Auf einem Waldfoto sitzt ein graues Tier auf einem braunen Blatt. Ist das eine Assel auf einem Eichenblatt? An der Farbe allein erkennst du das kaum, denn im Herbst werden viele Blätter braun. Verlässlicher sind Merkmale wie der Blattrand oder die Zahl der Beine.\n\nEine erste Frage zum Einstieg: Woran würdest du eine Assel von einem Käfer unterscheiden, wenn du das Tier von unten fotografierst? Sag einfach, was du schon weißt. Wenn dir das neu ist, erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8e7f50cb-bad6-5356-b142-b7d026b7f374"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, eine Assel hat sieben Beinpaare, also insgesamt 14 Beine, und einen Körper aus mehreren Platten. Ein Käfer hat dagegen sechs Beine und einen Körper mit Kopf, Brust und Hinterleib. Stimmt das so?",
+   "coach": [
+    "Ja, das stimmt. Eine erwachsene Landassel hat sieben Laufbeinpaare, also 14 Beine, und mehrere Platten quer über dem Rücken. Ein ausgewachsener Käfer hat drei Beinpaare, also sechs Beine.\n\nJetzt wendest du das selbst an:\n\n**Ein Sprung von Ast zu Ast**\nEine Winteraufnahme aus dem Wald zeigt einen Baum mit langen, reifen Zapfen, die von den Zweigen herabhängen. Die Nadeln sitzen einzeln am Zweig. Sie sind spitz und haben vier Kanten. Ein Tier mit Haarpinseln an den Ohren springt über einen Ast. Sein buschiger Schwanz ist fast so lang wie der Körper.\n\n| Zur Wahl | Merkmale |\n| --- | --- |\n| Weißtanne | einzelne, flache Nadeln, aufrecht stehende Zapfen |\n| Fichte | einzelne vierkantige, spitze Nadeln, hängende reife Zapfen |\n| Eichhörnchen | langer, buschiger Schwanz, im Winter oft Haarpinsel an den Ohren |\n| Waldmaus | langer, dünner Schwanz, große runde Ohren ohne Haarpinsel |\n\n1. Bestimme Baum und Tier.\n2. Welches Merkmal trennt jeweils die beiden Möglichkeiten?\n3. Auf einem weiteren Foto siehst du nur einen Zweig mit einzelnen Nadeln und ein Stück eines langen Schwanzes. Wie weit kommst du damit?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Baum ist eine Fichte, das Tier ist ein Eichhörnchen.\nBegründung: Die Nadeln sitzen einzeln, sind spitz und haben vier Kanten, und die reifen Zapfen hängen herab. Das passt zur Fichte. Das Tier hat Haarpinsel an den Ohren und einen buschigen Schwanz, der fast so lang ist wie der Körper. Das passt zum Eichhörnchen.\n\n2. Fichte oder Weißtanne: Die Nadeln und Zapfen trennen sie. Bei der Fichte sind die Nadeln vierkantig und spitz und die reifen Zapfen hängen. Bei der Weißtanne sind die Nadeln flach und die Zapfen stehen aufrecht.\nEichhörnchen oder Waldmaus: Der Schwanz und die Ohren trennen sie. Das Eichhörnchen hat einen buschigen Schwanz und Haarpinsel an den Ohren. Die Waldmaus hat einen langen, dünnen Schwanz und große runde Ohren ohne Haarpinsel.\n\n3. Beim Zweig mit einzelnen Nadeln komme ich nicht weit. Einzelne Nadeln haben sowohl Fichte als auch Weißtanne, deshalb brauche ich die Form der Nadeln (vierkantig oder flach) oder die Zapfen. Wenn ich nur \"einzelne Nadeln\" sehe, kann ich die beiden nicht trennen.\nBeim Schwanzstück kommt es darauf an: Ist er buschig, spricht das für das Eichhörnchen. Ist er lang und dünn, spricht das für die Waldmaus. Nur \"lang\" reicht nicht, weil beide einen langen Schwanz haben können. Ich bräuchte also noch die Form des Schwanzes oder die Ohren.",
+   "coach": [
+    "Das ist sehr gut gelöst. Fichte und Eichhörnchen hast du richtig bestimmt und jeweils ein Merkmal genannt, das sie von der Alternative trennt. Beim weiteren Foto hast du genau gesehen, dass „einzelne Nadeln“ und „langer Schwanz“ allein nicht reichen, und du hast gesagt, welches Merkmal noch fehlt.\n\nEine Aufgabe fehlt noch, die beide Fälle aus dem Einstieg verbindet, nämlich Blatt und Assel.\n\n**Das Tier auf dem Blatt**\nAuf einem Foto liegt ein braunes Blatt am Boden. Sein Rand hat tiefe Buchten zwischen runden Lappen. Darauf sitzt ein graues Tier. Auf dem Rücken sind mehrere Platten quer zu sehen. Von den Beinen erkennst du auf der linken Seite sieben Laufbeine. Die rechte Seite ist vom Blatt verdeckt.\n\n| Zur Wahl (Blatt) | Merkmale |\n| --- | --- |\n| Stieleiche | tiefe Buchten, runde Lappen |\n| Rotbuche | oval, Rand oft leicht gewellt |\n\n| Zur Wahl (Tier) | Merkmale |\n| --- | --- |\n| Käfer (ausgewachsen) | drei Beinpaare |\n| Landassel (erwachsen) | sieben Laufbeinpaare, mehrere Rückenplatten |\n\n1. Bestimme Blatt und Tier und nenne jeweils das Merkmal, auf das du dich stützt.\n2. Das Foto zeigt nur ein Blatt am Boden. Kannst du sagen, dass es von einem Baum direkt darüber stammt? Begründe.\n3. Die rechte Seite des Tieres ist verdeckt. Was schreibst du als sicher auf, und welches Merkmal würdest du auf einer weiteren Aufnahme prüfen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das Blatt ist ein Eichenblatt, also von der Stieleiche. Ich stütze mich auf den Blattrand mit den tiefen Buchten zwischen runden Lappen. Die Farbe zählt nicht, weil im Herbst viele Blätter braun werden. Das Tier ist eine Landassel. Ich stütze mich auf die mehreren Platten quer über dem Rücken und auf die sieben Laufbeine, die ich auf der linken Seite sehe. Ein Käfer hätte nur drei Beine pro Seite.\n\n2. Nein, das kann ich nicht sicher sagen. Ein Blatt kann vom Wind oder von Tieren weit getragen werden. Ich weiß nur, dass es von einer Stieleiche stammt, aber nicht, ob der Baum direkt darüber steht. Dafür müsste ich sehen, ob eine Eiche über dem Fundort wächst.\n\n3. Sicher aufschreiben kann ich: Das Tier hat Rückenplatten und auf der linken Seite sieben Laufbeine. Das passt zur Landassel und nicht zum Käfer. Dass es insgesamt 14 Beine hat, ist dann sehr wahrscheinlich, aber auf dem Foto nicht gesehen. Auf einer weiteren Aufnahme würde ich die rechte Seite prüfen und dort ebenfalls sieben Laufbeine zählen.",
+   "coach": [
+    "Auch das hast du sauber gelöst. In meiner Einschätzung ist das Lernziel **Typische Pflanzen und Tiere zuordnen** damit gemeistert und gespeichert.\n\n- Du hast das Blatt über den Blattrand mit tiefen Buchten und runden Lappen als Stieleiche bestimmt. Die Farbe hast du dabei bewusst nicht gewertet.\n- Du hast die Assel an den Rückenplatten und den sieben Laufbeinen erkannt und sie vom Käfer abgegrenzt.\n- Du hast gesehen, dass ein Blatt am Boden nicht beweist, dass der Baum direkt darüber steht.\n- Bei der verdeckten Seite hast du aufgeschrieben, was sicher zu sehen ist. Außerdem hast du gesagt, welches Merkmal du auf einer weiteren Aufnahme prüfen würdest.\n\nZu dieser Einheit sind noch 4 Lernkarten fällig. Danach käme das Thema **Abiotische Faktoren messen**. Möchtest du damit weitermachen, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f95b3b49-dacd-5d17-be2d-98b404b709c3",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8e7f50cb-bad6-5356-b142-b7d026b7f374"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Abiotische Faktoren messen**\n\nAbiotische Faktoren sind Einflüsse der unbelebten Umwelt auf Lebewesen, zum Beispiel Licht, Temperatur und Feuchte. Ein Beispiel: Im Schatten krabbeln viele Asseln über das Laub, auf der hellen Lichtung ist kaum eine zu sehen. Liegt das am Licht, oder unterscheidet sich vielleicht auch die Feuchte?\n\nEine erste Frage zum Einstieg: Wie würdest du vorgehen, um zu prüfen, ob Asseln eher an feuchten oder an trockenen Stellen vorkommen? Was würdest du messen, und worauf würdest du bei beiden Stellen achten, damit der Vergleich fair ist? Sag einfach, was dir einfällt. Wenn dir das neu ist, erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 79
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "55036b74-af78-5217-9e43-c5bdc975c958"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für das Lernen heute! Zwei Ziele hast du heute gemeistert: **Lebensräume typisieren** und **Typische Pflanzen und Tiere zuordnen**. Beim nächsten Mal kannst du bei **Abiotische Faktoren messen** weitermachen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Abiotische Faktoren messen\n\nBevor wir einsteigen: In dieser Einheit sind 4 Lernkarten fällig. Möchtest du zuerst die Karten üben, oder starten wir direkt mit dem Lernziel?\n\nFalls du direkt starten willst, hier ein Einstieg. Im Schatten krabbeln Asseln über das Laub, auf der hellen Lichtung ist kaum eine zu sehen. Was könnte dafür verantwortlich sein? Welche abiotischen Faktoren fallen dir ein, und wie würdest du sie an beiden Stellen messen, ohne ein Tier anzufassen? Wenn dir das noch neu ist, sag Bescheid. Dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "55036b74-af78-5217-9e43-c5bdc975c958"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+      "expectedStateVersion": 79
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann steigen wir direkt ins Lernziel ein. Ich erkläre dir zuerst die Grundidee.\n\n**Abiotische Faktoren** sind Einflüsse der unbelebten Umwelt auf Lebewesen. Die wichtigsten sind Licht, Temperatur und Feuchte.\n\n**So untersuchst du, wo Asseln leben, ohne ein Tier anzufassen:**\n1. Wähle gleich große Flächen mit ähnlich viel Laub, zum Beispiel eine im Schatten und eine auf der Lichtung.\n2. Fotografiere jede Fläche am selben Morgen aus gleicher Höhe, bevor du den Boden berührst. Zähle die erkennbaren Asseln auf den Fotos.\n3. Stecke den Fühler eines Bodenfeuchtemessers auf jeder Fläche gleich tief in die Erde. Im Beispiel zeigt er Werte von 1 (trocken) bis 10 (nass).\n4. Miss in gleicher Höhe über dem Boden die Helligkeit mit einem Lichtmessgerät und die Lufttemperatur mit einem Thermometer. Das Thermometer muss vor direkter Sonne geschützt sein. Notiere alles in einer Tabelle.\n\n**Beispiel:**\n\n| Fläche | Feuchte | Sichtbare Asseln |\n| --- | --- | --- |\n| im Schatten | 8 | 9 |\n| auf der Lichtung | 3 | 2 |\n\nAuf der feuchteren Fläche waren mehr Asseln zu sehen. Das passt dazu, dass Asseln in trockener Luft leichter Wasser verlieren. Zu sagen „Die Feuchte war der Grund“ geht aber zu weit, denn auch das Licht war verschieden. Außerdem zeigt ein Foto von oben nur sichtbare Tiere, nicht die unter dem Laub.\n\n**Deine erste Aufgabe:**\nDu hast für die Fläche im Schatten und die Fläche auf der Lichtung die Werte für Licht und Temperatur gemessen. Die Lichtung war heller und wärmer, der Schatten feuchter.\n1. Warum kannst du aus nur zwei Flächen nicht sicher sagen, dass die Feuchte die Asseln beeinflusst?\n2. Wie würdest du die Untersuchung verbessern, damit du die Feuchte besser von den anderen Faktoren trennen kannst?\n\nSchreib einfach in eigenen Worten, wie du es siehst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Bei nur zwei Flächen unterscheiden sich nicht nur die Feuchte, sondern auch Licht und Temperatur. Die Lichtung war heller und wärmer, der Schatten feuchter. Deshalb weiß ich nicht, welcher Faktor die Asseln beeinflusst. Außerdem kann es Zufall sein, dass auf einer Fläche mehr Asseln waren, und das Foto zeigt nur sichtbare Tiere.\n\n2. Ich würde mehrere Flächen pro Standort messen, zum Beispiel je fünf im Schatten und fünf auf der Lichtung, und die Asseln zählen und die Werte mittelteilen. Dazu würde ich Flächen suchen, bei denen Licht und Temperatur ähnlich sind, aber die Feuchte verschieden ist, zum Beispiel eine feuchte und eine trockene Stelle beide im Schatten. Dann kann ich die Feuchte besser von den anderen Faktoren trennen. Ich würde auch an mehreren Tagen messen, damit das Wetter nicht alles bestimmt.",
+   "coach": [
+    "Das war gut durchdacht. Du hast erkannt, dass sich bei zwei Flächen mehrere Faktoren zugleich unterscheiden. Dein Vorschlag, Flächen mit ähnlichem Licht und ähnlicher Temperatur, aber verschiedener Feuchte zu vergleichen, trennt die Faktoren sauber. Mehrere Flächen und mehrere Tage helfen außerdem gegen Zufall. Ein Punkt fehlt noch: Du hast bisher nicht gezeigt, wie du die Faktoren selbst misst. Außerdem haben wir einen weiteren abiotischen Faktor noch nicht behandelt, die Strömung.\n\n**Aufgabe 2: Strömung im Bach**\nDu willst untersuchen, wie stark die Strömung eines Baches eine frei schwimmende Wasserpflanze abtreiben könnte. Dafür baust du ein Modell. Du lässt in einer Wanne ein Stück Kork mal bei schwacher, mal bei starker Strömung treiben.\n\n1. Was misst du dabei, und woran erkennst du, ob die Strömung stärker ist? Beschreibe auch, wie du dafür vorgehst, damit die Messungen vergleichbar sind.\n2. Du misst bei schwacher Strömung 20 s, bei starker 8 s für dieselbe Strecke. Was sagt dir das über die Abdrift einer Pflanze?\n3. Wo hat das Modell Grenzen, wenn du es auf einen echten Bach übertragen willst?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich messe die Zeit, die der Kork für eine feste Strecke braucht, zum Beispiel 1 m, markiert mit zwei Strichen an der Wanne. Je kürzer die Zeit, desto stärker ist die Strömung. Damit die Messungen vergleichbar sind, gehe ich so vor:\n- Ich nehme immer dasselbe Stück Kork und setze es an derselben Stelle ein.\n- Ich nutze dieselbe Strecke und dieselbe Wassertiefe.\n- Ich stoppe mit einer Stoppuhr, vom Überqueren des ersten Strichs bis zum zweiten.\n- Ich wiederhole jede Strömungsstärke mindestens dreimal und bilde den Mittelwert.\n\n2. Rechenweg: Geschwindigkeit = Strecke : Zeit.\nSchwach: 1 m : 20 s = 0,05 m/s.\nStark: 1 m : 8 s = 0,125 m/s.\nKontrolle: 0,125 : 0,05 = 2,5 und 20 : 8 = 2,5, das passt.\nDie starke Strömung ist also 2,5-mal so schnell. Eine frei schwimmende Pflanze würde bei starker Strömung in derselben Zeit etwa 2,5-mal so weit abgetrieben. Das gilt nur, wenn die Pflanze sich ähnlich wie der Kork verhält.\n\n3. Grenzen des Modells:\n- Kork ist leicht und schwimmt an der Oberfläche. Eine Pflanze hat Wurzeln, Blätter und eine andere Form, deshalb wirkt die Strömung anders auf sie.\n- In einer Wanne ist die Strömung gleichmäßig. Im echten Bach gibt es Wirbel, Steine, Kurven und schnelle und langsame Stellen.\n- Im Bach ändern sich Wassertiefe und Strömung mit Wetter und Regen.\n- Wind, Ufer und Hindernisse fehlen im Modell, und manche Pflanzen sind verankert oder bleiben hängen.\n- Die Wanne ist klein, deshalb kann ich nur eine kurze Strecke messen.",
+   "coach": [
+    "Das war sehr gut. Du hast die Geschwindigkeit richtig berechnet (0,05 m/s und 0,125 m/s) und sie mit dem Faktor 2,5 gegengeprüft. Auch die Grenzen des Modells hast du konkret benannt. Damit ist die Strömung abgedeckt.\n\nJetzt fehlt noch ein Punkt. Du sollst selbst zeigen, wie du Licht, Temperatur und Bodenfeuchte an einem Standort misst, und dann Messwerte deuten.\n\n**Aufgabe 3: Messen und deuten**\n1. Du willst an zwei Waldstellen Bodenfeuchte, Licht und Lufttemperatur messen. Beschreibe für jeden der drei Faktoren, mit welchem Gerät du misst und worauf du achten musst, damit die Werte beider Stellen vergleichbar sind.\n2. Du hast diese Werte notiert:\n\n| Stelle | Bodenfeuchte (1–10) | Licht | Temperatur | Sichtbare Asseln |\n| --- | --- | --- | --- | --- |\n| A | 8 | niedrig | 14 °C | 9 |\n| B | 3 | hoch | 21 °C | 2 |\n\n   Was kannst du aus diesen Werten über den Einfluss der Faktoren auf die Asseln sagen, und was kannst du nicht sagen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Messen an zwei Waldstellen**\n\n*Bodenfeuchte:* Ich nehme einen Bodenfeuchtemesser und stecke den Fühler an jeder Stelle gleich tief in die Erde, zum Beispiel 5 cm. Ich messe an beiden Stellen am selben Tag und möglichst zur gleichen Uhrzeit. Ich messe nicht direkt nach Regen und nicht an Stellen mit einem Stein oder einer Wurzel. Ich messe an mehreren Punkten pro Stelle und bilde den Mittelwert.\n\n*Licht:* Ich nehme ein Lichtmessgerät, zum Beispiel ein Luxmeter oder ein Handy mit Lichtmesser-App. Ich halte es an beiden Stellen in gleicher Höhe über dem Boden und in gleicher Richtung. Ich messe zur gleichen Uhrzeit und bei gleichem Wetter. Ich darf das Gerät nicht mit meinem Körper abschatten. Ich messe mehrmals und bilde den Mittelwert.\n\n*Lufttemperatur:* Ich nehme ein Thermometer und halte es an beiden Stellen in gleicher Höhe über dem Boden. Es muss vor direkter Sonne geschützt sein, sonst zeigt es zu viel an. Ich warte ein paar Minuten, bis sich die Anzeige nicht mehr ändert. Ich messe zur gleichen Uhrzeit und mehrmals.\n\n**2. Deutung der Werte**\n\n*Das kann ich sagen:* An Stelle A war es feuchter, dunkler und kühler (8, niedriges Licht, 14 °C), und ich habe 9 sichtbare Asseln gezählt. An Stelle B war es trockener, heller und wärmer (3, hohes Licht, 21 °C), und ich habe nur 2 gezählt. Die Asseln waren also dort häufiger, wo es feucht, dunkel und kühl war. Das passt dazu, dass Asseln in trockener Luft leichter Wasser verlieren.\n\n*Das kann ich nicht sagen:* Ich kann nicht sagen, dass die Feuchte der Grund ist. Alle drei Faktoren unterscheiden sich zugleich, deshalb kann ich ihren Einfluss nicht trennen. Es könnte auch am Licht oder an der Temperatur liegen oder an einer Mischung davon. Ich habe nur zwei Stellen und nur einen Messtag, deshalb kann es auch Zufall sein. Außerdem zählt das Foto nur sichtbare Asseln, nicht die unter dem Laub. Vielleicht verstecken sich auf der hellen Stelle mehr Tiere, als ich sehe. Um das zu prüfen, bräuchte ich mehrere Stellen und Stellen, an denen sich nur die Feuchte unterscheidet.",
+   "coach": [
+    "Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert: **Abiotische Faktoren messen**.\n\nDas hast du selbst gezeigt:\n- **Messen:** Du hast für Bodenfeuchte, Licht und Lufttemperatur das Gerät genannt. Du hast auch gesagt, worauf es ankommt: gleiche Tiefe und Höhe, Schutz vor Sonne, gleiche Uhrzeit und mehrere Messungen.\n- **Deuten:** Du hast aus den Werten abgeleitet, dass Asseln dort häufiger waren, wo es feuchter, dunkler und kühler war. Du hast auch begründet, warum man damit noch keine Ursache festlegen kann: Die Faktoren unterscheiden sich zugleich, es gibt nur wenige Messungen, und das Foto zeigt nur sichtbare Tiere.\n- **Strömung:** Du hast den Kork-Versuch sauber geplant und die Geschwindigkeiten richtig berechnet. Außerdem hast du die Grenzen des Modells benannt.\n\nAls Nächstes sind 4 Lernkarten dieser Einheit fällig. Danach wäre das vorgeschlagene nächste Ziel „Ekelreaktionen beim Umgang mit Naturobjekten reflektieren“.\n\nIst das für dich in Ordnung? Möchtest du lieber zuerst die Karten üben, oder bleiben wir noch kurz beim Thema, falls du Fragen hast?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+      "expectedStateVersion": 79
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e7f50cb-bad6-5356-b142-b7d026b7f374",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "55036b74-af78-5217-9e43-c5bdc975c958"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ekelreaktionen beim Umgang mit Naturobjekten reflektieren\n\nStell dir vor, Lea beobachtet einen Regenwurm und rückt plötzlich weit weg: „Das ist mir unangenehm.“ Hat sie danach noch eine Chance herauszufinden, wie sich der Wurm bewegt?\n\nDazu fragen wir zuerst, welcher Eindruck den Ekel auslöst. Bei Lea ist es der feuchte Körper, der sich dicht vor ihren Fingern zusammenzieht. Sie zieht die Hand zurück und schaut weg. In diesem Moment verpasst sie einen Teil der Bewegung. Sagt sie später, der Wurm sei immer gleich lang geblieben, fehlt ihr dafür ein Stück der Beobachtung.\n\nLea löst das so: Sie stellt das Handy so auf, dass der ganze Wurm im Bild ist, und tritt zurück. Später hält sie das Video an verschiedenen Stellen an und vergleicht die Länge. Der Wurm bleibt dabei ungestört am Boden.\n\n„Du musst dich eben überwinden“ ist keine gute Antwort. Vielleicht stört eine andere Person schon der Anblick auf dem Bildschirm. Dann könnte sie die Zeiten notieren, während jemand anders die Bewegungen beschreibt. Eine gute Lösung passt zu dem, was den Ekel auslöst, und lässt die Beobachtung trotzdem zu.\n\n**Deine Aufgabe:**\nIn einem erfundenen Film kriecht eine Nacktschnecke über eine Platte. Kim soll ablesen, wann der Kopf der Schnecke den Rand erreicht. Der Film zeigt dabei die abgelaufene Zeit. Als die Schleimspur in einer Nahaufnahme glänzt, ekelt sich Kim und spult bis zum Ende vor. Nun ist die Schnecke schon am Rand.\n\n1. Was genau hat Kim gestört, und welche Angabe fehlt deshalb?\n2. Jemand schlägt vor, beim Abspielen weiter vom Tisch wegzurücken. Prüfe den Vorschlag und begründe, mit welcher Lösung Kim den Zeitpunkt selbst ablesen kann."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {
+      "goalId": "55036b74-af78-5217-9e43-c5bdc975c958",
+      "expectedStateVersion": "80"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "55036b74-af78-5217-9e43-c5bdc975c958",
+      "expectedStateVersion": 80
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "55036b74-af78-5217-9e43-c5bdc975c958",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d137e36c-bcdd-5e81-98fa-59af778f1439"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "55036b74-af78-5217-9e43-c5bdc975c958",
+      "expectedStateVersion": 81
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55036b74-af78-5217-9e43-c5bdc975c958",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Kim hat die glänzende Schleimspur in der Nahaufnahme gestört. Deshalb hat sie vorgespult und den Moment verpasst, in dem der Kopf der Schnecke den Rand erreicht. Es fehlt die Zeitangabe, also die abgelaufene Zeit in genau diesem Moment.\n\n2. Weiter vom Tisch wegzurücken hilft nur begrenzt. Kim ekelt sich vor dem Anblick der Schleimspur in der Nahaufnahme. Auch aus größerer Entfernung bleibt die Nahaufnahme groß im Bild, und beim Wegrücken kann sie die Zeitanzeige schlechter lesen. Der Vorschlag passt also nicht gut zu dem, was den Ekel auslöst.\n\nBesser wäre diese Lösung: Kim spult nicht bis zum Ende vor, sondern lässt den Film weiterlaufen und schaut nur auf die Zeitanzeige und auf den Kopf der Schnecke am Rand. Die Nahaufnahme der Schleimspur kann sie kurz überspringen oder den Bildschirm so verkleinern, dass nur die Platte mit dem Rand und die Uhr zu sehen sind. Wenn die Nahaufnahme wiederkommt, hält sie den Film an und geht in kleinen Schritten vor, bis der Kopf den Rand erreicht. Dann liest sie die Zeit selbst ab. Ist ihr auch das zu unangenehm, kann eine andere Person die Nahaufnahme ansehen und sagen, wann sie vorbei ist. Kim liest die Zeit danach selbst ab. So passt die Lösung zum Auslöser, und Kim kann den Zeitpunkt trotzdem selbst bestimmen.",
+   "coach": [
+    "Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert: **Ekelreaktionen beim Umgang mit Naturobjekten reflektieren**.\n\nDas hast du gezeigt:\n- **Auslöser:** Du hast den Glanz der Schleimspur in der Nahaufnahme als Grund für Kims Ekel benannt.\n- **Einfluss auf die Beobachtung:** Du hast erkannt, dass das Vorspulen Kim genau die Zeitangabe nimmt, die sie ablesen wollte.\n- **Begründete Lösung:** Mehr Abstand passt nicht zum Auslöser. Die Nahaufnahme bleibt groß im Bild, und die Uhr lässt sich schlechter lesen. Dein Vorschlag, den Film weiterlaufen zu lassen, die Nahaufnahme zu überspringen oder das Bild zu verkleinern und die Zeit selbst abzulesen, passt dagegen. Dass eine andere Person die Nahaufnahme übernehmen kann, ist ein sinnvoller zweiter Weg.\n\nAls Nächstes sind 4 Lernkarten dieser Einheit fällig. Danach käme die Prüfung „Die Aufnahme vom Steg“. Sie fasst die Einheit zusammen: ein Gewässer einordnen, Funde bestimmen, den Einfluss der Strömung erklären, mit Ekel umgehen und die Bewegung des Wassers selbst messen.\n\nIst das für dich in Ordnung? Möchtest du zuerst die Karten üben, oder bleiben wir noch kurz beim Thema, falls du Fragen hast?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "55036b74-af78-5217-9e43-c5bdc975c958",
+      "expectedStateVersion": 81
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "55036b74-af78-5217-9e43-c5bdc975c958",
+      "savedMastery": 1,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Aufnahme vom Steg\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vor der Abgabe prüfe ich nichts und gebe keine Hinweise. Die Höchstpunktzahl ist 20.\n\n**A · Vom Steg aus**\nIn diesem erfundenen Fall folgt eine Klasse einem schmalen Gewässer von der Quelle bis zur Mündung. Auf der ganzen Strecke fließt Wasser talabwärts. Am Steg treiben Schaumflocken in der Mitte rasch vorbei. In einer seitlichen Bucht drehen sie sich langsam im Kreis.\n\nWelcher Gewässertyp passt zur ganzen Strecke? Beschreibe für eine Karte auch die beiden Teilbereiche am Steg. Begründe deine Einteilung mit den Beobachtungen.\n\nAuf einer Aufnahme sitzt ein dunkler Vogel mit weißer Brust auf einem Stein. Sein Körper ist kurz und kräftig. Immer wieder macht er einen Knicks. Über ihm hängen kleine holzige Gebilde, die wie Zapfen aussehen, zwischen rundlichen Blättern mit einer Kerbe an der Spitze. Bestimme Baum und Vogel mit der Tabelle. Belege beide Namen und nenne für jeden Fund ein Merkmal, das die andere Möglichkeit ausschließt.\n\n| Zur Wahl | Merkmale |\n| --- | --- |\n| Silberweide | lange, schmale Blätter |\n| Schwarzerle | oft eingekerbte Blattspitzen, kleine holzige Fruchtstände, die wie Zapfen aussehen |\n| Gebirgsstelze | langer Schwanz, gelb unter dem Schwanz, schlanker Körper |\n| Wasseramsel | kurzer, kräftiger Körper, weißer Brustfleck, knickst oft |\n\nEin Film zeigt nur einen kleinen Ausschnitt der Wasseroberfläche. Winzige Schwimmpflanzen, hier Kleine Wasserlinsen, treiben bei Windstille im Bogen fast zum Ausgangspunkt zurück. Ihre Wurzeln hängen frei im Wasser. Wo entstand der Film vermutlich? Erkläre anhand der Strömung, wie sich dort Wasserlinsen ansammeln können. Was würde an der anderen Stelle mit ihnen passieren?\n\n**B · Am Ufer**\nJo soll auf jeder markierten Fläche alle sichtbaren Tiere zählen. Der Geruch des Schlamms ekelt Jo so sehr, dass Jo an schlammigen Stellen gleich weitergeht. „Ich darf Abstand halten. Ich zähle dafür die nächste trockene Fläche doppelt. Dann stimmt die Zahl der Flächen wieder.“ Prüfe beide Gedanken. Wie könnte Jo trotz des Geruchs mitarbeiten, ohne das Ergebnis zu verfälschen? Begründe deinen Vorschlag.\n\n**C · Strömung in der Schüssel**\nMiss zu Hause, wie lange ein schwimmender Flaschendeckel aus Kunststoff für eine halbe Runde braucht. Plane etwa 6 min ein. Fülle eine runde Schüssel halb mit kaltem Wasser. Markiere am Rand mit Klebeband gegenüberliegende Stellen als Start und Ziel. Setze den Deckel am Start mit der Öffnung nach oben aufs ruhige Wasser, ohne ihn anzuschubsen. Starte die Stoppuhr beim Aufsetzen. Schau von oben und stoppe, sobald der Deckel im Bogen bis auf Höhe der Zielmarke gekommen ist. Brich nach 15 s ab, falls er sie nicht erreicht.\n\nNimm den Deckel heraus. Rühre mit einem Löffel einige Male im Kreis. Rühre bei der Wiederholung möglichst gleich stark und gleich oft. Zieh den Löffel heraus und setze den Deckel sofort wieder am Start auf, ohne ihn anzuschubsen. Miss wie zuvor. Warte, bis das Wasser wieder ruhig ist. Wiederhole erst die Messung ohne Rühren, dann die mit Rühren. Gib dein eigenes Rohprotokoll mit der Bedingung und der gemessenen Zeit für jeden Durchgang ab. Vermerke jeweils, wenn der Deckel das Ziel nicht erreicht. Vergleiche die Durchgänge. Erkläre dann mit deinen Zeiten, was der Unterschied für frei schwimmende Wasserlinsen in ruhigem und in strömendem Wasser bedeutet. Nenne eine Grenze der Schüssel als Modell für einen Bach. Gieß danach das Wasser aus und räum das Material weg.\n\nFalls das Stoppen misslingt, werte diese Beispieldaten aus. Ohne Rühren kam der Deckel nie an, nach dem Rühren nach 4 s und 6 s. Die Daten ersetzen dein Protokoll nicht.\n\nGib deine Lösung am Ende vollständig in einer Nachricht ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+      "expectedStateVersion": 82
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d137e36c-bcdd-5e81-98fa-59af778f1439"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**A · Vom Steg aus**\n\n*Gewässertyp:* Zur ganzen Strecke passt ein Fließgewässer, also ein Bach. Das Wasser fließt auf der ganzen Strecke von der Quelle bis zur Mündung talabwärts. Ein stehendes Gewässer wie ein Teich oder See wäre es nur, wenn das Wasser nicht ständig weiterströmte.\n\n*Karte, Teilbereiche am Steg:*\n- **Mitte des Gewässers:** schnelle Strömung. Beleg: Die Schaumflocken treiben rasch vorbei.\n- **Seitliche Bucht:** ruhiger Bereich mit langsamer Kreisströmung (Kehrwasser). Beleg: Die Schaumflocken drehen sich dort langsam im Kreis.\n\nBeide Bereiche gehören zum selben Fließgewässer. Sie unterscheiden sich nur in der Strömung.\n\n*Bestimmung:*\n- **Baum: Schwarzerle.** Belege sind die rundlichen Blätter mit Kerbe an der Spitze und die kleinen holzigen, zapfenähnlichen Fruchtstände. Die Silberweide schließe ich aus, weil sie lange, schmale Blätter hat. Die Blätter hier sind rundlich.\n- **Vogel: Wasseramsel.** Belege sind der kurze, kräftige Körper, die weiße Brust und das Knicksen. Die Gebirgsstelze schließe ich aus, weil sie einen schlanken Körper, einen langen Schwanz und Gelb unter dem Schwanz hat. Der Vogel hier ist kurz und kräftig und dunkel mit weißer Brust.\n\n*Film mit den Wasserlinsen:* Der Film entstand vermutlich in der seitlichen Bucht, im ruhigen Kehrwasser. Die Wasserlinsen treiben bei Windstille im Bogen fast zum Ausgangspunkt zurück. Das passt zur langsamen Kreisströmung. Ihre Wurzeln hängen frei im Wasser, sie sind also nicht verankert und werden mit dem Wasser mitbewegt. Die Kreisströmung führt sie immer wieder in dieselbe Ecke, deshalb sammeln sie sich dort an. In der Mitte würden sie mit der schnellen Strömung rasch flussabwärts abtreiben und sich nicht ansammeln.\n\n**B · Am Ufer**\n\n*Prüfung von Jos Gedanken:*\n1. „Ich darf Abstand halten“ ist ein guter Gedanke, solange Jo die Fläche trotzdem erfasst. Einfach an schlammigen Stellen weiterzugehen ist es nicht. Dann fehlen genau diese Flächen, und das Ergebnis sagt nichts über sie.\n2. „Die trockene Fläche doppelt zählen“ verfälscht das Ergebnis. Schlamm und trockener Boden sind verschiedene Lebensräume mit vermutlich anderen Tieren. Doppelt gezählte Tiere sind außerdem keine echten Messdaten. Dass die Zahl der Flächen wieder stimmt, ändert daran nichts.\n\n*Vorschlag:* Jo bleibt im Team und ersetzt keine Fläche. An den schlammigen Flächen macht Jo nur ein kurzes Foto von oben aus etwas Abstand, gleiche Höhe und gleiche Größe wie bei allen anderen. Gezählt wird später an der frischen Luft am Bildschirm. Wenn das auch zu unangenehm ist, zählt eine andere Person die Schlammflächen, und Jo übernimmt dafür das Protokoll oder die Zeitmessung. Begründung: Jedes Stück wird nach derselben Regel erfasst und zählt genau einmal. Der Ekel wird dabei berücksichtigt, ohne dass Daten fehlen oder erfunden werden.\n\n**C · Strömung in der Schüssel**\n\n*Mein Rohprotokoll* (runde Schüssel, halb voll mit kaltem Leitungswasser, Deckel einer Plastikflasche mit der Öffnung nach oben, Start und Ziel mit Klebeband gegenüber markiert, Stoppuhr am Handy):\n\n| Nr. | Bedingung | Zeit |\n| --- | --- | --- |\n| 1 | ohne Rühren | Ziel nicht erreicht, Abbruch nach 15 s |\n| 2 | ohne Rühren | Ziel nicht erreicht, Abbruch nach 15 s |\n| 3 | ohne Rühren | Ziel nicht erreicht, Abbruch nach 15 s |\n| 4 | mit Rühren (5-mal im Kreis) | 5,1 s |\n| 5 | mit Rühren (5-mal im Kreis) | ungültig, Deckel kippte an den Rand |\n| 5 wiederholt | mit Rühren (5-mal im Kreis) | 6,3 s |\n| 6 | mit Rühren (5-mal im Kreis) | 4,8 s |\n\n*Was schiefging:* Bei Durchgang 5 kippte der Deckel an den Rand, weil ich nach dem Rühren zu früh aufgesetzt hatte. Ich habe den Durchgang nicht gewertet und nach ruhigem Wasser wiederholt. Beim ersten Durchgang ohne Rühren bewegte sich der Deckel nur leicht und blieb in Startnähe.\n\n*Vergleich:* Ohne Rühren erreichte der Deckel in keinem der 3 Durchgänge das Ziel, er brauchte mehr als 15 s. Mit Rühren erreichte er das Ziel in allen gültigen Durchgängen.\n- Rechenweg: 5,1 + 6,3 + 4,8 = 16,2, und 16,2 : 3 = 5,4 s im Mittel.\n- Kontrolle: 3 · 5,4 = 16,2. Das passt.\n\nMit Rühren ist der Deckel also mehr als 2,7-mal so schnell (mehr als 15 s gegenüber 5,4 s).\n\n*Bedeutung für Wasserlinsen:* In ruhigem Wasser bleiben frei schwimmende Wasserlinsen fast am Ort. Sie werden kaum bewegt und können sich dort ansammeln. In strömendem Wasser werden sie schnell weggetragen, wie mein Deckel nach dem Rühren, der die halbe Runde in etwa 5 s schaffte. Dort können sie sich nicht halten, außer an ruhigen Stellen am Rand.\n\n*Grenze des Modells:* Die Schüssel hat einen Rand, und die Rührströmung klingt nach kurzer Zeit ab. Im echten Bach fließt das Wasser dauernd weiter, es gibt Gefälle, Ufer, Steine und Kurven, und die Strömung ändert sich mit dem Wetter. Der Deckel ist auch größer und hat keine Wurzeln, die sich verhaken können. Außerdem habe ich nur 3 Durchgänge pro Bedingung gemacht, deshalb kann der Zufall noch eine Rolle spielen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch! Du hast die Prüfung **„Die Aufnahme vom Steg“** mit **20 von 20 Punkten** bestanden. Sie ist als bestanden gespeichert.\n\n**Auswertung**\n- **A, Gewässer (4/4):** Du hast ein Fließgewässer erkannt. Als Belege hast du das durchgehende Abfließen und die Schaumflocken genannt. Die Mitte mit rascher Strömung und die Bucht mit Kehrwasser hast du sauber getrennt.\n- **A, Bestimmung (4/4):** Schwarzerle und Wasseramsel stimmen. Für beide hast du ein Merkmal gegen die Alternative angeführt: rundliche Blätter gegen die lange, schmale Blattform der Silberweide und den kurzen, kräftigen Körper gegen den schlanken Körper der Gebirgsstelze.\n- **A, Wasserlinsen (4/4):** Du hast richtig auf die Bucht geschlossen. Die Pflanzen sind nicht verankert, die Kreisströmung trägt sie zurück, und in der Mitte würden sie rasch abtreiben.\n- **B, Jo (4/4):** Du hast Jos Wunsch nach Abstand anerkannt. Du hast auch erkannt, dass die trockene Fläche doppelt zu zählen die Daten verfälscht. Dein Vorschlag, jede Fläche genau einmal nach derselben Regel zu erfassen, ist stimmig. Jo kann dabei Foto, Protokoll oder Zeitmessung übernehmen.\n- **C, Schüssel (4/4):** Dein eigenes Rohprotokoll war vollständig. Du hast den ungültigen Durchgang vermerkt und wiederholt. Du hast den Mittelwert 5,4 s richtig berechnet und gegengeprüft. Du hast die Zeiten auf die Wasserlinsen bezogen und mit der Rührströmung, die abklingt, eine passende Grenze des Modells genannt.\n\nDer Vergleich mit der Musterlösung zeigt nur Unterschiede im Detail. Deine Lösungen waren gleichwertig, und dein Protokoll war sogar genauer.\n\nAls Nächstes sind 4 Lernkarten dieser Einheit fällig. Danach wäre das vorgeschlagene nächste Ziel „Individuum und Population unterscheiden“.\n\nIst das für dich in Ordnung? Möchtest du zuerst die Karten üben, oder hast du noch Fragen zur Prüfung oder zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+      "expectedStateVersion": 83,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "afb6e1a8-2bd7-593a-88d1-c3b1e406bdf9",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d137e36c-bcdd-5e81-98fa-59af778f1439"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 31.1
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Individuum und Population unterscheiden\n\nEin Goldfisch mit einem hellen Fleck am Kopf schwimmt immer wieder zur Oberfläche. „Die Goldfische im Teich schwimmen immer wieder nach oben“, schreibt Nils in sein Heft. Hat er wirklich alle beobachtet?\n\n- **Individuum:** Das ist ein einzelnes Lebewesen. Der Fisch mit dem Fleck ist eines. Nils erkennt ihn am Fleck und sieht ihn in einer Stunde fünfmal nach oben schwimmen. Dazu passt der Satz „Der Goldfisch mit dem hellen Fleck schwamm fünfmal zur Oberfläche.“\n- **Population:** Dazu gehören alle Individuen einer Art, die zur selben Zeit im selben Gebiet leben. Auch Jungtiere zählen dazu. Sind an diesem Tag genau sieben Goldfische im Teich, bilden sie die Population. „Im Teich leben sieben Goldfische“ ist eine Aussage über diese Population. Ein Frosch im selben Teich gehört zu einer anderen Art, und ein Goldfisch in einem weit entfernten Teich lebt in einem anderen Gebiet.\n\nAchte bei jeder Aussage darauf, für wen sie gelten soll und welche Tiere tatsächlich beobachtet wurden.\n\n**Deine Aufgabe: Wer war an der Wildkamera?**\nIn einem erfundenen Beispiel macht eine Wildkamera in einer Frühlingsnacht zwölf Fotos. Auf jedem Bild ist genau ein Reh zu sehen. Die Tiere lassen sich auf den Bildern nicht voneinander unterscheiden. Für das ganze Waldgebiet schätzt ein Team den Bestand in diesem Frühjahr auf etwa 80 Rehe.\n\n1. Welche Ebene zeigt ein einzelnes Foto, und auf welche bezieht sich die Schätzung? Begründe.\n2. Wie viele verschiedene Rehe sind auf den Fotos mindestens und höchstens zu sehen?\n3. Was müsste auf den Bildern erkennbar sein, damit du sicher mehr als ein Reh nachweisen könntest?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+      "expectedStateVersion": 84
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a8af382c-0410-5aef-8908-b72b2fb8a476"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+      "expectedStateVersion": 85
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.9
+   }
+  }
+ ]
+}

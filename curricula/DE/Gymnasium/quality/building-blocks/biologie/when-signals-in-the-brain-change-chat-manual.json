@@ -1,0 +1,1156 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "e925335f-20d3-5088-9524-868561a0ab1f",
+ "label": "when-signals-in-the-brain-change",
+ "title": "Wenn sich Signale im Gehirn verändern",
+ "taskId": "393efef9-7e2f-5956-b459-2b34b90903f5",
+ "contentSha256": "sha256:e2b791d1383cebc623b2184ddcf623fff2e0a81d62984d9a3e6f9c8884604a7d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5295340fc4e67e19fc5dc7e3a36c2e6465a7f1a70703064908f92bc56e5da113"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "mating-and-competition-in-primates",
+   "the-african-origins-of-our-species",
+   "tools-language-and-dispersal",
+   "how-sensory-cells-convert-stimuli",
+   "nerves-and-hormones-under-stress",
+   "how-excitation-and-inhibition-interact",
+   "how-learning-changes-connections",
+   "recording-and-imaging-neural-activity",
+   "when-signals-in-the-brain-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 96,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-lk/manual/walk-manual-transcript-96.json",
+   "finalSha256": "sha256:cad2c3d4789c1300c7f79867c47b0015b78f46280e4644bc70b19045befe86b3",
+   "sha256": "sha256:33bd15e680139936be19c62a117e0fac0ba0d9eac7dab30d8805621a8fc6ce17",
+   "bytes": 406916,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 83,
+   "firstGoalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 82
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+     "completed": true,
+     "turn": 84,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+     "completed": true,
+     "turn": 88,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "485ef1c3-8997-52b7-91f5-b1ddf179013d",
+     "completed": true,
+     "turn": 90,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 86,
+   "conversation": 17,
+   "stoppedAtGoalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 87,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "393efef9-7e2f-5956-b459-2b34b90903f5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f68b22729389d1105c0e4f3aab9d1f8abbb90e375ef35d4d834493b41c08ea3b",
+    "rubricRevision": "sha256:c587bc0874c700f1fd5fa329ffa7d04a61b7da4c68457fb22366f1e5070d7e4d",
+    "fingerprint": "sha256:9cf4f732124a99aef67efed8ae3597aa52e59446a26ce8acf742b5b8c4801783",
+    "passedAt": "2026-12-25T08:49:49.267988Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 91,
+   "taskCoverage": 0.983,
+   "handedInTurn": 92,
+   "evaluatedInTurn": 92,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 92,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 92,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f68b22729389d1105c0e4f3aab9d1f8abbb90e375ef35d4d834493b41c08ea3b",
+    "rubricRevision": "sha256:c587bc0874c700f1fd5fa329ffa7d04a61b7da4c68457fb22366f1e5070d7e4d",
+    "fingerprint": "sha256:9cf4f732124a99aef67efed8ae3597aa52e59446a26ce8acf742b5b8c4801783",
+    "passedAt": "2026-12-25T08:49:49.267988Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+   "toTitle": "Stoffeinwirkung auf chemische Synapsen ableiten",
+   "to": {
+    "outside": true
+   },
+   "turn": 95,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 82,
+   "goalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 85,
+   "goalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 89,
+   "goalId": "485ef1c3-8997-52b7-91f5-b1ddf179013d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 91,
+   "goalId": "393efef9-7e2f-5956-b459-2b34b90903f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 95,
+   "goalId": "f6280154-d57c-599c-94bf-73313005a6df",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:47:00.498Z",
+   "endedAt": "2026-12-25T08:47:51.887Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T08:47:52.709Z",
+   "endedAt": "2026-12-25T08:50:37.593Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2706c28e-1c21-50de-8a63-c450f5fe8b07": "Gehirnprozesse deuten",
+  "9b966664-906b-5a5d-8008-cae18de043aa": "Neurotransmitter-Verfügbarkeit an einem Beispiel erklären",
+  "485ef1c3-8997-52b7-91f5-b1ddf179013d": "Neuronale Erkrankungen einordnen",
+  "393efef9-7e2f-5956-b459-2b34b90903f5": "Streifen und ein Duft",
+  "f6280154-d57c-599c-94bf-73313005a6df": "Stoffeinwirkung auf chemische Synapsen ableiten",
+  "4abd762a-3c24-5909-a5d4-c8dfbcfe6275": "Molekulare Phylogenie"
+ },
+ "cost": {
+  "coachUsd": 1.1111,
+  "learnerUsd": 0.3638,
+  "totalUsd": 1.4749
+ },
+ "startedAt": "2026-12-25T08:47:00.498Z",
+ "finishedAt": "2026-12-25T08:50:37.593Z",
+ "transcript": [
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gehirnprozesse deuten\n\nHier geht es darum, wie Hirnareale Signale verarbeiten und was ein Fehlgriff über mögliche Störungen aussagt.\n\nZum Einstieg ein Gedanke: Ein Kind zeigt auf den Henkel einer gelben Tasse und nennt die Farbe. Als es die Tasse nehmen will, greift es daneben. Wie kann es den Henkel sehen und ihn trotzdem verfehlen?\n\nKurz die Grundidee: Vom Auge laufen Signale in die Sehrinde am Hinterkopf. Von dort führen mehrere Wege weiter.\n- **Schläfenlappen:** Dort wird erkannt, *was* ein Gegenstand ist.\n- **Scheitellappen:** Dort wird verarbeitet, *wo* er im Verhältnis zur Hand liegt. Hier treffen auch Signale über die Armstellung aus Muskeln und Gelenken ein.\n- **Bewegungsplanung und motorische Rinde:** Sie nutzen das Ergebnis, und über das Rückenmark erreichen die Signale die Muskeln.\n\nWird die Tasse kurz vor dem Griff verschoben und die neue Ortsangabe erreicht die Planungsgebiete zu spät, geht die Hand zum alten Ort. Der Erkennungsweg kann trotzdem funktionieren. Deshalb wäre es voreilig, aus einem Fehlgriff auf schlechtes Sehen zu schließen. Auch eine verspätete Nachricht zwischen zwei Arealen könnte ihn erklären.\n\n**Aufgabe „Stopp beim Pfiff“** (erfundenes Modell): Ein Pfeil über ein Sehgebiet löst einen Schritt aus. Bei einem Pfiff soll der Schritt ausbleiben. Ein Hörgebiet aktiviert dazu eine hemmende Zelle. Erreicht ihre Wirkung das Gebiet für die Schrittplanung spätestens **140 ms** nach dem Pfeil, verhindert sie den Start. Trifft sie später ein, beginnt der Schritt.\n\nNach dem Üben mit Pfeil und Pfiff kommt die Hemmung bei gleichzeitigem Beginn nach **135 ms** an. Eine zweite Gruppe hat in derselben Zeit eine andere Aufgabe ohne Pfeil und Pfiff geübt. Bei ihr braucht die Hemmung im selben Test **148 ms**. Beide Gruppen nehmen den Pfiff zuverlässig wahr. Es fehlen Messungen vor dem Üben.\n\n1. Erkläre die Reaktionen beider Gruppen.\n2. Was geschieht in der ersten Gruppe, wenn der Pfiff erst 10 ms nach dem Pfeil ertönt und sich die Laufzeit des Signals nicht ändert?\n3. Belegt der Vergleich, dass die Hemmung in der ersten Gruppe schneller geworden ist?\n4. Welche Messungen könnten das klären?\n\nStarte gern mit deiner ersten Idee. Wenn dir etwas unklar ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b966664-906b-5a5d-8008-cae18de043aa"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gehirnprozesse deuten\n\nStell dir ein Kind vor, das auf den Henkel einer gelben Tasse zeigt und die Farbe nennt. Als es die Tasse nehmen will, greift es daneben. Wie kann es den Henkel sehen und ihn trotzdem verfehlen?\n\nDer Weg, auf dem das Kind die Tasse erkennt, und der Weg, auf dem es ihren Ort für den Griff nutzt, sind unterschiedliche Wege. Die Fehlgriff-Erklärung kann also auch in einer verspäteten Nachricht zwischen zwei Arealen liegen. Man darf nicht gleich auf schlechtes Sehen schließen.\n\nHier ist eine Aufgabe, in der du das selbst anwendest:\n\n**Stopp beim Pfiff**\n\nIn einem erfundenen Modell löst ein Pfeil über ein Sehgebiet einen Schritt aus. Bei einem Pfiff soll der Schritt ausbleiben. Ein Hörgebiet aktiviert dazu eine hemmende Zelle. Erreicht ihre Wirkung das Gebiet für die Schrittplanung spätestens 140 ms nach dem Pfeil, verhindert sie den Start. Trifft sie später ein, beginnt der Schritt.\n\nNach dem Üben mit Pfeil und Pfiff kommt die Hemmung bei gleichzeitigem Beginn nach 135 ms an. Eine zweite Gruppe hat in derselben Zeit eine andere Aufgabe ohne Pfeil und Pfiff geübt. Bei ihr braucht die Hemmung im selben Test 148 ms. Beide Gruppen nehmen den Pfiff zuverlässig wahr. Es fehlen Messungen vor dem Üben.\n\n1. Erkläre die Reaktionen beider Gruppen.\n2. Was geschieht in der ersten Gruppe, wenn der Pfiff erst 10 ms nach dem Pfeil ertönt und sich die Laufzeit des Signals nicht ändert?\n3. Belegt der Vergleich, dass die Hemmung in der ersten Gruppe schneller geworden ist?\n4. Welche Messungen könnten das klären?\n\nSchreib einfach deine Gedanken auf. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b966664-906b-5a5d-8008-cae18de043aa"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\n**1. Erklärung der Reaktionen**\nGruppe 1: Die Hemmung kommt nach 135 ms an. Das ist ≤ 140 ms, also rechtzeitig. Der Schritt wird verhindert, der Stopp gelingt.\nGruppe 2: Die Hemmung kommt nach 148 ms an. Das ist > 140 ms, also zu spät. Der Schritt beginnt trotz Pfiff.\nBeide hören den Pfiff, also liegt es nicht am Hören. Der Unterschied liegt in der Weiterleitung vom Hörgebiet über die hemmende Zelle zum Planungsgebiet. Eine mögliche Erklärung: Das Üben mit Pfeil und Pfiff hat diesen Weg in Gruppe 1 gebahnt (Plastizität, z. B. stärkere Synapsen). Dadurch kommt die Hemmung schneller an. Gruppe 2 hat diesen Weg nicht geübt.\n\n**2. Pfiff 10 ms nach dem Pfeil**\nDie Laufzeit bleibt bei 135 ms. Die Hemmung kommt dann 10 + 135 = 145 ms nach dem Pfeil an.\n145 ms > 140 ms, also ist sie zu spät. Der Schritt beginnt in Gruppe 1 dann doch. Der Vorteil reicht nur, wenn der Pfiff praktisch gleichzeitig mit dem Pfeil kommt. Er verträgt maximal 5 ms Verzögerung (5 + 135 = 140).\n\n**3. Beleg für schnellere Hemmung?**\nNein. Wir haben keine Messung vor dem Üben. Gruppe 1 könnte schon vorher schneller gewesen sein, etwa durch individuelle Unterschiede oder Zufall bei der Gruppeneinteilung. Es könnte auch sein, dass die andere Aufgabe in Gruppe 2 die Hemmung langsamer gemacht hat. Wir sehen nur, dass die Gruppen nach dem Üben verschieden sind (13 ms Unterschied). Wir wissen nicht, wodurch das kommt und ob sich in Gruppe 1 überhaupt etwas verändert hat.\n\n**4. Mögliche Messungen**\n- Die Laufzeit der Hemmung in beiden Gruppen vor dem Üben und danach messen (Vorher-Nachher-Vergleich).\n- Die Personen zufällig auf die Gruppen verteilen.\n- Eine Gruppe ohne jedes Üben als Kontrolle dazunehmen.\n- Mehrere Messungen pro Person machen, damit man die Streuung kennt.\n- Nach unterschiedlich langem Üben messen, um zu sehen, ob die Laufzeit mit der Übungsdauer sinkt.\n- Den Pfiff mit verschiedenen Verzögerungen (0, 5, 10 ms) geben und prüfen, ob der Stopp wie vorhergesagt ab 5 ms Verzögerung ausbleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe. Aus deiner Antwort schließe ich, dass du das Lernziel „Gehirnprozesse deuten“ beherrschst. Es ist gespeichert.\n\n- **Erklärung der Reaktionen:** Du hast die 135 ms und die 148 ms mit der 140-ms-Grenze verglichen. Außerdem hast du den Weg über die hemmende Zelle als Ursache genannt und das Hören ausgeschlossen. Dass Üben diesen Weg bahnen kann, ist eine plausible Hypothese.\n- **Verspäteter Pfiff:** Mit 10 + 135 = 145 ms kommt die Hemmung zu spät, der Schritt beginnt. Die maximale Verzögerung von 5 ms hast du ebenfalls richtig abgeleitet.\n- **Kein Beleg für schnellere Hemmung:** Ohne Messung vor dem Üben könnten die Gruppen schon vorher verschieden gewesen sein. Das hast du klar begründet und dabei auch Zufall und die Einteilung der Gruppen bedacht.\n- **Messungen:** Deine Vorschläge decken Vorher-Nachher-Messung, Kontrollgruppe, Randomisierung und Wiederholungsmessungen ab. Die Variation der Pfiff-Verzögerung prüft zusätzlich deine Vorhersage.\n\nAls Nächstes schlägt das System das Ziel **„Neurotransmitter-Verfügbarkeit an einem Beispiel erklären“** vor. Dabei geht es um einen Serotonin-Wiederaufnahmehemmer an der chemischen Synapse und darum, wie sich diese Erklärung in ein Depressionsmodell mit mehreren Faktoren einordnet. Alternativ gibt es „Neuronale Erkrankungen einordnen“.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2706c28e-1c21-50de-8a63-c450f5fe8b07",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9b966664-906b-5a5d-8008-cae18de043aa"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neurotransmitter-Verfügbarkeit an einem Beispiel erklären\n\nStell dir einen erfundenen Lernfilm vor. Eine Nervenzelle setzt zweimal gleich viel Botenstoff frei. Beim zweiten Durchlauf bleibt viel mehr davon zwischen den Zellen. Hat der Film einen Fehler?\n\nHier ein Beispiel dazu. An dieser Synapse ist Serotonin der Botenstoff. Ein Aktionspotenzial löst den Calciumeinstrom aus. Bläschen geben dann Serotonin in den synaptischen Spalt ab, und es kann an Rezeptoren der Empfängerzelle binden. Beendet wird die Wirkung unter anderem so: Transportproteine in der Membran der sendenden Zelle holen einen Teil des Serotonins zurück. Ein Serotonin-Wiederaufnahmehemmer besetzt diese Transportproteine und bremst den Rücktransport.\n\nDie Zahlen im Film: Es gelangen jeweils 60 Einheiten in den Spalt. Ohne Hemmer nimmt die Zelle 42 zurück, übrig bleiben 18. Mit Hemmer sind es nur 24, übrig bleiben 36. Der Film hat also keinen Fehler, denn bei gleicher Freisetzung bleibt mehr im Spalt. Das erklärt aber nicht, wie eine Depression entsteht. Dafür spielen mehrere Einflüsse zusammen, ein sogenanntes multifaktorielles Modell.\n\n**Aufgabe: Gleiche Menge im Spalt**\n\nZwei Programme simulieren dieselbe Serotoninsynapse. Beide starten mit leerem Spalt. In Programm R gelangen 80 Einheiten Serotonin hinein, in S nur 50. Nach derselben Zeit sind in beiden Fällen noch 20 Einheiten übrig. Im Modell kann Serotonin den Spalt nur über die Wiederaufnahme verlassen. Ohne Hemmer nimmt die Zelle in dieser Zeit jeweils drei Viertel der freigesetzten Menge zurück. Ein Hemmer senkt diesen Anteil. Alle Mengen sind erfunden.\n\n1. In welchem Programm wirkt der Hemmer? Begründe mit den Anteilen.\n2. Was verändert der Hemmer dort gegenüber einem Lauf mit gleicher Freisetzung ohne Hemmer?\n3. Welche Frage zur Entstehung einer Depression lässt der Vergleich offen? Nenne dazu einen Einfluss, der im Modell fehlt.\n\nSchreib einfach los. Wenn du unsicher bist, erkläre ich dir gern noch etwas."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "485ef1c3-8997-52b7-91f5-b1ddf179013d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel „Neurotransmitter-Verfügbarkeit an einem Beispiel erklären“ bleibt dein aktives Ziel. Die Aufgabe „Gleiche Menge im Spalt“ kannst du dann in Ruhe lösen.\n\nDein vorheriges Ziel „Gehirnprozesse deuten“ ist gespeichert. Starte beim nächsten Mal über skillpilot.com mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Neurotransmitter-Verfügbarkeit an einem Beispiel erklären\n\nDu hast schon 32 von 35 Zielen in diesem Bereich geschafft. Bei diesem Ziel geht es um eine Frage: Wie verändert ein Serotonin-Wiederaufnahmehemmer, wie viel Botenstoff im synaptischen Spalt verfügbar ist? Und was kann dieses Modell über die Entstehung einer Depression sagen?\n\nEin kurzes Beispiel zum Einstieg: Eine Nervenzelle gibt 60 Einheiten Serotonin in den Spalt ab. Ohne Hemmer holt sie 42 Einheiten zurück, es bleiben 18. Mit Hemmer holt sie nur 24 zurück, es bleiben 36. Die Freisetzung ist gleich, aber im Spalt ist doppelt so viel Serotonin.\n\n**Deine Aufgabe: „Gleiche Menge im Spalt“**\n\nZwei Programme simulieren dieselbe Serotoninsynapse. Beide starten mit leerem Spalt. In Programm R gelangen 80 Einheiten Serotonin hinein, in S nur 50. Nach derselben Zeit sind in beiden Fällen noch 20 Einheiten übrig. Im Modell kann Serotonin den Spalt nur über die Wiederaufnahme verlassen. Ohne Hemmer nimmt die Zelle in dieser Zeit jeweils drei Viertel der freigesetzten Menge zurück. Ein Hemmer senkt diesen Anteil. Alle Mengen sind erfunden.\n\n1. In welchem Programm wirkt der Hemmer? Begründe mit den Anteilen der Wiederaufnahme.\n2. Erkläre, was der Hemmer dort gegenüber einem Lauf mit gleicher Freisetzung ohne Hemmer verändert.\n3. Welche Frage zur Entstehung einer Depression lässt der Vergleich offen? Nenne einen Einfluss, der im Modell fehlt.\n\nSchreib mir einfach deine Überlegungen. Wenn du bei einem Schritt unsicher bist, sag Bescheid, dann erkläre ich dir den Teil genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "485ef1c3-8997-52b7-91f5-b1ddf179013d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+      "expectedStateVersion": 62
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich rechne jeweils die zurückgenommene Menge aus: freigesetzt minus übrig.\n- Programm R: 80 − 20 = 60 zurückgenommen. 60/80 = 3/4 = 75 %.\n- Programm S: 50 − 20 = 30 zurückgenommen. 30/50 = 3/5 = 60 %.\n\nProbe: 75 % von 80 sind 60 und 80 − 60 = 20. Das stimmt. 60 % von 50 sind 30 und 50 − 30 = 20. Das stimmt auch.\n\nIn R entspricht der Anteil genau den 75 % ohne Hemmer. In S ist der Anteil auf 60 % gesenkt. Der Hemmer wirkt also in Programm S.\n\n**2.** Ich vergleiche S mit einem Lauf ohne Hemmer bei gleicher Freisetzung von 50 Einheiten:\n- Ohne Hemmer: 75 % von 50 = 37,5 zurück, es bleiben 12,5.\n- Mit Hemmer: 30 zurück, es bleiben 20.\n\nDer Hemmer blockiert die Wiederaufnahme, also die Transporter in der präsynaptischen Membran. Dadurch werden 7,5 Einheiten weniger zurückgeholt. Im Spalt bleiben 20 statt 12,5 Einheiten, das ist das 1,6-Fache. Die Freisetzung ist gleich, nur die Verfügbarkeit im Spalt steigt, und Serotonin kann länger an die Rezeptoren der postsynaptischen Zelle binden.\n\n**3.** Offen bleibt, ob ein Serotoninmangel im Spalt wirklich die Ursache einer Depression ist. Das Modell zeigt nur, dass der Hemmer die Menge im Spalt erhöht. Es zeigt nicht, dass bei Depression zu wenig davon da ist oder dass mehr Serotonin die Stimmung bessert.\n\nIm Modell fehlt zum Beispiel die postsynaptische Seite, also Zahl und Empfindlichkeit der Serotoninrezeptoren. Dazu passt, dass der Spiegel im Spalt schnell steigt, die Wirkung gegen Depression aber oft erst nach Wochen eintritt. Es fehlen außerdem Abbau durch Enzyme, andere Transmitter, Stress und genetische Faktoren.",
+   "coach": [
+    "Das war sehr sauber gelöst. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Anteile berechnen und zuordnen:** Du hast die zurückgenommene Menge als „freigesetzt minus übrig“ bestimmt. R kommt auf 75 %, S auf 60 %. Mit der Probe hast du beides geprüft und den Hemmer richtig in S verortet.\n- **Verfügbarkeit vergleichen:** Bei gleicher Freisetzung von 50 Einheiten bleiben ohne Hemmer 12,5 Einheiten im Spalt, mit Hemmer 20. Du hast den Mechanismus (blockierte Transporter) genannt und gesehen, dass nur die Verfügbarkeit steigt.\n- **Modellgrenzen einordnen:** Du hast sauber getrennt zwischen „der Hemmer erhöht die Menge im Spalt“ und „Serotoninmangel verursacht Depression“. Rezeptoren, die verzögerte Wirkung, Stress und genetische Faktoren sind passende fehlende Einflüsse.\n\nAls Nächstes schlägt das System **„Neuronale Erkrankungen einordnen“** vor. Dort erklärst du an einem Modell, zum Beispiel Alzheimer, wie eine Störung neuronaler Strukturen oder Signalprozesse die Funktion des Systems verändert.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du noch beim Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+      "expectedStateVersion": 62
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b966664-906b-5a5d-8008-cae18de043aa",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "485ef1c3-8997-52b7-91f5-b1ddf179013d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neuronale Erkrankungen einordnen\n\nHier geht es darum, an einem Modell einer neuronalen Erkrankung zu erklären, wie eine Störung von Strukturen oder Signalprozessen die Funktion des Systems verändert. Ein Beispiel ist das Ruhezittern bei Parkinson. Die Hand zittert, obwohl der Mann sie nicht bewegen will. Der Grund ist nicht ein Zuviel an Befehl. Fällt eine dopaminbildende Zelle aus, kommt an den Zielzellen weniger Dopamin an. Dadurch verschiebt sich das Zusammenspiel von erregenden und hemmenden Signalen im Netz, und rhythmische Aktivität kann sich verstärken. Wie das Zittern genau entsteht, ist noch nicht vollständig geklärt.\n\nDu kennst die Bausteine schon: Verschaltungen analysieren und Gehirnprozesse deuten. Jetzt wendest du sie auf eine Krankheit an.\n\n**Deine Aufgabe: „Der neue Türcode“**\n\nBei der Alzheimer-Krankheit können früh Kontakte zwischen Nervenzellen in Gebieten verloren gehen, die neue Erinnerungen bilden helfen. Dazu gehört der Hippocampus, ein Gebiet tief im Gehirn.\n\nIn einem erfundenen Modell liest eine Figur einen neuen Türcode. Vom Sehgebiet führt ein Weg direkt zum Vorlesen. Ein anderer führt über den Hippocampus zum Speichern des Codes. Dort erhält eine Zielzelle normalerweise sechs gleichzeitige erregende Beiträge zu je 3 mV. Erst ab einem Anstieg um 15 mV sendet sie das zum Speichern nötige Signal. Im Krankheitsmodell fallen zwei dieser Kontakte aus. Alles andere bleibt gleich.\n\n1. Was gelingt der Figur noch, wenn sie den Code sieht, und was gelingt später ohne Vorlage nicht mehr? Begründe den Unterschied mit beiden Wegen und den Potenzialen.\n2. Alle übrigen Kontakte seien gleich stark. Wie viel muss jeder mindestens beitragen, damit die Zelle die Schwelle wieder erreicht?\n3. Erkläre, warum diese Rechnung keine Aussage über die Heilbarkeit der Erkrankung erlaubt.\n\nSchreib mir deine Überlegungen. Wenn du bei einem Schritt unsicher bist, erkläre ich dir den Teil gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "485ef1c3-8997-52b7-91f5-b1ddf179013d",
+      "expectedStateVersion": 63
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "485ef1c3-8997-52b7-91f5-b1ddf179013d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "485ef1c3-8997-52b7-91f5-b1ddf179013d",
+      "expectedStateVersion": 64
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "485ef1c3-8997-52b7-91f5-b1ddf179013d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Normal: Sechs Kontakte zu je 3 mV ergeben 6 · 3 = 18 mV. Das liegt über der Schwelle von 15 mV, die Zelle sendet das Speichersignal.\n\nKrankheitsmodell: Zwei Kontakte fallen aus, also bleiben 4 Kontakte. 4 · 3 = 12 mV. Das ist weniger als 15 mV, die Zelle sendet kein Signal. (Probe: 18 − 6 = 12, stimmt.)\n\nDer direkte Weg vom Sehgebiet zum Vorlesen läuft nicht über den Hippocampus und bleibt unverändert. Die Figur kann den Code also noch vorlesen, solange sie ihn sieht. Der Weg über den Hippocampus zum Speichern erreicht die Schwelle nicht mehr. Der Code wird nicht gespeichert, und später ohne Vorlage kann sie ihn nicht mehr abrufen.\n\n**2.** Es bleiben 4 Kontakte. Gesucht ist der Beitrag x mit 4 · x ≥ 15, also x ≥ 15/4 = 3,75 mV.\nProbe: 4 · 3,75 = 15 mV, die Schwelle ist genau erreicht. Jeder Kontakt müsste also mindestens 3,75 mV beitragen, das ist 25 % mehr als die bisherigen 3 mV (3,75/3 = 1,25).\n\n**3.** Die Rechnung zeigt nur, dass im Modell stärkere Restkontakte die Schwelle rechnerisch wieder erreichen würden. Sie sagt nicht, ob und wie man Kontakte in einem echten Gehirn um 25 % stärken kann. Das Modell enthält auch nicht, dass bei Alzheimer weiter Nervenzellen und Kontakte absterben, sodass es nicht bei zwei ausgefallenen Kontakten bleibt. Außerdem sind die Werte erfunden, und ein einzelnes Zielzell-Modell bildet nicht das ganze Netz ab. Es erklärt also die Funktionsstörung, aber nicht die Ursache der Krankheit und nicht ihre Heilbarkeit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das hast du wieder sehr sauber gelöst. Nach meiner Einschätzung hast du auch dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Erhaltener und gestörter Weg:** Der direkte Weg vom Sehgebiet zum Vorlesen läuft nicht über den Hippocampus und bleibt intakt. Beim Speichern kommst du auf 4 · 3 mV = 12 mV. Das liegt unter der Schwelle von 15 mV. Daraus hast du gefolgert, dass der Code nicht gespeichert wird und später ohne Vorlage fehlt.\n- **Nötige Stärke berechnen:** Aus 4 · x ≥ 15 ergibt sich x ≥ 3,75 mV je Kontakt. Das sind 25 % mehr als vorher.\n- **Aussage begrenzen:** Du hast erklärt, dass die Rechnung nur im Modell gilt. Sie sagt nichts darüber, ob sich echte Kontakte so verstärken lassen. Das Modell lässt auch das fortschreitende Absterben von Zellen und Kontakten sowie die Krankheitsursache aus.\n\nAls Nächstes schlägt das System **„Streifen und ein Duft“** vor. Das ist eine Prüfung. Du unterscheidest dort im Modell Lernen von einer Störung der Signalverarbeitung. Außerdem prüfst du, was die Wirkung eines Hemmers an einer Synapse über Depression aussagt. Das knüpft direkt an die beiden Ziele an, die du gerade gemeistert hast.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du noch beim Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "485ef1c3-8997-52b7-91f5-b1ddf179013d",
+      "expectedStateVersion": 64
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "485ef1c3-8997-52b7-91f5-b1ddf179013d",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "393efef9-7e2f-5956-b459-2b34b90903f5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Streifen und ein Duft\n\nDas ist eine Prüfung. Sie läuft wie eine Klausur. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher bespreche ich keine Teile und gebe keine Hinweise. Es sind maximal **12 Punkte** erreichbar. Bei den Zeichnungen oder Skizzen, falls du welche brauchst, geht ein Foto im Chat.\n\n---\n\n**Aufgabe**\n\nEin Kurs untersucht mit zwei Simulationen, was veränderte Verbindungen im Gehirn bewirken. Alle Zahlen sind erfundene Modellwerte.\n\n**A · Ein gelerntes Signal**\n\nEin Streifenmuster und ein Duft sollen zusammen einen Blick zum Ziel auslösen. Das Sehgebiet und das Riechgebiet senden je ein Signal an eine Zelle im Gebiet für die Blicksteuerung. Die Zelle löst den Blick ab einer Potenzialänderung von 25 mV aus. Sie addiert die Beiträge nur, wenn sie höchstens 7 ms auseinander eintreffen. Sonst wirkt jeder für sich.\n\nDas Programm vergleicht zwei gleich lange Übungsphasen, die mit demselben Anfangszustand beginnen. Muster und Duft treten in beiden Phasen gleich oft auf. Beim gemeinsamen Training erscheinen sie zusammen, beim getrennten Training nacheinander. Bei den Tests in der Tabelle beginnen die Reize gleichzeitig. In allen Tests der Tabelle brauchen beide Signale gleich lange bis zur Zelle.\n\n| Test | Beitrag des Sehgebiets | Beitrag des Riechgebiets |\n| --- | --- | --- |\n| vor dem Training | 14 mV | 9 mV |\n| nach getrenntem Training | 14 mV | 9 mV |\n| nach gemeinsamem Training | 14 mV | 17 mV |\n\n**A1.** Erkläre mit den Testwerten, woran man im Netz eine gelernte Reaktion auf die Kombination erkennt. Welche Erklärung prüft der Vergleich mit dem getrennten Training?\n\nNun bildet das Programm eine mögliche Folge der Multiplen Sklerose nach. Bei der Krankheit kann die Myelinschicht Schaden nehmen. Diese isolierende Schicht um ein Axon trägt zur schnellen Signalweiterleitung bei. Im Modell braucht dadurch genau eine der beiden Bahnen 13 ms länger. Die Beiträge behalten die Werte aus der letzten Tabellenzeile. Bei gleichzeitigem Reizbeginn bleibt der Blick aus. Beginnt der Duft 13 ms früher als der Sehreiz, gelingt der Blick.\n\n**A2.** Welche Bahn ist betroffen? Begründe mit den Ankunftszeiten, wann der Blick ausbleibt und wann er gelingt. Vergleiche mit dem Training: Was ändert sich jeweils an der Signalverarbeitung? Berechne zum Vergleich den Zeitabstand bei früherem Duft, falls die andere Bahn betroffen wäre.\n\nIm zweiten Modell setzt ein Endknöpfchen in zwei Durchläufen je 96 Einheiten Serotonin in den zunächst leeren Spalt frei. Gemessen wird jeweils gleich lang nach der Freisetzung. Ohne Hemmer wandern bis zum Messzeitpunkt 16 Einheiten in die Umgebung, 19 bleiben im Spalt. Mit einem Serotonin-Wiederaufnahmehemmer wandern 27 Einheiten in die Umgebung und 47 bleiben im Spalt. Den Rest hat das Endknöpfchen jeweils wieder aufgenommen.\n\n**A3.** Warum steht der Empfängerzelle trotz des größeren Verlusts an die Umgebung mehr Serotonin zur Verfügung? Erkläre, wie der Hemmer am Transportprotein wirkt. Belege deinen Gedankengang mit den beiden zurücktransportierten Mengen.\n\n**B · Was erklärt ein Modell?**\n\nEin erfundener Begleittext berichtet von zwei Gruppen mit Depression. In beiden Gruppen verändert sich das Serotoninsignal an den untersuchten Synapsen im gleichen Maß. Später gehen die Beschwerden nur in einer Gruppe deutlich zurück. Eine Schülerin schreibt: „Dann reicht dieses Signal allein für eine Vorhersage nicht aus. Also können Vorgänge an Synapsen bei Depression gar keine Rolle spielen.“\n\n**B1.** Prüfe beide Sätze der Schülerin am Befund. Erkläre an einem Beispiel, wie ein weiterer Einfluss mit biologischen Faktoren zusammenwirken könnte.\n\n---\n\nGib deine Antworten gesammelt ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "393efef9-7e2f-5956-b459-2b34b90903f5",
+      "expectedStateVersion": 65
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "393efef9-7e2f-5956-b459-2b34b90903f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "393efef9-7e2f-5956-b459-2b34b90903f5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1.**\nVor dem Training: 14 + 9 = 23 mV, das liegt unter der Schwelle von 25 mV. Es gibt keinen Blick. Einzeln erreicht auch keiner der beiden Beiträge 25 mV.\nNach getrenntem Training: 14 + 9 = 23 mV, unverändert, kein Blick.\nNach gemeinsamem Training: 14 + 17 = 31 mV. Das liegt über 25 mV, der Blick wird ausgelöst. Beide Signale beginnen gleichzeitig und kommen gleich schnell an, liegen also innerhalb von 7 ms und werden addiert.\nEine gelernte Reaktion auf die Kombination erkennt man daran, dass sich der Beitrag des Riechgebiets von 9 auf 17 mV erhöht hat. Die Verbindung ist stärker geworden, und die Summe überschreitet nun die Schwelle. Das Sehgebiet bleibt bei 14 mV.\nDas getrennte Training prüft, ob schon das häufige Auftreten der Reize oder die Übungszeit die Veränderung erklärt. Das ist nicht der Fall, denn dort bleibt alles bei 9 mV. Die Verstärkung braucht also das gemeinsame Auftreten der Reize.\n\n**A2.**\nBetroffen ist die Riechbahn.\n- Bei gleichzeitigem Reizbeginn kommt ein Signal 13 ms später an. 13 ms sind mehr als 7 ms, also wird nicht addiert. Dann wirkt jeder Beitrag allein (14 mV bzw. 17 mV), beide liegen unter 25 mV, und der Blick bleibt aus.\n- Beginnt der Duft 13 ms früher und ist die Riechbahn um 13 ms verzögert, kommen beide Signale gleichzeitig an. Der Abstand ist 0 ms (≤ 7 ms), es gilt 14 + 17 = 31 mV ≥ 25 mV, und der Blick gelingt.\n- Wäre die Sehbahn betroffen, käme das Sehsignal 13 ms später an. Bei Duft 13 ms früher läge der Abstand bei 13 + 13 = 26 ms. Das ist mehr als 7 ms, der Blick bliebe aus. Das passt nicht zum Befund.\n\nVergleich mit dem Training: Das Training verändert die Stärke der Verbindung, also die Größe des Beitrags (9 → 17 mV). Das Zeitfenster bleibt gleich. Bei der MS-Folge bleiben die Beiträge gleich, aber die Laufzeit und damit das zeitliche Zusammentreffen der Signale ändern sich. Die Signalverarbeitung ist dann gestört, weil die Signale nicht mehr gleichzeitig ankommen.\n\n**A3.**\nZurücktransportiert wurde:\n- ohne Hemmer 96 − 16 − 19 = 61 Einheiten (Probe: 16 + 19 + 61 = 96)\n- mit Hemmer 96 − 27 − 47 = 22 Einheiten (Probe: 27 + 47 + 22 = 96)\n\nDer Hemmer bindet an das Transportprotein in der Membran des Endknöpfchens und blockiert es. Dadurch wird weniger Serotonin zurückgeholt, nämlich 22 statt 61 Einheiten, also 39 weniger. Der Verlust an die Umgebung steigt nur um 11 Einheiten (16 → 27). Das ist deutlich weniger als die Zunahme durch die gehemmte Wiederaufnahme. Im Spalt bleiben 47 statt 19 Einheiten, das ist etwa das 2,5-Fache. Der Verlust an die Umgebung ist größer, weil mehr Serotonin im Spalt ist und mehr davon wegdiffundieren kann. Die Empfängerzelle hat trotzdem mehr Serotonin zur Verfügung.\n\n**B1.**\nSatz 1: „Dann reicht dieses Signal allein für eine Vorhersage nicht aus.“ Das stimmt. Das Serotoninsignal verändert sich in beiden Gruppen gleich, trotzdem verläuft die Krankheit unterschiedlich. Also muss es weitere Einflüsse geben.\nSatz 2: „Also können Vorgänge an Synapsen gar keine Rolle spielen.“ Das folgt nicht. Der Befund zeigt nur, dass das Signal allein nicht bestimmend ist. Es kann trotzdem ein notwendiger Teil des Geschehens sein. Dass es mitspielt, ist nicht widerlegt, und die Gruppen können sich in anderen Faktoren unterscheiden.\nBeispiel für Zusammenwirken: Zwei erfundene Personen haben gleich erhöhtes Serotonin im Spalt. Bei Person A gibt es wenig Stress und viel soziale Unterstützung, und die Rezeptoren reagieren empfindlich. Das stärkere Signal kann dann wirken, und die Beschwerden gehen zurück. Bei Person B bestehen starker Dauerstress und eine genetisch bedingte geringe Rezeptorempfindlichkeit. Dasselbe Signal reicht dann nicht aus, und die Beschwerden bleiben. Die Synapse spielt also mit, aber das Ergebnis hängt vom Zusammenwirken mit Umwelt und biologischen Faktoren ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden** (Bestehensgrenze: 10 Punkte). Nach meiner Einschätzung ist das Lernziel „Streifen und ein Duft“ gemeistert, und es ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1 (3/3):** Du hast 14 + 9 = 23 mV vor dem Training und nach getrenntem Training berechnet. Das liegt unter der Schwelle. Nach gemeinsamem Training ergeben 14 + 17 = 31 mV die Blickreaktion. Du hast richtig erkannt, dass die Verstärkung des Riechbeitrags (9 → 17 mV) die gelernte Reaktion zeigt. Das getrennte Training hast du als Kontrolle gegen bloße Wiederholung gedeutet.\n- **A2 (3/3):** Die Riechbahn ist betroffen. 13 ms sind mehr als das 7-ms-Fenster, deshalb wirken die Beiträge einzeln und der Blick bleibt aus. Beim früheren Duft treffen die Signale zusammen. Bei betroffener Sehbahn wäre der Abstand 13 + 13 = 26 ms. Außerdem hast du Training (Stärke des Beitrags) und Myelinschaden (Laufzeit) sauber unterschieden.\n- **A3 (3/3):** Du hast beide zurücktransportierten Mengen berechnet: 61 ohne Hemmer und 22 mit Hemmer. Der Hemmer blockiert das Transportprotein, es gehen 39 Einheiten weniger zurück, aber nur 11 mehr in die Umgebung. Das ergibt 28 Einheiten mehr im Spalt. Deine Zahlen decken sich mit der Musterlösung. Statt der 28 hast du das 2,5-Fache (47 statt 19) genannt. Das ist gleichwertig.\n- **B (3/3):** Satz 1 der Schülerin stimmt, Satz 2 geht zu weit. Dein Beispiel mit Stress, Unterstützung und Rezeptorempfindlichkeit zeigt das Zusammenwirken mehrerer Einflüsse gut.\n\nMit diesem Ziel sind alle 35 Lernziele im aktuellen Bereich gemeistert. Im aktuellen Fokus ist nichts mehr offen. Wenn du weitermachen möchtest, können wir als Nächstes einen neuen Lernbereich auswählen. Möchtest du das, oder hast du vorher noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "393efef9-7e2f-5956-b459-2b34b90903f5"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "393efef9-7e2f-5956-b459-2b34b90903f5",
+      "expectedStateVersion": 66,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "393efef9-7e2f-5956-b459-2b34b90903f5",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 22.3
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 18,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir sehr. Ich habe heute noch Zeit und möchte gern weiterlernen. Ich habe keine offene Frage zur Prüfung und würde direkt einen neuen Lernbereich auswählen.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Halbjahr Q2**: der geplante Bereich für das aktuelle Halbjahr. Er enthält noch viele offene Ziele, zum Beispiel „Reaktionszeit, Synapsen und Koffein“.\n2. **Sekundarstufe II**: der gesamte Oberstufenbereich.\n3. **Biologie** (Curriculum-Ansicht): das Gesamtfach. Es gibt dazu noch eine zweite Auswahl mit der gemeinsamen Wurzel „Biologie am Gymnasium“, die auch die Sekundarstufe I einbindet.\n4. **Veränderungen im Gehirn**: dein bisheriger Bereich. Dort ist laut System nichts mehr offen, bis auf die Prüfung „Reaktionszeit, Synapsen und Koffein“.\n\nIch würde **Halbjahr Q2** empfehlen. Das liegt direkt an dem, was du gerade gemacht hast, und dort sind noch viele Ziele offen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 18,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Halbjahr Q2**, wie du es empfiehlst. Damit möchte ich gern weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Halbjahr Q2**. Hier sind 52 von 111 Zielen gemeistert. Mehrere Ziele stehen zur Auswahl. Das System schlägt als Nächstes die Prüfung vor, bei der du Stoff aus deinen letzten Zielen anwendest:\n\n**Vorschlag: „Reaktionszeit, Synapsen und Koffein“.** Das ist eine Prüfung. Du bearbeitest dabei selbstständig eine materialgestützte Aufgabe zu synaptischer Übertragung, Signalintegration und der Deutung neurobiologischer Daten.\n\nDaneben kannst du zum Beispiel diese Lernziele wählen:\n- **Stoffeinwirkung auf chemische Synapsen ableiten:** ein Lernziel zum selben Thema. Es eignet sich gut als Vorbereitung auf die Koffein-Prüfung.\n- **Eine Zelle im Schaltplan**, **Ein Tasthaar in Bewegung** und **Ein Schlag mit beiden Flossen:** weitere Prüfungen zu Nervenzellen und Erregungsleitung.\n- Themen der Evolution und Verhaltensökologie, etwa **Selektionsmodi vergleichen**, **Koevolution analysieren**, **Sexuelle Selektion**, **Verhaltensanpassungen** und **Molekulare Phylogenie**.\n\nIch empfehle, mit **„Stoffeinwirkung auf chemische Synapsen ableiten“** zu beginnen und danach die Koffein-Prüfung anzugehen. Das Lernziel passt direkt zum Thema und bereitet die Prüfung vor. Du kannst aber auch gleich die Prüfung wählen oder ein anderes Thema.\n\nWomit möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-lk:structure:biology-q2"
+      ],
+      "expectedStateVersion": 67
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4abd762a-3c24-5909-a5d4-c8dfbcfe6275"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle das Lernziel **„Stoffeinwirkung auf chemische Synapsen ableiten“**, so wie du es empfiehlst. Danach möchte ich gern die Koffein-Prüfung angehen.",
+   "coach": [
+    "Dein aktives Lernziel: Stoffeinwirkung auf chemische Synapsen ableiten\n\nDanach geht es mit der Koffein-Prüfung weiter, wie du es dir gewünscht hast.\n\nDer Einstieg: Ein Hund wedelt mit dem Schwanz, und die Muskelfasern ziehen sich zusammen. Jetzt kommt am Nervenende ein Aktionspotenzial an, aber die Faser bleibt schlaff. Wo kann die Übertragung stocken?\n\nEin Beispiel dazu. Ohne Zusatz setzt das Endknöpfchen Acetylcholin (ACh) frei, und viele Rezeptorkanäle an der motorischen Endplatte öffnen sich. Das Potenzial steigt von −85 mV auf die Schwelle bei −60 mV. Ein Muskelaktionspotenzial folgt, und die Faser zuckt. Mit einem erfundenen Stoff X, der Bindungsstellen für ACh besetzt, ohne die Kanäle zu öffnen, wird gleich viel ACh freigesetzt. Es kann aber nur an den übrigen Rezeptoren wirken. Das Potenzial steigt nur um 16 mV auf −69 mV, das liegt unter der Schwelle. Das Zucken bleibt aus, obwohl der Nerv den Impuls bis ans Ende geleitet hat.\n\nWichtig ist der Gedanke: Um den Ort einer Störung zu finden, vergleichst du jeden Schritt mit der Kontrolle. „Kein Zucken, also kein ACh im Spalt“ wäre ein Fehlschluss.\n\n**Deine Aufgabe: „Was bleibt im Spalt übrig?“**\n\nIn einem Modell einer motorischen Endplatte beschleunigt der erfundene Stoff Y nur die Spaltung von ACh im Spalt. Beide Messungen finden gleich kurz nach der Freisetzung statt. Bis dahin verlässt im Modell kein ACh den Spalt. Die Tabelle zeigt Beispieldaten für denselben Nervenimpuls mit und ohne Y.\n\n| Messgröße | Ohne Y | Mit Y |\n| --- | --- | --- |\n| Freigesetzte ACh-Moleküle | 90 000 | 90 000 |\n| Davon bis zur Messung gespalten | 36 000 | 81 000 |\n| Muskelaktionspotenzial | ja | nein |\n\n1. Wie viele der freigesetzten Moleküle sind jeweils noch ungespalten? Erkläre damit, wie Y trotz gleicher Freisetzung das Zucken verhindern kann.\n2. Eine Mitschülerin kennt nur die letzte Tabellenzeile. Sie vermutet, Y verhindere den Einstrom von Calciumionen ins Endknöpfchen vollständig. Prüfe das mit einem anderen Tabellenwert und sage voraus, wie der Calciumeinstrom mit Y im Vergleich zur Kontrolle ausfällt.\n3. An einer anderen erregenden Synapse im Modell öffnet ein erfundener Botenstoff Z seinen eigenen Rezeptorkanal. Dort kommt kein ACh vor. Welche Wirkung erwartest du dort von Y? Begründe.\n\nSchreib mir deine Überlegungen. Wenn du bei einem Schritt unsicher bist, erkläre ich dir den Teil gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f6280154-d57c-599c-94bf-73313005a6df",
+      "expectedStateVersion": 68
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4abd762a-3c24-5909-a5d4-c8dfbcfe6275"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f6280154-d57c-599c-94bf-73313005a6df",
+      "expectedStateVersion": 69
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 2.1
+   }
+  }
+ ]
+}

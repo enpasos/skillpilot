@@ -1,0 +1,985 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "e8354f7a-71c9-5435-9c1b-4d3cb01bd951",
+ "label": "amphibians-in-pond-networks",
+ "title": "Amphibien im Verbund aus Teichen",
+ "taskId": "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863",
+ "contentSha256": "sha256:156386a9117f25c1c37ea18d0af096d7a38de207c2cb6a79b9f7ade8cc94b496",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:69cd15b66fdcc998e074cd8b2c056bb2b8f45964d3bda04f7ef17338d2eb6922"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b1ed3b17",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "fat-reserves-during-hibernation",
+   "feedback-in-gene-regulation",
+   "amphibians-in-pond-networks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 32,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-b1ed3b17/manual/walk-manual-transcript-32.json",
+   "finalSha256": "sha256:0412c8ef97796fcd2092366f5ffff1b3718bbfe4fbdad00db1da6d07c77c7201",
+   "sha256": "sha256:3825eff98ba8f843e11cbd571376b2fe4ae65d9db0569730937640401742c0f0",
+   "bytes": 124363,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 25,
+   "conversation": 5,
+   "stoppedAtGoalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 26,
+   "newLearningSession": true,
+   "resumedAtGoalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63941a9d0a8ee933ae6949c53a84c314a0d88784614d4155fb20408037ea2da7",
+    "rubricRevision": "sha256:15747c2aeff7913ba16cf3a4066b31d93339fe786ca09b1e9942768e2696ebbc",
+    "fingerprint": "sha256:a76890d716de481ef3d8efbaa9e2645cc20071cb7f9c94dc4e12b067a7cfa718",
+    "passedAt": "2026-12-25T10:29:45.506552Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63941a9d0a8ee933ae6949c53a84c314a0d88784614d4155fb20408037ea2da7",
+    "rubricRevision": "sha256:15747c2aeff7913ba16cf3a4066b31d93339fe786ca09b1e9942768e2696ebbc",
+    "fingerprint": "sha256:a76890d716de481ef3d8efbaa9e2645cc20071cb7f9c94dc4e12b067a7cfa718",
+    "passedAt": "2026-12-25T10:29:45.506552Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "52d195f7-af13-570a-adc5-0eb27eaab6da",
+   "toTitle": "Ökologische Modelle anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 31,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 31,
+   "goalId": "52d195f7-af13-570a-adc5-0eb27eaab6da",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:27:29.046Z",
+   "endedAt": "2026-12-25T10:28:19.061Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:28:19.834Z",
+   "endedAt": "2026-12-25T10:30:27.397Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4ef85d98-5e20-540b-9adf-89592febc438": "Metapopulationsmodelle",
+  "691b0711-4427-5b39-b2ef-20f607d15c13": "Stochastische Modelle in Ökologie",
+  "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863": "Die Molche der alten Tongrube",
+  "52d195f7-af13-570a-adc5-0eb27eaab6da": "Ökologische Modelle anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.8752,
+  "learnerUsd": 0.2323,
+  "totalUsd": 1.1075
+ },
+ "startedAt": "2026-12-25T10:27:29.046Z",
+ "finishedAt": "2026-12-25T10:30:27.397Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Metapopulationsmodelle\n\nIm Mai wimmelt ein flacher Teich von Kaulquappen. Im Juni ist er trocken. Ein paar Jahre später rufen dort wieder Frösche. Woher können sie kommen?\n\n**Die Idee:** Frösche nutzen mehrere Laichgewässer. Die Tiere an jedem Teich bilden einen örtlichen Bestand. Wandern einzelne Tiere zwischen den Beständen, bilden diese zusammen eine **Metapopulation**.\n\n**Rechnen am Beispiel:** Käfer auf drei Inseln. Auf Insel 1 leben 5 Käfer, auf Insel 2 leben 3, Insel 3 ist frei. Man rechnet zuerst für jede besetzte Insel die örtliche Bilanz aus und lässt die Tiere erst danach wandern.\n\n- Auf Insel 1 werden 4 Käfer erwachsen und 1 stirbt. Der Überschuss ist 4 − 1 = 3. Das ist eine **Quelle**.\n- Auf Insel 2 wird 1 Käfer erwachsen und 2 sterben. Das ist eine **Senke**. Ohne Zuwanderung würde ihr Bestand verschwinden.\n- Nun fliegt 1 Käfer von der Quelle zur Senke. 2 weitere fliegen auf die freie Insel und gründen dort einen Bestand. Das heißt **Kolonisation**.\n- Danach gilt: Quelle 5 + 3 − 1 − 2 = 5, Senke 3 − 1 + 1 = 3. Beide Bestände sind wieder so groß wie am Anfang. Man darf sie deshalb nicht für selbstständig lebensfähig halten, denn die Senke hält sich nur durch Zuwanderung.\n\n**Zurück zum Teich:** Erwachsene Frösche überleben an Land und kehren zum Teich zurück. Selbst wenn ein örtlicher Bestand erlischt, können Frösche das Gewässer wieder besiedeln, sobald es erneut Wasser führt. Das gelingt, wenn anderswo Bestände erhalten bleiben und die Wege zwischen den Teichen passierbar sind.\n\n---\n\n**Deine Aufgabe: Ein neuer Wiesenstreifen**\n\nAuf zwei Wiesen lebt dieselbe Schmetterlingsart. Ein neuer Wiesenstreifen dazwischen ist noch frei. Alle Angaben sind Beispieldaten. Das Modell umfasst zwei Sommermonate.\n\n- Auf der Westwiese schlüpfen jeden Monat 36 Falter und 30 sterben.\n- Auf der Ostwiese schlüpfen 24 und 28 sterben.\n- Zu Beginn des ersten Monats fliegen im Westen 50 Falter, im Osten 60.\n\nAm Ende des ersten Monats wechseln fünf Falter von West nach Ost. Drei weitere fliegen von West auf den Streifen und gründen dort einen Bestand. In diesem Monat wandern keine weiteren Falter.\n\n1. Berechne die Bestände auf allen Flächen nach der Wanderung. Welche Wiese ist die Quelle und welche die Senke?\n\nIm zweiten Monat ist der direkte Weg zwischen den Wiesen gesperrt. Nur vom Streifen können noch Falter auf die Ostwiese gelangen. Im Osten werden nach der Wanderung genauso viele gezählt wie am Anfang des zweiten Monats. Kein Falter hat die Ostwiese verlassen.\n\n2. Wie viele Falter müssen zugeflogen sein?\n3. Reicht die Zahl der Falter, die den Streifen ursprünglich besiedelt haben, für diese Zuwanderung aus? Gib an, um wie viele Falter der Bestand auf dem Streifen bis zum Abflug mindestens gewachsen sein muss. Nenne einen möglichen Grund für diesen Zuwachs.\n\nZeig gern deinen Rechenweg. Ich helfe dir bei Fragen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "691b0711-4427-5b39-b2ef-20f607d15c13"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Metapopulationsmodelle\n\nWillkommen zurück! Heute geht es um eine Frage: Ein Teich trocknet im Juni aus. Jahre später rufen dort wieder Frösche. Woher kommen sie?\n\n**Kurz zur Idee:** Mehrere örtliche Bestände, zwischen denen einzelne Tiere wandern, bilden zusammen eine *Metapopulation*. Man rechnet in zwei Schritten:\n\n1. **Erst lokal bilanzieren:** Überschuss = Geschlüpfte/Erwachsen gewordene − Gestorbene. Ein positiver Überschuss heißt *Quelle*, ein negativer *Senke*. Ohne Zuwanderung würde eine Senke verschwinden.\n2. **Dann wandern lassen:** Abwandernde ziehst du vom Herkunftsbestand ab und addierst sie zum Zielbestand. Besiedeln Tiere eine freie Fläche, nennt man das *Kolonisation*.\n\nBeispiel: Käferinsel 1 hat 5 Käfer (4 werden erwachsen, 1 stirbt → +3, Quelle). Insel 2 hat 3 Käfer (+1, −2 → −1, Senke). Drei Käfer wandern von Insel 1 weg, einer zur Senke und zwei zur freien Insel. Dann gilt für Insel 1: 5 + 3 − 2 − 1 = 5. Für Insel 2 gilt: 3 − 1 + 1 = 3. Beide Bestände sehen stabil aus, aber die Senke hält sich nur durch die Zuwanderung.\n\n**Jetzt bist du dran: „Ein neuer Wiesenstreifen\"**\nAuf zwei Wiesen lebt dieselbe Schmetterlingsart. Ein neuer Wiesenstreifen dazwischen ist noch frei. Alle Angaben sind Beispieldaten. Das Modell umfasst zwei Sommermonate.\n\nAuf der Westwiese schlüpfen jeden Monat 36 Falter und 30 sterben. Auf der Ostwiese schlüpfen 24 und 28 sterben. Zu Beginn des ersten Monats fliegen im Westen 50 Falter, im Osten 60.\n\nAm Ende des ersten Monats wechseln fünf Falter von West nach Ost. Drei weitere fliegen von West auf den Streifen und gründen dort einen Bestand. In diesem Monat wandern keine weiteren Falter.\n\n1. Berechne die Bestände auf allen Flächen nach der Wanderung. Welche Wiese ist die Quelle und welche die Senke?\n2. Im zweiten Monat ist der direkte Weg zwischen den Wiesen gesperrt. Nur vom Streifen können noch Falter auf die Ostwiese gelangen. Im Osten werden nach der Wanderung genauso viele gezählt wie am Anfang des zweiten Monats. Kein Falter hat die Ostwiese verlassen. Wie viele müssen zugeflogen sein?\n3. Reicht die Zahl der Falter, die den Streifen ursprünglich besiedelt haben, für diese Zuwanderung aus? Um wie viele Falter muss der Bestand auf dem Streifen bis zum Abflug mindestens gewachsen sein? Nenne einen möglichen Grund für diesen Zuwachs.\n\nNimm dir Zeit und schreib mir deinen Rechenweg. Wenn du an einer Stelle hängst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "691b0711-4427-5b39-b2ef-20f607d15c13"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg**\n\n**Teil 1**\n- West: lokal 36 − 30 = +6, also Quelle. Bestand: 50 + 6 = 56. Nach der Wanderung gilt 56 − 5 − 3 = 48.\n- Ost: lokal 24 − 28 = −4, also Senke. Bestand: 60 − 4 = 56. Nach der Wanderung gilt 56 + 5 = 61.\n- Streifen: Er war frei und wird von 3 Faltern besiedelt (Kolonisation), also 3.\n- Kontrolle: Vorher waren es 110 Falter, nachher 48 + 61 + 3 = 112. Der Unterschied ist +6 − 4 = +2, das passt.\n\n**Teil 2**\n- Am Anfang des zweiten Monats sind im Osten 61 Falter.\n- Lokal gilt wieder 24 − 28 = −4. Ohne Zuwanderung blieben also 61 − 4 = 57.\n- Am Ende sollen es wieder 61 sein, also 61 − 4 + x = 61 und damit x = 4.\n- Es müssen 4 Falter vom Streifen zugeflogen sein.\n\n**Teil 3**\n- Auf dem Streifen waren es ursprünglich nur 3 Falter, aber 4 müssen abfliegen. Das reicht also nicht.\n- Der Bestand muss bis zum Abflug um mindestens 1 Falter gewachsen sein, also auf mindestens 4.\n- Ein möglicher Grund: Auf dem Streifen sind neue Falter geschlüpft, die Geburtenrate war also größer als die Sterberate. Die 3 Gründer haben sich vermehrt, oder es sind Falter aus Eiern oder Raupen auf dem Streifen geschlüpft. Der Streifen war dann wahrscheinlich ein Quellhabitat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gerechnet. Ich habe **Metapopulationsmodelle** als gemeistert gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Teil 1:** Du hast erst lokal bilanziert und dann wandern lassen. West ist mit +6 die Quelle (50 + 6 − 5 − 3 = 48). Ost ist mit −4 die Senke (60 − 4 + 5 = 61). Der Streifen hat 3 Falter. Deine Kontrolle mit der Gesamtzahl (110 → 112, Differenz +6 − 4 = +2) war ein guter Plausibilitätscheck.\n- **Teil 2:** Aus der gleichbleibenden Zahl hast du richtig geschlossen, dass 4 Falter zugeflogen sein müssen (61 − 4 + x = 61).\n- **Teil 3:** Du hast erkannt, dass die 3 Gründer nicht reichen. Der Streifenbestand muss um mindestens 1 Falter wachsen. Als Grund hast du Fortpflanzung auf dem Streifen genannt, also eine positive lokale Bilanz. Das passt zum Quellenbegriff.\n\nAls Nächstes schlägt das System **„Stochastische Modelle in Ökologie\"** vor. Dabei geht es um Metapopulationsmodelle mit zufälligem lokalem Aussterben.\n\nMöchtest du dort weitermachen, oder bleibst du noch für Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "691b0711-4427-5b39-b2ef-20f607d15c13"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stochastische Modelle in Ökologie\n\nNach einem Sturm suchst du auf fünf kleinen Inseln nach Käfern. Auf manchen findest du keine mehr. Würde derselbe Inselverbund nach einem anderen Sturm ganz anders aussehen?\n\n**Die Idee:** In einem *Zufallsmodell* (stochastisches Modell) legst du fest, welche Ereignisse möglich sind und wie wahrscheinlich sie sind. Der Zufall entscheidet dann, welches eintritt. Ein *Lauf* ist ein Durchgang vom Start bis zum festgelegten Ende.\n\n**Beispiel:** Alle fünf Inseln (A bis E) sind besetzt. Für jede Insel würfelst du getrennt. Bei 1, 2 oder 3 erlischt der Bestand, bei 4, 5 oder 6 bleibt er. Die Verlustchance liegt also bei 3/6 = 1/2. Käfer wandern in diesem Beispiel nicht.\n\n| Lauf | Würfe | besetzte Inseln |\n| --- | --- | --- |\n| 1 | 4, 1, 6, 5, 2 | A, C, D |\n| 2 | 5, 4, 2, 1, 6 | A, B, E |\n| 3 | 2, 6, 4, 3, 1 | B, C |\n\n- Die Ergebnisse weichen voneinander ab. Diese Abweichung heißt *Streuung*.\n- In allen drei Läufen überlebt die Art irgendwo. Sicher ist das aber nicht, denn du könntest überall eine 1 würfeln.\n- Überlebt die Art in 97 von 100 Läufen, schätzt du die Überlebenschance auf 97/100 = 97 %. Viele Läufe verbessern diese Schätzung.\n- Die Würfe sind unabhängig. Das Ergebnis auf A ändert die Chancen auf B nicht. Liegen A und B aber an derselben ungeschützten Küste, kann ein Sturm beide treffen. Dann erlöschen beide Bestände häufiger gemeinsam, als das Modell mit unabhängigen Würfen erwarten lässt.\n\n**Deine Aufgabe: „Ein Durchlass unter dem Weg\"**\nEine Krötenart lebt an zwei Tümpeln, Nord und Süd. Ein Weg trennt sie. In einem erfundenen Modell sind anfangs beide Tümpel besetzt.\n\n- Für jeden Sommer entscheidet der Wurf einer fairen Münze. Bei Kopf erlischt der Bestand im Norden, bei Zahl der im Süden. Ist der betroffene Tümpel schon leer, bleibt er leer.\n- Nach jedem Sommer können Kröten aus einem besetzten Tümpel durch einen Durchlass unter dem Weg zum leeren Tümpel wandern.\n- Bei **offenem** Durchlass gelingt die Wiederbesiedlung immer, falls noch Kröten da sind. Der Tümpel, aus dem sie kommen, bleibt besetzt.\n- Bei **geschlossenem** Durchlass wandern keine Kröten.\n\n**Aufgaben:**\n1. Wie oft überlebt die Art im Gebiet mit offenem und mit geschlossenem Durchlass bis nach dem zweiten Sommer? Spiele für beide Varianten alle gleich wahrscheinlichen Folgen durch: Kopf-Kopf, Kopf-Zahl, Zahl-Kopf und Zahl-Zahl. Notiere jeweils die besetzten Tümpel nach jeder Wanderungszeit.\n2. Warum ist es für den Vergleich sinnvoll, mit und ohne Durchlass dieselben Folgen zu verwenden?\n3. Welche Änderung der Zufallsregel könnte dazu führen, dass die Art trotz Durchlass im Gebiet verschwindet?\n\nSchreib mir gern deinen Weg Schritt für Schritt auf. Wenn du irgendwo hängst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Heute hast du „Metapopulationsmodelle\" geschafft und gespeichert. „Stochastische Modelle in Ökologie\" ist dein aktives Ziel. Dort machst du später weiter. Schönen Tag und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stochastische Modelle in Ökologie\n\nDu hast schon ein gutes Stück geschafft: 7 von 9 Zielen in dieser Einheit sind gemeistert.\n\n**Worum es geht:** Nach einem Sturm findest du auf manchen von fünf Inseln keine Käfer mehr. Ein Zufallsmodell (stochastisch) legt fest, welche Ereignisse möglich sind und wie wahrscheinlich sie sind. Der Zufall entscheidet, was eintritt. Ein Lauf ist ein Durchgang vom Start bis zum Ende. Wie stark die Ergebnisse verschiedener Läufe voneinander abweichen, heißt Streuung.\n\n**Beispiel:** Alle fünf Inseln sind anfangs besetzt. Für jede Insel wirfst du einen Würfel. Bei 1, 2 oder 3 erlischt der Bestand, bei 4, 5 oder 6 bleibt er. Die Verlustchance liegt also bei 1/2. Überlebt die Art in 97 von 100 Läufen, schätzt du ihre Überlebenschance auf 97 %. Die Würfe sind unabhängig. Liegen zwei Inseln an derselben ungeschützten Küste, kann derselbe Sturm aber beide treffen. Dann erlöschen beide häufiger gemeinsam, als das Modell mit unabhängigen Würfen erwarten lässt.\n\n**Deine Aufgabe: „Ein Durchlass unter dem Weg“**\n\nEine Krötenart lebt an zwei Tümpeln, Nord und Süd. Ein Weg trennt sie. In einem erfundenen Modell sind anfangs beide Tümpel besetzt. Für jeden Sommer entscheidet der Wurf einer fairen Münze:\n- Bei Kopf erlischt der Bestand im Norden.\n- Bei Zahl erlischt der Bestand im Süden.\n- Ist der betroffene Tümpel schon leer, bleibt er leer.\n\nNach jedem Sommer können Kröten aus einem besetzten Tümpel durch einen Durchlass unter dem Weg zum leeren Tümpel wandern.\n- **Offener Durchlass:** Die Wiederbesiedlung gelingt immer, falls noch Kröten da sind. Der Tümpel, aus dem sie kommen, bleibt besetzt.\n- **Geschlossener Durchlass:** Es wandern keine Kröten.\n\n1. Wie oft überlebt die Art im Gebiet mit offenem und mit geschlossenem Durchlass bis nach dem zweiten Sommer? Spiele für beide Varianten alle vier gleich wahrscheinlichen Folgen durch: Kopf–Kopf, Kopf–Zahl, Zahl–Kopf, Zahl–Zahl. Notiere jeweils die besetzten Tümpel nach jeder Wanderungszeit.\n2. Warum ist es für den Vergleich sinnvoll, mit und ohne Durchlass dieselben Folgen zu verwenden?\n3. Welche Änderung der Zufallsregel könnte dazu führen, dass die Art trotz Durchlass im Gebiet verschwindet?\n\nLeg gern los. Wenn du lieber erst eine Idee oder Frage loswerden möchtest, kannst du das auch tun."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Durchspielen** (Start: Nord und Süd besetzt)\n\n*Offener Durchlass:*\n- Kopf–Kopf: Nach Sommer 1 ist nur Süd besetzt. Wanderung: Süd und Nord besetzt. Nach Sommer 2 (Kopf) ist wieder nur Süd besetzt. Wanderung: beide besetzt. Die Art überlebt.\n- Kopf–Zahl: Nach Sommer 1 ist nur Süd besetzt. Wanderung: beide besetzt. Nach Sommer 2 (Zahl) ist nur Nord besetzt. Wanderung: beide besetzt. Die Art überlebt.\n- Zahl–Kopf: Nach Sommer 1 ist nur Nord besetzt. Wanderung: beide besetzt. Nach Sommer 2 (Kopf) ist nur Süd besetzt. Wanderung: beide besetzt. Die Art überlebt.\n- Zahl–Zahl: Nach Sommer 1 ist nur Nord besetzt. Wanderung: beide besetzt. Nach Sommer 2 (Zahl) ist nur Nord besetzt. Wanderung: beide besetzt. Die Art überlebt.\n\nErgebnis: Mit offenem Durchlass überlebt die Art in 4 von 4 Folgen (100 %).\n\n*Geschlossener Durchlass:*\n- Kopf–Kopf: Nach Sommer 1 ist nur Süd besetzt. Nach Sommer 2 (Kopf) ist Nord schon leer und bleibt leer, also bleibt nur Süd besetzt. Die Art überlebt.\n- Kopf–Zahl: Nach Sommer 1 ist nur Süd besetzt. Nach Sommer 2 (Zahl) erlischt auch Süd, kein Tümpel ist mehr besetzt. Die Art stirbt aus.\n- Zahl–Kopf: Nach Sommer 1 ist nur Nord besetzt. Nach Sommer 2 (Kopf) erlischt auch Nord, kein Tümpel ist mehr besetzt. Die Art stirbt aus.\n- Zahl–Zahl: Nach Sommer 1 ist nur Nord besetzt. Nach Sommer 2 (Zahl) ist Süd schon leer und bleibt leer, also bleibt nur Nord besetzt. Die Art überlebt.\n\nErgebnis: Mit geschlossenem Durchlass überlebt die Art in 2 von 4 Folgen (50 %).\n\nKontrolle: Jede Folge hat die Wahrscheinlichkeit 1/4. Das ergibt offen 4/4 und geschlossen 2/4. Die zwei Aussterbefälle sind genau die mit verschiedenen Münzseiten.\n\n**2. Warum dieselben Folgen?**\nWenn beide Varianten dieselben Würfe bekommen, ist nur der Durchlass verschieden. Ein Unterschied im Ergebnis geht dann auf den Durchlass zurück und nicht darauf, dass eine Variante zufällig bessere oder schlechtere Würfe hatte. Der Vergleich ist also fairer, und die Streuung zwischen den Läufen stört weniger.\n\n**3. Änderung der Zufallsregel**\nDie Art könnte trotz Durchlass verschwinden, wenn ein Ereignis beide Tümpel gleichzeitig trifft, zum Beispiel ein Ausgang „beide erlöschen\" bei einer langen Dürre oder einer Verschmutzung, die beide Tümpel betrifft. Dann gibt es keinen besetzten Tümpel mehr, aus dem Kröten wandern könnten. Das passt zum Käfer-Beispiel: Die Ereignisse sind nicht mehr unabhängig. Auch eine Wanderung, die nur mit einer Wahrscheinlichkeit unter 100 % gelingt, würde das Aussterben möglich machen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Stochastische Modelle in Ökologie“ ist gemeistert und gespeichert.\n\n- **Durchspielen:** Du hast beide Varianten über alle vier Folgen sauber verfolgt. Mit offenem Durchlass überlebt die Art in 4 von 4 Folgen, mit geschlossenem in 2 von 4. Dein Hinweis, dass die zwei Aussterbefälle genau die mit verschiedenen Münzseiten sind, war eine gute Kontrolle.\n- **Gleiche Folgen:** Deine Begründung stimmt. Wenn nur der Durchlass verschieden ist, geht ein Unterschied im Ergebnis auf den Durchlass zurück und nicht auf Zufall bei den Würfen.\n- **Zufallsregel:** Du nennst zwei passende Änderungen. Das eine ist ein Ereignis, das beide Tümpel gleichzeitig trifft. Das andere ist eine Wanderung, die nur mit Wahrscheinlichkeit unter 100 % gelingt. Die Verbindung zur Abhängigkeit im Käfer-Beispiel gefällt mir.\n\nAls Nächstes schlägt das System „Die Molche der alten Tongrube“ vor. Das ist eine Prüfung zur Wanderung zwischen Laichgewässern und zu Zufallsverläufen. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "691b0711-4427-5b39-b2ef-20f607d15c13",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 13.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Molche der alten Tongrube\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich nichts prüfen oder erklären und auch keine Hinweise geben. Erreichbar sind maximal **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nIn einer alten Tongrube lebt eine Molchart. Die Teiche heißen Hangteich (H), Kieselteich (K) und Tiefteich (T). Von außen wandert kein Tier ein. Alle Zahlen und Regeln sind erfunden.\n\n**A · Wo bleiben die Molche?**\n\nDas Modell zählt fortpflanzungsfähige Tiere. Zuerst kommen Jungtiere ins fortpflanzungsfähige Alter und ältere Tiere sterben. Dann wandern Molche ohne weitere Verluste. Die örtlichen Zu- und Abgänge vor der Wanderung sind für H und K über viele Jahre typisch.\n\n| Teich | Anfang | neu fortpflanzungsfähig | gestorben |\n| --- | --- | --- | --- |\n| H | 74 | 31 | 9 |\n| K | 45 | 8 | 20 |\n| T | leer | keine | keine |\n\nNach der Wanderung sollen möglichst viele Molche in T sein. H und K sollen dann wieder ihre Anfangsbestände haben. Nur aus der Quelle können Tiere abwandern. Beide Wege von dort sind offen. Entwirf aus den örtlichen Gewinnen und Verlusten einen Wanderungsplan. Begründe, welcher Teich die Senke ist und ob 13 Molche in T möglich sind.\n\nIn einem späteren Jahr stehen unmittelbar vor der Wanderung 103, 33 und 21 Tiere in der Liste für H, K und T. Danach sind es 74, 44 und 39. Erlaubt sind nur Wege von H nach K, von H nach T und von K nach T. Jedes Tier wandert höchstens einmal. Direkt von H nach T gelangen höchstens 11 Tiere. Wie viele müssen mindestens von K nach T gewandert sein? Belege, dass dieses Minimum möglich ist. Gib dazu die Zahlen für die Wege ab H an.\n\nNun zählt nur noch, welche Teiche besetzt sind. Zu Beginn jedes Laufs sind alle besetzt. Für jeden Winter wird eine von drei gleich wahrscheinlichen Karten gezogen und zurückgelegt. Rot löscht die Bestände in H und K aus, Gelb die in K und T, Blau die in T und H. Im Frühjahr kann jeder verbliebene Bestand einen leeren Nachbarteich wieder besiedeln. Das gelingt immer, von H aus nach K, von K aus nach T und von T aus nach H. Der Ausgangsteich bleibt besetzt. Neu entstandene Bestände können erst im nächsten Frühjahr Tiere abgeben.\n\nSpiele die Folgen „Rot, Gelb“ und „Gelb, Rot“ durch. Notiere für jeden Winter die unmittelbar danach besetzten Teiche und den Stand nach der Wanderung. Erkläre den Unterschied am Ende anhand der Reihenfolge.\n\n**B · Acht Winter im Modell**\n\nIn 750 weiteren Läufen mit diesen Karten sind nach acht Wintern und der jeweils folgenden Wanderung in 708 Fällen alle Teiche leer. Ein Schüler meint, damit sei das Verschwinden bis dahin im Modell viel häufiger als das Überleben. Für die echte Tongrube stehe also fest, dass die letzten Molche im achten Winter verschwinden. Prüfe beide Aussagen. Gib den Anteil der Läufe mit Überlebenden in Prozent an. Begründe auch an einer Modellannahme, wie weit die Vorhersage für die Tongrube trägt.\n\n---\n\nBearbeite alle Teile und schick sie mir dann als eine vollständige Abgabe. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 Wanderungsplan (örtliche Bilanz vor der Wanderung)**\n- H: 74 + 31 − 9 = 96. Ziel nach der Wanderung: 74. H muss also 22 abgeben.\n- K: 45 + 8 − 20 = 33. Ziel: 45. K braucht 12 Tiere dazu.\n- T: 0, weil dort nichts passiert.\n- Insgesamt sind es 96 + 33 = 129 Tiere. H und K sollen 74 + 45 = 119 behalten, also bleiben für T 129 − 119 = 10.\n\nPlan: 12 Tiere wandern von H nach K, 10 Tiere von H nach T. Das sind zusammen 22 aus H. Kontrolle: H = 96 − 22 = 74, K = 33 + 12 = 45, T = 10.\n\nH ist die Quelle, weil dort mehr Tiere zugehen als gehen. K und T sind Senken. T ist die eigentliche Endstation, K bekommt nur den Ausgleich bis zum Anfangsbestand.\n13 Molche in T sind nicht möglich. Es sind ohne Verluste nur 129 Tiere, und H und K behalten 119 davon. Mehr als 10 können nicht nach T. Weil nur H abgeben darf, geht auch kein Umweg über K.\n\n**A2 Spätere Wanderung**\nVorher 103 + 33 + 21 = 157, nachher 74 + 44 + 39 = 157. Das passt.\n- a = Tiere von H nach K, b = von H nach T, c = von K nach T.\n- H: a + b = 103 − 74 = 29\n- K: 33 + a − c = 44, also a − c = 11\n- T: 21 + b + c = 39, also b + c = 18\n- Wegen b ≤ 11 gilt c = 18 − b ≥ 7.\n\nDas Minimum ist **c = 7**. Dann ist b = 11 und a = 18.\nProbe: H = 103 − 18 − 11 = 74. K = 33 + 18 − 7 = 44. T = 21 + 11 + 7 = 39. Die 7 Tiere für T kommen aus den 33 ursprünglichen Tieren in K. Jedes Tier wandert so nur einmal.\n\n**A3 Karten, nur besetzte Teiche**\nRot, Gelb:\n- Start: H, K, T.\n- Winter 1 (Rot löscht H und K): nur T. Wanderung: T besiedelt H, also H und T.\n- Winter 2 (Gelb löscht K und T): nur H. Wanderung: H besiedelt K, also H und K.\n- Die Art überlebt.\n\nGelb, Rot:\n- Start: H, K, T.\n- Winter 1 (Gelb löscht K und T): nur H. Wanderung: H besiedelt K, also H und K.\n- Winter 2 (Rot löscht H und K): nichts mehr besetzt. Die Art ist ausgestorben.\n\nDie Reihenfolge ist wichtig, weil dazwischen die Wanderung liegt. Nach Rot ist T übrig, T besiedelt H, und das nächste Gelb trifft nur K und T, sodass H bleibt. Nach Gelb ist H übrig, H besiedelt K, und das nächste Rot trifft genau die beiden besetzten Teiche H und K. Die Wanderung verändert, welche Teiche besetzt sind, und deshalb wirkt dieselbe Karte je nach Zeitpunkt anders.\n\n**Teil B**\n- Leer nach acht Wintern: 708 von 750 = 94,4 %.\n- Überlebende: 42 von 750 = **5,6 %**.\n- Aussage 1 stimmt für das Modell: Verschwinden (94,4 %) ist viel häufiger als Überleben (5,6 %).\n- Aussage 2 ist falsch. Das Modell sagt nicht, dass die Molche sicher im achten Winter verschwinden. „Alle leer nach acht Wintern“ heißt nur, dass sie bis dahin weg sind, vielleicht schon früher. Ein leerer Teich bleibt leer, weil von außen niemand einwandert. Außerdem überleben in 5,6 % der Läufe Tiere. Das Modell liefert Wahrscheinlichkeiten und kein festes Ergebnis.\n- Reichweite: Die 94,4 % hängen von den Annahmen ab. Jeder Winter zieht eine von drei gleich wahrscheinlichen Karten unabhängig von den anderen, und die Wiederbesiedlung gelingt immer. In einer echten Tongrube sind Winter nicht gleich wahrscheinlich, und Tümpel können gleichzeitig betroffen sein oder anders wandern. Auch 750 Läufe sind nur eine Stichprobe, die selbst etwas streut. Für die echte Tongrube ist das also höchstens eine grobe Abschätzung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Molche der alten Tongrube“ mit **12 von 12 Punkten** bestanden. Nach meiner Bewertung ist das Ziel gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| A1 Wanderungsplan | 3 / 3 | Deine Bilanzen stimmen: H hat 96, K hat 33. Daraus folgt der Plan 12 von H nach K und 10 von H nach T. Dass H die Quelle ist, hast du richtig begründet. Dass 13 Tiere in T nicht gehen, hast du mit der Gesamtzahl 129 und den 119 Tieren begründet, die in H und K bleiben müssen. |\n| A2 Rückwärtsfrage | 3 / 3 | Du kommst über b + c = 18 und b ≤ 11 auf mindestens 7 Tiere von K nach T. Die Belegung mit a = 18, b = 11, c = 7 hast du für alle drei Teiche geprüft. Der Hinweis, dass die 7 Tiere aus dem ursprünglichen Bestand von K stammen, ist genau der Punkt der Musterlösung. |\n| A3 Kartenfolgen | 3 / 3 | Beide Folgen hast du mit allen Zwischenständen richtig durchgespielt. Dabei hast du die Regel beachtet, dass neu besiedelte Teiche erst im nächsten Frühjahr abgeben. Rot, Gelb überlebt in H und K, Gelb, Rot erlischt. Den Unterschied erklärst du mit der Lage der besetzten Teiche vor dem letzten Winter. |\n| B Ansatzprüfung | 3 / 3 | Du kommst auf 42 von 750 = 5,6 % Läufe mit Überlebenden. Die erste Aussage hast du für das Modell bestätigt. Die zweite hast du zu Recht abgelehnt, weil aus dem Endstand kein bestimmter Winter folgt. Als Grenze der Aussage nennst du die Annahmen gleich wahrscheinlicher, unabhängiger Winter und immer gelingender Wiederbesiedlung. |\n\nDein Ansatz und die Musterlösung stimmen in allen Teilen überein. Dass „alle leer nach acht Wintern“ auch Läufe enthält, die schon früher erloschen sind, passt zu deiner Argumentation.\n\nDamit sind alle 9 Ziele in diesem Bereich gemeistert. Als Nächstes könntest du ein neues Lernfeld wählen. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b0f3b1a2-2475-5aa4-a89a-6aab5aa44863",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 24
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Lass uns mit dem nächsten Lernfeld anfangen.",
+   "coach": [
+    "Diese Lernfelder stehen gerade zur Auswahl:\n\n1. **Stoffwechsel bei Hitze und Kälte**\n2. **Gene nach Bedarf steuern**\n3. **Bestände im Modell**: Das Feld passt zu dem, was du gerade gelernt hast.\n4. **Erweiterungen ohne festes Halbjahr**\n5. **Sekundarstufe II**: der gesamte Bereich der Oberstufe\n6. **Biologie**: das gesamte Fach\n\nWelches davon möchtest du als Nächstes angehen? Wenn du es mir nicht überlassen willst, empfehle ich „Bestände im Modell“. Dort baust du direkt auf den Zufallsmodellen auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Bestände im Modell“, das du empfohlen hast. Das baut direkt auf den Zufallsmodellen auf, und ich möchte damit gern anfangen.",
+   "coach": [
+    "Ich habe das Lernfeld „Bestände im Modell“ eingestellt. Jetzt starte ich das erste Ziel darin.\n\nDein aktives Lernziel: Ökologische Modelle anwenden\n\n**Die Frage:** Im Wald gibt es schon wieder weniger Hasen. Trotzdem kommen mehr Luchse hinzu, als sterben. Wie kann der Luchsbestand noch wachsen, wenn seine Beute schon seltener wird?\n\n**Die Idee:** Im Räuber-Beute-Modell von Lotka und Volterra fressen Luchse nur Hasen. Ohne Luchse vermehren sich die Hasen ungebremst. Ohne Hasen schrumpft der Luchsbestand. Je mehr Tiere es gibt, desto häufiger treffen sie aufeinander. Wetter und Wanderungen bleiben außen vor. Das Modell ist dynamisch, es beschreibt also, wie sich beide Bestände mit der Zeit ändern.\n\n**Ein erfundenes Beispiel:**\n\n| Jahr | Hasen | Luchse |\n| --- | --- | --- |\n| erstes | 8 000 | 40 |\n| zweites | 12 000 | 55 |\n| drittes | 10 000 | 70 |\n| viertes | 5 000 | 60 |\n\nVom zweiten zum dritten Jahr nehmen die Hasen um 2 000 ab. Trotzdem wächst der Luchsbestand um 15 Tiere. „Weniger Hasen“ heißt eben noch nicht „zu wenig Hasen“. Erst im vierten Jahr wird die Beute zu knapp, und es sterben mehr Luchse, als hinzukommen.\n\nViele Hasen bedeuten reichlich Nahrung für die Luchse. Dann fressen die Luchse mehr Hasen, und der Hasenbestand sinkt. Das ist eine negative Rückkopplung: Der Anstieg der Hasen bremst sich über die Luchse selbst. Deshalb erreichen die Luchse ihren Höchststand oft erst nach den Hasen. Wie viel später, steht für einen echten Wald nicht fest. Schon das Wetter kann ändern, wie viel Futter die Hasen finden.\n\n**Deine Aufgabe: „Mäuse auf der Wiese“**\n\nSchleiereulen jagen auf mehreren Wiesen Feldmäuse. In einem erfundenen Modell wachsen bei reichlich Mäusen mehr junge Eulen heran. Umgekehrt fangen mehr Eulen bei gleicher Mäusezahl mehr Mäuse. Andere Beute und Wanderungen bleiben zunächst außen vor.\n\n| Frühjahr | Feldmäuse | Schleiereulen |\n| --- | --- | --- |\n| erstes | 600 | 10 |\n| zweites | 900 | 20 |\n| drittes | 600 | 40 |\n\n1. Ein Schüler erwartet nach dem dritten Frühjahr wieder 900 Mäuse, weil es wie zu Beginn 600 sind. Erkläre an der Rückkopplung, was er übersieht. Welche Annahme über den Zuwachs der Mäuse ohne Eulen brauchst du, um das zweite und das vierte Frühjahr zu vergleichen?\n2. Für den Eulenbestand gilt eine Zusatzregel. Ab 500 Mäusen steigt er bis zum nächsten Frühjahr um 20, sonst fällt er um 10. Die Regel gilt erst ab dem dritten Frühjahr. Im fünften Frühjahr gibt es 50 Eulen. Was lässt sich über die Mäusezahl im vierten Frühjahr sagen? Begründe, wie genau du sie eingrenzen kannst.\n3. Nun jagen die Eulen auch auf einer anderen Wiese außerhalb des Gebiets. Wie könnte das deinen Rückschluss verändern?\n\nDu kannst direkt loslegen. Wenn dir das Thema neu ist, kann ich die Rückkopplung vorher an einem Beispiel erklären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-lk:structure:811ccd85-519d-536a-81f3-816c135a8548",
+       "composition:de-de-gym-sekii-biology-lk:structure:4e34900d-af0d-5145-ac51-fd91917a20b2",
+       "composition:de-de-gym-sekii-biology-lk:structure:374a07c7-992b-5b13-916e-79efd7ef96a7"
+      ],
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "52d195f7-af13-570a-adc5-0eb27eaab6da"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "52d195f7-af13-570a-adc5-0eb27eaab6da",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52d195f7-af13-570a-adc5-0eb27eaab6da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "52d195f7-af13-570a-adc5-0eb27eaab6da",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "52d195f7-af13-570a-adc5-0eb27eaab6da",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.6,
+    "learner": 2
+   }
+  }
+ ]
+}

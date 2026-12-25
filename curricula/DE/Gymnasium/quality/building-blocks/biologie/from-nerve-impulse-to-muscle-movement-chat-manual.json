@@ -1,0 +1,945 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "3bb774aa-d40b-5a05-bb64-c594ef1adb7a",
+ "label": "from-nerve-impulse-to-muscle-movement",
+ "title": "Vom Nervenimpuls zur Muskelbewegung",
+ "taskId": "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb",
+ "contentSha256": "sha256:483c8d14c69be7202c91f3984375d78d9b931c57bbad0a8baff5c1949af18d6f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 148,
+   "firstGoalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 147
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+     "completed": true,
+     "turn": 149,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f6280154-d57c-599c-94bf-73313005a6df",
+     "completed": true,
+     "turn": 153,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 151,
+   "conversation": 29,
+   "stoppedAtGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 152,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1d89717e97d1d1fc73c979c3b5e993e30cb7be18adced1fdc028c822c31590d0",
+    "rubricRevision": "sha256:92a3184731db5ce29b30b8fbd496020f32061b359486a64982ec7da5dfbf1a6b",
+    "fingerprint": "sha256:f92fd46d3a17ad2ecd86fb1d55abb95816a7bdd57c156e8ef547319309e2de39",
+    "passedAt": "2026-12-25T09:06:06.497905Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 154,
+   "taskCoverage": 1,
+   "handedInTurn": 155,
+   "evaluatedInTurn": 155,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 155,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 155,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1d89717e97d1d1fc73c979c3b5e993e30cb7be18adced1fdc028c822c31590d0",
+    "rubricRevision": "sha256:92a3184731db5ce29b30b8fbd496020f32061b359486a64982ec7da5dfbf1a6b",
+    "fingerprint": "sha256:f92fd46d3a17ad2ecd86fb1d55abb95816a7bdd57c156e8ef547319309e2de39",
+    "passedAt": "2026-12-25T09:06:06.497905Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+   "toTitle": "Homo sapiens systematisch einordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 156,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 147,
+   "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 150,
+   "goalId": "f6280154-d57c-599c-94bf-73313005a6df",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 154,
+   "goalId": "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 156,
+   "goalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:03:53.923Z",
+   "endedAt": "2026-12-25T09:04:45.694Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:04:46.427Z",
+   "endedAt": "2026-12-25T09:06:31.734Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ff1bf88f-2413-5668-a071-ce9fc499cba3": "Erregende chemische Synapsen erklären",
+  "f6280154-d57c-599c-94bf-73313005a6df": "Stoffeinwirkung auf chemische Synapsen ableiten",
+  "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb": "Zwei Ohrklappen im Wind",
+  "5c7f0085-7ca8-5a67-bc87-57319acec749": "Homo sapiens systematisch einordnen",
+  "5f39afac-897c-5ed3-95b5-89ccf66b2532": "Vielfalt und Artensterben"
+ },
+ "cost": {
+  "coachUsd": 0.7881,
+  "learnerUsd": 0.1903,
+  "totalUsd": 0.9784
+ },
+ "startedAt": "2026-12-25T09:03:53.923Z",
+ "finishedAt": "2026-12-25T09:06:31.734Z",
+ "transcript": [
+  {
+   "index": 147,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erregende chemische Synapsen erklären\n\nBeim Klavierspielen trifft ein Finger die Taste und hebt sich gleich wieder. Zwischen Nervenende und Muskelzelle liegt eine schmale Lücke. Wie kommt das Signal darüber, und warum wirkt es nur kurz?\n\nDu kennst die Weiterleitung von Aktionspotenzialen schon. Jetzt geht es um den Schritt vom Nervenende zur Muskelfaser. Das ist die neuromuskuläre Synapse, und die Stelle gegenüber heißt motorische Endplatte.\n\nHast du schon eine Idee, was beim Eintreffen des Impulses im Nervenende passiert? Schreib auf, was du dazu weißt, auch wenn es nur Bruchstücke sind. Wenn dir der Ablauf neu ist, erkläre ich ihn dir an einem Beispiel.\n\nDanach kommt die Aufgabe **„Ein Lichtblitz setzt ACh frei“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 104
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+      "expectedStateVersion": 104
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erregende chemische Synapsen erklären\n\nBeim Klavierspielen trifft ein Finger die Taste und hebt sich gleich wieder. Zwischen Nervenende und Muskelzelle liegt aber eine schmale Lücke. Wie kommt das Signal darüber, und warum wirkt es nur kurz?\n\nDu kennst schon das Aktionspotenzial. Jetzt geht es um die nächste Station, die neuromuskuläre Synapse. Die Stelle an der Muskelfaser gegenüber dem Nervenende heißt motorische Endplatte. Der Botenstoff dort ist Acetylcholin (ACh).\n\n**Wie startest du am liebsten?** Du kannst mir kurz deine Idee schildern, wie das Signal über den Spalt kommt. Oder ich erkläre dir den Ablauf Schritt für Schritt an einem Beispiel.\n\nHast du schon einen Eindruck, dann versuch dich gleich an dieser Aufgabe. Sie heißt „Ein Lichtblitz setzt ACh frei“.\n\nIn einer Simulation lässt sich ACh im synaptischen Spalt mit einem Lichtblitz aus einer inaktiven Verbindung freisetzen. Die Tabelle zeigt Beispieldaten für eine motorische Endplatte. Vor jedem Durchlauf sind beide Zellen in Ruhe.\n\n| Durchlauf | Reiz | Calciumkanäle am Nervenende | Muskelaktionspotenzial |\n| --- | --- | --- | --- |\n| K | Nervenimpuls | funktionsfähig | ja |\n| L | gleicher Nervenimpuls | gesperrt | nein |\n| M | Lichtblitz mit ACh-Freisetzung, kein Nervenimpuls | gesperrt | ja |\n\n1. Erkläre den Unterschied zwischen K und L vom Eintreffen des Impulses bis zur Wirkung auf die Endplatte. Welche Aufgabe hat Calcium dabei?\n2. In M öffnen sich nacheinander zwei Arten von Kanälen in der Muskelmembran. Erkläre, was sie jeweils öffnet und warum der Lichtblitz den Nervenimpuls hier ersetzen kann.\n3. In einem weiteren Durchlauf fehlt die inaktive Verbindung im Spalt. Alles andere bleibt wie in M. Welches Ergebnis erwartest du, wenn die Freisetzung von ACh nötig war? Welche mögliche Wirkung des Lichts prüft diese Kontrolle?\n\nAntworte in deinen eigenen Worten. Schreib auch Teilgedanken auf, ich baue darauf auf."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das ist mein Versuch, mit Teilgedanken, wo ich unsicher bin:\n\n**1. K und L**\n- In K kommt das Aktionspotenzial am Nervenende (Endknöpfchen) an. Die Depolarisation öffnet dort spannungsgesteuerte Calciumkanäle, und Ca²⁺ strömt ein.\n- Das Calcium bewirkt, dass Vesikel mit ACh mit der Membran verschmelzen (Exozytose). ACh gelangt in den Spalt und diffundiert zur Endplatte.\n- Dort bindet ACh an Rezeptoren, die zugleich Ionenkanäle sind. Sie öffnen sich, Na⁺ strömt ein, und die Endplatte wird depolarisiert.\n- In L sind die Calciumkanäle gesperrt. Es kommt kein Ca²⁺ in die Zelle, die Vesikel verschmelzen nicht, und es wird kein ACh freigesetzt. Die Endplatte bleibt in Ruhe, also gibt es kein Muskelaktionspotenzial.\n- Calcium ist also das Signal, das die Erregung des Nervenendes mit der ACh-Freisetzung verknüpft.\n\n**2. M**\n- Die erste Kanalart ist der ACh-gesteuerte (ligandengesteuerte) Kanal. ACh bindet an ihn und öffnet ihn. Na⁺ strömt ein, und es entsteht ein Endplattenpotenzial.\n- Die zweite Kanalart sind spannungsgesteuerte Na⁺-Kanäle in der Muskelmembran daneben. Das Endplattenpotenzial depolarisiert die Membran bis zum Schwellenwert und öffnet sie. Daraus entsteht das Muskelaktionspotenzial. Ganz sicher bin ich mir bei dieser Reihenfolge nicht.\n- Der Lichtblitz kann den Nervenimpuls ersetzen, weil er ACh direkt im Spalt freisetzt. Die Schritte davor (Ca²⁺-Einstrom, Exozytose) werden übersprungen, und für die Endplatte macht es keinen Unterschied, woher das ACh kommt.\n\n**3. Kontrolle ohne inaktive Verbindung**\n- Wenn die ACh-Freisetzung nötig war, erwarte ich kein Muskelaktionspotenzial, denn ohne die Verbindung gibt es kein ACh, das der Blitz freisetzen kann.\n- Die Kontrolle prüft, ob das Licht selbst die Muskelzelle erregt, zum Beispiel durch Erwärmung oder durch direkte Wirkung auf die Membran und ihre Kanäle, unabhängig von ACh. Wäre das so, gäbe es auch ohne die Verbindung ein Aktionspotenzial.",
+   "coach": [
+    "Das war eine sehr gute Antwort. Aus meiner Sicht hast du das Ziel „Erregende chemische Synapsen erklären“ erreicht, und ich habe es als gemeistert gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **K und L:** Du hast die ganze Kette sauber verfolgt. Das Aktionspotenzial depolarisiert das Endknöpfchen, spannungsabhängige Ca²⁺-Kanäle öffnen sich, Vesikel verschmelzen, ACh gelangt in den Spalt. In L bricht diese Kette schon beim Calcium ab. Dass Calcium das Signal zwischen Erregung und ACh-Freisetzung ist, trifft den Kern.\n- **M:** Deine Reihenfolge, über die du unsicher warst, ist richtig. Zuerst öffnet ACh die ligandenabhängigen Kanäle, und es entsteht das Endplattenpotenzial. Erreicht es die Schwelle, öffnen sich spannungsabhängige Na⁺-Kanäle, und das Muskelaktionspotenzial entsteht. Auch deine Begründung, warum der Lichtblitz den Nervenimpuls ersetzen kann, stimmt: Der Endplatte ist egal, woher das ACh kommt.\n- **Kontrolle:** Ohne die Verbindung erwartest du kein Aktionspotenzial. Zugleich erkennst du, dass die Kontrolle eine ACh-unabhängige Wirkung des Lichts ausschließt, etwa Erwärmung oder einen direkten Effekt auf die Membran.\n\nAls nächstes schlägt das System **„Stoffeinwirkung auf chemische Synapsen ableiten“** vor. Dort leitest du ab, wie ein Stoff die Übertragung an der ACh-Synapse beeinflusst. Das passt direkt an das an, was du gerade gezeigt hast. Passt das für dich, oder möchtest du noch bei Fragen zur Synapse bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+      "savedMastery": 1,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f6280154-d57c-599c-94bf-73313005a6df"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stoffeinwirkung auf chemische Synapsen ableiten\n\nEin Hund wedelt mit dem Schwanz. Dabei ziehen sich Muskelfasern zusammen. Stell dir eine Faser vor, bei der am Nervenende ein Aktionspotenzial ankommt und die trotzdem schlaff bleibt. Wo kann die Übertragung stocken?\n\nHier ein Beispiel dafür. Du vergleichst zwei Durchläufe mit demselben Nervenimpuls.\n\n- **Kontrolle:** Ca²⁺ strömt ein, die Vesikel geben ACh ab, und an der Endplatte öffnen sich so viele Rezeptorkanäle, dass die Schwelle erreicht wird. Es folgt ein Muskelaktionspotenzial, und die Faser zuckt.\n- **Mit dem erfundenen Stoff X:** X besetzt viele ACh-Bindungsstellen, öffnet die Kanäle aber nicht selbst. Am Nervenende ändert sich nichts, es wird gleich viel ACh freigesetzt. Nur an den übrigen Rezeptoren kann ACh noch wirken. Es strömt weniger Na⁺ ein, und das Endplattenpotenzial fällt kleiner aus.\n\nRechne es durch. Das Ruhepotenzial beträgt −85 mV und die Schwelle −60 mV, also fehlen 25 mV. Mit X steigt das Potenzial nur um 16 mV. Du kommst auf −85 mV + 16 mV = −69 mV. Das liegt unter der Schwelle, das Muskelaktionspotenzial bleibt aus, und die Faser bleibt schlaff, obwohl der Nerv den Impuls bis ans Ende leitet.\n\nEin Fehlschluss wäre „Kein Zucken, also kein ACh im Spalt“. Hier wirkt sogar noch ein Teil des ACh. Um den Ort einer Störung zu finden, vergleichst du jeden Schritt mit der Kontrolle.\n\nJetzt bist du dran, mit der Aufgabe „Was bleibt im Spalt übrig?“. In einem Modell einer motorischen Endplatte beschleunigt der erfundene Stoff Y nur die Spaltung von ACh im Spalt. Beide Messungen finden gleich kurz nach der Freisetzung statt. Bis dahin verlässt im Modell kein ACh den Spalt.\n\n| Messgröße | Ohne Y | Mit Y |\n| --- | --- | --- |\n| Freigesetzte ACh-Moleküle | 90 000 | 90 000 |\n| Davon bis zur Messung gespalten | 36 000 | 81 000 |\n| Muskelaktionspotenzial | ja | nein |\n\n1. Wie viele der freigesetzten Moleküle sind jeweils noch ungespalten? Erkläre damit, wie Y trotz gleicher Freisetzung das Zucken verhindern kann.\n2. Eine Mitschülerin kennt nur die letzte Tabellenzeile. Sie vermutet, Y verhindere den Ca²⁺-Einstrom ins Endknöpfchen vollständig. Prüfe das mit einem anderen Tabellenwert und sage voraus, wie der Ca²⁺-Einstrom mit Y im Vergleich zur Kontrolle ausfällt.\n3. An einer anderen erregenden Synapse im Modell öffnet ein erfundener Botenstoff Z seinen eigenen Rezeptorkanal. Dort kommt kein ACh vor. Welche Wirkung erwartest du dort von Y? Begründe.\n\nSchreib auch Teilgedanken auf, auch wenn du dir unsicher bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f6280154-d57c-599c-94bf-73313005a6df",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 106
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f6280154-d57c-599c-94bf-73313005a6df",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Heute hast du „Erregende chemische Synapsen erklären“ gemeistert und gespeichert. Beim nächsten Mal machst du mit „Stoffeinwirkung auf chemische Synapsen ableiten“ weiter. Starte dafür auf skillpilot.com einfach wieder „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffeinwirkung auf chemische Synapsen ableiten\n\nEin Hund wedelt mit dem Schwanz. Dabei ziehen sich Muskelfasern zusammen. Stell dir vor, am Nervenende einer Faser kommt ein Aktionspotenzial an, und die Faser bleibt trotzdem schlaff. Wo kann die Übertragung stocken?\n\nEin Beispiel dafür ist der erfundene Stoff X. Er besetzt Bindungsstellen für Acetylcholin (ACh) an den Rezeptoren der Muskelfaser, öffnet die Kanäle aber nicht selbst. Am Nervenende ändert X nichts, es wird also gleich viel ACh freigesetzt wie in der Kontrolle. Nur an den übrigen Rezeptoren kann das ACh noch wirken. Es strömen weniger Na⁺-Ionen ein, und das Endplattenpotenzial wird kleiner.\n\nRechenbeispiel: Das Ruhepotenzial beträgt −85 mV und die Schwelle −60 mV. Mit X steigt das Potenzial nur um 16 mV, auf −69 mV. Das liegt unter der Schwelle, also folgt kein Muskelaktionspotenzial. Die Faser bleibt schlaff, obwohl der Nerv den Impuls bis ans Ende geleitet hat.\n\nAus „kein Zucken“ folgt also nicht „kein ACh im Spalt“. Um den Ort der Störung zu finden, vergleichst du jeden Schritt mit der Kontrolle.\n\n**Deine Aufgabe: „Was bleibt im Spalt übrig?“**\n\nIn einem Modell einer motorischen Endplatte beschleunigt der erfundene Stoff Y nur die Spaltung von ACh im Spalt. Beide Messungen finden gleich kurz nach der Freisetzung statt. Bis dahin verlässt im Modell kein ACh den Spalt.\n\n| Messgröße | Ohne Y | Mit Y |\n| --- | --- | --- |\n| Freigesetzte ACh-Moleküle | 90 000 | 90 000 |\n| Davon bis zur Messung gespalten | 36 000 | 81 000 |\n| Muskelaktionspotenzial | ja | nein |\n\n1. Wie viele der freigesetzten Moleküle sind jeweils noch ungespalten? Erkläre damit, wie Y trotz gleicher Freisetzung das Zucken verhindern kann.\n2. Eine Mitschülerin kennt nur die letzte Tabellenzeile. Sie vermutet, Y verhindere den Einstrom von Calciumionen ins Endknöpfchen vollständig. Prüfe das mit einem anderen Tabellenwert und sage voraus, wie der Calciumeinstrom mit Y im Vergleich zur Kontrolle ausfällt.\n3. An einer anderen erregenden Synapse im Modell öffnet ein erfundener Botenstoff Z seinen eigenen Rezeptorkanal. Dort kommt kein ACh vor. Welche Wirkung erwartest du dort von Y? Begründe.\n\nWenn du magst, beginne mit deiner ersten Idee. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f6280154-d57c-599c-94bf-73313005a6df",
+      "expectedStateVersion": 106
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ungespalten ist die Differenz aus freigesetzten und gespaltenen Molekülen.\n- Ohne Y: 90 000 − 36 000 = 54 000 ungespalten (60 %).\n- Mit Y: 90 000 − 81 000 = 9 000 ungespalten (10 %).\n\nProbe: 54 000 + 36 000 = 90 000 und 9 000 + 81 000 = 90 000, das passt.\n\nMit Y bleiben nur noch ein Sechstel so viele ACh-Moleküle übrig (54 000 : 9 000 = 6). Weniger ACh im Spalt heißt, dass weniger Rezeptoren besetzt werden. Dann strömen weniger Na⁺-Ionen ein, und das Endplattenpotenzial bleibt vermutlich unter der Schwelle. Es folgt kein Muskelaktionspotenzial, also kein Zucken, obwohl gleich viel freigesetzt wurde.\n\n**2.** Die Mitschülerin schließt nur aus „kein Zucken“ auf einen Fehler am Nervenende. Die Zeile „Freigesetzte ACh-Moleküle“ widerspricht dem: Es werden mit Y genauso viele freigesetzt (90 000). ACh wird nur freigesetzt, wenn Ca²⁺ ins Endknöpfchen einströmt. Hätte Y den Einstrom vollständig verhindert, wäre die Freisetzung nahe 0. Meine Vorhersage: Der Calciumeinstrom ist mit Y etwa gleich groß wie in der Kontrolle. Ihre Vermutung ist damit widerlegt.\n\n**3.** Ich erwarte dort keine Wirkung von Y. Y beschleunigt nur die Spaltung von ACh, und dort kommt kein ACh vor. Z wird (so nehme ich an) nicht durch dieses Enzym gespalten. Z bleibt also wie in der Kontrolle im Spalt, besetzt seine Rezeptoren und öffnet die Kanäle, und die Erregung läuft normal. Das gilt nur, solange Y nichts anderes verändert als die ACh-Spaltung.",
+   "coach": [
+    "Das war eine saubere Lösung. Nach meiner Einschätzung ist dieses Lernziel gemeistert, und der Stand ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Restmengen:** Du hast 54 000 (ohne Y) und 9 000 (mit Y) ungespaltene ACh-Moleküle berechnet und mit einer Probe geprüft. Dass mit Y nur noch ein Sechstel übrig bleibt, hast du direkt mit dem Ausfall des Zuckens verbunden. Weniger ACh bedeutet weniger besetzte Rezeptoren, weniger Na⁺-Einstrom und ein Endplattenpotenzial unter der Schwelle.\n- **Test der Vermutung:** Du hast die Mitschülerin mit der Freisetzungszeile widerlegt. Gleich viel freigesetztes ACh setzt einen normalen Ca²⁺-Einstrom voraus. Deine Vorhersage war deshalb: etwa gleich wie in der Kontrolle.\n- **Übertragung auf die andere Synapse:** Du hast keine Wirkung von Y erwartet, weil dort kein ACh vorkommt, das Y spalten könnte. Dass du die Annahme dahinter benannt hast, war sauber gedacht.\n\nAls Nächstes schlägt das System die Prüfung „Zwei Ohrklappen im Wind“ vor. Dort erklärst du die Übertragung an einer motorischen Endplatte, erschließt aus Kontrolldaten den Wirkort eines Stoffes und prüfst mögliche Ursachen einer ausbleibenden Bewegung. Das passt direkt zu dem, was du gerade gemacht hast. Alternativ stehen „Homo sapiens systematisch einordnen“, „Vielfalt und Artensterben“ und „Wahrnehmung und Unterschiede“ zur Auswahl.\n\nPasst es für dich, mit „Zwei Ohrklappen im Wind“ weiterzumachen? Oder möchtest du noch bei der Synapse bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f6280154-d57c-599c-94bf-73313005a6df",
+      "expectedStateVersion": 106
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f6280154-d57c-599c-94bf-73313005a6df",
+      "savedMastery": 1,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Ohrklappen im Wind\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher bekommst du keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Insgesamt sind **12 Punkte** erreichbar. Für Teil A und Teil B kannst du schriftlich oder mündlich antworten.\n\n---\n\n**Aufgabe**\n\nEin erfundenes Wirbeltier kann seine Ohren bei Wind mit kleinen Klappen verschließen. Im Modell hat jede Klappe eine Muskelfaser mit einer motorischen Endplatte. Vor jedem Windstoß sind beide Klappen offen. Zuckt eine Faser, schließt sich die zugehörige Klappe kurz. Der Botenstoff ist Acetylcholin (ACh).\n\n**A · Ein Windstoß nach dem anderen.**\n\nErkläre für die Kontrolle ohne Zusatz, wie aus einem Aktionspotenzial am Nervenende ein Endplattenpotenzial entsteht. Gib bei jedem beteiligten Kanal an, was ihn öffnet. Wie endet die Wirkung von ACh im Spalt?\n\nDer erfundene Stoff P verändert genau einen Vorgang. Er kann die Füllung neuer Vesikel mit ACh stören, die Verschmelzung der Vesikel mit der Membran erschweren oder ACh-Rezeptoren blockieren. Anfangs verschmelzen nur Vesikel, die schon vor der Zugabe von P mit ACh beladen wurden. Später verschmelzen nur Vesikel, die erst nach der Zugabe beladen wurden. Bei ungestörter Füllung enthalten im Modell alle Vesikel gleich viel ACh. Jedes verschmelzende Vesikel entleert sich vollständig.\n\nDie Beispieldaten gelten für jede Seite einzeln. Bei jedem Windstoß trifft je ein Aktionspotenzial am Nervenende ein. Gemessen wird die gesamte abgegebene ACh-Menge vor dem Abbau in frei gewählten Einheiten.\n\n| Bedingung | Verschmolzene Vesikel pro Impuls | ACh-Menge pro Impuls |\n| --- | --- | --- |\n| Ohne P, anfangs und später | 84 | 420 |\n| Mit P, anfangs | 84 | 420 |\n| Mit P, später | 84 | 168 |\n\nWo greift P an? Begründe deine Entscheidung zwischen den drei Möglichkeiten mit der mittleren ACh-Menge je verschmolzenem Vesikel und dem Zeitpunkt der Veränderung.\n\nDie linke Muskelfaser braucht mindestens 150 Einheiten ACh pro Impuls für ein Aktionspotenzial, die rechte mindestens 210. Zwischen den Windstößen kehren beide Fasern zum Ruhepotenzial zurück. Welche Klappen schließen sich mit P beim ersten Windstoß, welche später? Leite die Antwort vom Öffnen der Rezeptorkanäle bis zum Zucken her. Gehe auf die Schwelle, die weiteren Kanäle und die Rolle von Calcium in der Muskelfaser ein.\n\n**B · Die Klappe bleibt offen.**\n\nIn einem anderen Modell ist Glutamat der Transmitter an der neuromuskulären Synapse. Es öffnet passende Rezeptorkanäle für positive Ionen. Ab dem Muskelaktionspotenzial laufen dieselben Schritte ab wie in A. Ohne Zusatz folgt auf jeden Nervenimpuls ein Muskelaktionspotenzial und die Klappe schließt sich. Mit dem erfundenen Stoff Q breitet sich weiterhin ein Muskelaktionspotenzial über die Muskelfaser aus, aber die Klappe bleibt offen. Der Mechanismus der Klappe ist intakt. Die Muskelfaser wird im Modell ausschließlich über die Glutamatrezeptoren erregt.\n\nEine Schülerin hält die Muskelmembran mit Q noch für erregbar. Sie meint aber, die fehlende Bewegung beweise, dass Q alle Glutamatrezeptoren blockiert. Prüfe beide Aussagen am Befund. Nenne eine andere mögliche Unterbrechung auf dem Weg zur Bewegung und eine dazu passende Vorhersage für eine Messung mit und ohne Q.\n\n---\n\nSende deine Antworten zu A und B, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb",
+      "expectedStateVersion": 107
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 108
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Kontrolle ohne Zusatz:**\n1. Das Aktionspotenzial erreicht das Endknöpfchen. Die Depolarisation öffnet spannungsgesteuerte Ca²⁺-Kanäle, und Ca²⁺ strömt ein.\n2. Ca²⁺ löst die Verschmelzung ACh-haltiger Vesikel mit der Membran aus. ACh wird per Exocytose in den synaptischen Spalt abgegeben und diffundiert zur Muskelmembran.\n3. ACh bindet an die Rezeptoren der Endplatte. Diese Rezeptoren sind ligandengesteuerte Kationenkanäle, also öffnet ACh sie selbst. Na⁺ strömt ein, und die Membran depolarisiert. Das ist das Endplattenpotenzial.\n4. Erreicht es die Schwelle, öffnen sich in der benachbarten Membran spannungsgesteuerte Na⁺-Kanäle. Hier ist die Depolarisation der Auslöser, nicht ACh. Es entsteht ein Muskelaktionspotenzial. Spannungsgesteuerte K⁺-Kanäle öffnen verzögert und repolarisieren.\n5. Das Aktionspotenzial breitet sich über die Faser aus. Im Muskel wird Ca²⁺ aus dem sarkoplasmatischen Retikulum freigesetzt, und es bindet an Troponin. Aktin und Myosin treten in Wechselwirkung, die Faser zuckt und die Klappe schließt sich.\n6. **Ende der ACh-Wirkung:** Die Acetylcholinesterase im Spalt spaltet ACh in Acetat und Cholin. Die Rezeptorkanäle schließen sich, und Cholin wird wieder ins Endknöpfchen aufgenommen.\n\n**Angriffsort von P:**\n- Mittlere ACh-Menge je Vesikel ohne P: 420 : 84 = 5 Einheiten.\n- Mit P später: 168 : 84 = 2 Einheiten.\n- Mit P anfangs: 420 : 84 = 5 Einheiten.\n\nDie Zahl der verschmolzenen Vesikel bleibt immer 84. Deshalb wird die Verschmelzung nicht erschwert. Rezeptorblockade ist es auch nicht, denn gemessen wird die abgegebene ACh-Menge vor dem Abbau, und die hängt nicht von den Rezeptoren ab. Anfangs verschmelzen nur Vesikel, die schon vor P gefüllt waren, und sie enthalten normal viel (5). Erst die Vesikel, die nach P beladen wurden, enthalten nur noch 2. Der Effekt kommt also zeitverzögert und betrifft nur neu gefüllte Vesikel. **P stört die Füllung neuer Vesikel mit ACh.**\n\n**Welche Klappen schließen sich?**\n- **Erster Windstoß:** Es werden 420 Einheiten freigesetzt. Das liegt über 150 und über 210, also schließen sich beide Klappen.\n- **Später:** Es werden 168 Einheiten freigesetzt.\n  - Links (Schwelle 150): 168 ≥ 150. Genug ACh öffnet genug Rezeptorkanäle. Der Na⁺-Einstrom bringt das Endplattenpotenzial über die Schwelle. Spannungsgesteuerte Na⁺-Kanäle öffnen sich, es folgt ein Muskelaktionspotenzial, Ca²⁺ wird freigesetzt, und die Faser zuckt. Die linke Klappe schließt sich.\n  - Rechts (Schwelle 210): 168 < 210. Es öffnen sich zu wenige Rezeptorkanäle, und das Endplattenpotenzial bleibt unter der Schwelle. Die spannungsgesteuerten Na⁺-Kanäle öffnen sich nicht, es gibt kein Muskelaktionspotenzial und keine Ca²⁺-Freisetzung. Die rechte Klappe bleibt offen.\n\n**Teil B**\n\n- **Aussage 1 (Membran noch erregbar):** Das stimmt. Mit Q breitet sich ein Muskelaktionspotenzial aus, also funktionieren die spannungsgesteuerten Kanäle.\n- **Aussage 2 (alle Glutamatrezeptoren blockiert):** Das ist widerlegt. Die Faser wird nur über die Glutamatrezeptoren erregt. Wären alle blockiert, gäbe es kein Endplattenpotenzial und kein Muskelaktionspotenzial. Es entsteht aber eines, also müssen genug Rezeptoren funktionieren. Die fehlende Bewegung beweist daher keine Blockade der Rezeptoren.\n- **Andere mögliche Unterbrechung:** Q könnte die Ca²⁺-Freisetzung aus dem sarkoplasmatischen Retikulum hemmen, also die Kopplung zwischen Aktionspotenzial und Kontraktion.\n- **Vorhersage:** Ich messe nach einem Nervenimpuls die Ca²⁺-Konzentration im Zellinneren der Muskelfaser, jeweils mit und ohne Q.\n  - Ohne Q steigt sie deutlich an.\n  - Mit Q bleibt sie nahe am Ruhewert.\n\n  Stiege Ca²⁺ auch mit Q normal an, läge die Unterbrechung später, zum Beispiel an der Bindung an Troponin oder an der Wechselwirkung von Aktin und Myosin.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist „Zwei Ohrklappen im Wind“ damit gemeistert und gespeichert.\n\n**A · Endplattenpotenzial (3 von 3):** Du hast die ganze Kette richtig erklärt. Das Aktionspotenzial öffnet spannungsgesteuerte Ca²⁺-Kanäle, Ca²⁺ löst die Exocytose aus, und ACh öffnet die ligandengesteuerten Kationenkanäle direkt. Die spannungsgesteuerten Na⁺-Kanäle hast du klar davon abgegrenzt. Das Ende der ACh-Wirkung durch die Acetylcholinesterase hast du ebenfalls genannt.\n\n**A · Angriffsort von P (3 von 3):** Du hast die mittlere ACh-Menge je Vesikel berechnet: 5 ohne P und anfangs mit P, später mit P nur 2. Daraus hast du auf die gestörte Füllung neuer Vesikel geschlossen. Die Verschmelzung hast du ausgeschlossen, weil die Zahl der Vesikel konstant bleibt. Die Rezeptorblockade hast du ausgeschlossen, weil die Menge vor dem Abbau gemessen wird.\n\n**A · Beide Klappen (3 von 3):** Anfangs schließen sich beide Klappen, denn 420 liegt über beiden Schwellen. Später gilt 150 < 168 < 210. Links wird die Schwelle erreicht, und die Kette läuft über die spannungsgesteuerten Na⁺-Kanäle und die Ca²⁺-Freisetzung bis zum Zucken. Rechts bleibt das Endplattenpotenzial unter der Schwelle, also bleibt die Klappe offen.\n\n**B · Die Klappe bleibt offen (3 von 3):** Du hast die Schülerin mit dem Muskelaktionspotenzial widerlegt. Es zeigt, dass es keine vollständige Rezeptorblockade gibt. Als andere Unterbrechung hast du die gehemmte Ca²⁺-Freisetzung genannt. Die passende Messung mit und ohne Q hast du ebenfalls beschrieben. Dass du auch ein Ergebnis für eine spätere Unterbrechung genannt hast, passt zur Musterlösung.\n\nDeine Lösung deckt sich in allen Punkten mit der Musterlösung.\n\nAls Nächstes schlägt das System „Homo sapiens systematisch einordnen“ vor. Dabei ordnest du den modernen Menschen anhand anatomischer und molekularbiologischer Merkmale in das natürliche System ein. Alternativ stehen „Vielfalt und Artensterben“ und „Wahrnehmung und Unterschiede“ zur Wahl.\n\nIst es für dich in Ordnung, mit „Homo sapiens systematisch einordnen“ weiterzumachen? Oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb",
+      "expectedStateVersion": 108,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4f6bcdb-0450-5a88-8e35-bcb67044b6eb",
+      "savedMastery": 1,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 20.6
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 30,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Offen habe ich dazu keine Frage. Ja, ich möchte gern weiterlernen und mit „Homo sapiens systematisch einordnen“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Homo sapiens systematisch einordnen\n\nEin Schimpanse greift nach einem Zweig. An seinen Fingern sitzen flache Nägel, genau wie beim Gorilla und bei uns. Mit wem von beiden sind wir näher verwandt?\n\nDas natürliche System ordnet Lebewesen nach gemeinsamer Abstammung. Die Gruppen liegen ineinander:\n- **Säugetiere:** Haare und Milchdrüsen zum Stillen.\n- **Primaten:** Greifhände mit flachen Nägeln und nach vorn gerichtete Augen. Dazu gehören auch Schimpansen und Gorillas.\n- **DNA-Vergleich:** Er klärt die Verwandtschaft genauer. Manchmal kommt ein Stück hinzu. Erben mehrere Arten solche Stücke an denselben Stellen, spricht das für gemeinsame Vorfahren. Eine einzelne Stelle kann täuschen, deshalb vergleicht man viele Abschnitte.\n- **Stücke, die nur zwei Arten teilen:** Teilen nur Mensch und Schimpanse ein Stück, kam es vermutlich erst nach der Abzweigung der Gorillas hinzu. Unser letzter gemeinsamer Vorfahr mit Schimpansen lebte demnach später als der mit Gorillas.\n- **Fossilien:** Alte Knochen zeigen, dass es unsere Art schon vor rund 300 000 Jahren gab. Körperbau und DNA heutiger Arten zeigen, dass wir zu den Menschenaffen gehören. Der heutige Schimpanse ist aber nicht unser Vorfahr. Beide sind Zweige mit einem gemeinsamen Ursprung.\n\n**Deine Aufgabe: „Was verrät die Nase?“**\n\nKapuzineraffen, Makaken und Menschen sind Primaten. Bei Kapuzineraffen liegen die Nasenlöcher weit auseinander und weisen eher zur Seite. Bei Makaken und Menschen liegen sie eng beieinander und weisen nach unten. Makaken zählen zu den Schmalnasenaffen, Kapuzineraffen zu den Breitnasenaffen.\n\nEin vereinfachtes Beispiel zeigt zusätzliche DNA-Stücke an vergleichbaren Stellen. Ein Stück kam jeweils einmal hinzu und blieb bei allen Nachkommen erhalten. Stück P kommt bei allen dreien vor. Die Stücke Q und T kommen nur bei Makaken und Menschen vor.\n\n1. Zu welcher der beiden Gruppen gehört der Mensch? Begründe mit Nase und DNA. Welches Stück hilft dir bei der Entscheidung am wenigsten und warum?\n2. Makaken sind keine Menschenaffen. Jemand streicht deshalb auch beim Menschen den Eintrag „Menschenaffe“. Ist das nötig? Erkläre, welche der beiden Gruppen die kleinere ist.\n\nBeginne gern mit deiner ersten Idee. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+      "expectedStateVersion": 109
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 110
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f39afac-897c-5ed3-95b5-89ccf66b2532"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+      "expectedStateVersion": 110
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "5c7f0085-7ca8-5a67-bc87-57319acec749",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.1
+   }
+  }
+ ]
+}

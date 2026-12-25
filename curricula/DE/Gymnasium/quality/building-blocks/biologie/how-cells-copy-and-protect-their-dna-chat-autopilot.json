@@ -1,0 +1,1113 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "0b2d18be-5851-559f-96f5-e5526588f333",
+ "label": "how-cells-copy-and-protect-their-dna",
+ "title": "Wie Zellen ihre DNA kopieren und schützen",
+ "taskId": "d788f617-d4c6-5515-ba9a-03963c84b903",
+ "contentSha256": "sha256:aa2b08f4d22d82e2fcabc41a7c9b972b2429e86932615b1a140f6e7344fadfee",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 93: the coach mistyped the name of confirm_skillpilot_completion_contract; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 10,
+  "sequence": [
+   "what-happens-to-fallen-leaves",
+   "carbon-in-farmland-soils",
+   "the-menstrual-cycle-and-contraception",
+   "responsibilities-when-planning-a-family",
+   "how-the-body-regulates-blood-glucose",
+   "antibiotics-and-our-resident-microbes",
+   "how-the-immune-system-builds-protection",
+   "hiv-and-preventing-transmission",
+   "from-gene-to-trait",
+   "how-cells-copy-and-protect-their-dna"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 94,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-9/autopilot/walk-autopilot-transcript-94.json",
+   "finalSha256": "sha256:79b54e7091744df12c622dec51d6acac5e445ffd0d0d7d2f1cec0c805faf9bb7",
+   "sha256": "sha256:48ea64029c12b07317e8a9c4f11d68fd185365af754604569ca1c88e48de1168",
+   "bytes": 341831,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 80,
+   "firstGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+   "chosenBy": "backend",
+   "startedInTurn": 79
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+     "completed": true,
+     "turn": 82,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+     "completed": true,
+     "turn": 86,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04",
+     "completed": true,
+     "turn": 88,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 83,
+   "conversation": 19,
+   "stoppedAtGoalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 84,
+   "newLearningSession": true,
+   "resumedAtGoalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d788f617-d4c6-5515-ba9a-03963c84b903",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8152c066d8e4e6a73f670fa10bb2d907da8f0d28047567445ebd1d24e3e82ac7",
+    "rubricRevision": "sha256:4b35f12a5ca24c7110961a054012f52c8584c6b3b049c3e56d6263df47aa56b5",
+    "fingerprint": "sha256:303eeefbde1704313681cd999480ea07661e85398f03e7a85351ceb779727cab",
+    "passedAt": "2026-12-25T09:47:26.586726Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 89,
+   "taskCoverage": 1,
+   "handedInTurn": 90,
+   "evaluatedInTurn": 90,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 90,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 90,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8152c066d8e4e6a73f670fa10bb2d907da8f0d28047567445ebd1d24e3e82ac7",
+    "rubricRevision": "sha256:4b35f12a5ca24c7110961a054012f52c8584c6b3b049c3e56d6263df47aa56b5",
+    "fingerprint": "sha256:303eeefbde1704313681cd999480ea07661e85398f03e7a85351ceb779727cab",
+    "passedAt": "2026-12-25T09:47:26.586726Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+   "toTitle": "Die Lücke im Schmetterlingsfilm",
+   "to": {
+    "outside": true
+   },
+   "turn": 93,
+   "by": "coach",
+   "chosenBy": "backend, started by the coach in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 79,
+   "goalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 86,
+   "goalId": "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 88,
+   "goalId": "d788f617-d4c6-5515-ba9a-03963c84b903",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 93,
+   "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 20
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:45:04.393Z",
+   "endedAt": "2026-12-25T09:45:36.644Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:45:37.229Z",
+   "endedAt": "2026-12-25T09:48:21.703Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e70d8a85-2dea-5165-919b-200fee9f4db4": "DNA-Replikation modellhaft erklären",
+  "aab2a358-b2ee-57a5-a957-8fb9845506b1": "Bedeutung von Fehlerkontrolle und DNA-Reparatur erklären",
+  "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04": "Mutagene Einflüsse und begründeten Schutz erklären",
+  "d788f617-d4c6-5515-ba9a-03963c84b903": "Algen unter dem Dachfenster",
+  "d584b972-27ee-5dd3-b3ec-d91749a95789": "Die Lücke im Schmetterlingsfilm",
+  "e7bcf519-dfba-5c20-b000-87cd440fc014": "Ein Haus aus Sandkörnern",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "d97f6957-fbc9-569c-8648-f7df5eb9dfd8": "Fragestellungen und Untersuchungen planen"
+ },
+ "cost": {
+  "coachUsd": 0.9233,
+  "learnerUsd": 0.3536,
+  "totalUsd": 1.2769
+ },
+ "startedAt": "2026-12-25T09:45:04.393Z",
+ "finishedAt": "2026-12-25T09:48:21.703Z",
+ "transcript": [
+  {
+   "index": 79,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Haus aus Sandkörnern**\n\n**A · Die Röhre zerfällt**\n\n*Modell:*\n- Das ganze lange beschriftete Band ist die **DNA**. Die Erbinformation steckt in der Abfolge der Zeichen auf dem Band, nicht in den Spulen.\n- Das **Gen für E** ist der Abschnitt vom Anfang der Anleitung auf der einen Spule bis zu ihrem Ende auf der anderen Spule.\n- Das **Chromosom** ist das ganze gewickelte und zu einem Paket gefaltete Band.\n- Die **Schlaufe gehört zum Gen**. Die Anleitung läuft dort zwischen Anfang und Ende durchgehend weiter. Dass sich die Spulen räumlich berühren, liegt nur an der Faltung. Es ändert nichts daran, dass der Abschnitt dazwischen zur Anleitung gehört.\n\n*Was fehlt?*\n- Nur Wasser: Die Sandkörner bleiben lose. Das Wasser allein klebt also nicht, es ist die Vergleichsprobe.\n- Mit E in Wasser: Die Sandkörner sind fest verbunden. Das zugegebene E macht den Mangel wett. Es fehlt also **wirksames E**.\n- Mit S in Wasser: Die Sandkörner bleiben lose, genauso wie bei nur Wasser. S war also schon genug da.\n\n*Weg von der Anleitung zum Halt:*\n1. Das Gen für E wird in den Zellen abgelesen.\n2. Nach dieser Anleitung entsteht das Enzym E, ein Eiweiß. Das ist das Genprodukt.\n3. E macht in der Flüssigkeit aus S den festen Kleber.\n4. Der Kleber verbindet die Sandkörner, und die Röhre hält.\n\nBeim Tier mit dem Problem fehlt wirksames E. Das kann daran liegen, dass das Gen verändert ist oder nicht abgelesen wird. Dann entsteht kein Kleber und die Röhre zerfällt.\n\n*Gentechnischer Weg zur Fliese:*\n1. Die vollständige Anleitung für E (das Gen) wird aus der DNA der Tiere herausgeholt.\n2. Sie wird in ein Plasmid eingefügt. Das Plasmid ist der Vektor, der die Anleitung trägt.\n3. Das Plasmid wird in Hefezellen gebracht. Die Hefen vermehren sich, und mit ihnen die Anleitung (Klonierung).\n4. Die Hefen lesen das Gen ab und bilden E. Sie geben das wirksame Enzym in die Flüssigkeit um sich herum ab.\n5. Die Flüssigkeit mit E wird mit S gemischt und auf die nasse Fliese aufgetragen. Dort entsteht der Kleber.\n\n*Hefe vom Belag fernhalten:* Die Hefen geben E nach außen ab. Ich trenne sie deshalb vorher von der Flüssigkeit ab, zum Beispiel durch Filtern oder Absetzenlassen. Auf die Fliese kommt nur die zellfreie Flüssigkeit mit E. Die Hefezellen bleiben im Filter zurück.\n\n**B · Eine Abkürzung?**\n\n*Prüfung des Schlusses:* Der Händler schließt falsch. Der Gentest zeigt nur, dass die vollständige Bauanleitung (die Fassung des Gens) im Pulver vorhanden ist. Er zeigt nicht, dass noch wirksames E da ist. E ist ein Eiweiß und kann beim Trocknen seine Wirkung verlieren, während die DNA erhalten bleibt. Der Test belegt also nur die Anleitung, nicht die Klebewirkung.\n\n*Test mit und ohne Pulver:*\n- Ansatz 1: gleiche Menge Sand, gleiche Menge Wasser, genügend S und eine abgemessene Portion Pulver.\n- Ansatz 2 (Vergleich): genau dasselbe, aber ohne Pulver.\n- Alle übrigen Bedingungen sind gleich, also Sandmenge, Wassermenge, S-Menge und Wartezeit. Nur das Pulver unterscheidet sich. Ich würde den Test mehrmals wiederholen.\n- Als zusätzliche Kontrolle könnte man einen dritten Ansatz mit frischer Flüssigkeit der Tiere nehmen, um zu sehen, dass der Aufbau überhaupt klebt.\n\n*Ergebnis, das für die Klebewirkung spricht:* Mit Pulver sind die Sandkörner fest verbunden, ohne Pulver bleiben sie lose. Dann ist im Pulver noch wirksames E. Bleiben auch die Körner mit Pulver lose, hat E seine Wirkung verloren, obwohl der Gentest die Anleitung findet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden, mit **12 von 12 Punkten**. Das Ergebnis ist gespeichert, und in meiner Einschätzung ist dieses Lernziel gemeistert.\n\n**Auswertung nach Teilen**\n\n- **A1, Modell (3/3):** Du hast das Band als DNA und das Gen für E als Abschnitt darauf eingeordnet. Das ganze gefaltete Paket ist das Chromosom, und die Erbinformation steckt in der Zeichenfolge. Die Schlaufe gehört zum Gen. Dass sich die Spulen berühren, liegt nur an der Faltung. Das hast du gut begründet.\n- **A2, Was fehlt? (3/3):** Nur die Probe mit E klebt, also fehlt wirksames E. Dass S reicht, hast du aus der Probe mit S abgeleitet. Mit der Vergleichsprobe hast du ausgeschlossen, dass Wasser allein wirkt. Den Weg vom Gen über Ablesen und Enzym E bis zum Kleber hast du vollständig beschrieben.\n- **A3, Hefe und Fliese (3/3):** Du hast das Gen in ein Plasmid eingefügt und in Hefezellen gebracht. Die Hefen bilden E und geben es in die Flüssigkeit ab. Auf der Fliese entsteht der Kleber aus S. Die Hefezellen hast du vorher durch Filtern entfernt. Das entspricht der Musterlösung. Ein Hinweis zur Vertiefung: In der Musterlösung steht eine für Hefe lesbare Fassung des Gens. Das hast du nicht erwähnt, es hat aber keine Punkte gekostet.\n- **B, Der Händler (3/3):** Du hast erkannt, dass der Gentest nur die Anleitung nachweist und nicht, ob E noch wirkt. Beim Trocknen kann das Eiweiß seine Wirkung verlieren, während die DNA erhalten bleibt. Dein Test mit und ohne Pulver hält die übrigen Bedingungen gleich. Das Ergebnis, das für das Pulver spräche, hast du richtig benannt.\n\nAls Nächstes käme „DNA-Replikation modellhaft erklären“. Dabei geht es darum, wie die Zelle vor der Teilung ihre DNA verdoppelt. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch bei der Prüfung bleiben und Fragen zu einzelnen Punkten stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 20.4
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: DNA-Replikation modellhaft erklären\n\nWillkommen zurück! Wir machen mit der DNA-Replikation weiter. Das passt gut zu deinem Vorwissen über DNA, Gene und Chromosomen.\n\n**Der Einstieg:** Ein abgebrochener Weidenzweig bildet im Wasser neue Wurzeln. Dabei teilen sich Zellen, und jede neue Zelle braucht die ganze Erbinformation. Wie kann das gelingen?\n\nBevor ich etwas erkläre, interessiert mich deine Idee. Beantworte kurz, was du schon weißt oder vermutest:\n\n1. Was muss die Zelle vor der Teilung mit ihrer DNA tun, und warum?\n2. Angenommen, an einer Stelle steht links A und rechts T. Die beiden Stränge trennen sich. Welche Base passt jeweils an die alten Stränge?\n\nWenn du unsicher bist, schreib das ruhig dazu. Dann erkläre ich es dir Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich glaube, die Zelle muss ihre DNA vor der Teilung verdoppeln (kopieren), damit jede neue Zelle wieder die ganze Erbinformation hat. Dafür trennen sich wohl die beiden Stränge der Doppelhelix.\n\n2. Die Basen passen immer als Paar zusammen: A mit T und G mit C. Am alten Strang mit A passt also ein T, und am alten Strang mit T passt ein A. Ganz sicher bin ich mir nicht, ob das genau so abläuft, vielleicht kannst du es mir an einem Beispiel zeigen.",
+   "coach": [
+    "Das stimmt alles. Du hast die Verdopplung vor der Teilung richtig begründet. Auch die Basenpaarung hast du richtig angewendet: Am alten A-Strang sitzt ein neues T, am alten T-Strang ein neues A.\n\n**Das Beispiel an einer Sprosse:**\n\n1. **Vorher:** Links steht A, rechts T. Beide Stränge sind alt (blau).\n2. **Trennen:** Die Stränge lösen sich voneinander. Links bleibt das alte A, rechts das alte T.\n3. **Neue Bausteine:** An das alte A kommt ein neues T. An das alte T kommt ein neues A. Die Zelle verbindet diese neuen Bausteine zu je einem neuen Strang (orange).\n4. **Nachher:** Es gibt zwei Doppelstränge.\n   - Kopie 1 hat links blau (A) und rechts orange (T).\n   - Kopie 2 hat links orange (A) und rechts blau (T).\n\nAn dieser Stelle sehen beide Kopien wieder aus wie das Original: A links, T rechts.\n\nJeder neue Doppelstrang enthält einen alten und einen neuen Strang. Das heißt **semikonservativ**. Eine ganz blaue und eine ganz orange Leiter wären falsch, denn dann wären die alten Stränge zusammengeblieben. Tatsächlich dient jeder alte Strang als Vorlage.\n\n**Jetzt bist du dran.** Probier es an diesem Beispiel selbst aus:\n\nEine Hefezelle teilt sich. Wir verfolgen im Modell ein Stück DNA. Beide Stränge sind anfangs **silbern**. Alle neu gebildeten Stränge sind **grün**. Jeder Strang behält seine Farbe, wenn er als Vorlage dient. An einer Stelle sitzt links C und rechts G. Es gibt keine Kopierfehler.\n\na) Beschreibe für beide Kopien die Farbe und die Base auf jeder Seite.\nb) Warum kopiert die Zelle ihre DNA vor der Teilung?\nc) Nun kopieren auch die beiden neuen Zellen dieses Stück. Wie viele Doppelstränge mit Silber gibt es danach insgesamt? Verfolge die Stränge in Worten oder in einer Tabelle."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Anfang: links C (silber), rechts G (silber). Die Stränge trennen sich. Am alten silbernen C-Strang sitzt ein neues G (grün). Am alten silbernen G-Strang sitzt ein neues C (grün).\n- Kopie 1: links silber C, rechts grün G.\n- Kopie 2: links grün C, rechts silber G.\nBeide Kopien sehen wieder aus wie das Original (C links, G rechts), und jede hat einen silbernen und einen grünen Strang.\n\nb) Jede neue Zelle braucht die vollständige Erbinformation. Wenn die DNA nicht vorher verdoppelt würde, bekäme eine Tochterzelle zu wenig oder gar keine DNA. Durch das Kopieren hat jede Zelle danach einen vollständigen Satz.\n\nc) Rechenweg:\n- Start: 1 Doppelstrang mit 2 silbernen Strängen.\n- Nach der 1. Kopie: 2 Doppelstränge, jeder mit 1 silbernen und 1 grünen Strang. Es gibt also 2 silberne Stränge insgesamt.\n- Bei der 2. Kopie trennen sich alle 4 Stränge (2 silbern, 2 grün). Jeder dient als Vorlage und bekommt einen neuen grünen Partner. Das ergibt 4 Doppelstränge:\n  - 2 Doppelstränge: silber + grün (die beiden silbernen Stränge mit je einem neuen grünen Partner)\n  - 2 Doppelstränge: grün + grün (die alten grünen Stränge mit je einem neuen grünen Partner)\n\nAntwort: Es gibt 2 Doppelstränge mit Silber, insgesamt 4 Doppelstränge. Die silbernen Stränge werden nicht mehr, sie bleiben bei 2 und sind auf 2 verschiedene Doppelstränge verteilt.\n\nKontrolle: 4 Doppelstränge haben 8 Stränge. Davon sind 2 silbern und 6 grün (2 alte grüne plus 4 neue grüne). Das sind zusammen 8, es passt.",
+   "coach": [
+    "Sehr gut, das war eine saubere Lösung.\n\n- **a)** Du hast beide Kopien richtig beschrieben. Die Kopien haben jeweils einen silbernen und einen grünen Strang, und die Basen C und G stehen wieder an derselben Stelle.\n- **b)** Du hast die Verdopplung damit begründet, dass jede Tochterzelle die vollständige Erbinformation bekommt.\n- **c)** Du hast die Stränge richtig verfolgt. Es bleiben 2 Doppelstränge mit Silber, und von insgesamt 4 Doppelsträngen sind 2 rein grün. Deine Kontrollrechnung mit 8 Strängen passt.\n\nDas Lernziel „DNA-Replikation modellhaft erklären\" ist damit gemeistert und gespeichert.\n\nAls Nächstes kommt „Bedeutung von Fehlerkontrolle und DNA-Reparatur erklären\". Dabei geht es darum, warum nicht jeder Kopierfehler eine bleibende Mutation wird. Möchtest du damit weitermachen, oder bleibst du lieber noch bei der Replikation und hast dazu Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Deine Lösung zur DNA-Replikation ist gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bedeutung von Fehlerkontrolle und DNA-Reparatur erklären\n\nDu hast 33 von 36 Lernzielen in dieser Einheit geschafft. Jetzt geht es um die Frage, warum UV-Schäden oder Kopierfehler nicht immer zu einer bleibenden Veränderung der DNA führen.\n\n**Die Ausgangslage:** Beim Kopieren der DNA landet versehentlich ein C gegenüber einem alten A. Das passt nicht zusammen und heißt Fehlpaarung. Die Zelle kann den Fehler beim Einbau oder kurz danach entdecken und beheben. Wenn sie ihn übersieht, wird das falsche C beim nächsten Kopieren selbst zur Vorlage.\n\n**Deine Aufgabe, „Der fehlende Pfeil“:**\nIn einer Wurzelzelle steht kurz nach dem Kopieren an einer Stelle links C und rechts A. Ein Pfeil sollte den neuen Strang markieren, er ist aber abgefallen. Der alte Strang ist unbeschädigt.\n\n1. Was zeigt die Kontrolle an dieser Stelle, solange der Pfeil fehlt?\n2. Zeige für jede mögliche Lage des Pfeils, wie die Zelle die ursprüngliche Information wiederherstellen kann.\n3. Ein Foto zeigt, dass der Pfeil nach rechts zeigte. Was könnte beim nächsten fehlerfreien Kopieren dauerhaft anders werden, falls die Zelle die Stelle übersieht?\n\nHast du schon eine erste Idee? Schreib sie gern in deinen eigenen Worten auf. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Links C und rechts A passen nicht zusammen, denn C paart sich normalerweise mit G und A mit T. Das ist also eine Fehlpaarung, und solange der Pfeil fehlt, weiß die Zelle nicht, welche Seite der neue, falsche Strang ist.\n\nWenn der Pfeil nach rechts zeigt, ist A neu und falsch. Dann müsste die Zelle A durch G ersetzen, passend zum alten C. Wenn er nach links zeigt, ist C neu und falsch. Dann müsste sie C durch T ersetzen, passend zum alten A.\n\nBei Teil 3 bin ich unsicher. Zeigt der Pfeil nach rechts, ist A der neue Strang. Wird das übersehen, könnte beim nächsten Kopieren an dieser Stelle ein T statt G entstehen. Stimmt das so?",
+   "coach": [
+    "Teil 1 und 2 stimmen.\n\n- **Teil 1:** Die Kontrolle zeigt nur, dass C und A nicht zusammenpassen. Ohne den Pfeil gibt sie keine eindeutige Korrektur vor, weil nicht klar ist, welche Seite der neue Strang ist.\n- **Teil 2:** Beide Lagen des Pfeils hast du richtig behandelt. Zeigt er nach rechts, ist A falsch und wird durch G ersetzt. Zeigt er nach links, ist C falsch und wird durch T ersetzt. Beide Male dient der alte Strang als Vorlage.\n\n**Teil 3:** Dein Ansatz ist richtig, aber noch nicht vollständig. Das A ist der neue, falsche Baustein. Wenn die Zelle es übersieht, dient es beim nächsten Kopieren als Vorlage, und gegenüber kommt T. Das hast du richtig erkannt. Die Frage zielt aber auf das ganze Basenpaar:\n\n- Welches Paar stand ursprünglich an dieser Stelle, und welches Paar steht in dieser Kopie dann?\n- Was entsteht beim Kopieren aus dem alten C? Ist das Ergebnis dort auch verändert?\n- Warum würde die Kontrolle dieses neue Paar später nicht mehr als Fehler erkennen?\n\nFormuliere Teil 3 bitte noch einmal vollständig. Sag dabei auch, ob und wo hier eine bleibende Mutation entsteht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Teil 3, noch einmal vollständig:\n\nUrsprünglich stand an dieser Stelle das Paar C-G. Beim Kopieren wurde gegenüber dem alten C fälschlich ein A eingebaut, also steht in dieser Kopie C-A, eine Fehlpaarung. Wenn die Zelle das übersieht, wird beim nächsten fehlerfreien Kopieren der alte Strang mit C wieder zu C-G ergänzt. Diese Tochterzelle hat dann das ursprüngliche Paar. Der Strang mit dem falschen A dient als Vorlage, und gegenüber kommt T. Es entsteht also A-T statt C-G.\n\nDas Paar A-T passt in sich zusammen, also ist es keine Fehlpaarung mehr. Die Kontrolle erkennt es deshalb nicht als Fehler, und es gibt keine Vorlage mehr, an der man den Fehler sehen könnte. Die bleibende Mutation entsteht hier: Ein Basenpaar ist in dieser Tochterzelle von C-G zu A-T verändert. Diese Veränderung wird bei weiteren Teilungen an die Nachkommen dieser Zelle weitergegeben. Die andere Tochterzelle bleibt unverändert.\n\nMein T statt G von vorhin war also nur die halbe Antwort. Ich hatte nur den falschen Strang angeschaut und nicht das ganze Basenpaar.",
+   "coach": [
+    "Das war jetzt vollständig und richtig.\n\n- **Ausgangspaar und Fehlpaarung:** Du hast C–G als ursprüngliches Paar genannt und C–A als Fehlpaarung erkannt.\n- **Zwei Tochterzellen:** Aus dem alten C wird wieder C–G. Aus dem falschen A wird mit T das Paar A–T. Die Mutation entsteht nur in dieser einen Tochterzelle.\n- **Warum die Kontrolle versagt:** A–T passt in sich zusammen. Die Kontrolle kann es deshalb nicht mehr als Fehler erkennen. Auch dass Reparatur keinen vollkommenen Schutz garantiert, hast du damit begründet.\n\nZusammen mit deinen richtigen Antworten zu Teil 1 und 2 sind alle Kriterien erfüllt. Das Lernziel „Bedeutung von Fehlerkontrolle und DNA-Reparatur erklären“ ist aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes wäre das Thema „Mutagene Einflüsse und begründeten Schutz erklären“ dran. Dort geht es um die Frage, ob sich der kurze Weg in den Schatten lohnt, und um das Abwägen von Schutzmaßnahmen anhand von Messwerten. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur DNA-Reparatur?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aab2a358-b2ee-57a5-a957-8fb9845506b1",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mutagene Einflüsse und begründeten Schutz erklären\n\n**Zur Einordnung:** UV-Strahlung kann in der Haut benachbarte DNA-Bausteine fest verbinden. Beim Kopieren kann dann ein falscher Baustein eingesetzt werden. Bleibt der Fehler unentdeckt, kann eine Mutation entstehen. Ein Einfluss, der Mutationen wahrscheinlicher macht, heißt mutagen. Wie viel UV-Strahlung insgesamt auf die Haut trifft, hängt von der Stärke der Strahlung und von der Zeit ab. Weniger Strahlung bedeutet weniger Gelegenheiten für DNA-Schäden.\n\n**Deine Aufgabe, „Die Station am Sportplatz“:**\nBei einem Sportfest muss ein Stand für 30 min besetzt sein. Der Platz ist festgelegt, und alle sollen die Anzeigetafel sehen können. Ein Messgerät liefert diese erfundenen Werte für die UV-Strahlung am Stand:\n\n| Schutz | UV-Punkte in der gesamten Zeit | Tafel sichtbar |\n| --- | --- | --- |\n| keiner | 150 | ja |\n| seitliche Wand | 30 | nein |\n| Sonnensegel | 60 | ja |\n\n1. Wähle einen Schutz nach Sicht und möglichst geringer UV-Belastung. Begründe mit den Werten.\n2. Erkläre, wie dieser Schutz das Risiko für bleibende Änderungen in Hautzellen beeinflussen kann.\n3. Jemand meint: „Halb so lange unter dem Segel bedeutet auch genau halb so viele Mutationen.“ Was kannst du bei gleichbleibender Strahlungsstärke tatsächlich vorhersagen? Berechne die Belastung für die halbe Zeit.\n\nVersuch es zuerst in deinen eigenen Worten. Wenn du vorher eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:** Ich wähle das Sonnensegel. Die seitliche Wand hat zwar nur 30 UV-Punkte, aber die Tafel ist dann nicht sichtbar. Das passt nicht, weil alle die Tafel sehen sollen. Von den zwei Möglichkeiten mit Sicht hat das Segel 60 Punkte und „keiner“ 150 Punkte. Das Segel spart 150 − 60 = 90 Punkte, also 90 : 150 = 0,6, das sind 60 % weniger UV-Belastung.\n\n**Teil 2:** Weniger UV-Strahlung bedeutet weniger Schäden an der DNA in den Hautzellen, weil weniger Bausteine fest verbunden werden. Es gibt dann auch weniger Stellen, an denen beim Kopieren ein falscher Baustein eingebaut werden kann. Die Zelle muss weniger reparieren und übersieht dadurch wahrscheinlich seltener etwas. So sinkt die Wahrscheinlichkeit für eine bleibende Mutation. Ganz verhindert wird sie nicht, denn auch unter dem Segel kommt noch UV an.\n\n**Teil 3:** Die Strahlungsstärke bleibt gleich. Die 60 Punkte gelten für 30 min, das sind 60 : 30 = 2 Punkte pro Minute. Für die halbe Zeit rechne ich 15 min · 2 Punkte/min = 30 Punkte. Prüfung: 30 ist die Hälfte von 60, das passt.\n\nDie UV-Belastung halbiert sich also genau. Bei den Mutationen kann ich das nicht genauso sagen. Ob aus einem Schaden eine Mutation wird, hängt vom Zufall ab und davon, ob die Reparatur den Fehler findet. Ich kann nur vorhersagen, dass es bei halber Belastung weniger Gelegenheiten für Schäden gibt und das Risiko tendenziell sinkt. „Genau halb so viele Mutationen“ ist keine sichere Aussage.",
+   "coach": [
+    "Das passt, und das Lernziel „Mutagene Einflüsse und begründeten Schutz erklären“ ist aus meiner Sicht gemeistert und gespeichert.\n\n- **Schutz gewählt:** Du hast das Sonnensegel gewählt, weil die Tafel dort sichtbar bleibt. Die Wand fiel aus diesem Grund weg, obwohl sie nur 30 Punkte hat. Mit 60 statt 150 Punkten spart das Segel 60 % der Belastung.\n- **Risiko erklärt:** Du hast die ganze Kette beschrieben: weniger Schäden, weniger Kopierfehler, weniger Übersehenes und damit ein geringeres Mutationsrisiko. Dass auch unter dem Segel noch UV ankommt, hast du richtig ergänzt.\n- **Rechnen und Vorhersage:** Die Belastung für die halbe Zeit liegt bei 15 min · 2 Punkte/min = 30 Punkte. Außerdem hast du sauber getrennt, was sich berechnen lässt und was nicht. Die Mutationszahl ist vom Zufall und von der Reparatur abhängig, deshalb ist „genau halb so viele“ keine sichere Aussage.\n\nAls Nächstes steht eine Prüfung an: „Algen unter dem Dachfenster“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bearbeitest alle Teile allein und gibst sie einmal ab. Vorher gibt es keine Hilfen und keine Rückmeldung zu einzelnen Teilen. Sie umfasst alles, was du in dieser Einheit gelernt hast.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zu UV-Strahlung und Schutz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d788f617-d4c6-5515-ba9a-03963c84b903",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d788f617-d4c6-5515-ba9a-03963c84b903",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Algen unter dem Dachfenster\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt.\n\n**Aufgabe**\n\nIn einem Gewächshaus wachsen einzellige Algen einer erfundenen Art. Das Team möchte ihre Erbinformation möglichst unverändert erhalten. Durch das Dachfenster fällt neben sichtbarem Licht auch UV-Strahlung.\n\n**A · Die Spur im Erbgut**\n\nIm Modell ist nur der linke der beiden alten DNA-Stränge rot markiert. Neue Stränge bekommen keine Marke. An der untersuchten Stelle steht links G, rechts C. Es gelten die Paarungen A mit T und G mit C. Jeder Strang behält im Modell seine Seite, wenn er als Vorlage dient.\n\n1. Zeige in Worten oder als Tabelle, wo nach fehlerfreier Verdopplung in beiden Doppelsträngen die alten Stränge liegen. Gib links und rechts jeweils die Base an. Begründe auch für den Doppelstrang ohne Marke, welcher Strang alt ist. Warum ist diese Verdopplung vor der Teilung für die Algenzelle wichtig?\n\n2. In einem anderen Durchlauf untersuchen wir eine Stelle mit T links und A rechts. Wieder ist der alte linke Strang rot markiert. Beim ersten Kopieren passiert im Doppelstrang mit der Marke ein Fehler. Dieser Doppelstrang wird dann fehlerfrei verdoppelt. Danach steht im markierten Doppelstrang links T und rechts A. Im unmarkierten steht links C und rechts G.\n   - Welche Fehlpaarung lag vor dem zweiten Kopieren vor?\n   - Erkläre an den Spuren, wann und wie die Zelle den Fehler noch hätte beheben können.\n   - Warum fällt die bleibende Änderung nach der zweiten Verdopplung bei der Kontrolle der Paarung nicht mehr auf?\n\n3. Das Team vergleicht gleich große Algengruppen unter sonst gleichen Bedingungen. Es untersucht in jeder Gruppe gleich viele DNA-Abschnitte. Direkt nach der Bestrahlung zählt es die Schäden, nach mehreren Teilungen zählt es die bleibenden Änderungen. Hier sind Beispieldaten:\n\n| UV-Strahlung | Schäden sofort | bleibende Änderungen später |\n| --- | --- | --- |\n| keine | 7 | 3 |\n| schwach | 28 | 5 |\n| stark | 84 | 13 |\n\n   - Erkläre mit den Daten, wie UV-Strahlung bleibende Änderungen begünstigen kann. Beziehe die Gruppe ohne UV ein.\n   - Lässt sich aus der Tabelle die genaue Zahl erfolgreicher Reparaturen ablesen? Begründe.\n\n**B · Welcher Platz reicht aus?**\n\nDie Algen brauchen täglich mindestens 65 Punkte für sichtbares Licht. Unter allen geeigneten Plätzen soll der mit der geringsten täglichen UV-Belastung gewählt werden. In den angegebenen Stunden bleibt die stündliche UV-Belastung am jeweiligen Platz gleich. Außerhalb der angegebenen Zeiten fällt kein UV auf die Algen. Die Tabelle zeigt Beispieldaten:\n\n| Platz | Lichtpunkte pro Tag | UV-Punkte je Stunde | Stunden pro Tag mit UV |\n| --- | --- | --- | --- |\n| am Fenster | 96 | 9 | 6 |\n| unter der hellen Folie | 78 | 7 | 9 |\n| unter der dunklen Folie | 52 | 5 | 9 |\n\n„Die helle Folie lässt genug Licht durch“, meint ein Mitarbeiter. „Pro Stunde gibt es dort weniger UV-Punkte als am Fenster. Also ist dort das Risiko für das Erbgut am kleinsten.“\n\n- Prüfe seine Überlegung mit den Tageswerten.\n- Welchen Platz wählst du nach beiden Kriterien?\n- Begründe auch, was deine Wahl für das Risiko bedeutet.\n\nDu kannst in Worten oder mit Tabellen antworten. Gib alles zusammen ab, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d788f617-d4c6-5515-ba9a-03963c84b903",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Alte Stränge nach der Verdopplung**\nUrsprünglich: links G (alt, rot markiert), rechts C (alt, ohne Marke).\n\n| Doppelstrang | links | rechts | alter Strang |\n| --- | --- | --- | --- |\n| mit Marke | G (alt, rot) | C (neu) | der linke |\n| ohne Marke | G (neu) | C (alt) | der rechte |\n\nBeide Doppelstränge zeigen links G und rechts C. Im Doppelstrang ohne Marke ist der rechte Strang alt. Der alte linke Strang ist ja rot markiert und liegt im anderen Doppelstrang. Damit blieb der alte rechte Strang übrig. Er diente als Vorlage und behält seine Seite. Der linke Strang ist dort neu und hat deshalb keine Marke.\n\nDie Verdopplung vor der Teilung ist wichtig, weil jede Tochterzelle eine vollständige und gleiche Kopie der Erbinformation bekommen muss. Sonst fehlt einer Tochterzelle Information.\n\n**2. Stelle T links, A rechts**\nUrsprünglich war das Paar T–A. Der alte markierte Strang hat links T. Das Endergebnis im unmarkierten Doppelstrang ist C–G. Also muss im ersten Kopieren gegenüber dem alten T ein falsches G eingebaut worden sein (neuer Strang rechts).\n\n- **Fehlpaarung:** T (links, alt) mit G (rechts, neu).\n- **Reparatur:** Das war vor dem zweiten Kopieren möglich. Die Fehlpaarung T–G war erkennbar, und die Marke zeigt, dass T alt und richtig ist und G neu und falsch. Die Zelle hätte G herausnehmen und nach der Vorlage T ein A einsetzen können. Dann wäre wieder T–A entstanden.\n- **Warum es später nicht auffällt:** Beim zweiten Kopieren wurde das T zur Vorlage für A, also T–A. Das falsche G wurde zur Vorlage für C, also C–G. C–G passt in sich zusammen und ist keine Fehlpaarung mehr. Die Kontrolle sieht daher keinen Fehler, und es gibt keine richtige Vorlage mehr zum Vergleichen. Die Mutation von T–A zu C–G ist damit bleibend, aber nur in dieser einen Tochterlinie.\n\n**3. Tabelle**\n- **Wie UV bleibende Änderungen begünstigt:** Ohne UV gibt es 7 Schäden, schwach 28 (4-mal so viele), stark 84 (12-mal so viele). Die bleibenden Änderungen steigen von 3 auf 5 und 13. Mit mehr Schäden gibt es mehr Gelegenheiten für Kopierfehler und mehr Stellen, die die Reparatur übersehen kann. Auch ohne UV gibt es 3 bleibende Änderungen. Sie müssen also eine andere Ursache haben, etwa Kopierfehler. UV kommt dazu: bei starker UV-Strahlung sind es 10 mehr als ohne. Der Anstieg ist aber nicht proportional (Schäden ×12, Änderungen nur ×4,3). Ein großer Teil der Schäden wird offenbar repariert oder führt nicht zu einer bleibenden Änderung.\n- **Genaue Zahl erfolgreicher Reparaturen:** Nein, das lässt sich nicht ablesen. Schäden minus Änderungen ergibt keine Reparaturen. Wir wissen nicht, wie viele Schäden repariert wurden, wie viele noch unrepariert sind und wie viele Änderungen aus anderen Fehlern stammen. Außerdem wurde zu verschiedenen Zeiten gezählt (sofort und nach mehreren Teilungen). Wir können nur sagen, dass viele Schäden nicht zu bleibenden Änderungen wurden.\n\n**Teil B**\n\n**Tageswerte der UV-Belastung**\n- Fenster: 9 · 6 = 54 UV-Punkte\n- helle Folie: 7 · 9 = 63 UV-Punkte\n- dunkle Folie: 5 · 9 = 45 UV-Punkte\n\n**Prüfung der Überlegung des Mitarbeiters:** Pro Stunde hat die helle Folie zwar weniger UV (7 statt 9). Sie wirkt aber 9 statt 6 Stunden, also 63 statt 54 am Tag. Seine Schlussfolgerung stimmt nicht, denn das Risiko hängt von der Gesamtbelastung ab, nicht von der Stundenwerte.\n\n**Licht (mindestens 65):** Fenster 96 ✓, helle Folie 78 ✓, dunkle Folie 52 ✗. Die dunkle Folie hat zwar am wenigsten UV (45), scheidet aber wegen zu wenig Licht aus.\n\n**Wahl:** Das Fenster. Von den zwei geeigneten Plätzen hat es mit 54 weniger UV-Punkte als die helle Folie mit 63.\n\n**Bedeutung für das Risiko:** Das Fenster bedeutet 9 Punkte (etwa 14 %) weniger UV pro Tag. Dadurch entstehen tendenziell weniger Schäden, und die Reparatur muss weniger übersehen. Das Risiko für bleibende Änderungen sinkt also wahrscheinlich. Ganz weg ist es nicht, und es sinkt auch nicht sicher um genau 14 %, weil Zufall und Reparatur mitspielen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast die Prüfung „Algen unter dem Dachfenster“ mit 12 von 12 Punkten bestanden.** Sie ist gespeichert, und damit sind alle 36 Lernziele dieser Einheit gemeistert.\n\n**Auswertung der Teile**\n- **A1 (3/3):** Du hast gezeigt, dass jeder Doppelstrang einen alten und einen neuen Strang enthält. Deshalb bekommen beide Tochterzellen die vollständige Information. Die Tabelle stimmt, und die Lage des alten rechten Strangs hast du richtig begründet.\n- **A2 (3/3):** Du hast die Fehlpaarung T–G richtig erkannt. Auch das Ersetzen von G durch A nach der Vorlage T hast du richtig beschrieben. Warum C–G später nicht mehr auffällt, hast du ebenfalls richtig erklärt. Die Mutation entsteht nur in einer Tochterlinie.\n- **A3 (3/3):** Du hast den Anstieg der bleibenden Änderungen mit mehr Schäden und mehr Gelegenheiten für übersehene Kopierfehler erklärt. Die 3 Änderungen ohne UV hast du richtig als andere Ursache eingeordnet. Auch dass sich die Reparaturzahl nicht einfach als Differenz ablesen lässt, hast du richtig begründet.\n- **B (3/3):** Du hast mit den Tageswerten gerechnet: 54, 63 und 45 UV-Punkte. Dass die dunkle Folie wegen zu wenig Licht ausscheidet, hast du richtig erkannt. Dein Fehler im Satz des Mitarbeiters war nur ein Tippfehler („Stundenwerte“) und hat keinen Punkt gekostet. Mit dem Fenster hast du den richtigen Platz gewählt.\n\nDas stimmt mit der Musterlösung überein.\n\nFür diesen Bereich gibt es im Moment kein weiteres Lernziel. Als Nächstes wählst du einen neuen Lernbereich. Soll ich dir die verfügbaren Bereiche zeigen, oder möchtest du jetzt eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d788f617-d4c6-5515-ba9a-03963c84b903"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d788f617-d4c6-5515-ba9a-03963c84b903",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d788f617-d4c6-5515-ba9a-03963c84b903",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 23.9
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren Bereiche.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Sekundarstufe I**: der geplante Lernbereich für die Sekundarstufe I aus deiner Curriculum-Ansicht.\n2. **Biologie** (Gemeinsame Wurzel): das gesamte Fach Biologie am Gymnasium in Deutschland. Es baut auf der hessischen Oberstufe auf und bindet die hessische Sekundarstufe I als Brücke an.\n3. **Biologie** (Geplanter Lernbereich): das Fach Biologie als geplanter Lernbereich aus der Curriculum-Ansicht.\n\nWelchen Bereich möchtest du als Nächstes lernen? Nenne mir einfach die Nummer oder den Namen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Sekundarstufe I“, weil du es als ersten Bereich genannt hast und keiner besonders empfohlen ist. Damit möchte ich gern weitermachen.",
+   "coach": [
+    "Dein Fokus ist jetzt **Sekundarstufe I**. Dort sind 5 Lernkarten dieser Einheit fällig. Du kannst sie jetzt in der Kartenansicht durchgehen.\n\nSag mir danach einfach Bescheid, dass du fertig bist. Dann geht es mit einem neuen Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-seki"
+      ],
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 44
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 44,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin fertig mit den 5 Lernkarten. Ich möchte gern weitermachen und das nächste Lernziel beginnen.",
+   "coach": [
+    "Zuerst lade ich den aktuellen Stand neu, weil sich durch die Karten etwas geändert haben kann.",
+    "Autopilot hat „Die Lücke im Schmetterlingsfilm“ als nächstes Ziel gewählt. Ich starte es jetzt.",
+    "Dein aktives Lernziel: Die Lücke im Schmetterlingsfilm\n\nDas ist wieder eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt.\n\n**Aufgabe**\n\nKohlweißlinge sind Schmetterlinge. Für einen Film über sie hat eine Klasse diese Notizen gesammelt. Der Fall ist erfunden.\n\n| Karte | Was geschieht? |\n| --- | --- |\n| R | Der Körper einer Raupe wird über mehrere Tage größer. |\n| S | Ein Falter legt Eier auf ein Kohlblatt. |\n| T | Die Raupe verdaut Kohl und baut daraus Stoffe für ihren Körper auf. |\n| U | Die Raupe wird zur Puppe. In dieser Zeit bilden sich unter der Puppenhaut die Flügel des Falters aus. |\n\n**A · Der Film**\n\n1. Was untersucht die Biologie als Wissenschaft? Nenne eine Frage zum Film, die die Karten offenlassen. Worauf würdest du beim Anschauen achten?\n\n2. Ordne die Karten in zwei Gruppen. Was geschieht mit dem Körper eines einzelnen Tieres? Wo geht es um Nachwuchs? Sammle für jede Gruppe die passenden Kennzeichen des Lebens. Schreib zu jeder Karte, woran du das Kennzeichen erkennst.\n\n3. Nach Szene S fällt die Kamera für einige Tage aus. Vorher war auf dem Blatt keine Raupe. Als die Kamera wieder läuft, sitzen dort winzige Raupen neben leeren Eihüllen. Das Blatt war in einem Behälter mit einem feinen Netz darüber. Von außen konnten keine Raupen hineingelangen.\n   - Woher stammen die Raupen wahrscheinlich?\n   - Welche Spuren stützen deine Erklärung?\n   - Wozu ist die Angabe zum Netz wichtig?\n\n**B · Die Pause**\n\nIn einem anderen erfundenen Film sitzt eine Libelle an einem Schilfhalm. „Sie rührt sich die ganze Szene über nicht“, meint Jona. „Sie ist bestimmt tot.“\n\n- Prüfe, was die Aufnahme über das Leben der Libelle aussagt.\n- Welche spätere Aufnahme desselben Tieres könnte Jonas Schluss widerlegen?\n\nDu kannst in Worten oder mit Tabellen antworten. Gib alles zusammen ab, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:57c3c4924f6974d2]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d584b972-27ee-5dd3-b3ec-d91749a95789"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+      "expectedStateVersion": 49
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d97f6957-fbc9-569c-8648-f7df5eb9dfd8"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d584b972-27ee-5dd3-b3ec-d91749a95789",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.3,
+    "learner": 2.3
+   }
+  }
+ ]
+}

@@ -1,0 +1,823 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6a81007a-7509-5497-bb46-305b95a884f3",
+ "label": "evidence-of-photosynthesis-in-leaves",
+ "title": "Spuren der Fotosynthese im Blatt",
+ "taskId": "72e98fe5-bd0c-581c-9e16-111f4c51da21",
+ "contentSha256": "sha256:fc05d1feb38f0249be3eecead2dc3b14ca40143673de45b9a15be76a75dfd672",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:a2686703f0d958689bf5feab2e1b3aac0bdccfe14f69c9c456ac39f473b541bc",
+   "sha256": "sha256:bf3c8fc234ecebeb3df12d5700905b127af1bf32747a9a125138856a67a2757c",
+   "bytes": 303030,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 17,
+   "firstGoalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+   "chosenBy": "backend",
+   "startedInTurn": 16
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+     "completed": true,
+     "turn": 18,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+     "completed": true,
+     "turn": 21,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+     "completed": true,
+     "turn": 23,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 19,
+   "conversation": 5,
+   "stoppedAtGoalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 20,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "72e98fe5-bd0c-581c-9e16-111f4c51da21",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:97eac8ca563aa1a17d5590bc0ddd8f522a408df56c7599dc9245f796285f5415",
+    "rubricRevision": "sha256:065f6a2db88caffb005c8c6f2653c54f8b13d2719c71888c75f29b3f0fcc22b1",
+    "fingerprint": "sha256:ae0d00ddd653fe81e9b93cd8371c4347ebec1cbe4935722037ea7f4b72302095",
+    "passedAt": "2026-12-25T09:13:12.659261Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 24,
+   "taskCoverage": 1,
+   "handedInTurn": 25,
+   "evaluatedInTurn": 25,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 25,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 25,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:97eac8ca563aa1a17d5590bc0ddd8f522a408df56c7599dc9245f796285f5415",
+    "rubricRevision": "sha256:065f6a2db88caffb005c8c6f2653c54f8b13d2719c71888c75f29b3f0fcc22b1",
+    "fingerprint": "sha256:ae0d00ddd653fe81e9b93cd8371c4347ebec1cbe4935722037ea7f4b72302095",
+    "passedAt": "2026-12-25T09:13:12.659261Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+   "toTitle": "Wortgleichung der Fotosynthese angeben und deuten",
+   "to": {
+    "block": "from-sunlight-to-sugar",
+    "unitId": "b5aac8a6-5801-5dee-853c-a2b506e279a1"
+   },
+   "turn": 25,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 16,
+   "goalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "72e98fe5-bd0c-581c-9e16-111f4c51da21",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 25,
+   "goalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:10:59.471Z",
+   "endedAt": "2026-12-25T09:11:33.296Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:11:33.987Z",
+   "endedAt": "2026-12-25T09:13:18.125Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e6f128c8-b38e-5167-9367-77e079a994c3": "Stärkeproduktion und Sauerstoffentwicklung nachweisen",
+  "fc89ed54-1a78-55a9-8e54-751d6d46dad6": "Lichtabhängigkeit der Fotosynthese nachweisen",
+  "0d96a802-2a8d-5445-a7fa-02387f6b1f2d": "Kohlenstoffdioxid und Wasser als Voraussetzungen zeigen",
+  "72e98fe5-bd0c-581c-9e16-111f4c51da21": "Die Klappen über den Wasserlinsen",
+  "576d59e2-397a-5654-b853-7c0c4870fbd3": "Wortgleichung der Fotosynthese angeben und deuten",
+  "73ac1ad7-171a-550c-8f55-7ef5ac781ef0": "Ein Teich im Schaukasten"
+ },
+ "cost": {
+  "coachUsd": 0.6459,
+  "learnerUsd": 0.1905,
+  "totalUsd": 0.8364
+ },
+ "startedAt": "2026-12-25T09:10:59.471Z",
+ "finishedAt": "2026-12-25T09:13:18.125Z",
+ "transcript": [
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Schilder**\n\n**Schild für den großen Raum:** Zentralvakuole. Sie ist mit Zellsaft gefüllt und nimmt Wasser auf. Dadurch drückt der Zellinhalt von innen gegen die feste Zellwand (Turgor). Die Zelle wird prall, und das Blatt bleibt gestützt und steif. Ohne genug Wasser in der Vakuole welkt das Blatt.\n\n**Zweites Modell:** Eine Wand, die schon bei leichtem Druck nachgibt, kann dem Innendruck nicht standhalten. Sie wäre nicht fest genug, um die Zelle prall zu halten. Das Modell erklärt den Halt des Blattes deshalb schlechter, denn die feste Zellwand ist ja gerade das, was Gegendruck gibt.\n\n**Farbstoff:**\nEs ist die Zellmembran, die ihn aufhält.\n- Beobachtung 1: Am Stück Zellwand allein kommt der Farbstoff durch. Die Zellwand ist also durchlässig und hält ihn nicht auf.\n- Beobachtung 2: Bei der ganzen Zelle ist die Wand bis zur Innenseite blau, aber der Zellinhalt bleibt ungefärbt. Der Farbstoff wird also erst danach gestoppt.\n- Im Modell liegt die Membran deshalb direkt innen an der Zellwand, zwischen Wand und Zellinhalt. Sie lässt nur bestimmte Stoffe durch.\n\n**Umgang mit Zucker:**\n- Die Blattzelle des Seerosenblatts kann mit Licht Zucker aufbauen (Fotosynthese). Das macht sie mit den Chloroplasten.\n- Die Muskelzelle des Karpfens hat keine Chloroplasten. Sie kann keinen Zucker herstellen und muss ihn aufnehmen.\n- Der gemeinsame Zellteil sind die Mitochondrien. Sie gewinnen mit Sauerstoff aus Zucker Energie (Zellatmung), auch im Dunkeln. Das geht bei beiden Zellen, bei Licht und im Dunkeln.\n- Die Muskelzelle kann die Energie für das Zusammenziehen des Herzmuskels bei jedem Herzschlag verwenden.\n\n**B · Die Karte**\n\n**Überarbeitete Karte:** Der Zellkern enthält die meisten Bauanleitungen (Erbinformation) der Zelle. Das gilt für die Muskelzelle und genauso für die Blattzelle. Auch das Blattmodell braucht einen Zellkern. Die feste Wand gibt nur die Form vor, sie enthält keine Bauanleitungen.\n\n**Beispiel aus der Blattzelle:** Die Blattzelle muss zum Beispiel Chloroplasten und ihre Bestandteile, etwa die Stoffe für die Fotosynthese, herstellen und erhalten. Die Bauanleitungen dafür stehen in der Erbinformation im Zellkern. Auch beim Wachsen und bei der Teilung der Zelle wird sie gebraucht. Ohne Kern könnte die Zelle das nicht steuern.\n\n**Richtige Aussage, die ich beibehalte:** Die Muskelzelle trägt die meisten ihrer Bauanleitungen im Zellkern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: Du hast **12 von 12 Punkten** erreicht. Nach meiner Bewertung ist die Prüfung **Ein Teich im Schaukasten** damit gemeistert, und ich habe das gespeichert.\n\n**Bewertung der Teile**\n- **A1, Vakuole und Halt (3/3):** Du hast die Vakuole richtig benannt. Sie nimmt Wasser auf, der Zellinhalt drückt gegen die feste Wand, und die Zelle wird prall. Beim zweiten Modell hast du richtig begründet, dass die nachgiebige Wand keinen Gegendruck liefert.\n- **A2, Farbstoff (3/3):** Du hast die Zellmembran als Sperre direkt innen an der Wand erschlossen. Dabei hast du beide Beobachtungen genutzt. Die Wand allein lässt den Farbstoff durch, und in der ganzen Zelle bleibt der Zellinhalt ungefärbt.\n- **A3, Zucker und Energie (3/3):** Du hast die Chloroplasten der Blattzelle für den Zuckeraufbau genannt. Die Muskelzelle hat keine. Die Mitochondrien beider Zellen machen mit Sauerstoff nutzbare Energie, auch im Dunkeln. Die Muskelzelle nutzt sie zum Zusammenziehen.\n- **B, Karte (3/3):** Du hast die Karte richtig überarbeitet. Die Wand gibt nur die Form vor, die Bauanleitungen stehen im Zellkern. Du hast die richtige Aussage zur Muskelzelle beibehalten.\n\nZum Vergleich mit der Musterlösung: Als Beispiel für den Zellkern nennt sie das Herstellen neuer Teile der Zellmembran. Dein Beispiel mit den Chloroplasten ist gleichwertig.\n\nAls Nächstes ist **Stärkeproduktion und Sauerstoffentwicklung nachweisen** dran. Dabei geht es darum, wie man die Produkte der Fotosynthese im Experiment nachweist. Passt es, damit weiterzumachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stärkeproduktion und Sauerstoffentwicklung nachweisen\n\nSchön, dass du weitermachst! Heute geht es um eine Frage: Woran erkennst du, dass eine Pflanze bei der Fotosynthese wirklich Stärke und Sauerstoff bildet? Aussehen allein reicht nicht. Bläschen an der Wasserpest könnten auch nur Luft aus dem Wasser sein.\n\nFalls du an diesem Ziel schon früher gearbeitet hast, sag mir kurz, was du davon schon gelöst hast. Ich sehe frühere Gespräche nicht.\n\n**Aufgabe: Gas aus dem Hornblatt**\n\nIm Fachraum stehen Gefäße mit Hornblatt, einer grünen Wasserpflanze. Die Lehrkraft hat Blattproben vom Start und vom Ende eines hellen Vormittags entfärbt. Auch Gas aus dem Versuch steht bereit. Die Iodprobe führst du unter Anleitung selbst durch und hältst die Farben fest. Den Versuch mit dem glimmenden Span zeigt die Lehrkraft.\n\n**Teil 1: Planung.** Plane für beide Nachweise je einen Vergleich. Was erwartest du bei erfolgreicher Fotosynthese, und warum?\n\n**Teil 2: Auswertung.** Die vorbereiteten Blattproben sind gleich groß und stammen von vergleichbaren Pflanzen.\n- Mit Iodlösung wird die Startprobe nur an wenigen Stellen blauschwarz. Die Endprobe wird fast überall blauschwarz.\n- Der glimmende Span flammt im gesammelten Gas auf. In Raumluft tut er das nicht.\n- Im gleich warmen, beleuchteten Wasser ohne Hornblatt sammeln sich nur einzelne Blasen.\n\nBeantworte dazu zwei Fragen:\n1. Was kannst du trotz der wenigen blauschwarzen Stellen am Anfang über die Stärke sagen?\n2. Darfst du das Gas als reinen Sauerstoff beschriften?\n\nAntworte gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich dir das an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0d96a802-2a8d-5445-a7fa-02387f6b1f2d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Planung**\n\n*Stärke:* Ich nehme eine Blattprobe vom Start und eine vom Ende des hellen Vormittags. Beide sind gleich groß und stammen von vergleichbaren Pflanzen. Beide sind entfärbt, bekommen gleich viel Iodlösung und werden danach verglichen. Bei erfolgreicher Fotosynthese erwarte ich, dass die Endprobe deutlich stärker blauschwarz wird. Die Pflanze bildet im Licht Traubenzucker und baut einen Teil davon zu Stärke um, die sie speichert. Blauschwarz bedeutet dabei Stärke.\n\n*Sauerstoff:* Ich fange das Gas aus dem beleuchteten Hornblatt auf. Zum Vergleich nehme ich Raumluft und ein Gefäß mit gleich warmem, beleuchtetem Wasser ohne Pflanze. Dann halte ich den glimmenden Span in das Gas. Bei Fotosynthese erwarte ich viele Blasen und einen Span, der im Pflanzengas aufflammt. In Raumluft sollte er nur weiterglimmen, und im Gefäß ohne Pflanze sollten sich kaum Blasen bilden. Sauerstoff entsteht bei der Fotosynthese als Nebenprodukt und fördert die Verbrennung.\n\n**Teil 2: Auswertung**\n\n1. Auch die Startprobe hat ein paar blauschwarze Stellen, also war schon etwas Stärke da, wahrscheinlich noch von früher. Die Endprobe ist fast überall blauschwarz. Es ist also deutlich mehr Stärke da als am Anfang. Die Pflanze hat im Licht netto Stärke aufgebaut, mehr als sie abgebaut oder verbraucht hat. Wie viel genau, kann ich mit der Iodprobe nicht sagen, denn sie zeigt nur grob, ob wenig oder viel Stärke da ist.\n\n2. Nein, \"reiner Sauerstoff\" darf ich nicht schreiben. Dass der Span aufflammt, zeigt nur, dass das Gas deutlich mehr Sauerstoff enthält als Raumluft (dort sind es etwa 21 %). Es kann trotzdem noch andere Gase enthalten, zum Beispiel Stickstoff, Wasserdampf oder gelöste Luft aus dem Wasser. Ich beschrifte es als \"sauerstoffreiches Gas\". Dass das Gas von der Pflanze kommt, zeigt die Kontrolle ohne Hornblatt, denn dort bilden sich nur einzelne Blasen, vermutlich aus dem Wasser entweichende Luft.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sehr gut gelöst. Ich habe das Ziel „Stärkeproduktion und Sauerstoffentwicklung nachweisen“ als gemeistert gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Planung:** Beide Nachweise hast du mit einem fairen Vergleich geplant. Für die Stärke nimmst du gleich große, gleich behandelte Proben vom Start und vom Ende. Für den Sauerstoff nimmst du Raumluft und ein beleuchtetes Gefäß ohne Pflanze als Kontrollen. Deine Vorhersagen hast du mit Zucker, Stärke und dem Aufflammen des Spans begründet.\n- **Stärke:** Du hast erkannt, dass die wenigen blauschwarzen Stellen am Start alten Vorrat zeigen. Die deutlich größere gefärbte Fläche am Ende deutest du als netto neu gebildete Stärke. Dass die Iodprobe nur grob zwischen wenig und viel unterscheidet, hast du auch gesehen.\n- **Gas:** „Sauerstoffreiches Gas“ statt „reiner Sauerstoff“ ist genau richtig. Der Span zeigt nur, dass mehr Sauerstoff drin ist als in Raumluft. Mit der Kontrolle ohne Hornblatt belegst du, dass das Gas von der Pflanze kommt.\n\nAls Nächstes steht „Lichtabhängigkeit der Fotosynthese nachweisen“ an. Dabei planst du, wie sich mit Licht und Schablonen zeigen lässt, dass die Fotosynthese Licht braucht. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Das Ziel „Stärkeproduktion und Sauerstoffentwicklung nachweisen“ bleibt als gemeistert eingetragen. Wenn du weitermachst, starte einfach eine neue Lernsitzung auf skillpilot.com."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lichtabhängigkeit der Fotosynthese nachweisen\n\nDu hast „Stärkeproduktion und Sauerstoffentwicklung nachweisen“ schon geschafft. Darauf bauen wir jetzt auf.\n\n**Die Ausgangsfrage:** Auf einem Bohnenblatt liegt ein schwarzer Papierstreifen. Nach dem Stärketest bleibt genau dort ein heller Fleck. Fehlt dem abgedeckten Teil wirklich das Licht? Vielleicht hält der Streifen auch Luft fern, und dann würde Kohlenstoffdioxid fehlen.\n\nEin fairer Versuch ändert nur eine Sache, nämlich das Licht. Dafür gibt es Schirme mit etwas Abstand über und unter dem Blatt. Rechts sind sie lichtdicht, auch von der Seite. Links sind sie durchsichtig. Luft, Wärme und Wasser sind auf beiden Seiten gleich.\n\n**Deine Aufgabe („Ein Stern auf dem Blatt“):**\nAuf einem grünen Kapuzinerkresse-Blatt soll nach der Iodprobe ein **blauschwarzer Stern auf hellem Grund** erscheinen. Zur Auswahl stehen schwarze Sterne, schwarze Karten mit einem sternförmigen Loch und durchsichtige Karten. In den Startproben ist keine Stärke nachweisbar.\n\n1. Welche Schablone wählst du für den dunklen Stern? Plane außerdem die Beleuchtung und den Vergleich an einem zweiten Blatt. Wie hältst du Luft, Wärme und Wasser gleich? Begründe deine Vorhersage für beide Blätter.\n2. In den Beispieldaten zeigt das erste Blatt einen **hellen Stern auf blauschwarzem Grund**. Das zweite Blatt war ganz im Licht und wird überall blauschwarz. Welche Schablone lag vermutlich auf dem ersten Blatt? Was zeigt der Versuch über Licht?\n\nWenn du magst, fang mit deiner ersten Idee an. Wenn du unsicher bist, erkläre ich dir gern erst etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0d96a802-2a8d-5445-a7fa-02387f6b1f2d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich brauche die schwarze Karte mit sternförmigem Loch, weil der Stern Licht bekommen soll und der Rest dunkel bleiben soll.\n\n**1. Planung**\n- **Schablone:** Blatt 1 bekommt die schwarze Karte mit dem Sternloch. Nur der Stern wird belichtet, der Rest liegt im Dunkeln. Ein schwarzer Stern würde das Gegenteil ergeben, nämlich einen hellen Stern auf dunklem Grund.\n- **Beleuchtung:** Beide Blätter bekommen dieselbe Lampe (oder dasselbe Fenster) von oben, gleich lange und im gleichen Abstand. Die Karte liegt oben und unten mit etwas Abstand, auch seitlich lichtdicht.\n- **Vergleich:** Blatt 2 bekommt die durchsichtige Karte, sonst alles gleich. Es ist die Kontrolle.\n- **Luft, Wärme, Wasser gleich halten:** Die Karten liegen nicht dicht auf, damit Luft ans Blatt kommt, und es fehlt kein Kohlenstoffdioxid. Beide Blätter sind gleich alt, an der gleichen Pflanze oder gleich versorgt und gleich gegossen. Eine kühle LED-Lampe oder ein genug großer Abstand verhindert, dass ein Blatt wärmer wird.\n- **Vorher:** Die Startproben zeigen keine Stärke. Das Blatt hat also vorher keine, sonst wäre der Test nicht aussagekräftig.\n- **Vorhersage Blatt 1:** blauschwarzer Stern auf hellem Grund. Nur im Stern gibt es Licht, also Fotosynthese und Stärke. Im Dunkeln wird keine Stärke gebildet, dort bleibt es hell.\n- **Vorhersage Blatt 2:** überall blauschwarz, weil das ganze Blatt Licht hat und überall Stärke entsteht.\n\n**2. Beispieldaten**\nAuf Blatt 1 lag vermutlich der **schwarze Stern**. Er hat genau dort das Licht abgehalten, deshalb ist der Stern hell und der Rest blauschwarz. Der Versuch zeigt: **Stärke entsteht nur dort, wo Licht hinkommt.** Weil Luft, Wärme und Wasser gleich waren und Blatt 2 überall blauschwarz wurde, ist Licht der Unterschied. Die Fotosynthese braucht also Licht.\n\nIst das so richtig?",
+   "coach": [
+    "Ja, das ist richtig. Dieses Lernziel („Lichtabhängigkeit der Fotosynthese nachweisen“) ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Schablone gewählt:** Für den dunklen Stern nimmst du die Karte mit dem Sternloch, weil nur der Stern Licht bekommen soll.\n- **Fairen Vergleich geplant:** Die Karten liegen mit Abstand, damit Kohlenstoffdioxid ans Blatt kommt. Wärme, Wasser und Alter der Blätter hältst du gleich. Das zweite Blatt mit der durchsichtigen Karte dient als Kontrolle.\n- **Vorhersagen begründet:** Du hast erklärt, warum Blatt 1 einen blauschwarzen Stern auf hellem Grund zeigt und Blatt 2 überall blauschwarz wird. Dabei hast du Licht, Fotosynthese und Stärke richtig verknüpft.\n- **Umgekehrtes Muster gedeutet:** Der helle Stern auf blauschwarzem Grund kommt vom schwarzen Stern. Weil alle anderen Bedingungen gleich waren, ist Licht der Unterschied.\n\nAls Nächstes steht „Kohlenstoffdioxid und Wasser als Voraussetzungen zeigen“ an. Dort geht es um Versuche, die belegen, dass Pflanzen Kohlenstoffdioxid und Wasser für die Fotosynthese brauchen.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du zum Thema Licht noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc89ed54-1a78-55a9-8e54-751d6d46dad6",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kohlenstoffdioxid und Wasser als Voraussetzungen zeigen\n\n**Ausgangsfrage:** Eine Tomatenpflanze lässt die Blätter hängen. Zeigt das schon, dass sie bei der Fotosynthese Wasser verbraucht? Nein, denn Wasser hält auch die Blätter straff. Wie findest du also heraus, welche Stoffe das Blatt für die Fotosynthese braucht?\n\n**Zwei Ideen aus dem Fachraum:**\n- **Kohlenstoffdioxid:** Zwei gut gegossene Tomatenpflanzen stehen unter gleichen Glasglocken, mit gleich viel Licht und Wärme. Nur unter einer Glocke entzieht ein Mittel der Luft fast das ganze Kohlenstoffdioxid.\n- **Wasser:** Ein Labor kann die Sauerstoffbausteine im Wasser **markieren**, sodass ein Gerät sie wiedererkennt. Dann vergleicht es beleuchtete Pflanzen mit markiertem und mit gewöhnlichem Wasser.\n\n**Deine Aufgabe („Zwei Vergleiche mit Spinat“):**\n\n1. Plane mit gleichartigen Spinatpflanzen einen fairen Vergleich. Du willst prüfen, ob das Angebot an Kohlenstoffdioxid die Stärkebildung beeinflusst. Begründe, welche Farben die Iodprobe erwartungsgemäß zeigt.\n2. Auswertung von Beispieldaten: Zu Beginn bleibt die Iodprobe bei beiden Gruppen gelbbraun. Am Ende wird sie bei Gruppe X blauschwarz, bei Y bleibt sie gelbbraun. X hatte reichlich Kohlenstoffdioxid, Y sehr wenig. Was stützt dieser Vergleich?\n3. Ein Labor gibt einer beleuchteten Spinatpflanze Wasser mit markierten Sauerstoffbausteinen. Was muss die Vergleichspflanze bekommen? Wo erwartest du die Marke? Begründe auch, warum beide Pflanzen gleich viel Kohlenstoffdioxid bekommen sollen.\n\nLeg einfach mit deiner ersten Idee los. Wenn du an einer Stelle unsicher bist, erkläre ich dir das gern vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Planung (Kohlenstoffdioxid)**\n- Ich nehme zwei gleichartige Spinatpflanzen, gleich alt, gleich groß, gleich gegossen. Vorher stelle ich sie ins Dunkle, damit die Blätter stärkefrei sind. Die Startprobe mit Iod soll gelbbraun bleiben.\n- Jede Pflanze kommt unter eine gleiche Glasglocke. Nur unter einer Glocke wird der Luft das Kohlenstoffdioxid entzogen (Gruppe Y). Unter der anderen bleibt die normale Luft (Gruppe X).\n- Gleich sind: dieselbe Lampe, gleicher Abstand, gleich lange Beleuchtung, gleiche Temperatur (kühle LED), gleiche Wassermenge.\n- Danach mache ich bei beiden die Iodprobe (Blatt vorher in heißem Wasser und Alkohol entfärbt).\n- Erwartung: X wird blauschwarz, weil Kohlenstoffdioxid da ist und Fotosynthese Stärke bildet. Y bleibt gelbbraun, weil ohne Kohlenstoffdioxid keine oder kaum Stärke entsteht.\n\n**2. Beispieldaten**\nAm Anfang waren beide gelbbraun, also hatten beide keine Stärke. Danach hat nur X Stärke gebildet. Der einzige Unterschied war das Kohlenstoffdioxid. Das stützt: Die Fotosynthese braucht Kohlenstoffdioxid, sonst entsteht keine Stärke. Es zeigt noch nicht, dass Kohlenstoffdioxid der Baustoff der Stärke ist, nur dass es nötig ist.\n\n**3. Markiertes Wasser**\n- Die Vergleichspflanze bekommt gewöhnliches Wasser ohne Markierung, sonst alles gleich: gleiche Art, Licht, Wärme, Wassermenge.\n- Die Marke erwarte ich im Sauerstoff, den die beleuchtete Pflanze abgibt, weil der Sauerstoff aus dem Wasser stammt. Bei der Vergleichspflanze findet das Gerät keine Marke.\n- Beide sollen gleich viel Kohlenstoffdioxid bekommen, weil sonst ein zweiter Unterschied da wäre. Wenn eine Pflanze weniger hätte, könnte sie weniger Fotosynthese machen und weniger Sauerstoff abgeben. Dann wüsste man nicht, ob der Unterschied von der Marke oder vom Kohlenstoffdioxid kommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Super, auch dieses Lernziel („Kohlenstoffdioxid und Wasser als Voraussetzungen zeigen“) ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Fairer Vergleich zum Kohlenstoffdioxid:** Du hast gleichartige Pflanzen, gleiche Glocken, gleiches Licht, gleiche Wärme und gleiches Wasser gewählt. Die Pflanzen waren vorher stärkefrei. Nur das Kohlenstoffdioxid unterscheidet sich, und du hast die Farben der Iodprobe richtig vorhergesagt.\n- **Beispieldaten ausgewertet:** Nur X bildet Stärke, und der einzige Unterschied ist das Kohlenstoffdioxid. Du hast auch sauber abgegrenzt, dass das zeigt, dass Kohlenstoffdioxid nötig ist, aber noch nicht, dass es der Baustoff ist.\n- **Markiertes Wasser:** Die Kontrolle bekommt gewöhnliches Wasser. Die Marke erwartest du im abgegebenen Sauerstoff. Du hast außerdem erklärt, warum das Kohlenstoffdioxid bei beiden Pflanzen gleich sein muss.\n\nAls Nächstes folgt eine **Prüfung**, „Die Klappen über den Wasserlinsen“. Sie funktioniert wie eine Klassenarbeit mit 12 Punkten. Du bekommst alle Teile auf einmal, arbeitest allein und gibst alles einmal ab. Vorher gibt es keine Hinweise.\n\nIst es für dich okay, damit weiterzumachen? Oder möchtest du noch etwas zu den Versuchen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72e98fe5-bd0c-581c-9e16-111f4c51da21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e98fe5-bd0c-581c-9e16-111f4c51da21",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Klappen über den Wasserlinsen\n\nDas ist eine Prüfung mit insgesamt **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal komplett ab. Bis dahin kann ich nichts prüfen, bestätigen oder Hinweise geben.\n\n---\n\nIm Fachraum schwimmen gleich viele Wasserlinsen in gleichen Schalen. Diese kleinen grünen Pflanzen bedecken fast die ganze Wasserfläche. Alle Schalen bleiben gleich warm. Jede Schale steht unter einer durchsichtigen, luftdichten Haube. Darüber sitzen Klappen, die das Licht abhalten können. Die Startproben bleiben mit Iodlösung gelbbraun.\n\n**A · Die verschwundene Notiz.** Über P und Q war eine Klappe offen und eine lichtdicht geschlossen. Niemand weiß mehr, welche. Über R war die Klappe offen. Dort fehlte fast alles Kohlenstoffdioxid in Luft und Wasser. Sonst waren die Bedingungen gleich.\n\nBeispieldaten nach \\(5\\,\\mathrm{h}\\). Ein Gerät misst, wie viel Sauerstoff insgesamt in Wasser und Luft der geschlossenen Gefäße steckt. In einer beleuchteten Schale ohne Pflanzen blieb die Menge gleich.\n\n| Schale | Kohlenstoffdioxid | Iodprobe am Ende | Sauerstoff |\n| --- | --- | --- | --- |\n| P | reichlich | gelbbraun | etwas weniger |\n| Q | reichlich | blauschwarz | deutlich mehr |\n| R | sehr wenig | gelbbraun | etwas weniger |\n\n1. Welche Schale liefert beide Belege für Fotosynthese? Zeige an den Vergleichen, was dort neu entstanden ist und wie die Stärke mit dem Zucker zusammenhängt.\n2. Welche Klappe war wohl zu? Begründe mit einem passenden Paar, was für die Wirkung von Licht spricht. Warum reicht ein Vergleich von P mit R dafür nicht?\n3. Die übrigen Wasserlinsen aus R bleiben länger im Licht. Plane mit ihnen einen Versuch. Wie prüfst du, ob mehr Kohlenstoffdioxid hilft oder ob schon die längere Zeit reicht? Begründe, welche Farben du bei deiner Vermutung erwartest.\n\n**B · Woher kommt das Gas?** In einem weiteren Versuch bekommen beleuchtete Wasserlinsen Wasser mit markierten Sauerstoffbausteinen. Im Wasser ist auch Sauerstoffgas gelöst, das keine Marke trägt. Im neu abgegebenen Sauerstoff findet das Labor die Marke. Bei gewöhnlichem Wasser fehlt sie unter sonst gleichen Bedingungen.\n\nMira meint, die Pflanzen brauchen Wasser zum Schwimmen. Sie sagt weiter, das Gas sei einfach aus dem Wasser entwichen. Das Wasser selbst sei an der Fotosynthese unbeteiligt. Was stimmt an Miras Aussage? Prüfe mit beiden Proben, welche Rolle das Wasser selbst bei der Fotosynthese spielt.\n\n---\n\nSchick deine Antworten gesammelt ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e98fe5-bd0c-581c-9e16-111f4c51da21",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n**1. Schale Q liefert beide Belege.**\n- Stärke: Die Startprobe war gelbbraun, am Ende ist Q blauschwarz. Es ist also neu Stärke entstanden. P und R blieben gelbbraun.\n- Sauerstoff: Q hat deutlich mehr Sauerstoff, P und R haben etwas weniger. Da die Menge in der Schale ohne Pflanzen gleich blieb, kommt der neue Sauerstoff von den Wasserlinsen und nicht aus der Luft.\n- Zusammenhang mit Zucker: Bei der Fotosynthese entsteht zuerst Traubenzucker. Die Pflanze baut ihn zu Stärke als Speicher um. Die blauschwarze Iodprobe zeigt deshalb indirekt, dass Zucker gebildet wurde.\n- P und R haben weniger Sauerstoff, weil die Pflanzen atmen und dabei Sauerstoff verbrauchen. Fotosynthese gibt es dort nicht.\n\n**2. Zu war die Klappe über P.**\n- Das passende Paar ist Q und P. Beide haben reichlich Kohlenstoffdioxid, nur das Licht ist verschieden. Q (Licht) bildet Stärke und Sauerstoff, P nicht. Das spricht dafür, dass Fotosynthese Licht braucht.\n- P und R reichen dafür nicht. Sie unterscheiden sich in zwei Dingen, nämlich Licht (P dunkel, R hell) und Kohlenstoffdioxid (P reichlich, R sehr wenig). Beide zeigen dasselbe Ergebnis. Man kann nicht sagen, ob Lichtmangel oder Kohlenstoffdioxid-Mangel die Fotosynthese verhindert hat.\n\n**3. Versuch mit den übrigen Wasserlinsen aus R:**\n- Ich teile sie in zwei gleich große Portionen auf, gleiche Schalen und gleiche Haube. Beide bekommen dasselbe Licht, dieselbe Wärme und dieselbe Zeit. Die Startprobe ist gelbbraun.\n- Schale 1 bekommt reichlich Kohlenstoffdioxid. Schale 2 bleibt bei sehr wenig Kohlenstoffdioxid.\n- Danach mache ich bei beiden die Iodprobe und messe den Sauerstoff. Die Schale 2 zeigt, ob die längere Zeit allein reicht.\n- Meine Vermutung ist, dass nur mehr Kohlenstoffdioxid hilft. Erwartung: Schale 1 wird blauschwarz und hat mehr Sauerstoff. Schale 2 bleibt gelbbraun und hat etwas weniger oder gleich viel Sauerstoff. Dann reicht Zeit allein nicht, denn der Mangel an Kohlenstoffdioxid bleibt.\n\n**B**\n\n- Richtig an Miras Aussage ist, dass Wasserlinsen im Wasser schwimmen und es ihr Lebensraum ist. Falsch ist, dass das Wasser an der Fotosynthese unbeteiligt sei.\n- Die Marke steckt im neu abgegebenen Sauerstoff. Das im Wasser gelöste Sauerstoffgas trägt keine Marke. Wäre das Gas nur aus dem Wasser entwichen, dürfte es keine Marke haben. Bei gewöhnlichem Wasser fehlt die Marke unter sonst gleichen Bedingungen, also kommt sie nicht vom Gerät oder vom Licht.\n- Der neue Sauerstoff stammt also aus dem Wasser. Die Pflanze spaltet das Wasser bei der Fotosynthese im Licht, es ist ein Ausgangsstoff. Außerdem entsteht Zucker, und der Sauerstoff wird abgegeben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Klappen über den Wasserlinsen“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und nach meiner Einschätzung ist das Lernziel gemeistert.\n\n**Bewertung der einzelnen Teile:**\n- **A1 (3/3):** Du hast Stärke über den Farbwechsel gegenüber der gelbbraunen Startprobe belegt. Den neuen Sauerstoff hast du über die pflanzenfreie Kontrolle begründet. Auch den Umbau von Zucker zu Stärke hast du genannt.\n- **A2 (3/3):** Du hast aus P und Q bei gleichem Kohlenstoffdioxid auf Lichtmangel in P geschlossen. Außerdem hast du erkannt, dass P und R sich in zwei Faktoren unterscheiden, nämlich Licht und Kohlenstoffdioxid.\n- **A3 (3/3):** Dein Plan unterscheidet sich nur im Kohlenstoffdioxid und hält Licht, Zeit und Wärme gleich. Die erwarteten Farben hast du mit dem Angebot an Ausgangsstoff begründet. Die Musterlösung ergänzt noch: Wären beide Schalen blauschwarz, hätte schon die längere Zeit gereicht. Diesen Fall hast du nicht ausdrücklich durchgespielt, er hat aber nichts gekostet.\n- **B (3/3):** Du hast die Marke im neuen Sauerstoff genutzt, um Wasser als Ausgangsstoff zu belegen. Dabei hast du richtig gesehen, dass gelöstes Gas keine Marke trägt. Miras Aussage hast du differenziert eingeordnet.\n\nAls Nächstes steht „Wortgleichung der Fotosynthese angeben und deuten“ an. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "72e98fe5-bd0c-581c-9e16-111f4c51da21",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72e98fe5-bd0c-581c-9e16-111f4c51da21",
+      "expectedStateVersion": 20,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72e98fe5-bd0c-581c-9e16-111f4c51da21",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "576d59e2-397a-5654-b853-7c0c4870fbd3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 17.1
+   }
+  }
+ ]
+}
