@@ -1,0 +1,1822 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "bf10fda8-897a-5df9-8f03-17f7568531ac",
+ "label": "positions-and-displacements-in-oblique-drawings",
+ "title": "Orte und Verschiebungen im räumlichen Schrägbild",
+ "taskId": "03ddf664-f0ca-5e54-897e-75bea8040c7e",
+ "contentSha256": "sha256:5a3f7b4e5d41c9e2b53124d2c069f28014680498e7ed6de5b84e66e415b73f83",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order positions-and-displacements-in-oblique-drawings: goals outside the block became active before its closing task: bffb05f4-9887-54d8-99f0-5ec670e8e04c, 3b6fa042-af1e-5c48-a9d0-798a2ab876d0"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d0d458dc622e8eaef1bce2f159b8fe3326b48811",
+  "backendBuild": "d0d458dc622e8eaef1bce2f159b8fe3326b48811",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f85899679a03eff381b9046b12cac615b1de4be4c904f3f802712c07bfcba528"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:68d70ef87adca0ea79bb7a859c443ae1412507b47dabf1183770761118960852",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-6c2856ae",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "positions-and-displacements-in-oblique-drawings"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 30,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-6c2856ae/autopilot/walk-autopilot-transcript-30.json",
+   "finalSha256": "sha256:990725fc6dcb2dc28f26f3b78ff377eba38de51472df072658244585ef8d5fe0",
+   "sha256": "sha256:9e2e54053973b592884ab5d5379f592e48e33979683da8014f464a33e276dafb",
+   "bytes": 83638,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 3,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+   "chosenBy": "backend",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+     "completed": true,
+     "turn": 8,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+     "completed": true,
+     "turn": 13,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "075f1ef2-6860-4b20-9df2-878157eb395e",
+     "completed": true,
+     "turn": 15,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+     "completed": true,
+     "turn": 20,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7680701b-35e3-519e-beaa-09753e733756",
+     "completed": true,
+     "turn": 22,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+     "completed": true,
+     "turn": 24,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+     "completed": true,
+     "turn": 26,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 8,
+   "interleavedWith": [
+    "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
+    "3b6fa042-af1e-5c48-a9d0-798a2ab876d0"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 16,
+   "conversation": 1,
+   "stoppedAtGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+   "masteredBlockGoals": 4,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 17,
+   "newLearningSession": true,
+   "resumedAtGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "03ddf664-f0ca-5e54-897e-75bea8040c7e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d82eafce79a6ba798f0f2d472b21fa9f6f0c99bbbfda8ecc46ff5355f8a89770",
+    "rubricRevision": "sha256:bd860c68820b0e34d0f4edc1da0084cc7faeced938b430d766ee529f41f6a3ed",
+    "fingerprint": "sha256:1bdd65c73d5ec5695b9b0fa52c538c0dd7a06ad55c2616cc8e688a2b0b3b6626",
+    "passedAt": "2026-12-25T07:03:30.645138Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 27,
+   "taskCoverage": 1,
+   "handedInTurn": 28,
+   "evaluatedInTurn": 28,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 28,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 28,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d82eafce79a6ba798f0f2d472b21fa9f6f0c99bbbfda8ecc46ff5355f8a89770",
+    "rubricRevision": "sha256:bd860c68820b0e34d0f4edc1da0084cc7faeced938b430d766ee529f41f6a3ed",
+    "fingerprint": "sha256:1bdd65c73d5ec5695b9b0fa52c538c0dd7a06ad55c2616cc8e688a2b0b3b6626",
+    "passedAt": "2026-12-25T07:03:30.645138Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+   "toTitle": "Dezimalsystem als Stellenwertsystem erklären und vergleichen",
+   "to": {
+    "outside": true
+   },
+   "turn": 29,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "06194412-59dc-5768-96e0-71ca206b473c",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "075f1ef2-6860-4b20-9df2-878157eb395e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 15,
+   "goalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "7680701b-35e3-519e-beaa-09753e733756",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "03ddf664-f0ca-5e54-897e-75bea8040c7e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T06:57:32.892Z",
+   "endedAt": "2026-12-25T07:00:31.714Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T07:00:32.438Z",
+   "endedAt": "2026-12-25T07:03:56.651Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "19f170e4-b88f-4c06-b72a-ce6923748bb4": "Vektoren im räumlichen Koordinatensystem als Tupel angeben und deuten",
+  "f242a3e8-55a3-492e-8354-b81b24cdbb78": "Punkte im räumlichen Koordinatensystem als Tupel angeben und deuten",
+  "57f6d5e4-7c24-4e70-9cf6-737f01d79914": "Punkte und Geraden im räumlichen Koordinatensystem darstellen",
+  "075f1ef2-6860-4b20-9df2-878157eb395e": "Punkte und Vektoren im Raum koordinatisieren",
+  "aae119f2-925f-5fc1-b795-b52c9e980863": "Räumliche Objekte im Koordinatensystem verorten",
+  "7680701b-35e3-519e-beaa-09753e733756": "Schrägbilder räumlicher Objekte zeichnen",
+  "d81d888c-6ffa-5751-8a4b-ce2ff3085071": "Punkte im Raum mit Koordinaten beschreiben",
+  "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e": "Geometriesoftware zur Raumorientierung nutzen",
+  "03ddf664-f0ca-5e54-897e-75bea8040c7e": "Die Inspektion der Bühnenhaube",
+  "06194412-59dc-5768-96e0-71ca206b473c": "Verschiebungen zeichnen und verketten",
+  "bffb05f4-9887-54d8-99f0-5ec670e8e04c": "Mit Vektoren in der Ebene rechnen",
+  "3b6fa042-af1e-5c48-a9d0-798a2ab876d0": "Den Betrag eines ebenen Vektors bestimmen",
+  "624764d6-becd-5f9b-ada3-0d4f9d143073": "Dezimalsystem als Stellenwertsystem erklären und vergleichen",
+  "bd55594a-3e06-5097-8324-4f2f1349fd2a": "Lernkarten - Lineare Algebra und Analytische Geometrie",
+  "cf474eab-1379-4877-907e-58b0892ce734": "Natürliche Zahlen darstellen und am Zahlenstrahl verorten"
+ },
+ "cost": {
+  "coachUsd": 1.7871,
+  "learnerUsd": 0.7963,
+  "totalUsd": 2.5834
+ },
+ "startedAt": "2026-12-25T06:57:32.892Z",
+ "finishedAt": "2026-12-25T07:03:56.651Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verschiebungen zeichnen und verketten\n\n**Worum geht's?** Stell dir vor, auf einem Lageplan wird erst eine Kiste verschoben und dann noch einmal. Kannst du mit einem einzigen Pfeil zeigen, was insgesamt passiert ist?\n\nEin Verschiebungspfeil sagt, **in welche Richtung** und **wie weit** verschoben wird. Er ist nicht an einen bestimmten Startpunkt gebunden.\n\n**Probier es direkt aus.** Zeichne auf Karopapier ein Koordinatengitter, waagerecht und senkrecht jeweils von 0 bis 9. Die erste Zahl zählt nach rechts, die zweite nach oben. Maßstab: **1 Kästchen = 10 m**.\n\n- **Verschiebung 1** ist der Pfeil von A(1|1) nach B(4|3).\n- **Verschiebung 2** ist der Pfeil von D(7|1) nach E(6|4).\n\n1. Zeichne Verschiebung 1 neu, diesmal mit Start in S(2|3).\n2. Hänge Verschiebung 2 so an, dass beide nacheinander ausgeführt werden.\n3. Zeichne den Ergebnispfeil ein. Begründe, warum er die Gesamtverschiebung zeigt, und gib mit dem Maßstab an, was er in Metern bedeutet.\n\nSchick mir am besten ein Foto deiner Zeichnung und schreib deine Begründung dazu. Wenn dir Verschiebungen noch neu sind, sag einfach Bescheid, dann erkläre ich sie dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19f170e4-b88f-4c06-b72a-ce6923748bb4"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich gerade nicht schicken, deshalb beschreibe ich meine Zeichnung.\n\n**1.** Verschiebung 1 geht von A(1|1) nach B(4|3), also 3 nach rechts und 2 nach oben. Von S(2|3) aus lande ich bei **T(5|5)**. Ich habe den Pfeil von S nach T gezeichnet.\n\n**2.** Verschiebung 2 geht von D(7|1) nach E(6|4), also 1 nach links und 3 nach oben. Ich hänge sie an die Spitze T an und lande bei **U(4|8)**.\n\n**3.** Der Ergebnispfeil geht von **S(2|3) nach U(4|8)**.\n\nBegründung: Wenn die Kiste bei S startet, ist sie nach der ersten Verschiebung in T und nach der zweiten in U. Der Pfeil von S nach U verbindet den Start direkt mit dem Ende und bewirkt deshalb dasselbe wie beide nacheinander. Der Zwischenpunkt T ist für das Endergebnis egal.\n\nProbe: rechts/links 3 − 1 = 2, oben 2 + 3 = 5. Das passt zu U − S.\n\nIn Metern heißt das **20 m nach rechts und 50 m nach oben**. Die direkte Entfernung ist mit Pythagoras √(20² + 50²) = √2900 ≈ 53,9 m.",
+   "coach": [
+    "Alles richtig, auch deine Begründung. 🎉\n\n- **Neuer Startpunkt:** Du hast „3 nach rechts, 2 nach oben“ von A auf S übertragen und kommst richtig bei T(5|5) an.\n- **Verketten:** Du hast die zweite Verschiebung an der Spitze der ersten angesetzt und landest bei U(4|8).\n- **Ergebnispfeil:** Er führt vom ersten Start zum letzten Ende. Du hast erklärt, warum er dasselbe bewirkt wie beide Verschiebungen nacheinander.\n- **Maßstab:** 20 m nach rechts und 50 m nach oben stimmt, ebenso die direkte Entfernung von etwa 53,9 m.\n\nDeine Probe mit 3 − 1 = 2 und 2 + 3 = 5 ist schon das komponentenweise Addieren von Vektoren.\n\nDas Lernziel **„Verschiebungen zeichnen und verketten“** ist damit aus meiner Sicht erreicht und **gespeichert**.\n\nAls Nächstes käme **„Punkte im räumlichen Koordinatensystem als Tupel angeben und deuten“**. Ist es für dich okay weiterzugehen, oder möchtest du noch bei den Verschiebungen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "06194412-59dc-5768-96e0-71ca206b473c",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Punkte im räumlichen Koordinatensystem als Tupel angeben und deuten\n\nBisher hast du in der Ebene gearbeitet, jetzt kommt die Höhe dazu. Ein Ort im Raum wird durch drei Zahlen **(x | y | z)** beschrieben. Damit sie etwas bedeuten, müssen **Ursprung, positive Achsenrichtungen und Einheit** festliegen.\n\n**Ein Beispiel:** In einem Gewächshaus ist eine Bodenmarke der Ursprung. x zeigt nach Osten, y nach Norden, z nach oben, gemessen in Metern. Ein Fühler bei S(−2 | 4 | 1) sitzt 2 m westlich und 4 m nördlich der Marke, 1 m über dem Boden.\n\n**Jetzt du: Fundort im Eis**\n\nEin Pfahl auf der Eisoberfläche ist der Ursprung. In Metern gilt: x wächst nach Osten, y nach Norden und z nach oben. Eine Sonde liegt drei Meter östlich, einen südlich und zwei unter der Oberfläche.\n\n1. Gib ihren Punkt an und erkläre in Fachsprache, was jeder Koordinateneintrag bedeutet.\n2. Erkläre, wann die gleichen Zahlen als Fahrbefehl zu ihr führen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Punkt:** Ursprung ist der Pfahl auf der Eisoberfläche. Die Sonde liegt 3 m östlich, 1 m südlich und 2 m unter der Oberfläche, also ist der Punkt **P(3 | −1 | −2)**.\n\n- **x = 3:** Die x-Koordinate gibt die Lage in Ost-West-Richtung an. Positiv heißt Osten, also 3 m östlich vom Pfahl.\n- **y = −1:** Die y-Koordinate gibt die Lage in Nord-Süd-Richtung an. Das Minus bedeutet entgegen der positiven Richtung, also 1 m südlich.\n- **z = −2:** Die z-Koordinate gibt die Höhe an. Negativ heißt 2 m unter der Eisoberfläche.\n\nDie Reihenfolge im Tupel ist fest (x, y, z). (−1 | 3 | −2) wäre ein anderer Ort.\n\n**2. Fahrbefehl:** Die Zahlen führen als „3 m nach Osten, 1 m nach Süden, 2 m nach unten“ nur dann zur Sonde, wenn man **am Pfahl, also im Ursprung, startet** und die Achsenrichtungen und die Einheit Meter dieselben sind. Dann ist es der Verschiebungsvektor vom Ursprung zu P. Startet man woanders, zum Beispiel bei Q(1 | 0 | 0), landet man mit demselben Befehl bei (4 | −1 | −2) und verfehlt die Sonde.\n\nKurze Prüfung: Der Punkt beschreibt einen Ort, der Fahrbefehl eine Bewegung. Beide stimmen nur vom Ursprung aus zahlenmäßig überein.",
+   "coach": [
+    "Sehr gut gelöst. **P(3 | −1 | −2)** ist richtig.\n\n- **Koordinaten:** Du hast alle drei Einträge richtig gedeutet, auch die negativen Vorzeichen als „entgegen der positiven Richtung“, und erklärt, dass die Reihenfolge zählt.\n- **Punkt oder Fahrbefehl:** Der Befehl führt nur vom Pfahl aus zur Sonde, bei gleichen Richtungen und gleicher Einheit. Dein Gegenbeispiel mit Start in Q zeigt das sehr schön.\n\nAus meiner Sicht ist das Lernziel **„Punkte im räumlichen Koordinatensystem als Tupel angeben und deuten“** erreicht und **gespeichert**.\n\nAls Nächstes käme **„Mit Vektoren in der Ebene rechnen“**, also Addieren, Subtrahieren und Vervielfachen mit einer Zahl. Ist es für dich okay weiterzugehen, oder hast du noch Fragen zu Punkten und Koordinaten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnen**\n\n- a + b = (6 + (−4) | −2 + 5) = **(2 | 3)**\n- a − b = (6 − (−4) | −2 − 5) = **(10 | −7)**\n\nProbe: (a − b) + b = (10 − 4 | −7 + 5) = (6 | −2) = a ✓\n\n**2. Warum man komponentenweise addieren darf**\n\nNimm beliebige a = (a₁ | a₂) und b = (b₁ | b₂). Den Pfeil von a kann man in zwei Schritte zerlegen: erst a₁ waagerecht, dann a₂ senkrecht. Bei b geht das genauso. Hängt man b an die Spitze von a, läuft man also nacheinander a₁ waagerecht, a₂ senkrecht, b₁ waagerecht und b₂ senkrecht.\n\nDie waagerechten Schritte ändern nur, wie weit rechts man ist, und die senkrechten nur, wie weit oben. Deshalb darf man die Reihenfolge umsortieren: erst a₁ und b₁, dann a₂ und b₂. Man kommt am selben Endpunkt an. Insgesamt ist man um a₁ + b₁ nach rechts und um a₂ + b₂ nach oben gegangen. Negative Zahlen bedeuten dabei einfach links bzw. unten.\n\nDer Ergebnispfeil vom Anfang bis zum Ende ist also (a₁ + b₁ | a₂ + b₂).\n\n**3. Vervielfachen**\n\na zeigt 6 nach rechts und 2 nach unten, die Länge ist √(36 + 4) = √40 ≈ 6,32.\n\n- **−2 · a = (−12 | 4):** 12 nach links und 4 nach oben. Die Länge ist √160 ≈ 12,65, also doppelt so lang. Der Pfeil zeigt in die entgegengesetzte Richtung.\n- **½ · a = (3 | −1):** Die Länge ist √10 ≈ 3,16, also halb so lang. Die Richtung bleibt gleich.\n- **0 · a = (0 | 0):** Das ist der Nullvektor mit Länge 0. Man bewegt sich gar nicht, der Pfeil schrumpft auf einen Punkt und hat keine Richtung mehr.",
+   "coach": [
+    "Alles richtig, und besonders stark ist deine Begründung.\n\n- **Addieren und Subtrahieren:** (2 | 3) und (10 | −7) stimmen, deine Probe bestätigt das.\n- **Warum komponentenweise:** Du hast allgemein argumentiert. Die Pfeile zerfallen in waagerechte und senkrechte Schritte, und diese darf man umsortieren, ohne dass sich der Endpunkt ändert.\n- **Faktoren:** Bei −2 ist der Pfeil doppelt so lang und zeigt entgegengesetzt, bei ½ ist er halb so lang mit gleicher Richtung, und bei 0 entsteht der Nullvektor ohne Richtung.\n\nAus meiner Sicht ist das Lernziel **„Mit Vektoren in der Ebene rechnen“** erreicht und **gespeichert**.\n\nJetzt ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme **„Vektoren im räumlichen Koordinatensystem als Tupel angeben und deuten“**. Ist es okay, mit der Karte weiterzumachen, oder hast du noch Fragen zum Rechnen mit Vektoren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie im Kartenfenster und schreib mir danach **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "bf10fda8-897a-5df9-8f03-17f7568531ac",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vektoren im räumlichen Koordinatensystem als Tupel angeben und deuten\n\nVorhin hast du mit einem Tupel einen **Punkt**, also einen Ort, beschrieben. Jetzt geht es um **Vektoren**, also Verschiebungen im Raum. Die drei Einträge (x | y | z) geben an, wie sich die Position entlang der drei Achsen ändert. Manchmal stehen sie auch untereinander als Spalte.\n\n**Fahrbefehl für zwei Kameras**\n\nPositives x zeigt nach Osten, positives y nach Norden, positives z nach oben. Zwei Kameras starten an verschiedenen Orten. Beide sollen vier Meter nach Süden und zwei nach oben fahren.\n\n1. Gib den Vektor in Metern an und deute jeden der drei Einträge in Fachsprache.\n2. Stell dir die Fahrt jeder Kamera als Pfeil vom Start zum Ziel vor. Was ist an beiden Pfeilen gleich, was kann verschieden sein? Begründe, warum ein einziger Fahrbefehl zu beiden Startorten passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3b6fa042-af1e-5c48-a9d0-798a2ab876d0"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vektor in Metern:** **v = (0 | −4 | 2)**\n\n- **x-Komponente 0:** Die Position ändert sich in Ost-West-Richtung nicht.\n- **y-Komponente −4:** Die Kamera fährt 4 m entgegen der positiven y-Richtung, also 4 m nach Süden.\n- **z-Komponente 2:** Sie fährt 2 m in positive z-Richtung, also 2 m nach oben.\n\n**2. Die beiden Pfeile**\n\n**Gleich** sind Richtung, Orientierung (wohin die Spitze zeigt) und Länge. Die Pfeile sind also parallel oder liegen auf derselben Geraden. Die Länge ist √(0² + (−4)² + 2²) = √20 ≈ 4,47 m, wenn die Kamera direkt schräg entlang des Pfeils fährt.\n\n**Verschieden** sein können Startpunkt und Zielpunkt, also die Lage der Pfeile im Raum.\n\n**Begründung:** Der Vektor beschreibt nur, wie sich die Koordinaten **ändern**, nicht wo man ist. Startet eine Kamera bei S(s₁ | s₂ | s₃), dann ist ihr Ziel Z(s₁ | s₂ − 4 | s₃ + 2). Rechnet man Ziel minus Start, fallen s₁, s₂ und s₃ weg und es bleibt immer (0 | −4 | 2), egal wo S liegt.\n\nKurze Probe mit zwei Startorten:\n- S(1 | 5 | 0) führt zu (1 | 1 | 2), die Differenz ist (0 | −4 | 2) ✓\n- R(−3 | 0 | 6) führt zu (−3 | −4 | 8), die Differenz ist (0 | −4 | 2) ✓",
+   "coach": [
+    "Richtig: **v = (0 | −4 | 2)**, und alles sauber begründet.\n\n- **Einträge:** Null, Minus und Plus hast du jeweils der richtigen Richtung zugeordnet.\n- **Zwei Pfeile:** Richtung, Orientierung und Länge sind gleich, Start und Ziel können verschieden sein.\n- **Begründung:** Dein „Ziel minus Start“ zeigt allgemein, dass s₁, s₂ und s₃ wegfallen.\n\nEine kleine Präzisierung zur Länge: Der **Pfeil** ist immer √20 ≈ 4,47 m lang, egal wie die Kamera fährt. Nur der **gefahrene Weg** kann länger sein, zum Beispiel 4 m + 2 m = 6 m, wenn sie erst nach Süden und dann nach oben fährt.\n\nAus meiner Sicht ist das Lernziel **„Vektoren im räumlichen Koordinatensystem als Tupel angeben und deuten“** erreicht und **gespeichert**.\n\nAls Nächstes käme **„Den Betrag eines ebenen Vektors bestimmen“**, also genau die Pfeillänge, die du schon benutzt hast. Ist es okay weiterzugehen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beträge**\n\n- |a| = √((−3)² + 4²) = √25 = **5**\n- |b| = √((−6)² + 8²) = √100 = **10**\n- |c| = √(8² + 6²) = √100 = **10**\n\n**Warum Pythagoras bei a geht:** Den Pfeil a kann man in 3 nach links (waagerecht) und 4 nach oben (senkrecht) zerlegen. Waagerecht und senkrecht stehen im rechten Winkel zueinander. Es entsteht also ein rechtwinkliges Dreieck mit den Katheten 3 und 4 und dem Pfeil als Hypotenuse, deshalb gilt |a|² = 3² + 4². Das Minus gibt nur die Richtung an und fällt beim Quadrieren weg.\n\n**2. Vergleich**\n\n- a + b = (−9 | 12), |a + b| = √225 = **15** und |a| + |b| = 5 + 10 = **15**. Beides ist **gleich**.\n- a + c = (5 | 10), |a + c| = √125 ≈ **11,18** und |a| + |c| = **15**. Die Summe der Vektoren ist **kürzer**.\n\n**3. Wann gilt Gleichheit?**\n\nHängt man v an die Spitze von u, führt u + v direkt vom Start zum Ende. |u| + |v| ist dagegen die Länge des Wegs über den Zwischenpunkt. Der gerade Weg ist der kürzeste, deshalb gilt immer |u + v| ≤ |u| + |v|.\n\n- **Gleich** ist es genau dann, wenn der Zwischenpunkt auf der Strecke zwischen Start und Ende liegt. Das heißt, u und v zeigen **in dieselbe Richtung mit derselben Orientierung**, oder einer von beiden ist der Nullvektor.\n- **Kleiner** ist |u + v| in allen anderen Fällen. Zeigen die Pfeile in verschiedene Richtungen, entsteht ein echtes Dreieck, und eine Seite ist kürzer als die beiden anderen zusammen. Zeigen sie genau entgegengesetzt, läuft man ein Stück zurück, und das hebt sich auf.\n\nProbe an den Zahlen: b = 2 · a, also dieselbe Richtung, und dort kam Gleichheit heraus. c ist kein Vielfaches von a, und dort war die Summe kürzer.",
+   "coach": [
+    "Alles richtig, und eine sehr vollständige Begründung. 👏\n\n- **Beträge:** 5, 10 und 10 stimmen. Beim Pythagoras hast du den rechten Winkel zwischen den Komponenten benannt, darauf kommt es an.\n- **Summen:** Bei a + b sind beide Werte 15, bei a + c ist 11,18 kleiner als 15.\n- **Wann Gleichheit gilt:** Genau dann, wenn u und v dieselbe Richtung und Orientierung haben oder einer der Nullvektor ist. Dass entgegengesetzte Pfeile dafür nicht reichen, hast du ebenfalls erklärt.\n\nAus meiner Sicht ist das Lernziel **„Den Betrag eines ebenen Vektors bestimmen“** erreicht und **gespeichert**.\n\nJetzt ist wieder **1 Lernkarte** fällig. Danach käme **„Punkte und Geraden im räumlichen Koordinatensystem darstellen“**. Ist es okay, mit der Karte weiterzumachen, oder hast du noch Fragen zum Betrag?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** fällig. Übe sie im Kartenfenster und schreib mir danach **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "bf10fda8-897a-5df9-8f03-17f7568531ac",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Punkte und Geraden im räumlichen Koordinatensystem darstellen\n\nWie bekommt man den Raum auf ein flaches Blatt? Dafür nutzen wir eine **Zeichenregel für das Schrägbild**:\n\n- 1 Einheit in **y**-Richtung geht im Bild 1 nach rechts.\n- 1 Einheit in **z**-Richtung geht 1 nach oben.\n- 1 Einheit in **x**-Richtung geht ½ nach links **und** ½ nach unten.\n\nEin Bildpunkt wird als (waagerecht | senkrecht) angegeben.\n\n**Kreuzen sich die Lichtstrahlen?**\n\nLichtbahn g verläuft gerade durch (0|1|2) und (0|7|2), Lichtbahn h durch (4|6|1) und (4|6|8).\n\n1. Zeichne die Achsen und beide Geraden im Schrägbild. Gib für jede die zwei Bildpunkte an, erkläre an einem davon, wie du ihn gefunden hast, und beschreibe, wie die Bildgerade verläuft.\n2. Wo scheinen sich die Bahnen im Bild zu treffen? Prüfe, ob sie sich auch im Raum treffen.\n3. Eine dritte Gerade k verläuft durch (0|0|0) und (2|1|1). Wie sieht ihr Bild aus, und warum?\n\nSchick gern ein Foto oder beschreibe deine Zeichnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "075f1ef2-6860-4b20-9df2-878157eb395e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zeichnung**\n\nIch habe den Ursprung bei (0|0) gesetzt. Die y-Achse geht nach rechts, die z-Achse nach oben und die x-Achse schräg nach links unten (pro Einheit ½ links und ½ runter).\n\nAus deiner Regel folgt: (x|y|z) hat den Bildpunkt **(y − x/2 | z − x/2)**.\n\n- **g:** (0|1|2) → **(1|2)** und (0|7|2) → **(7|2)**. Die Bildgerade verläuft **waagerecht** auf Höhe 2.\n- **h:** (4|6|1) → **(4|−1)** und (4|6|8) → **(4|6)**. Die Bildgerade verläuft **senkrecht** bei waagerecht 4.\n\nSo habe ich (4|6|1) gefunden: Vom Ursprung 4 in x-Richtung ergibt (−2|−2). Dann 6 in y-Richtung, also 6 nach rechts: (4|−2). Dann 1 in z-Richtung, also 1 nach oben: (4|−1).\n\n**2. Treffen sich die Bahnen?**\n\nIm Bild schneiden sich die Geraden bei **(4|2)**.\n\nIm Raum hat jeder Punkt auf g die Form (0|t|2) und jeder Punkt auf h die Form (4|6|s). Die x-Koordinate ist bei g immer 0 und bei h immer 4. Deshalb gibt es **keinen gemeinsamen Punkt**, die Bahnen kreuzen sich nicht wirklich.\n\nHinter der Bildstelle (4|2) liegen zwei verschiedene Punkte:\n- auf g: waagerecht t = 4, also **(0|4|2)**\n- auf h: senkrecht s − 2 = 2, also s = 4 und damit **(4|6|4)**\n\nProbe: (4|6|4) → (6 − 2 | 4 − 2) = (4|2) ✓\n\n**3. Gerade k**\n\n(0|0|0) → (0|0) und (2|1|1) → (1 − 1 | 1 − 1) = (0|0). Das Bild von k ist also **nur ein Punkt**, nämlich der Ursprung.\n\nDer Grund: Alle Punkte auf k sind (2t|t|t), und ihr Bild ist (t − t | t − t) = (0|0). Die Gerade läuft genau in Blickrichtung des Schrägbilds, man schaut also der Länge nach auf sie.\n\nDas erklärt auch Teil 2: Von (0|4|2) nach (4|6|4) ist die Verschiebung (4|2|2) = 2 · (2|1|1). Die beiden Punkte liegen in Blickrichtung hintereinander und fallen deshalb im Bild zusammen.",
+   "coach": [
+    "Hervorragend, das war vollständig richtig.\n\n- **Bildpunkte und Geraden:** g verläuft waagerecht durch (1|2) und (7|2), h senkrecht durch (4|−1) und (4|6). Deinen Weg zu (4|−1) hast du Schritt für Schritt nachvollziehbar erklärt.\n- **Scheinbarer Treffpunkt:** Bei (4|2) liegen (0|4|2) und (4|6|4) nur hintereinander. Weil x auf g immer 0 und auf h immer 4 ist, schneiden sich die Geraden im Raum nicht.\n- **Gerade k:** Ihr Bild ist ein Punkt, weil sie genau in Blickrichtung verläuft.\n\nBesonders stark ist deine Verbindung von Teil 2 und 3: Die Verschiebung zwischen den beiden verdeckten Punkten ist ein Vielfaches von (2|1|1).\n\nAus meiner Sicht ist das Lernziel **„Punkte und Geraden im räumlichen Koordinatensystem darstellen“** erreicht und **gespeichert**.\n\nAls Nächstes käme **„Punkte und Vektoren im Raum koordinatisieren“** mit Ortsvektoren und Verbindungsvektoren. Ist es okay weiterzugehen, oder hast du noch Fragen zum Schrägbild?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "075f1ef2-6860-4b20-9df2-878157eb395e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "075f1ef2-6860-4b20-9df2-878157eb395e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "075f1ef2-6860-4b20-9df2-878157eb395e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Punkte und Vektoren im Raum koordinatisieren\n\nJetzt führen wir alles zusammen. Ein Pfeil kann vom Ursprung aus einen Ort angeben (**Ortsvektor**) oder eine Verschiebung von einem Punkt zu einem anderen beschreiben.\n\n**Der Rückweg zum Dock**\n\nEine Sonde steht bei **S = (−3 | 5 | 8)**, ihr Dock bei **D = (2 | 5 | 1)**.\n\n1. Gib den Ortsvektor des Docks an und den Richtungsvektor für den Rückweg der Sonde. Begründe seine Komponenten und prüfe am Ziel.\n2. Trage S, D, den Ortsvektor des Docks und den Rückweg in ein Schrägbild ein (gleiche Zeichenregel wie vorhin). Nenne die Bildpunkte und sage, welcher Pfeil wo beginnt und endet.\n3. **Ablesen:** In einer Zeichnung führt eine Hilfslinie vom Ursprung 4 Einheiten in positive x-Richtung, von dort 3 Einheiten in negative y-Richtung und dann 5 Einheiten senkrecht nach oben zum Punkt P. Lies P ab. Wie lautet der Verbindungsvektor von P zum Dock D, und darf man ihn auch bei S ansetzen? Was passiert dann?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "075f1ef2-6860-4b20-9df2-878157eb395e",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "075f1ef2-6860-4b20-9df2-878157eb395e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ortsvektor und Rückweg**\n\n- Ortsvektor des Docks (vom Ursprung O nach D): **OD = (2 | 5 | 1)**\n- Rückweg (Ziel minus Start): **SD = (2 − (−3) | 5 − 5 | 1 − 8) = (5 | 0 | −7)**\n\nDie Komponenten bedeuten:\n- **5:** Die x-Koordinate muss von −3 auf 2 wachsen, also 5 Einheiten in positive x-Richtung.\n- **0:** Die y-Koordinate ist bei beiden 5, also ändert sich hier nichts.\n- **−7:** Die z-Koordinate muss von 8 auf 1 sinken, also 7 Einheiten nach unten.\n\nProbe: S + SD = (−3 + 5 | 5 + 0 | 8 − 7) = (2 | 5 | 1) = D ✓\n\n**2. Schrägbild**\n\nDer Bildpunkt ist wieder (y − x/2 | z − x/2).\n\n- O → **(0 | 0)**\n- S → (5 + 1,5 | 8 + 1,5) = **(6,5 | 9,5)**\n- D → (5 − 1 | 1 − 1) = **(4 | 0)**\n\nDer Ortsvektor von D beginnt bei (0|0) und endet bei (4|0), er liegt im Bild also waagerecht. Der Rückweg beginnt bei S (6,5|9,5) und endet mit der Spitze bei D (4|0), er zeigt im Bild nach links unten.\n\n**3. Ablesen**\n\n4 in x-Richtung, −3 in y-Richtung und 5 nach oben ergibt **P(4 | −3 | 5)**.\n\n**PD = D − P = (2 − 4 | 5 − (−3) | 1 − 5) = (−2 | 8 | −4)**\n\nMan darf diesen Vektor auch bei S ansetzen, weil ein Vektor nur die Verschiebung beschreibt und nicht an einen Startpunkt gebunden ist. Dann landet man aber bei S + PD = **(−5 | 13 | 4)** und nicht beim Dock. Von P aus führt er zum Dock, von S aus braucht man (5 | 0 | −7).",
+   "coach": [
+    "Alles korrekt.\n\n- **Orts- und Richtungsvektor:** OD = (2 | 5 | 1) und SD = (5 | 0 | −7) stimmen, mit Begründung und Probe.\n- **Schrägbild:** S bei (6,5 | 9,5) und D bei (4 | 0) sind richtig, ebenso Start und Spitze der Pfeile.\n- **Ablesen und Deuten:** P(4 | −3 | 5) und PD = (−2 | 8 | −4) passen. Du hast klar erklärt, dass man den Vektor bei S ansetzen darf, dann aber bei (−5 | 13 | 4) statt beim Dock landet.\n\nAus meiner Sicht ist das Lernziel **„Punkte und Vektoren im Raum koordinatisieren“** erreicht und **gespeichert**.\n\nAls Nächstes käme **„Räumliche Objekte im Koordinatensystem verorten“**. Dabei wählst du selbst, wo Ursprung und Achsen sinnvoll liegen. Ist es okay weiterzugehen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "075f1ef2-6860-4b20-9df2-878157eb395e",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "075f1ef2-6860-4b20-9df2-878157eb395e",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Pause. Du hast heute richtig gut gearbeitet.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über **„Lernen starten“**. Bis bald und noch schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Räumliche Objekte im Koordinatensystem verorten\n\nEs geht darum, den Ursprung und die Achsen so zu wählen, dass sich ein Ort bequem angeben und am Gegenstand leicht wiederfinden lässt. Verschiebst du den Ursprung, ändern sich die Zahlen, der Gegenstand bleibt aber, wo er ist.\n\n**Wo beginnt der Tunnelplan?**\n\nWartungsschilder werden im geraden Tunnel vom Eingangsportal aus eingemessen. Die Mitte der Fahrbahn ist am Portal auf dem Boden markiert. Ein Schild sitzt 26 Meter weiter im Tunnel, 3 Meter rechts der Mittellinie und 2 Meter über dem ebenen Boden. „Rechts“ gilt beim Blick vom Portal in den Tunnel.\n\n1. Lege ein günstiges Bezugssystem fest (Ursprung, Achsenrichtungen, Einheit) und begründe, warum es günstig ist.\n2. Gib die Koordinaten des Schilds an.\n3. Ein zweites Schild hängt spiegelbildlich auf der linken Seite. Gib auch seine Koordinaten an und nenne die Koordinatenebene, an der gespiegelt wird.\n\nVersuch es einfach mit deiner ersten Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee:\n\n**1. Bezugssystem:** Den Ursprung lege ich auf die markierte Fahrbahnmitte am Eingangsportal, auf den Boden. Die x-Achse zeigt längs der Mittellinie in den Tunnel, die y-Achse quer dazu nach rechts und die z-Achse senkrecht nach oben. Die Einheit ist 1 m.\n\nDas ist günstig, weil man den Ursprung vor Ort an der Markierung wiederfindet und von dort aus ohnehin gemessen wird. Außerdem ist der Boden dann die xy-Ebene, sodass z direkt die Höhe über dem Boden ist.\n\n**2. Schild:** 26 m in den Tunnel, 3 m nach rechts und 2 m hoch ergibt S(26 | 3 | 2).\n\n**3. Spiegelschild:** Links statt rechts ändert nur das Vorzeichen von y, also S'(26 | −3 | 2). Gespiegelt wird an der xz-Ebene, also der senkrechten Ebene durch die Mittellinie (y = 0).\n\nKurze Probe: Beide Schilder sind 3 m von dieser Ebene entfernt und haben dieselbe Tunnelposition und Höhe.",
+   "coach": [
+    "**Alles richtig, diese Aufgabe ist gelöst.**\n\n- Dein Bezugssystem ist vollständig festgelegt: Ursprung, alle drei Richtungen und die Einheit. Auch die Begründung passt: Der Ursprung ist vor Ort wiederzufinden, und z gibt direkt die Höhe an.\n- S(26 | 3 | 2) und S'(26 | −3 | 2) stimmen.\n- Die Spiegelebene ist die xz-Ebene (y = 0). Deine Probe mit dem gleichen Abstand von 3 m zeigt, warum.\n\nFür das ganze Lernziel fehlt noch ein Teil. Bisher hast du einzelne Punkte verortet. Offen ist ein **ausgedehnter Körper**, etwa eine Kiste: ihre Ecken angeben, sehen, was sich beim Verschieben des Ursprungs ändert, und erkennen, wie ihre Flächen zu den Koordinatenebenen liegen.\n\nWollen wir dazu eine Aufgabe machen? Wenn du vorher eine Frage hast oder lieber erst eine Erklärung möchtest, geht das auch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Neue Aufgabe: Das Aquarium**\n\nEin quaderförmiges Aquarium steht auf einem waagerechten Tisch. Es ist 8 dm lang, 4 dm breit und 5 dm hoch. Die x-Achse läuft parallel zur Länge, die y-Achse parallel zur Breite und die z-Achse senkrecht nach oben. Die Einheit ist 1 dm, die Glasdicke vernachlässigst du.\n\n1. Der Ursprung liegt genau in der Mitte der Bodenfläche. Gib die Koordinaten aller acht Ecken an. Du darfst sie auch geschickt zusammenfassen.\n2. Nun sollen alle Ecken Koordinaten ohne Minuszeichen haben. Wohin legst du den Ursprung? Welche neuen Koordinaten hat dann die Ecke, die in Teil 1 bei (4 | −2 | 5) lag? Hat sich das Aquarium dabei bewegt?\n3. Betrachte die Seitenwand, die in die positive y-Richtung zeigt. Was haben alle ihre Punkte in Teil 1 gemeinsam, und was in Teil 2? Zu welcher Koordinatenebene ist die Wand parallel, und woran erkennst du das?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ursprung in der Mitte der Bodenfläche**\n\nVon der Mitte aus sind es in x-Richtung jeweils 4 dm (die halbe Länge) und in y-Richtung jeweils 2 dm (die halbe Breite). Die Höhe geht von 0 bis 5. Die Ecken sind also (±4 | ±2 | 0 oder 5):\n\n- unten: (4 | 2 | 0), (4 | −2 | 0), (−4 | 2 | 0), (−4 | −2 | 0)\n- oben: (4 | 2 | 5), (4 | −2 | 5), (−4 | 2 | 5), (−4 | −2 | 5)\n\n**2. Keine Minuszeichen**\n\nIch lege den Ursprung in die untere Ecke, die vorher (−4 | −2 | 0) war. Dann wird zu jedem x-Wert 4 und zu jedem y-Wert 2 addiert, z bleibt gleich.\n\nAus (4 | −2 | 5) wird damit **(8 | 0 | 5)**.\n\nDas Aquarium hat sich nicht bewegt, nur der Ursprung und damit die Zahlen. Probe: Die Länge ist immer noch 8 − 0 = 8 dm.\n\n**3. Seitenwand in positiver y-Richtung**\n\n- In Teil 1 haben alle ihre Punkte **y = 2**.\n- In Teil 2 haben alle ihre Punkte **y = 4**.\n\nDie Wand ist parallel zur **xz-Ebene**. Das erkennt man daran, dass y auf der ganzen Wand konstant ist, während x und z sich ändern. Jeder Punkt hat also denselben Abstand zur xz-Ebene (y = 0), in Teil 1 sind das 2 dm und in Teil 2 4 dm.",
+   "coach": [
+    "**Stark gelöst. Nach meiner Einschätzung beherrschst du dieses Lernziel „Räumliche Objekte im Koordinatensystem verorten“, und das ist gespeichert.**\n\n- **Ecken:** Alle acht stimmen, und die Zusammenfassung (±4 | ±2 | 0 oder 5) ist geschickt.\n- **Ursprung verschieben:** (8 | 0 | 5) ist richtig. Du hast klar gesagt, dass sich nur die Zahlen ändern und nicht das Aquarium.\n- **Seitenwand:** y = 2 bzw. y = 4 und parallel zur xz-Ebene, mit dem konstanten Abstand richtig begründet.\n\nZusammen mit dem Tunnel hast du damit den Ursprung passend gewählt, Punkte und einen ganzen Körper verortet, gespiegelt und die Lage zu einer Koordinatenebene erkannt.\n\nAls Nächstes kommt **„Schrägbilder räumlicher Objekte zeichnen“**. Wollen wir damit weitermachen, oder hast du noch eine Frage zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7680701b-35e3-519e-beaa-09753e733756",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7680701b-35e3-519e-beaa-09753e733756",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schrägbilder räumlicher Objekte zeichnen\n\nEin Schrägbild bringt einen Körper so aufs Papier, dass man ihn räumlich erkennt. Dafür vereinbaren wir: **y zeigt nach rechts, z nach oben, und jede Einheit in x-Richtung geht im Bild eine halbe Einheit nach links und eine halbe nach unten.**\n\n**Das Gehäuse schließen**\n\nEin undurchsichtiges, quaderförmiges Gehäuse reicht vom Ursprung 2 Einheiten in positive x-Richtung, 6 in positive y-Richtung und 3 in positive z-Richtung. Du blickst von der Seite großer x-, y- und z-Werte darauf.\n\n1. Zeichne das Schrägbild des Gehäuses.\n2. Welche Kanten zeichnest du gestrichelt, und warum?\n3. Stelle danach eine Pyramide dar, die dieselbe Bodenfläche hat und die Spitze (1 | 3 | 4) besitzt. Gib an, wo die Spitze im Bild liegt.\n\nAm besten zeichnest du auf Kästchenpapier und schickst mir ein Foto. Du kannst auch zuerst alle Bildpunkte und Verbindungen beschreiben. Wenn du ein Zeichenprogramm hast, kannst du deine Konstruktion danach mit dessen Parallelansicht vergleichen.\n\nWenn du lieber erst ein Beispiel Schritt für Schritt sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7680701b-35e3-519e-beaa-09753e733756",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7680701b-35e3-519e-beaa-09753e733756",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich beschreibe die Zeichnung, weil ich kein Foto schicke. Auf dem Kästchenpapier nehme ich 1 Einheit = 2 Kästchen. Nach der Vereinbarung wird aus einem Punkt (x | y | z) der Bildpunkt (rechts | hoch) = (y − x/2 | z − x/2).\n\n**1. Gehäuse**\n\n| Ecke | Raum | Bild |\n|---|---|---|\n| O | (0 \\| 0 \\| 0) | (0 \\| 0) |\n| A | (2 \\| 0 \\| 0) | (−1 \\| −1) |\n| B | (2 \\| 6 \\| 0) | (5 \\| −1) |\n| C | (0 \\| 6 \\| 0) | (6 \\| 0) |\n| D | (0 \\| 0 \\| 3) | (0 \\| 3) |\n| E | (2 \\| 0 \\| 3) | (−1 \\| 2) |\n| F | (2 \\| 6 \\| 3) | (5 \\| 2) |\n| G | (0 \\| 6 \\| 3) | (6 \\| 3) |\n\nVerbunden werden:\n- unten: O–A–B–C–O\n- oben: D–E–F–G–D\n- senkrecht: O–D, A–E, B–F, C–G\n\n**2. Gestrichelte Kanten**\n\nGestrichelt sind **OA, OC und OD**, alle anderen Kanten sind durchgezogen. Ich schaue von großen x-, y- und z-Werten, sehe also die Flächen x = 2, y = 6 und z = 3. Die Ecke O liegt hinten unten. Die drei Kanten an O gehören nur zu unsichtbaren Flächen, und das Gehäuse ist undurchsichtig.\n\n**3. Pyramide**\n\nDie Bodenfläche OABC bleibt. Die Spitze S(1 | 3 | 4) liegt im Bild bei (3 − 0,5 | 4 − 0,5) = **(2,5 | 3,5)**, also 2,5 Einheiten rechts und 3,5 hoch. Ich verbinde S mit O, A, B und C.\n\nGestrichelt sind hier **OA, OC und OS**. Sichtbar sind die Seitenflächen ABS (vorne) und BCS (rechts). Der Boden, die hintere Fläche COS und die linke Fläche OAS sind verdeckt. Bei OAS war ich erst unsicher, weil es knapp ist. Die Fläche steigt zur Spitze hin nach +y an (bis y = 3 bei Höhe 4), also steiler als meine Blickrichtung mit 1 nach y je 1 nach oben. Deshalb sehe ich sie nicht. Die Kanten AS, BS und CS grenzen an eine sichtbare Fläche und sind durchgezogen.",
+   "coach": [
+    "**Sehr gute Arbeit. Nach meiner Einschätzung beherrschst du „Schrägbilder räumlicher Objekte zeichnen“, und das ist gespeichert.**\n\n- **Gehäuse:** Alle acht Bildpunkte, die Verbindungen und die gestrichelten Kanten OA, OC und OD stimmen. Deine Formel (y − x/2 | z − x/2) fasst die Vereinbarung sauber zusammen.\n- **Pyramide:** Die Spitze bei (2,5 | 3,5) ist richtig, ebenso OA, OC und OS als verdeckte Kanten.\n- **Knappe Fläche OAS:** Die hast du richtig entschieden und gut begründet. Von oben rechts vorne ist sie tatsächlich nicht zu sehen. Das lässt sich nicht einfach vom Quader übernehmen, weil die Fläche schräg liegt.\n\nAls Nächstes kommt **„Punkte im Raum mit Koordinaten beschreiben“**. Dabei geht es auch um den umgekehrten Weg, also darum, aus einem Schrägbild wieder auf Raumkoordinaten zu schließen. Wollen wir damit weitermachen, oder hast du noch eine Frage zum Schrägbild?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7680701b-35e3-519e-beaa-09753e733756",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7680701b-35e3-519e-beaa-09753e733756",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Punkte im Raum mit Koordinaten beschreiben\n\nEin neuer Begriff hilft dabei: Der **Lotpunkt** ist der Punkt auf dem Boden (z = 0) senkrecht unter einem Raumpunkt. Die Schrägbild-Vereinbarung bleibt dieselbe wie vorhin.\n\n**Wie hoch hängt die Marke?**\n\nDer Lotpunkt einer Marke ist F = (8 | 3 | 0). Im Schrägbild liegt die Marke bei (−1 | 5), also 1 Einheit links und 5 Einheiten hoch.\n\n1. Beschreibe die Marke durch ihre Raumkoordinaten und erkläre, wie du darauf kommst.\n2. Erkläre, warum ihre Höhe nicht 5 Einheiten beträgt.\n\nLeg gern los. Wenn du lieber erst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Raumkoordinaten**\n\nDie Marke liegt senkrecht über F = (8 | 3 | 0). Also hat sie dasselbe x und y, nämlich x = 8 und y = 3, und nur z ist unbekannt: M = (8 | 3 | z).\n\nMit (rechts | hoch) = (y − x/2 | z − x/2):\n\n- rechts: 3 − 8/2 = −1. Das passt zum Bildpunkt.\n- hoch: z − 8/2 = 5, also z − 4 = 5 und damit **z = 9**.\n\nDie Marke ist also **M = (8 | 3 | 9)**.\n\n**2. Warum die Höhe nicht 5 ist**\n\nDie 5 ist nur die Höhe auf dem Papier, gemessen vom Bild des Ursprungs aus. Darin steckt auch die x-Richtung: 8 Einheiten nach vorne schieben den Bildpunkt um 4 nach unten (und um 4 nach links).\n\nDer Lotpunkt F liegt im Bild selbst schon bei (−1 | −4). Von dort bis zur Marke bei (−1 | 5) geht es 5 − (−4) = 9 Einheiten senkrecht nach oben, und das ist die wirkliche Höhe.\n\nProbe: (8 | 3 | 9) ergibt im Bild (3 − 4 | 9 − 4) = (−1 | 5). ✓\n\nOhne den Lotpunkt könnte man das aus dem Bild allein nicht eindeutig ablesen, weil verschiedene Raumpunkte auf denselben Bildpunkt fallen können.",
+   "coach": [
+    "**Genau richtig: M = (8 | 3 | 9). Nach meiner Einschätzung beherrschst du „Punkte im Raum mit Koordinaten beschreiben“, und das ist gespeichert.**\n\n- **Koordinaten:** x und y hast du vom Lotpunkt übernommen, z = 9 sauber bestimmt und mit der waagerechten Bildkoordinate kontrolliert.\n- **Höhe:** Du hast vom Bild des Lotpunkts (−1 | −4) aus gemessen statt von der Höhe null auf dem Papier. Das ist der entscheidende Punkt.\n- **Eindeutigkeit:** Du hast richtig gesagt, dass ein Bildpunkt allein den Raumpunkt nicht festlegt.\n\nAls Nächstes kommt **„Geometriesoftware zur Raumorientierung nutzen“**. Dabei geht es darum, Ansichten zu wechseln und damit Lagen zu überprüfen. Halte dafür, wenn möglich, ein 3D-Geometrieprogramm wie den GeoGebra-3D-Rechner bereit.\n\nWollen wir weitermachen, oder hast du noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geometriesoftware zur Raumorientierung nutzen\n\nEine einzelne Ansicht kann etwas verschlucken: Von oben siehst du zum Beispiel keine Höhe. Mit Software kannst du die Blickrichtung wechseln und so prüfen, wo etwas wirklich liegt.\n\n**Eine Marke, zwei Fenster**\n\nEine Software zeigt dieselbe Marke im selben Augenblick in zwei Fenstern:\n\n- Die Draufsicht (x nach rechts, y nach oben) meldet (10 | 7).\n- Das Schrägbild (unsere Vereinbarung von vorhin) zeigt sie bei (2 | 4).\n\n1. Bestimme den Raumpunkt und prüfe beide Bildkoordinaten.\n2. Was bleibt gleich, wenn du nur die Ansicht drehst?\n3. **Am Programm:** Gib den Punkt in einer 3D-Geometriesoftware ein, etwa im GeoGebra-3D-Rechner. Wechsle von der Draufsicht zu einer Seitenansicht. Beschreibe, wie du das gemacht hast, was du jeweils siehst und welche Koordinate du in welcher Ansicht nicht ablesen kannst. Ein Screenshot geht natürlich auch.\n\nDas Schrägbild in deinem Programm kann anders aussehen als unsere Kästchenpapier-Vereinbarung. Wenn du gerade keine Software hast, bearbeite zuerst 1 und 2 und sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Raumpunkt**\n\nDie Draufsicht zeigt x und y, also x = 10 und y = 7. Die Höhe z folgt aus dem Schrägbild mit (rechts | hoch) = (y − x/2 | z − x/2):\n\n- rechts: 7 − 10/2 = 2 ✓\n- hoch: z − 5 = 4, also **z = 9**\n\nDer Punkt ist **P = (10 | 7 | 9)**. Probe: Draufsicht (10 | 7) ✓, Schrägbild (7 − 5 | 9 − 5) = (2 | 4) ✓\n\n**2. Beim Drehen der Ansicht**\n\nDer Punkt selbst bleibt, wo er ist, mit denselben Koordinaten (10 | 7 | 9). Auch seine Abstände zu den Koordinatenebenen und zu anderen Punkten bleiben gleich. Nur seine Lage im Bild auf dem Bildschirm ändert sich.\n\n**3. Am Programm (GeoGebra 3D-Rechner im Browser)**\n\nIch habe `P = (10, 7, 9)` eingegeben. Zuerst war der Punkt nicht richtig im Bild, weil der sichtbare Bereich zu klein war, also habe ich herausgezoomt. Zur Orientierung habe ich noch `F = (10, 7, 0)` und `Strecke(F, P)` eingegeben. Die Ansichten habe ich über die Knöpfe für die Blickrichtung auf die Koordinatenebenen gewechselt, mit Parallelprojektion.\n\n- **Draufsicht (auf die xy-Ebene):** x nach rechts, y nach oben. P liegt bei (10 | 7) und deckt sich mit F. Die Strecke sieht wie ein einziger Punkt aus. **z ist nicht ablesbar.**\n- **Seitenansicht (auf die xz-Ebene):** x nach rechts, z nach oben. P liegt bei (10 | 9), die Strecke ist 9 Einheiten lang. **y ist nicht ablesbar.**\n- **Zur Kontrolle (auf die yz-Ebene):** y nach rechts, z nach oben. P liegt bei (7 | 9). **x ist nicht ablesbar.**\n\nEs fehlt also immer die Koordinate, in deren Achsenrichtung ich gerade schaue. Im Algebrafenster stehen zwar alle drei Zahlen, aber hier geht es darum, was man in der Grafik sieht. Zwei passende Ansichten zusammen liefern alle drei Koordinaten.",
+   "coach": [
+    "**Alles richtig. Nach meiner Einschätzung beherrschst du „Geometriesoftware zur Raumorientierung nutzen“, und das ist gespeichert.**\n\n- **Raumpunkt:** P = (10 | 7 | 9) stimmt, und du hast beide Ansichten nachgeprüft.\n- **Drehen:** Punkt und Koordinaten bleiben, nur das Bild ändert sich.\n- **Am Programm:** Mit der Hilfsstrecke zum Lotpunkt hast du sehr schön sichtbar gemacht, was jede Ansicht verschluckt. In der Draufsicht schrumpft die ganze Höhe zu einem Punkt.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Die Inspektion der Bühnenhaube“** (12 Punkte). Anders als bisher funktioniert sie wie eine Klassenarbeit:\n\n- Sie hat die Teile A bis D, die du alle selbstständig bearbeitest und **zusammen in einem Mal** abgibst.\n- Bis dahin gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n- Du kannst alles als Text abgeben.\n\nWollen wir die Prüfung jetzt starten, oder hast du vorher noch Fragen zum bisherigen Stoff?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03ddf664-f0ca-5e54-897e-75bea8040c7e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03ddf664-f0ca-5e54-897e-75bea8040c7e",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Inspektion der Bühnenhaube\n\n**Prüfungsaufgabe (12 Punkte)**\n\nDie quaderförmige Bühnenhaube hat eine Länge von 10, eine Breite von 11 und eine Höhe von 7 Einheiten. Alle Montagemaße sind von derselben markierten Bodenecke aus gemessen. Das markierte Ende und der markierte Seitenrand gehen durch diese Ecke. Im festen Schrägbild geht positives y nach rechts, positives z nach oben und jede positive x-Einheit eine halbe Einheit nach links und eine halbe nach unten. Antworte mit Bildpunkten und Verbindungen oder mit einer beschrifteten Zeichnung.\n\n**A.** Zwei Montagelöcher im Dach liegen vom markierten Ende aus eine und neun Einheiten entlang der Länge, beide fünf Einheiten vom markierten Seitenrand. Für die Bohrschablone sollen sich ihre Ortsangaben nur in einem Vorzeichen unterscheiden. Lege dafür selbst Ursprung und Achsen fest und begründe deine Wahl. Gib beide Punkte an und nenne die Koordinatenebene, zu der sie spiegelbildlich liegen. Erkläre, wie du an den Koordinaten erkennst, dass beide in der Dachebene liegen.\n\n**B.** Für B bis D gilt der Bauplan mit Ursprung an der markierten Ecke, x entlang der Länge, y entlang der Breite, z nach oben, jeweils in Richtung wachsender Maße. Gib die Bildpunkte aller acht Ecken an. Die Haube ist undurchsichtig, der Blick kommt von der Seite großer x-, y- und z-Werte. Welche Kanten sind verdeckt? Prüfe damit die Meldung: „Die untere Kante bei x = 0, z = 0 trifft die senkrechte Kante bei x = 10, y = 11.“ Woher kommt der Eindruck?\n\n**C.** Ein Scheinwerfer startet bei (8 | 7 | 6). Nach der Fahrt hängt er drei Einheiten tiefer, sein Bildpunkt im festen Schrägbild ist aber genau derselbe. Rekonstruiere den Fahrbefehl als Richtungsvektor und den Ortsvektor am Ende. Erkläre, warum der Fahrbefehl auch an jedem anderen Startpunkt unsichtbar bliebe. Nenne den gemeinsamen Bildpunkt dieser Fahrt.\n\n**D.** Bei angehaltener Bühnenuhr zeigt die Software im Schrägbild eine andere Marke bei (1 | 3). Sie hängt außerhalb der Haube. Du kannst entweder dieselbe Ansicht vergrößern oder auf die Draufsicht wechseln. In der Vergrößerung bleibt das Bildpaar in Achseneinheiten (1 | 3). In der Draufsicht ist x = 12 lesbar, der zweite Wert ist verdeckt. Entscheide, welche Ansicht dir weiterhilft. Rekonstruiere Lotpunkt auf dem Boden und Höhe der Marke. Erkläre, ob der Ansichtswechsel eine Bewegung zeigt, und gib das Bildpaar des Lotpunkts im Schrägbild an.\n\nJeder Teil zählt 3 Punkte. Zum Bestehen brauchst du 10 von 12 Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben.\n\nBearbeite alle Teile selbstständig und schick sie mir in einer gemeinsamen Abgabe. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03ddf664-f0ca-5e54-897e-75bea8040c7e",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Prüfungsaufgabe „Die Inspektion der Bühnenhaube“**\n\n**A. Bohrschablone**\n\n*Bezugssystem:* Den Ursprung lege ich auf den Boden an den markierten Seitenrand, in die Mitte der Länge, also 5 Einheiten von der markierten Ecke. x zeigt entlang der Länge (vom markierten Ende weg), y entlang der Breite (vom markierten Seitenrand in die Haube hinein), z nach oben.\n\n*Begründung:* Die Löcher liegen bei Länge 1 und 9, also beide 4 Einheiten von der Mitte 5 entfernt. So unterscheiden sie sich nur im Vorzeichen von x. Der Ursprung bleibt trotzdem leicht zu finden (von der markierten Ecke 5 Einheiten am Rand entlang).\n\n*Punkte:* **L₁ = (−4 | 5 | 7)** und **L₂ = (4 | 5 | 7)**\n\nSie liegen spiegelbildlich zur **yz-Ebene** (x = 0).\n\n*Dachebene:* Die Haube ist 7 hoch und steht auf z = 0. Alle Dachpunkte haben also z = 7, und das gilt für beide Löcher.\n\n**B. Schrägbild und Meldung**\n\nBildpunkt = (y − x/2 | z − x/2)\n\n| Ecke | Raum | Bild |\n|---|---|---|\n| O | (0 \\| 0 \\| 0) | (0 \\| 0) |\n| A | (10 \\| 0 \\| 0) | (−5 \\| −5) |\n| B | (10 \\| 11 \\| 0) | (6 \\| −5) |\n| C | (0 \\| 11 \\| 0) | (11 \\| 0) |\n| D | (0 \\| 0 \\| 7) | (0 \\| 7) |\n| E | (10 \\| 0 \\| 7) | (−5 \\| 2) |\n| F | (10 \\| 11 \\| 7) | (6 \\| 2) |\n| G | (0 \\| 11 \\| 7) | (11 \\| 7) |\n\nVerbindungen: O–A–B–C–O (unten), D–E–F–G–D (oben), O–D, A–E, B–F, C–G (senkrecht).\n\n*Verdeckt (gestrichelt):* **OA, OC, OD**. Sichtbar sind nur die Flächen x = 10, y = 11 und z = 7. Die drei Kanten an O gehören zu keiner davon.\n\n*Meldung:* **Sie ist falsch.** Die Kante bei x = 0, z = 0 ist OC, die senkrechte Kante bei x = 10, y = 11 ist BF. Im Raum können sie sich nicht treffen, weil auf OC überall x = 0 und auf BF überall x = 10 gilt.\n\nIm Bild kreuzen sie sich aber bei (6 | 0). Dort liegen übereinander:\n- (0 | 6 | 0) auf OC\n- (10 | 11 | 5) auf BF\n\nDer Unterschied ist (10 | 5 | 5) = 5 · (2 | 1 | 1), also genau in Blickrichtung. Der Eindruck kommt daher, dass das Schrägbild die Tiefe verschluckt. BF liegt vorne, die verdeckte Kante OC läuft dahinter vorbei.\n\n**C. Scheinwerfer**\n\nStart (8 | 7 | 6), Bildpunkt (7 − 4 | 6 − 4) = **(3 | 2)**.\n\nAm Ende ist z = 6 − 3 = 3, bei gleichem Bildpunkt:\n- hoch: 3 − x/2 = 2, also x = 2\n- rechts: y − 1 = 3, also y = 4\n\nOrtsvektor am Ende: **(2 | 4 | 3)**\n\nFahrbefehl: (2 − 8 | 4 − 7 | 3 − 6) = **(−6 | −3 | −3)**\n\n*Warum immer unsichtbar:* Die Änderung im Bild hängt nur vom Fahrbefehl ab, nicht vom Start:\n- rechts: Δy − Δx/2 = −3 + 3 = 0\n- hoch: Δz − Δx/2 = −3 + 3 = 0\n\nDer Vektor ist −3 · (2 | 1 | 1), läuft also genau längs der Blickrichtung. Das gilt auch für jeden Zwischenpunkt, wenn er geradlinig fährt. Der gemeinsame Bildpunkt dieser Fahrt ist (3 | 2).\n\n**D. Die andere Marke**\n\n*Ansicht:* Die **Draufsicht** hilft weiter, weil sie mit x = 12 eine neue Information liefert. Die Vergrößerung zeigt weiter nur das Paar (1 | 3), und daraus allein lassen sich drei Koordinaten nicht bestimmen.\n\n*Rekonstruktion* mit x = 12:\n- rechts: y − 6 = 1, also y = 7\n- hoch: z − 6 = 3, also z = 9\n\nDie Marke ist bei (12 | 7 | 9), der **Lotpunkt bei (12 | 7 | 0)**, die **Höhe ist 9**. Sie liegt wegen x = 12 > 10 wirklich außerhalb der Haube.\n\n*Bewegung?* Nein. Die Bühnenuhr ist angehalten, und beim Ansichtswechsel ändert sich nur die Blickrichtung. Die Raumkoordinaten bleiben gleich, nur die Darstellung ist anders.\n\n*Lotpunkt im Schrägbild:* (7 − 6 | 0 − 6) = **(1 | −6)**. Er liegt 9 Einheiten senkrecht unter der Marke (1 | 3). ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Glückwunsch!** Die Prüfung ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Bohrschablone | 3 / 3 | Eigenes Bezugssystem mit Begründung, (∓4 \\| 5 \\| 7), yz-Ebene als Spiegelebene und z = 7 als Dachhöhe |\n| **B** Schrägbild und Meldung | 3 / 3 | Alle acht Bildpunkte, verdeckte Kanten OA, OC, OD und die Kollision über zwei verschiedene Raumpunkte bei (6 \\| 0) widerlegt |\n| **C** Scheinwerfer | 3 / 3 | Fahrbefehl (−6 \\| −3 \\| −3) klar vom Ortsvektor (2 \\| 4 \\| 3) unterschieden, Unabhängigkeit vom Start begründet, Bildpunkt (3 \\| 2) |\n| **D** Marke | 3 / 3 | Draufsicht gewählt, (12 \\| 7 \\| 9) mit Lotpunkt und Höhe bestimmt, keine Bewegung, Lotpunktbild (1 \\| −6) |\n\n**Zum Vergleich mit der Musterlösung:** Bei A legt sie den Ursprung auf das Dach genau zwischen die Löcher und erhält (±4 | 0 | 0). Die Dachhöhe ist dort z = 0. Dein Ursprung am Boden ist genauso gültig, und bei dir sieht man die Höhe über dem Boden direkt. B bis D stimmen mit ihr überein.\n\n**Besonders stark** war der Nachweis in B: Die Differenz der beiden Punkte ist 5 · (2 | 1 | 1), liegt also genau in Blickrichtung. Damit ist erklärt, *warum* sie im Bild zusammenfallen. In C hast du dieselbe Idee noch einmal genutzt.\n\nDamit sind **alle 12 Ziele in „Orte und Verschiebungen im räumlichen Schrägbild“ geschafft**.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "03ddf664-f0ca-5e54-897e-75bea8040c7e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "03ddf664-f0ca-5e54-897e-75bea8040c7e",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "03ddf664-f0ca-5e54-897e-75bea8040c7e",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Zur Prüfung habe ich keine Fragen mehr. Ich habe heute noch Zeit und möchte gern weiterlernen und den nächsten Lernbereich auswählen. Welchen empfiehlst du als nächsten Schritt? Den würde ich dann nehmen.",
+   "coach": [
+    "Gern. Ich habe für dich **E1 · Einführungsphase** ausgewählt: Dort liegt auch das Gebiet, das du gerade abgeschlossen hast, sodass du in derselben Jahrgangsstufe weitermachst.\n\nDein aktives Lernziel: Dezimalsystem als Stellenwertsystem erklären und vergleichen\n\nDas klingt nach Unterstufe, ist hier aber als Vorbereitung eingeplant, unter anderem auf das Verhalten ganzrationaler Funktionen im Unendlichen. Dafür zählt, wie stark die einzelnen Stellen oder Potenzen ins Gewicht fallen. Wenn du das sicher kannst, geht es schnell.\n\n**Deine Aufgabe**\n\n1. In der Zahl 40 374 kommt die Ziffer 4 zweimal vor. Welchen Wert hat sie jeweils, und warum ist er verschieden?\n2. Zerlege 40 374 vollständig in ihre Stellenwerte. Welche Aufgabe hat dabei die 0?\n3. Vergleiche mit den römischen Zahlzeichen. Dort gilt I = 1, V = 5, X = 10, L = 50, C = 100. Die Zeichen werden addiert, ein kleineres Zeichen vor einem größeren wird abgezogen. Schreibe 344 römisch und erkläre an diesem Beispiel, worin sich der Aufbau beider Systeme unterscheidet.\n\nAntworte einfach in deinen eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-math-gk:structure:math-e1"
+      ],
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cf474eab-1379-4877-907e-58b0892ce734"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 3.3
+   }
+  }
+ ]
+}
