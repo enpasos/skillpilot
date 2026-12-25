@@ -118,7 +118,7 @@ scripts/renew_math_package_digest.sh                                 # etwa fün
 
 ## 6. Offen
 
-- **Vergleichsmaßstab in der Sek I.** Kriterium 3 nennt nur das Abitur. Vorschlag: die Bildungsstandards für den Mittleren Schulabschluss und veröffentlichte zentrale Prüfungen der Klasse 10.
-- **Neun Ziele** des Kurses stehen noch nicht im Katalog, eines in Mathematik und acht in Physik.
-- **Lernkarte `math_seki_c13` (Binomialformel).** Die Lesung vom 22. Dezember verlangt eine Frage ohne die nie eingeführte Schreibweise $B(n;p)$: „$X$ zählt die Treffer in einer Bernoulli-Kette mit $n$ Versuchen und der Trefferwahrscheinlichkeit $p$. Wie groß ist $P(X=k)$?“ Die Kartenprüfung ist an das Mathematikpaket gebunden. Die Änderung kommt deshalb mit dem nächsten Kartenpaket und einem eigenen Nachfolgenachweis. Bis dahin gelten die Lesungen des Bausteins „Von Trefferfolgen zur Binomialformel“ nicht.
+- **Länder für sieben neue Ziele.** Die Bausteine der Qualifikationsphase brauchten sieben Ziele, die im Katalog fehlten. Sie stehen im Kurs ohne Landesbezug. In die Ansichten der Länder kommen sie in einem eigenen Schritt, jeweils mit der amtlichen Fundstelle. Bis dahin sehen Lernende mit einem Land sie nicht.
+- **Ein Ziel fehlt noch** im Katalog: Reibung und Luftwiderstand beim Rodeln (Physik, Klasse 8).
+- **Zwei Lücken in Klasse 5.** Das Distributivgesetz mit Zahlen und das Umrechnen von Flächeneinheiten stehen in keinem Zieltext. Vorerst lehren es die Lektionen zu Rechenausdrücken und zum Rechteck.
 - **23 vorhandene Abschlussaufgaben** verlangen mehr als 85 Prozent der Punkte. Sie bekommen beim Bau eine neue Ausgabe.

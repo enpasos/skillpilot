@@ -4290,6 +4290,438 @@
           "partialPoints": 1
         }
       ]
+    },
+    "a0f09cc1-3aff-54dc-a1be-f19dbdf10419": {
+      "shortKey": "assess_prop_store_camera_flash",
+      "performances": [
+        {
+          "id": "current-sign-from-charge-change",
+          "goalIds": [
+            "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+          ],
+          "label": "Bestimme aus der Abnahme der Ladung auf a eine negative mittlere Stromstärke und deute das Minus als Strom von a weg",
+          "labelEn": "Determine a negative average current from the decrease in the charge on plate a and interpret the minus sign as current away from it",
+          "steps": [
+            "A"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "strong-discharge-from-weak-charging",
+          "goalIds": [
+            "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+          ],
+          "label": "Schließe aus der kleinen Spannung am Widerstand auf eine hohe Kondensatorspannung und begründe mit ihr den starken Strom nach dem Umschalten",
+          "labelEn": "Infer a high capacitor voltage from the small voltage across the resistor and use it to justify the strong current after the switch",
+          "steps": [
+            "B"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "capacitances-from-current-records",
+          "goalIds": [
+            "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+          ],
+          "label": "Erschließe beide Kapazitäten aus Quellenspannung, Anfangsstrom und Zeitkonstante, auch beim vierten Kondensator, bei dem zwei Zeitkonstanten vergangen sind",
+          "labelEn": "Infer both capacitances from source voltage, initial current and time constant, including the fourth capacitor, for which two time constants have passed",
+          "steps": [
+            "C"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "charge-loss-from-area",
+          "goalIds": [
+            "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e"
+          ],
+          "label": "Stelle die Messwerte als Stromkurve dar und schätze aus ihrer Fläche den Ladungsverlust von a",
+          "labelEn": "Represent the readings as a current curve and estimate the charge lost by plate a from its area",
+          "steps": [
+            "D"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "remaining-charge-from-equal-factor",
+          "goalIds": [
+            "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e"
+          ],
+          "label": "Schätze die Restladung am Messende mit dem gleichen Faktor in gleich langen Zeiten und zähle sie zur abgeflossenen Ladung hinzu",
+          "labelEn": "Estimate the charge remaining at the last reading from the equal factor over equal times and add it to the charge that has flowed away",
+          "steps": [
+            "E"
+          ],
+          "partialPoints": 0
+        }
+      ]
+    },
+    "d027ce60-830b-526a-b7ab-0e2a556fd0d0": {
+      "shortKey": "assess_camera_trap_flash_recharge",
+      "performances": [
+        {
+          "id": "trace-back-to-empty",
+          "goalIds": [
+            "73d52175-f28e-5046-8193-9212da8d0ce9"
+          ],
+          "label": "Bestimme aus dem schrumpfenden Abstand zur Quellenspannung die Halbierungszeit oder die Zeitkonstante und rechne damit bis zum leeren Kondensator zurück",
+          "labelEn": "Determine the halving time or the time constant from the shrinking distance to the source voltage and use it to work back to the empty capacitor",
+          "steps": [
+            "A"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "same-halving-time",
+          "goalIds": [
+            "73d52175-f28e-5046-8193-9212da8d0ce9"
+          ],
+          "label": "Schließe aus dem Strom auf den Abstand der Kondensatorspannung zur Endspannung und begründe damit, wann beim Entladen mit demselben $RC$ die halbe Spannung anliegt",
+          "labelEn": "Use the current to infer how far the capacitor voltage is from its final value, and from this justify when half the voltage is left in discharging with the same $RC$",
+          "steps": [
+            "B"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "charge-balance-two-currents",
+          "goalIds": [
+            "330808f6-789a-583d-86df-e271a7683d8b"
+          ],
+          "label": "Bilanziere den Ladungsverlust der Platte a durch beide Ströme und gewinne daraus die Differenzialgleichung für die Spannung",
+          "labelEn": "Set up the balance for the charge lost by plate a through both currents and obtain the differential equation for the voltage from it",
+          "steps": [
+            "C"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "verify-solution",
+          "goalIds": [
+            "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+            "330808f6-789a-583d-86df-e271a7683d8b"
+          ],
+          "label": "Gib eine Exponentialfunktion mit dem richtigen Anfangswert an und zeige durch Ableiten und Einsetzen, dass sie die Differenzialgleichung erfüllt",
+          "labelEn": "Give an exponential function with the correct initial value and show by differentiating and inserting that it satisfies the differential equation",
+          "steps": [
+            "D"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "interpret-time-constant",
+          "goalIds": [
+            "330808f6-789a-583d-86df-e271a7683d8b"
+          ],
+          "label": "Widerlege die Rechnung mit dem gleich bleibenden Strom: Nach der Zeitkonstante liegen noch rund $37\\,\\%$ der Spannung an, und das Gehäuse muss zu bleiben",
+          "labelEn": "Refute the calculation with the constant current: after the time constant about $37\\,\\%$ of the voltage is still there, and the housing has to stay closed",
+          "steps": [
+            "E"
+          ],
+          "partialPoints": 0
+        }
+      ]
+    },
+    "9f19b31f-a07a-5903-bab8-ba337d6088de": {
+      "shortKey": "assess_oil_droplet_chamber",
+      "performances": [
+        {
+          "id": "infer-negative-charge",
+          "goalIds": [
+            "741774ef-15fc-4bcf-a370-e2c5cf4257d0"
+          ],
+          "label": "Erkläre die nach oben gekrümmte Bahn mit einer Kraft nach oben und schließe daraus, dass diese Kraft gegen das Feld wirkt, auf eine negative Ladung",
+          "labelEn": "Explain the upward curve of the path by an upward force and, since this force acts against the field, conclude that the charge is negative",
+          "steps": [
+            "A"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "balance-field-energy",
+          "goalIds": [
+            "741774ef-15fc-4bcf-a370-e2c5cf4257d0"
+          ],
+          "label": "Begründe mit der Arbeit des Feldes auf dem Weg nach oben, dass die Bewegungsenergie um genau den Betrag wächst, um den die elektrische potenzielle Energie sinkt",
+          "labelEn": "Use the work done by the field on the way up to justify that the kinetic energy grows by exactly the amount by which the electric potential energy falls",
+          "steps": [
+            "B"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "equal-voltage-equal-speed",
+          "goalIds": [
+            "185bba34-05b8-5159-b26a-0f7fefe36c1e"
+          ],
+          "label": "Begründe mit der gleichen Arbeit oder Energie je Ladung bei gleicher Spannung, dass die Elektronen überall gleich schnell auftreffen",
+          "labelEn": "Use the equal work or energy per unit charge at equal voltage to justify that the electrons hit the sheet at the same speed everywhere",
+          "steps": [
+            "C"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "speed-from-total-energy",
+          "goalIds": [
+            "185bba34-05b8-5159-b26a-0f7fefe36c1e"
+          ],
+          "label": "Bestimme die Geschwindigkeit am Ende aus der gesamten Bewegungsenergie beider Abschnitte, umgerechnet in Joule",
+          "labelEn": "Find the final speed from the total kinetic energy of both stages, converted to joules",
+          "steps": [
+            "D"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "voltage-from-speed",
+          "goalIds": [
+            "185bba34-05b8-5159-b26a-0f7fefe36c1e"
+          ],
+          "label": "Bestimme die nötige Spannung aus dem Quadrat der Geschwindigkeit",
+          "labelEn": "Find the voltage needed from the square of the speed",
+          "steps": [
+            "E"
+          ],
+          "partialPoints": 0
+        }
+      ]
+    },
+    "63d52b12-a2d1-5de0-8dec-80d590a15802": {
+      "shortKey": "assess_television_museum_tubes",
+      "performances": [
+        {
+          "id": "rise-through-second-pair",
+          "goalIds": [
+            "f76f047b-afb1-579e-8701-4a58a498ca65"
+          ],
+          "label": "Begründe mit dem Geschwindigkeitsanteil nach oben, der im zweiten Plattenpaar erst allmählich auf null sinkt, dass der Strahl dort noch einmal um die gleiche Strecke steigt",
+          "labelEn": "Use the upward velocity component, which falls to zero only gradually in the second pair of plates, to justify that the beam rises there by the same distance again",
+          "steps": [
+            "A"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "voltage-from-straight-flight",
+          "goalIds": [
+            "f76f047b-afb1-579e-8701-4a58a498ca65"
+          ],
+          "label": "Bestimme die Ablenkspannung aus dem geraden Flug hinter den Platten, dessen Richtung der Strahl schon am Plattenende hat",
+          "labelEn": "Find the deflecting voltage from the straight flight behind the plates, whose direction the beam already has at the end of the plates",
+          "steps": [
+            "B"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "effect-of-both-voltages",
+          "goalIds": [
+            "f76f047b-afb1-579e-8701-4a58a498ca65"
+          ],
+          "label": "Begründe die tiefere Lage des Leuchtpunkts mit dem Quadrat der kürzeren Zeit zwischen den Platten oder mit dem Verhältnis der beiden Spannungen",
+          "labelEn": "Justify the lower position of the light spot by the square of the shorter time between the plates or by the ratio of the two voltages",
+          "steps": [
+            "C"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "diagnose-time-base",
+          "goalIds": [
+            "5fda8623-69e0-5503-9c6d-86d054a8cf91"
+          ],
+          "label": "Schließe aus den immer schmaleren Perioden gleicher Dauer, dass die Spannung der Zeitbasis während des Durchlaufs immer langsamer wächst",
+          "labelEn": "Infer from the cycles of equal duration that become narrower and narrower that the voltage of the time base grows more and more slowly during the sweep",
+          "steps": [
+            "D"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "identify-magnetic-field",
+          "goalIds": [
+            "5fda8623-69e0-5503-9c6d-86d054a8cf91"
+          ],
+          "label": "Begründe mit beiden Strahlen, dass ein Magnetfeld wirkt und kein elektrisches Feld",
+          "labelEn": "Use both beams to justify that a magnetic field is acting and not an electric one",
+          "steps": [
+            "E"
+          ],
+          "partialPoints": 0
+        }
+      ]
+    },
+    "1774f6cf-4ae9-5903-8235-661623b37e59": {
+      "shortKey": "assess_magnetic_tube_advert",
+      "performances": [
+        {
+          "id": "field-direction-from-force",
+          "goalIds": [
+            "c6355a22-24cf-5d8b-88af-ea11711460fb"
+          ],
+          "label": "Bestimme aus Stromrichtung und Kraftrichtung mit einer Handregel, dass das Feld längs der Achse nach links zeigt",
+          "labelEn": "Use a hand rule on the directions of current and force to find that the field points to the left along the axis",
+          "steps": [
+            "A"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "same-flux-density",
+          "goalIds": [
+            "c6355a22-24cf-5d8b-88af-ea11711460fb"
+          ],
+          "label": "Berechne aus beiden Messungen mit Strom und Winkel dieselbe Flussdichte und widerlege damit die Behauptung eines stärkeren Feldes",
+          "labelEn": "Use current and angle to calculate the same flux density from both measurements and so refute the claim of a stronger field",
+          "steps": [
+            "B"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "cause-of-increase",
+          "goalIds": [
+            "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c"
+          ],
+          "label": "Führe das stärkere Feld mit geeigneten Messungen auf den größeren Spulenstrom statt auf die zusätzlichen Windungen zurück",
+          "labelEn": "Use suitable measurements to attribute the stronger field to the larger coil current rather than to the additional turns",
+          "steps": [
+            "C"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "greatest-coil-length",
+          "goalIds": [
+            "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c"
+          ],
+          "label": "Fasse die Messwerte zu einem Zusammenhang zusammen und bestimme damit die größte mögliche Länge der neuen Spule",
+          "labelEn": "Combine the measurements into one relation and use it to find the greatest possible length of the new coil",
+          "steps": [
+            "D"
+          ],
+          "partialPoints": 0
+        }
+      ]
+    },
+    "47643ee5-69da-5ea7-9dff-530bbd0b5ac2": {
+      "shortKey": "assess_metronome_trolley",
+      "performances": [
+        {
+          "id": "sine-model-test",
+          "goalIds": [
+            "d03f1cb6-c224-53db-ad91-76cc7827978d"
+          ],
+          "label": "Prüfe zwei gemessene Zeiten mit einer Vorhersage aus der Sinuskurve.",
+          "labelEn": "Test two measured times with a prediction from the sine curve.",
+          "steps": [
+            "A"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "quarter-period-equation",
+          "goalIds": [
+            "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e"
+          ],
+          "label": "Berichtige die Periodendauer in der Gleichung mit dem Viertel vom Umkehrpunkt bis zur Mitte.",
+          "labelEn": "Correct the period in the equation using the quarter from the turning point to the centre.",
+          "steps": [
+            "B"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "mass-from-required-period",
+          "goalIds": [
+            "e5843313-d5b4-590c-95c0-e770c7d8ad67"
+          ],
+          "label": "Bestimme die nötige Masse aus dem Quadrat der verlangten Periodendauer.",
+          "labelEn": "Find the required mass from the square of the required period.",
+          "steps": [
+            "C"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "force-against-inertia",
+          "goalIds": [
+            "e5843313-d5b4-590c-95c0-e770c7d8ad67"
+          ],
+          "label": "Begründe die gleiche Dauer damit, dass die doppelte Kraft die doppelte Trägheit ausgleicht.",
+          "labelEn": "Justify the equal duration by twice the force making up for twice the inertia.",
+          "steps": [
+            "D"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "amplitude-and-speed",
+          "goalIds": [
+            "e5843313-d5b4-590c-95c0-e770c7d8ad67"
+          ],
+          "label": "Begründe die gleiche Dauer bei größerer Amplitude mit Kraft und Tempo im selben Verhältnis.",
+          "labelEn": "Justify the equal duration at a larger amplitude by force and speed growing in the same ratio.",
+          "steps": [
+            "E"
+          ],
+          "partialPoints": 0
+        }
+      ]
+    },
+    "1bce4729-d263-50ba-9c33-e60c86e2f644": {
+      "shortKey": "assess_lunar_pendulum_clock",
+      "performances": [
+        {
+          "id": "proportional-restoring-force",
+          "goalIds": [
+            "05af2893-0201-4d7f-985b-272d7b88e26e"
+          ],
+          "label": "Begründe an Messwerten, welche Kraft zur Mitte zeigt und im selben Verhältnis wächst wie die Auslenkung.",
+          "labelEn": "Use measurements to justify which force points towards the centre and grows in the same ratio as the displacement.",
+          "steps": [
+            "A"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "force-along-the-path",
+          "goalIds": [
+            "e8a2f235-3702-573a-a305-d13231acc501"
+          ],
+          "label": "Zeige mit dem Sinus des Winkels, dass die rücktreibende Kraft langsamer wächst als der Winkel.",
+          "labelEn": "Use the sine of the angle to show that the restoring force grows more slowly than the angle.",
+          "steps": [
+            "B"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "mass-cancels",
+          "goalIds": [
+            "e8a2f235-3702-573a-a305-d13231acc501"
+          ],
+          "label": "Zeige durch den Vergleich mit dem Federpendel, dass sich die Masse kürzt.",
+          "labelEn": "Show by comparison with a mass on a spring that the mass cancels.",
+          "steps": [
+            "C"
+          ],
+          "partialPoints": 0
+        },
+        {
+          "id": "angle-from-permitted-deviation",
+          "goalIds": [
+            "e8a2f235-3702-573a-a305-d13231acc501"
+          ],
+          "label": "Begründe den größten Winkel mit der Abweichung, die über viele Schwingungen erlaubt ist.",
+          "labelEn": "Justify the largest angle by the deviation permitted over many oscillations.",
+          "steps": [
+            "D"
+          ],
+          "partialPoints": 0
+        }
+      ]
     }
   }
 }

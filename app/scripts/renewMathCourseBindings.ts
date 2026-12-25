@@ -64,6 +64,10 @@ for (const goalId of named) {
     ledger.counts.total++
   } else throw new Error(`Not in the ledger and no closing task: ${goalId}`)
 }
+// A new ordinary goal enters the ledger by hand with its review. The counts follow the rows.
+for (const kind of Object.keys(ledger.counts)) {
+  ledger.counts[kind] = kind === 'total' ? ledger.decisions.length : ledger.decisions.filter(row => row.semanticKind === kind).length
+}
 const profiles = ['1.3', '1.5'].map(version =>
   `contracts/curriculum-package/v${version}/profiles/de-gymnasium-mathematik-release-model-v${version}.profile.json`)
   .map((path): [string, unknown] => {
@@ -83,9 +87,18 @@ for (const { goalId } of mathCourseTasks) {
   if (!parent) throw new Error(`The catalog holds no closing task ${goalId}`)
   courseTasks.push({ goalId, parentId: parent.id, currentSha256: '' })
 }
+// An ordinary goal that is missing in the catalog before the edits joined the course as well.
+const courseGoals = delta.courseGoals?.goals ?? []
+for (const goalId of before ? named : []) {
+  const goal = goals.get(goalId)
+  if (goal?.type !== 'atomic' || goal.nodeKind || before!.goals.some(old => old.id === goalId) || courseGoals.some(row => row.goalId === goalId)) continue
+  courseGoals.push({ goalId, parentId: catalog.goals.find(parent => parent.contains?.includes(goalId))!.id, currentSha256: '' })
+}
+if (courseGoals.length) delta.courseGoals ??= { goals: courseGoals, previousCatalogSha256WithoutLearningUnits: '' }
 const live = projectOutLearningUnits(catalog)
 if (before) {
-  const goalEditions = recordMathGoalEditions({ goals: live.goals.filter(goal => !courseTasks.some(row => row.goalId === goal.id)) },
+  const added = new Set([...courseTasks, ...courseGoals].map(row => row.goalId))
+  const goalEditions = recordMathGoalEditions({ goals: live.goals.filter(goal => !added.has(goal.id)) },
     projectOutLearningUnits(before), delta.goalEditions)
   if (goalEditions) delta.goalEditions = goalEditions
   else delete delta.goalEditions

@@ -673,6 +673,10 @@ const shouldWriteStrictCurricularPart = (
 
 const compactJsonLiteral = (value: JsonValue | undefined) => value === undefined ? null : JSON.stringify(value)
 
+/** What the reified LP reference of a goal visualization carries. A link with further fields keeps its complete JSON. */
+const REIFIED_GOAL_VISUALIZATION_FIELDS = new Set<string>(['type', 'resourceType', 'role', 'skillpilotId', 'title', 'url',
+  'provider', 'description', 'altText', 'lang', 'license', 'reviewStatus', 'titleEn', 'descriptionEn', 'altTextEn'])
+
 const compactResourceLinksForRdf = (value: JsonValue | undefined): JsonValue | undefined => {
   if (!Array.isArray(value)) {
     return value
@@ -681,7 +685,8 @@ const compactResourceLinksForRdf = (value: JsonValue | undefined): JsonValue | u
     if (!link || typeof link !== 'object' || Array.isArray(link)) {
       return link
     }
-    return link.type === 'goal-visualization' && link.resourceType === 'image' ? null : link
+    return link.type === 'goal-visualization' && link.resourceType === 'image'
+      && Object.keys(link).every((field) => REIFIED_GOAL_VISUALIZATION_FIELDS.has(field)) ? null : link
   })
 }
 

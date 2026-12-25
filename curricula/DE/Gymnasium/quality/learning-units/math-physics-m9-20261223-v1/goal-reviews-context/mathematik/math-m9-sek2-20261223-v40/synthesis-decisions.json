@@ -1,0 +1,76 @@
+{
+  "$schema": "https://skillpilot.com/schemas/goal-description-review/v1/goal-description-rollout-synthesis-decision-manifest.schema.json",
+  "schemaVersion": 1,
+  "synthesisContract": "goal-description-rollout-synthesis-decision-v1",
+  "manifestId": "math-m9-sek2-20261223-v40-synthesis",
+  "authority": "ai_synthesis",
+  "synthesizedBy": "Claude Opus 5.6 (Claude Code)",
+  "synthesizedAt": "2026-12-24T06:41:34.000Z",
+  "batch": {
+    "batchId": "math-m9-sek2-20261223-v40",
+    "batchManifestDigest": "sha256:6328efaf8ecb62136cfae00812b598d931db249db6ac74f5b0c6f147e9c08c56",
+    "configDigest": "sha256:f605ca59983ed6ef595160ca20a1671dd686610e1ee555ce38261b498018b8c7",
+    "bundleFingerprint": "sha256:e9b8f14f480807d7411bb0c46a992f1a17198e478519a4c7c101b5039340902a",
+    "bookDigest": "sha256:5f5a0b37f7354a49bd2797bd2179b3bd2e083f5c6b28eda26ea9031f415c6b8d",
+    "reviewInputFingerprint": "sha256:8ee0c39af840907f8474e25475bb620587478fadd6403962e40f48a039bcd45f",
+    "dualSummaryDigest": "sha256:91561c92339fb836993324db5ed1043f310797f56d59264bda55a02ed899bd7b",
+    "canonicalLandscapeDigest": "sha256:48d1784f8b15b48ec565c9f5bc61f309adebc0133703b0283fd2503880e587ac"
+  },
+  "rounds": {
+    "first": {
+      "campaignId": "math-m9-sek2-20261223-v40-a",
+      "campaignDigest": "sha256:7f44091b4ee64aa6f3e8d6f80893e109d9ddcf461cbd5e44fb58a0f524596a74",
+      "roundId": "math-m9-sek2-20261223-v40-first-pass-a",
+      "independenceGroupId": "math-m9-sek2-20261223-v40-independent-a",
+      "reviewInputFingerprint": "sha256:8ee0c39af840907f8474e25475bb620587478fadd6403962e40f48a039bcd45f",
+      "batchId": "math-m9-sek2-20261223-v40-first-pass-a.batch-001",
+      "batchInputFingerprint": "sha256:e87bf9460a5b9907f82b625560d16128d5e55f67af7af1aca3e3ea3dc7f910b7",
+      "runId": "math-m9-sek2-20261223-v40-first-pass-a.batch-001-sonnet",
+      "runManifestDigest": "sha256:a082764b147656b332d2cd0c3f7c32f407b1fec6fd87644644076bf96cdc1944",
+      "resultsDigest": "sha256:653b6c083cd1f5afc31f20b8679d692e4121daf6cacad579eda3ac094459de1e"
+    },
+    "second": {
+      "campaignId": "math-m9-sek2-20261223-v40-b",
+      "campaignDigest": "sha256:2fc7ab0348431e7375a8773a7ab7a3e2675064fe09085977fe7c0f7a2f0aa797",
+      "roundId": "math-m9-sek2-20261223-v40-first-pass-b",
+      "independenceGroupId": "math-m9-sek2-20261223-v40-independent-b",
+      "reviewInputFingerprint": "sha256:8ee0c39af840907f8474e25475bb620587478fadd6403962e40f48a039bcd45f",
+      "batchId": "math-m9-sek2-20261223-v40-first-pass-b.batch-001",
+      "batchInputFingerprint": "sha256:e32b9bff0c6ec4f631639c3db33bc408f9c756cf006f64d100b6518e0f7a46a6",
+      "runId": "math-m9-sek2-20261223-v40-first-pass-b.batch-001-opus",
+      "runManifestDigest": "sha256:a5e102c11f33668ecdc19e3e88b8f1afeb7c7502f3a1ccddc6d4222f2dbc10b6",
+      "resultsDigest": "sha256:21157aa04d281d9543a0c04b809af15b09fb746d450adb032e25eedceef84885"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "math-m9-sek2-20261223-v40-synthesis-decision-001",
+      "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:1ec580b9ee82922113e1faa78dcb96f2fc9df4e18878a606187e7a958023bd42",
+      "pageFingerprint": "sha256:3e9a18d37b795073a563b9f6c5b25554b34f2e5f0caa62d0d7437c7c64caa6af",
+      "goalReviewContextFingerprint": "sha256:38a2374a06764e4eb9062a12dcc0131c4628d904d50aa3a6004d96c11fc9bd30",
+      "finalText": {
+        "titleDe": "Einen unbekannten Anteil aus einer Stichprobe schätzen",
+        "titleEn": "Estimate an unknown proportion from a sample",
+        "descriptionDe": "Die lernende Person kann aus einer Zufallsstichprobe vom Umfang $n$ mit $k$ Treffern den unbekannten Anteil in der Grundgesamtheit durch $h=\\frac{k}{n}$ schätzen und auf die Grundgesamtheit hochrechnen. Sie gibt an, unter welcher Bedingung diese Schätzung gerechtfertigt ist, und erklärt mit dem Binomialmodell, warum Schätzwerte aus gleich großen Stichproben streuen und warum ihre Standardabweichung bei vierfachem Umfang nur noch halb so groß ist.",
+        "descriptionEn": "From a random sample of size $n$ with $k$ successes, the learner can estimate the unknown proportion in the population by $h=\\frac{k}{n}$ and scale it up to the population. The learner states the condition that justifies this estimate and uses the binomial model to explain why estimates from samples of equal size vary and why their standard deviation is only half as large when the sample size is four times as large."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "second",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek2-20261223-v40-first-pass-a.batch-001-sonnet-e712d450-9fd7-5f99-8148-4ae27f4f777e",
+          "recordDigest": "sha256:86fa449df6508f7b256d2edf0810656ea7bef609ecd79bb2679ce2b1480b0d43"
+        },
+        "second": {
+          "recordId": "math-m9-sek2-20261223-v40-first-pass-b.batch-001-opus-e712d450-9fd7-5f99-8148-4ae27f4f777e",
+          "recordDigest": "sha256:4dc3f2b52ed1ee07764d2e06c4cebe72dcf12a766a50752a64a33c66e838f0fc"
+        }
+      },
+      "rationaleDe": "Beide Leser tragen den Text. Schätzwert, Bedingung und die Aussage zum vierfachen Umfang sind richtig, und die Voraussetzungen zu Kenngrößen und Erhebungen bereiten sie vor.",
+      "rationaleEn": "Both readers support the text. The estimate, its condition and the statement about four times the sample size are correct, and the prerequisites on parameters and surveys prepare them."
+    }
+  ],
+  "manifestFingerprint": "sha256:dfb2d761440641d60921141f4196ca4a74a119839ff6108bbc1510038b121a0e"
+}

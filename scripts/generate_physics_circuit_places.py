@@ -193,16 +193,16 @@ class CircuitProjection:
 
         def replay(subject, catalog, earlier):
             prior = earlier["goals"]
-            # Each catalog replay authenticates the appended exams and their root entries.
-            # Compare every earlier row in its original position.
-            current = catalog["goals"]
+            # Each catalog replay authenticates the added exams and goals with their parent entries.
+            # Compare every earlier row in its original order. An added goal stands beside its siblings.
+            known = {g["id"] for g in prior}
             changes = {}
-            for old, live in zip(prior, current[:len(prior)], strict=True):
+            for old, live in zip(prior, (g for g in catalog["goals"] if g["id"] in known), strict=True):
                 if old["id"] != live["id"]:
                     raise ValueError(f"Unexpected {subject} course goal order")
                 if old != live:
                     changes[old["id"]] = old
-            return changes, tuple(g["id"] for g in current[len(prior):])
+            return changes, tuple(g["id"] for g in catalog["goals"] if g["id"] not in known)
 
         live_physics = read_catalog("PHYSIK")
         physics, physics_tasks = replay("PHYSIK", live_physics, catalog_before_physics_course(live_physics, root))

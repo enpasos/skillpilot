@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "documentType": "goal-visualization-replacement-review",
+  "subject": "mathematik",
+  "purpose": "New and replaced goal images: former and new image, the author's measured self-check and the independent reading.",
+  "rows": [
+    {
+      "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "title": "Einen unbekannten Anteil aus einer Stichprobe schätzen",
+      "oldImageUrl": null,
+      "oldAssetSha256": null,
+      "previousAltText": null,
+      "imageUrl": "/assets/goal-visualizations/mathematik/e712d450-9fd7-5f99-8148-4ae27f4f777e/e712d450-9fd7-5f99-8148-4ae27f4f777e.m9-20261224.png",
+      "assetSha256": "sha256:405a1b3bb1769e8e37cfa93fd3066e50739db6a9d177ab8491fb1a83b05b126b",
+      "altText": "Links werden aus einer Lieferung mit 20 000 Teilen, deren Anteil p defekter Teile unbekannt ist, 100 Teile ausgelost. Acht davon sind rot als defekt markiert, also h = k/n = 8/100 = 0,08 und hochgerechnet 0,08 · 20 000 = 1600 Teile. Rechts stehen zwei Stabdiagramme der Schätzwerte h für den gedachten Anteil p = 0,1 untereinander auf gleicher waagerechter Achse von 0 bis 0,20. Bei n = 100 beträgt die Standardabweichung 0,03, bei n = 400 nur 0,015: Vierfacher Umfang, halbe Streuung.",
+      "provider": "Claude Code / drawn with Python",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "panel",
+      "change": "Links wird aus 8 defekten von 100 ausgelosten Teilen der Schätzwert h = 0,08 und die Hochrechnung auf 1600 von 20 000 Teilen. Rechts zeigen zwei Stabdiagramme zum gedachten Anteil 0,1, dass die Standardabweichung der Schätzwerte bei vierfachem Umfang von 0,03 auf 0,015 fällt.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/e712d450-9fd7-5f99-8148-4ae27f4f777e/e712d450-9fd7-5f99-8148-4ae27f4f777e.m9-20261224.prompt.md",
+      "promptSha256": "sha256:358c61b0b63846cea14cbe7567be91a8a9b1eacbb0c8b9944a93c416a530d3ab",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-24T06:23:54Z",
+        "checks": [
+          "Gezählt im fertigen Bild: 100 Punkte in der Lieferung, im Raster 92 helle und 8 rote Punkte. 8/100 = 0,08 und 0,08 · 20 000 = 1600.",
+          "Stäbe aus B(n; 0,1) berechnet. n = 100, Nullpunkt (720|414) px, 3800 px je Einheit h, 1120 px je Einheit Wahrscheinlichkeit: Oberkanten bei h = 0,05 / 0,07 / 0,08 / 0,10 / 0,12 / 0,14 gemessen y = 376 / 315 / 286 / 267 / 304 / 357 px, Soll 376,1 / 314,4 / 285,4 / 266,3 / 303,4 / 356,5 px.",
+          "n = 400, Nullpunkt (720|690) px, 2240 px je Einheit Wahrscheinlichkeit: bei h = 0,07 / 0,085 / 0,09 / 0,10 / 0,11 / 0,12 gemessen y = 671 / 596 / 566 / 542 / 575 / 631 px, Soll 670,9 / 595,4 / 566,1 / 541,4 / 575,2 / 630,8 px. Die senkrechten Achsen haben je eine eigene, beschriftete Teilung.",
+          "Standardabweichung √(0,1 · 0,9/n): 0,03 und 0,015. Maßstriche von h = 0,10 aus, Mitte zu Mitte der Endmarken 114 px und 57 px, Verhältnis 2 : 1. Gemessen samt Strichbreite der Endmarken 119 und 62 px.",
+          "Dunkle Stäbe (und der rote bei 0,08) liegen höchstens eine Standardabweichung von 0,1 entfernt: k = 7 bis 13 bei n = 100, k = 34 bis 46 bei n = 400.",
+          "PNG 1600 × 900 px, RGB ohne Alphakanal. Gesamtansicht und Ausschnitte in Originalgröße betrachtet. Erneuter Skriptlauf bytegleich.",
+          "Kleinste Schrift 28 px, Versalhöhe 20,4 px. Hoch- und Tiefzahlen stehen auf 82 % von mindestens 34 px, Versalhöhe mindestens 20,3 px. Das Skript prüft alle Textkästen auf Abstand zueinander und zum Feldrand: keine Meldung."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-24T06:29:03Z",
+        "accepted": true,
+        "measured": "100 dots (5x20), 8 red. 0.08*20000 = 1600. Binomial bars n=100 at k=8,10 match 0.115/0.132 within 1 px (1120 px per unit), dark bars k=7..13. n=400 peak 0.0664 matches, dark k=34..46. h axis 3800 px per unit, h=0.08 at x=1024, sigma markers 114 px = 0.030 and 57 px = 0.015. SD = 0.03 and 0.015. Capitals about 21 px.",
+        "polish": "'Anteil p der defekten: unbekannt' could read 'Anteil p defekter Teile: unbekannt'. The two probability axes have different scales, so both distributions look equally tall. A short hint or a common scale would help."
+      }
+    }
+  ]
+}
