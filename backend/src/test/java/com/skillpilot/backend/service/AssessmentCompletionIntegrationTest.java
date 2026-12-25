@@ -113,9 +113,10 @@ class AssessmentCompletionIntegrationTest {
                 projection, Map.of(), Set.of(PREPARATION));
         CompletionProfileCompiler.PrerequisiteTopology topology = ReflectionTestUtils.invokeMethod(prerequisites, "topology");
         assertThat(topology).isNotNull();
-        // Calculating angles needs the defined dot product and, through it, vectors and magnitudes.
-        assertThat(topology.transitiveGoalPrerequisites(PREPARATION)).hasSize(42).contains(G9_DERIVED_PREREQUISITE);
-        assertThat(topology.transitiveGoalPrerequisites(EXAM)).hasSize(43).contains(PREPARATION);
+        // Calculating angles needs the defined dot product and, through it, vectors and magnitudes,
+        // which rest on the course of grades 5 to 10.
+        assertThat(topology.transitiveGoalPrerequisites(PREPARATION)).hasSize(63).contains(G9_DERIVED_PREREQUISITE);
+        assertThat(topology.transitiveGoalPrerequisites(EXAM)).hasSize(64).contains(PREPARATION);
         for (String target : List.of(PREPARATION, EXAM)) {
             assertThat(declared).as("authored G8 prerequisite roles for %s", target)
                     .containsAll(topology.transitiveGoalPrerequisites(target));
@@ -140,7 +141,7 @@ class AssessmentCompletionIntegrationTest {
         CompletionProfileCompiler.PrerequisiteTopology topology = ReflectionTestUtils.invokeMethod(prerequisites, "topology");
         assertThat(topology).isNotNull();
         Set<String> required = topology.transitiveGoalPrerequisites(PREPARATION);
-        assertThat(required).hasSize(42).contains(G9_DERIVED_PREREQUISITE).doesNotContain(PREPARATION, EXAM);
+        assertThat(required).hasSize(63).contains(G9_DERIVED_PREREQUISITE).doesNotContain(PREPARATION, EXAM);
         Set<String> atomicDemand = topology.transitivePrerequisites(PREPARATION);
         assertThat(atomicDemand).contains(G9_DERIVED_PREREQUISITE).doesNotContain(PREPARATION, EXAM);
         assertThat(targets).containsAll(atomicDemand);
