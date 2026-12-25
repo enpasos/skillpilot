@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.landscape.GoalMappingService;
 import com.skillpilot.backend.landscape.LandscapeService;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Map;
 import org.junit.jupiter.api.Assumptions;
@@ -328,11 +329,11 @@ class ProvisionedCurriculumPackageConformanceTest {
                         "de_gymnasium_math_seki_core",
                         "de-DE")
                 .orElseThrow();
-        try {
-            assertThat(mapper.readTree(germanDeck.bytes()).path("cards")).hasSize(15);
-        } catch (java.io.IOException error) {
-            throw new AssertionError("real package deck is not readable JSON", error);
-        }
+        // The route serves the deck exactly as the package holds it. The cards of all decks are counted above.
+        assertThat(new String(germanDeck.bytes(), StandardCharsets.UTF_8))
+                .isEqualTo(snapshot.decksByKey()
+                        .get(new CurriculumRuntimeSnapshot.DeckKey(PACKAGE_ID, "de_gymnasium_math_seki_core", "de-DE"))
+                        .json());
         var memoryGoal = domainState.landscapes().getFirst().getGoals().stream()
                 .filter(goal -> goal.getTags() != null
                         && goal.getTags().contains("srs-deck:de_gymnasium_math_seki_core"))
