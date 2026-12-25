@@ -26,7 +26,10 @@ import generate_comic_pages as pages
 from comic_sets import PROJECT_ROOT, ComicSet, load_comic_sets
 from generate_comic_oer_pdfs import encode_qr_matrix, generate_all_oer_pdfs
 
-CONTENT_PACKAGES = [PROJECT_ROOT / "content" / "skillpilot-comics-linalg" / "1.0.0" / "package.json"]
+CONTENT_PACKAGES = [
+    PROJECT_ROOT / "content" / "skillpilot-comics-linalg" / "1.0.0" / "package.json",
+    PROJECT_ROOT / "content" / "skillpilot-comics-mathematik" / "1.0.0" / "package.json",
+]
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 IPTC_AI = b"http://cv.iptc.org/newscodes/digitalsourcetype/"
 MEDIA_BOX = rb"/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]"
