@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chemie · weitere Länder nach den amtlichen Zeilen, Teil 10</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1mm; }
+    /* The same stacks reach a little past the text edge when a formula ends a line. */
+    .goal-description > p:has(.katex .vlist) { padding-right: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Chemie · weitere Länder nach den amtlichen Zeilen, Teil 10</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>17 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Chemie · weitere Länder nach den amtlichen Zeilen, Teil 10, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:chemie-fundament-20261224-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-09d01a86b387c7a947b57953" aria-label="Chemie"><a href="#goal-b7b5df21-78f3-5408-89f1-36deed450695"><span class="toc-entry-label">Chemie</span></a></h2>
+          <span class="toc-entry-meta"><span>17 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-b7b5df21-78f3-5408-89f1-36deed450695" data-goal-id="b7b5df21-78f3-5408-89f1-36deed450695" data-page-number="1" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-b7b5df21-78f3-5408-89f1-36deed450695-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-b7b5df21-78f3-5408-89f1-36deed450695-title"><a class="goal-self-link" href="#goal-b7b5df21-78f3-5408-89f1-36deed450695">Friedel-Crafts-Reaktionen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>b7b5df21-78f3-5408-89f1-36deed450695</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:3b01df98f2b4450b6dac3d5e334ab6a193a73b81c1036eef4966f0cbe0410587" data-rendered-digest="sha256:09741b9aa9a45c1d954edcbac44caa62fcece4b3aec05e56d7f9bfd34cb3e6a4" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/b7b5df21-78f3-5408-89f1-36deed450695/b7b5df21-78f3-5408-89f1-36deed450695.jpg" alt="Zwei Spalten vergleichen Friedel-Crafts-Reaktionen mit AlCl₃. Alkylierung: Ar−H + R−Cl → Ar−R + HCl; Umlagerung des Carbokations und Polyalkylierung sind möglich, ein Arenüberschuss vermindert Letztere. Acylierung: Ar−H + R−CO−Cl → Ar−CO−R + HCl, mit den Grenzstrukturen R−C≡O⁺ ↔ R−C⁺=O. Hier gibt es keine Umlagerung und keine Polyacylierung, weil die Acylgruppe deaktiviert; der Produktkomplex wird wässrig aufgearbeitet.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-b7b5df21-78f3-5408-89f1-36deed450695-description-heading">
+        <p class="section-heading" id="goal-b7b5df21-78f3-5408-89f1-36deed450695-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Friedel-Crafts-Alkylierungen und -Acylierungen mechanistisch begründet planen und Einflüsse von Substrat und Reaktionsbedingungen auf Umlagerungen, Mehrfachsubstitution und Produktselektivität beurteilen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-b7b5df21-78f3-5408-89f1-36deed450695-requires-heading">
+          <p class="section-heading" id="goal-b7b5df21-78f3-5408-89f1-36deed450695-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-b7b5df21-78f3-5408-89f1-36deed450695-reverse-heading">
+          <p class="section-heading" id="goal-b7b5df21-78f3-5408-89f1-36deed450695-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-b7b5df21-78f3-5408-89f1-36deed450695-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-b7b5df21-78f3-5408-89f1-36deed450695-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-a4bac92b-d685-5cb6-94c8-c9b8b878d125" rel="noreferrer noopener"><span>Substitutionsmechanismen differenzieren (LK)</span> <code>a4bac92b-d685-5cb6-94c8-c9b8b878d125</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-d61ce84f-1d0d-555f-be05-aedb589225ce" rel="noreferrer noopener"><span>Dirigierende Effekte analysieren (LK)</span> <code>d61ce84f-1d0d-555f-be05-aedb589225ce</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-b7b5df21-78f3-5408-89f1-36deed450695-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-b7b5df21-78f3-5408-89f1-36deed450695-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-30dbd316-41c7-514b-85b4-7a77a4bc8b2c" rel="noreferrer noopener"><span>Vorschlag B (LK) - Vanillinbasierte Barrierefolie</span> <code>30dbd316-41c7-514b-85b4-7a77a4bc8b2c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-37672991-f784-5223-a616-70e79b4cbcea" rel="noreferrer noopener"><span>Vorschlag B (GK) - PLA-Becher mit Vanillinbeschichtung</span> <code>37672991-f784-5223-a616-70e79b4cbcea</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43" rel="noreferrer noopener"><span>Aromatische Seitenketten durch Routenvergleich planen</span> <code>b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-fbce7307-9f96-5435-906c-a08c1df2b775" rel="noreferrer noopener"><span>Zwei Reihenfolgen für ein Keton</span> <code>fbce7307-9f96-5435-906c-a08c1df2b775</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:a96265aa87dbfebf1a25bbcb90c9e771d0795c27079491567a800638d59bc8b7</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=b7b5df21-78f3-5408-89f1-36deed450695&amp;goalFingerprint=sha256%3Aa96265aa87dbfebf1a25bbcb90c9e771d0795c27079491567a800638d59bc8b7&amp;pageFingerprint=sha256%3Aa5b408068128ad92618c79594b8243f4b1c0c14ea38754513600670ce308341e&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a" data-goal-id="e96771d3-fd72-59e6-8f4c-573ef8cbde0a" data-page-number="2" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-title"><a class="goal-self-link" href="#goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a">Aromatische Verbindungen in Alltag, Industrie und Gesundheit bewerten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>e96771d3-fd72-59e6-8f4c-573ef8cbde0a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:4fe5e45e7c601ccafdf36327ab66cb4415a15b18e1d14e05d94e3f4ee110ad84" data-rendered-digest="sha256:2779cc874c6e9813095b7e1341a336d4097aaca93dc24386b6125b7ebcf8855b" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/e96771d3-fd72-59e6-8f4c-573ef8cbde0a/e96771d3-fd72-59e6-8f4c-573ef8cbde0a.p2-20261224.png" alt="Eine waagerechte Waage zeigt am Beispiel von Benzol im Klebstoff, wie man Aromaten einzeln bewertet. Links stehen eine Klebstofftube und ein geflickter Fahrradschlauch für den Nutzen von Benzol, das Naturkautschuk gut löst. Rechts warnt ein Dreieck vor der krebserzeugenden Wirkung von Benzol. In der EU dürfen solche Haushaltskleber nur verkauft werden, wenn der Massenanteil von Benzol unter 0,1 % liegt.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-description-heading">
+        <p class="section-heading" id="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an ausgewählten aromatischen Verbindungen deren Bedeutung in Alltag und Industrie gegen die Gesundheitsrisiken abwägen und nach genannten Kriterien ein begründetes Urteil über ihre Verwendung fällen. Sie berücksichtigt dabei, welche Gefahr vom jeweiligen Stoff ausgeht und wie stark Menschen ihm ausgesetzt sind.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-requires-heading">
+          <p class="section-heading" id="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-reverse-heading">
+          <p class="section-heading" id="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-1df17884-96ae-57d7-9da9-dbebd082596f" rel="noreferrer noopener"><span>Chemische Handlungsoptionen kriteriengeleitet bewerten</span> <code>1df17884-96ae-57d7-9da9-dbebd082596f</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4bdbdf32-3021-5a0a-b412-b611166b2d21" rel="noreferrer noopener"><span>Benzolstruktur deuten</span> <code>4bdbdf32-3021-5a0a-b412-b611166b2d21</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e96771d3-fd72-59e6-8f4c-573ef8cbde0a-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-30dbd316-41c7-514b-85b4-7a77a4bc8b2c" rel="noreferrer noopener"><span>Vorschlag B (LK) - Vanillinbasierte Barrierefolie</span> <code>30dbd316-41c7-514b-85b4-7a77a4bc8b2c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-32705a3a-9b7f-5cc0-ba41-881d13d0c45b" rel="noreferrer noopener"><span>HE-LK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>32705a3a-9b7f-5cc0-ba41-881d13d0c45b</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-37672991-f784-5223-a616-70e79b4cbcea" rel="noreferrer noopener"><span>Vorschlag B (GK) - PLA-Becher mit Vanillinbeschichtung</span> <code>37672991-f784-5223-a616-70e79b4cbcea</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98" rel="noreferrer noopener"><span>Neue Sitze für die Vereinsboote</span> <code>cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:08884c1e59e2997b3ca1ea2e07216bd662624d663def1213f7bc4ef8deb68e88</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=e96771d3-fd72-59e6-8f4c-573ef8cbde0a&amp;goalFingerprint=sha256%3A08884c1e59e2997b3ca1ea2e07216bd662624d663def1213f7bc4ef8deb68e88&amp;pageFingerprint=sha256%3A667510806199a8e8bd920f2428d833e52d3812ca3a7247cf6b44f789f0b53fa8&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-0278a515-8990-5a1c-8a1b-a03382a144a3" data-goal-id="0278a515-8990-5a1c-8a1b-a03382a144a3" data-page-number="3" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-title"><a class="goal-self-link" href="#goal-0278a515-8990-5a1c-8a1b-a03382a144a3">Biokunststoffe erläutern</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>0278a515-8990-5a1c-8a1b-a03382a144a3</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:5c5f756d78f3456fcb541f251cf821e8ddc6e1d3c47bf555dfd9a16f90a90d55" data-rendered-digest="sha256:0456a42ebc90b546ea658ee48e8f76139d963ea8a26748aafdf81b6408565455" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/0278a515-8990-5a1c-8a1b-a03382a144a3/0278a515-8990-5a1c-8a1b-a03382a144a3.jpg" alt="Vier Karten unter „Biokunststoffe erläutern“. „Milchsäure“: CH₃–CH(OH)–COOH. „PLA-Wiederholungseinheit“: [–O–CH(CH₃)–CO–]ₙ. „Herstellung“: Milchsäure wird fermentativ erzeugt und industriell häufig über Lactid durch Ringöffnungspolymerisation zu PLA. „Abbau“: biologisch abbaubar nur unter geeigneten Bedingungen wie industrieller Kompostierung, nicht überall schnell.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-description-heading">
+        <p class="section-heading" id="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann beschreiben, wie aus Zucker über Milchsäure der Biokunststoff Polymilchsäure (PLA) entsteht und wie seine Ketten gebaut sind, und damit seine Eigenschaften und passende Einsatzfelder erklären.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-requires-heading">
+          <p class="section-heading" id="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-reverse-heading">
+          <p class="section-heading" id="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e"><span>Biopolymer-Abbau</span><code>e47b22ec-4443-5aae-bf38-71e3164b6b3e</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-9b942490-ad8f-52ba-8c5a-f8a9792b7db5" rel="noreferrer noopener"><span>Polykondensation verstehen</span> <code>9b942490-ad8f-52ba-8c5a-f8a9792b7db5</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0278a515-8990-5a1c-8a1b-a03382a144a3-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-14577339-9e0c-5b44-8e47-91e1a4947367" rel="noreferrer noopener"><span>HE-GK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>14577339-9e0c-5b44-8e47-91e1a4947367</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:2e5e6d7abbd95637c1f319689a9a10bc407b98570c8a1ab66ed9933a11cbb601</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=0278a515-8990-5a1c-8a1b-a03382a144a3&amp;goalFingerprint=sha256%3A2e5e6d7abbd95637c1f319689a9a10bc407b98570c8a1ab66ed9933a11cbb601&amp;pageFingerprint=sha256%3A4a4f812852f7fe9544615443e4da0f773956ddc7af1a0f82eae9e8c2835d54ff&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35" data-goal-id="6fa55d29-9d79-5b80-92f2-01f9bb64ef35" data-page-number="4" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-title"><a class="goal-self-link" href="#goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35">Biobasierte PLA-Proben kontrolliert untersuchen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>6fa55d29-9d79-5b80-92f2-01f9bb64ef35</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:1b4835f863fb18ee94a9a61a2d7830315b74e581d782b0a6f1a186615541f8dd" data-rendered-digest="sha256:dd800cb0aba3398c475fa394c73d73599c4b8b789c7d3ddecec8d2529f3d1baa" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/6fa55d29-9d79-5b80-92f2-01f9bb64ef35/6fa55d29-9d79-5b80-92f2-01f9bb64ef35.png" alt="Eine identifizierte PLA-Probe wird zwischen zwei Auflagen kontrolliert belastet. Ein kurzer Doppelpfeil vergleicht die Durchbiegung mit der gestrichelten unbelasteten Bezugslinie. Gleichartige Proben, Messschieber und eine leere Rohdatentabelle verweisen auf kontrollierten Vergleich und eigene Dokumentation.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-description-heading">
+        <p class="section-heading" id="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann eine Eigenschaft gekennzeichneter biobasierter PLA-Proben in einem selbst geplanten kontrollierten Vergleich untersuchen, eigene Messwerte mit Einheit und Unsicherheit dokumentieren und daraus begrenzte Aussagen über das Material ableiten, die Abmessungen, Vorbehandlung und Zusammensetzung der Proben berücksichtigen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-requires-heading">
+          <p class="section-heading" id="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-reverse-heading">
+          <p class="section-heading" id="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4aa3a130-b517-5ac5-87b2-147fe432cadd" rel="noreferrer noopener"><span>Die Aussagekraft chemischer Daten beurteilen</span> <code>4aa3a130-b517-5ac5-87b2-147fe432cadd</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-42391b16-bbae-5c77-84e1-d488e714167b" rel="noreferrer noopener"><span>Chemische Untersuchungen selbst planen und durchführen</span> <code>42391b16-bbae-5c77-84e1-d488e714167b</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6fa55d29-9d79-5b80-92f2-01f9bb64ef35-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-3bb07c20-ee5a-5bde-aeca-5c36292f0169" rel="noreferrer noopener"><span>Klammern für die Gärtnerei</span> <code>3bb07c20-ee5a-5bde-aeca-5c36292f0169</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-8a281a5b-fa13-5873-a15a-a4a0c8d6cfa1" rel="noreferrer noopener"><span>Einen kontrollierten PLA-Biegeversuch selbst durchführen</span> <code>8a281a5b-fa13-5873-a15a-a4a0c8d6cfa1</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:f6c7187ddaf28a0e03e44103ee8f11c6834309ff5513b740180ec5848414bd10</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=6fa55d29-9d79-5b80-92f2-01f9bb64ef35&amp;goalFingerprint=sha256%3Af6c7187ddaf28a0e03e44103ee8f11c6834309ff5513b740180ec5848414bd10&amp;pageFingerprint=sha256%3A89aa31f04645d1a529e996808e7fbba2dd09d207c3d2fa5751062134dffecdf5&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e" data-goal-id="e47b22ec-4443-5aae-bf38-71e3164b6b3e" data-page-number="5" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-title"><a class="goal-self-link" href="#goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e">Biopolymer-Abbau</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>e47b22ec-4443-5aae-bf38-71e3164b6b3e</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:43cba22a76655513d7d15b5d7ca0d0bef643bc25b270754dedaf34883cee391e" data-rendered-digest="sha256:1b7cc254d9be55adaed172bdb4ed984b235c639c25acfd3856db0979e8c532b5" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/e47b22ec-4443-5aae-bf38-71e3164b6b3e/e47b22ec-4443-5aae-bf38-71e3164b6b3e.p2-20261224.png" alt="Ein Wassertropfen über der rot markierten Esterbindung zeigt, wo Wasser eine PLA-Kette aus sechs Bausteinen in zwei Stücke mit je drei Bausteinen spaltet. Ein Enzym mit einer passenden Vertiefung kann diese Hydrolyse beschleunigen. Mikroorganismen setzen kleine Bruchstücke mit Sauerstoff zu CO₂, H₂O und Biomasse um. Im feuchten Kompost einer Anlage bei 50–60 °C läuft die Hydrolyse schneller als im meist kühleren Gartenkompost, wo ein Becher lange erhalten bleiben kann.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-description-heading">
+        <p class="section-heading" id="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann erläutern, wie beim Abbau von Biopolymeren Bindungen in den Ketten gespalten und die Bruchstücke von Mikroorganismen umgesetzt werden, und den Einfluss von Bedingungen wie Temperatur und Feuchtigkeit begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-requires-heading">
+          <p class="section-heading" id="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-0278a515-8990-5a1c-8a1b-a03382a144a3"><span>Biokunststoffe erläutern</span><code>0278a515-8990-5a1c-8a1b-a03382a144a3</code><span class="reference-page">S. 3</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-reverse-heading">
+          <p class="section-heading" id="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-69f2ecbb-ac0a-5d3a-8084-2142706e1161" rel="noreferrer noopener"><span>Polymerhydrolyse aus Bindungen und Produkten erklären</span> <code>69f2ecbb-ac0a-5d3a-8084-2142706e1161</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e47b22ec-4443-5aae-bf38-71e3164b6b3e-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-30dbd316-41c7-514b-85b4-7a77a4bc8b2c" rel="noreferrer noopener"><span>Vorschlag B (LK) - Vanillinbasierte Barrierefolie</span> <code>30dbd316-41c7-514b-85b4-7a77a4bc8b2c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-32705a3a-9b7f-5cc0-ba41-881d13d0c45b" rel="noreferrer noopener"><span>HE-LK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>32705a3a-9b7f-5cc0-ba41-881d13d0c45b</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-37672991-f784-5223-a616-70e79b4cbcea" rel="noreferrer noopener"><span>Vorschlag B (GK) - PLA-Becher mit Vanillinbeschichtung</span> <code>37672991-f784-5223-a616-70e79b4cbcea</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-3bb07c20-ee5a-5bde-aeca-5c36292f0169" rel="noreferrer noopener"><span>Klammern für die Gärtnerei</span> <code>3bb07c20-ee5a-5bde-aeca-5c36292f0169</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:7df44a223632f16f1921520d97ba24691d75491f516ddbb1af50c9c9a0b345f1</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=e47b22ec-4443-5aae-bf38-71e3164b6b3e&amp;goalFingerprint=sha256%3A7df44a223632f16f1921520d97ba24691d75491f516ddbb1af50c9c9a0b345f1&amp;pageFingerprint=sha256%3A174bafa3e7b53d354b2f74bb1e960257b8d03546bd230632ffaefbc214b37a8f&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-7f8c990a-c207-5b86-a60f-860af295c0a9" data-goal-id="7f8c990a-c207-5b86-a60f-860af295c0a9" data-page-number="6" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-title"><a class="goal-self-link" href="#goal-7f8c990a-c207-5b86-a60f-860af295c0a9">Copolymere verstehen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>7f8c990a-c207-5b86-a60f-860af295c0a9</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:cb7e091182888cf1d70312a46bd0a39e44150e374f9f41227d6d52369b3c5ae1" data-rendered-digest="sha256:895f172eb42b106a09763731aff4e3d2e1bf59a14d31e3424ed581751ad8d61a" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/7f8c990a-c207-5b86-a60f-860af295c0a9/7f8c990a-c207-5b86-a60f-860af295c0a9.p2-20261224.png" alt="Blaue Kugeln stehen für Styrolbausteine, rote für Butadienbausteine. Über dem zerbrochenen Becher aus hartem, sprödem Polystyrol zeigt der Kettenausschnitt des Homopolymers acht blaue Kugeln. Beim Reifen zeigt die Kette des zähen, elastischen Styrol-Butadien-Kautschuks sechs rote und zwei blaue Kugeln in zufälliger Folge, also zwei Bausteinsorten in derselben Kette. Zwei weitere Copolymerketten zeigen je vier blaue und vier rote Kugeln, einmal streng im Wechsel und einmal in zwei aufeinanderfolgenden Blöcken.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-description-heading">
+        <p class="section-heading" id="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Aufbau und Eigenschaften einfacher Copolymere erläutern und Vorteile gegenüber Homopolymeren diskutieren.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-requires-heading">
+          <p class="section-heading" id="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-reverse-heading">
+          <p class="section-heading" id="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-3e9eb5d0-3407-5a1e-9492-ad87f98d303d" rel="noreferrer noopener"><span>Kunststoffe einteilen</span> <code>3e9eb5d0-3407-5a1e-9492-ad87f98d303d</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-6eb14e47-187c-5ba1-8b08-a0ee95ad88a9" rel="noreferrer noopener"><span>Radikalische Polymerisation beschreiben</span> <code>6eb14e47-187c-5ba1-8b08-a0ee95ad88a9</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-7f8c990a-c207-5b86-a60f-860af295c0a9-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-05447e4b-7115-5dc2-bd00-8eb6a7ff38d5" rel="noreferrer noopener"><span>Eine neue Blase für den Fußball</span> <code>05447e4b-7115-5dc2-bd00-8eb6a7ff38d5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-14577339-9e0c-5b44-8e47-91e1a4947367" rel="noreferrer noopener"><span>HE-GK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>14577339-9e0c-5b44-8e47-91e1a4947367</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-32705a3a-9b7f-5cc0-ba41-881d13d0c45b" rel="noreferrer noopener"><span>HE-LK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>32705a3a-9b7f-5cc0-ba41-881d13d0c45b</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 6 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:2769efa9c7aa3bc036242aac3f154ac1094e2b91041cb8a95b099a82314860ca</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=7f8c990a-c207-5b86-a60f-860af295c0a9&amp;goalFingerprint=sha256%3A2769efa9c7aa3bc036242aac3f154ac1094e2b91041cb8a95b099a82314860ca&amp;pageFingerprint=sha256%3A24c69398b1955c97e2eba4ebaf912d9e9408ae2c9bdd64a5da82cdd920a8fbfa&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=6" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe" data-goal-id="73cbd4d8-5da1-5e54-85ce-c88e7b1613fe" data-page-number="7" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-title"><a class="goal-self-link" href="#goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe">Leitfähige Kunststoffe über konjugierte Systeme erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>73cbd4d8-5da1-5e54-85ce-c88e7b1613fe</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:d32146a4c871399725ca2e7407e3eefe180c5e35daf2bd92a31c4e1a8cb9ea01" data-rendered-digest="sha256:f8b2e26e1155ec89257881ba7825db8c0b6a4a03d55429ab203ac449b4b12117" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/73cbd4d8-5da1-5e54-85ce-c88e7b1613fe/73cbd4d8-5da1-5e54-85ce-c88e7b1613fe.p2-20261224.png" alt="Feld 1 zeigt die neutrale Polyacetylenkette –CH=CH–CH=CH– mit einem gemeinsamen π-System und wenigen beweglichen Ladungsträgern. Feld 2 zeigt zwei Arten der Dotierung mit je drei Ladungssymbolen. Gibt die Kette Elektronen ab, entstehen positive Löcher, nimmt sie Elektronen auf, trägt sie zusätzliche negative Ladung. In Feld 3 wandern die jeweils drei dargestellten Löcher auf zwei Ketten nach rechts und können zwischen den Ketten springen, sodass im geschlossenen Stromkreis die Lampe leuchtet.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-description-heading">
+        <p class="section-heading" id="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann die elektrische Leitfähigkeit ausgewählter Kunststoffe über ausgedehnte konjugierte Elektronensysteme in Polymermolekülen begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-requires-heading">
+          <p class="section-heading" id="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-reverse-heading">
+          <p class="section-heading" id="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-2652caef-b557-58b9-9b28-70db62625ce5" rel="noreferrer noopener"><span>Eigenschaftsprofile von Polymeren</span> <code>2652caef-b557-58b9-9b28-70db62625ce5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4bdbdf32-3021-5a0a-b412-b611166b2d21" rel="noreferrer noopener"><span>Benzolstruktur deuten</span> <code>4bdbdf32-3021-5a0a-b412-b611166b2d21</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-73cbd4d8-5da1-5e54-85ce-c88e7b1613fe-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-14f1fe97-0585-5738-845e-9c49173d8afa" rel="noreferrer noopener"><span>Leitfähige Kunststoffe anwenden und mit Metallen vergleichen</span> <code>14f1fe97-0585-5738-845e-9c49173d8afa</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 7 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:8530a8854e088ee36698ab1e65fc88c52eddfa5b0c6dd759d848afb4a5d0d994</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=73cbd4d8-5da1-5e54-85ce-c88e7b1613fe&amp;goalFingerprint=sha256%3A8530a8854e088ee36698ab1e65fc88c52eddfa5b0c6dd759d848afb4a5d0d994&amp;pageFingerprint=sha256%3A41f578dbfc944a61c0f2767ae1d158347082afd99d3d3d5dce50e2d33ae26e00&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=7" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964" data-goal-id="6eba90b5-d4a6-5625-be61-e7f30f7eb964" data-page-number="8" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-title"><a class="goal-self-link" href="#goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964">Kunststoff-Verarbeitungsverfahren beschreiben</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>6eba90b5-d4a6-5625-be61-e7f30f7eb964</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:e0fc8d90a10cc785a541dbb3a80332e6230f0addc41b33dd194e8db3973ec5a6" data-rendered-digest="sha256:bb2fa0bfdb05b612d0d2418dcda1f845fd38f146b2f47a4efc0121d3eec67304" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/6eba90b5-d4a6-5625-be61-e7f30f7eb964/6eba90b5-d4a6-5625-be61-e7f30f7eb964.p3-20261224.png" alt="Wie weich oder zäh muss der Thermoplast für das jeweilige Verfahren sein? Vier Felder zeigen je eine Maschine oder Form und ein gelbes Produkt. Beim Spritzgießen entsteht eine gerippte Dose, beim Tiefziehen legt sich eine erwärmte Platte über eine Form für eine Helmschale. Beim Kalandrieren drücken zwei Walzen die Masse zu einer Folienbahn, beim Extrudieren tritt ein hohles Rohr aus einer Düse aus.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-description-heading">
+        <p class="section-heading" id="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Verarbeitungsverfahren für Kunststoffe wie Spritzgießen, Tiefziehen, Kalandrieren und Extrudieren beschreiben und mit Materialeigenschaften verknüpfen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-requires-heading">
+          <p class="section-heading" id="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-reverse-heading">
+          <p class="section-heading" id="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-3aef6d91-04ff-5ec7-b92e-ccf330d9816a" rel="noreferrer noopener"><span>Thermisches Verhalten von Kunststoffen erklären</span> <code>3aef6d91-04ff-5ec7-b92e-ccf330d9816a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-2652caef-b557-58b9-9b28-70db62625ce5" rel="noreferrer noopener"><span>Eigenschaftsprofile von Polymeren</span> <code>2652caef-b557-58b9-9b28-70db62625ce5</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6eba90b5-d4a6-5625-be61-e7f30f7eb964-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-30dbd316-41c7-514b-85b4-7a77a4bc8b2c" rel="noreferrer noopener"><span>Vorschlag B (LK) - Vanillinbasierte Barrierefolie</span> <code>30dbd316-41c7-514b-85b4-7a77a4bc8b2c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-32705a3a-9b7f-5cc0-ba41-881d13d0c45b" rel="noreferrer noopener"><span>HE-LK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>32705a3a-9b7f-5cc0-ba41-881d13d0c45b</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-375b4b5d-d119-5317-b976-5a788dd371e8" rel="noreferrer noopener"><span>Die dünne Stelle im Schachkasten</span> <code>375b4b5d-d119-5317-b976-5a788dd371e8</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-37672991-f784-5223-a616-70e79b4cbcea" rel="noreferrer noopener"><span>Vorschlag B (GK) - PLA-Becher mit Vanillinbeschichtung</span> <code>37672991-f784-5223-a616-70e79b4cbcea</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-fbd8d2c6-343d-55f4-839d-427ec712b389" rel="noreferrer noopener"><span>Kunststoffprodukte mit passenden Verfahren formen</span> <code>fbd8d2c6-343d-55f4-839d-427ec712b389</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 8 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:98afcd0978d52897f8327602016470e3f4fb9eb7957ade37ab13f161349bf26a</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=6eba90b5-d4a6-5625-be61-e7f30f7eb964&amp;goalFingerprint=sha256%3A98afcd0978d52897f8327602016470e3f4fb9eb7957ade37ab13f161349bf26a&amp;pageFingerprint=sha256%3A7a1be42fbda9b81f51abac62df5202f5d8d0d780dedb1be7e261a51f28a92b78&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=8" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb" data-goal-id="0559cec7-330b-57f1-a409-31cf1b4ac9fb" data-page-number="9" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-title"><a class="goal-self-link" href="#goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb">Reaktionsbedingungen der Kunststoffsynthesen vergleichen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>0559cec7-330b-57f1-a409-31cf1b4ac9fb</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:dec8e5c661c6b92ec8134a828662a3f21beaec9ed54caa81144a96c3af7a4a19" data-rendered-digest="sha256:8aba0ba44090e4a03b61786c7b5bb62141ce826ae3dbe6cfd14e9c67f4ebf842" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/0559cec7-330b-57f1-a409-31cf1b4ac9fb/0559cec7-330b-57f1-a409-31cf1b4ac9fb.p2-20261224.png" alt="Links zeigt die radikalische Polymerisation drei blaue Bausteine, die sich nach dem Radikalstart zu einer Kette verbinden, wobei Wärme abzuführen ist. In der Mitte bilden zwei orange und zwei grüne Bausteine bei der Polykondensation eine durchgehende Polyesterkette. Je ein Tropfen unter den drei Verknüpfungen zeigt, wo Wasser entsteht, das abgeführt wird. Rechts verbinden sich bei der Polyaddition zu Polyurethan ein violetter und ein hellblauer Baustein ohne Wasserabspaltung, wobei man trocken arbeitet und Wärme abführt.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-description-heading">
+        <p class="section-heading" id="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an ausgewählten Beispielen die Reaktionsbedingungen von radikalischer Kettenpolymerisation, Polykondensation und Polyaddition vergleichen und die Unterschiede anhand der jeweiligen Gruppenreaktion sowie geeigneter Angaben zu Initiierung oder Katalyse, Temperatur und erforderlicher Reaktionsführung begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-requires-heading">
+          <p class="section-heading" id="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-reverse-heading">
+          <p class="section-heading" id="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-6eb14e47-187c-5ba1-8b08-a0ee95ad88a9" rel="noreferrer noopener"><span>Radikalische Polymerisation beschreiben</span> <code>6eb14e47-187c-5ba1-8b08-a0ee95ad88a9</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-9b942490-ad8f-52ba-8c5a-f8a9792b7db5" rel="noreferrer noopener"><span>Polykondensation verstehen</span> <code>9b942490-ad8f-52ba-8c5a-f8a9792b7db5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-f947cd04-952a-5a9d-9445-3ffc70e02c3c" rel="noreferrer noopener"><span>Polyadditionen analysieren (LK)</span> <code>f947cd04-952a-5a9d-9445-3ffc70e02c3c</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0559cec7-330b-57f1-a409-31cf1b4ac9fb-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-036701ad-a62f-5c91-bb68-9abc00802efb" rel="noreferrer noopener"><span>Drei Kunststoffsynthesen anhand ihrer Bedingungen vergleichen</span> <code>036701ad-a62f-5c91-bb68-9abc00802efb</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-7a78df29-c192-5b39-9b39-238b5e775f3f" rel="noreferrer noopener"><span>Eine dichte Zeltnaht</span> <code>7a78df29-c192-5b39-9b39-238b5e775f3f</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 9 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:f21035935682299b5272229b45b33b9bb3dfca1b36e3f5bcfd36ccdfcb5076f1</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=0559cec7-330b-57f1-a409-31cf1b4ac9fb&amp;goalFingerprint=sha256%3Af21035935682299b5272229b45b33b9bb3dfca1b36e3f5bcfd36ccdfcb5076f1&amp;pageFingerprint=sha256%3Aa7d02d6d6b43d78218a47ead7c47687a08707b500f57e8371f41a77f4f3aadb5&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=9" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3" data-goal-id="61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3" data-page-number="10" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-title"><a class="goal-self-link" href="#goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3">Farbstoffe im Alltag und Gesundheit bewerten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:5302cc09a2774fbdc889afa158124d39ccedde208b84935f352328c1d7fc3647" data-rendered-digest="sha256:d17664821bbb7a9f473981e6f10bc6e701f02e16b009f8125bdd03c7b862ae93" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3/61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3.p3-20261224.png" alt="Unter der Frage „Wie sicher ist der Farbstoff?“ zeigt eine Tüte orangefarbene Gummibärchen mit der Angabe „Farbstoff E 110“. Lupe, Waage und Bücher erinnern daran, den Stoff, die täglich aufgenommene Menge und die Befunde aus Fachquellen zu prüfen. Ein grüner Haken, ein gelbes und ein rotes Warndreieck stehen für geringes, mittleres und hohes Risiko. Welche Stufe für das Beispiel zutrifft, bleibt offen.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-description-heading">
+        <p class="section-heading" id="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann recherchieren, wie ausgewählte Farbstoffe im Alltag eingesetzt werden, und diesen Einsatz begründet bewerten, indem sie gesundheitliche Auswirkungen anhand belegter Befunde und der aufgenommenen Menge vergleicht und beurteilt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-requires-heading">
+          <p class="section-heading" id="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-reverse-heading">
+          <p class="section-heading" id="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-1df17884-96ae-57d7-9da9-dbebd082596f" rel="noreferrer noopener"><span>Chemische Handlungsoptionen kriteriengeleitet bewerten</span> <code>1df17884-96ae-57d7-9da9-dbebd082596f</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-36666b4a-97af-51fc-9983-56cdcc7a8229" rel="noreferrer noopener"><span>Chemische Quellen und Darstellungen kritisch prüfen</span> <code>36666b4a-97af-51fc-9983-56cdcc7a8229</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-522fa82a-1703-581c-a704-617a00cf6ea6" rel="noreferrer noopener"><span>Übung: Farbstoffe im Alltag und Gesundheit bewerten</span> <code>522fa82a-1703-581c-a704-617a00cf6ea6</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-e6080a48-b7d7-52f4-a419-5b204bd68a17" rel="noreferrer noopener"><span>Wie rot soll der Beerendrink sein?</span> <code>e6080a48-b7d7-52f4-a419-5b204bd68a17</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 10 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:8ebe6b42b4c70627e3f767a99f8763c770f820a0c749bf46a2384ec191862f2d</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3&amp;goalFingerprint=sha256%3A8ebe6b42b4c70627e3f767a99f8763c770f820a0c749bf46a2384ec191862f2d&amp;pageFingerprint=sha256%3A24003138fd9cd16aa000451ee35c9864a05ec06697691febc7cb4a3d1a099f0d&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=10" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-188bd684-e894-5753-8a50-798220b04d97" data-goal-id="188bd684-e894-5753-8a50-798220b04d97" data-page-number="11" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-188bd684-e894-5753-8a50-798220b04d97-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-188bd684-e894-5753-8a50-798220b04d97-title"><a class="goal-self-link" href="#goal-188bd684-e894-5753-8a50-798220b04d97">Farbstoffe als Motor der chemischen Industrie beurteilen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>188bd684-e894-5753-8a50-798220b04d97</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:c24b23558a9a6c68b04a0faecf16f0a789342a447c8a9c28c1a8b293d74b9f79" data-rendered-digest="sha256:2eb3e943a9cfc4206d978e9627a62bb0b532ffad73bbc636c14bc247c1edc565" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/188bd684-e894-5753-8a50-798220b04d97/188bd684-e894-5753-8a50-798220b04d97.p2-20261224.png" alt="Ein Glaskolben mit violetter Lösung und ein Stück Stoff stehen für Perkins Entdeckung des Farbstoffs Mauvein im Jahr 1856. Die kleine Fabrik daneben zeigt, dass Perkin 1857 eine Fabrik eröffnete. Bunte Stoffballen und eine größere Fabrik veranschaulichen den Einstieg von Bayer 1863 und BASF 1865 in die Farbstoffproduktion. Welche Rolle spielten Farbstoffe für die Chemieindustrie – Motor oder Mitläufer?">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-188bd684-e894-5753-8a50-798220b04d97-description-heading">
+        <p class="section-heading" id="goal-188bd684-e894-5753-8a50-798220b04d97-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann die wirtschaftliche Bedeutung der Farbstoffe für die Entwicklung der chemischen Industrie beurteilen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-188bd684-e894-5753-8a50-798220b04d97-requires-heading">
+          <p class="section-heading" id="goal-188bd684-e894-5753-8a50-798220b04d97-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-188bd684-e894-5753-8a50-798220b04d97-reverse-heading">
+          <p class="section-heading" id="goal-188bd684-e894-5753-8a50-798220b04d97-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-188bd684-e894-5753-8a50-798220b04d97-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-188bd684-e894-5753-8a50-798220b04d97-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-a9c22adc-b543-5b0c-a2d8-3189facdff08" rel="noreferrer noopener"><span>Warum Chemie? - Relevanz und Orientierung</span> <code>a9c22adc-b543-5b0c-a2d8-3189facdff08</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-188bd684-e894-5753-8a50-798220b04d97-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-188bd684-e894-5753-8a50-798220b04d97-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-065e8d8d-8f9d-5bd4-8d04-47176e320b0c" rel="noreferrer noopener"><span>Wie viel Rot soll bleiben?</span> <code>065e8d8d-8f9d-5bd4-8d04-47176e320b0c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9" rel="noreferrer noopener"><span>Übung: Farbstoffe als Motor der chemischen Industrie beurteilen</span> <code>7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 11 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:e87f813cff7a6d79e6985fd630f3d60f484542c1e8184d82b14b410bab1db3fe</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=188bd684-e894-5753-8a50-798220b04d97&amp;goalFingerprint=sha256%3Ae87f813cff7a6d79e6985fd630f3d60f484542c1e8184d82b14b410bab1db3fe&amp;pageFingerprint=sha256%3Ad0ce5f2d44ba3d573508430ba14041b1f26ad84fadd198ed611f5744db40e6a4&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=11" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-d815960a-21ab-5a42-8b23-ecd20d03db19" data-goal-id="d815960a-21ab-5a42-8b23-ecd20d03db19" data-page-number="12" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-title"><a class="goal-self-link" href="#goal-d815960a-21ab-5a42-8b23-ecd20d03db19">Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>d815960a-21ab-5a42-8b23-ecd20d03db19</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:7d199e447f44f83139d304dd6452209bb82ae7b75c1ef83cea3674c3c72f6422" data-rendered-digest="sha256:628d9c2332d848208c19150bbab5f2bdb3520689bfceec702de05777e42ec485" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/d815960a-21ab-5a42-8b23-ecd20d03db19/d815960a-21ab-5a42-8b23-ecd20d03db19.png" alt="Die Farbstoffforschung verbindet historische Herstellung, heutige Stoff- und Anwendungstests und offene Zukunftsfragen zu Wasser, Energie und gefärbten Textilien. Ein Fragezeichen kennzeichnet die künftigen Forschungsziele als unbewiesen; keine konkrete Farbstoffart oder Umweltbilanz ist identifiziert.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-description-heading">
+        <p class="section-heading" id="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an vorgegebenen Farbstoffbeispielen erläutern, wie anwendungsorientierte Forschung und Entwicklung historische Lösungswege, heutige Anwendungen und Prüfungen sowie begründete künftige Forschungsfragen verbindet, indem sie chemische Eigenschaften und Befunde auf die jeweiligen Anwendungsziele und Grenzen bezieht.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-requires-heading">
+          <p class="section-heading" id="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-reverse-heading">
+          <p class="section-heading" id="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-5a30273a-98d5-5163-bb16-c250b7ed4e7f" rel="noreferrer noopener"><span>Struktur-Eigenschafts-Zusammenhänge ableiten</span> <code>5a30273a-98d5-5163-bb16-c250b7ed4e7f</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d815960a-21ab-5a42-8b23-ecd20d03db19-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-065e8d8d-8f9d-5bd4-8d04-47176e320b0c" rel="noreferrer noopener"><span>Wie viel Rot soll bleiben?</span> <code>065e8d8d-8f9d-5bd4-8d04-47176e320b0c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-20ea3cd6-57b8-5809-b335-05d400975596" rel="noreferrer noopener"><span>Übung: Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären</span> <code>20ea3cd6-57b8-5809-b335-05d400975596</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 12 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:d4f8eaafad43a32599c19571592beaeb99e4f3403af2750c5ce6bb713798e592</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=d815960a-21ab-5a42-8b23-ecd20d03db19&amp;goalFingerprint=sha256%3Ad4f8eaafad43a32599c19571592beaeb99e4f3403af2750c5ce6bb713798e592&amp;pageFingerprint=sha256%3A44d7094a388b14d7d29d2d60f88fc719f0ee2a51857c9ba2a52a6833a5d17930&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=12" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a" data-goal-id="d72cbb62-0b65-5b9a-aece-70c23d4e618a" data-page-number="13" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-title"><a class="goal-self-link" href="#goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a">Organische Farbmittel nach Kriterien einteilen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>d72cbb62-0b65-5b9a-aece-70c23d4e618a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:e16b72a938cf70b56a9e477cbd834b9857fbbc000d1c3e7657822c68808a3400" data-rendered-digest="sha256:90642a7cf0d09cd9b51a0527996564b9e443898de5e11f4dd8d553bae0299084" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/d72cbb62-0b65-5b9a-aece-70c23d4e618a/d72cbb62-0b65-5b9a-aece-70c23d4e618a.p2-20261224.png" alt="Neben einer Karte mit blauem Farbaufstrich und grünem Zweig zeigt eine Tabelle vier Einordnungen von Indigo aus Pflanzen. Nach dem Molekülbau ist er ein Carbonylfarbstoff, nach der Herkunft ein Naturfarbstoff. In Wasser bleibt er praktisch ungelöst und zählt deshalb zu den Pigmenten. Nach der Färbemethode ist er ein Küpenfarbstoff.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-description-heading">
+        <p class="section-heading" id="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann ausgewählte organische Farbmittelklassen anhand ausdrücklich benannter Kriterien vorstellen und gegebene Vertreter nachvollziehbar einteilen. Sie berücksichtigt dabei Azofarbstoffe und mindestens zwei weitere ausgewählte Farbstoffklassen und erläutert, wie Einteilungen nach Molekülstruktur, Löslichkeit, Herkunft, Färbemethode oder Verwendung unterschiedliche Zuordnungskriterien nutzen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-requires-heading">
+          <p class="section-heading" id="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-reverse-heading">
+          <p class="section-heading" id="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-7990387d-f254-5d3b-a589-a3e7ed9502a3" rel="noreferrer noopener"><span>Sauerstoffhaltige organische Stoffklassen einteilen</span> <code>7990387d-f254-5d3b-a589-a3e7ed9502a3</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4bdbdf32-3021-5a0a-b412-b611166b2d21" rel="noreferrer noopener"><span>Benzolstruktur deuten</span> <code>4bdbdf32-3021-5a0a-b412-b611166b2d21</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d72cbb62-0b65-5b9a-aece-70c23d4e618a-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-000af080-6908-5c7b-b792-a91796968022" rel="noreferrer noopener"><span>Übung: Organische Farbmittel nach Kriterien einteilen</span> <code>000af080-6908-5c7b-b792-a91796968022</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-9aeac7ba-7bcd-54e1-ba8b-704a65018190" rel="noreferrer noopener"><span>Die Schubladen im Museum</span> <code>9aeac7ba-7bcd-54e1-ba8b-704a65018190</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 13 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:edfb0b1b1399d86865d83fec9ce956437a985e7781ef20792da4187085172733</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=d72cbb62-0b65-5b9a-aece-70c23d4e618a&amp;goalFingerprint=sha256%3Aedfb0b1b1399d86865d83fec9ce956437a985e7781ef20792da4187085172733&amp;pageFingerprint=sha256%3A399e652a3555c8092dd30bdb94d36ad17898399e7f9834d7a53751bcb5e44cc6&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=13" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-981242bb-a729-5701-b02d-c2f7f489e5af" data-goal-id="981242bb-a729-5701-b02d-c2f7f489e5af" data-page-number="14" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-981242bb-a729-5701-b02d-c2f7f489e5af-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-981242bb-a729-5701-b02d-c2f7f489e5af-title"><a class="goal-self-link" href="#goal-981242bb-a729-5701-b02d-c2f7f489e5af">Azofarbstoff-Synthese mechanistisch darstellen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>981242bb-a729-5701-b02d-c2f7f489e5af</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:a004f7bd97c3589e14c4585847b6451a9913eab1a6b71b3a9187c31f7b75c8bd" data-rendered-digest="sha256:c69e057aa61602cef53348fd5f0e98e9ace3a45c4823994783ceb191d074a778" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/981242bb-a729-5701-b02d-c2f7f489e5af/981242bb-a729-5701-b02d-c2f7f489e5af.png" alt="Drei große Restformeln Ar–NH₂, [Ar–N≡N]⁺ und Ar–N=N–Ar′ zeigen Diazotierung mit HNO₂/H⁺ und anschließende Azokupplung mit Ar′–H unter Protonenabgabe. Ar und Ar′ stehen für aromatische Reste. Die Darstellung ist eine vereinfachte Route ohne alle Zwischenstufen und volle Stoffbilanz.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-981242bb-a729-5701-b02d-c2f7f489e5af-description-heading">
+        <p class="section-heading" id="goal-981242bb-a729-5701-b02d-c2f7f489e5af-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann die vollständige Syntheseroute eines Azofarbstoffs aus einem aromatischen primären Amin über Diazotierung und anschließende Azokupplung auf Teilchenebene mechanistisch darstellen und den Bindungsaufbau sowie die Atom- und Ladungsbilanz erklären.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-981242bb-a729-5701-b02d-c2f7f489e5af-requires-heading">
+          <p class="section-heading" id="goal-981242bb-a729-5701-b02d-c2f7f489e5af-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-981242bb-a729-5701-b02d-c2f7f489e5af-reverse-heading">
+          <p class="section-heading" id="goal-981242bb-a729-5701-b02d-c2f7f489e5af-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-981242bb-a729-5701-b02d-c2f7f489e5af-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-981242bb-a729-5701-b02d-c2f7f489e5af-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-17ab1148-7383-5cab-8b91-73aff795f1e4" rel="noreferrer noopener"><span>Elektrophile Substitution am Aromaten modellieren</span> <code>17ab1148-7383-5cab-8b91-73aff795f1e4</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4b9810b0-5d3d-59d8-a948-c3f6dd6303c7" rel="noreferrer noopener"><span>Acidität und Basizität mit induktiven und mesomeren Effekten begründen</span> <code>4b9810b0-5d3d-59d8-a948-c3f6dd6303c7</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-981242bb-a729-5701-b02d-c2f7f489e5af-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-981242bb-a729-5701-b02d-c2f7f489e5af-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-540a050a-0a38-5d8d-9f6b-997509a1f8e0" rel="noreferrer noopener"><span>Übung: Azofarbstoff-Synthese mechanistisch darstellen</span> <code>540a050a-0a38-5d8d-9f6b-997509a1f8e0</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-7fcf9286-f40d-5738-b2ae-0e1296e13204" rel="noreferrer noopener"><span>Welches Atom sitzt wo?</span> <code>7fcf9286-f40d-5738-b2ae-0e1296e13204</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 14 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:0be58bf33fa05f1b9682c236c8120bed257db35e3ea4b8d6333364670b55d5e4</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=981242bb-a729-5701-b02d-c2f7f489e5af&amp;goalFingerprint=sha256%3A0be58bf33fa05f1b9682c236c8120bed257db35e3ea4b8d6333364670b55d5e4&amp;pageFingerprint=sha256%3A71778798217a2be1852317908331bc73d665945e21087d886a5378220106ece7&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=14" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7" data-goal-id="e62c6c58-b688-59c3-8ac5-2cfc26ac22d7" data-page-number="15" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-title"><a class="goal-self-link" href="#goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7">Arrhenius-Beziehung anwenden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>e62c6c58-b688-59c3-8ac5-2cfc26ac22d7</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:daf72181ac2082245a570be1f09d31f1eefaffe876eb74af30b6b12a95754534" data-rendered-digest="sha256:ac13dd267df8b9084efa15d601a699001f35b6974546bf5497ac2d7ff61158df" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/e62c6c58-b688-59c3-8ac5-2cfc26ac22d7/e62c6c58-b688-59c3-8ac5-2cfc26ac22d7.p3-20261224.png" alt="Bei 318 K beträgt k im roten Messpunkt 4,98 · 10⁻⁴ s⁻¹, bei 298 K im grünen Messpunkt 3,46 · 10⁻⁵ s⁻¹. Die fallende Gerade zeigt ln(k) von −7 bis −11 in Einerschritten gegen 1/T von 0,0031 bis 0,0034 K⁻¹ in Schritten von 0,0001 K⁻¹. Im Steigungsdreieck nimmt ln(k) um 2,667 ab, während 1/T um 0,000211 K⁻¹ zunimmt. Aus den ungerundeten Differenzen folgt die Steigung m = Δln(k)/Δ(1/T) ≈ −12 636 K und damit die Aktivierungsenergie E_A = −m · R ≈ 105 kJ/mol.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-description-heading">
+        <p class="section-heading" id="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann aus der Temperaturabhängigkeit von Geschwindigkeitskonstanten mithilfe der Arrhenius-Beziehung Aktivierungsenergien ermitteln und unter den angegebenen Modellannahmen deuten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-requires-heading">
+          <p class="section-heading" id="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-reverse-heading">
+          <p class="section-heading" id="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-3ce81f96-4fbb-5022-88b7-337a000315ed" rel="noreferrer noopener"><span>Einflussfaktoren diskutieren</span> <code>3ce81f96-4fbb-5022-88b7-337a000315ed</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e62c6c58-b688-59c3-8ac5-2cfc26ac22d7-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-50ea4d12-6da8-5a56-a79f-f518e105efd7" rel="noreferrer noopener"><span>Arrhenius-Beziehung und lineare Steigung abrufen</span> <code>50ea4d12-6da8-5a56-a79f-f518e105efd7</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-5b5ece8f-1559-547b-a1d1-3b5511446c70" rel="noreferrer noopener"><span>Prüfung: Kinetikmodelle und Arrhenius</span> <code>5b5ece8f-1559-547b-a1d1-3b5511446c70</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-b21664b0-898c-5945-832c-d5fb8181305f" rel="noreferrer noopener"><span>Zweimal derselbe Messwert</span> <code>b21664b0-898c-5945-832c-d5fb8181305f</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 15 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:2f91105c9135b752d1c7f19bc0a8e2e9c8d9237433558477ff6c1448d6bcc598</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=e62c6c58-b688-59c3-8ac5-2cfc26ac22d7&amp;goalFingerprint=sha256%3A2f91105c9135b752d1c7f19bc0a8e2e9c8d9237433558477ff6c1448d6bcc598&amp;pageFingerprint=sha256%3A46446cda6d18fcfd99706c3841e0de8d8bb416243d46376fa125c9374220408f&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=15" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc" data-goal-id="16f0dc69-6da8-5751-a00e-abbc1c882dbc" data-page-number="16" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-title"><a class="goal-self-link" href="#goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc">Katalyseformen vergleichen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>16f0dc69-6da8-5751-a00e-abbc1c882dbc</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:549b731e37d443687a1784cfd1a8367eb70a4967b841b42ed9ad092a06e357dc" data-rendered-digest="sha256:aa8124868cf8171a64be64562adc179eb6771ecd37f231c5f92597db88bad13c" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/16f0dc69-6da8-5751-a00e-abbc1c882dbc/16f0dc69-6da8-5751-a00e-abbc1c882dbc.p2-20261224.png" alt="Das Diagramm zeigt die Energie in kJ/mol entlang des Reaktionsverlaufs. Ohne Katalysator gibt es einen hohen Gipfel, mit Katalysator zwei niedrigere bei gleichem Anfang und Ende. Die Aktivierungsbarriere sinkt, die Gleichgewichtslage bleibt gleich. Bei homogener Katalyse sind Edukte und Katalysator in einer Phase, bei heterogener treffen sie an der Grenze zweier Phasen aufeinander, und ins aktive Zentrum des Enzyms passt nur eines der beiden gezeigten Substrate.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-description-heading">
+        <p class="section-heading" id="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann homogene und heterogene Katalyse sowie Enzymkatalyse anhand ihrer Reaktionswege und der Absenkung von Aktivierungsbarrieren begründet vergleichen und dabei Phasenlage und Enzymspezifität unterscheiden.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-requires-heading">
+          <p class="section-heading" id="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-reverse-heading">
+          <p class="section-heading" id="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-d9cce642-4f89-57f8-832a-abeb62586195" rel="noreferrer noopener"><span>Einfluss von Katalysatoren auf das Gleichgewicht erklären</span> <code>d9cce642-4f89-57f8-832a-abeb62586195</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-16f0dc69-6da8-5751-a00e-abbc1c882dbc-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-32705a3a-9b7f-5cc0-ba41-881d13d0c45b" rel="noreferrer noopener"><span>HE-LK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>32705a3a-9b7f-5cc0-ba41-881d13d0c45b</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-d4fb9483-d6f7-5e1f-a337-f10e520d01b5" rel="noreferrer noopener"><span>Ein Stück fehlt am Eiweiß</span> <code>d4fb9483-d6f7-5e1f-a337-f10e520d01b5</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 16 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:24aaf9cfe407f86c37ad4256e1eb2b5dc3dba49d3b831ff73acf1596f3695f40</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=16f0dc69-6da8-5751-a00e-abbc1c882dbc&amp;goalFingerprint=sha256%3A24aaf9cfe407f86c37ad4256e1eb2b5dc3dba49d3b831ff73acf1596f3695f40&amp;pageFingerprint=sha256%3Aa24c25242d90e721aeddaec67807b273671988af7d872b057cc5273ecc3d7219&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=16" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef" data-goal-id="5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef" data-page-number="17" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-title"><a class="goal-self-link" href="#goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef">Autokatalysen untersuchen (LK)</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:6271dceaed0a60f01513c7193fc880040b737c023fb8c67cbf078a1802bff4db" data-rendered-digest="sha256:c897f4f7651ccc2e630aaa75a7d036a3aed1b8207fd38f3eac22fcac116c486f" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef/5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef.p4-20261224.png" alt="Zwei Pfeile führen von Permanganat und Oxalsäure in ein Becherglas mit violetter, saurer Lösung. Es entstehen CO₂, H₂O und Mn²⁺, und der grüne Rückpfeil zeigt, dass Mn²⁺ die eigene Bildungsreaktion beschleunigt. Rechts sinkt die Permanganatkonzentration c(MnO₄⁻) erst langsam, dann schnell und zuletzt wieder langsam. Bei 0, 20, 40, 60, 80 und 100 s beträgt sie der Reihe nach 1,20, 1,16, 0,94, 0,26, 0,04 und 0,00 mmol/L.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-description-heading">
+        <p class="section-heading" id="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann den Verlauf einer autokatalytischen Reaktion wie Oxalsäure mit Permanganat analysieren.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-requires-heading">
+          <p class="section-heading" id="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-reverse-heading">
+          <p class="section-heading" id="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-3ce81f96-4fbb-5022-88b7-337a000315ed" rel="noreferrer noopener"><span>Einflussfaktoren diskutieren</span> <code>3ce81f96-4fbb-5022-88b7-337a000315ed</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-32705a3a-9b7f-5cc0-ba41-881d13d0c45b" rel="noreferrer noopener"><span>HE-LK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>32705a3a-9b7f-5cc0-ba41-881d13d0c45b</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-d4fb9483-d6f7-5e1f-a337-f10e520d01b5" rel="noreferrer noopener"><span>Ein Stück fehlt am Eiweiß</span> <code>d4fb9483-d6f7-5e1f-a337-f10e520d01b5</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 17 von 17</span>
+      <span>Buch-Digest <code>sha256:907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:918203593c3ef631351ccc773d9a9aafd701375585a69fdf21b51016dc1d07c3</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-zeilen-20261225-v46-book&amp;edition=curricular-atomic-v1&amp;goalId=5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef&amp;goalFingerprint=sha256%3A918203593c3ef631351ccc773d9a9aafd701375585a69fdf21b51016dc1d07c3&amp;pageFingerprint=sha256%3A17557713dcda1d90b18c951ef374218e666c3e9ae00f059044b85fe00e54d49e&amp;bookDigest=sha256%3A907807bc0293d9100b35ea7b5e54bc7e4fdb5a0441dc0880d064f00c0acf8b5d&amp;page=17" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

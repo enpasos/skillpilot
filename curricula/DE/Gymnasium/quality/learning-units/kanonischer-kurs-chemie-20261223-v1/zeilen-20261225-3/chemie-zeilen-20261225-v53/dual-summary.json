@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:0fdc0911e80b39d46af1e4aed1fd5e0c257b802f7ae54df7333b9de54d64456b",
+  "reviewInputFingerprint": "sha256:8f8d53f19cd345942fea90eaa5983677c5298d535c2448204bfca4bcc86f7358",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "chemie-zeilen-20261225-v53-a",
+      "roundId": "chemie-zeilen-20261225-v53-first-pass-a",
+      "independenceGroupId": "chemie-zeilen-20261225-v53-independent-a",
+      "runIds": [
+        "chemie-zeilen-20261225-v53-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "chemie-zeilen-20261225-v53-b",
+      "roundId": "chemie-zeilen-20261225-v53-first-pass-b",
+      "independenceGroupId": "chemie-zeilen-20261225-v53-independent-b",
+      "runIds": [
+        "chemie-zeilen-20261225-v53-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6.3 Astra (gpt-6.3-astra)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
+      "firstRecordId": "chemie-zeilen-20261225-v53-first-pass-a.batch-001-claude-197bc2c5-835e-59e7-9263-5684e89799cc",
+      "secondRecordId": "chemie-zeilen-20261225-v53-first-pass-b.batch-001-codex-197bc2c5-835e-59e7-9263-5684e89799cc",
+      "firstRunId": "chemie-zeilen-20261225-v53-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-zeilen-20261225-v53-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

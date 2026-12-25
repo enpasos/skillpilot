@@ -125,8 +125,12 @@ needs a supervised experiment stands behind the closing task of its block
 (`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
 goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
 further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions), and all 263 have M9. A Land requires such a goal
-only where its official row names it. The other official rows of the Länder are matched more exactly next,
-and the closing tasks enter the Land views with that step.
+only where its official row names it. All 6186 official rows of the Länder have been read
+again since then (`*.row-reading-20261225.review.json`). A mapping file with `replacesEarlierMappings: true` replaces the
+earlier entries of exactly the rows it decides. This settles what is compulsory. The Länder a goal applies in still
+follow all entries, so no goal leaves a Land. The compulsory goals of every Land follow this reading, and
+`python3 scripts/place_course_tasks_in_land_views.py chemie --write` places the closing tasks of the course where a Land requires all
+goals of a block. About 400 rows still lack a fitting goal, and their entry says what is missing.
 
 **Biology up to M9 (25 December 2026).** Biology takes the same way as Chemistry and is led by its own [working plan](docs/dev/m9-biologie.md). The canonical
 course is cut in `scripts/config/canonical-course-biologie.json` (167 blocks, 410 goals). The KMK standards decide the

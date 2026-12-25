@@ -1,4 +1,4 @@
-import type { CurriculumQualityFilter, CurriculumQualityStatus } from './curriculumQualityStatus'
+import type { BuildingBlockProgress, CurriculumQualityFilter, CurriculumQualityStatus } from './curriculumQualityStatus'
 import { courseQualityMaturityLevels } from './curriculumQualityStatus'
 export type {
   CurriculumHumanTrial, CurriculumQualityFilter, CurriculumQualityProjection, CurriculumQualityStatus,
@@ -11,7 +11,7 @@ export const isMaturityLevel = (value: unknown): value is MaturityLevel =>
   maturityOrder.includes(value as MaturityLevel)
 
 // The colour identifies the level in both themes. Evidence is shown separately.
-export const maturityClass: Record<MaturityLevel | 'M8', string> = {
+export const maturityClass: Record<MaturityLevel | 'M8' | 'M9', string> = {
   M0: 'border-[#cbd5d0] bg-[#f1f4f2] text-[#33413a] dark:border-[#57635d] dark:bg-[#242b27] dark:text-[#e2e9e5]',
   M1: 'border-[#a7d7b6] bg-[#e2f6e8] text-[#123d27]',
   M2: 'border-[#89c99e] bg-[#c4edcf] text-[#123d27]',
@@ -21,6 +21,7 @@ export const maturityClass: Record<MaturityLevel | 'M8', string> = {
   M6: 'border-[#16683b] bg-[#21804b] text-[#ffffff] dark:border-[#70be8e]',
   M7: 'border-[#0f5132] bg-[#16633c] text-[#ffffff] dark:border-[#60ac7e]',
   M8: 'border-[#083923] bg-[#0b442b] text-[#ffffff] dark:border-[#52966e]',
+  M9: 'border-[#02150c] bg-[#042818] text-[#ffffff] dark:border-[#8fd0a8]',
 }
 
 const criteria = {
@@ -33,6 +34,7 @@ const criteria = {
     M6: 'Ist je Lernziel klar, welche Karten nötig sind und wo sie erscheinen?',
     M7: 'Ist jedes fachliche Lernziel klar abgegrenzt? Passen Erklärung, Verständnisnachweis, Karten und Bilder dazu?',
     M8: 'Steht die Karte des ganzen Kurses, mit einer Aufgabe für jeden Baustein und allem Nötigen davor?',
+    M9: 'Führt jeder Baustein vom Vorwissen bis zur allein gelösten Abschlussaufgabe? Ist der Weg im Chat durchgespielt?',
   },
   en: {
     M1: 'Is the scope defined and are the sources traceable?',
@@ -43,6 +45,7 @@ const criteria = {
     M6: 'Is it clear which recall cards each goal needs and where learners can see them?',
     M7: 'Is each subject learning goal clearly defined? Have its explanation, checks for understanding, recall cards and images been reviewed?',
     M8: 'Does the map of the whole course stand, with a task for each building block and everything it needs before it?',
+    M9: 'Does every building block lead from prior knowledge to a closing task solved alone? Has the path been walked through in chat?',
   },
 } as const
 
@@ -50,8 +53,9 @@ export const maturityCopy = {
   de: {
     label: 'QS-Reifegrad', routeLabel: 'Routenprüfung', subjectStatusTitle: 'Qualität pro Fach',
     goals: 'Ziele', atomicGoals: 'atomar', warnings: 'Warnungen', failures: 'Fehler',
-    legendTitle: 'Was bedeuten M0–M8?', unknown: 'Prüfstand nicht verfügbar',
-    planned: 'Geplant',
+    legendTitle: 'Was bedeuten M0–M9?', unknown: 'Prüfstand nicht verfügbar',
+    // Beyond the levels of a subject: M8 for a whole course, M9 for each of its building blocks.
+    beyond: { M8: 'Geplant', M9: 'Je Baustein' },
     legend: {
       M0: 'Ein verlässlicher Prüfstand liegt noch nicht vor.',
       ...criteria.de,
@@ -61,8 +65,8 @@ export const maturityCopy = {
   en: {
     label: 'QA maturity', routeLabel: 'Route checks', subjectStatusTitle: 'Quality by subject',
     goals: 'goals', atomicGoals: 'atomic', warnings: 'warnings', failures: 'failures',
-    legendTitle: 'What do M0–M8 mean?', unknown: 'Quality evidence unavailable',
-    planned: 'Planned',
+    legendTitle: 'What do M0–M9 mean?', unknown: 'Quality evidence unavailable',
+    beyond: { M8: 'Planned', M9: 'Per building block' },
     legend: {
       M0: 'No reliable QA baseline is available yet.',
       ...criteria.en,
@@ -70,10 +74,13 @@ export const maturityCopy = {
     },
   },
 } as const
+/** M9 is awarded to the single building block first, so its count says how far a course or subject has come. */
+export const buildingBlockProgressText = ({ blocks, awardedBlocks }: BuildingBlockProgress, language: 'de' | 'en') =>
+  language === 'de' ? `${awardedBlocks} von ${blocks} Bausteinen auf M9` : `${awardedBlocks} of ${blocks} building blocks on M9`
 export const courseMaturityOrder = courseQualityMaturityLevels
 export const courseMaturityCopy = {
   de: {
-    title: 'Kurs-Meilensteine M1–M8',
+    title: 'Kurs-Meilensteine M1–M9',
     label: 'QS des Kurses',
     verified: 'Belegt', partial: 'Teilweise belegt', notEvidenced: 'Noch nicht belegt',
     planned: 'Geplant', stale: 'Nachweise veraltet', unavailable: 'Prüfstand nicht verfügbar',
@@ -94,10 +101,11 @@ export const courseMaturityCopy = {
       M6: 'Lernkarten',
       M7: 'Vertiefte Zielprüfung',
       M8: 'Die Karte steht',
+      M9: 'Das Lernen trägt',
     },
   },
   en: {
-    title: 'Course milestones M1–M8',
+    title: 'Course milestones M1–M9',
     label: 'Course QA',
     verified: 'Evidenced', partial: 'Partly evidenced', notEvidenced: 'Not yet evidenced',
     planned: 'Planned', stale: 'Evidence outdated', unavailable: 'Quality evidence unavailable',
@@ -118,6 +126,7 @@ export const courseMaturityCopy = {
       M6: 'Recall cards',
       M7: 'In-depth goal review',
       M8: 'The map stands',
+      M9: 'The learning holds',
     },
   },
 } as const

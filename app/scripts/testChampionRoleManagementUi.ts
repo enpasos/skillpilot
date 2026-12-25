@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { chromium } from 'playwright'
 import { startViteTestServer } from './viteTestServer'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
-import { centralMaturityEvidenceUrl, courseQualityMaturityLevels } from '../src/utils/curriculumQualityStatus'
+import { centralLearningEvidenceUrl, centralMaturityEvidenceUrl, courseQualityMaturityLevels } from '../src/utils/curriculumQualityStatus'
 import type { ChampionRole } from '../src/components/ChampionRoleManager'
 import type { ChampionTrial } from '../src/components/CurriculumChampionTrialControls'
 
@@ -77,9 +77,10 @@ try {
           goals: 1000, atomicGoals: 900, warnings: 0, failures: 0,
         })) },
       { curriculumId: COURSE, title: COURSE_TITLE, titleEn: 'Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)',
-        courseQualityProfile: { profileId: 'unit-course-v1', scope: 'full', bindingStatus: 'current', highestVerifiedLevel: 'M8',
+        courseQualityProfile: { profileId: 'unit-course-v1', scope: 'full', bindingStatus: 'current', highestVerifiedLevel: 'M9',
+          buildingBlocks: { blocks: 38, awardedBlocks: 38 },
           levels: courseQualityMaturityLevels.map(level => ({ level, status: 'verified',
-            evidence: [level === 'M8' ? centralMaturityEvidenceUrl : 'https://example.test/course-review'] })),
+            evidence: [level === 'M8' ? centralMaturityEvidenceUrl : level === 'M9' ? centralLearningEvidenceUrl : 'https://example.test/course-review'] })),
           centralAward: { rulesVersion: 'learning-unit-quality-v2', offeringId: COURSE,
             contentSha256: 'sha256:' + 'a'.repeat(64), projectionSha256: 'sha256:' + 'b'.repeat(64),
             evidenceSha256: 'sha256:' + 'c'.repeat(64), units: 41, understandingGoals: 114, assessments: 37 } },
@@ -199,7 +200,7 @@ try {
   // Here too the notice comes before the roles are read again.
   await cards.filter({ hasText: `${COURSE_TITLE} · Gesamtes Curriculum` }).getByText('Maschinelle QS', { exact: true }).waitFor()
   assert.equal(await cards.count(), 3, 'the new role is listed')
-  assert.equal(await area.locator('[data-course-maturity="M8"]').count(), 1, 'only the complete current course role gets M8')
+  assert.equal(await area.locator('[data-course-maturity="M9"]').count(), 1, 'only the complete current course role gets M9')
   if (shots) await area.screenshot({ path: `${shots}/5-role-added.png` })
 
   // A scope the account already holds cannot be chosen again.
@@ -221,9 +222,9 @@ try {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.reload()
   const englishArea = page.getByRole('region', { name: 'My Champion roles', exact: true })
-  const englishBadge = englishArea.locator('[data-course-maturity="M8"]')
+  const englishBadge = englishArea.locator('[data-course-maturity="M9"]')
   await englishBadge.waitFor()
-  assert.match(await englishBadge.getAttribute('aria-label') ?? '', /Course QA M8.*Full course/)
+  assert.match(await englishBadge.getAttribute('aria-label') ?? '', /Course QA M9.*Full course/)
   await englishArea.getByRole('button', { name: 'Add a role', exact: true }).click()
   await englishArea.getByRole('radio', { name: /^Linear Algebra · aligned with MIT 18\.06/ }).check()
   await englishArea.getByTestId('champion-role-summary').getByText('You take on: Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare) · Entire curriculum', { exact: true }).waitFor()
