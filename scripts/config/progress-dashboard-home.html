@@ -406,6 +406,7 @@ footer {padding:18px 0 32px}
   <nav id="courses" hidden aria-label="Kurs wählen">
     <a href="?seite=gesamt" data-course="school">Mathematik und Physik</a>
     <a href="?kurs=chemie" data-course="chemistry">Chemie</a>
+    <a href="?kurs=biologie" data-course="biology">Biologie</a>
     <a href="?kurs=lineare-algebra" data-course="linearAlgebra">Lineare Algebra</a>
   </nav>
   <noscript>Bitte JavaScript aktivieren, um den Fortschritt zu sehen.</noscript>
@@ -822,7 +823,7 @@ function goalSprint({current,proposal}) {
 const labels = ['leer','angefangen','alle Teile da','abgenommen']
 const view = new URLSearchParams(location.search).get('seite') || 'gesamt'
 let selectedBlock, deadline
-const requestedCourse = {'lineare-algebra':'linearAlgebra',chemie:'chemistry'}[new URLSearchParams(location.search).get('kurs')]
+const requestedCourse = {'lineare-algebra':'linearAlgebra',chemie:'chemistry',biologie:'biology'}[new URLSearchParams(location.search).get('kurs')]
 function mathText(text) {
   return String(text ?? '').split(/(\$[^$]+\$)/).map(part => {
     if (!/^\$[^$]+\$$/.test(part)) return html(part.replaceAll('`',''))
@@ -1029,6 +1030,15 @@ function schoolDetails(b) {
 }
 function showSchool(o) {
   const {subjects,blocks,day,pace,packages,stages,total,rule,work} = o
+  $('overview').className='school-view'
+  if (!blocks.length) {
+    $('overview').innerHTML = `<div class="panel" id="school-work"><h2>Auf main liegt noch kein Baustein</h2>
+      <p>Der Kurs entsteht gerade. Die Zählung beginnt, sobald er auf main ist.</p>
+      <ul>${work.steps.map(step=>`<li>${html(step)}</li>`).join('')}</ul>
+      <span class="small">Lokaler Stand vom ${date(work.asOf,{dateStyle:'medium',timeStyle:'short'})} Uhr, zählt erst auf main</span></div>`
+    return
+  }
+  const alone = Object.keys(subjects).length===1
   // Where all blocks are read, only the walk in the chat is left and the pace counts M9.
   const chat = pace.goal===4
   const states = schoolLabels.map((_,i)=>blocks.filter(b=>b.state===i).length)
@@ -1051,7 +1061,6 @@ function showSchool(o) {
           <span class="small">Lokaler Stand vom ${date(work.asOf,{dateStyle:'medium',timeStyle:'short'})} Uhr, zählt erst auf main</span>`:''}</div>
         <div class="small">${share(p)}${i===active?'<b>in Arbeit</b> · ':''}${num(p.read)} von ${num(p.total)} geprüft, ${num(p.m9)} auf M9${
           p.left && !p.eta?'':'<br>'+(p.left && !chat?'geprüft ':'')+when(p)}</div></li>`
-  $('overview').className='school-view'
   $('overview').innerHTML = `
     <div class="panel">
       <div class="split"><h2><strong class="total">${num(total.m9)} von ${num(total.total)}</strong> Bausteinen auf M9</h2>
@@ -1060,7 +1069,7 @@ function showSchool(o) {
       <div class="legend">${legend.map(i=>`<span><i class="s${i}"></i><b>${num(states[i])}</b> ${schoolLabels[i]}</span>`).join('')}</div>
     </div>
     <div class="panel" id="school-work">
-      <div class="split"><h2>Woran wir gerade arbeiten</h2><span class="small">${chat?'Durchlauf im Chat, nach Kursteilen':'und was danach kommt, in dieser Reihenfolge'}</span></div>
+      <div class="split"><h2>Woran wir gerade arbeiten</h2><span class="small">${chat?'Durchlauf im Chat, nach Kursteilen':alone?'nach Kursteilen':'und was danach kommt, in dieser Reihenfolge'}</span></div>
       <ol class="packages">${packages.slice(0,shown).map(row).join('')}</ol>
       ${packages.length>shown?`<details class="small footnote"><summary>${arrow}${num(packages.length-shown)} weitere Pakete</summary>
         <ol class="packages" start="${shown+1}">${packages.slice(shown).map((p,i)=>row(p,i+shown)).join('')}</ol></details>`:''}
@@ -1072,13 +1081,13 @@ function showSchool(o) {
       <details class="small footnote" id="counting"><summary>${arrow}Wie wird gezählt?</summary>
         <p>M9 hat ein Baustein, wenn alle fünf Kriterien belegt sind: Lernweg, Abschlussaufgabe, Niveau, Durchlauf im Chat mit und ohne AutoPilot und unabhängige Abnahme. „Geprüft bis auf Chat“ heißt, dass die anderen vier erfüllt sind.</p>
         <p>Gezählt wird der ${githubLink('https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json','zentrale Bericht')} auf main. Ändert sich ein Baustein, verliert er seine Belege, bis sie erneuert sind.</p>
-        <p>Das Tempo zählt alle Bausteine, die seit dem ${date(pace.since,{dateStyle:'long'})} ${chat?'M9 erreicht haben':'bis auf den Chat geprüft sind'}, je Kalendertag. Ein Datum erscheint ab ${num(rule.sample)} solchen Bausteinen und ${num(rule.days)} Tagen und reicht höchstens zehnmal so weit wie das bisher Geschaffte. Darüber hinaus wäre es geraten.${chat?'':' Die Halbjahre folgen aufeinander, beide Fächer nebeneinander.'}</p>
+        <p>Das Tempo zählt alle Bausteine, die seit dem ${date(pace.since,{dateStyle:'long'})} ${chat?'M9 erreicht haben':'bis auf den Chat geprüft sind'}, je Kalendertag. Ein Datum erscheint ab ${num(rule.sample)} solchen Bausteinen und ${num(rule.days)} Tagen und reicht höchstens zehnmal so weit wie das bisher Geschaffte. Darüber hinaus wäre es geraten.${alone?'':' Die Halbjahre folgen aufeinander, beide Fächer nebeneinander.'}</p>
         <p>${chat?'Die Durchläufe im Chat sind im Datum enthalten.':'Das Datum gilt ohne die Durchläufe im Chat. M9 wird deshalb frühestens dann erreicht.'} Danach folgen die Prüfung des ganzen Kurses und vollständige Abituraufgaben.</p></details>
     </div>
     <div class="panel">
       <div class="split"><h2>Alle Bausteine</h2><span class="small">Ein Feld je Baustein. Antippen zeigt, was noch fehlt.</span></div>
       <div id="block-info" role="status"><strong>Was fehlt noch?</strong><br>Wähle ein Feld, um Leitfrage und offene Punkte zu sehen.</div>
-      <div class="blocks${chat?' single':''}"><span></span>${Object.entries(subjects).map(([key,name])=>`<strong>${name} · ${num(blocks.filter(b=>b.subject===key).length)}</strong>`).join('')}
+      <div class="blocks${alone?' single':''}"><span></span>${Object.entries(subjects).map(([key,name])=>`<strong>${name} · ${num(blocks.filter(b=>b.subject===key).length)}</strong>`).join('')}
       ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':/^\d+$/.test(t)?'Klasse '+t:t}</span>${Object.keys(subjects).map(key=>tiles(t,key)).join('')}`).join('')}</div>
     </div>`
   const input = $('deadline')
@@ -1128,7 +1137,7 @@ function switchPage(data) {
   $('overview').hidden = !active || page!=='gesamt'
   $('metrics').hidden = $('sprint').hidden = $('review').hidden = false
   const courses = $('courses')
-  courses.hidden = !(data.chemistry || data.linearAlgebra) || page!=='gesamt'
+  courses.hidden = !(data.chemistry || data.biology || data.linearAlgebra) || page!=='gesamt'
   Array.from(courses.children).forEach(a=>{
     const key = a.dataset.course
     a.hidden = key!=='school' && !data[key]
@@ -1145,7 +1154,7 @@ function switchPage(data) {
   $('sprint').hidden = page!=='rueckblick'
   $('review').hidden = page!=='rueckblick'
   if (page==='gesamt') {
-    const title = {linearAlgebra:'Lineare Algebra',chemistry:'Chemie'}[course]
+    const title = {linearAlgebra:'Lineare Algebra',chemistry:'Chemie',biology:'Biologie'}[course]
     if (title) {
       document.querySelector('.intro h1').textContent=title
       document.title=title+' · SkillPilot Fortschritt'
@@ -1222,7 +1231,7 @@ function render(data) {
 let revision = ''
 function update(data) {
   if (data?.root) {
-    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday,data.learningGoals,data.school,data.chemistry,data.linearAlgebra])
+    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday,data.learningGoals,data.school,data.chemistry,data.biology,data.linearAlgebra])
     if (revision !== key) {
       render(data)
       revision = key
