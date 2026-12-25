@@ -1,16 +1,21 @@
 Verdict: confirmed
-Edition: sha256:0f478c0732e062a8989dfbd0a3915efa895db06eafc7bf7c767b90a20de22f46
+Edition: sha256:753eb73403114630bfd51f8f39a8a26608d4669a8664baa86fdae6da570545a0
 
-Task and rubric: ask for the same. Each core is one performance; other valid plans, explanations and calculations are admitted.
+Task and rubric: ask for the same; every scored item is asked in the task.
 
 Omission scripts:
-- `plan-recordings-from-rest-through-the`: 9 of 12, pass mark 10, fails.
-- `explain-a-recorded-voltage-trace-using`: 9 of 12, pass mark 10, fails.
-- `infer-channel-behaviour-from-the-recovery`: 9 of 12, pass mark 10, fails.
-- `compare-stimulus-intensities-across-recordings-of`: 9 of 12, pass mark 10, fails.
+- `plan-recordings-from-rest-through-the`: 16 of 20, pass mark 17, fails.
+- `explain-a-recorded-voltage-trace-using`: 16 of 20, fails.
+- `infer-channel-behaviour-from-the-recovery`: 16 of 20, fails.
+- `compare-stimulus-intensities-across-recordings-of`: 16 of 20, fails.
+- `derive-frequency-coding-from-sodium-channels`: 16 of 20, fails.
 
-Typical misconception: a stronger stimulus gives taller impulses (or: more impulses counted means stronger, ignoring duration). Both miss the core of B: 9 of 12, fails. The pump-repolarises error misses the core of A2: fails.
+Typical misconception: stronger stimulus gives taller peaks; costs B or C (16). Pump causes repolarisation: costs A2 (16).
 
-Fair pass: everything understood, a small slip in every step (half a mark each): 4 x 2.5 = 10 of 12, passes.
+Fair pass: everything understood, half a mark lost in each of five steps: 17.5 of 20, passes.
 
 Remaining must fix: none.
+
+Should improve:
+- C core bundles saturation and "why height cannot show it"; a learner giving only "all-or-none" for height should clearly count.
+- A1 core bundles the plan and the justification of the readings.

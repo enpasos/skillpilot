@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:f97bc62d43bfdf5939eca5f072f809c26b3e4519035735b4e044bd8bfeec7719
+Edition: sha256:791252279ada0cc83c7c4e2009b76bdaecfeab7d91527055fba5ea2997ba57b8
 
 Task and rubric: ask for the same; every scored detail (8 chromosomes, one copy of each segment, later-origin exclusion, sperm without Y) is asked.
 

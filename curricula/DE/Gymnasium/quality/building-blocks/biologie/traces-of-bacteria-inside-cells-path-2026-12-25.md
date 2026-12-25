@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:304ebbe76285eb25c582fbbf2a0d7de2d7002d11e7a13c1544811650f5ccdc57
+Edition: sha256:36ccd251f029d49ba738628c190b448d102c2437044841d2f50fc745993eed66
 
 Path:
+- Goal text: confirmed. Goal 1 (classify as prokaryotic, plant, animal; justify by features) is taught, practised (D, E, F) and tested in A1. EN matches.
 - Goal 1: passable; nucleus vs. envelope-free DNA, wall, vacuole, chloroplast introduced; exercise applies it to new samples.
 - Goal 2: passable; envelope, pores, sacs, cristae, function; membrane-area argument practised in the exercise.
 - Goal 3: passable; model, evidence and limits stated; loss and transfer of genes and protein import named.

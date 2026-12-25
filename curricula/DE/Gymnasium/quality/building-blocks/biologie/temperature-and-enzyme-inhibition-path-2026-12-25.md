@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:7bc065824515001ae1a470ee6a135b7442389705a0dd95617de33c2d84cabb1f
+Edition: sha256:af59f4e73ee7d4a2136cb665630cac867528cd9968f79409c568717b032a0c96
 
 Path:
+- Goal text: confirmed. Goal 2 (allosteric, non-competitive, everyday contexts) is taught (juice), practised (dessert), tested in A3 and B. EN matches.
 - Goal 1: walkable. Lesson builds factor, RGT estimate, backward step, inhibitor comparison at matched temperature, denaturation limit. Exercise numbers checked (27, 9, 3 mg/min; 18 min; 81 vs 15).
 - Goal 2: walkable with "Explain enzyme inhibition" and the saturation prior. Lesson numbers (90/36, 45/18, 0.4) and exercise (0.75 per row; limit 40 mg/min) are correct.
 

@@ -5,6 +5,7 @@ Path:
 - Goal 1: walkable; both equations, 0.70, 156 and 390 kJ, the triolein table and 15.6 and 40 kJ/g are correct.
 - Goal 2: walkable; 252, 462 and 50 − 30 kJ and the 160/230 J exercise are correct; torpor is not presented as a stop of respiration.
 - Images fit and give away no task answer. German and English agree in content, figures and scoring.
+- Prior knowledge: The respiration goal asks to combine the per-glucose balances of the four stages at their sites (ATP, NADH, FADH2) and to explain that part of the energy is lost as heat; this gives respiration as ATP source with heat release for the energy budget; it carries the path.
 
 Closing task:
 - A1: goal 1; equal energy instead of equal oxygen (570, 549, 216 mg; 765 = 765).

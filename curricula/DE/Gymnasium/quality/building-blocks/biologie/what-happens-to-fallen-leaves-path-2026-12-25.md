@@ -1,8 +1,8 @@
 Verdict: confirmed
-Edition: sha256:6ac008bf3a489893dc799d8965d92fd776dd64185168859c68ff9dcd4be01207
+Edition: sha256:7aaaa785d37cea16ab0ff1018e973c100227584e92a960a1c15c874b93f2310d
 
 Path:
-- Prior knowledge: only the spelling of the title “Beziehungen im Oekosystem” changed to “Beziehungen im Ökosystem” (list and prior text); it does not affect the path.
+- Goal text: confirmed. Goal 1 reworded only: lesson and exercise teach investigating, digital record and inference; C tests it with an own record. EN matches.
 - Goal 1: litter, topsoil, biotope, biocenosis and a raw record are taught; the exercise is harmless and feasible; image fits and gives away nothing.
 - Goal 2: photosynthesis, respiration, decomposers, humus, mineralisation and one-way energy flow are explained in the lesson; exercise numbers are correct (+8 mg humus, 8 mg new in salts).
 

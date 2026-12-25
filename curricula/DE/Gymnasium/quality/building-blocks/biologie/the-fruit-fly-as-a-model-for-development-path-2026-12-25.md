@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:d8aeee415947544b116832041fa8883cbb152957a06cd50357284161a30e778b
+Edition: sha256:46f77ce106103ecb0312196f03f5801af7641af49166781eb91b9eb3f9397381
 
 Path:
+- Goal text: confirmed. Goal 1 changed only grammatically; lesson, exercise and A1 cover it. EN matches.
 - Goal 1: walkable. Syncytium, cellularisation, apical constriction, ventral furrow and mesoderm fate are correct; the exercise applies all three processes to a new organ.
 - Goal 2: walkable. Fly versus Tribolium segmentation, nuclear versus cell count and the two C. elegans facts (transparent, similar divisions) are taught; the limit of transfer is practised with the fish.
 

@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:f97bc62d43bfdf5939eca5f072f809c26b3e4519035735b4e044bd8bfeec7719
+Edition: sha256:791252279ada0cc83c7c4e2009b76bdaecfeab7d91527055fba5ea2997ba57b8
 
 Real tasks compared (IQB pool, lower secondary: Bildungsstandards Mittlerer Schulabschluss Biologie 2004):
 - "Galaktosämie", MSA 2004, example 13, parts 1 and 2 (infer a mode of inheritance, explain what reaches a child).

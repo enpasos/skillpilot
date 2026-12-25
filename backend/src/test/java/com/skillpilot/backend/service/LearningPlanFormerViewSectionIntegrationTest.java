@@ -320,7 +320,7 @@ class LearningPlanFormerViewSectionIntegrationTest {
         "DE-NI, SekI, seki-biology, biology-seki, 9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
         "DE-HB, SekI, seki-biology, biology-seki, 8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
         "DE-HE, CrossStage, biology-gk, biology-root, 49dbe8fa-7c4a-5ef5-9cd7-a40b60bf88dd",
-        "DE-TH, CrossStage, biology-gk, biology-root, 080b10c7-f308-57ff-b067-3bd189e37fea"
+        "DE-TH, CrossStage, biology-gk, biology-root, 031fd4f3-906e-5919-ae7f-a2b0b9220604"
     })
     void aBiologyPlanOfALandKeepsItsSectionAndGoalInTheViewOfTheLand(
             String land, String stage, String view, String node, String goal) throws Exception {

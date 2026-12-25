@@ -1,0 +1,2880 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-BB-BIOLOGIE-SEKII-ROWS-20261225",
+ "title": "DE-BB - Biologie Oberstufe (Brandenburg, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "a95c9509-01a3-5e33-a290-f2caeda4c233",
+ "jurisdiction": "DE-BB",
+ "subject": "Biologie",
+ "stage": "SekII",
+ "sourceDocument": {
+  "key": "BB-SekII",
+  "title": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg)",
+  "official": true,
+  "url": "https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/rahmenlehrplaene/gymnasiale_oberstufe/curricula/2022/Teil_C_RLP_GOST_2022_Biologie.pdf",
+  "role": "binding-core",
+  "path": "curricula/DE/Gymnasium/input/BB/biologie-20261225/Teil_C_RLP_GOST_2022_Biologie.pdf",
+  "sha256": "2f8a93479cf794969cdab95edc70e94781963e9fc2514495de5b1e8b47287311",
+  "edition": "2022"
+ },
+ "sourceDocuments": [
+  {
+   "key": "BB-SekII",
+   "title": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg)",
+   "official": true,
+   "url": "https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/rahmenlehrplaene/gymnasiale_oberstufe/curricula/2022/Teil_C_RLP_GOST_2022_Biologie.pdf",
+   "role": "binding-core",
+   "path": "curricula/DE/Gymnasium/input/BB/biologie-20261225/Teil_C_RLP_GOST_2022_Biologie.pdf",
+   "sha256": "2f8a93479cf794969cdab95edc70e94781963e9fc2514495de5b1e8b47287311",
+   "edition": "2022"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "3.2.1",
+  "3.2.2",
+  "3.2.3",
+  "3.2.4"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "152 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg)"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "4/4 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "152 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-BB/upper-secondary/bb_biology_sekii_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "152/152; davon 6 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "bb-bio-sekii-p001",
+   "topicCode": "3.2.1",
+   "title": "Grundlegende Zusammenhänge und Voraussetzungen des Stoff- und Energiewechsels",
+   "text": "Stofftransport zwischen Kompartimenten auf zellulärer Ebene\nStoffwechselregulation auf Enzymebene\nchemiosmotische ATP-Bildung\nRedoxreaktionen\nEnergieumwandlung, Energieentwertung\nATP-/ADP-System"
+  },
+  {
+   "id": "bb-bio-sekii-p002",
+   "topicCode": "3.2.1",
+   "title": "Abbauender Stoffwechsel",
+   "text": "Feinbau des Mitochondriums\nenergetisches Modell der Atmungskette\nalkoholische Gärung und Milchsäuregärung"
+  },
+  {
+   "id": "bb-bio-sekii-p003",
+   "topicCode": "3.2.1",
+   "title": "Abbauender Stoffwechsel: Stoff- und Energiebilanz",
+   "text": "Glykolyse\noxidative Decarboxylierung\nTricarbonsäurezyklus\nAtmungskette"
+  },
+  {
+   "id": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Grundlagen der Informationsverarbeitung",
+   "text": "Bau und Funktionen von Nervenzellen\nRuhepotenzial, Aktionspotenzial\nErregungsleitung\nfachliches Verfahren: Potenzialmessungen\nStruktur und Funktion der erregenden chemischen Synapse\nneuromuskuläre Synapse\nStoffeinwirkung an Synapsen\nprimäre und sekundäre Sinneszellen\nRezeptorpotenzial\nFunktion einer hemmenden Synapse\nVerrechnung: räumliche und zeitliche Summation\nzelluläre Prozesse des Lernens\nStörungen des neuronalen Systems\nfachliche Verfahren: neurophysiologische Verfahren\nHormone: Hormonwirkung, Verschränkung hormoneller und neuronaler Steuerung"
+  },
+  {
+   "id": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "Stoffwechsel und Informationsverarbeitung: Fachbegriffe",
+   "text": "Kompartimentierung\nBiomembran\nDiffusion, Osmose\nPlasmolyse, Deplasmolyse\naktiver und passiver Transport\nEndo- und Exocytose\nSubstratspezifität\nWirkspezifität\nEnzymhemmung\nkontinuierliche und saltatorische Erregungsleitung\nPSP, EPSP\nMICHAELIS-MENTEN-Konstante\nelektrotonische Erregungsleitung\nIPSP − neuronale Plastizität"
+  },
+  {
+   "id": "bb-bio-sekii-p006",
+   "topicCode": "3.2.1",
+   "title": "Stoffwechsel und Informationsverarbeitung: Experimente/Untersuchungen",
+   "text": "Osmose mikroskopisch und makroskopisch beobachten\ndie Abhängigkeit enzymatischer Reaktionen von verschiedenen Faktoren untersuchen, z. B. Temperatur, pH-Wert und Enzymgiften"
+  },
+  {
+   "id": "bb-bio-sekii-p007",
+   "topicCode": "3.2.2",
+   "title": "Strukturen in Ökosystemen und abiotische Umwelt",
+   "text": "Ökosystem, Biotop und Biozönose\nToleranzkurven, ökologische Potenz\nEinfluss abiotischer Faktoren auf Organismen: Temperatur und RGT-Regel, Licht\nEinfluss abiotischer Faktoren auf Organismen: Klimaregeln, Wasser"
+  },
+  {
+   "id": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "Aufbauender Stoffwechsel",
+   "text": "Funktionale Angepasstheiten: Blattaufbau, Feinbau des Chloroplasten\nAbsorptionsspektrum von Chlorophyll, Wirkungsspektrum\nfachliches Verfahren: Chromatografie\nCALVIN-Zyklus: Fixierung, Reduktion, Regeneration\nZusammenhang von Primär- und Sekundärreaktionen\nAbhängigkeit der Fotosyntheserate von abiotischen Faktoren\nZusammenhang von aufbauendem und abbauendem Stoffwechsel\nLichtsammelkomplex\nenergetisches Modell der Lichtreaktionen\nC4-Pflanze\nfachliches Verfahren: Tracer-Methode"
+  },
+  {
+   "id": "bb-bio-sekii-p009",
+   "topicCode": "3.2.2",
+   "title": "Strukturen in Ökosystemen und biotische Umwelt: intra- und interspezifische Beziehungen",
+   "text": "Konkurrenz\nParasitismus\nSymbiose\nRäuber-Beute-Beziehungen"
+  },
+  {
+   "id": "bb-bio-sekii-p010",
+   "topicCode": "3.2.2",
+   "title": "Strukturen in Ökosystemen und biotische Umwelt: Einfluss biotischer Faktoren auf Populationen",
+   "text": "Konkurrenzvermeidung, Konkurrenzausschluss\nLOTKA-VOLTERRA-Regeln"
+  },
+  {
+   "id": "bb-bio-sekii-p011",
+   "topicCode": "3.2.2",
+   "title": "Strukturen in Ökosystemen und biotische Umwelt",
+   "text": "Fortpflanzungsstrategien: K- und r-Strategie\nidealisierte Populationsentwicklung: exponentielles und logistisches Wachstum\ndichteabhängige und dichteunabhängige Faktoren"
+  },
+  {
+   "id": "bb-bio-sekii-p012",
+   "topicCode": "3.2.2",
+   "title": "Zusammenhänge in Ökosystemen",
+   "text": "ökologische Nische\nStoffkreislauf und Energiefluss in einem Ökosystem: Kohlenstoffkreislauf, Nahrungsnetz\nfachliche Verfahren: ökologische Faktoren erfassen und in einem Areal qualitativ erfassen\nStickstoffkreislauf\nfachliches Verfahren: Arten in einem Areal quantitativ erfassen"
+  },
+  {
+   "id": "bb-bio-sekii-p013",
+   "topicCode": "3.2.2",
+   "title": "Einfluss des Menschen auf Ökosysteme, Nachhaltigkeit, Biodiversität",
+   "text": "Folgen des anthropogen bedingten Treibhauseffekts\nhormonartig wirkende Substanzen in der Umwelt\nökologischer Fußabdruck"
+  },
+  {
+   "id": "bb-bio-sekii-p014",
+   "topicCode": "3.2.2",
+   "title": "Einfluss des Menschen: Ökosystemmanagement",
+   "text": "Ursache-Wirkungs-Zusammenhänge\nMittel und Wege zu Erhalt und Renaturierung\nnachhaltige Nutzung\nBedeutung und Erhalt der Biodiversität"
+  },
+  {
+   "id": "bb-bio-sekii-p015",
+   "topicCode": "3.2.2",
+   "title": "Lebewesen in ihrer Umwelt: Fachbegriffe",
+   "text": "stenök, euryök\nhomoiotherm, poikilotherm\nAssimilation, Dissimilation\nautotroph, heterotroph\nC3-Pflanzen\nHydro-, Hygro-, Meso-, Xerophyten\nMimikry, Mimese\nPopulationsdichte"
+  },
+  {
+   "id": "bb-bio-sekii-p016",
+   "topicCode": "3.2.2",
+   "title": "Lebewesen in ihrer Umwelt: Experimente/Untersuchungen",
+   "text": "mikroskopische Untersuchung eines Blattquerschnitts\nin einem Areal qualitative Daten von Arten erheben, die ggf. digital aufgenommen und ausgewertet werden\nFotosyntheseprodukte qualitativ untersuchen\nin einem Areal quantitative Daten von Arten erheben, die ggf. digital aufgenommen und ausgewertet werden"
+  },
+  {
+   "id": "bb-bio-sekii-p017",
+   "topicCode": "3.2.3",
+   "title": "Genetisches Material, Genprodukte und Merkmal: genetische Information speichern und realisieren",
+   "text": "Bau der DNA und RNA\nmolekulare Mechanismen semikonservativer Replikation\nTranskription und Translation\ngenetischer Code"
+  },
+  {
+   "id": "bb-bio-sekii-p018",
+   "topicCode": "3.2.3",
+   "title": "Zusammenhänge zwischen genetischem Material, Genprodukten und Merkmal",
+   "text": "Arten von Genmutationen\nfachliche Verfahren: PCR, Gelelektrophorese"
+  },
+  {
+   "id": "bb-bio-sekii-p019",
+   "topicCode": "3.2.3",
+   "title": "Regulation der Genexpression",
+   "text": "Regulation der Genaktivität bei Eukaryoten: Transkriptionsfaktoren\nModifikationen des Epigenoms durch Methylierung\nRNA-Interferenz\nModifikation des Epigenoms: Histonmodifikation\nKrebs: Krebszellen, Onkogene und Anti-Onkogene"
+  },
+  {
+   "id": "bb-bio-sekii-p020",
+   "topicCode": "3.2.3",
+   "title": "Genetik menschlicher Erkrankungen",
+   "text": "Familienstammbäume\nGentest und humangenetische Beratung\nGentherapie\npersonalisierte Medizin"
+  },
+  {
+   "id": "bb-bio-sekii-p021",
+   "topicCode": "3.2.3",
+   "title": "Genetik menschlicher Erkrankungen: fachliche Verfahren der Gentechnik",
+   "text": "Veränderung und Einbau von DNA\ngentechnisch veränderte Organismen\ngentherapeutische Verfahren"
+  },
+  {
+   "id": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Molekulargenetik: Fachbegriffe",
+   "text": "Genom − Autosom, Gonosom\nNukleotid\nPrimer\nOKAZAKI-Fragmente\nPromotor\nRNA-Prozessierung\nCodon, Anti-Codon\nGenexpression\nMutagene\nPlasmide\nRestriktionsenzyme\nGeneditierung"
+  },
+  {
+   "id": "bb-bio-sekii-p023",
+   "topicCode": "3.2.3",
+   "title": "Molekulargenetik: Experimente/Untersuchungen",
+   "text": "Mikroskopie von Chromosomen\nDNA-Extraktion"
+  },
+  {
+   "id": "bb-bio-sekii-p024",
+   "topicCode": "3.2.4",
+   "title": "Prinzipien der Evolution",
+   "text": "die synthetische Evolutionstheorie von nicht-naturwissenschaftlichen Vorstellungen abgrenzen\nsympatrische Artbildung\nSozialverhalten bei Primaten: exogene und endogene Ursachen, Fortpflanzungsverhalten"
+  },
+  {
+   "id": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Grundlegende Prinzipien der Evolution",
+   "text": "Mutation\nRekombination\nSelektion\nIsolation, Drift\nVariation\nFitness\nBiodiversität\nVerwandtschaft\nallopatrische Artbildung\npopulationsgenetischer Artbegriff\nKoevolution\nadaptiver Wert von Verhalten: reproduktive Fitness, Kosten-Nutzen-Analyse"
+  },
+  {
+   "id": "bb-bio-sekii-p026",
+   "topicCode": "3.2.4",
+   "title": "Belege für die Evolution und Stammbäume",
+   "text": "Belege für die Evolution: molekularbiologische Homologien\nStammbäume: ursprüngliche und abgeleitete Merkmale\nEvolution des Menschen: Ursprung, Fossilgeschichte, Stammbäume und Verbreitung des heutigen Menschen\nKulturelle Evolution des Menschen: Werkzeuggebrauch, Sprachentwicklung"
+  },
+  {
+   "id": "bb-bio-sekii-p027",
+   "topicCode": "3.2.4",
+   "title": "Vielfalt und Entwicklung des Lebens: Fachbegriffe",
+   "text": "Genpool\nEvolutionsfaktoren\nSelektionsfaktoren\ntransformierende, disruptive und stabilisierende Selektion\nadaptive Radiation\nsexuelle Selektion, Sexualdimorphismus\nprä- und postzygotische Isolationsmechanismen\nGründereffekt"
+  },
+  {
+   "id": "bb-bio-sekii-p028",
+   "topicCode": "3.2.4",
+   "title": "Vielfalt und Entwicklung des Lebens: Experimente/Untersuchungen",
+   "text": "Modellexperiment: Simulation der Wirkung von Evolutionsfaktoren in Populationen"
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "bb-sekii-3-2-1-001",
+   "passageId": "bb-bio-sekii-p001",
+   "topicCode": "3.2.1",
+   "title": "Stofftransport zwischen Kompartimenten auf zellulärer Ebene",
+   "description": "Stofftransport zwischen Kompartimenten auf zellulärer Ebene",
+   "sourceText": "Stofftransport zwischen Kompartimenten auf zellulärer Ebene",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-002",
+   "passageId": "bb-bio-sekii-p001",
+   "topicCode": "3.2.1",
+   "title": "Stoffwechselregulation auf Enzymebene",
+   "description": "Stoffwechselregulation auf Enzymebene",
+   "sourceText": "Stoffwechselregulation auf Enzymebene",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-003",
+   "passageId": "bb-bio-sekii-p001",
+   "topicCode": "3.2.1",
+   "title": "chemiosmotische ATP-Bildung",
+   "description": "chemiosmotische ATP-Bildung",
+   "sourceText": "chemiosmotische ATP-Bildung",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-004",
+   "passageId": "bb-bio-sekii-p001",
+   "topicCode": "3.2.1",
+   "title": "Redoxreaktionen",
+   "description": "Redoxreaktionen",
+   "sourceText": "Redoxreaktionen",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-005",
+   "passageId": "bb-bio-sekii-p001",
+   "topicCode": "3.2.1",
+   "title": "Energieumwandlung, Energieentwertung",
+   "description": "Energieumwandlung, Energieentwertung",
+   "sourceText": "Energieumwandlung, Energieentwertung",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-006",
+   "passageId": "bb-bio-sekii-p001",
+   "topicCode": "3.2.1",
+   "title": "ATP-/ADP-System",
+   "description": "ATP-/ADP-System",
+   "sourceText": "ATP-/ADP-System",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-007",
+   "passageId": "bb-bio-sekii-p002",
+   "topicCode": "3.2.1",
+   "title": "Feinbau des Mitochondriums",
+   "description": "Feinbau des Mitochondriums",
+   "sourceText": "Feinbau des Mitochondriums",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-008",
+   "passageId": "bb-bio-sekii-p003",
+   "topicCode": "3.2.1",
+   "title": "Glykolyse",
+   "description": "Glykolyse",
+   "sourceText": "Glykolyse",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-009",
+   "passageId": "bb-bio-sekii-p003",
+   "topicCode": "3.2.1",
+   "title": "oxidative Decarboxylierung",
+   "description": "oxidative Decarboxylierung",
+   "sourceText": "oxidative Decarboxylierung",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-010",
+   "passageId": "bb-bio-sekii-p003",
+   "topicCode": "3.2.1",
+   "title": "Tricarbonsäurezyklus",
+   "description": "Tricarbonsäurezyklus",
+   "sourceText": "Tricarbonsäurezyklus",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-011",
+   "passageId": "bb-bio-sekii-p003",
+   "topicCode": "3.2.1",
+   "title": "Atmungskette",
+   "description": "Atmungskette",
+   "sourceText": "Atmungskette",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-012",
+   "passageId": "bb-bio-sekii-p002",
+   "topicCode": "3.2.1",
+   "title": "energetisches Modell der Atmungskette",
+   "description": "energetisches Modell der Atmungskette",
+   "sourceText": "energetisches Modell der Atmungskette",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-013",
+   "passageId": "bb-bio-sekii-p002",
+   "topicCode": "3.2.1",
+   "title": "alkoholische Gärung und Milchsäuregärung",
+   "description": "alkoholische Gärung und Milchsäuregärung",
+   "sourceText": "alkoholische Gärung und Milchsäuregärung",
+   "sourceSpan": "S. 29, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 29, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-014",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Bau und Funktionen von Nervenzellen",
+   "description": "Bau und Funktionen von Nervenzellen",
+   "sourceText": "Bau und Funktionen von Nervenzellen",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-015",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Ruhepotenzial, Aktionspotenzial",
+   "description": "Ruhepotenzial, Aktionspotenzial",
+   "sourceText": "Ruhepotenzial, Aktionspotenzial",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-016",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Erregungsleitung",
+   "description": "Erregungsleitung",
+   "sourceText": "Erregungsleitung",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-017",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "fachliches Verfahren: Potenzialmessungen",
+   "description": "fachliches Verfahren: Potenzialmessungen",
+   "sourceText": "fachliches Verfahren: Potenzialmessungen",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-018",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Struktur und Funktion der erregenden chemischen Synapse",
+   "description": "Struktur und Funktion der erregenden chemischen Synapse",
+   "sourceText": "Struktur und Funktion der erregenden chemischen Synapse",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-019",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "neuromuskuläre Synapse",
+   "description": "neuromuskuläre Synapse",
+   "sourceText": "neuromuskuläre Synapse",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-020",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Stoffeinwirkung an Synapsen",
+   "description": "Stoffeinwirkung an Synapsen",
+   "sourceText": "Stoffeinwirkung an Synapsen",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-021",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "primäre und sekundäre Sinneszellen",
+   "description": "primäre und sekundäre Sinneszellen",
+   "sourceText": "primäre und sekundäre Sinneszellen",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-022",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Rezeptorpotenzial",
+   "description": "Rezeptorpotenzial",
+   "sourceText": "Rezeptorpotenzial",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-023",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Funktion einer hemmenden Synapse",
+   "description": "Funktion einer hemmenden Synapse",
+   "sourceText": "Funktion einer hemmenden Synapse",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-024",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Verrechnung: räumliche und zeitliche Summation",
+   "description": "Verrechnung: räumliche und zeitliche Summation",
+   "sourceText": "Verrechnung: räumliche und zeitliche Summation",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-025",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "zelluläre Prozesse des Lernens",
+   "description": "zelluläre Prozesse des Lernens",
+   "sourceText": "zelluläre Prozesse des Lernens",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-026",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Störungen des neuronalen Systems",
+   "description": "Störungen des neuronalen Systems",
+   "sourceText": "Störungen des neuronalen Systems",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-027",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "fachliche Verfahren: neurophysiologische Verfahren",
+   "description": "fachliche Verfahren: neurophysiologische Verfahren",
+   "sourceText": "fachliche Verfahren: neurophysiologische Verfahren",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-028",
+   "passageId": "bb-bio-sekii-p004",
+   "topicCode": "3.2.1",
+   "title": "Hormone: Hormonwirkung, Verschränkung hormoneller und neuronaler Steuerung",
+   "description": "Hormone: Hormonwirkung, Verschränkung hormoneller und neuronaler Steuerung",
+   "sourceText": "Hormone: Hormonwirkung, Verschränkung hormoneller und neuronaler Steuerung",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-029",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "Kompartimentierung",
+   "description": "Kompartimentierung",
+   "sourceText": "Kompartimentierung",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-030",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "Biomembran",
+   "description": "Biomembran",
+   "sourceText": "Biomembran",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-031",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "Diffusion, Osmose",
+   "description": "Diffusion, Osmose",
+   "sourceText": "Diffusion, Osmose",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-032",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "Plasmolyse, Deplasmolyse",
+   "description": "Plasmolyse, Deplasmolyse",
+   "sourceText": "Plasmolyse, Deplasmolyse",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-033",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "aktiver und passiver Transport",
+   "description": "aktiver und passiver Transport",
+   "sourceText": "aktiver und passiver Transport",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-034",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "Endo- und Exocytose",
+   "description": "Endo- und Exocytose",
+   "sourceText": "Endo- und Exocytose",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-035",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "Substratspezifität",
+   "description": "Substratspezifität",
+   "sourceText": "Substratspezifität",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-036",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "Wirkspezifität",
+   "description": "Wirkspezifität",
+   "sourceText": "Wirkspezifität",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-037",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "Enzymhemmung",
+   "description": "Enzymhemmung",
+   "sourceText": "Enzymhemmung",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-038",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "kontinuierliche und saltatorische Erregungsleitung",
+   "description": "kontinuierliche und saltatorische Erregungsleitung",
+   "sourceText": "kontinuierliche und saltatorische Erregungsleitung",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-039",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "PSP, EPSP",
+   "description": "PSP, EPSP",
+   "sourceText": "PSP, EPSP",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-040",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "MICHAELIS-MENTEN-Konstante",
+   "description": "MICHAELIS-MENTEN-Konstante",
+   "sourceText": "MICHAELIS-MENTEN-Konstante",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-041",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "elektrotonische Erregungsleitung",
+   "description": "elektrotonische Erregungsleitung",
+   "sourceText": "elektrotonische Erregungsleitung",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-042",
+   "passageId": "bb-bio-sekii-p005",
+   "topicCode": "3.2.1",
+   "title": "IPSP − neuronale Plastizität",
+   "description": "IPSP − neuronale Plastizität",
+   "sourceText": "IPSP − neuronale Plastizität",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-043",
+   "passageId": "bb-bio-sekii-p006",
+   "topicCode": "3.2.1",
+   "title": "Osmose mikroskopisch und makroskopisch beobachten",
+   "description": "Osmose mikroskopisch und makroskopisch beobachten",
+   "sourceText": "Osmose mikroskopisch und makroskopisch beobachten",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-1-044",
+   "passageId": "bb-bio-sekii-p006",
+   "topicCode": "3.2.1",
+   "title": "die Abhängigkeit enzymatischer Reaktionen von verschiedenen Faktoren untersuchen, z. B. Temperatur, …",
+   "description": "die Abhängigkeit enzymatischer Reaktionen von verschiedenen Faktoren untersuchen, z. B. Temperatur, pH-Wert und Enzymgiften",
+   "sourceText": "die Abhängigkeit enzymatischer Reaktionen von verschiedenen Faktoren untersuchen, z. B. Temperatur, pH-Wert und Enzymgiften",
+   "sourceSpan": "S. 30, 3.2.1",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 30, 3.2.1",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q1"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-001",
+   "passageId": "bb-bio-sekii-p007",
+   "topicCode": "3.2.2",
+   "title": "Ökosystem, Biotop und Biozönose",
+   "description": "Ökosystem, Biotop und Biozönose",
+   "sourceText": "Ökosystem, Biotop und Biozönose",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-002",
+   "passageId": "bb-bio-sekii-p007",
+   "topicCode": "3.2.2",
+   "title": "Toleranzkurven, ökologische Potenz",
+   "description": "Toleranzkurven, ökologische Potenz",
+   "sourceText": "Toleranzkurven, ökologische Potenz",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-003",
+   "passageId": "bb-bio-sekii-p007",
+   "topicCode": "3.2.2",
+   "title": "Einfluss abiotischer Faktoren auf Organismen: Temperatur und RGT-Regel, Licht",
+   "description": "Einfluss abiotischer Faktoren auf Organismen: Temperatur und RGT-Regel, Licht",
+   "sourceText": "Einfluss abiotischer Faktoren auf Organismen: Temperatur und RGT-Regel, Licht",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-004",
+   "passageId": "bb-bio-sekii-p007",
+   "topicCode": "3.2.2",
+   "title": "Einfluss abiotischer Faktoren auf Organismen: Klimaregeln, Wasser",
+   "description": "Einfluss abiotischer Faktoren auf Organismen: Klimaregeln, Wasser",
+   "sourceText": "Einfluss abiotischer Faktoren auf Organismen: Klimaregeln, Wasser",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-005",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "Funktionale Angepasstheiten: Blattaufbau, Feinbau des Chloroplasten",
+   "description": "Funktionale Angepasstheiten: Blattaufbau, Feinbau des Chloroplasten",
+   "sourceText": "Funktionale Angepasstheiten: Blattaufbau, Feinbau des Chloroplasten",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-006",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "Absorptionsspektrum von Chlorophyll, Wirkungsspektrum",
+   "description": "Absorptionsspektrum von Chlorophyll, Wirkungsspektrum",
+   "sourceText": "Absorptionsspektrum von Chlorophyll, Wirkungsspektrum",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-007",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "fachliches Verfahren: Chromatografie",
+   "description": "fachliches Verfahren: Chromatografie",
+   "sourceText": "fachliches Verfahren: Chromatografie",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-008",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "CALVIN-Zyklus: Fixierung, Reduktion, Regeneration",
+   "description": "CALVIN-Zyklus: Fixierung, Reduktion, Regeneration",
+   "sourceText": "CALVIN-Zyklus: Fixierung, Reduktion, Regeneration",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-009",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "Zusammenhang von Primär- und Sekundärreaktionen",
+   "description": "Zusammenhang von Primär- und Sekundärreaktionen",
+   "sourceText": "Zusammenhang von Primär- und Sekundärreaktionen",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-010",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "Abhängigkeit der Fotosyntheserate von abiotischen Faktoren",
+   "description": "Abhängigkeit der Fotosyntheserate von abiotischen Faktoren",
+   "sourceText": "Abhängigkeit der Fotosyntheserate von abiotischen Faktoren",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-011",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "Zusammenhang von aufbauendem und abbauendem Stoffwechsel",
+   "description": "Zusammenhang von aufbauendem und abbauendem Stoffwechsel",
+   "sourceText": "Zusammenhang von aufbauendem und abbauendem Stoffwechsel",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-012",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "Lichtsammelkomplex",
+   "description": "Lichtsammelkomplex",
+   "sourceText": "Lichtsammelkomplex",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-013",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "energetisches Modell der Lichtreaktionen",
+   "description": "energetisches Modell der Lichtreaktionen",
+   "sourceText": "energetisches Modell der Lichtreaktionen",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-014",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "C4-Pflanze",
+   "description": "C4-Pflanze",
+   "sourceText": "C4-Pflanze",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-015",
+   "passageId": "bb-bio-sekii-p008",
+   "topicCode": "3.2.2",
+   "title": "fachliches Verfahren: Tracer-Methode",
+   "description": "fachliches Verfahren: Tracer-Methode",
+   "sourceText": "fachliches Verfahren: Tracer-Methode",
+   "sourceSpan": "S. 33, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 33, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-016",
+   "passageId": "bb-bio-sekii-p009",
+   "topicCode": "3.2.2",
+   "title": "Konkurrenz",
+   "description": "Konkurrenz",
+   "sourceText": "Konkurrenz",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-017",
+   "passageId": "bb-bio-sekii-p009",
+   "topicCode": "3.2.2",
+   "title": "Parasitismus",
+   "description": "Parasitismus",
+   "sourceText": "Parasitismus",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-018",
+   "passageId": "bb-bio-sekii-p009",
+   "topicCode": "3.2.2",
+   "title": "Symbiose",
+   "description": "Symbiose",
+   "sourceText": "Symbiose",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-019",
+   "passageId": "bb-bio-sekii-p009",
+   "topicCode": "3.2.2",
+   "title": "Räuber-Beute-Beziehungen",
+   "description": "Räuber-Beute-Beziehungen",
+   "sourceText": "Räuber-Beute-Beziehungen",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-020",
+   "passageId": "bb-bio-sekii-p010",
+   "topicCode": "3.2.2",
+   "title": "Konkurrenzvermeidung, Konkurrenzausschluss",
+   "description": "Konkurrenzvermeidung, Konkurrenzausschluss",
+   "sourceText": "Konkurrenzvermeidung, Konkurrenzausschluss",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-021",
+   "passageId": "bb-bio-sekii-p010",
+   "topicCode": "3.2.2",
+   "title": "LOTKA-VOLTERRA-Regeln",
+   "description": "LOTKA-VOLTERRA-Regeln",
+   "sourceText": "LOTKA-VOLTERRA-Regeln",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-022",
+   "passageId": "bb-bio-sekii-p011",
+   "topicCode": "3.2.2",
+   "title": "Fortpflanzungsstrategien: K- und r-Strategie",
+   "description": "Fortpflanzungsstrategien: K- und r-Strategie",
+   "sourceText": "Fortpflanzungsstrategien: K- und r-Strategie",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-023",
+   "passageId": "bb-bio-sekii-p011",
+   "topicCode": "3.2.2",
+   "title": "idealisierte Populationsentwicklung: exponentielles und logistisches Wachstum",
+   "description": "idealisierte Populationsentwicklung: exponentielles und logistisches Wachstum",
+   "sourceText": "idealisierte Populationsentwicklung: exponentielles und logistisches Wachstum",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-024",
+   "passageId": "bb-bio-sekii-p011",
+   "topicCode": "3.2.2",
+   "title": "dichteabhängige und dichteunabhängige Faktoren",
+   "description": "dichteabhängige und dichteunabhängige Faktoren",
+   "sourceText": "dichteabhängige und dichteunabhängige Faktoren",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-025",
+   "passageId": "bb-bio-sekii-p012",
+   "topicCode": "3.2.2",
+   "title": "ökologische Nische",
+   "description": "ökologische Nische",
+   "sourceText": "ökologische Nische",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-026",
+   "passageId": "bb-bio-sekii-p012",
+   "topicCode": "3.2.2",
+   "title": "Stoffkreislauf und Energiefluss in einem Ökosystem: Kohlenstoffkreislauf, Nahrungsnetz",
+   "description": "Stoffkreislauf und Energiefluss in einem Ökosystem: Kohlenstoffkreislauf, Nahrungsnetz",
+   "sourceText": "Stoffkreislauf und Energiefluss in einem Ökosystem: Kohlenstoffkreislauf, Nahrungsnetz",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-027",
+   "passageId": "bb-bio-sekii-p012",
+   "topicCode": "3.2.2",
+   "title": "fachliche Verfahren: ökologische Faktoren erfassen und in einem Areal qualitativ erfassen",
+   "description": "fachliche Verfahren: ökologische Faktoren erfassen und in einem Areal qualitativ erfassen",
+   "sourceText": "fachliche Verfahren: ökologische Faktoren erfassen und in einem Areal qualitativ erfassen",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-028",
+   "passageId": "bb-bio-sekii-p012",
+   "topicCode": "3.2.2",
+   "title": "Stickstoffkreislauf",
+   "description": "Stickstoffkreislauf",
+   "sourceText": "Stickstoffkreislauf",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-029",
+   "passageId": "bb-bio-sekii-p012",
+   "topicCode": "3.2.2",
+   "title": "fachliches Verfahren: Arten in einem Areal quantitativ erfassen",
+   "description": "fachliches Verfahren: Arten in einem Areal quantitativ erfassen",
+   "sourceText": "fachliches Verfahren: Arten in einem Areal quantitativ erfassen",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-030",
+   "passageId": "bb-bio-sekii-p013",
+   "topicCode": "3.2.2",
+   "title": "Folgen des anthropogen bedingten Treibhauseffekts",
+   "description": "Folgen des anthropogen bedingten Treibhauseffekts",
+   "sourceText": "Folgen des anthropogen bedingten Treibhauseffekts",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-031",
+   "passageId": "bb-bio-sekii-p014",
+   "topicCode": "3.2.2",
+   "title": "Ursache-Wirkungs-Zusammenhänge",
+   "description": "Ursache-Wirkungs-Zusammenhänge",
+   "sourceText": "Ursache-Wirkungs-Zusammenhänge",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-032",
+   "passageId": "bb-bio-sekii-p014",
+   "topicCode": "3.2.2",
+   "title": "Mittel und Wege zu Erhalt und Renaturierung",
+   "description": "Mittel und Wege zu Erhalt und Renaturierung",
+   "sourceText": "Mittel und Wege zu Erhalt und Renaturierung",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-033",
+   "passageId": "bb-bio-sekii-p014",
+   "topicCode": "3.2.2",
+   "title": "nachhaltige Nutzung",
+   "description": "nachhaltige Nutzung",
+   "sourceText": "nachhaltige Nutzung",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-034",
+   "passageId": "bb-bio-sekii-p014",
+   "topicCode": "3.2.2",
+   "title": "Bedeutung und Erhalt der Biodiversität",
+   "description": "Bedeutung und Erhalt der Biodiversität",
+   "sourceText": "Bedeutung und Erhalt der Biodiversität",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-035",
+   "passageId": "bb-bio-sekii-p013",
+   "topicCode": "3.2.2",
+   "title": "hormonartig wirkende Substanzen in der Umwelt",
+   "description": "hormonartig wirkende Substanzen in der Umwelt",
+   "sourceText": "hormonartig wirkende Substanzen in der Umwelt",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-036",
+   "passageId": "bb-bio-sekii-p013",
+   "topicCode": "3.2.2",
+   "title": "ökologischer Fußabdruck",
+   "description": "ökologischer Fußabdruck",
+   "sourceText": "ökologischer Fußabdruck",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-037",
+   "passageId": "bb-bio-sekii-p015",
+   "topicCode": "3.2.2",
+   "title": "stenök, euryök",
+   "description": "stenök, euryök",
+   "sourceText": "stenök, euryök",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-038",
+   "passageId": "bb-bio-sekii-p015",
+   "topicCode": "3.2.2",
+   "title": "homoiotherm, poikilotherm",
+   "description": "homoiotherm, poikilotherm",
+   "sourceText": "homoiotherm, poikilotherm",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-039",
+   "passageId": "bb-bio-sekii-p015",
+   "topicCode": "3.2.2",
+   "title": "Assimilation, Dissimilation",
+   "description": "Assimilation, Dissimilation",
+   "sourceText": "Assimilation, Dissimilation",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-040",
+   "passageId": "bb-bio-sekii-p015",
+   "topicCode": "3.2.2",
+   "title": "autotroph, heterotroph",
+   "description": "autotroph, heterotroph",
+   "sourceText": "autotroph, heterotroph",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-041",
+   "passageId": "bb-bio-sekii-p015",
+   "topicCode": "3.2.2",
+   "title": "C3-Pflanzen",
+   "description": "C3-Pflanzen",
+   "sourceText": "C3-Pflanzen",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-042",
+   "passageId": "bb-bio-sekii-p015",
+   "topicCode": "3.2.2",
+   "title": "Hydro-, Hygro-, Meso-, Xerophyten",
+   "description": "Hydro-, Hygro-, Meso-, Xerophyten",
+   "sourceText": "Hydro-, Hygro-, Meso-, Xerophyten",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-043",
+   "passageId": "bb-bio-sekii-p015",
+   "topicCode": "3.2.2",
+   "title": "Mimikry, Mimese",
+   "description": "Mimikry, Mimese",
+   "sourceText": "Mimikry, Mimese",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-044",
+   "passageId": "bb-bio-sekii-p015",
+   "topicCode": "3.2.2",
+   "title": "Populationsdichte",
+   "description": "Populationsdichte",
+   "sourceText": "Populationsdichte",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-045",
+   "passageId": "bb-bio-sekii-p016",
+   "topicCode": "3.2.2",
+   "title": "mikroskopische Untersuchung eines Blattquerschnitts",
+   "description": "mikroskopische Untersuchung eines Blattquerschnitts",
+   "sourceText": "mikroskopische Untersuchung eines Blattquerschnitts",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-046",
+   "passageId": "bb-bio-sekii-p016",
+   "topicCode": "3.2.2",
+   "title": "in einem Areal qualitative Daten von Arten erheben, die ggf. digital aufgenommen und ausgewertet werden",
+   "description": "in einem Areal qualitative Daten von Arten erheben, die ggf. digital aufgenommen und ausgewertet werden",
+   "sourceText": "in einem Areal qualitative Daten von Arten erheben, die ggf. digital aufgenommen und ausgewertet werden",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-047",
+   "passageId": "bb-bio-sekii-p016",
+   "topicCode": "3.2.2",
+   "title": "Fotosyntheseprodukte qualitativ untersuchen",
+   "description": "Fotosyntheseprodukte qualitativ untersuchen",
+   "sourceText": "Fotosyntheseprodukte qualitativ untersuchen",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-2-048",
+   "passageId": "bb-bio-sekii-p016",
+   "topicCode": "3.2.2",
+   "title": "in einem Areal quantitative Daten von Arten erheben, die ggf. digital aufgenommen und ausgewertet werden",
+   "description": "in einem Areal quantitative Daten von Arten erheben, die ggf. digital aufgenommen und ausgewertet werden",
+   "sourceText": "in einem Areal quantitative Daten von Arten erheben, die ggf. digital aufgenommen und ausgewertet werden",
+   "sourceSpan": "S. 34, 3.2.2",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 34, 3.2.2",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q2"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-001",
+   "passageId": "bb-bio-sekii-p017",
+   "topicCode": "3.2.3",
+   "title": "Bau der DNA und RNA",
+   "description": "Bau der DNA und RNA",
+   "sourceText": "Bau der DNA und RNA",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-002",
+   "passageId": "bb-bio-sekii-p017",
+   "topicCode": "3.2.3",
+   "title": "molekulare Mechanismen semikonservativer Replikation",
+   "description": "molekulare Mechanismen semikonservativer Replikation",
+   "sourceText": "molekulare Mechanismen semikonservativer Replikation",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-003",
+   "passageId": "bb-bio-sekii-p017",
+   "topicCode": "3.2.3",
+   "title": "Transkription und Translation",
+   "description": "Transkription und Translation",
+   "sourceText": "Transkription und Translation",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-004",
+   "passageId": "bb-bio-sekii-p017",
+   "topicCode": "3.2.3",
+   "title": "genetischer Code",
+   "description": "genetischer Code",
+   "sourceText": "genetischer Code",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-005",
+   "passageId": "bb-bio-sekii-p018",
+   "topicCode": "3.2.3",
+   "title": "Arten von Genmutationen",
+   "description": "Arten von Genmutationen",
+   "sourceText": "Arten von Genmutationen",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-006",
+   "passageId": "bb-bio-sekii-p018",
+   "topicCode": "3.2.3",
+   "title": "fachliche Verfahren: PCR, Gelelektrophorese",
+   "description": "fachliche Verfahren: PCR, Gelelektrophorese",
+   "sourceText": "fachliche Verfahren: PCR, Gelelektrophorese",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-007",
+   "passageId": "bb-bio-sekii-p019",
+   "topicCode": "3.2.3",
+   "title": "Regulation der Genaktivität bei Eukaryoten: Transkriptionsfaktoren",
+   "description": "Regulation der Genaktivität bei Eukaryoten: Transkriptionsfaktoren",
+   "sourceText": "Regulation der Genaktivität bei Eukaryoten: Transkriptionsfaktoren",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-008",
+   "passageId": "bb-bio-sekii-p019",
+   "topicCode": "3.2.3",
+   "title": "Modifikationen des Epigenoms durch Methylierung",
+   "description": "Modifikationen des Epigenoms durch Methylierung",
+   "sourceText": "Modifikationen des Epigenoms durch Methylierung",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-009",
+   "passageId": "bb-bio-sekii-p019",
+   "topicCode": "3.2.3",
+   "title": "RNA-Interferenz",
+   "description": "RNA-Interferenz",
+   "sourceText": "RNA-Interferenz",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-010",
+   "passageId": "bb-bio-sekii-p019",
+   "topicCode": "3.2.3",
+   "title": "Modifikation des Epigenoms: Histonmodifikation",
+   "description": "Modifikation des Epigenoms: Histonmodifikation",
+   "sourceText": "Modifikation des Epigenoms: Histonmodifikation",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-011",
+   "passageId": "bb-bio-sekii-p019",
+   "topicCode": "3.2.3",
+   "title": "Krebs: Krebszellen, Onkogene und Anti-Onkogene",
+   "description": "Krebs: Krebszellen, Onkogene und Anti-Onkogene",
+   "sourceText": "Krebs: Krebszellen, Onkogene und Anti-Onkogene",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-012",
+   "passageId": "bb-bio-sekii-p020",
+   "topicCode": "3.2.3",
+   "title": "Familienstammbäume",
+   "description": "Familienstammbäume",
+   "sourceText": "Familienstammbäume",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-013",
+   "passageId": "bb-bio-sekii-p020",
+   "topicCode": "3.2.3",
+   "title": "Gentest und humangenetische Beratung",
+   "description": "Gentest und humangenetische Beratung",
+   "sourceText": "Gentest und humangenetische Beratung",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-014",
+   "passageId": "bb-bio-sekii-p020",
+   "topicCode": "3.2.3",
+   "title": "Gentherapie",
+   "description": "Gentherapie",
+   "sourceText": "Gentherapie",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-015",
+   "passageId": "bb-bio-sekii-p020",
+   "topicCode": "3.2.3",
+   "title": "personalisierte Medizin",
+   "description": "personalisierte Medizin",
+   "sourceText": "personalisierte Medizin",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-016",
+   "passageId": "bb-bio-sekii-p021",
+   "topicCode": "3.2.3",
+   "title": "Veränderung und Einbau von DNA",
+   "description": "Veränderung und Einbau von DNA",
+   "sourceText": "Veränderung und Einbau von DNA",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-017",
+   "passageId": "bb-bio-sekii-p021",
+   "topicCode": "3.2.3",
+   "title": "gentechnisch veränderte Organismen",
+   "description": "gentechnisch veränderte Organismen",
+   "sourceText": "gentechnisch veränderte Organismen",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-018",
+   "passageId": "bb-bio-sekii-p021",
+   "topicCode": "3.2.3",
+   "title": "gentherapeutische Verfahren",
+   "description": "gentherapeutische Verfahren",
+   "sourceText": "gentherapeutische Verfahren",
+   "sourceSpan": "S. 37, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 37, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-019",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Genom − Autosom, Gonosom",
+   "description": "Genom − Autosom, Gonosom",
+   "sourceText": "Genom − Autosom, Gonosom",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-020",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Nukleotid",
+   "description": "Nukleotid",
+   "sourceText": "Nukleotid",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-021",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Primer",
+   "description": "Primer",
+   "sourceText": "Primer",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-022",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "OKAZAKI-Fragmente",
+   "description": "OKAZAKI-Fragmente",
+   "sourceText": "OKAZAKI-Fragmente",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-023",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Promotor",
+   "description": "Promotor",
+   "sourceText": "Promotor",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-024",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "RNA-Prozessierung",
+   "description": "RNA-Prozessierung",
+   "sourceText": "RNA-Prozessierung",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-025",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Codon, Anti-Codon",
+   "description": "Codon, Anti-Codon",
+   "sourceText": "Codon, Anti-Codon",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-026",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Genexpression",
+   "description": "Genexpression",
+   "sourceText": "Genexpression",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-027",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Mutagene",
+   "description": "Mutagene",
+   "sourceText": "Mutagene",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-028",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Plasmide",
+   "description": "Plasmide",
+   "sourceText": "Plasmide",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-029",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Restriktionsenzyme",
+   "description": "Restriktionsenzyme",
+   "sourceText": "Restriktionsenzyme",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-030",
+   "passageId": "bb-bio-sekii-p022",
+   "topicCode": "3.2.3",
+   "title": "Geneditierung",
+   "description": "Geneditierung",
+   "sourceText": "Geneditierung",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-031",
+   "passageId": "bb-bio-sekii-p023",
+   "topicCode": "3.2.3",
+   "title": "Mikroskopie von Chromosomen",
+   "description": "Mikroskopie von Chromosomen",
+   "sourceText": "Mikroskopie von Chromosomen",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-3-032",
+   "passageId": "bb-bio-sekii-p023",
+   "topicCode": "3.2.3",
+   "title": "DNA-Extraktion",
+   "description": "DNA-Extraktion",
+   "sourceText": "DNA-Extraktion",
+   "sourceSpan": "S. 38, 3.2.3",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 38, 3.2.3",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q3"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-001",
+   "passageId": "bb-bio-sekii-p024",
+   "topicCode": "3.2.4",
+   "title": "die synthetische Evolutionstheorie von nicht-naturwissenschaftlichen Vorstellungen abgrenzen",
+   "description": "die synthetische Evolutionstheorie von nicht-naturwissenschaftlichen Vorstellungen abgrenzen",
+   "sourceText": "die synthetische Evolutionstheorie von nicht-naturwissenschaftlichen Vorstellungen abgrenzen",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-002",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Mutation",
+   "description": "Mutation",
+   "sourceText": "Mutation",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-003",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Rekombination",
+   "description": "Rekombination",
+   "sourceText": "Rekombination",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-004",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Selektion",
+   "description": "Selektion",
+   "sourceText": "Selektion",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-005",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Isolation, Drift",
+   "description": "Isolation, Drift",
+   "sourceText": "Isolation, Drift",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-006",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Variation",
+   "description": "Variation",
+   "sourceText": "Variation",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-007",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Fitness",
+   "description": "Fitness",
+   "sourceText": "Fitness",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-008",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Biodiversität",
+   "description": "Biodiversität",
+   "sourceText": "Biodiversität",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-009",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Verwandtschaft",
+   "description": "Verwandtschaft",
+   "sourceText": "Verwandtschaft",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-010",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "allopatrische Artbildung",
+   "description": "allopatrische Artbildung",
+   "sourceText": "allopatrische Artbildung",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-011",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "populationsgenetischer Artbegriff",
+   "description": "populationsgenetischer Artbegriff",
+   "sourceText": "populationsgenetischer Artbegriff",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-012",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "Koevolution",
+   "description": "Koevolution",
+   "sourceText": "Koevolution",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-013",
+   "passageId": "bb-bio-sekii-p025",
+   "topicCode": "3.2.4",
+   "title": "adaptiver Wert von Verhalten: reproduktive Fitness, Kosten-Nutzen-Analyse",
+   "description": "adaptiver Wert von Verhalten: reproduktive Fitness, Kosten-Nutzen-Analyse",
+   "sourceText": "adaptiver Wert von Verhalten: reproduktive Fitness, Kosten-Nutzen-Analyse",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-014",
+   "passageId": "bb-bio-sekii-p024",
+   "topicCode": "3.2.4",
+   "title": "sympatrische Artbildung",
+   "description": "sympatrische Artbildung",
+   "sourceText": "sympatrische Artbildung",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-015",
+   "passageId": "bb-bio-sekii-p024",
+   "topicCode": "3.2.4",
+   "title": "Sozialverhalten bei Primaten: exogene und endogene Ursachen, Fortpflanzungsverhalten",
+   "description": "Sozialverhalten bei Primaten: exogene und endogene Ursachen, Fortpflanzungsverhalten",
+   "sourceText": "Sozialverhalten bei Primaten: exogene und endogene Ursachen, Fortpflanzungsverhalten",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-016",
+   "passageId": "bb-bio-sekii-p026",
+   "topicCode": "3.2.4",
+   "title": "Belege für die Evolution: molekularbiologische Homologien",
+   "description": "Belege für die Evolution: molekularbiologische Homologien",
+   "sourceText": "Belege für die Evolution: molekularbiologische Homologien",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-017",
+   "passageId": "bb-bio-sekii-p026",
+   "topicCode": "3.2.4",
+   "title": "Stammbäume: ursprüngliche und abgeleitete Merkmale",
+   "description": "Stammbäume: ursprüngliche und abgeleitete Merkmale",
+   "sourceText": "Stammbäume: ursprüngliche und abgeleitete Merkmale",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-018",
+   "passageId": "bb-bio-sekii-p026",
+   "topicCode": "3.2.4",
+   "title": "Evolution des Menschen: Ursprung, Fossilgeschichte, Stammbäume und Verbreitung des heutigen Menschen",
+   "description": "Evolution des Menschen: Ursprung, Fossilgeschichte, Stammbäume und Verbreitung des heutigen Menschen",
+   "sourceText": "Evolution des Menschen: Ursprung, Fossilgeschichte, Stammbäume und Verbreitung des heutigen Menschen",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-019",
+   "passageId": "bb-bio-sekii-p026",
+   "topicCode": "3.2.4",
+   "title": "Kulturelle Evolution des Menschen: Werkzeuggebrauch, Sprachentwicklung",
+   "description": "Kulturelle Evolution des Menschen: Werkzeuggebrauch, Sprachentwicklung",
+   "sourceText": "Kulturelle Evolution des Menschen: Werkzeuggebrauch, Sprachentwicklung",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-020",
+   "passageId": "bb-bio-sekii-p027",
+   "topicCode": "3.2.4",
+   "title": "Genpool",
+   "description": "Genpool",
+   "sourceText": "Genpool",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-021",
+   "passageId": "bb-bio-sekii-p027",
+   "topicCode": "3.2.4",
+   "title": "Evolutionsfaktoren",
+   "description": "Evolutionsfaktoren",
+   "sourceText": "Evolutionsfaktoren",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-022",
+   "passageId": "bb-bio-sekii-p027",
+   "topicCode": "3.2.4",
+   "title": "Selektionsfaktoren",
+   "description": "Selektionsfaktoren",
+   "sourceText": "Selektionsfaktoren",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-023",
+   "passageId": "bb-bio-sekii-p027",
+   "topicCode": "3.2.4",
+   "title": "transformierende, disruptive und stabilisierende Selektion",
+   "description": "transformierende, disruptive und stabilisierende Selektion",
+   "sourceText": "transformierende, disruptive und stabilisierende Selektion",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-024",
+   "passageId": "bb-bio-sekii-p027",
+   "topicCode": "3.2.4",
+   "title": "adaptive Radiation",
+   "description": "adaptive Radiation",
+   "sourceText": "adaptive Radiation",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-025",
+   "passageId": "bb-bio-sekii-p027",
+   "topicCode": "3.2.4",
+   "title": "sexuelle Selektion, Sexualdimorphismus",
+   "description": "sexuelle Selektion, Sexualdimorphismus",
+   "sourceText": "sexuelle Selektion, Sexualdimorphismus",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-026",
+   "passageId": "bb-bio-sekii-p027",
+   "topicCode": "3.2.4",
+   "title": "prä- und postzygotische Isolationsmechanismen",
+   "description": "prä- und postzygotische Isolationsmechanismen",
+   "sourceText": "prä- und postzygotische Isolationsmechanismen",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-027",
+   "passageId": "bb-bio-sekii-p027",
+   "topicCode": "3.2.4",
+   "title": "Gründereffekt",
+   "description": "Gründereffekt",
+   "sourceText": "Gründereffekt",
+   "sourceSpan": "S. 40, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 40, 3.2.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  },
+  {
+   "id": "bb-sekii-3-2-4-028",
+   "passageId": "bb-bio-sekii-p028",
+   "topicCode": "3.2.4",
+   "title": "Modellexperiment: Simulation der Wirkung von Evolutionsfaktoren in Populationen",
+   "description": "Modellexperiment: Simulation der Wirkung von Evolutionsfaktoren in Populationen",
+   "sourceText": "Modellexperiment: Simulation der Wirkung von Evolutionsfaktoren in Populationen",
+   "sourceSpan": "S. 41, 3.2.4",
+   "sourceRef": "Rahmenlehrplan für die gymnasiale Oberstufe Teil C Biologie (Berlin-Brandenburg), S. 41, 3.2.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BB",
+    "stage:SekII",
+    "grade:Q4"
+   ]
+  }
+ ]
+}

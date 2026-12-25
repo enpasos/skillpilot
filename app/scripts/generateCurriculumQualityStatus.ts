@@ -5137,7 +5137,13 @@ export function evaluateCourseLevelMappingConsistency(
           typeof goal.id === 'string' && goal.id.trim().length > 0)
         .map((goal) => [goal.id, goal]),
     )
-    const siblingMappingFiles = mappingFilesByExtractionPath.get(sourcePath) ?? [mappingFile]
+    // A row reading decides a row once for its source. Other extractions of the same source that repeat the row
+    // keep its ID and find the decision there.
+    const siblingMappingFiles = [...new Set([
+      ...(mappingFilesByExtractionPath.get(sourcePath) ?? [mappingFile]),
+      ...configuredMappingFiles.filter((file) => file.replacesEarlierMappings === true
+        && file.sourceLandscapeId !== undefined && file.sourceLandscapeId === mappingFile.sourceLandscapeId),
+    ])]
     const decisionBySourceGoalId = new Map(
       (mappingFile.decisions ?? [])
         .filter((decision): decision is SourceMappingReviewDecision & { sourceGoalId: string } =>

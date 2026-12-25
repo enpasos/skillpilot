@@ -1,0 +1,2591 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-HH-BIOLOGIE-SEKI-ROWS-20261225",
+ "title": "DE-HH - Biologie Sekundarstufe I (Hamburg, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "cd57ecc7-ea91-53a2-8be6-8f7a6c644197",
+ "jurisdiction": "DE-HH",
+ "subject": "Biologie",
+ "stage": "SekI",
+ "sourceDocument": {
+  "key": "HH-SekI",
+  "title": "Bildungsplan Gymnasium Sekundarstufe I Biologie",
+  "official": true,
+  "url": "https://dokumente.hamburg.de/resource/blob/798502/841e2c216f485a6f79d3e6705a65294d/biologie-data.pdf",
+  "role": "binding-core",
+  "path": "curricula/DE/Gymnasium/input/HH/biologie-20261225/biologie-data.pdf",
+  "sha256": "3009d97454050937cf40f7b545e91c383fa72982383d8bd622b83b384cff3be7",
+  "edition": "2024"
+ },
+ "sourceDocuments": [
+  {
+   "key": "HH-SekI",
+   "title": "Bildungsplan Gymnasium Sekundarstufe I Biologie",
+   "official": true,
+   "url": "https://dokumente.hamburg.de/resource/blob/798502/841e2c216f485a6f79d3e6705a65294d/biologie-data.pdf",
+   "role": "binding-core",
+   "path": "curricula/DE/Gymnasium/input/HH/biologie-20261225/biologie-data.pdf",
+   "sha256": "3009d97454050937cf40f7b545e91c383fa72982383d8bd622b83b384cff3be7",
+   "edition": "2024"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "MA",
+  "1.1",
+  "1.2",
+  "2.1",
+  "3.1",
+  "3.2",
+  "1.3",
+  "4.1",
+  "4.2"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "134 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Bildungsplan Gymnasium Sekundarstufe I Biologie"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "9/9 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "134 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-HH/lower-secondary/hh_biology_seki_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "134/134; davon 7 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Zelle als lebendes System",
+   "text": "vergleichen und zeichnen Bakterien, Tier- und Pflanzenzelle\nbeschreiben die Funktion ausgewählter Zellbestandteile in Bezug zur Fotosynthese\nbeschreiben Strukturen auf zellulärer Ebene\nerklären die Zelle als System und als Baustein von Organismen\nbeschreiben Zellen als strukturelle und funktionelle Grundbaueinheiten von Lebewesen\nbeschreiben die Bedeutung der Zellteilung und -differenzierung für Wachstum, Fortpflanzung und Vermehrung\nvergleichen für den Menschen nützliche und pathogene Mikroorganismen\nbeschreiben den Aufbau der Biomembranen\nerklären Transportvorgänge in den Zellen"
+  },
+  {
+   "id": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Lebensräume und ihre Bewohner",
+   "text": "beschreiben exemplarisch den Unterschied zwischen Wirbeltieren und Wirbellosen am Beispiel der Insekten\nbeschreiben typische Tier- und Pflanzenarten in Lebensräumen\nuntersuchen differenziertere Strukturen von Organismen\nbeschreiben die wesentlichen Bestandteile eines Ökosystems\nerklären die Wechselwirkungen zwischen biotischen und abiotischen Faktoren\nstellen einen Stoffkreislauf in einem Ökosystem dar\nerläutern die Bedeutung der Fotosynthese für Ökosysteme\nbeschreiben ein Ökosystem in zeitlicher Veränderung\nbeschreiben die strukturelle und funktionelle Organisation im Ökosystem\nbeschreiben die wichtigsten Nahrungspflanzen der Welt\nerklären Eingriffe des Menschen in die Natur\nerklären die grundlegenden Kriterien von nachhaltiger Entwicklung"
+  },
+  {
+   "id": "hh-bio-seki-p003",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Stoff- und Energieumwandlung bei Lebewesen",
+   "text": "beschreiben grundlegenden Abläufe der Fotosynthese und der Zellatmung\nbeschreiben den Bau und erklären die Funktion ausgewählter Bestandteile des Verdauungsapparates\nnennen und beschreiben Bestandteile der Nahrung mit ihren typischen Eigenschaften\ngeben Vor- und Nachteile verschiedener Lebensmittelinhaltsstoffe an"
+  },
+  {
+   "id": "hh-bio-seki-p004",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Infektionsabwehr und Blut",
+   "text": "erklären die Prinzipien der Immunreaktion und beziehen diese auf die Funktion von Impfungen\nbeschreiben exemplarisch Übertragungswege und Verlauf einer Infektionskrankheit\nbeschreiben Ursachen von Krankheit\nbeschreiben die Zusammensetzung des Blutes\nbeschreiben den Prozess der Blutgerinnung\nbeschreiben den Blutkreislauf als geschlossenes System am Beispiel des Menschen\nbeschreiben verschiedene Krankheitsformen exemplarisch (Infektionskrankheiten, Erbkrankheiten, Zivilisationskrankheiten, geschlechtsspezifische Krankheiten, z. B. Diabetes mellitus, Herz-Kreislauf-Erkrankungen, Endometriose)"
+  },
+  {
+   "id": "hh-bio-seki-p005",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Informationsverarbeitung und Regulation von Körperprozessen",
+   "text": "erklären die Bedeutung der Sinnesorgane für die eigene Wahrnehmung\nerläutern den Zusammenhang zwischen Aufbau und Funktion ausgewählter Sinnesorgane\nerläutern Funktionsstörungen ausgewählter Sinnesorgane und ihre Ursachen\nbeschreiben und erklären Wechselwirkungen im Organismus\nbeschreiben die Wirkung der Geschlechtshormone auf den Körper"
+  },
+  {
+   "id": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Weitergabe von Erbinformationen",
+   "text": "beschreiben Aufbau und Funktion von Chromosomen, DNA und RNA\nerklären Zellteilung, Keimzellenbildung und Mutation\nschätzen das Auftreten bestimmter Erbkrankheiten bei einem Individuum eines Stammbaums ab\nunterscheiden zwischen Anlage und Merkmal\nbeschreiben Mitose und Meiose als Prozesse der Weitergabe von genetischer Information\nerklären phänotypische Unterschiede mit der Kombination verschiedener Allele eines Gens (Genotyp)\nbeschreiben Beispiele von Erbkrankheiten\nbeschreiben Möglichkeiten genetischer Analysen und genetischer Beratung\nerklären die semikonservative Replikation der DNA\nbeschreiben die Transkription und Translation"
+  },
+  {
+   "id": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Entstehung und Entwicklung des Lebens",
+   "text": "beschreiben Belege für Evolution (z. B. Rudimente, Fossilien)\nbeschreiben und erklären die Angepasstheit ausgewählter Organismen an die Umwelt\ngeben den Inhalt der Evolutionstheorie wieder\nstellen strukturelle und funktionelle Gemeinsamkeiten und Unterschiede von Organismen und Organismengruppen dar\nbeschreiben die artspezifische Individualentwicklung von Organismen\nbeschreiben und erklären stammesgeschichtliche Verwandtschaft von Organismen\nbeschreiben und erklären Verlauf und Ursachen der Evolution an ausgewählten Lebewesen\nbeschreiben und erklären das Zusammenwirken der Evolutionsfaktoren an ausgewählten Lebewesen\nerklären anhand von Stammbäumen ursprüngliche und abgeleitete Merkmale"
+  },
+  {
+   "id": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Erkenntnisgewinnungskompetenz",
+   "text": "gehen mit Labormaterial und technischen Geräten sachgerecht unter Berücksichtigung der Sicherheitsbestimmungen um\nmikroskopieren unter Berücksichtigung der Sicherheitsbestimmungen sachgerecht\ngehen mit Lebewesen artgerecht um, sammeln und untersuchen biologische Objekte unter Berücksichtigung von Sicherheits- und Schutzbestimmungen\nbeschreiben Phänomene durch hypothesengeleitetes Beobachten auch an außerschulischen Lernorten\nformulieren Fragestellungen mit Zusammenhangshypothesen für das Beobachten und mit Unterschiedshypothesen für das Vergleichen\nplanen und führen das Beobachten, Vergleichen und Ordnen hypothesengeleitet auch unter Verwendung digitaler Werkzeuge durch\nwerten Daten aus dem Beobachten, Vergleichen und Ordnen aus und interpretieren die Ergebnisse hypothesenbezogen\nformulieren Fragestellungen und Kausalhypothesen zu Ursache-Wirkungs-Beziehungen\nplanen und führen Experimente unter Beachtung der unabhängigen und der abhängigen Variablen sowie Kontrollen auch mit digitaler Messwerterfassung durch\nwiderlegen oder stützen Hypothesen durch Auswertung und Interpretation von experimentell gewonnenen Daten\nerklären Phänomene mit qualitativen und quantitativen Daten auch unter Verwendung digitaler Werkzeuge durch Modellieren\nprüfen Hypothesen, die aus Modellen abgeleitet wurden, zur Gewinnung neuer Erkenntnisse\nunterscheiden beim Erklären von Phänomenen zwischen Beobachtung und Deutung"
+  },
+  {
+   "id": "hh-bio-seki-p009",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Kommunikationskompetenz",
+   "text": "recherchieren zu biologischen Sachverhalten quellenbezogen und zielgerichtet in analogen und digitalen Medien\nbeziehen aussagekräftige Informationen und Daten zu biologischen Sachverhalten zum Bearbeiten anwendungsbezogener Fragestellungen ein\nprüfen Zuverlässigkeit und Vertrauenswürdigkeit von Darstellungen in Quellen und Medien\nbeschreiben biologische Sachverhalte fachsprachlich angemessen\nveranschaulichen Daten situations- und adressatengerecht mit fachtypischen Darstellungsformen auch mit digitalen Werkzeugen\npräsentieren Arbeitsergebnisse situations- und adressatengerecht unter Anwendung von Fachsprache und fachtypischen Darstellungsformen mit analogen oder digitalen Medien\ntauschen Informationen über biologische Sachverhalte unter Anwendung von Fachsprache aus\nargumentieren strukturiert auf der Grundlage biologischer Erkenntnisse"
+  },
+  {
+   "id": "hh-bio-seki-p010",
+   "topicCode": "MA",
+   "title": "Mindestanforderungen – Bewertungskompetenz",
+   "text": "identifizieren in bewertungsrelevanten Sachverhalten biologiebezogene deskriptive und normative Aussagen\nanalysieren Werte in normativen Aussagen, die bewertungsrelevante Sachverhalte betreffen\nbeurteilen Argumente über bewertungsrelevante Sachverhalte\nentwickeln Handlungsoptionen für Entscheidungen zu bewertungsrelevanten Sachverhalten\ntreffen Entscheidungen auf der Grundlage von Handlungsoptionen und Bewertungskriterien\nbewerten Verhaltensweisen zur Erhaltung der eigenen Gesundheit und Maßnahmen nachhaltiger Entwicklung aus verschiedenen – auch fachübergreifenden – Perspektiven"
+  },
+  {
+   "id": "hh-bio-seki-p011",
+   "topicCode": "1.1",
+   "title": "Zellen als kleinste lebende Einheit – Lichtmikroskopisches Bild der Zelle",
+   "text": "Bau der pflanzlichen und der tierischen Zelle sowie von Bakterien\nFunktionen der Zellbestandteile\nZusammenhänge zwischen den Systemebenen Zelle, Gewebe, Organ und Organismus\nHerstellung mikroskopischer Präparate\nmikroskopische Untersuchung von Zellpräparaten\nDokumentation mikroskopischer Bilder: Foto, Skizze, Zeichnung"
+  },
+  {
+   "id": "hh-bio-seki-p012",
+   "topicCode": "1.1",
+   "title": "Zellen als kleinste lebende Einheit – Fachbegriffe",
+   "text": "der Chloroplast, die Cuticula, das Cytoplasma, die Dimension, das Mitochondrium, das System, der Zellkern, die Zellmembran, das Zellorganell, die Zellvakuole, die Zellwand"
+  },
+  {
+   "id": "hh-bio-seki-p013",
+   "topicCode": "1.2",
+   "title": "Stoff- und Energieumwandlung bei Lebewesen – Fotosynthese und Zellatmung",
+   "text": "Vereinfachte Fotosynthese und Zellatmung und ihre Bedeutung (Wortgleichung, optional: Formelgleichung)\nPlanung, Durchführung und Auswertung von Fotosyntheseversuchen"
+  },
+  {
+   "id": "hh-bio-seki-p014",
+   "topicCode": "1.2",
+   "title": "Stoff- und Energieumwandlung bei Lebewesen – Fachbegriffe",
+   "text": "aerob, anaerob, das Chlorophyll, der Chloroplast, das Palisadengewebe, das Schwammgewebe, die Spaltöffnung"
+  },
+  {
+   "id": "hh-bio-seki-p015",
+   "topicCode": "2.1",
+   "title": "Lebensräume und ihre Bewohner – Pflanzen und Tiere eines Ökosystems",
+   "text": "Pflanzen- und Tierbestimmungsübungen\nBau, Fortpflanzung und Bedeutung der Insekten (Optional: Weitere Wirbellose)"
+  },
+  {
+   "id": "hh-bio-seki-p016",
+   "topicCode": "2.1",
+   "title": "Lebensräume und ihre Bewohner – Struktur und Dynamik eines Ökosystems",
+   "text": "Gliederung eines schulnahen Ökosystems mit charakteristischen Arten\nWechselbeziehungen zwischen Lebewesen und Interaktion mit ihrer Umwelt,Trophiestufen, Energieflüsse\nPlanung, Durchführung und Auswertung von Experimenten zur Bedeutung von Umweltfaktoren"
+  },
+  {
+   "id": "hh-bio-seki-p017",
+   "topicCode": "2.1",
+   "title": "Lebensräume und ihre Bewohner – Fachbegriffe",
+   "text": "abiotisch, biotisch, der Destruent, der Konsument, der Produzent, der Prädator, der Regelkreis, die Toleranzgrenze, der Wirt"
+  },
+  {
+   "id": "hh-bio-seki-p018",
+   "topicCode": "3.1",
+   "title": "Infektionsabwehr und Blut – Immunsystem",
+   "text": "Bakterien und Viren als Krankheitserreger\nInfektionskrankheiten und deren Ausbreitung\nNutzen und Risiken von Schutzimpfungen\nVerhütung, Schutz vor Geschlechtskrankheiten\nAntigen-Antikörper-Reaktion"
+  },
+  {
+   "id": "hh-bio-seki-p019",
+   "topicCode": "3.1",
+   "title": "Infektionsabwehr und Blut – Blut",
+   "text": "Zusammensetzung des Blutes und Funktion der Blutbestandteile\nKompatibilität der Blutgruppen"
+  },
+  {
+   "id": "hh-bio-seki-p020",
+   "topicCode": "3.1",
+   "title": "Infektionsabwehr und Blut – Fachbegriffe",
+   "text": "das Allergen, das Antibiotikum, das Antigen, der Antikörper, die Arterienpumpe, die Diastole, die Epidemie, das Hämoglobin, die Inkubationszeit, die Kapillare, das Lymphgefäßsystem, die Pandemie, das Symptom, die Systole"
+  },
+  {
+   "id": "hh-bio-seki-p021",
+   "topicCode": "3.2",
+   "title": "Informationsweitergabe in biologischen Systemen – Sinne und Hormone",
+   "text": "Sinnesorgane und Reizarten\nBau und Funktion eines Sinnesorgans (z. B. Auge)\nhormonelle Steuerung: z. B. Blutzuckerregulation, Geschlechtsmerkmale oder Menstruationszyklus\nDrogen und Suchtprävention"
+  },
+  {
+   "id": "hh-bio-seki-p022",
+   "topicCode": "3.2",
+   "title": "Informationsweitergabe in biologischen Systemen – Erbinformationen",
+   "text": "Träger der Erbinformationen: Chromosomen und DNA\nVerwandtschaft und Stammesgeschichte des Menschen\nbiologisches Geschlecht, geschlechtliche und ungeschlechtliche Fortpflanzung\nZellzyklus, Mitose und Meiose (Grundlagen)\nErbkrankheiten und genetische Beratung"
+  },
+  {
+   "id": "hh-bio-seki-p023",
+   "topicCode": "3.2",
+   "title": "Informationsweitergabe in biologischen Systemen – Fachbegriffe",
+   "text": "die Akkommodation, diploid, das Gehirn, haploid, die Hormondrüse, der Hypothalamus, die Hypophyse, die Informationsverarbeitung, die Keimzelle, die Körperzelle, komplementär, die Sehzelle, die Variabilität, die Wahrnehmung, der Zellkern"
+  },
+  {
+   "id": "hh-bio-seki-p024",
+   "topicCode": "1.3",
+   "title": "Zelle als lebendes System – Aufbau der Zelle; Biomembranen als Grenzen in Zellen",
+   "text": "Feinbau der pro- und eukaryotischen Zelle\nFlüssig-Mosaik-Modell von Biomembranen\naktive und passive Transportvorgänge an Biomembranen\nDiffusion und Osmose"
+  },
+  {
+   "id": "hh-bio-seki-p025",
+   "topicCode": "1.3",
+   "title": "Zelle als lebendes System – Fachbegriffe",
+   "text": "das Chromosom, die Deplasmolyse, der Energieträger, das Endoplasmatische Retikulum, das Flagellum, die Fettsäure, die Glucose, der Golgi-Apparat, hydrophil, hydrophob, der Ionenkanal, die Kompartimentierung, das Lipid, das Lysosom, das Mitochondrium, der Nährstoff, permeabel, das Plasmid, die Plasmolyse, das Ribosom, das Thylakoid"
+  },
+  {
+   "id": "hh-bio-seki-p026",
+   "topicCode": "4.1",
+   "title": "Weitergabe von Erbinformationen – Molekulargenetische Grundlagen",
+   "text": "Bau der DNA und der RNA\nsemikonservative Replikation\nTranskription und Translation\nZellzyklus, Mitose, Meiose"
+  },
+  {
+   "id": "hh-bio-seki-p027",
+   "topicCode": "4.1",
+   "title": "Weitergabe von Erbinformationen – Regeln der Vererbung",
+   "text": "Vererbung von Merkmalen (Kreuzungsschema)\nChromosomen- und Genommutation"
+  },
+  {
+   "id": "hh-bio-seki-p028",
+   "topicCode": "4.1",
+   "title": "Weitergabe von Erbinformationen – Fachbegriffe",
+   "text": "das Allel, die Base, das Nukleotid, das Gen, der Genotyp, die Mutation, der Phänotyp, die Rekombination, die Variabilität"
+  },
+  {
+   "id": "hh-bio-seki-p029",
+   "topicCode": "4.2",
+   "title": "Entstehung des Lebens und Entwicklung der Arten – Evolution des Lebens",
+   "text": "Belege für Evolution: molekularbiologische Homologien\nSynthetische Evolutionstheorie\nStammbäume: ursprüngliche und abgeleitete Merkmale\nVerwandtschaft und Stammesgeschichte des Menschen"
+  },
+  {
+   "id": "hh-bio-seki-p030",
+   "topicCode": "4.2",
+   "title": "Entstehung des Lebens und Entwicklung der Arten – Fachbegriffe",
+   "text": "die Anpassung, die Art, die Artbildung, die Artenvielfalt, das Erdzeitalter, das Fossil, die Paläontologie, die Selektion"
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "hh-seki-ma-001",
+   "passageId": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "vergleichen und zeichnen Bakterien, Tier- und Pflanzenzelle",
+   "description": "vergleichen und zeichnen Bakterien, Tier- und Pflanzenzelle",
+   "sourceText": "vergleichen und zeichnen Bakterien, Tier- und Pflanzenzelle",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-002",
+   "passageId": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "beschreiben die Funktion ausgewählter Zellbestandteile in Bezug zur Fotosynthese",
+   "description": "beschreiben die Funktion ausgewählter Zellbestandteile in Bezug zur Fotosynthese",
+   "sourceText": "beschreiben die Funktion ausgewählter Zellbestandteile in Bezug zur Fotosynthese",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-003",
+   "passageId": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "beschreiben Strukturen auf zellulärer Ebene",
+   "description": "beschreiben Strukturen auf zellulärer Ebene",
+   "sourceText": "beschreiben Strukturen auf zellulärer Ebene",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-004",
+   "passageId": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "erklären die Zelle als System und als Baustein von Organismen",
+   "description": "erklären die Zelle als System und als Baustein von Organismen",
+   "sourceText": "erklären die Zelle als System und als Baustein von Organismen",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-005",
+   "passageId": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "beschreiben Zellen als strukturelle und funktionelle Grundbaueinheiten von Lebewesen",
+   "description": "beschreiben Zellen als strukturelle und funktionelle Grundbaueinheiten von Lebewesen",
+   "sourceText": "beschreiben Zellen als strukturelle und funktionelle Grundbaueinheiten von Lebewesen",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-006",
+   "passageId": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "beschreiben die Bedeutung der Zellteilung und -differenzierung für Wachstum, Fortpflanzung und Vermehrung",
+   "description": "beschreiben die Bedeutung der Zellteilung und -differenzierung für Wachstum, Fortpflanzung und Vermehrung",
+   "sourceText": "beschreiben die Bedeutung der Zellteilung und -differenzierung für Wachstum, Fortpflanzung und Vermehrung",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-007",
+   "passageId": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "vergleichen für den Menschen nützliche und pathogene Mikroorganismen",
+   "description": "vergleichen für den Menschen nützliche und pathogene Mikroorganismen",
+   "sourceText": "vergleichen für den Menschen nützliche und pathogene Mikroorganismen",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-008",
+   "passageId": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "beschreiben den Aufbau der Biomembranen",
+   "description": "beschreiben den Aufbau der Biomembranen",
+   "sourceText": "beschreiben den Aufbau der Biomembranen",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-009",
+   "passageId": "hh-bio-seki-p001",
+   "topicCode": "MA",
+   "title": "erklären Transportvorgänge in den Zellen",
+   "description": "erklären Transportvorgänge in den Zellen",
+   "sourceText": "erklären Transportvorgänge in den Zellen",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-010",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "beschreiben exemplarisch den Unterschied zwischen Wirbeltieren und Wirbellosen am Beispiel der Insekten",
+   "description": "beschreiben exemplarisch den Unterschied zwischen Wirbeltieren und Wirbellosen am Beispiel der Insekten",
+   "sourceText": "beschreiben exemplarisch den Unterschied zwischen Wirbeltieren und Wirbellosen am Beispiel der Insekten",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-011",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "beschreiben typische Tier- und Pflanzenarten in Lebensräumen",
+   "description": "beschreiben typische Tier- und Pflanzenarten in Lebensräumen",
+   "sourceText": "beschreiben typische Tier- und Pflanzenarten in Lebensräumen",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-012",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "untersuchen differenziertere Strukturen von Organismen",
+   "description": "untersuchen differenziertere Strukturen von Organismen",
+   "sourceText": "untersuchen differenziertere Strukturen von Organismen",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-013",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "beschreiben die wesentlichen Bestandteile eines Ökosystems",
+   "description": "beschreiben die wesentlichen Bestandteile eines Ökosystems",
+   "sourceText": "beschreiben die wesentlichen Bestandteile eines Ökosystems",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-014",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "erklären die Wechselwirkungen zwischen biotischen und abiotischen Faktoren",
+   "description": "erklären die Wechselwirkungen zwischen biotischen und abiotischen Faktoren",
+   "sourceText": "erklären die Wechselwirkungen zwischen biotischen und abiotischen Faktoren",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-015",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "stellen einen Stoffkreislauf in einem Ökosystem dar",
+   "description": "stellen einen Stoffkreislauf in einem Ökosystem dar",
+   "sourceText": "stellen einen Stoffkreislauf in einem Ökosystem dar",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-016",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "erläutern die Bedeutung der Fotosynthese für Ökosysteme",
+   "description": "erläutern die Bedeutung der Fotosynthese für Ökosysteme",
+   "sourceText": "erläutern die Bedeutung der Fotosynthese für Ökosysteme",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-017",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "beschreiben ein Ökosystem in zeitlicher Veränderung",
+   "description": "beschreiben ein Ökosystem in zeitlicher Veränderung",
+   "sourceText": "beschreiben ein Ökosystem in zeitlicher Veränderung",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-018",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "beschreiben die strukturelle und funktionelle Organisation im Ökosystem",
+   "description": "beschreiben die strukturelle und funktionelle Organisation im Ökosystem",
+   "sourceText": "beschreiben die strukturelle und funktionelle Organisation im Ökosystem",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-019",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "beschreiben die wichtigsten Nahrungspflanzen der Welt",
+   "description": "beschreiben die wichtigsten Nahrungspflanzen der Welt",
+   "sourceText": "beschreiben die wichtigsten Nahrungspflanzen der Welt",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-020",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "erklären Eingriffe des Menschen in die Natur",
+   "description": "erklären Eingriffe des Menschen in die Natur",
+   "sourceText": "erklären Eingriffe des Menschen in die Natur",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-021",
+   "passageId": "hh-bio-seki-p002",
+   "topicCode": "MA",
+   "title": "erklären die grundlegenden Kriterien von nachhaltiger Entwicklung",
+   "description": "erklären die grundlegenden Kriterien von nachhaltiger Entwicklung",
+   "sourceText": "erklären die grundlegenden Kriterien von nachhaltiger Entwicklung",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-022",
+   "passageId": "hh-bio-seki-p003",
+   "topicCode": "MA",
+   "title": "beschreiben grundlegenden Abläufe der Fotosynthese und der Zellatmung",
+   "description": "beschreiben grundlegenden Abläufe der Fotosynthese und der Zellatmung",
+   "sourceText": "beschreiben grundlegenden Abläufe der Fotosynthese und der Zellatmung",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-023",
+   "passageId": "hh-bio-seki-p003",
+   "topicCode": "MA",
+   "title": "beschreiben den Bau und erklären die Funktion ausgewählter Bestandteile des Verdauungsapparates",
+   "description": "beschreiben den Bau und erklären die Funktion ausgewählter Bestandteile des Verdauungsapparates",
+   "sourceText": "beschreiben den Bau und erklären die Funktion ausgewählter Bestandteile des Verdauungsapparates",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-024",
+   "passageId": "hh-bio-seki-p003",
+   "topicCode": "MA",
+   "title": "nennen und beschreiben Bestandteile der Nahrung mit ihren typischen Eigenschaften",
+   "description": "nennen und beschreiben Bestandteile der Nahrung mit ihren typischen Eigenschaften",
+   "sourceText": "nennen und beschreiben Bestandteile der Nahrung mit ihren typischen Eigenschaften",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-025",
+   "passageId": "hh-bio-seki-p003",
+   "topicCode": "MA",
+   "title": "geben Vor- und Nachteile verschiedener Lebensmittelinhaltsstoffe an",
+   "description": "geben Vor- und Nachteile verschiedener Lebensmittelinhaltsstoffe an",
+   "sourceText": "geben Vor- und Nachteile verschiedener Lebensmittelinhaltsstoffe an",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-026",
+   "passageId": "hh-bio-seki-p004",
+   "topicCode": "MA",
+   "title": "erklären die Prinzipien der Immunreaktion und beziehen diese auf die Funktion von Impfungen",
+   "description": "erklären die Prinzipien der Immunreaktion und beziehen diese auf die Funktion von Impfungen",
+   "sourceText": "erklären die Prinzipien der Immunreaktion und beziehen diese auf die Funktion von Impfungen",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-027",
+   "passageId": "hh-bio-seki-p004",
+   "topicCode": "MA",
+   "title": "beschreiben exemplarisch Übertragungswege und Verlauf einer Infektionskrankheit",
+   "description": "beschreiben exemplarisch Übertragungswege und Verlauf einer Infektionskrankheit",
+   "sourceText": "beschreiben exemplarisch Übertragungswege und Verlauf einer Infektionskrankheit",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-028",
+   "passageId": "hh-bio-seki-p004",
+   "topicCode": "MA",
+   "title": "beschreiben Ursachen von Krankheit",
+   "description": "beschreiben Ursachen von Krankheit",
+   "sourceText": "beschreiben Ursachen von Krankheit",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-029",
+   "passageId": "hh-bio-seki-p004",
+   "topicCode": "MA",
+   "title": "beschreiben die Zusammensetzung des Blutes",
+   "description": "beschreiben die Zusammensetzung des Blutes",
+   "sourceText": "beschreiben die Zusammensetzung des Blutes",
+   "sourceSpan": "S. 19, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 19, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-030",
+   "passageId": "hh-bio-seki-p004",
+   "topicCode": "MA",
+   "title": "beschreiben den Prozess der Blutgerinnung",
+   "description": "beschreiben den Prozess der Blutgerinnung",
+   "sourceText": "beschreiben den Prozess der Blutgerinnung",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-031",
+   "passageId": "hh-bio-seki-p004",
+   "topicCode": "MA",
+   "title": "beschreiben den Blutkreislauf als geschlossenes System am Beispiel des Menschen",
+   "description": "beschreiben den Blutkreislauf als geschlossenes System am Beispiel des Menschen",
+   "sourceText": "beschreiben den Blutkreislauf als geschlossenes System am Beispiel des Menschen",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-032",
+   "passageId": "hh-bio-seki-p004",
+   "topicCode": "MA",
+   "title": "beschreiben verschiedene Krankheitsformen exemplarisch (Infektionskrankheiten, Erbkrankheiten, …",
+   "description": "beschreiben verschiedene Krankheitsformen exemplarisch (Infektionskrankheiten, Erbkrankheiten, Zivilisationskrankheiten, geschlechtsspezifische Krankheiten, z. B. Diabetes mellitus, Herz-Kreislauf-Erkrankungen, Endometriose)",
+   "sourceText": "beschreiben verschiedene Krankheitsformen exemplarisch (Infektionskrankheiten, Erbkrankheiten, Zivilisationskrankheiten, geschlechtsspezifische Krankheiten, z. B. Diabetes mellitus, Herz-Kreislauf-Erkrankungen, Endometriose)",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-033",
+   "passageId": "hh-bio-seki-p005",
+   "topicCode": "MA",
+   "title": "erklären die Bedeutung der Sinnesorgane für die eigene Wahrnehmung",
+   "description": "erklären die Bedeutung der Sinnesorgane für die eigene Wahrnehmung",
+   "sourceText": "erklären die Bedeutung der Sinnesorgane für die eigene Wahrnehmung",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-034",
+   "passageId": "hh-bio-seki-p005",
+   "topicCode": "MA",
+   "title": "erläutern den Zusammenhang zwischen Aufbau und Funktion ausgewählter Sinnesorgane",
+   "description": "erläutern den Zusammenhang zwischen Aufbau und Funktion ausgewählter Sinnesorgane",
+   "sourceText": "erläutern den Zusammenhang zwischen Aufbau und Funktion ausgewählter Sinnesorgane",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-035",
+   "passageId": "hh-bio-seki-p005",
+   "topicCode": "MA",
+   "title": "erläutern Funktionsstörungen ausgewählter Sinnesorgane und ihre Ursachen",
+   "description": "erläutern Funktionsstörungen ausgewählter Sinnesorgane und ihre Ursachen",
+   "sourceText": "erläutern Funktionsstörungen ausgewählter Sinnesorgane und ihre Ursachen",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-036",
+   "passageId": "hh-bio-seki-p005",
+   "topicCode": "MA",
+   "title": "beschreiben und erklären Wechselwirkungen im Organismus",
+   "description": "beschreiben und erklären Wechselwirkungen im Organismus",
+   "sourceText": "beschreiben und erklären Wechselwirkungen im Organismus",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-037",
+   "passageId": "hh-bio-seki-p005",
+   "topicCode": "MA",
+   "title": "beschreiben die Wirkung der Geschlechtshormone auf den Körper",
+   "description": "beschreiben die Wirkung der Geschlechtshormone auf den Körper",
+   "sourceText": "beschreiben die Wirkung der Geschlechtshormone auf den Körper",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-038",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "beschreiben Aufbau und Funktion von Chromosomen, DNA und RNA",
+   "description": "beschreiben Aufbau und Funktion von Chromosomen, DNA und RNA",
+   "sourceText": "beschreiben Aufbau und Funktion von Chromosomen, DNA und RNA",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-039",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "erklären Zellteilung, Keimzellenbildung und Mutation",
+   "description": "erklären Zellteilung, Keimzellenbildung und Mutation",
+   "sourceText": "erklären Zellteilung, Keimzellenbildung und Mutation",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-040",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "schätzen das Auftreten bestimmter Erbkrankheiten bei einem Individuum eines Stammbaums ab",
+   "description": "schätzen das Auftreten bestimmter Erbkrankheiten bei einem Individuum eines Stammbaums ab",
+   "sourceText": "schätzen das Auftreten bestimmter Erbkrankheiten bei einem Individuum eines Stammbaums ab",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-041",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "unterscheiden zwischen Anlage und Merkmal",
+   "description": "unterscheiden zwischen Anlage und Merkmal",
+   "sourceText": "unterscheiden zwischen Anlage und Merkmal",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-042",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "beschreiben Mitose und Meiose als Prozesse der Weitergabe von genetischer Information",
+   "description": "beschreiben Mitose und Meiose als Prozesse der Weitergabe von genetischer Information",
+   "sourceText": "beschreiben Mitose und Meiose als Prozesse der Weitergabe von genetischer Information",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-043",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "erklären phänotypische Unterschiede mit der Kombination verschiedener Allele eines Gens (Genotyp)",
+   "description": "erklären phänotypische Unterschiede mit der Kombination verschiedener Allele eines Gens (Genotyp)",
+   "sourceText": "erklären phänotypische Unterschiede mit der Kombination verschiedener Allele eines Gens (Genotyp)",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-044",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "beschreiben Beispiele von Erbkrankheiten",
+   "description": "beschreiben Beispiele von Erbkrankheiten",
+   "sourceText": "beschreiben Beispiele von Erbkrankheiten",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-045",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "beschreiben Möglichkeiten genetischer Analysen und genetischer Beratung",
+   "description": "beschreiben Möglichkeiten genetischer Analysen und genetischer Beratung",
+   "sourceText": "beschreiben Möglichkeiten genetischer Analysen und genetischer Beratung",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-046",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "erklären die semikonservative Replikation der DNA",
+   "description": "erklären die semikonservative Replikation der DNA",
+   "sourceText": "erklären die semikonservative Replikation der DNA",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-047",
+   "passageId": "hh-bio-seki-p006",
+   "topicCode": "MA",
+   "title": "beschreiben die Transkription und Translation",
+   "description": "beschreiben die Transkription und Translation",
+   "sourceText": "beschreiben die Transkription und Translation",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-048",
+   "passageId": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "beschreiben Belege für Evolution (z. B. Rudimente, Fossilien)",
+   "description": "beschreiben Belege für Evolution (z. B. Rudimente, Fossilien)",
+   "sourceText": "beschreiben Belege für Evolution (z. B. Rudimente, Fossilien)",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-049",
+   "passageId": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "beschreiben und erklären die Angepasstheit ausgewählter Organismen an die Umwelt",
+   "description": "beschreiben und erklären die Angepasstheit ausgewählter Organismen an die Umwelt",
+   "sourceText": "beschreiben und erklären die Angepasstheit ausgewählter Organismen an die Umwelt",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-050",
+   "passageId": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "geben den Inhalt der Evolutionstheorie wieder",
+   "description": "geben den Inhalt der Evolutionstheorie wieder",
+   "sourceText": "geben den Inhalt der Evolutionstheorie wieder",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-051",
+   "passageId": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "stellen strukturelle und funktionelle Gemeinsamkeiten und Unterschiede von Organismen und …",
+   "description": "stellen strukturelle und funktionelle Gemeinsamkeiten und Unterschiede von Organismen und Organismengruppen dar",
+   "sourceText": "stellen strukturelle und funktionelle Gemeinsamkeiten und Unterschiede von Organismen und Organismengruppen dar",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-052",
+   "passageId": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "beschreiben die artspezifische Individualentwicklung von Organismen",
+   "description": "beschreiben die artspezifische Individualentwicklung von Organismen",
+   "sourceText": "beschreiben die artspezifische Individualentwicklung von Organismen",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-053",
+   "passageId": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "beschreiben und erklären stammesgeschichtliche Verwandtschaft von Organismen",
+   "description": "beschreiben und erklären stammesgeschichtliche Verwandtschaft von Organismen",
+   "sourceText": "beschreiben und erklären stammesgeschichtliche Verwandtschaft von Organismen",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-054",
+   "passageId": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "beschreiben und erklären Verlauf und Ursachen der Evolution an ausgewählten Lebewesen",
+   "description": "beschreiben und erklären Verlauf und Ursachen der Evolution an ausgewählten Lebewesen",
+   "sourceText": "beschreiben und erklären Verlauf und Ursachen der Evolution an ausgewählten Lebewesen",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-055",
+   "passageId": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "beschreiben und erklären das Zusammenwirken der Evolutionsfaktoren an ausgewählten Lebewesen",
+   "description": "beschreiben und erklären das Zusammenwirken der Evolutionsfaktoren an ausgewählten Lebewesen",
+   "sourceText": "beschreiben und erklären das Zusammenwirken der Evolutionsfaktoren an ausgewählten Lebewesen",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-056",
+   "passageId": "hh-bio-seki-p007",
+   "topicCode": "MA",
+   "title": "erklären anhand von Stammbäumen ursprüngliche und abgeleitete Merkmale",
+   "description": "erklären anhand von Stammbäumen ursprüngliche und abgeleitete Merkmale",
+   "sourceText": "erklären anhand von Stammbäumen ursprüngliche und abgeleitete Merkmale",
+   "sourceSpan": "S. 20, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 20, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-057",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "gehen mit Labormaterial und technischen Geräten sachgerecht unter Berücksichtigung der …",
+   "description": "gehen mit Labormaterial und technischen Geräten sachgerecht unter Berücksichtigung der Sicherheitsbestimmungen um",
+   "sourceText": "gehen mit Labormaterial und technischen Geräten sachgerecht unter Berücksichtigung der Sicherheitsbestimmungen um",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-058",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "mikroskopieren unter Berücksichtigung der Sicherheitsbestimmungen sachgerecht",
+   "description": "mikroskopieren unter Berücksichtigung der Sicherheitsbestimmungen sachgerecht",
+   "sourceText": "mikroskopieren unter Berücksichtigung der Sicherheitsbestimmungen sachgerecht",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-059",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "gehen mit Lebewesen artgerecht um, sammeln und untersuchen biologische Objekte unter Berücksichtigung von …",
+   "description": "gehen mit Lebewesen artgerecht um, sammeln und untersuchen biologische Objekte unter Berücksichtigung von Sicherheits- und Schutzbestimmungen",
+   "sourceText": "gehen mit Lebewesen artgerecht um, sammeln und untersuchen biologische Objekte unter Berücksichtigung von Sicherheits- und Schutzbestimmungen",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-060",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "beschreiben Phänomene durch hypothesengeleitetes Beobachten auch an außerschulischen Lernorten",
+   "description": "beschreiben Phänomene durch hypothesengeleitetes Beobachten auch an außerschulischen Lernorten",
+   "sourceText": "beschreiben Phänomene durch hypothesengeleitetes Beobachten auch an außerschulischen Lernorten",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-061",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "formulieren Fragestellungen mit Zusammenhangshypothesen für das Beobachten und mit Unterschiedshypothesen …",
+   "description": "formulieren Fragestellungen mit Zusammenhangshypothesen für das Beobachten und mit Unterschiedshypothesen für das Vergleichen",
+   "sourceText": "formulieren Fragestellungen mit Zusammenhangshypothesen für das Beobachten und mit Unterschiedshypothesen für das Vergleichen",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-062",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "planen und führen das Beobachten, Vergleichen und Ordnen hypothesengeleitet auch unter Verwendung …",
+   "description": "planen und führen das Beobachten, Vergleichen und Ordnen hypothesengeleitet auch unter Verwendung digitaler Werkzeuge durch",
+   "sourceText": "planen und führen das Beobachten, Vergleichen und Ordnen hypothesengeleitet auch unter Verwendung digitaler Werkzeuge durch",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-063",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "werten Daten aus dem Beobachten, Vergleichen und Ordnen aus und interpretieren die Ergebnisse …",
+   "description": "werten Daten aus dem Beobachten, Vergleichen und Ordnen aus und interpretieren die Ergebnisse hypothesenbezogen",
+   "sourceText": "werten Daten aus dem Beobachten, Vergleichen und Ordnen aus und interpretieren die Ergebnisse hypothesenbezogen",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-064",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "formulieren Fragestellungen und Kausalhypothesen zu Ursache-Wirkungs-Beziehungen",
+   "description": "formulieren Fragestellungen und Kausalhypothesen zu Ursache-Wirkungs-Beziehungen",
+   "sourceText": "formulieren Fragestellungen und Kausalhypothesen zu Ursache-Wirkungs-Beziehungen",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-065",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "planen und führen Experimente unter Beachtung der unabhängigen und der abhängigen Variablen sowie …",
+   "description": "planen und führen Experimente unter Beachtung der unabhängigen und der abhängigen Variablen sowie Kontrollen auch mit digitaler Messwerterfassung durch",
+   "sourceText": "planen und führen Experimente unter Beachtung der unabhängigen und der abhängigen Variablen sowie Kontrollen auch mit digitaler Messwerterfassung durch",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-066",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "widerlegen oder stützen Hypothesen durch Auswertung und Interpretation von experimentell gewonnenen Daten",
+   "description": "widerlegen oder stützen Hypothesen durch Auswertung und Interpretation von experimentell gewonnenen Daten",
+   "sourceText": "widerlegen oder stützen Hypothesen durch Auswertung und Interpretation von experimentell gewonnenen Daten",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-067",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "erklären Phänomene mit qualitativen und quantitativen Daten auch unter Verwendung digitaler Werkzeuge …",
+   "description": "erklären Phänomene mit qualitativen und quantitativen Daten auch unter Verwendung digitaler Werkzeuge durch Modellieren",
+   "sourceText": "erklären Phänomene mit qualitativen und quantitativen Daten auch unter Verwendung digitaler Werkzeuge durch Modellieren",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-068",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "prüfen Hypothesen, die aus Modellen abgeleitet wurden, zur Gewinnung neuer Erkenntnisse",
+   "description": "prüfen Hypothesen, die aus Modellen abgeleitet wurden, zur Gewinnung neuer Erkenntnisse",
+   "sourceText": "prüfen Hypothesen, die aus Modellen abgeleitet wurden, zur Gewinnung neuer Erkenntnisse",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-069",
+   "passageId": "hh-bio-seki-p008",
+   "topicCode": "MA",
+   "title": "unterscheiden beim Erklären von Phänomenen zwischen Beobachtung und Deutung",
+   "description": "unterscheiden beim Erklären von Phänomenen zwischen Beobachtung und Deutung",
+   "sourceText": "unterscheiden beim Erklären von Phänomenen zwischen Beobachtung und Deutung",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-070",
+   "passageId": "hh-bio-seki-p009",
+   "topicCode": "MA",
+   "title": "recherchieren zu biologischen Sachverhalten quellenbezogen und zielgerichtet in analogen und digitalen Medien",
+   "description": "recherchieren zu biologischen Sachverhalten quellenbezogen und zielgerichtet in analogen und digitalen Medien",
+   "sourceText": "recherchieren zu biologischen Sachverhalten quellenbezogen und zielgerichtet in analogen und digitalen Medien",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-071",
+   "passageId": "hh-bio-seki-p009",
+   "topicCode": "MA",
+   "title": "beziehen aussagekräftige Informationen und Daten zu biologischen Sachverhalten zum Bearbeiten …",
+   "description": "beziehen aussagekräftige Informationen und Daten zu biologischen Sachverhalten zum Bearbeiten anwendungsbezogener Fragestellungen ein",
+   "sourceText": "beziehen aussagekräftige Informationen und Daten zu biologischen Sachverhalten zum Bearbeiten anwendungsbezogener Fragestellungen ein",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-072",
+   "passageId": "hh-bio-seki-p009",
+   "topicCode": "MA",
+   "title": "prüfen Zuverlässigkeit und Vertrauenswürdigkeit von Darstellungen in Quellen und Medien",
+   "description": "prüfen Zuverlässigkeit und Vertrauenswürdigkeit von Darstellungen in Quellen und Medien",
+   "sourceText": "prüfen Zuverlässigkeit und Vertrauenswürdigkeit von Darstellungen in Quellen und Medien",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-073",
+   "passageId": "hh-bio-seki-p009",
+   "topicCode": "MA",
+   "title": "beschreiben biologische Sachverhalte fachsprachlich angemessen",
+   "description": "beschreiben biologische Sachverhalte fachsprachlich angemessen",
+   "sourceText": "beschreiben biologische Sachverhalte fachsprachlich angemessen",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-074",
+   "passageId": "hh-bio-seki-p009",
+   "topicCode": "MA",
+   "title": "veranschaulichen Daten situations- und adressatengerecht mit fachtypischen Darstellungsformen auch mit …",
+   "description": "veranschaulichen Daten situations- und adressatengerecht mit fachtypischen Darstellungsformen auch mit digitalen Werkzeugen",
+   "sourceText": "veranschaulichen Daten situations- und adressatengerecht mit fachtypischen Darstellungsformen auch mit digitalen Werkzeugen",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-075",
+   "passageId": "hh-bio-seki-p009",
+   "topicCode": "MA",
+   "title": "präsentieren Arbeitsergebnisse situations- und adressatengerecht unter Anwendung von Fachsprache und …",
+   "description": "präsentieren Arbeitsergebnisse situations- und adressatengerecht unter Anwendung von Fachsprache und fachtypischen Darstellungsformen mit analogen oder digitalen Medien",
+   "sourceText": "präsentieren Arbeitsergebnisse situations- und adressatengerecht unter Anwendung von Fachsprache und fachtypischen Darstellungsformen mit analogen oder digitalen Medien",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-076",
+   "passageId": "hh-bio-seki-p009",
+   "topicCode": "MA",
+   "title": "tauschen Informationen über biologische Sachverhalte unter Anwendung von Fachsprache aus",
+   "description": "tauschen Informationen über biologische Sachverhalte unter Anwendung von Fachsprache aus",
+   "sourceText": "tauschen Informationen über biologische Sachverhalte unter Anwendung von Fachsprache aus",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-077",
+   "passageId": "hh-bio-seki-p009",
+   "topicCode": "MA",
+   "title": "argumentieren strukturiert auf der Grundlage biologischer Erkenntnisse",
+   "description": "argumentieren strukturiert auf der Grundlage biologischer Erkenntnisse",
+   "sourceText": "argumentieren strukturiert auf der Grundlage biologischer Erkenntnisse",
+   "sourceSpan": "S. 21, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 21, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-078",
+   "passageId": "hh-bio-seki-p010",
+   "topicCode": "MA",
+   "title": "identifizieren in bewertungsrelevanten Sachverhalten biologiebezogene deskriptive und normative Aussagen",
+   "description": "identifizieren in bewertungsrelevanten Sachverhalten biologiebezogene deskriptive und normative Aussagen",
+   "sourceText": "identifizieren in bewertungsrelevanten Sachverhalten biologiebezogene deskriptive und normative Aussagen",
+   "sourceSpan": "S. 22, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 22, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-079",
+   "passageId": "hh-bio-seki-p010",
+   "topicCode": "MA",
+   "title": "analysieren Werte in normativen Aussagen, die bewertungsrelevante Sachverhalte betreffen",
+   "description": "analysieren Werte in normativen Aussagen, die bewertungsrelevante Sachverhalte betreffen",
+   "sourceText": "analysieren Werte in normativen Aussagen, die bewertungsrelevante Sachverhalte betreffen",
+   "sourceSpan": "S. 22, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 22, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-080",
+   "passageId": "hh-bio-seki-p010",
+   "topicCode": "MA",
+   "title": "beurteilen Argumente über bewertungsrelevante Sachverhalte",
+   "description": "beurteilen Argumente über bewertungsrelevante Sachverhalte",
+   "sourceText": "beurteilen Argumente über bewertungsrelevante Sachverhalte",
+   "sourceSpan": "S. 22, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 22, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-081",
+   "passageId": "hh-bio-seki-p010",
+   "topicCode": "MA",
+   "title": "entwickeln Handlungsoptionen für Entscheidungen zu bewertungsrelevanten Sachverhalten",
+   "description": "entwickeln Handlungsoptionen für Entscheidungen zu bewertungsrelevanten Sachverhalten",
+   "sourceText": "entwickeln Handlungsoptionen für Entscheidungen zu bewertungsrelevanten Sachverhalten",
+   "sourceSpan": "S. 22, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 22, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-082",
+   "passageId": "hh-bio-seki-p010",
+   "topicCode": "MA",
+   "title": "treffen Entscheidungen auf der Grundlage von Handlungsoptionen und Bewertungskriterien",
+   "description": "treffen Entscheidungen auf der Grundlage von Handlungsoptionen und Bewertungskriterien",
+   "sourceText": "treffen Entscheidungen auf der Grundlage von Handlungsoptionen und Bewertungskriterien",
+   "sourceSpan": "S. 22, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 22, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-ma-083",
+   "passageId": "hh-bio-seki-p010",
+   "topicCode": "MA",
+   "title": "bewerten Verhaltensweisen zur Erhaltung der eigenen Gesundheit und Maßnahmen nachhaltiger Entwicklung aus …",
+   "description": "bewerten Verhaltensweisen zur Erhaltung der eigenen Gesundheit und Maßnahmen nachhaltiger Entwicklung aus verschiedenen – auch fachübergreifenden – Perspektiven",
+   "sourceText": "bewerten Verhaltensweisen zur Erhaltung der eigenen Gesundheit und Maßnahmen nachhaltiger Entwicklung aus verschiedenen – auch fachübergreifenden – Perspektiven",
+   "sourceSpan": "S. 22, MA",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 22, MA",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "hh-seki-1-1-001",
+   "passageId": "hh-bio-seki-p011",
+   "topicCode": "1.1",
+   "title": "Bau der pflanzlichen und der tierischen Zelle sowie von Bakterien",
+   "description": "Bau der pflanzlichen und der tierischen Zelle sowie von Bakterien",
+   "sourceText": "Bau der pflanzlichen und der tierischen Zelle sowie von Bakterien",
+   "sourceSpan": "S. 25, 1.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 25, 1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-1-002",
+   "passageId": "hh-bio-seki-p011",
+   "topicCode": "1.1",
+   "title": "Funktionen der Zellbestandteile",
+   "description": "Funktionen der Zellbestandteile",
+   "sourceText": "Funktionen der Zellbestandteile",
+   "sourceSpan": "S. 25, 1.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 25, 1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-1-003",
+   "passageId": "hh-bio-seki-p011",
+   "topicCode": "1.1",
+   "title": "Zusammenhänge zwischen den Systemebenen Zelle, Gewebe, Organ und Organismus",
+   "description": "Zusammenhänge zwischen den Systemebenen Zelle, Gewebe, Organ und Organismus",
+   "sourceText": "Zusammenhänge zwischen den Systemebenen Zelle, Gewebe, Organ und Organismus",
+   "sourceSpan": "S. 25, 1.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 25, 1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-1-004",
+   "passageId": "hh-bio-seki-p011",
+   "topicCode": "1.1",
+   "title": "Herstellung mikroskopischer Präparate",
+   "description": "Herstellung mikroskopischer Präparate",
+   "sourceText": "Herstellung mikroskopischer Präparate",
+   "sourceSpan": "S. 25, 1.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 25, 1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-1-005",
+   "passageId": "hh-bio-seki-p011",
+   "topicCode": "1.1",
+   "title": "mikroskopische Untersuchung von Zellpräparaten",
+   "description": "mikroskopische Untersuchung von Zellpräparaten",
+   "sourceText": "mikroskopische Untersuchung von Zellpräparaten",
+   "sourceSpan": "S. 25, 1.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 25, 1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-1-006",
+   "passageId": "hh-bio-seki-p011",
+   "topicCode": "1.1",
+   "title": "Dokumentation mikroskopischer Bilder: Foto, Skizze, Zeichnung",
+   "description": "Dokumentation mikroskopischer Bilder: Foto, Skizze, Zeichnung",
+   "sourceText": "Dokumentation mikroskopischer Bilder: Foto, Skizze, Zeichnung",
+   "sourceSpan": "S. 25, 1.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 25, 1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-1-007",
+   "passageId": "hh-bio-seki-p012",
+   "topicCode": "1.1",
+   "title": "der Chloroplast, die Cuticula, das Cytoplasma, die Dimension, das Mitochondrium, das System, der Zellkern, …",
+   "description": "der Chloroplast, die Cuticula, das Cytoplasma, die Dimension, das Mitochondrium, das System, der Zellkern, die Zellmembran, das Zellorganell, die Zellvakuole, die Zellwand",
+   "sourceText": "der Chloroplast, die Cuticula, das Cytoplasma, die Dimension, das Mitochondrium, das System, der Zellkern, die Zellmembran, das Zellorganell, die Zellvakuole, die Zellwand",
+   "sourceSpan": "S. 25, 1.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 25, 1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-2-001",
+   "passageId": "hh-bio-seki-p013",
+   "topicCode": "1.2",
+   "title": "Vereinfachte Fotosynthese und Zellatmung und ihre Bedeutung (Wortgleichung, optional: Formelgleichung)",
+   "description": "Vereinfachte Fotosynthese und Zellatmung und ihre Bedeutung (Wortgleichung, optional: Formelgleichung)",
+   "sourceText": "Vereinfachte Fotosynthese und Zellatmung und ihre Bedeutung (Wortgleichung, optional: Formelgleichung)",
+   "sourceSpan": "S. 26, 1.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 26, 1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-2-002",
+   "passageId": "hh-bio-seki-p013",
+   "topicCode": "1.2",
+   "title": "Planung, Durchführung und Auswertung von Fotosyntheseversuchen",
+   "description": "Planung, Durchführung und Auswertung von Fotosyntheseversuchen",
+   "sourceText": "Planung, Durchführung und Auswertung von Fotosyntheseversuchen",
+   "sourceSpan": "S. 26, 1.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 26, 1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-2-004",
+   "passageId": "hh-bio-seki-p014",
+   "topicCode": "1.2",
+   "title": "aerob, anaerob, das Chlorophyll, der Chloroplast, das Palisadengewebe, das Schwammgewebe, die Spaltöffnung",
+   "description": "aerob, anaerob, das Chlorophyll, der Chloroplast, das Palisadengewebe, das Schwammgewebe, die Spaltöffnung",
+   "sourceText": "aerob, anaerob, das Chlorophyll, der Chloroplast, das Palisadengewebe, das Schwammgewebe, die Spaltöffnung",
+   "sourceSpan": "S. 26, 1.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 26, 1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-2-1-001",
+   "passageId": "hh-bio-seki-p015",
+   "topicCode": "2.1",
+   "title": "Pflanzen- und Tierbestimmungsübungen",
+   "description": "Pflanzen- und Tierbestimmungsübungen",
+   "sourceText": "Pflanzen- und Tierbestimmungsübungen",
+   "sourceSpan": "S. 27, 2.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 27, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-2-1-002",
+   "passageId": "hh-bio-seki-p015",
+   "topicCode": "2.1",
+   "title": "Bau, Fortpflanzung und Bedeutung der Insekten (Optional: Weitere Wirbellose)",
+   "description": "Bau, Fortpflanzung und Bedeutung der Insekten (Optional: Weitere Wirbellose)",
+   "sourceText": "Bau, Fortpflanzung und Bedeutung der Insekten (Optional: Weitere Wirbellose)",
+   "sourceSpan": "S. 27, 2.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 27, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-2-1-004",
+   "passageId": "hh-bio-seki-p016",
+   "topicCode": "2.1",
+   "title": "Gliederung eines schulnahen Ökosystems mit charakteristischen Arten",
+   "description": "Gliederung eines schulnahen Ökosystems mit charakteristischen Arten",
+   "sourceText": "Gliederung eines schulnahen Ökosystems mit charakteristischen Arten",
+   "sourceSpan": "S. 27, 2.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 27, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-2-1-005",
+   "passageId": "hh-bio-seki-p016",
+   "topicCode": "2.1",
+   "title": "Wechselbeziehungen zwischen Lebewesen und Interaktion mit ihrer Umwelt,Trophiestufen, Energieflüsse",
+   "description": "Wechselbeziehungen zwischen Lebewesen und Interaktion mit ihrer Umwelt,Trophiestufen, Energieflüsse",
+   "sourceText": "Wechselbeziehungen zwischen Lebewesen und Interaktion mit ihrer Umwelt,Trophiestufen, Energieflüsse",
+   "sourceSpan": "S. 27, 2.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 27, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-2-1-006",
+   "passageId": "hh-bio-seki-p016",
+   "topicCode": "2.1",
+   "title": "Planung, Durchführung und Auswertung von Experimenten zur Bedeutung von Umweltfaktoren",
+   "description": "Planung, Durchführung und Auswertung von Experimenten zur Bedeutung von Umweltfaktoren",
+   "sourceText": "Planung, Durchführung und Auswertung von Experimenten zur Bedeutung von Umweltfaktoren",
+   "sourceSpan": "S. 27, 2.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 27, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-2-1-013",
+   "passageId": "hh-bio-seki-p017",
+   "topicCode": "2.1",
+   "title": "abiotisch, biotisch, der Destruent, der Konsument, der Produzent, der Prädator, der Regelkreis, die …",
+   "description": "abiotisch, biotisch, der Destruent, der Konsument, der Produzent, der Prädator, der Regelkreis, die Toleranzgrenze, der Wirt",
+   "sourceText": "abiotisch, biotisch, der Destruent, der Konsument, der Produzent, der Prädator, der Regelkreis, die Toleranzgrenze, der Wirt",
+   "sourceSpan": "S. 27, 2.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 27, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-1-001",
+   "passageId": "hh-bio-seki-p018",
+   "topicCode": "3.1",
+   "title": "Bakterien und Viren als Krankheitserreger",
+   "description": "Bakterien und Viren als Krankheitserreger",
+   "sourceText": "Bakterien und Viren als Krankheitserreger",
+   "sourceSpan": "S. 28, 3.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 28, 3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-1-002",
+   "passageId": "hh-bio-seki-p018",
+   "topicCode": "3.1",
+   "title": "Infektionskrankheiten und deren Ausbreitung",
+   "description": "Infektionskrankheiten und deren Ausbreitung",
+   "sourceText": "Infektionskrankheiten und deren Ausbreitung",
+   "sourceSpan": "S. 28, 3.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 28, 3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-1-003",
+   "passageId": "hh-bio-seki-p018",
+   "topicCode": "3.1",
+   "title": "Nutzen und Risiken von Schutzimpfungen",
+   "description": "Nutzen und Risiken von Schutzimpfungen",
+   "sourceText": "Nutzen und Risiken von Schutzimpfungen",
+   "sourceSpan": "S. 28, 3.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 28, 3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-1-004",
+   "passageId": "hh-bio-seki-p018",
+   "topicCode": "3.1",
+   "title": "Verhütung, Schutz vor Geschlechtskrankheiten",
+   "description": "Verhütung, Schutz vor Geschlechtskrankheiten",
+   "sourceText": "Verhütung, Schutz vor Geschlechtskrankheiten",
+   "sourceSpan": "S. 28, 3.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 28, 3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-1-005",
+   "passageId": "hh-bio-seki-p018",
+   "topicCode": "3.1",
+   "title": "Antigen-Antikörper-Reaktion",
+   "description": "Antigen-Antikörper-Reaktion",
+   "sourceText": "Antigen-Antikörper-Reaktion",
+   "sourceSpan": "S. 28, 3.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 28, 3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-1-010",
+   "passageId": "hh-bio-seki-p019",
+   "topicCode": "3.1",
+   "title": "Zusammensetzung des Blutes und Funktion der Blutbestandteile",
+   "description": "Zusammensetzung des Blutes und Funktion der Blutbestandteile",
+   "sourceText": "Zusammensetzung des Blutes und Funktion der Blutbestandteile",
+   "sourceSpan": "S. 28, 3.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 28, 3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-1-011",
+   "passageId": "hh-bio-seki-p019",
+   "topicCode": "3.1",
+   "title": "Kompatibilität der Blutgruppen",
+   "description": "Kompatibilität der Blutgruppen",
+   "sourceText": "Kompatibilität der Blutgruppen",
+   "sourceSpan": "S. 28, 3.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 28, 3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-1-013",
+   "passageId": "hh-bio-seki-p020",
+   "topicCode": "3.1",
+   "title": "das Allergen, das Antibiotikum, das Antigen, der Antikörper, die Arterienpumpe, die Diastole, die …",
+   "description": "das Allergen, das Antibiotikum, das Antigen, der Antikörper, die Arterienpumpe, die Diastole, die Epidemie, das Hämoglobin, die Inkubationszeit, die Kapillare, das Lymphgefäßsystem, die Pandemie, das Symptom, die Systole",
+   "sourceText": "das Allergen, das Antibiotikum, das Antigen, der Antikörper, die Arterienpumpe, die Diastole, die Epidemie, das Hämoglobin, die Inkubationszeit, die Kapillare, das Lymphgefäßsystem, die Pandemie, das Symptom, die Systole",
+   "sourceSpan": "S. 28, 3.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 28, 3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-001",
+   "passageId": "hh-bio-seki-p021",
+   "topicCode": "3.2",
+   "title": "Sinnesorgane und Reizarten",
+   "description": "Sinnesorgane und Reizarten",
+   "sourceText": "Sinnesorgane und Reizarten",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-002",
+   "passageId": "hh-bio-seki-p021",
+   "topicCode": "3.2",
+   "title": "Bau und Funktion eines Sinnesorgans (z. B. Auge)",
+   "description": "Bau und Funktion eines Sinnesorgans (z. B. Auge)",
+   "sourceText": "Bau und Funktion eines Sinnesorgans (z. B. Auge)",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-003",
+   "passageId": "hh-bio-seki-p021",
+   "topicCode": "3.2",
+   "title": "hormonelle Steuerung: z. B. Blutzuckerregulation, Geschlechtsmerkmale oder Menstruationszyklus",
+   "description": "hormonelle Steuerung: z. B. Blutzuckerregulation, Geschlechtsmerkmale oder Menstruationszyklus",
+   "sourceText": "hormonelle Steuerung: z. B. Blutzuckerregulation, Geschlechtsmerkmale oder Menstruationszyklus",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-004",
+   "passageId": "hh-bio-seki-p021",
+   "topicCode": "3.2",
+   "title": "Drogen und Suchtprävention",
+   "description": "Drogen und Suchtprävention",
+   "sourceText": "Drogen und Suchtprävention",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-010",
+   "passageId": "hh-bio-seki-p022",
+   "topicCode": "3.2",
+   "title": "Träger der Erbinformationen: Chromosomen und DNA",
+   "description": "Träger der Erbinformationen: Chromosomen und DNA",
+   "sourceText": "Träger der Erbinformationen: Chromosomen und DNA",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-011",
+   "passageId": "hh-bio-seki-p022",
+   "topicCode": "3.2",
+   "title": "Verwandtschaft und Stammesgeschichte des Menschen",
+   "description": "Verwandtschaft und Stammesgeschichte des Menschen",
+   "sourceText": "Verwandtschaft und Stammesgeschichte des Menschen",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-012",
+   "passageId": "hh-bio-seki-p022",
+   "topicCode": "3.2",
+   "title": "biologisches Geschlecht, geschlechtliche und ungeschlechtliche Fortpflanzung",
+   "description": "biologisches Geschlecht, geschlechtliche und ungeschlechtliche Fortpflanzung",
+   "sourceText": "biologisches Geschlecht, geschlechtliche und ungeschlechtliche Fortpflanzung",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-013",
+   "passageId": "hh-bio-seki-p022",
+   "topicCode": "3.2",
+   "title": "Zellzyklus, Mitose und Meiose (Grundlagen)",
+   "description": "Zellzyklus, Mitose und Meiose (Grundlagen)",
+   "sourceText": "Zellzyklus, Mitose und Meiose (Grundlagen)",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-014",
+   "passageId": "hh-bio-seki-p022",
+   "topicCode": "3.2",
+   "title": "Erbkrankheiten und genetische Beratung",
+   "description": "Erbkrankheiten und genetische Beratung",
+   "sourceText": "Erbkrankheiten und genetische Beratung",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-3-2-016",
+   "passageId": "hh-bio-seki-p023",
+   "topicCode": "3.2",
+   "title": "die Akkommodation, diploid, das Gehirn, haploid, die Hormondrüse, der Hypothalamus, die Hypophyse, die …",
+   "description": "die Akkommodation, diploid, das Gehirn, haploid, die Hormondrüse, der Hypothalamus, die Hypophyse, die Informationsverarbeitung, die Keimzelle, die Körperzelle, komplementär, die Sehzelle, die Variabilität, die Wahrnehmung, der Zellkern",
+   "sourceText": "die Akkommodation, diploid, das Gehirn, haploid, die Hormondrüse, der Hypothalamus, die Hypophyse, die Informationsverarbeitung, die Keimzelle, die Körperzelle, komplementär, die Sehzelle, die Variabilität, die Wahrnehmung, der Zellkern",
+   "sourceSpan": "S. 29, 3.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 29, 3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:7-9"
+   ]
+  },
+  {
+   "id": "hh-seki-1-3-001",
+   "passageId": "hh-bio-seki-p024",
+   "topicCode": "1.3",
+   "title": "Feinbau der pro- und eukaryotischen Zelle",
+   "description": "Feinbau der pro- und eukaryotischen Zelle",
+   "sourceText": "Feinbau der pro- und eukaryotischen Zelle",
+   "sourceSpan": "S. 30, 1.3",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 30, 1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-1-3-003",
+   "passageId": "hh-bio-seki-p024",
+   "topicCode": "1.3",
+   "title": "Flüssig-Mosaik-Modell von Biomembranen",
+   "description": "Flüssig-Mosaik-Modell von Biomembranen",
+   "sourceText": "Flüssig-Mosaik-Modell von Biomembranen",
+   "sourceSpan": "S. 30, 1.3",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 30, 1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-1-3-004",
+   "passageId": "hh-bio-seki-p024",
+   "topicCode": "1.3",
+   "title": "aktive und passive Transportvorgänge an Biomembranen",
+   "description": "aktive und passive Transportvorgänge an Biomembranen",
+   "sourceText": "aktive und passive Transportvorgänge an Biomembranen",
+   "sourceSpan": "S. 30, 1.3",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 30, 1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-1-3-005",
+   "passageId": "hh-bio-seki-p024",
+   "topicCode": "1.3",
+   "title": "Diffusion und Osmose",
+   "description": "Diffusion und Osmose",
+   "sourceText": "Diffusion und Osmose",
+   "sourceSpan": "S. 30, 1.3",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 30, 1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-1-3-006",
+   "passageId": "hh-bio-seki-p025",
+   "topicCode": "1.3",
+   "title": "das Chromosom, die Deplasmolyse, der Energieträger, das Endoplasmatische Retikulum, das Flagellum, die …",
+   "description": "das Chromosom, die Deplasmolyse, der Energieträger, das Endoplasmatische Retikulum, das Flagellum, die Fettsäure, die Glucose, der Golgi-Apparat, hydrophil, hydrophob, der Ionenkanal, die Kompartimentierung, das Lipid, das Lysosom, das Mitochondrium, der Nährstoff, permeabel, das Plasmid, die Plasmolyse, das Ribosom, das Thylakoid",
+   "sourceText": "das Chromosom, die Deplasmolyse, der Energieträger, das Endoplasmatische Retikulum, das Flagellum, die Fettsäure, die Glucose, der Golgi-Apparat, hydrophil, hydrophob, der Ionenkanal, die Kompartimentierung, das Lipid, das Lysosom, das Mitochondrium, der Nährstoff, permeabel, das Plasmid, die Plasmolyse, das Ribosom, das Thylakoid",
+   "sourceSpan": "S. 30, 1.3",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 30, 1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-1-001",
+   "passageId": "hh-bio-seki-p026",
+   "topicCode": "4.1",
+   "title": "Bau der DNA und der RNA",
+   "description": "Bau der DNA und der RNA",
+   "sourceText": "Bau der DNA und der RNA",
+   "sourceSpan": "S. 31, 4.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 31, 4.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-1-002",
+   "passageId": "hh-bio-seki-p026",
+   "topicCode": "4.1",
+   "title": "semikonservative Replikation",
+   "description": "semikonservative Replikation",
+   "sourceText": "semikonservative Replikation",
+   "sourceSpan": "S. 31, 4.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 31, 4.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-1-003",
+   "passageId": "hh-bio-seki-p026",
+   "topicCode": "4.1",
+   "title": "Transkription und Translation",
+   "description": "Transkription und Translation",
+   "sourceText": "Transkription und Translation",
+   "sourceSpan": "S. 31, 4.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 31, 4.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-1-004",
+   "passageId": "hh-bio-seki-p026",
+   "topicCode": "4.1",
+   "title": "Zellzyklus, Mitose, Meiose",
+   "description": "Zellzyklus, Mitose, Meiose",
+   "sourceText": "Zellzyklus, Mitose, Meiose",
+   "sourceSpan": "S. 31, 4.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 31, 4.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-1-005",
+   "passageId": "hh-bio-seki-p027",
+   "topicCode": "4.1",
+   "title": "Vererbung von Merkmalen (Kreuzungsschema)",
+   "description": "Vererbung von Merkmalen (Kreuzungsschema)",
+   "sourceText": "Vererbung von Merkmalen (Kreuzungsschema)",
+   "sourceSpan": "S. 31, 4.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 31, 4.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-1-006",
+   "passageId": "hh-bio-seki-p027",
+   "topicCode": "4.1",
+   "title": "Chromosomen- und Genommutation",
+   "description": "Chromosomen- und Genommutation",
+   "sourceText": "Chromosomen- und Genommutation",
+   "sourceSpan": "S. 31, 4.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 31, 4.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-1-007",
+   "passageId": "hh-bio-seki-p028",
+   "topicCode": "4.1",
+   "title": "das Allel, die Base, das Nukleotid, das Gen, der Genotyp, die Mutation, der Phänotyp, die Rekombination, …",
+   "description": "das Allel, die Base, das Nukleotid, das Gen, der Genotyp, die Mutation, der Phänotyp, die Rekombination, die Variabilität",
+   "sourceText": "das Allel, die Base, das Nukleotid, das Gen, der Genotyp, die Mutation, der Phänotyp, die Rekombination, die Variabilität",
+   "sourceSpan": "S. 31, 4.1",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 31, 4.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-2-001",
+   "passageId": "hh-bio-seki-p029",
+   "topicCode": "4.2",
+   "title": "Belege für Evolution: molekularbiologische Homologien",
+   "description": "Belege für Evolution: molekularbiologische Homologien",
+   "sourceText": "Belege für Evolution: molekularbiologische Homologien",
+   "sourceSpan": "S. 32, 4.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 32, 4.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-2-002",
+   "passageId": "hh-bio-seki-p029",
+   "topicCode": "4.2",
+   "title": "Synthetische Evolutionstheorie",
+   "description": "Synthetische Evolutionstheorie",
+   "sourceText": "Synthetische Evolutionstheorie",
+   "sourceSpan": "S. 32, 4.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 32, 4.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-2-003",
+   "passageId": "hh-bio-seki-p029",
+   "topicCode": "4.2",
+   "title": "Stammbäume: ursprüngliche und abgeleitete Merkmale",
+   "description": "Stammbäume: ursprüngliche und abgeleitete Merkmale",
+   "sourceText": "Stammbäume: ursprüngliche und abgeleitete Merkmale",
+   "sourceSpan": "S. 32, 4.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 32, 4.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-2-004",
+   "passageId": "hh-bio-seki-p029",
+   "topicCode": "4.2",
+   "title": "Verwandtschaft und Stammesgeschichte des Menschen",
+   "description": "Verwandtschaft und Stammesgeschichte des Menschen",
+   "sourceText": "Verwandtschaft und Stammesgeschichte des Menschen",
+   "sourceSpan": "S. 32, 4.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 32, 4.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "hh-seki-4-2-006",
+   "passageId": "hh-bio-seki-p030",
+   "topicCode": "4.2",
+   "title": "die Anpassung, die Art, die Artbildung, die Artenvielfalt, das Erdzeitalter, das Fossil, die …",
+   "description": "die Anpassung, die Art, die Artbildung, die Artenvielfalt, das Erdzeitalter, das Fossil, die Paläontologie, die Selektion",
+   "sourceText": "die Anpassung, die Art, die Artbildung, die Artenvielfalt, das Erdzeitalter, das Fossil, die Paläontologie, die Selektion",
+   "sourceSpan": "S. 32, 4.2",
+   "sourceRef": "Bildungsplan Gymnasium Sekundarstufe I Biologie, S. 32, 4.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekI",
+    "grade:10"
+   ]
+  }
+ ]
+}

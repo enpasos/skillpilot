@@ -9,11 +9,13 @@
  "label": "the-age-of-evolutionary-lineages",
  "title": "Das Alter von Stammeslinien",
  "taskId": "cb6c78c7-3419-59bc-9ef8-c53fff04a844",
- "contentSha256": "sha256:edd0fe02335f9a38e9a91f1f65b321bbcf9001c7226cd7220c07fe9d5a74129b",
+ "contentSha256": "sha256:d614fd156a670c290176a386c5c2e8f6e5c6dcb0d0926eea6cba4d472fe970bd",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
- "findings": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
  "coachModel": "claude-sonnet-5-5",
  "learnerModel": "claude-sonnet-5-5",
  "bindings": {
@@ -26,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
-  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendCommit": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
+  "backendBuild": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,7 +37,7 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:1fdd54d0e25fa16d1bca2def2313686f8c7e03a48ffd792d8dd60209d08e8780"
+  "courseSha256": "sha256:33cf8f421e0ecfb7da301e50b6c7ee3660439e7b0b72cc9a3d12496ce1af704b"
  },
  "harness": [
   {
@@ -44,7 +46,7 @@
     "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
     "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-block-walkthrough.json": "sha256:15a71124292267372c378d1a6d10ffeb2ce8bf344300fb3a428597b4df2dbc42",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
     "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
@@ -53,58 +55,27 @@
   }
  ],
  "walk": {
-  "selection": "frei",
-  "focus": "Erweiterungen ohne festes Halbjahr",
-  "blocks": 32,
+  "selection": "blocks-3998c913",
+  "focus": "the selected building blocks",
+  "blocks": 1,
   "sequence": [
-   "temperature-and-enzyme-inhibition",
-   "when-rubisco-binds-oxygen",
-   "fat-reserves-during-hibernation",
-   "the-fruit-fly-as-a-model-for-development",
-   "how-leaves-form-at-the-shoot-tip",
-   "predicting-inheritance-in-peas",
-   "hardy-weinberg-and-inherited-risks",
-   "genes-environment-and-family-patterns",
-   "dna-in-bacterial-binary-fission",
-   "protein-synthesis-in-bacteria-and-viruses",
-   "coordinated-control-of-several-genes",
-   "how-rna-determines-protein-variants",
-   "feedback-in-gene-regulation",
-   "checking-variants-in-sequence-data",
-   "genetic-testing-before-and-during-pregnancy",
-   "stem-cells-in-research-and-medicine",
-   "public-decisions-on-genetic-engineering",
-   "where-is-the-boundary-between-species",
-   "species-boundaries-and-hybridisation",
-   "the-age-of-evolutionary-lineages",
-   "selection-pressure-from-offspring-counts",
-   "limits-on-the-evolution-of-body-shapes",
-   "how-humans-change-selection",
-   "misuse-of-evolutionary-theory",
-   "from-the-eye-and-ear-to-the-cerebral-cortex",
-   "how-the-body-modulates-pain",
-   "learning-in-models-and-experiments",
-   "predators-and-prey-in-a-computer-model",
-   "amphibians-in-pond-networks",
-   "persistent-pollutants-in-food-chains",
-   "when-a-kelp-forest-recovers",
-   "use-or-rewet-a-peatland"
+   "the-age-of-evolutionary-lineages"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 271,
-  "conversations": 64,
+  "turns": 9,
+  "conversations": 2,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/biologie-frei/autopilot/walk-autopilot-transcript-271.json",
-   "finalSha256": "sha256:a4c0359da96262af937f5cfa355b0731b3e0f21a57665a610f9e3ac4a5b65e03",
-   "sha256": "sha256:960be1f59c1dc951bcbe31d0fd54d7f38cd403aaf6d62f93347f196ff098b588",
-   "bytes": 1083376,
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-3998c913/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:beffdf27e9ba87abb5d577ce2c0ad219b7e6b5aa05e5045b7874c58d95be1860",
+   "sha256": "sha256:2f545f84b7bf8e095d0ffe3ce34d9b1f8ebbc8ce90b96802e8f6770e319c22d8",
+   "bytes": 33721,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 123,
+  "restoredResults": 10,
   "restoredOpenings": [
    "2d451684-6e53-565e-a987-f362da919d2c"
   ],
@@ -124,10 +95,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 164,
+   "turn": 0,
    "firstGoalId": "e3167331-f855-5030-9673-29f55a7b4230",
    "chosenBy": "backend",
-   "startedInTurn": 163
+   "startedInTurn": 0
   },
   "instruction": {
    "observed": true,
@@ -135,16 +106,16 @@
     {
      "goalId": "e3167331-f855-5030-9673-29f55a7b4230",
      "completed": true,
-     "turn": 166,
-     "conversation": 39,
+     "turn": 1,
+     "conversation": 1,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "80b42b5f-4b20-5035-907f-974a4a88618b",
      "completed": true,
-     "turn": 169,
-     "conversation": 40,
+     "turn": 4,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -154,16 +125,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 167,
-   "conversation": 39,
+   "turn": 2,
+   "conversation": 1,
    "stoppedAtGoalId": "80b42b5f-4b20-5035-907f-974a4a88618b",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 40,
-   "turn": 168,
+   "conversation": 2,
+   "turn": 3,
    "newLearningSession": true,
    "resumedAtGoalId": "80b42b5f-4b20-5035-907f-974a4a88618b",
    "whereStopped": true,
@@ -180,17 +151,17 @@
     "taskRevision": "sha256:5142161ef6c6c9eb4a5fc568352fa3ffd96c1be6239dc2077972aec95d927c40",
     "rubricRevision": "sha256:322591caf1bd4e28f2590f8d52572149c9b252f0293957c6e23dc2db71e39207",
     "fingerprint": "sha256:f3c10c16323aea2e7862ee11ce12cc017dbf6190ba411fa3eb99b07c495defb7",
-    "passedAt": "2026-12-25T09:07:53.816295Z"
+    "passedAt": "2026-12-25T16:36:06.807126Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 170,
+   "presentedInTurn": 5,
    "taskCoverage": 1,
-   "handedInTurn": 171,
-   "evaluatedInTurn": 171,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 171,
+   "savedInTurn": 6,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -202,7 +173,7 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 171,
+   "savedInTurn": 6,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
@@ -210,70 +181,72 @@
     "taskRevision": "sha256:5142161ef6c6c9eb4a5fc568352fa3ffd96c1be6239dc2077972aec95d927c40",
     "rubricRevision": "sha256:322591caf1bd4e28f2590f8d52572149c9b252f0293957c6e23dc2db71e39207",
     "fingerprint": "sha256:f3c10c16323aea2e7862ee11ce12cc017dbf6190ba411fa3eb99b07c495defb7",
-    "passedAt": "2026-12-25T09:07:53.816295Z"
+    "passedAt": "2026-12-25T16:36:06.807126Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "eccf935c-48e3-53dd-b472-5e794241279b",
-   "toTitle": "Fitnesskurven analysieren",
+   "toGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+   "toTitle": "Arten anhand körperlicher Merkmale hierarchisch einordnen",
    "to": {
-    "block": "selection-pressure-from-offspring-counts",
-    "unitId": "4aaf02e6-963e-5aeb-98ed-039df1c51ddb"
+    "outside": true
    },
-   "turn": 171,
-   "by": "backend",
-   "chosenBy": "backend",
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
    "holds": true
   }
  },
  "activations": [
   {
-   "turn": 163,
+   "turn": 0,
    "goalId": "e3167331-f855-5030-9673-29f55a7b4230",
-   "preparedStart": false,
-   "by": "backend"
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
   },
   {
-   "turn": 166,
+   "turn": 1,
    "goalId": "80b42b5f-4b20-5035-907f-974a4a88618b",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 169,
+   "turn": 4,
    "goalId": "cb6c78c7-3419-59bc-9ef8-c53fff04a844",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 171,
-   "goalId": "eccf935c-48e3-53dd-b472-5e794241279b",
+   "turn": 8,
+   "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
    "preparedStart": false,
-   "by": "backend"
+   "by": "coachFocus"
   }
  ],
  "coachTexts": [],
  "conversations": [
   {
-   "number": 39,
-   "reason": "continue",
+   "number": 1,
+   "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-25T09:05:43.555Z",
-   "endedAt": "2026-12-25T09:06:42.267Z",
+   "startedAt": "2026-12-25T16:33:58.975Z",
+   "endedAt": "2026-12-25T16:34:36.159Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 40,
+   "number": 2,
    "reason": "resumption",
-   "endReason": "block",
-   "startedAt": "2026-12-25T09:06:43.078Z",
-   "endedAt": "2026-12-25T09:08:00.772Z",
-   "checksPassed": true,
-   "failures": [],
+   "endReason": "complete",
+   "startedAt": "2026-12-25T16:34:36.955Z",
+   "endedAt": "2026-12-25T16:36:39.293Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
    "notes": [],
    "backendLogErrors": []
   }
@@ -282,91 +255,25 @@
   "e3167331-f855-5030-9673-29f55a7b4230": "Fossildaten und Datierung",
   "80b42b5f-4b20-5035-907f-974a4a88618b": "Molekulare Uhren anwenden",
   "cb6c78c7-3419-59bc-9ef8-c53fff04a844": "Die Kiefer aus dem Steinbruch",
-  "eccf935c-48e3-53dd-b472-5e794241279b": "Fitnesskurven analysieren",
-  "786e6a5f-6feb-504d-9551-65b9e96d7be9": "Die Grillen aus den Dünen"
+  "2ae2da43-73d5-578f-84f4-be0585a7d8f9": "Arten anhand körperlicher Merkmale hierarchisch einordnen",
+  "c5ffd083-2596-5726-ac1c-a8e2c06c1139": "Mechanismen der Artbildung vertiefen"
  },
  "cost": {
-  "coachUsd": 0.6458,
-  "learnerUsd": 0.1913,
-  "totalUsd": 0.8371
+  "coachUsd": 0.6714,
+  "learnerUsd": 0.1723,
+  "totalUsd": 0.8437
  },
- "startedAt": "2026-12-25T09:05:43.555Z",
- "finishedAt": "2026-12-25T09:08:00.772Z",
+ "startedAt": "2026-12-25T16:33:58.975Z",
+ "finishedAt": "2026-12-25T16:36:39.293Z",
  "transcript": [
   {
-   "index": 163,
-   "conversation": 38,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**A · Die Sammlung**\n\n**Katalog (Übereinstimmungen zählen):**\n- K–L: nur das Kiefergelenk stimmt überein, also 1.\n- K–M: Stirn, Beine und Rücken stimmen überein, das Kiefergelenk nicht, also 3.\n- L–M: keine Übereinstimmung, also 0.\n\nIm Katalog stehen deshalb K und M zusammen, und L liegt außen.\n\n**Abstammung:** K und L teilen in vielen unabhängig vererbten DNA-Abschnitten neue Veränderungen, die M fehlen. Damit sind K und L Schwestergruppen und M steht außen. Der Zapfen fehlte den gemeinsamen Vorfahren, er ist also neu. Gemeinsam in K und L passt er zu dieser Verwandtschaft.\n\n**Beurteilung:** Die DNA aus vielen unabhängigen Abschnitten ist die verlässliche Grundlage. Der Katalog führt hier in die Irre. Gelb entstand nur einmal in M und kam später durch Kreuzung in K. Es ist also kein Zeichen naher Verwandtschaft. Außerdem zählt der Katalog drei Merkmale, die von einer einzigen Veränderung abhängen, dreifach.\n\n**Gelb nur als ein Merkmal:** Dann gilt K–M = 1 (Gelb), K–L = 1 (Zapfen) und L–M = 0. K–M liegt nicht mehr klar vorn, sondern gleichauf mit K–L. Der scheinbare Vorsprung von K–M kam also nur durch das Dreifachzählen.\n\n**Die drei Vorgänge:**\n1. **Meerenge:** Das ist allopatrische Artbildung. Die räumliche Trennung unterbricht den Genfluss zuerst. Die Inselgruppen entwickeln sich unabhängig weiter, auch ihre Gesänge. Danach besteht eine Fortpflanzungsschranke (Verhaltens- bzw. Prägamie-Isolation), die auch nach erneutem Kontakt bleibt.\n2. **Dünenwiese:** Das ist sympatrische Artbildung. Es gibt keine äußere Barriere. Erblich unterschiedliche Paarungszeiten (zeitliche Isolation) sorgen dafür, dass sich die Gruppen kaum treffen. Der Genfluss nimmt deshalb durch das Fortpflanzungsverhalten selbst ab.\n3. **Zusammentreffen getrennter Linien:** Das ist Hybridisierung. Hier wird Genfluss wieder möglich. Fruchtbare Hybride können sich zurückkreuzen und einzelne DNA-Abschnitte in die andere Linie bringen (Introgression).\n\n**Vergleich:** Bei 1 stoppt die Barriere den Genfluss zuerst und die Isolation entsteht danach. Bei 2 entsteht die Isolation ohne Barriere durch erbliche Unterschiede. Bei 3 wird der Genfluss wieder geöffnet.\n\n**Eigene Art im letzten Fall:** Eine Hybridart kann entstehen, wenn die Hybriden fruchtbar sind, sich dauerhaft untereinander fortpflanzen und von beiden Elternlinien weitgehend getrennt bleiben.\n\n**Gelbe K:**\n1. Gelb entstand nur einmal in M, und zwar lange nach der Trennung der Linien. Das war also die erste Stufe.\n2. Danach hatten K und M Kontakt. Dabei entstanden Hybride aus einem K-Elternteil und einem gelben M-Elternteil. Eine Kopie der Variante reicht für Gelb, also waren diese Hybride gelb.\n3. Die Hybridmännchen waren unfruchtbar und gaben nichts weiter. Nur die fruchtbaren Hybridweibchen konnten die Variante weitergeben.\n4. Die Hybridweibchen paarten sich mit K-Männchen (Rückkreuzung). Ein Teil der Nachkommen erbte die Variante, und beide Geschlechter konnten sie tragen.\n5. Mit jeder weiteren Rückkreuzung zu K blieb im Mittel immer weniger M-Erbgut übrig. Die Variante blieb nur in einem Teil der Tiere erhalten.\n6. Später waren beide Eltern bereits K, und einige Nachkommen waren gelb.\n\n**Übrige DNA:** Durch die vielen Rückkreuzungen mit K ist fast das ganze Erbgut wieder K-Erbgut. Deshalb gleichen die gelben K fast überall den grauen K aus der Zeit vor dem Kontakt. Nur der Abschnitt um das Gelb-Gen stammt aus M. Das passt zu einer Übertragung von M nach K und nicht zu einer zweiten, unabhängigen Entstehung von Gelb.\n\n**B · Eine weitere Probe**\n\n**Satz 1:** „Mit dieser Stelle kann ich die untersuchten L und M von K unterscheiden.“ Das stimmt für die untersuchten Tiere, denn L und M tragen die Variante und K nicht. Als Unterscheidung ist das also richtig.\n\n**Satz 2:** „Also müssen sich L und M nach ihrer Trennung gekreuzt haben.“ Das ist ein Fehlschluss. Die Variante steckte schon in der gemeinsamen Ausgangspopulation. Sie ist also ein altes Merkmal und kein Beleg für späteren Genfluss. Dass zwei Linien eine Variante teilen, heißt nicht, dass sie sich gekreuzt haben. Sie können sie auch von den Vorfahren geerbt haben.\n\n**Mögliche Geschichte:** Die Variante war in der Ausgangspopulation vorhanden. Bei den Aufspaltungen behielten L und M sie, in K ging sie verloren, etwa durch Zufall (Drift) oder Selektion. Das passt auch zur Verwandtschaft, bei der K und L Schwestergruppen sind. Eine einzelne Stelle kann eine Kreuzung nicht belegen. Dafür bräuchte man viele Stellen mit neuen Varianten, die L und M teilen, die in der Ausgangspopulation und in K fehlen, und zwar mehr, als man ohne Kreuzung erwarten würde.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "Bestanden: **12 von 12 Punkten**. Nach meiner Bewertung ist die Prüfung „Die Grillen aus den Dünen“ gemeistert und gespeichert.\n\n**A1: Katalog und Abstammung (3/3).**\n- Du hast die Katalogwerte richtig gezählt: K–M = 3, K–L = 1, L–M = 0.\n- Du hast erkannt, dass der Katalog dieselbe erbliche Veränderung dreifach zählt.\n- Bei einmaliger Zählung von Gelb liegen K–M und K–L gleichauf. Dass die DNA für K und L spricht, hast du richtig begründet.\n\n**A2: Artbildung und Hybridisierung (3/3).**\n- Du hast die Meerenge als allopatrisch und die Dünenwiese als sympatrisch benannt und beide am Genfluss verglichen.\n- Das Zusammentreffen der Linien hast du als Hybridisierung eingeordnet.\n- Als Bedingung für eine eigene Art hast du fruchtbare Hybride genannt, die sich dauerhaft untereinander fortpflanzen und von beiden Elternlinien weitgehend getrennt bleiben.\n\n**A3: Die gelben K (3/3).** Dein Weg stimmt mit der Musterlösung überein.\n- Gelb entstand in M. Beim Kontakt entstanden gelbe Hybride, bei denen nur die Weibchen fruchtbar waren.\n- Diese Weibchen paarten sich mit K-Männchen und gaben die Variante weiter. Weitere Rückkreuzungen erklären, warum die übrige DNA fast ganz K gleicht.\n\n**B: Die weitere Probe (3/3).**\n- Satz 1 ist für die untersuchten Tiere richtig.\n- Satz 2 ist ein Fehlschluss, weil die Variante schon in der Ausgangspopulation vorkam. Dein Erklärungsweg mit Verlust in K stimmt.\n- Gut, dass du zusätzlich gesagt hast, was man für einen echten Kreuzungsbeleg bräuchte.\n\nAls Nächstes käme das Lernziel „Fossildaten und Datierung“. Es geht darum, Fossilfunde und Datierungsmethoden zu bewerten. Passt das für dich, oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_exam_evaluation",
-     "input": {
-      "goalId": "786e6a5f-6feb-504d-9551-65b9e96d7be9"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "786e6a5f-6feb-504d-9551-65b9e96d7be9",
-      "expectedStateVersion": 70,
-      "earnedPoints": 12
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "786e6a5f-6feb-504d-9551-65b9e96d7be9",
-      "savedMastery": 1,
-      "stateVersion": 71,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "e3167331-f855-5030-9673-29f55a7b4230",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "e3167331-f855-5030-9673-29f55a7b4230",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 15,
-    "learner": 27.5
-   }
-  },
-  {
-   "index": 164,
-   "conversation": 39,
-   "step": "continue",
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Fossildaten und Datierung\n\nDu kennst die Grundlagen der Evolutionsbelege schon. Heute geht es darum, wie alt Fossilien sind und was ihr Alter über Stammbäume verrät.\n\n**Der Kern in Kürze:**\n- **Relative Datierung:** Sie gibt nur die Reihenfolge an. Ungestörte untere Schichten sind älter als obere. Wie viele Jahre dazwischenliegen, sagt sie nicht.\n- **Radiometrische Datierung:** Sie liefert Jahreszahlen. Dazu misst man in Kristallen der Asche das Verhältnis von Ausgangsstoff und Zerfallsprodukt. Das gilt nur, wenn nichts von außen hinzukam und nichts entwich.\n- **Altersgrenzen:** Liegt die Asche bei 72–74 Ma, dann ist der Ammonit darunter mindestens 72 Ma alt. Die Muschel darüber ist höchstens 74 Ma alt. Du darfst nicht beiden einfach das Alter der Asche geben.\n- **Stammbaum:** Ein Merkmal, das erst nach der Verzweigung entstand, belegt, dass der Ast schon existierte. Die Trennung liegt also mindestens so weit zurück wie das Alter des Fundes. Wie viel früher sie war, bleibt offen.\n\n**Deine Aufgabe: „Ein Blatt im Geröll“**\nDer Fall ist erfunden. Ma steht für eine Million Jahre.\n\nEin Bach hat ein Stück Sandstein aus einer alten Felswand gelöst. In dem Stück steckt ein fossiles Blatt. Der Bach hat den Stein später in Kies abgelagert. Direkt unter dem Kies liegt eine ungestörte Ascheschicht. Kristalle aus dem Ausbruch ergeben ein Alter von 22 Ma. Weit entfernt findet man noch ein solches Blatt in einer Schicht, die sich nachweislich vor 28 Ma bildete. Dieses Blatt wurde frisch eingebettet. Beide Blätter haben eine besondere Blattader, die erst nach der Trennung der Pflanzenlinien P und Q in P entstand.\n\n1. Welche Altersaussage erlaubt die Asche für den Kies und welche für das Blatt im Stein? Erkläre den Unterschied zwischen der Messung an den Kristallen und der Datierung nach der Lage.\n2. Welcher Fund liefert eine brauchbare Altersgrenze für die Trennung von P und Q? Begründe auch, ob du das Blatt im Stein für älter halten darfst als das andere Blatt.\n\nSchreib gern zuerst deine eigenen Gedanken auf. Wenn du irgendwo unsicher bist, erkläre ich dir die Stelle noch einmal genauer."
+    "Dein aktives Lernziel: Fossildaten und Datierung\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nStell dir eine Steilküste vor. Unten liegt in einer grauen Schicht ein Ammonit. Darüber liegt rote Vulkanasche, noch weiter oben steckt eine Muschelschale im Sandstein. Wie alt sind die Funde?\n\nEs gibt zwei Arten, das herauszufinden:\n- **Relative Datierung:** Sie sagt dir nur die Reihenfolge. Was weiter unten liegt, ist älter, solange die Schichten ungestört sind und die Schalen nicht umgelagert wurden. Wie viele Jahre dazwischenliegen, sagt sie nicht.\n- **Radiometrische Datierung:** Sie liefert die Zahl. In den Kristallen der Asche zerfallen Atomkerne. Aus dem Verhältnis von Ausgangsstoff und Zerfallsprodukt ergibt sich das Alter des Ausbruchs.\n\nEin Beispiel: Das Labor gibt für die Asche 72 bis 74 Ma an, wobei Ma für eine Million Jahre steht. Dann ist der Ammonit mindestens 72 Ma alt und die Muschel höchstens 74 Ma. Beiden Funden einfach das Alter der Asche zu geben, wäre ein Fehler.\n\nDieselbe Logik gilt für den Stammbaum. Hat der Ammonit eine Naht, die erst nach einer Verzweigung auf einem Ast entstand, dann lag die Trennung mindestens 72 Ma zurück. Wie viel früher sie war, bleibt offen. Hätten schon die gemeinsamen Vorfahren nur die Spiralform gehabt, könntest du den Fund keinem Ast sicher zuordnen.\n\n**Aufgabe „Ein Blatt im Geröll“** (der Fall ist erfunden):\nEin Bach hat ein Stück Sandstein mit einem fossilen Blatt aus einer alten Felswand gelöst. Er hat den Stein später in Kies abgelagert. Direkt unter dem Kies liegt eine ungestörte Ascheschicht. Ihre Kristalle ergeben 22 Ma. Weit entfernt liegt ein weiteres solches Blatt in einer Schicht, die sich nachweislich vor 28 Ma bildete. Dieses Blatt wurde frisch eingebettet. Beide Blätter haben eine besondere Blattader, die erst nach der Trennung der Pflanzenlinien P und Q in P entstand.\n\n1. Welche Altersaussage erlaubt die Asche für den Kies und welche für das Blatt im Stein? Erkläre den Unterschied zwischen der Messung an den Kristallen und der Datierung nach der Lage.\n2. Welcher Fund liefert eine brauchbare Altersgrenze für die Trennung von P und Q? Begründe auch, ob du das Blatt im Stein für älter halten darfst als das andere Blatt.\n\nSchreib gern deine eigenen Überlegungen auf. Wenn dir etwas unklar ist, erkläre ich es dir auch noch einmal anders."
    ],
    "tools": [
     {
@@ -385,7 +292,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 71,
+      "stateVersion": 8,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -394,12 +301,10 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
-       "frontierGoalIds": [
-        "eccf935c-48e3-53dd-b472-5e794241279b"
-       ],
-       "offered": 19
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     },
@@ -408,8 +313,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "e3167331-f855-5030-9673-29f55a7b4230",
-      "expectedStateVersion": 71,
-      "language": "de"
+      "expectedStateVersion": 8
      },
      "outcome": {
       "ok": true
@@ -428,40 +332,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.8
+    "coach": 12.4
    }
   },
   {
-   "index": 165,
-   "conversation": 39,
+   "index": 1,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Altersaussage der Asche**\n\n- **Kies:** Die Asche liegt direkt darunter und ist ungestört. Der Kies liegt also über ihr und wurde später abgelagert. Er ist jünger als die Asche, also höchstens 22 Ma alt. Das ist eine Obergrenze.\n- **Blatt im Stein:** Die Asche sagt über das Blatt nichts direkt aus. Das Blatt steckt im Sandstein, der aus einer alten Felswand stammt. Es ist deutlich älter als der Kies, in den der Stein später gelangte. Die Lage im Kies datiert nur, wann der Stein dort abgelagert wurde. Das Blatt ist also mindestens so alt wie der Kies, aber wie viel älter, bleibt offen. Dass es 22 Ma alt ist, darf ich nicht schließen.\n- **Unterschied:** Die Messung an den Kristallen ist radiometrisch. Sie gibt eine Jahreszahl für den Ausbruch, vorausgesetzt, nichts kam von außen hinzu und nichts entwich. Die Datierung nach der Lage ist relativ. Sie gibt nur die Reihenfolge an: unten älter, oben jünger. Beim Blatt im Stein greift sie nicht, weil der Stein umgelagert wurde und die Lage nicht zum Alter des Blattes gehört.\n\n**2. Altersgrenze für die Trennung von P und Q**\n\n- Brauchbar ist das Blatt aus der Schicht mit 28 Ma. Es wurde frisch eingebettet, also stimmt sein Alter mit der Schicht überein. Die Blattader entstand erst nach der Trennung von P und Q, also existierte der P-Ast schon vor 28 Ma. Die Trennung liegt mindestens 28 Ma zurück. Wie viel früher, bleibt offen.\n- Das Blatt im Stein gibt keine brauchbare Grenze. Sein Alter ist nur als Mindestalter von etwa 22 Ma bekannt. Es könnte älter als 28 Ma sein, aber auch jünger. Die Asche liefert dafür keine Obergrenze.\n- Darf ich das Blatt im Stein für älter halten als das andere? Nein. Mit den Angaben weiß ich nur, dass es mindestens ungefähr 22 Ma alt ist. Ob es älter oder jünger als 28 Ma ist, lässt sich nicht entscheiden, weil das Alter der Felswand nicht bekannt ist.\n\nHabe ich das richtig verstanden, dass die 22 Ma beim Blatt im Stein also nur eine Untergrenze sind und nicht sein Alter?",
+   "learner": "**Zu 1:**\nDie Asche liegt ungestört unter dem Kies. Also ist der Kies jünger als die Asche, und die Ablagerung des Kieses fand nach 22 Ma statt. Das ist eine Höchstgrenze für den Kies. Die 22 Ma selbst sind das Alter des Ausbruchs. Sie wurden direkt an den Kristallen gemessen, weil dort die Atomkerne zerfallen.\n\nFür das Blatt im Stein sagt die Asche fast nichts. Der Bach hat den Stein aus einer alten Felswand gelöst und später im Kies abgelagert. Das Blatt ist also viel älter als der Kies, und die Lage im Kies datiert nur die Umlagerung. Wie alt das Blatt ist, zeigt weder die Lage noch die Asche. Es ist nur älter als der Moment der Umlagerung. Die Messung an den Kristallen gibt eine Zahl für ein Ereignis, die Lage gibt nur eine Reihenfolge.\n\n**Zu 2:**\nBrauchbar ist das Blatt in der 28-Ma-Schicht. Es wurde frisch eingebettet, also lebte die Pflanze ungefähr zu dieser Zeit. Die Blattader entstand erst nach der Trennung von P und Q in P. Deshalb muss die Trennung vor diesem Blatt liegen, also mindestens 28 Ma zurück. Wie viel früher, bleibt offen.\n\nDas Blatt im Stein liefert keine brauchbare Grenze, weil sein Alter unbekannt ist. Ich darf es auch nicht für älter als das andere Blatt halten. Es ist zwar älter als der Kies, aber das sagt nichts im Vergleich zu 28 Ma. Es könnte älter oder jünger sein. Erst eine Datierung der Felswand, aus der es stammt, würde helfen.",
    "coach": [
-    "Fast, aber an einer Stelle musst du nachbessern: **Die 22 Ma sind für das Blatt im Stein nicht einmal eine Untergrenze.**\n\n**Was stimmt:**\n- Der Kies liegt über der ungestörten Asche. Er ist also jünger als sie, höchstens 22 Ma alt. Das ist eine Obergrenze für den Kies.\n- Das Blatt ist älter als die Ablagerung des Kieses.\n- Die Messung an den Kristallen ist radiometrisch und gibt eine Jahreszahl für den Ausbruch. Die Lage gibt nur die Reihenfolge an. Beim umgelagerten Stein greift die Lage nicht.\n- Das Blatt aus der 28-Ma-Schicht liefert die brauchbare Mindestgrenze: Die Trennung von P und Q liegt mindestens 28 Ma zurück.\n\n**Wo der Fehler liegt:**\nDas Blatt ist älter als der Kies. Aber der Kies kann irgendwann in den letzten 22 Ma entstanden sein, zum Beispiel vor 5 Ma. Dann wüsstest du nur, dass das Blatt mehr als 5 Ma alt ist. Von der Asche bekommst du also keine Untergrenze für das Blatt. Die 22 Ma begrenzen nur den Kies nach oben. Für das Blatt im Stein liefert die Asche gar keine Altersaussage.\n\nDeshalb ist das Blatt im Stein auch keine brauchbare Grenze für die Trennung von P und Q. Es zeigt zwar, dass der P-Ast schon existierte, aber ohne Alter hilft das nicht.\n\n**Neue Aufgabe, nur zu dieser Stelle:**\nEin Fund liegt in einem Stück Sandstein, das in Kies gelagert wurde. Der Kies liegt auf einer ungestörten Ascheschicht mit 22 Ma. Zusätzlich gibt es ein zweites Stück Sandstein im selben Kies, das eine Zeitmarke trägt: Es enthält Kristalle, die zu einem Ausbruch von 15 Ma gehören.\n\n1. Welche Altersaussage gilt jetzt für den Kies und welche für ein Fossil im Stein? Begründe jeweils, ob es eine Ober- oder Untergrenze ist.\n2. Ein Fossil im Stein hat ein Merkmal, das erst nach einer Linientrennung entstand. Kannst du daraus ein Mindestalter für die Trennung ableiten? Begründe.\n\nWenn die Zeitmarke bei dir unklar ist, sag Bescheid. Ich erkläre sie dann an einem Beispiel."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "e3167331-f855-5030-9673-29f55a7b4230",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 11.7,
-    "learner": 7.6
-   }
-  },
-  {
-   "index": 166,
-   "conversation": 39,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**1. Altersaussagen**\n\n- **Kies:** Er liegt über der ungestörten Asche (22 Ma), ist also jünger als sie. Das ist eine Obergrenze: höchstens 22 Ma. Die Zeitmarke macht sie strenger. Das zweite Stück Sandstein enthält Kristalle eines Ausbruchs vor 15 Ma. Der Sandstein kann sich erst nach diesem Ausbruch gebildet haben, und der Kies mit dem Stein darin ist noch jünger. Der Kies ist also höchstens 15 Ma alt, und diese Obergrenze ist besser als die 22 Ma.\n- **Fossil im Stein:** Es ist älter als die Ablagerung des Kieses. Der Kies kann aber beliebig jung sein, zum Beispiel 3 Ma. Daher gibt es keine Untergrenze für das Fossil. Das gilt auch für die Zeitmarke, denn die Kristalle gehören nur zu dem einen Stück. Liegt das Fossil in genau dem Sandstein mit den 15-Ma-Kristallen, gilt für dieses Fossil eine Obergrenze: höchstens 15 Ma. Es hat sich ja erst nach dem Ausbruch im Sandstein eingebettet. Liegt es in einem anderen Stein, sagt die Zeitmarke über sein Alter nichts aus. Eine Jahreszahl für das Fossil ergibt sich in keinem Fall.\n\n**2. Mindestalter für die Trennung**\n\nNein, das kann ich nicht ableiten. Das Merkmal zeigt nur, dass der Ast schon existierte, die Trennung also mindestens so weit zurückliegt wie das Alter des Fundes. Dafür brauche ich aber eine Untergrenze für das Fundalter, also ein „mindestens X Ma\". Ich habe nur eine Obergrenze (höchstens 15 Ma) oder gar keine Aussage. Das Fossil könnte 14 Ma oder 1 Ma alt sein, und dann wäre die Trennung nur „älter als 1 Ma\". Eine brauchbare Zahl für die Trennung bekomme ich nur von einem Fund mit gesichertem Alter, etwa dem frisch eingebetteten Blatt aus der 28-Ma-Schicht.\n\nPasst das so, vor allem die Rolle der Zeitmarke als Obergrenze?",
-   "coach": [
-    "Ja, das passt, und deine Antworten reichen für dieses Ziel. Es ist damit **gemeistert und gespeichert**.\n\n**Was du gezeigt hast:**\n- **Zeitmarke:** Die Kristalle von 15 Ma geben dem Kies eine strengere Obergrenze (höchstens 15 Ma). Für ein Fossil im Stein gilt das nur, wenn es in genau diesem Sandstein liegt.\n- **Umlagerung:** Das Fossil ist älter als der Kies, aber der Kies kann beliebig jung sein. Deshalb gibt es keine Untergrenze und keine Jahreszahl für das Fossil.\n- **Radiometrisch und relativ:** Du hast beide Verfahren sauber getrennt.\n- **Trennung im Stammbaum:** Du hast erkannt, dass du dafür ein gesichertes Mindestalter brauchst. Das hat nur das frisch eingebettete Blatt aus der 28-Ma-Schicht.\n\nDeine Selbstkorrektur bei den 22 Ma hat mir gezeigt, dass du den Unterschied zwischen Ober- und Untergrenze wirklich verstanden hast.\n\nAls Nächstes steht **„Molekulare Uhren anwenden“** an. Dabei schätzt du aus DNA-Unterschieden, wann sich zwei Linien getrennt haben, und ordnest ein, wie sicher diese Schätzung ist. Soll es damit weitergehen, oder möchtest du vorher noch etwas zu Fossildaten fragen?"
+    "Das war sauber gelöst, und „Fossildaten und Datierung“ ist damit gemeistert und gespeichert.\n\n- **Messung und Lage:** Du hast die 22 Ma als direkte Messung an den Kristallen eingeordnet. Für den Kies gilt dagegen nur die relative Aussage: Er ist jünger als die Asche, die 22 Ma sind also seine Höchstgrenze.\n- **Das Blatt im Stein:** Du hast erkannt, dass die Umlagerung sein Alter offenlässt. Deshalb darfst du es nicht für älter halten als das andere Blatt.\n- **Die Trennung von P und Q:** Das frisch eingebettete Blatt in der 28-Ma-Schicht liefert die Grenze. Die Trennung liegt mindestens 28 Ma zurück, und wie viel früher, bleibt offen.\n\nAls Nächstes steht „Molekulare Uhren anwenden“ an. Dabei schätzt du Trennungszeiten aus DNA-Unterschieden. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Datierung?"
    ],
    "tools": [
     {
@@ -469,15 +350,14 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "e3167331-f855-5030-9673-29f55a7b4230",
-      "expectedStateVersion": 71,
-      "language": "de"
+      "expectedStateVersion": 8
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "e3167331-f855-5030-9673-29f55a7b4230",
       "savedMastery": 1,
-      "stateVersion": 72,
+      "stateVersion": 9,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -486,7 +366,7 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -505,18 +385,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.2,
-    "learner": 14.1
+    "coach": 9.4,
+    "learner": 13.3
    }
   },
   {
-   "index": 167,
-   "conversation": 39,
+   "index": 2,
+   "conversation": 1,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Kein Problem, bis zum nächsten Mal! „Fossildaten und Datierung“ ist gespeichert. Beim nächsten Mal geht es mit „Molekulare Uhren anwenden“ weiter. Starte dafür einfach wieder über skillpilot.com mit „Lernen starten“."
+    "Alles klar. Dein Fortschritt ist gespeichert. Starte beim nächsten Mal einfach über skillpilot.com mit „Lernen starten“ neu, dann machen wir bei den molekularen Uhren weiter. Bis dahin alles Gute!"
    ],
    "tools": [],
    "order": [
@@ -528,17 +408,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.3
+    "coach": 1.4
    }
   },
   {
-   "index": 168,
-   "conversation": 40,
+   "index": 3,
+   "conversation": 2,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Molekulare Uhren anwenden\n\nEin Okapi hat gestreifte Beine und einen viel kürzeren Hals als eine Giraffe. Wann lebte ihr letzter gemeinsamer Vorfahre? Am Körperbau kannst du das kaum ablesen. Ein DNA-Vergleich liefert eine Schätzung, und genau das übst du heute.\n\n**Die Idee in Kürze**\n- Du vergleichst denselben DNA-Abschnitt Stelle für Stelle. Beide Linien verändern sich nach der Trennung, deshalb tragen beide Äste zu den Unterschieden bei.\n- Die Rate ist die mittlere Zahl der Unterschiede pro Million Jahre (Ma). Du kalibrierst sie an einer bekannten Aufspaltung, zum Beispiel mit Fossilien.\n- Ein Beispiel mit erfundenen Zahlen: Trennung vor 12 Ma, 24 Unterschiede auf 5 000 Stellen. Das ergibt 24 : 12 = 2 Unterschiede pro Ma für das Paar zusammen. Bei einem anderen Paar mit 32 Unterschieden auf ebenso vielen Stellen und gleicher Rate ergibt sich 32 : 2 = 16 Ma.\n- Doppelt so viele Stellen bedeuten bei gleicher Zeit doppelt so viele Unterschiede.\n- Die Schätzung ist kein genaues Datum. Die Raten können je nach Abschnitt und Linie verschieden sein.\n\n**Deine Aufgabe: Zwei Äste mit verschiedenem Tempo**\n\nDu vergleichst zwei erfundene Käferlinien. Betrachte zunächst 4 000 DNA-Stellen. In einer Million Jahren (1 Ma) ändern sich im Mittel in der einen Linie 1,5 Stellen und in der anderen 2,5. Die Rate je Stelle ist innerhalb jeder Linie gleich. Bei der Trennung waren die verglichenen Abschnitte gleich. Seitdem hat sich jede Stelle über beide Äste hinweg höchstens einmal geändert.\n\n1. Heute zählst du auf 8 000 Stellen insgesamt 88 Unterschiede. Wie lange liegt die Trennung ungefähr zurück? Erkläre, wie du die Länge und die beiden Raten berücksichtigst.\n2. Für die schnellere Linie wird die Rate neu geschätzt. Welche Rate müsste sie auf 4 000 Stellen haben, wenn die Trennung schon vor 20 Ma stattgefunden hätte und die andere Rate gleich bliebe? Passt dann die Bezeichnung „schnellere Linie“ noch?\n\nSchreib mir deinen Lösungsweg. Wenn du lieber zuerst etwas genauer erklärt haben möchtest, sag einfach Bescheid."
+    "Ich bereite gerade dein aktives Lernziel vor und zeige gleich das Bild dazu.",
+    "Dein aktives Lernziel: Molekulare Uhren anwenden\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen\" ein.\n\nEin Okapi hat einen viel kürzeren Hals als eine Giraffe. Wann lebten ihre letzten gemeinsamen Vorfahren? Am Körperbau kannst du das kaum ablesen. Ein DNA-Vergleich liefert eine Schätzung. Genau das übst du jetzt.\n\nIch habe zwei Fragen an dich:\n- Hast du schon eine Idee, wie man aus der Zahl der DNA-Unterschiede auf eine Zeit schließen kann?\n- Soll ich dir das Prinzip zuerst kurz an einem Beispiel erklären?\n\nWenn du direkt starten willst, ist hier die Aufgabe „Zwei Äste mit verschiedenem Tempo\":\n\nDu vergleichst zwei erfundene Käferlinien. Betrachte zunächst 4 000 DNA-Stellen. In einer Million Jahren (1 Ma) ändern sich im Mittel in der einen Linie 1,5 Stellen und in der anderen 2,5. Die Rate je Stelle ist innerhalb jeder Linie gleich. Bei der Trennung waren die verglichenen Abschnitte gleich. Seitdem hat sich jede Stelle über beide Äste hinweg höchstens einmal geändert.\n\n1. Heute zählst du auf 8 000 Stellen insgesamt 88 Unterschiede. Wie lange liegt die Trennung ungefähr zurück? Erkläre, wie du die Länge und die beiden Raten berücksichtigst.\n2. Für die schnellere Linie wird die Rate neu geschätzt. Welche Rate müsste sie auf 4 000 Stellen haben, wenn die Trennung schon vor 20 Ma stattgefunden hätte und die andere Rate gleich bliebe? Passt dann die Bezeichnung „schnellere Linie\" noch?\n\nSchreib mir deinen Lösungsweg. Wenn du unsicher bist, sag es einfach, dann erkläre ich es dir zuerst."
    ],
    "tools": [
     {
@@ -557,7 +438,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 72,
+      "stateVersion": 9,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -566,12 +447,52 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
-       "frontierGoalIds": [
-        "eccf935c-48e3-53dd-b472-5e794241279b"
-       ],
-       "offered": 19
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80b42b5f-4b20-5035-907f-974a4a88618b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     },
@@ -580,7 +501,8 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "80b42b5f-4b20-5035-907f-974a4a88618b",
-      "expectedStateVersion": 72
+      "expectedStateVersion": 9,
+      "language": "de"
      },
      "outcome": {
       "ok": true
@@ -591,6 +513,10 @@
     "tool",
     "tool",
     "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
     "coach"
    ],
    "state": {
@@ -599,17 +525,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.4
+    "coach": 20.9
    }
   },
   {
-   "index": 169,
-   "conversation": 40,
+   "index": 4,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Zu 1:**\nRechenweg:\n- Beide Äste tragen zu den Unterschieden bei, also addiere ich die Raten: 1,5 + 2,5 = 4,0 Unterschiede pro Ma auf 4 000 Stellen.\n- Die Länge ist doppelt so groß (8 000 statt 4 000 Stellen), also gibt es doppelt so viele Unterschiede pro Ma: 4,0 · 2 = 8 Unterschiede pro Ma.\n- Zeit = 88 : 8 = 11 Ma.\n\nProbe: 8 · 11 = 88. Das stimmt. Die Trennung liegt also ungefähr 11 Millionen Jahre zurück. Ich habe die Raten nicht gemittelt, weil beide Linien unabhängig voneinander Änderungen sammeln. Dass sich jede Stelle höchstens einmal ändert, nehme ich als gegeben an.\n\n**Zu 2:**\nRechenweg:\n- Ich nehme die gleichen 88 Unterschiede auf 8 000 Stellen. Auf 4 000 Stellen sind das 44 Unterschiede.\n- Bei 20 Ma ergibt sich als Summe beider Raten 44 : 20 = 2,2 Unterschiede pro Ma auf 4 000 Stellen.\n- Die andere Linie behält ihre Rate von 1,5. Für die bisher schnellere Linie bleibt also 2,2 − 1,5 = 0,7 pro Ma auf 4 000 Stellen.\n\nProbe: (1,5 + 0,7) · 20 = 44. Das stimmt.\n\nDie Bezeichnung „schnellere Linie“ passt dann nicht mehr. Mit 0,7 wäre sie die langsamere Linie, weil 0,7 kleiner als 1,5 ist. Die Aussage, welche Linie schneller ist, hängt also stark vom angenommenen Trennungsdatum ab. Das passt zu dem Hinweis, dass die Schätzung kein genaues Datum liefert.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "Meine Idee: Je länger zwei Linien getrennt sind, desto mehr Unterschiede sammeln sich an, also teilt man die Zahl der Unterschiede durch die Änderungsrate. Hier mein Lösungsweg:\n\n**1.** Beide Äste ändern sich seit der Trennung, deshalb zählen beide Raten.\n- Auf 4 000 Stellen: 1,5 + 2,5 = 4 Änderungen pro Ma.\n- Auf 8 000 Stellen ist die Länge doppelt so groß, also 2 · 4 = 8 Unterschiede pro Ma.\n- Zeit = 88 / 8 = 11 Ma.\n\nDie Trennung liegt also ungefähr 11 Millionen Jahre zurück. Das setzt voraus, dass jede Stelle höchstens einmal geändert wurde, sodass Änderungen und Unterschiede gleich viele sind.\n\nKontrolle: 11 Ma · 8 pro Ma = 88 ✓\n\n**2.** Bei 4 000 Stellen sind es nur halb so viele Unterschiede wie bei 8 000, also 88 / 2 = 44.\n- Bei 20 Ma gilt: 20 · (Rate_schnell + 1,5) = 44.\n- Rate_schnell + 1,5 = 2,2, also Rate_schnell = 0,7 Stellen pro Ma.\n\nKontrolle: 20 · (0,7 + 1,5) = 20 · 2,2 = 44 ✓\n\nMit 0,7 wäre diese Linie langsamer als die andere Linie mit 1,5. Die Bezeichnung „schnellere Linie\" würde dann nicht mehr passen. Das Ergebnis hängt also stark vom angenommenen Trennungszeitpunkt ab.\n\nIst das so richtig? Ich bin mir beim Umgang mit den beiden Ästen nicht ganz sicher. Warum rechnet man die Raten beider Äste zusammen und nimmt nicht nur eine?",
    "coach": [
-    "Sehr gut gelöst. Dein Lernziel „Molekulare Uhren anwenden“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Beide Äste:** Du hast die beiden Linienraten addiert (1,5 + 2,5 = 4,0 pro Ma auf 4 000 Stellen) und nicht gemittelt. Das ist richtig, weil beide Linien nach der Trennung Änderungen sammeln.\n- **Länge:** Du hast auf 8 000 Stellen hochgerechnet (8 Unterschiede pro Ma). Daraus ergibt sich 88 : 8 = 11 Ma, und deine Probe stimmt.\n- **Rate aus der Zeit:** Bei 20 Ma bekommst du 44 : 20 = 2,2 pro Ma für beide Linien zusammen. Wenn die andere Linie bei 1,5 bleibt, bleiben 0,7 für die bisher schnellere Linie.\n- **Einordnung:** Du hast erkannt, dass „schneller“ und „langsamer“ vom angenommenen Trennungsdatum abhängen. Das passt dazu, dass eine molekulare Uhr nur eine Schätzung mit Unsicherheit liefert.\n\nAls Nächstes steht eine **Prüfung** an: „Die Kiefer aus dem Steinbruch“. Sie verbindet Fossilien, molekulare Uhr und Artbegriff. Sie läuft wie eine schriftliche Klausur: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Vorher gibt es keine Hinweise.\n\nMöchtest du direkt mit der Prüfung weitermachen, oder bleibst du noch für Fragen zur molekularen Uhr?"
+    "Ja, dein Ergebnis ist richtig, und ich habe „Molekulare Uhren anwenden\" als gemeistert gespeichert.\n\n**Was du gezeigt hast**\n- **Teil 1:** Du hast die Raten auf die Länge umgerechnet (4 Änderungen pro Ma auf 4 000 Stellen, also 8 pro Ma auf 8 000 Stellen) und beide Äste zusammengeführt. Daraus ergibt sich 88 : 8 = 11 Ma. Die Annahme „jede Stelle höchstens einmal geändert\" hast du selbst benannt.\n- **Teil 2:** Aus 44 Unterschieden auf 4 000 Stellen und 20 Ma folgt eine gemeinsame Rate von 2,2 pro Ma. Das ergibt 0,7 für die zuvor schnellere Linie. Dass sie damit langsamer wäre als die andere Linie (1,5), hast du richtig eingeordnet. Auch dass die Schätzung stark vom angenommenen Zeitpunkt abhängt, hast du gesehen.\n\n**Deine Frage: Warum zählen beide Äste?**\nNach der Trennung läuft die Zeit auf beiden Ästen gleichzeitig. Jede Linie sammelt für sich Änderungen an. Beim Vergleich der heutigen Arten A und B siehst du aber nur die Summe der Unterschiede zwischen ihnen. Eine Änderung auf dem Ast von A zählt als Unterschied, eine auf dem Ast von B ebenfalls. Pro Million Jahre kommen also die Änderungen beider Äste zusammen.\n\nHättest du nur eine Rate genommen, wäre die Zeit zu lang geschätzt worden. Bei nur 2,5 statt 4 pro Ma auf 4 000 Stellen kämen 88 : 5 = 17,6 Ma heraus. Das ist viel mehr als die richtigen 11 Ma.\n\nDas passt zum Beispiel aus dem Lernziel: Die Rate aus einem Paarvergleich enthält schon beide Beiträge. Nur wenn eine Rate für einen einzelnen Ast gilt, musst du beide Äste addieren.\n\nAls Nächstes steht eine Prüfung an: „Die Kiefer aus dem Steinbruch\". Sie ist eine schriftliche Arbeit, die du allein bearbeitest und einmal abgibst. Sie enthält Fossilien, eine molekulare Uhr und die Frage nach getrennten Arten. Möchtest du noch Fragen zu den Ästen oder der Rate klären, oder soll es weitergehen?"
    ],
    "tools": [
     {
@@ -617,7 +543,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "80b42b5f-4b20-5035-907f-974a4a88618b",
-      "expectedStateVersion": 72,
+      "expectedStateVersion": 9,
       "language": "de"
      },
      "outcome": {
@@ -625,7 +551,7 @@
       "status": "SUCCESS",
       "savedGoalId": "80b42b5f-4b20-5035-907f-974a4a88618b",
       "savedMastery": 1,
-      "stateVersion": 73,
+      "stateVersion": 10,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -653,18 +579,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.3,
-    "learner": 8.6
+    "coach": 12.6,
+    "learner": 11.4
    }
   },
   {
-   "index": 170,
-   "conversation": 40,
+   "index": 5,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Die Kiefer aus dem Steinbruch\n\nDas ist eine Prüfung mit insgesamt **12 Punkten**. Bearbeite alle Teile allein und gib sie am Ende einmal vollständig ab. Vorher gebe ich keine Hinweise und prüfe keine Teilergebnisse.\n\n---\n\nDie Echsenlinien Nord und Süd leben heute im selben Gebiet. Der Fall und alle Daten sind erfunden. Die Altersangaben in der Tabelle stehen in Millionen Jahren (Ma) vor heute. Die Schichten liegen ungestört. Im Modell starben die Echsen bei der Einbettung. Die Kiefer wurden nie umgelagert. Die angegebenen Bereiche gelten im Modell als sichere Grenzen.\n\n| Schicht von oben nach unten | Fund | Alter |\n| --- | --- | --- |\n| helle Asche | Kristalle vom Ausbruch | 8,4 bis 8,8 |\n| Sand | Kiefer mit Doppelrinne | unbekannt |\n| dunkle Asche | Kristalle vom Ausbruch | 9,4 bis 9,8 |\n| Ton | Kiefer mit einfachem Rand | 13 |\n\nDie Asche fiel jeweils beim Ausbruch zu Boden. Die Kristalle wurden radiometrisch datiert. Die Doppelrinne entstand nur in der Nordlinie nach der Aufspaltung. Einen einfachen Rand hatten schon die gemeinsamen Vorfahren. Er kommt heute noch bei Süd vor.\n\n**A · Wie alt ist die Trennung?**\n\nBeurteile, welcher Kiefer die Aufspaltung zeitlich besser eingrenzt. Leite das sicher belegte Mindestalter der Aufspaltung aus den Schichten und der Datierung ab. Gib auch die jüngste und die älteste Altersgrenze für den Kiefer im Sand an.\n\nBei einem verwandten Vergleichspaar setzt man die Aufspaltung aufgrund unabhängiger Befunde vor 9 Ma an. Heute unterscheiden sich bei diesem Paar 54 von 6 000 verglichenen DNA-Stellen. Bei Nord und Süd sind es 63 von 9 000 Stellen. Alle Abschnitte sind vergleichbar. Nimm im Modell zunächst für beide Paare dieselbe konstante Rate je Stelle an. Vernachlässige wiederholte Änderungen an derselben Stelle und Unterschiede vor der Trennung. Setze für die Rechnung die beobachtete Zahl der Unterschiede mit der im Mittel erwarteten Zahl gleich.\n\nSchätze mit einer molekularen Uhr, wann sich Nord und Süd trennten. Zeige deinen Rechenweg und erläutere, wie die Veränderungen beider Linien in die Rechnung eingehen.\n\nNun darf die Uhr bei Nord und Süd anders laufen. Welche Obergrenze für die gemeinsame Rate von Nord und Süd auf 9 000 Stellen ergibt sich im Modell aus dem Fossilbefund? Rechne in Unterschieden pro Million Jahre. Erkläre, was eine noch geringere Rate für das geschätzte Alter bedeuten würde.\n\n**B · Der Text für die Ausstellung**\n\nAls getrennte Arten gelten hier Gruppen, die sich in der Natur trotz Kontakts über viele Generationen getrennt fortpflanzen. Beobachtungen über viele Generationen und DNA-Vergleiche zeigen, dass Nord und Süd nur innerhalb ihrer jeweiligen Gruppe fruchtbare Nachkommen haben.\n\n„Nord und Süd sind heute getrennte Arten“, heißt es im Entwurf. „Sobald wir die Aufspaltung im Stammbaum datiert haben, wissen wir auch, seit wann sie keine fruchtbaren Nachkommen mehr miteinander haben.“ Prüfe beide Sätze. Formuliere den zweiten so um, dass er auch bei einer allmählichen Trennung zutrifft.\n\n---\n\nSchick mir deine vollständige Abgabe in einer Nachricht. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage nach, ob noch etwas folgt."
+    "Hier ist die Prüfung „Die Kiefer aus dem Steinbruch\". Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Insgesamt sind **12 Punkte** erreichbar. Erklärende Teile kannst du schriftlich oder gesprochen beantworten.\n\n---\n\nDie Echsenlinien Nord und Süd leben heute im selben Gebiet. Der Fall und alle Daten sind erfunden. Die Altersangaben in der Tabelle stehen in Millionen Jahren (Ma) vor heute. Die Schichten liegen ungestört. Im Modell starben die Echsen bei der Einbettung. Die Kiefer wurden nie umgelagert. Die angegebenen Bereiche gelten im Modell als sichere Grenzen.\n\n| Schicht von oben nach unten | Fund | Alter |\n| --- | --- | --- |\n| helle Asche | Kristalle vom Ausbruch | 8,4 bis 8,8 |\n| Sand | Kiefer mit Doppelrinne | unbekannt |\n| dunkle Asche | Kristalle vom Ausbruch | 9,4 bis 9,8 |\n| Ton | Kiefer mit einfachem Rand | 13 |\n\nDie Asche fiel jeweils beim Ausbruch zu Boden. Die Kristalle wurden radiometrisch datiert. Die Doppelrinne entstand nur in der Nordlinie nach der Aufspaltung. Einen einfachen Rand hatten schon die gemeinsamen Vorfahren. Er kommt heute noch bei Süd vor.\n\n**A · Wie alt ist die Trennung?**\n\nBeurteile, welcher Kiefer die Aufspaltung zeitlich besser eingrenzt. Leite das sicher belegte Mindestalter der Aufspaltung aus den Schichten und der Datierung ab. Gib auch die jüngste und die älteste Altersgrenze für den Kiefer im Sand an.\n\nBei einem verwandten Vergleichspaar setzt man die Aufspaltung aufgrund unabhängiger Befunde vor 9 Ma an. Heute unterscheiden sich bei diesem Paar 54 von 6 000 verglichenen DNA-Stellen. Bei Nord und Süd sind es 63 von 9 000 Stellen. Alle Abschnitte sind vergleichbar. Nimm im Modell zunächst für beide Paare dieselbe konstante Rate je Stelle an. Vernachlässige wiederholte Änderungen an derselben Stelle und Unterschiede vor der Trennung. Setze für die Rechnung die beobachtete Zahl der Unterschiede mit der im Mittel erwarteten Zahl gleich.\n\nSchätze mit einer molekularen Uhr, wann sich Nord und Süd trennten. Zeige deinen Rechenweg und erläutere, wie die Veränderungen beider Linien in die Rechnung eingehen.\n\nNun darf die Uhr bei Nord und Süd anders laufen. Welche Obergrenze für die gemeinsame Rate von Nord und Süd auf 9 000 Stellen ergibt sich im Modell aus dem Fossilbefund? Rechne in Unterschieden pro Million Jahre. Erkläre, was eine noch geringere Rate für das geschätzte Alter bedeuten würde.\n\n**B · Der Text für die Ausstellung**\n\nAls getrennte Arten gelten hier Gruppen, die sich in der Natur trotz Kontakts über viele Generationen getrennt fortpflanzen. Beobachtungen über viele Generationen und DNA-Vergleiche zeigen, dass Nord und Süd nur innerhalb ihrer jeweiligen Gruppe fruchtbare Nachkommen haben.\n\n„Nord und Süd sind heute getrennte Arten\", heißt es im Entwurf. „Sobald wir die Aufspaltung im Stammbaum datiert haben, wissen wir auch, seit wann sie keine fruchtbaren Nachkommen mehr miteinander haben.\" Prüfe beide Sätze. Formuliere den zweiten so um, dass er auch bei einer allmählichen Trennung zutrifft.\n\n---\n\nGib deine Antworten gesammelt ab, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet."
    ],
    "tools": [],
    "order": [
@@ -676,18 +602,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.8,
-    "learner": 2
+    "coach": 9.1,
+    "learner": 1.7
    }
   },
   {
-   "index": 171,
-   "conversation": 40,
+   "index": 6,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A · Wie alt ist die Trennung?**\n\n*Welcher Kiefer grenzt besser ein?*\nDer Kiefer mit Doppelrinne grenzt besser ein. Die Doppelrinne entstand nur in Nord nach der Aufspaltung, deshalb muss die Aufspaltung älter sein als dieser Kiefer. Der einfache Rand war schon bei den gemeinsamen Vorfahren da und kommt bei Süd noch vor. Der 13-Ma-Kiefer sagt also nichts darüber, ob die Aufspaltung davor oder danach war.\n\n*Altersgrenzen des Kiefers im Sand:*\n- Er liegt unter der hellen Asche (8,4 bis 8,8) und über der dunklen Asche (9,4 bis 9,8). Die Schichten sind ungestört und die Kiefer wurden nicht umgelagert.\n- Jüngste Grenze: 8,4 Ma. Der Kiefer ist älter als die helle Asche, also mindestens 8,4 Ma alt.\n- Älteste Grenze: 9,8 Ma. Er ist jünger als die dunkle Asche.\n- Sicher belegtes Mindestalter der Aufspaltung: 8,4 Ma, denn die Aufspaltung liegt vor dem Kiefer. Eine Obergrenze für die Aufspaltung liefert der Fund nicht.\n\n*Molekulare Uhr:*\n- Vergleichspaar: 54 Unterschiede in 9 Ma ergeben 54 : 9 = 6 Unterschiede pro Ma auf 6 000 Stellen. Das gilt für beide Äste zusammen.\n- Pro Stelle sind das 6 : 6 000 = 0,001 Unterschiede pro Ma. Pro Ast sind es 0,0005, weil beide Linien nach der Trennung Änderungen sammeln.\n- Auf 9 000 Stellen sind es bei Nord und Süd 9 000 · 0,001 = 9 Unterschiede pro Ma für beide Äste zusammen.\n- Zeit = 63 : 9 = 7 Ma. Probe: 9 · 7 = 63. ✔\n- Die 7 Ma gelten nur, wenn die Rate gleich ist. Sie liegen aber unter dem sicheren Mindestalter von 8,4 Ma. Das passt also nicht zum Fossilbefund.\n\n*Obergrenze der Rate bei Nord und Süd:*\n- Die Trennung muss mindestens 8,4 Ma zurückliegen. Es gilt also 63 : Rate ≥ 8,4, und daraus folgt Rate ≤ 63 : 8,4 = 7,5 Unterschiede pro Ma auf 9 000 Stellen (beide Äste zusammen).\n- Probe: 7,5 · 8,4 = 63. ✔\n- Das ist weniger als die 9 des Vergleichspaars. Nord und Süd müssen sich also langsamer verändert haben.\n- Eine noch geringere Rate bedeutet ein höheres Alter, weil dieselben 63 Unterschiede mehr Zeit brauchen. Bei 6 pro Ma wären es zum Beispiel 63 : 6 = 10,5 Ma. Die Uhr liefert dann immer noch nur eine Schätzung, die von der angenommenen Rate abhängt.\n\n**B · Der Text für die Ausstellung**\n\n*Satz 1:* „Nord und Süd sind heute getrennte Arten.“ Das ist nach der gegebenen Definition und den Beobachtungen richtig. Sie pflanzen sich trotz Kontakts über viele Generationen nur innerhalb ihrer Gruppe fruchtbar fort.\n\n*Satz 2:* Der Satz ist falsch. Die datierte Aufspaltung im Stammbaum sagt nur, wann die Linien begannen, sich getrennt zu entwickeln. Die Fortpflanzungsschranke kann sich erst allmählich oder viel später entwickelt haben. Zur Zeit der Aufspaltung konnten sie noch fruchtbare Nachkommen haben. Aus dem Datum folgt also nicht, seit wann es keine mehr gibt.\n\n*Umformuliert:* „Sobald wir die Aufspaltung im Stammbaum datiert haben, wissen wir, seit wann die beiden Linien getrennte Wege gehen. Der Zeitpunkt, ab dem sie keine fruchtbaren Nachkommen mehr miteinander hatten, liegt irgendwann zwischen der Aufspaltung und heute und kann auch bei einer allmählichen Trennung erst später erreicht worden sein.“\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Teil A**\n\n**Fossilien**\n- Der Kiefer mit Doppelrinne grenzt die Aufspaltung besser ein. Die Doppelrinne entstand nur bei Nord und erst nach der Aufspaltung. Der Kiefer ist also jünger als die Aufspaltung, und die Aufspaltung muss älter sein als er.\n- Der Kiefer mit einfachem Rand (Ton, 13 Ma) sagt dazu fast nichts. Den einfachen Rand hatten schon die gemeinsamen Vorfahren, und er kommt heute noch bei Süd vor. Er passt zu vor und zu nach der Aufspaltung.\n- Der Sand liegt über der dunklen Asche (9,4 bis 9,8 Ma) und unter der hellen Asche (8,4 bis 8,8 Ma). Der Kiefer im Sand ist daher jünger als die dunkle Asche und älter als die helle Asche.\n- Jüngste Altersgrenze für den Kiefer im Sand: 8,4 Ma. Älteste Altersgrenze: 9,8 Ma.\n- Sicher belegtes Mindestalter der Aufspaltung: mehr als 8,4 Ma. Eine Obergrenze ergibt sich daraus nicht, denn die Aufspaltung kann beliebig viel älter sein als der Kiefer.\n\n**Molekulare Uhr**\n- Vergleichspaar: 54 Unterschiede in 9 Ma ergeben 6 Unterschiede pro Ma auf 6 000 Stellen. Das sind 6 / 6 000 = 0,001 Unterschiede je Stelle und Ma.\n- In dieser Rate stecken beide Linien. Die Unterschiede entstehen auf beiden Ästen, jeder Ast trägt also 0,0005 je Stelle und Ma bei.\n- Nord und Süd haben 9 000 Stellen. Erwartet werden 9 000 · 0,001 = 9 Unterschiede pro Ma.\n- Zeit = 63 / 9 = 7 Ma.\n- Kontrolle: 7 · 9 = 63 ✓\n\nDie Uhr schätzt also etwa 7 Ma. Das widerspricht dem Fossilbefund (mehr als 8,4 Ma). Die Annahme gleicher Raten stimmt hier also nicht.\n\n**Obergrenze der Rate**\n- Die Aufspaltung ist älter als 8,4 Ma, und seitdem sind 63 Unterschiede entstanden.\n- Rate < 63 / 8,4 = 7,5 Unterschiede pro Ma auf 9 000 Stellen.\n- Kontrolle: 7,5 · 8,4 = 63 ✓\n- Die Rate liegt damit unter den 9 Unterschieden pro Ma des Vergleichspaars. Nord und Süd liefen dann langsamer.\n- Eine noch geringere Rate bedeutet ein höheres geschätztes Alter, denn dieselben 63 Unterschiede brauchen länger. Bei 6 pro Ma wären es 63 / 6 = 10,5 Ma. Das ist mit dem Fossilbefund vereinbar, solange das Alter über 8,4 Ma bleibt.\n\n**Teil B**\n\n- **Satz 1** ist richtig. Nord und Süd haben trotz Kontakts über viele Generationen nur innerhalb ihrer Gruppe fruchtbare Nachkommen. Nach der vorgegebenen Definition sind sie damit heute getrennte Arten.\n- **Satz 2** ist falsch. Die datierte Aufspaltung gibt an, wann die Linien begannen, getrennte Wege zu gehen. Sie sagt nicht, wann sie keine fruchtbaren Nachkommen mehr miteinander hatten. Die Fortpflanzungsschranke kann sich allmählich und später entwickeln. Bis dahin kann noch Genfluss bestanden haben.\n- **Umformulierung:** „Sobald wir die Aufspaltung im Stammbaum datiert haben, wissen wir, seit wann die beiden Linien getrennte Wege gehen. Wann sie keine fruchtbaren Nachkommen mehr miteinander haben konnten, wissen wir damit noch nicht. Das geschah frühestens ab der Aufspaltung und womöglich erst allmählich später.\"\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Die Kiefer aus dem Steinbruch“ ist bestanden und gespeichert.\n\n**Bewertung**\n- **A1 – Mindestalter (3/3):** Du hast richtig erkannt, dass der Kiefer mit Doppelrinne die Aufspaltung besser eingrenzt. Die Doppelrinne gibt es nur bei Nord, also nach der Aufspaltung. Der einfache Rand war schon bei den gemeinsamen Vorfahren da. Die Grenzen 8,4 und 9,8 Ma und das Mindestalter von 8,4 Ma stimmen. Dass der Fund keine Obergrenze liefert, hast du auch gesehen.\n- **A2 – Molekulare Uhr (3/3):** Du hast 54 : 9 = 6 pro Ma auf 6 000 Stellen auf 9 Unterschiede pro Ma auf 9 000 Stellen umgerechnet. Daraus ergibt sich 63 : 9 = 7 Ma. Du hast die Rate nicht verdoppelt, weil beide Äste schon in der Paarrate stecken. Dass 7 Ma unter dem Fossil-Mindestalter liegt, hast du selbst bemerkt.\n- **A3 – Obergrenze der Rate (3/3):** 63 : 8,4 = 7,5 Unterschiede pro Ma. Eine geringere Rate braucht mehr Zeit für dieselben 63 Unterschiede, also wäre die Trennung älter. Dein Beispiel mit 10,5 Ma passt dazu.\n- **B – Ausstellungstext (3/3):** Satz 1 stimmt nach der gegebenen Artdefinition. Satz 2 ist falsch, weil das Datum der Aufspaltung nicht sagt, wann die letzten fruchtbaren Nachkommen entstanden. Deine Neufassung trifft das auch für eine allmähliche Trennung.\n\n**Zur Musterlösung:** Sie kommt zu denselben Ergebnissen (8,4 und 9,8 Ma, etwa 7 Ma, Obergrenze 7,5). Ihr Vorschlag für Satz 2 lautet: „Wir können abschätzen, wann sich die Linien aufspalteten. Wann sie zuletzt miteinander fruchtbare Nachkommen hatten, bleibt offen.“ Das ist inhaltlich dasselbe wie deine Fassung.\n\nAls Nächstes wäre „Fitnesskurven analysieren“ dran. Dabei geht es darum, Fitnesskurven zu lesen und den Selektionsdruck zu berechnen. Möchtest du damit weitermachen, oder bleibst du noch für Fragen zur Prüfung?"
+    "Du hast die Prüfung „Die Kiefer aus dem Steinbruch\" mit **12 von 12 Punkten** bestanden. Nach meiner Bewertung ist das Lernziel gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n- **A, Fossilien (3/3):** Du hast richtig begründet, dass der Kiefer mit Doppelrinne die Aufspaltung besser eingrenzt als der Kiefer mit einfachem Rand. Der einfache Rand war schon bei den gemeinsamen Vorfahren vorhanden und lässt sich deshalb nicht sicher zuordnen. Mit den Altersgrenzen 8,4 und 9,8 Ma und dem Mindestalter von mehr als 8,4 Ma passt das zur Musterlösung. Du hast auch bemerkt, dass es keine Obergrenze für das Alter der Aufspaltung gibt.\n- **A, molekulare Uhr (3/3):** Du hast die Rate des Paares richtig auf 9 000 Stellen umgerechnet und kamen auf 9 Unterschiede pro Ma. Daraus folgen 63 : 9 = 7 Ma. Die Raten beider Äste hast du nicht noch einmal verdoppelt, weil der Paarvergleich beide Beiträge schon enthält. Dass 7 Ma dem Fossilbefund widerspricht, hast du selbst erkannt.\n- **A, Obergrenze der Rate (3/3):** Du hast 63 : 8,4 = 7,5 Unterschiede pro Ma hergeleitet. Außerdem hast du begründet, dass eine geringere Rate ein höheres Alter ergibt, weil dieselben 63 Unterschiede länger brauchen.\n- **B, Ausstellungstext (3/3):** Der erste Satz stimmt, weil Nord und Süd trotz Kontakts getrennte Fortpflanzungsgruppen sind. Der zweite Satz gleicht die Aufspaltung mit dem Ende der fruchtbaren Nachkommen aus und ist deshalb falsch. Deine Umformulierung berücksichtigt die allmähliche Trennung. Die Musterlösung geht genauso vor.\n\nDamit sind alle drei Ziele in deinem aktuellen Bereich gemeistert. Mehr Ziele sind dort im Moment nicht offen.\n\nMöchtest du jetzt einen neuen Lernbereich wählen, oder reicht es für heute? Ich kann dir die verfügbaren Bereiche zeigen, wenn du weitermachen willst."
    ],
    "tools": [
     {
@@ -706,7 +632,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "cb6c78c7-3419-59bc-9ef8-c53fff04a844",
-      "expectedStateVersion": 73,
+      "expectedStateVersion": 10,
       "language": "de",
       "earnedPoints": 12
      },
@@ -715,16 +641,16 @@
       "status": "SUCCESS",
       "savedGoalId": "cb6c78c7-3419-59bc-9ef8-c53fff04a844",
       "savedMastery": 1,
-      "stateVersion": 74,
+      "stateVersion": 11,
       "offer": {
-       "requiredAction": "teachActiveGoal",
+       "requiredAction": "setScope",
        "guidance": "paused",
-       "activeGoalId": "eccf935c-48e3-53dd-b472-5e794241279b",
+       "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -739,13 +665,132 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "eccf935c-48e3-53dd-b472-5e794241279b",
+    "activeGoalId": null,
     "masteredBlockGoals": 2,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 18.4,
-    "learner": 19.3
+    "coach": 17.6,
+    "learner": 22.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren Lernbereiche, dann wähle ich einen neuen aus.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Arten und ihre Geschichte**\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Biologie** (die gemeinsame Wurzel für Biologie am Gymnasium in Deutschland)\n5. **Biologie** (der geplante Lernbereich aus deinem Curriculum, die Gesamtansicht)\n\nDie Bereiche 4 und 5 haben denselben Namen, aber unterschiedliche Quellen. Beide sind breit gefasst. Wenn du gezielt an einem Thema bleiben willst, sind die ersten drei enger gefasst. „Arten und ihre Geschichte\" knüpft direkt an das an, was du gerade gemacht hast.\n\nWelchen Bereich möchtest du? Nenn mir die Nummer oder den Namen. Bei „Biologie\" sag mir bitte auch, ob du Nummer 4 oder 5 meinst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle Nummer 1, „Arten und ihre Geschichte\". Das knüpft direkt an die Prüfung an, und du hast es als nächsten Schritt genannt.",
+   "coach": [
+    "Dein aktives Lernziel: Arten anhand körperlicher Merkmale hierarchisch einordnen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen\" ein.\n\nDieses Ziel bereitet dich auf „Artkonzepte vergleichen\" vor. Es geht darum, Arten anhand sichtbarer Merkmale in Gruppen einzuordnen, die ineinanderliegen, und die Einordnung zu begründen.\n\nAls Beispiel nehmen wir Hauskatze, Tiger und Hund. Alle drei haben Fell und Milchdrüsen, also sind sie Säugetiere. Hauskatze und Tiger können außerdem ihre Krallen einziehen und haben eine kurze Schnauze. Deshalb gehören sie zur Familie der Katzen, und der Hund bleibt außerhalb davon. Jedes Mitglied einer Untergruppe gehört dabei zugleich zur größeren Gruppe. Eine Katze ist also immer auch ein Säugetier. Prüfe deine Ordnung deshalb immer von innen nach außen.\n\nHier ist deine Aufgabe „Flügel unter der Lupe\":\n\nDu vergleichst ausgewachsene Insekten. Die erfundenen Arten haben für diese Aufgabe die Namen von Bäumen bekommen.\n- Alle haben durchsichtige Flügel.\n- Eine dicke Ader stützt jeden Vorderflügel. Bei Birke, Buche und Erle gabelt sie sich an der Spitze. Bei Weide bleibt die Ader gerade.\n- Unter diesen Arten haben nur Birke und Erle im Kopf eine zusätzliche Drüse. Diese Drüse ist ein kleines Organ, das eine Flüssigkeit bildet.\n\n1. Ordne die Arten nach den genannten Merkmalen in Gruppen, die ineinanderliegen. Nenne auf jeder Stufe die Arten und das Merkmal, das du jeweils hinzunimmst.\n2. Nun kommt Ulme hinzu. Auch bei dieser Art gabelt sich die Ader. Über den Bau im Kopf ist noch nichts bekannt. Wie weit kannst du Ulme sicher einordnen, wenn auch sie durchsichtige Flügel hat? Was würde sich mit dem Nachweis der Drüse ändern?\n\nSchreib mir deine Lösung. Wenn du zuerst etwas erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-lk:structure:267d6526-610d-50d9-95c6-c76445445226"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c5ffd083-2596-5726-ac1c-a8e2c06c1139"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.9
    }
   }
  ]

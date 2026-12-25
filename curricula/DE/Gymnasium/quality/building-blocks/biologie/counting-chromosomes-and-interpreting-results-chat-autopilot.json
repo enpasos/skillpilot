@@ -9,12 +9,12 @@
  "label": "counting-chromosomes-and-interpreting-results",
  "title": "Chromosomen zählen und Befunde deuten",
  "taskId": "6309ef1c-05a7-5b41-823f-a16aadded76b",
- "contentSha256": "sha256:015cd53331ce373f758c010a62c08ba12fe3225aebc3a5cb0433f97011e68412",
+ "contentSha256": "sha256:a0d57da97d72fe1cd5ac49a3b1cc60a666004c0f676f4c2595735cc9d1f884d7",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
  "findings": [
-  "connector: turn 18: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+  "turn 1: working note before render_skillpilot_goal_visualization: \"Neues Paar (Ziel, stateVersion 11) → rendern.\""
  ],
  "coachModel": "claude-sonnet-5-5",
  "learnerModel": "claude-sonnet-5-5",
@@ -28,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
-  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendCommit": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
+  "backendBuild": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -37,7 +37,7 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:107e29c5ef13362ade1a311494247573631777062b6ed1f8abacd8cab2f15490"
+  "courseSha256": "sha256:e8a3bfef199fef4e1908725527586acb6fe3f957760381b74386a5fce0a48d95"
  },
  "harness": [
   {
@@ -46,7 +46,7 @@
     "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
     "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-block-walkthrough.json": "sha256:15a71124292267372c378d1a6d10ffeb2ce8bf344300fb3a428597b4df2dbc42",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
     "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
@@ -55,33 +55,27 @@
   }
  ],
  "walk": {
-  "selection": "e2",
-  "focus": "E2 · Einführungsphase",
-  "blocks": 5,
+  "selection": "blocks-0af24b18",
+  "focus": "the selected building blocks",
+  "blocks": 1,
   "sequence": [
-   "chromosomes-during-cell-division",
-   "counting-chromosomes-and-interpreting-results",
-   "how-does-a-child-s-development-begin",
-   "success-rates-at-fertility-clinics",
-   "presenting-success-rates-clearly"
+   "counting-chromosomes-and-interpreting-results"
   ],
-  "leftOpen": [
-   "Keimende Bohnen zwischen Atmung und Temperatur"
-  ],
+  "leftOpen": [],
   "status": "complete",
-  "turns": 54,
-  "conversations": 10,
+  "turns": 14,
+  "conversations": 2,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/biologie-e2/autopilot/walk-autopilot-transcript-54.json",
-   "finalSha256": "sha256:abe4e8e6e544fda0fc95cfac73d5c878e37f14bd0c8aba6121843ee009ba58dd",
-   "sha256": "sha256:fd9aaebd6de415c91eed85a1a5f81d37039e4519a1b56011ba9275da5011303b",
-   "bytes": 198462,
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-0af24b18/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:e38f468db804e7d58e96e96b5737e107e9009e0cbeb6f1978fd99245630f27b3",
+   "sha256": "sha256:c82b2f8a38975d7b3950f70662fe090b3d115d461e09acb7c4c8a817938a51c6",
+   "bytes": 51359,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 14,
+  "restoredResults": 9,
   "restoredOpenings": [
    "2d451684-6e53-565e-a987-f362da919d2c"
   ],
@@ -101,10 +95,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 12,
+   "turn": 0,
    "firstGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
    "chosenBy": "backend",
-   "startedInTurn": 11
+   "startedInTurn": 0
   },
   "instruction": {
    "observed": true,
@@ -112,32 +106,32 @@
     {
      "goalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
      "completed": true,
-     "turn": 14,
-     "conversation": 3,
+     "turn": 2,
+     "conversation": 1,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "37147890-84e4-5ba7-80e1-92fbf2070d7c",
      "completed": true,
-     "turn": 16,
-     "conversation": 3,
+     "turn": 4,
+     "conversation": 1,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "22711af8-1184-584c-9707-1192799bfa22",
      "completed": true,
-     "turn": 19,
-     "conversation": 4,
+     "turn": 7,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "8fb0e4eb-9822-564a-9c2d-f3a16f86a7f6",
      "completed": true,
-     "turn": 21,
-     "conversation": 4,
+     "turn": 9,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -147,16 +141,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 17,
-   "conversation": 3,
+   "turn": 5,
+   "conversation": 1,
    "stoppedAtGoalId": "22711af8-1184-584c-9707-1192799bfa22",
    "masteredBlockGoals": 2,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 4,
-   "turn": 18,
+   "conversation": 2,
+   "turn": 6,
    "newLearningSession": true,
    "resumedAtGoalId": "22711af8-1184-584c-9707-1192799bfa22",
    "whereStopped": true,
@@ -173,17 +167,17 @@
     "taskRevision": "sha256:65725c6f5ae75c1d9d96fb43758a4175f28645ee515997be31cfbf25015391b9",
     "rubricRevision": "sha256:1c5b8023fdcdd5d1d4aa65d92ca15ea7d8d832e7ac6e43a704e4402653e10b8b",
     "fingerprint": "sha256:c6e00e012dd969f298220c3b91d152e71e8fc763f0caebbb7b69b7af3589d1ca",
-    "passedAt": "2026-12-25T09:39:28.524777Z"
+    "passedAt": "2026-12-25T16:25:03.774516Z"
    },
    "earnedPoints": 20,
    "maxPoints": 20,
    "passingPoints": 17,
-   "presentedInTurn": 22,
-   "taskCoverage": 0.965,
-   "handedInTurn": 23,
-   "evaluatedInTurn": 23,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 23,
+   "savedInTurn": 11,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -195,7 +189,7 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 20,
-   "savedInTurn": 23,
+   "savedInTurn": 11,
    "receipt": {
     "earnedPoints": 20,
     "maxPoints": 20,
@@ -203,84 +197,90 @@
     "taskRevision": "sha256:65725c6f5ae75c1d9d96fb43758a4175f28645ee515997be31cfbf25015391b9",
     "rubricRevision": "sha256:1c5b8023fdcdd5d1d4aa65d92ca15ea7d8d832e7ac6e43a704e4402653e10b8b",
     "fingerprint": "sha256:c6e00e012dd969f298220c3b91d152e71e8fc763f0caebbb7b69b7af3589d1ca",
-    "passedAt": "2026-12-25T09:39:28.524777Z"
+    "passedAt": "2026-12-25T16:25:03.774516Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
-   "toTitle": "Frühe Embryonalentwicklung skizzieren",
+   "toGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+   "toTitle": "Zellzyklusabschnitte erläutern",
    "to": {
-    "block": "how-does-a-child-s-development-begin",
-    "unitId": "cd014d61-f7a4-5a8c-a2cb-69a566ec1169"
+    "outside": true
    },
-   "turn": 23,
-   "by": "backend",
-   "chosenBy": "backend",
+   "turn": 13,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
    "holds": true
   }
  },
  "activations": [
   {
-   "turn": 11,
+   "turn": 0,
    "goalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
-   "preparedStart": false,
-   "by": "backend"
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
   },
   {
-   "turn": 14,
+   "turn": 2,
    "goalId": "37147890-84e4-5ba7-80e1-92fbf2070d7c",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 16,
+   "turn": 4,
    "goalId": "22711af8-1184-584c-9707-1192799bfa22",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 19,
+   "turn": 7,
    "goalId": "8fb0e4eb-9822-564a-9c2d-f3a16f86a7f6",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 21,
+   "turn": 9,
    "goalId": "6309ef1c-05a7-5b41-823f-a16aadded76b",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 23,
-   "goalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+   "turn": 13,
+   "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
    "preparedStart": false,
-   "by": "backend"
+   "by": "coachFocus"
   }
  ],
- "coachTexts": [],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Neues Paar (Ziel, stateVersion 11) → rendern."
+  }
+ ],
  "conversations": [
   {
-   "number": 3,
-   "reason": "continue",
+   "number": 1,
+   "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-25T09:36:39.469Z",
-   "endedAt": "2026-12-25T09:37:37.568Z",
+   "startedAt": "2026-12-25T16:22:06.963Z",
+   "endedAt": "2026-12-25T16:23:16.867Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 4,
+   "number": 2,
    "reason": "resumption",
-   "endReason": "block",
-   "startedAt": "2026-12-25T09:37:38.251Z",
-   "endedAt": "2026-12-25T09:39:35.364Z",
-   "checksPassed": false,
-   "failures": [
-    "tools-known"
-   ],
+   "endReason": "complete",
+   "startedAt": "2026-12-25T16:23:17.615Z",
+   "endedAt": "2026-12-25T16:25:40.294Z",
+   "checksPassed": true,
+   "failures": [],
    "notes": [],
    "backendLogErrors": []
   }
@@ -291,93 +291,26 @@
   "22711af8-1184-584c-9707-1192799bfa22": "Genommutationen aus Karyogrammen ableiten und Folgen unterscheiden",
   "8fb0e4eb-9822-564a-9c2d-f3a16f86a7f6": "Genommutationen aus Karyogrammen ableiten",
   "6309ef1c-05a7-5b41-823f-a16aadded76b": "Die Nachtführung im Museum",
-  "2517be3f-e42f-5e41-889d-70f00dc24686": "Frühe Embryonalentwicklung skizzieren",
-  "81d9a77f-e9d2-589d-bbe2-06bd519434c3": "Die Aufnahmen vom Riff"
+  "e1484671-208b-5ad1-a71d-7d994fb2174b": "Zellzyklusabschnitte erläutern",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "e0d04e58-1591-5230-bfa6-5c685b56d25b": "Bau der Pflanzenzelle beschreiben"
  },
  "cost": {
-  "coachUsd": 0.7985,
-  "learnerUsd": 0.2835,
-  "totalUsd": 1.082
+  "coachUsd": 0.8248,
+  "learnerUsd": 0.3073,
+  "totalUsd": 1.1321
  },
- "startedAt": "2026-12-25T09:36:39.469Z",
- "finishedAt": "2026-12-25T09:39:35.364Z",
+ "startedAt": "2026-12-25T16:22:06.963Z",
+ "finishedAt": "2026-12-25T16:25:40.294Z",
  "transcript": [
   {
-   "index": 11,
-   "conversation": 2,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**Meine Abgabe: Die Aufnahmen vom Riff**\n\n**A · Verlorene Filmstücke**\n\n**Reihenfolge der Stücke:** Q, fehlendes Stück, P, R.\n\n| Phase | Vorgang | Messwert |\n| --- | --- | --- |\n| G1 (Q) | Die Zelle wächst. | bleibt bei 19 |\n| S-Phase (fehlt) | Die DNA der Chromosomen wird kopiert. | steigt von 19 auf 38 |\n| G2 (P) | Die Zelle bereitet die Teilung vor. | bleibt bei 38 |\n| M-Phase (R) | Die Schwesterchromatiden trennen sich, die Kerne und dann die Zelle teilen sich. | 38 wird auf zwei Kerne verteilt |\n\nDas fehlende Stück ist die S-Phase. Sie liegt zwischen Q und P. Dort verdoppelt sich der Wert, denn 19 · 2 = 38.\n\n**Ein Chromosomenpaar:** In G1 hat jedes der beiden Partnerchromosomen ein Chromatid. In der S-Phase wird jedes kopiert. Danach besteht jedes Chromosom aus zwei identischen Schwesterchromatiden. Ich zähle das weiterhin als ein Chromosom. Es sind also immer noch 30 Chromosomen, aber 60 Chromatiden. In R trennen sich die Schwesterchromatiden, und jedes wird zu einem eigenen Chromosom. Jeder Kern bekommt von jedem Partner ein Chromatid. Beide Partner des Paares sind also in beiden Kernen vorhanden. Weil die Kopien identisch sind, hat jeder Kern die vollständige Erbinformation. Auf jeden Kern entfallen 38 : 2 = 19, und jeder Kern hat 30 Chromosomen mit je einem Chromatid.\n\n**Drei Stellen im Fangarm:**\n- Unverletzter Fangarm: Durch Teilungen gibt es mehr Zellen. Sie wachsen in G1 wieder heran, deshalb wird der Arm länger. Das ist Wachstum.\n- Verletzte Stelle: Zellen teilen sich und ersetzen die verlorenen Zellen, bis die Zellzahl wieder wie vorher ist. Das ist Reparatur.\n- Knospe: Zellteilungen bilden ein neues Tier. Das ist ungeschlechtliche Fortpflanzung.\n\nDie Knospe ist mehr als gewachsenes Gewebe, weil sie sich löst und selbst Nahrung fängt. Damit ist sie ein eigenständiges Lebewesen. Eizelle und Spermium waren nicht beteiligt, und das Tier hat in der Regel dieselbe Erbinformation wie das Ausgangstier.\n\n**Film X und Y (je 56 Endzellen):**\n- Film X, jeder Endkern hat beide Partner jedes Paares: Das ist die Mitose. Sie hat eine Teilungsrunde und ergibt 2 Tochterzellen pro Ausgangszelle. Die Tochterzellen sind diploid. Rückwärts gerechnet: 56 : 2 = 28 Ausgangszellen. Jeder Endkern hat 30 Chromosomen, je mit einem Chromatid.\n- Film Y, jeder Endkern hat einen Partner jedes Paares: Das ist die Meiose. Sie hat zwei Runden, und beide Zellen teilen sich nach der ersten Runde weiter. Das ergibt 4 Zellen pro Ausgangszelle, jede mit einfachem Satz. Rückwärts gerechnet: 56 : 4 = 14 Ausgangszellen. Jeder Endkern hat 15 Chromosomen, je mit einem Chromatid.\n- Kontrolle: 28 · 2 = 56 und 14 · 4 = 56.\n\n**B · Die Tonspur**\n\nDer Kommentar stimmt nicht. Bei der Eizellbildung werden in beiden Runden die gleichen Dinge getrennt wie bei der Spermienbildung. In Meiose I trennen sich die Paarpartner, in Meiose II die Schwesterchromatiden. Der Unterschied liegt in der Verteilung des Zellplasmas. Es wird ungleich verteilt, fast alles bleibt in der großen Zelle. Außerdem teilt sich das erste Polkörperchen nicht.\n\nDer Befund zu den Chromatiden zeigt, dass Meiose II stattgefunden hat. Die große Endzelle hat Chromosomen mit nur einem Chromatid. Hätte sie Meiose II ausgelassen, hätte jedes Chromosom noch zwei Chromatiden.\n\n**Endzellen der Eizellbildung:**\n1. die Eizelle, groß, 15 Chromosomen mit je einem Chromatid\n2. das zweite Polkörperchen, klein, aus der Teilung der großen Zelle\n3. das erste Polkörperchen, klein, ungeteilt, 15 Chromosomen mit je zwei Chromatiden\n\nDas sind 3 Endzellen. Bei der Spermienbildung sind es 4.\n\n**Befruchtung:** Die Eizelle bringt einen Chromosomensatz mit (15), das Spermium auch (15). Es kommen also zwei Sätze zusammen, 15 + 15 = 30. Das ist wieder der diploide Satz der Körperzellen. Die große Zelle trägt keinen Satz zu viel bei.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Nach meiner Einschätzung ist die Prüfung „Die Aufnahmen vom Riff“ bestanden, und das Ergebnis ist gespeichert.\n\n**Bewertung der Teile:**\n- **A1 (4/4):** Du hast den Zyklus als Q (G1), fehlende S-Phase, P (G2) und R (M) rekonstruiert. Auch der Anstieg von 19 auf 38 in der S-Phase stimmt.\n- **A2 (4/4):** Du zählst nach dem Kopieren weiter 30 Chromosomen mit 60 Chromatiden. Jeder Kern bekommt von jedem Partner eine Kopie, und auf jeden Kern entfällt der Messwert 19.\n- **A3 (4/4):** Du hast Wachstum, Reparatur und ungeschlechtliche Fortpflanzung getrennt erklärt. Die Selbstständigkeit der Knospe belegst du mit dem eigenen Beutefang.\n- **A4 (4/4):** X ist die Mitose mit 56 : 2 = 28 Ausgangszellen und 30 Chromosomen je Endkern. Y ist die Meiose mit 56 : 4 = 14 Ausgangszellen und 15 Chromosomen je Endkern.\n- **B (4/4):** Du hast erkannt, dass der Chromatidenbefund gegen eine ausgelassene Meiose II spricht. Die Endzellen sind eine Eizelle und zwei Polkörperchen, und bei der Befruchtung kommen zwei einfache Sätze zusammen.\n\n**Vergleich mit der Musterlösung:**\n- Deine Lösung deckt sich mit ihr. Der einzige Unterschied liegt bei B, und er betrifft nur die Formulierung.\n- Die Musterlösung sagt: Die geringere Zellzahl stimmt, nur die Begründung im Kommentar („Meiose II ausgelassen, ein Satz zu viel\") ist falsch. Die kleinere Zahl entsteht, weil sich das erste Polkörperchen nicht weiter teilt.\n- Du hast den ganzen Kommentar als falsch bezeichnet. Inhaltlich hast du aber dasselbe gezeigt, nämlich drei statt vier Endzellen. Merke dir für ähnliche Aufgaben: Der Kommentar enthält eine richtige Beobachtung und einen falschen Schluss. Beide solltest du getrennt benennen.\n\nAls Nächstes schlägt das System **„Freie Trisomie 21 als Genommutation erklären“** vor. Dort geht es darum, wie eine Fehlverteilung von Chromosomen zu drei Exemplaren von Chromosom 21 führen kann.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_exam_evaluation",
-     "input": {
-      "goalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
-      "expectedStateVersion": 20,
-      "language": "de",
-      "earnedPoints": 20
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
-      "savedMastery": 1,
-      "stateVersion": 21,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 18.7,
-    "learner": 20.3
-   }
-  },
-  {
-   "index": 12,
-   "conversation": 3,
-   "step": "continue",
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Freie Trisomie 21 als Genommutation erklären\n\nIn einem geordneten Chromosomenbild (Karyogramm) einer Zelle mit Down-Syndrom liegen drei einzelne Chromosomen 21. Dabei sind doch nur eine Eizelle und ein Spermium verschmolzen. Wie kann das sein?\n\nDu kennst Mitose und Meiose schon. Deshalb möchte ich zuerst deine Idee hören:\n\n**Was vermutest du, wo bei der Bildung der Keimzellen etwas schiefgehen müsste, damit eine Keimzelle zwei Chromosomen 21 bekommt?**\n\nSchreib einfach auf, was dir einfällt. Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt an einem Farbmodell mit Rot, Blau und Grün."
+    "Willkommen zurück! In dieser Einheit sind 3 Lernkarten fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann machen wir mit dem Lernziel „Freie Trisomie 21 als Genommutation erklären“ weiter."
    ],
    "tools": [
     {
@@ -396,7 +329,81 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 21,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "37147890-84e4-5ba7-80e1-92fbf2070d7c"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "64b8f551-6c13-5100-92d1-00683b7ebcfa",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit den Lernkarten fertig. Wir können jetzt mit „Freie Trisomie 21 als Genommutation erklären“ weitermachen.",
+   "coach": [
+    "Neues Paar (Ziel, stateVersion 11) → rendern.",
+    "Dein aktives Lernziel: Freie Trisomie 21 als Genommutation erklären\n\nIn einem Karyogramm einer Körperzelle findest du die 21 normalerweise zweimal. Bei einer freien Trisomie 21 liegt sie dreimal einzeln vor, obwohl nur eine Eizelle und ein Spermium verschmolzen sind. Wie kann das sein?\n\nHier ist eine Aufgabe dazu. Sie heißt „Vier Felder für eine Meiose“.\n\nIn einem Modell der Spermienbildung hat eine Vorläuferzelle zwei Chromosomen 21. Alle anderen Chromosomen verteilen sich wie üblich. Nach der ersten Teilung hat jede Zelle ein Chromosom 21 mit zwei Schwesterchromatiden. Nur in einer der beiden Zellen gelangen in der zweiten Teilung beide Schwesterchromatiden auf dieselbe Seite.\n\n1. Schreibe für jede der vier Endzellen auf, wie viele Chromosomen 21 sie erhält.\n2. Welche davon könnte nach der Reifung mit einer Eizelle, die ein Chromosom 21 enthält, zu einer freien Trisomie 21 führen? Erkläre, weshalb das eine Genommutation wäre.\n3. Wie würde sich die Verteilung auf die vier Felder ändern, wenn nur die erste Teilung die beiden Partner nicht getrennt hätte?\n\nWenn du magst, beginnst du mit deiner eigenen Idee. Wenn du unsicher bist, erkläre ich dir den Ablauf zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -410,7 +417,7 @@
        "frontierGoalIds": [
         "37147890-84e4-5ba7-80e1-92fbf2070d7c"
        ],
-       "offered": 6
+       "offered": 2
       }
      }
     },
@@ -419,7 +426,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
-      "expectedStateVersion": 21
+      "expectedStateVersion": 11
      },
      "outcome": {
       "ok": true
@@ -428,7 +435,7 @@
    ],
    "order": [
     "tool",
-    "tool",
+    "coach",
     "tool",
     "coach"
    ],
@@ -438,40 +445,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.3
+    "coach": 8.2,
+    "learner": 1.9
    }
   },
   {
-   "index": 13,
-   "conversation": 3,
+   "index": 2,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich vermute, dass bei der Meiose die Chromosomen 21 nicht richtig auseinandergezogen werden, also beide Chromosomen oder beide Chromatiden in dieselbe Keimzelle wandern. Dann hätte die Keimzelle zwei Chromosomen 21, und mit dem einen aus der anderen Keimzelle wären es zusammen drei.",
+   "learner": "Meine Idee, Schritt für Schritt:\n\n**1.** Die Vorläuferzelle hat zwei Chromosomen 21. Nach der ersten Teilung hat jede der beiden Zellen eines (mit zwei Chromatiden). In der zweiten Teilung läuft es so:\n- Zelle A teilt sich normal: Endzelle 1 erhält 1 Chromosom 21, Endzelle 2 erhält 1 Chromosom 21.\n- Zelle B trennt die Schwesterchromatiden nicht: Endzelle 3 erhält 2 Chromosomen 21, Endzelle 4 erhält 0.\n\nVerteilung: 1, 1, 2, 0. Kontrolle: 1+1+2+0 = 4, das passt zu den zwei Chromosomen mit je zwei Chromatiden, also vier Chromatiden insgesamt.\n\n**2.** Die Endzelle mit 2 Chromosomen 21 kann zur freien Trisomie 21 führen. 2 aus dem Spermium plus 1 aus der Eizelle ergibt 3 in der befruchteten Zelle. Das ist eine Genommutation, weil sich die Anzahl der Chromosomen verändert hat, hier bei einem einzelnen Chromosom. Weder ein einzelnes Gen noch die Struktur eines Chromosoms ist verändert. Die Endzelle mit 0 würde zu einer Monosomie führen, also nur ein Chromosom 21 in der Zygote.\n\n**3.** Wenn nur die erste Teilung die beiden Partner nicht getrennt hätte, ginge ein Zelle in der ersten Teilung beide Chromosomen 21 erhalten, die andere keines. Die zweite Teilung würde dann normal trennen. Verteilung: 2, 2, 0, 0. Es gäbe dann kein Spermium mit genau einem Chromosom 21. Zwei von vier Zellen könnten zur Trisomie führen.\n\nStimmt das so? Bei Teilaufgabe 3 war ich mir nicht sicher, ob man das auch als „freie“ Trisomie bezeichnet.",
    "coach": [
-    "Genau, das ist die Kernidee. Du hast auch schon beide möglichen Zeitpunkte genannt: Entweder wandern beide *Chromosomen* des Paares zusammen (Fehlverteilung in der ersten Teilung), oder beide *Schwesterchromatiden* eines Chromosoms wandern zusammen (Fehlverteilung in der zweiten Teilung). Mit dem einen Chromosom 21 der anderen Keimzelle ergibt das 2+1=3 Exemplare. Insgesamt sind es dann 46+1=47 Chromosomen.\n\nJetzt wende das selbstständig an:\n\nIn einem Modell der Spermienbildung hat eine Vorläuferzelle zwei Chromosomen 21. Alle anderen Chromosomen verteilen sich wie üblich. Nach der ersten Teilung hat jede Zelle ein Chromosom 21 mit zwei Schwesterchromatiden. Nur in einer der beiden Zellen gelangen in der zweiten Teilung beide Schwesterchromatiden auf dieselbe Seite.\n\n1. Schreib für jede der **vier Endzellen** auf, wie viele Chromosomen 21 sie erhält.\n2. Welche davon könnte nach der Reifung mit einer Eizelle, die ein Chromosom 21 enthält, zu einer freien Trisomie 21 führen? Erkläre, warum das eine **Genommutation** wäre.\n3. Wie würde sich die Verteilung auf die vier Zellen ändern, wenn **nur die erste Teilung** die beiden Partner nicht getrennt hätte?"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 4,
-    "learner": 2.4
-   }
-  },
-  {
-   "index": 14,
-   "conversation": 3,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**Zu 1:** Nach der ersten Teilung hat jede der beiden Zellen ein Chromosom 21 mit zwei Chromatiden.\n- Zelle A teilt sich normal. Sie ergibt zwei Endzellen mit je 1 Chromosom 21.\n- In Zelle B wandern beide Chromatiden auf dieselbe Seite. Die eine Endzelle bekommt 2 Chromosomen 21, die andere 0.\n\nDie vier Endzellen haben also 1, 1, 2 und 0 Chromosomen 21. Zur Kontrolle: 1+1+2+0 = 4 Chromatiden. Das passt zu den zwei Chromosomen 21 mit je zwei Chromatiden am Anfang.\n\n**Zu 2:** Die Zelle mit 2 Chromosomen 21 kann zu einer freien Trisomie 21 führen. Mit der Eizelle (1 Chromosom 21) ergibt das 2+1 = 3 Chromosomen 21, insgesamt 47 Chromosomen in der Zygote.\n\nDas ist eine Genommutation, weil sich die Chromosomenzahl ändert. Ein einzelnes Gen ist nicht verändert, und auch der Bau eines Chromosoms ist nicht gestört. Es ist nur die Anzahl eines ganzen Chromosoms falsch. Das nennt man auch Aneuploidie, hier konkret Trisomie.\n\nDie Zelle mit 0 Chromosomen 21 würde mit der Eizelle nur 1 Chromosom 21 ergeben (Monosomie 21). Das ist meines Wissens nicht lebensfähig. Die beiden Zellen mit je 1 Chromosom 21 sind normal.\n\n**Zu 3:** Wenn nur die erste Teilung die Partner nicht getrennt hat, landen beide Chromosomen 21 in derselben Zelle. Die andere Zelle hat 0. Die zweite Teilung läuft dann normal ab:\n- Die Zelle mit beiden Chromosomen ergibt zwei Endzellen mit je 2 Chromosomen 21, nämlich je eines von jedem Partner.\n- Die Zelle mit 0 ergibt zwei Endzellen mit je 0.\n\nDie Verteilung ist dann 2, 2, 0, 0. Alle vier Zellen sind abweichend, es gibt keine normale mit 1. Das unterscheidet diesen Fall vom Fehler in der zweiten Teilung (1, 1, 2, 0).",
-   "coach": [
-    "Sehr gut gelöst. Das Lernziel **„Freie Trisomie 21 als Genommutation erklären“** ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Vier Endzellen:** Du hast 1, 1, 2 und 0 richtig hergeleitet. Die Kontrolle über die vier Chromatiden war eine gute Idee.\n- **Genommutation:** Du hast sauber begründet, dass 2+1=3 Chromosomen 21 und insgesamt 47 Chromosomen entstehen. Du hast auch zu Recht betont, dass kein Gen und kein Chromosomenbau verändert ist, sondern nur die Anzahl. Dass die Zelle mit 0 Chromosomen 21 zur Monosomie führt, stimmt ebenfalls.\n- **Fehler nur in der ersten Teilung:** Mit 2, 2, 0, 0 liegst du richtig. Dass dann keine normale Zelle entsteht, ist der entscheidende Unterschied.\n\nSoll es mit dem nächsten Thema weitergehen, nämlich **„Aussagegrenzen eines Karyogramms einordnen“**? Oder möchtest du vorher noch etwas zur Trisomie 21 fragen?"
+    "Ja, das stimmt so, und das Lernziel „Freie Trisomie 21 als Genommutation erklären“ ist gemeistert und gespeichert.\n\n- **Teil 1:** Die Verteilung 1, 1, 2, 0 ist richtig. Deine Kontrolle über die vier Chromatiden ist ein guter Gedanke.\n- **Teil 2:** Du hast die Endzelle mit zwei Chromosomen 21 richtig als Ausgangspunkt der Trisomie erkannt (2 + 1 = 3). Auch deine Begründung stimmt. Die *Anzahl* eines Chromosoms ändert sich, weder ein einzelnes Gen noch die Chromosomenstruktur. Das ist eine Genommutation. Die Monosomie bei der Zelle mit 0 war ein schöner Zusatz.\n- **Teil 3:** Die Verteilung 2, 2, 0, 0 ist richtig. Dass es dann kein Spermium mit genau einem Chromosom 21 gibt, stimmt auch.\n\nZu deiner Frage: Ja, auch das ist eine freie Trisomie 21. „Frei“ heißt nur, dass die drei Chromosomen 21 einzeln vorliegen. Es gibt kein Chromosom, das an ein anderes angeheftet ist. Wann der Fehler passiert ist, spielt für das Wort keine Rolle. In Teil 1 kommen die beiden Chromosomen vom selben Partner des Paares, in Teil 3 von beiden Partnern. Ein gewöhnliches Karyogramm zeigt diesen Unterschied nicht.\n\nAls Nächstes steht „Aussagegrenzen eines Karyogramms einordnen“ an. Dabei geht es darum, was ein Chromosomenbild über einen Menschen verrät und was nicht. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Trisomie 21 fragen?"
    ],
    "tools": [
     {
@@ -479,15 +464,14 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
-      "expectedStateVersion": 21,
-      "language": "de"
+      "expectedStateVersion": 11
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
       "savedMastery": 1,
-      "stateVersion": 22,
+      "stateVersion": 12,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -515,18 +499,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.3,
+    "coach": 11.7,
     "learner": 10.8
    }
   },
   {
-   "index": 15,
-   "conversation": 3,
+   "index": 3,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Aussagegrenzen eines Karyogramms einordnen\n\nEin Karyogramm zeigt Zahl und sichtbaren Bau der Chromosomen einer untersuchten Zelle. Was lässt sich daraus über einen Menschen ableiten, und was nicht? Dafür trennen wir drei Ebenen:\n\n- **Kerngeschlecht:** die Kombination der Geschlechtschromosomen in der untersuchten Zelle, zum Beispiel XX oder XY.\n- **Somatisches Geschlecht:** körperliche Merkmale wie Geschlechtsorgane oder Bartwuchs. Gene und Hormone wirken hier zusammen.\n- **Geschlechtsidentität** (in manchen Büchern „psychisches Geschlecht“): Darüber gibt die Person selbst Auskunft.\n\n**Aufgabe: Der Satz unter dem Foto**\n\nIn einem erfundenen Interview sagt Lou: „Ich bin eine Frau.“ Ein Untersuchungsbericht nennt Eierstöcke. In einer Bildunterschrift steht: „Damit ist klar, dass Lous Zellen zwei X-Chromosomen besitzen.“ Ein Karyogramm liegt der Redaktion bisher nicht vor.\n\n1. Ordne die vorhandenen Belege dem Kerngeschlecht, dem somatischen Geschlecht und der Geschlechtsidentität zu. Prüfe die Bildunterschrift.\n2. Später erhält die Redaktion ein Karyogramm einer Zelle von Lou mit XX. Welche Aussage kannst du nun ergänzen? Warum bleiben die anderen Quellen wichtig?"
+    "Dein aktives Lernziel: Aussagegrenzen eines Karyogramms einordnen\n\nEin Karyogramm zeigt die Chromosomen einer Zelle, geordnet nach Typen. Man kann daraus ihre Zahl und größere Formveränderungen ablesen. Du unterscheidest dabei drei Ebenen:\n\n- **Kerngeschlecht:** die Kombination der Geschlechtschromosomen in der untersuchten Zelle, zum Beispiel XY.\n- **Somatisches Geschlecht:** körperliche Merkmale wie Geschlechtsorgane oder Bartwuchs. Das erfährst du aus einem Bericht oder einer Untersuchung.\n- **Geschlechtsidentität** (manchmal „psychisches Geschlecht“): wie sich ein Mensch selbst erlebt. Darüber gibt die Person selbst Auskunft.\n\nHier ist die Aufgabe „Der Satz unter dem Foto“:\n\nIn einem erfundenen Interview sagt Lou: „Ich bin eine Frau.“ Ein Untersuchungsbericht nennt Eierstöcke. In einer Bildunterschrift steht: „Damit ist klar, dass Lous Zellen zwei X-Chromosomen besitzen.“ Ein Karyogramm liegt der Redaktion bisher nicht vor.\n\n1. Ordne die vorhandenen Belege dem Kerngeschlecht, dem somatischen Geschlecht und der Geschlechtsidentität zu. Prüfe die Bildunterschrift.\n2. Später erhält die Redaktion ein Karyogramm einer Zelle von Lou mit XX. Welche Aussage kannst du nun ergänzen? Warum bleiben die anderen Quellen wichtig?\n\nVersuch es gern zuerst mit deiner eigenen Idee. Wenn du unsicher bist, erkläre ich dir mehr dazu."
    ],
    "tools": [
     {
@@ -534,7 +518,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "37147890-84e4-5ba7-80e1-92fbf2070d7c",
-      "expectedStateVersion": 22
+      "expectedStateVersion": 12
      },
      "outcome": {
       "ok": true
@@ -551,18 +535,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.3,
-    "learner": 1.9
+    "coach": 8.1,
+    "learner": 1.8
    }
   },
   {
-   "index": 16,
-   "conversation": 3,
+   "index": 4,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Zu 1:**\n\n- **Geschlechtsidentität:** Lous Aussage „Ich bin eine Frau.\" Darüber gibt Lou selbst Auskunft.\n- **Somatisches Geschlecht:** Der Untersuchungsbericht nennt Eierstöcke. Das ist ein körperliches Merkmal.\n- **Kerngeschlecht:** Dazu liegt bisher kein Beleg vor, weil es kein Karyogramm gibt.\n\nDie Bildunterschrift „Damit ist klar, dass Lous Zellen zwei X-Chromosomen besitzen\" ist zu sicher formuliert. Aus Identität und Eierstöcken folgt das nicht zwingend. Es ist wahrscheinlich, aber nur eine Vermutung. Eierstöcke entstehen durch das Zusammenwirken von Genen und Hormonen, und das Kerngeschlecht könnte auch anders sein, zum Beispiel X0 oder XXY. Man müsste schreiben: „Vermutlich XX, das müsste ein Karyogramm zeigen.\"\n\n**Zu 2:**\n\nMit dem Karyogramm einer Zelle mit XX kann die Redaktion ergänzen: „In dieser untersuchten Zelle liegen zwei X-Chromosomen vor\", also das Kerngeschlecht XX. Dann ist die Vermutung der Bildunterschrift für diese Zelle belegt.\n\nDie anderen Quellen bleiben wichtig, weil das Karyogramm nur Zahl und sichtbaren Bau der Chromosomen zeigt. Es sagt nichts darüber, wie sich der Körper entwickelt hat (somatisches Geschlecht), und nichts darüber, wie Lou sich selbst versteht (Identität). Außerdem zeigt es nur die eine untersuchte Zelle. Kleine Veränderungen, die man im Bild nicht sieht, wie einzelne Genmutationen, erkennt man darin nicht.\n\nHabe ich die Grenzen richtig eingeordnet, vor allem beim letzten Punkt mit den Genmutationen?",
+   "learner": "**1. Zuordnung der Belege**\n- Lous Aussage „Ich bin eine Frau“ gehört zur **Geschlechtsidentität**, denn Lou sagt selbst, wie sie sich erlebt.\n- Der Untersuchungsbericht mit den Eierstöcken gehört zum **somatischen Geschlecht**, denn er beschreibt körperliche Merkmale.\n- Zum **Kerngeschlecht** gibt es bisher keinen Beleg, denn es liegt kein Karyogramm vor.\n\n**Prüfung der Bildunterschrift:** „Damit ist klar, dass Lous Zellen zwei X-Chromosomen besitzen“ ist nicht begründet. Identität und Eierstöcke sind keine Belege für die Geschlechtschromosomen. Die Aussage ist vielleicht wahrscheinlich, aber nur eine Vermutung. Sicher wüsste man es erst durch ein Karyogramm.\n\n**2. Mit dem Karyogramm XX**\nJetzt kann man ergänzen: Das **Kerngeschlecht** in der untersuchten Zelle von Lou ist XX. Die Bildunterschrift wäre dann für diese Zelle bestätigt, aber erst durch das Karyogramm und nicht durch die anderen Angaben.\n\nDie anderen Quellen bleiben wichtig, weil das Karyogramm nur die Chromosomen einer Zelle zeigt. Es sagt nichts darüber, wie sich Lou selbst erlebt (Identität), und auch nichts sicher über die körperlichen Merkmale (somatisches Geschlecht). Das erfährt man nur aus Lous eigener Auskunft und aus dem Untersuchungsbericht. Ein Karyogramm zeigt außerdem nur Zahl und größere Formveränderungen, kleine Veränderungen wie Genmutationen sieht man darin nicht.\n\nStimmt das so?",
    "coach": [
-    "Das Lernziel **„Aussagegrenzen eines Karyogramms einordnen“** ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Zuordnung:** Lous Aussage gehört zur Geschlechtsidentität, die Eierstöcke zum somatischen Geschlecht. Zum Kerngeschlecht gibt es ohne Karyogramm noch keinen Beleg. Das hast du richtig erkannt.\n- **Bildunterschrift:** Du hast sie zu Recht als zu sicher kritisiert. Dein Formulierungsvorschlag „Vermutlich XX, das müsste ein Karyogramm zeigen\" passt gut.\n- **Mit Karyogramm:** Die Aussage gilt für die untersuchte Zelle. Die anderen Quellen bleiben nötig, weil das Karyogramm weder körperliche Befunde noch Identität zeigt.\n\nZu deiner Rückfrage: Ja, das ist richtig. Genmutationen sieht man im Karyogramm nicht. Sichtbar sind Zahl und größere Formveränderungen der Chromosomen.\n\nMöchtest du mit dem nächsten Thema weitermachen, **„Genommutationen aus Karyogrammen ableiten und Folgen unterscheiden“**? Oder hast du vorher noch Fragen?"
+    "Ja, das stimmt so. Das Lernziel „Aussagegrenzen eines Karyogramms einordnen“ ist gemeistert und gespeichert.\n\n- **Zuordnung:** Lous Aussage gehört zur Geschlechtsidentität. Die Eierstöcke im Bericht gehören zum somatischen Geschlecht. Zum Kerngeschlecht gab es noch keinen Beleg.\n- **Bildunterschrift:** Du hast richtig erkannt, dass sie nur eine Vermutung ist. Erst ein Karyogramm kann sie belegen.\n- **Mit dem Karyogramm XX:** Du hast die Aussage auf die untersuchte Zelle begrenzt. Die anderen Quellen bleiben nötig, weil das Karyogramm weder die Identität noch die körperlichen Merkmale sicher zeigt.\n\nAls Nächstes steht „Genommutationen aus Karyogrammen ableiten und Folgen unterscheiden“ an. Dort leitest du aus Chromosomentabellen Typen von Genommutationen ab. Außerdem trennst du Genotyp, Phänotyp und Krankheit. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Karyogramm fragen?"
    ],
    "tools": [
     {
@@ -570,15 +554,14 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "37147890-84e4-5ba7-80e1-92fbf2070d7c",
-      "expectedStateVersion": 22,
-      "language": "de"
+      "expectedStateVersion": 12
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "37147890-84e4-5ba7-80e1-92fbf2070d7c",
       "savedMastery": 1,
-      "stateVersion": 23,
+      "stateVersion": 13,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -606,18 +589,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.9,
-    "learner": 5.8
+    "coach": 7.8,
+    "learner": 5.7
    }
   },
   {
-   "index": 17,
-   "conversation": 3,
+   "index": 5,
+   "conversation": 1,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Kein Problem. Deine beiden Lernziele von heute sind gespeichert. Bis zum nächsten Mal und einen schönen Feiertag!"
+    "Alles klar, das ist kein Problem. Heute hast du „Freie Trisomie 21 als Genommutation erklären“ und „Aussagegrenzen eines Karyogramms einordnen“ gemeistert. Beide sind gespeichert.\n\nWenn du wiederkommst, geht es mit „Genommutationen aus Karyogrammen ableiten und Folgen unterscheiden“ weiter. Bis dahin alles Gute und frohe Weihnachten!"
    ],
    "tools": [],
    "order": [
@@ -629,17 +612,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.2
+    "coach": 1.6
    }
   },
   {
-   "index": 18,
-   "conversation": 4,
+   "index": 6,
+   "conversation": 2,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Genommutationen aus Karyogrammen ableiten und Folgen unterscheiden\n\nDu hast dieses Ziel schon begonnen, falls du in einer früheren Sitzung daran gearbeitet hast. Ich sehe diese Arbeit aber nicht. Magst du mir kurz sagen, was du davon schon allein gelöst hast? Ansonsten starten wir ganz neu.\n\n**Der Einstieg:** In einer Gärtnerei blüht eine Pflanze später als die anderen. Hat sie vielleicht einen ganzen Chromosomensatz mehr? Das erkennst du nicht am Blühkalender, sondern am Karyogramm. Dabei zählst du für jeden Chromosomentyp, wie oft er vorkommt.\n\n| Zelle | Typ 1 | Typ 2 | Typ 3 |\n| --- | --- | --- | --- |\n| Vergleich | 2 | 2 | 2 |\n| P | 2 | 2 | 3 |\n| Q | 3 | 3 | 3 |\n\n- **P:** Nur Typ 3 kommt dreimal vor, alle anderen zweimal. Das ist eine **Trisomie**. Käme ein Typ nur einmal vor, wäre es eine **Monosomie**.\n- **Q:** Jeder Typ liegt dreimal vor, also drei vollständige Sätze. Das ist eine **Triploidie**, eine Form der **Polyploidie**.\n- **Genotyp und Phänotyp:** Beide Fälle verändern den Genotyp. Wann die Pflanze blüht, gehört zum Phänotyp.\n- **Grenzen des Rückschlusses:** Q und die späte Blüte gehören zusammen, aber das beweist keine Ursache. Auch weniger Licht könnte die Blüte verzögert haben. Eine Krankheit ist damit ebenfalls nicht belegt. Dafür bräuchte man weitere Befunde.\n\n**Deine Aufgabe: „Der schmale Blattrand“**\n\nBei einer erfundenen Wasserpflanze bilden die Typen K, L, M und N zusammen einen Satz. Die Tabelle zeigt die vollständigen Karyogramme von Blattzellen. Im Modell kommt jedes betrachtete Gen pro Chromosomensatz genau einmal vor.\n\n| Pflanze | K | L | M | N |\n| --- | --- | --- | --- | --- |\n| Vergleich | 2 | 2 | 2 | 2 |\n| U | 2 | 2 | 1 | 2 |\n| V | 3 | 3 | 3 | 3 |\n\nU und V haben im Vergleich zur ersten Pflanze schmalere Blattränder. Eine Untersuchung zeigt bei U zusätzlich eine durch einen Pilz verursachte Krankheit. Zu V gibt es keinen solchen Bericht.\n\n1. Leite die Genommutationen von U und V ab. Welche Gene liegen bei U in geringerer Zahl vor, welche bei V in höherer?\n2. Trenne für beide Pflanzen **Genotypänderung**, **beobachtete Phänotypänderung** und **belegte Krankheit**.\n3. Kannst du allein am schmalen Rand eines weiteren Blatts dessen Chromosomensatz erkennen? Begründe.\n\nSchreib einfach deine Gedanken auf. Wenn du an einer Stelle unsicher bist, erkläre ich sie dir gern noch einmal."
+    "Dein aktives Lernziel: Genommutationen aus Karyogrammen ableiten und Folgen unterscheiden\n\nDu hast die Grundlagen schon gelegt: Karyogramm und Chromosomenfehler sind abgehakt. Jetzt geht es darum, aus Chromosomenzahlen auf die Art der Genommutation zu schließen und sauber zu trennen, was daraus folgt.\n\n**Kurzes Beispiel:** Eine Pflanze hat drei Chromosomentypen. Im Normalfall liegt jeder Typ zweimal vor, also 2+2+2. Bei einer Pflanze P zählst du 2+2+3 = 7 Chromosomen. Nur Typ 3 ist dreimal da, das ist eine **Trisomie**. Bei einer Pflanze Q zählst du 3+3+3 = 9. Alle Typen liegen dreimal vor, das ist **Triploidie** (eine Form der Polyploidie). Dabei zählt ein Chromosom mit zwei Schwesterchromatiden nur einmal.\n\nBeide Mutationen betreffen den **Genotyp**. Die Pflanze blüht vielleicht später, das wäre ein Merkmal und damit der **Phänotyp**. Ob die Mutation die späte Blüte verursacht hat, ist damit noch nicht bewiesen, denn auch weniger Licht könnte der Grund sein. Eine **Krankheit** brauchst du zusätzlich belegt, zum Beispiel durch Befunde zu geschädigtem Gewebe.\n\n**Deine Aufgabe: „Der schmale Blattrand“**\n\nBei einer erfundenen Wasserpflanze bilden die Typen K, L, M und N zusammen einen Satz. Die Tabelle zeigt die vollständigen Karyogramme von Blattzellen. Im Modell kommt jedes betrachtete Gen pro Chromosomensatz genau einmal vor.\n\n| Pflanze | K | L | M | N |\n| --- | --- | --- | --- | --- |\n| Vergleich | 2 | 2 | 2 | 2 |\n| U | 2 | 2 | 1 | 2 |\n| V | 3 | 3 | 3 | 3 |\n\nU und V haben im Vergleich zur ersten Pflanze schmalere Blattränder. Eine Untersuchung zeigt bei U zusätzlich eine durch einen Pilz verursachte Krankheit. Zu V gibt es keinen solchen Bericht.\n\n1. Leite die Genommutationen von U und V ab. Welche Gene liegen bei U in geringerer Zahl vor, welche bei V in höherer?\n2. Trenne für beide Pflanzen **Genotypänderung**, **beobachtete Phänotypänderung** und **belegte Krankheit**.\n3. Kannst du allein am schmalen Rand eines weiteren Blatts dessen Chromosomensatz erkennen? Begründe.\n\nSchreib einfach deine Gedanken auf. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich den Punkt noch einmal."
    ],
    "tools": [
     {
@@ -658,7 +641,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 23,
+      "stateVersion": 13,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -669,22 +652,9 @@
         "practice": false,
         "check": true
        },
-       "frontierGoalIds": [
-        "2517be3f-e42f-5e41-889d-70f00dc24686"
-       ],
-       "offered": 4
+       "frontierGoalIds": [],
+       "offered": 0
       }
-     }
-    },
-    {
-     "source": "foreign",
-     "name": "[opaque:255054f0fedbd878]",
-     "input": {
-      "goalId": "22711af8-1184-584c-9707-1192799bfa22",
-      "expectedStateVersion": "23"
-     },
-     "outcome": {
-      "ok": false
      }
     },
     {
@@ -692,7 +662,8 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "22711af8-1184-584c-9707-1192799bfa22",
-      "expectedStateVersion": 23
+      "expectedStateVersion": 13,
+      "language": "de"
      },
      "outcome": {
       "ok": true
@@ -700,7 +671,6 @@
     }
    ],
    "order": [
-    "tool",
     "tool",
     "tool",
     "tool",
@@ -712,36 +682,25 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 14.5
+    "coach": 12.9
    }
   },
   {
-   "index": 19,
-   "conversation": 4,
+   "index": 7,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Zu 1: Genommutationen ableiten**\nIch vergleiche jede Zahl mit dem Vergleich, der überall 2 hat.\n- **U:** K = 2, L = 2, M = 1, N = 2. Nur Typ M kommt einmal statt zweimal vor. Das ist eine **Monosomie**. Die Gene auf Chromosom M liegen also in geringerer Zahl vor (einmal statt zweimal). Alle anderen Gene liegen normal vor.\n- **V:** K, L, M und N kommen alle dreimal vor. Das sind drei vollständige Sätze, also eine **Triploidie** und damit eine **Polyploidie**. Die Gene aller vier Typen liegen in höherer Zahl vor (dreimal statt zweimal).\n\n**Zu 2: Trennen**\n- **U:**\n  - Genotypänderung: Monosomie von M.\n  - Beobachtete Phänotypänderung: schmalerer Blattrand.\n  - Belegte Krankheit: die Pilzkrankheit, denn sie wurde untersucht.\n  - Nicht belegt ist, ob der schmale Rand von der Monosomie oder vom Pilz kommt. Beides könnte mitspielen.\n- **V:**\n  - Genotypänderung: Triploidie.\n  - Beobachtete Phänotypänderung: schmalerer Blattrand.\n  - Belegte Krankheit: keine. Es gibt nur keinen Bericht. Das heißt nicht, dass die Pflanze sicher gesund ist, aber eine Krankheit ist nicht belegt.\n  - Auch bei V ist die Ursache des schmalen Rands nicht bewiesen. Die Triploidie passt dazu, es könnte aber auch die Umwelt sein, zum Beispiel Licht oder Wasser.\n\n**Zu 3: Rückschluss vom Rand auf den Chromosomensatz**\nNein. U (2n−1 bei M) und V (3n) haben beide schmale Ränder, aber ganz verschiedene Karyogramme. Derselbe Phänotyp kann also zu verschiedenen Genotypen gehören. Außerdem könnte der schmale Rand auch von der Umwelt oder einer Krankheit kommen. Um den Chromosomensatz zu bestimmen, muss man die Chromosomen im Karyogramm zählen.",
+   "learner": "**1. Genommutationen ableiten**\n\nNormal ist 2+2+2+2 = 8 Chromosomen.\n\n- U: 2+2+1+2 = 7. Nur Typ M ist einmal da statt zweimal. Das ist eine **Monosomie**. Es fehlt ein Chromosom M, also liegen die Gene von M nur einmal vor statt zweimal (geringere Zahl). Die Gene von K, L und N bleiben bei zwei Kopien.\n- V: 3+3+3+3 = 12. Alle Typen liegen dreimal vor, das ist **Triploidie** (Polyploidie). Alle Gene von K, L, M und N liegen dreimal vor statt zweimal (höhere Zahl).\n\nKontrolle: 7 = 8 − 1 und 12 = 3·4. Das passt.\n\n**2. Trennung**\n\n- U:\n  - Genotypänderung: Monosomie, ein Chromosom M fehlt.\n  - Beobachtete Phänotypänderung: schmalerer Blattrand.\n  - Belegte Krankheit: ja, die durch den Pilz verursachte Krankheit laut Untersuchung. Sie hat aber nichts mit der Mutation zu tun, sondern kommt vom Pilz. Ob der schmale Rand von der Monosomie oder vom Pilz kommt, ist nicht geklärt.\n- V:\n  - Genotypänderung: Triploidie, alle Chromosomentypen dreifach.\n  - Beobachtete Phänotypänderung: schmalerer Blattrand.\n  - Belegte Krankheit: keine, denn es gibt keinen Bericht. Schmale Ränder allein sind keine Krankheit.\n\n**3. Chromosomensatz am schmalen Rand erkennen?**\n\nNein. Bei U und V haben ganz verschiedene Genotypen (Monosomie und Triploidie) denselben Phänotyp, nämlich schmale Ränder. Man kann also vom Merkmal nicht auf den Chromosomensatz schließen. Außerdem könnten auch Umweltfaktoren wie Licht, Nährstoffe oder der Pilz den schmalen Rand verursachen. Um den Chromosomensatz zu bestimmen, müsste man die Chromosomen in den Zellen zählen, also ein Karyogramm erstellen.",
    "coach": [
-    "Alle Kriterien sind erfüllt, deshalb speichere ich jetzt.",
-    "Das war sauber gelöst. Meiner Einschätzung nach hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n- **Ableiten:** Du hast Monosomie (nur M einmal) bei U und Triploidie als Polyploidie bei V erkannt. Du hast auch die betroffenen Gene richtig zugeordnet: bei U die Gene auf M in geringerer Zahl, bei V die Gene aller vier Typen in höherer Zahl.\n- **Trennen:** Du hast Genotyp, Phänotyp und Krankheit sauber auseinandergehalten. Bei U hast du auch gesehen, dass offen bleibt, ob Monosomie oder Pilz den schmalen Rand verursacht. Bei V hast du gesehen, dass „kein Bericht\" noch keine Gesundheit belegt.\n- **Grenze des Rückschlusses:** Du hast überzeugend begründet, dass U und V denselben Phänotyp bei verschiedenen Karyogrammen zeigen. Den Chromosomensatz bestimmt man deshalb nur durch Zählen im Karyogramm.\n\nAls Nächstes steht das Lernziel „Genommutationen aus Karyogrammen ableiten\" an. Es geht dort darum, wie sich eine veränderte Gendosis über Zelle und Organ auswirken kann. Möchtest du damit weitermachen, oder bleibst du lieber noch bei diesem Thema und hast Fragen?"
+    "Das Lernziel „Genommutationen aus Karyogrammen ableiten und Folgen unterscheiden“ ist gemeistert und gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Ableitung:** U hat 2+2+1+2 = 7 Chromosomen, also eine Monosomie von M. V hat 3+3+3+3 = 12, also Triploidie. Die Gene von M liegen bei U einmal vor, alle Gene bei V dreimal. Deine Kontrollrechnung war sauber.\n- **Trennung:** Du hast Genotyp, Phänotyp und Krankheit auseinandergehalten. Bei U kommt die Krankheit vom Pilz und nicht von der Mutation. Bei V gibt es keinen Krankheitsbeleg.\n- **Grenze des Rückschlusses:** Verschiedene Genotypen können denselben Phänotyp haben. Den Chromosomensatz kannst du deshalb nur durch Zählen im Karyogramm bestimmen, nicht am Blattrand.\n\nAls Nächstes steht „Genommutationen aus Karyogrammen ableiten“ an. Dort geht es um die Gendosis und darum, warum mehr Genkopien nicht automatisch mehr Merkmal bedeuten. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zum eben Gelernten fragen?"
    ],
    "tools": [
-    {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "22711af8-1184-584c-9707-1192799bfa22",
-      "expectedStateVersion": 23,
+      "expectedStateVersion": 13,
       "language": "de"
      },
      "outcome": {
@@ -749,7 +708,7 @@
       "status": "SUCCESS",
       "savedGoalId": "22711af8-1184-584c-9707-1192799bfa22",
       "savedMastery": 1,
-      "stateVersion": 24,
+      "stateVersion": 14,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -769,8 +728,6 @@
    ],
    "order": [
     "tool",
-    "coach",
-    "tool",
     "coach"
    ],
    "state": {
@@ -779,18 +736,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.7,
-    "learner": 10
+    "coach": 7.6,
+    "learner": 6.1
    }
   },
   {
-   "index": 20,
-   "conversation": 4,
+   "index": 8,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Genommutationen aus Karyogrammen ableiten\n\n**Die Frage zum Einstieg:** Zwei Blüten sehen gleich dunkel aus. Die eine hat aber in jeder Zelle ein zusätzliches Chromosom mit einem Gen für die Farbstoffbildung. Müsste sie dann nicht dunkler sein?\n\n**Das Modell:** Eine Zelle hat drei Chromosomenpaare (2n = 6). Auf jedem blauen Chromosom liegt eine Kopie des Gens. Rot und Grün tragen es nicht. Die Zahl der Genkopien heißt **Gendosis**. Wir zählen sie vor der DNA-Verdopplung in der S-Phase.\n\n- **Blüte 1:** 2 blaue, 2 rote, 2 grüne Chromosomen.\n- **Blüte 2:** 3 blaue, 2 rote, 2 grüne Chromosomen. Das ist eine **Trisomie** des blauen Typs.\n- **Zum Vergleich:** Bei einer Triploidie (3n = 9) wären auch Rot und Grün dreifach vorhanden. Beide Veränderungen erhöhen die Gendosis des Gens von 2 auf 3, betreffen aber unterschiedlich viele andere Gene.\n\n**Von der Gendosis zum Protein:** Das Gen liefert die Information für ein Protein, das bei der Farbstoffherstellung hilft. Wie viel Protein entsteht, hängt auch davon ab, wie stark jede Kopie genutzt wird.\n\n- **Blüte 1:** 2 Kopien · 9 Moleküle = 18.\n- **Blüte 2:** 3 Kopien · 6 Moleküle = 18.\n\nUnter sonst gleichen Bedingungen können beide Blüten also gleich viel Farbstoff bilden. Die Gendosis hat sich geändert, die Proteinmenge pro Zelle nicht. Dadurch sieht die Blüte als Organ gleich aus. Aus der Gendosis allein lässt sich weder die Blütenfarbe noch eine Krankheit vorhersagen.\n\n**Deine Aufgabe: „Eine Duftspur im Wasser\"**\n\nEine erfundene Fischart erkennt einen Duftstoff mit Zellen in der Nase. Ein Protein auf diesen Zellen bindet den Duftstoff. Das Gen für das Protein liegt nur auf S, einmal pro Chromosom. In einer Vergleichszelle kommen die fünf Typen P, Q, R, S und T je zweimal vor. Das sind alle Typen.\n\nIm Karyogramm von Fisch D ist nur S dreimal vorhanden, alle anderen Typen je zweimal. Bei Fisch E kommt jeder Typ dreimal vor. Jede Genkopie liefert im Modell gleich viel Protein. Beide Fische haben so viele Riechzellen wie der Vergleichsfisch. Je mehr Protein jede Riechzelle enthält, desto weniger Duftstoff reicht hier aus, um ein Signal auszulösen.\n\n1. Welche Genommutationen zeigen die beiden Karyogramme?\n2. Vergleiche die Gendosis für das Protein und für ein Gen, das nur auf P liegt und dort einmal vorkommt.\n3. Erkläre für beide Fische eine mögliche Folge von der Riechzelle über die Nase bis zum Verhalten bei einer schwachen Duftspur.\n4. Was davon ist eine Vorhersage zum Phänotyp, und was ist als Änderung des Genotyps belegt? Lässt sich daraus eine Krankheit ableiten?\n\nSchreib einfach deine Gedanken auf. Wenn du irgendwo unsicher bist, erkläre ich es dir gern."
+    "Dein aktives Lernziel: Genommutationen aus Karyogrammen ableiten\n\nZwei Blüten sehen gleich dunkel aus. Dabei hat die eine in jeder Zelle ein zusätzliches Chromosom mit einem Gen für die Farbstoffbildung. Müsste sie dann nicht dunkler sein?\n\n**Das Modell:** Eine Zelle hat drei Chromosomenpaare (2n = 6): blau, rot und grün. Das Gen für die Farbstoffbildung liegt nur auf Blau, und zwar einmal pro Chromosom. Die Zahl der Genkopien heißt **Gendosis**. Wir zählen sie vor der DNA-Verdopplung in der S-Phase.\n\n- **Blüte 1:** 2 blaue, 2 rote, 2 grüne Chromosomen. Die Gendosis ist 2.\n- **Blüte 2:** 3 blaue, 2 rote, 2 grüne Chromosomen. Das ist eine Trisomie des blauen Typs, die Gendosis ist 3. Bei einer Triploidie (3n = 9) wären auch Rot und Grün dreifach, es wären also viel mehr Gene betroffen.\n\nWie viel Protein eine Zelle bildet, hängt auch davon ab, wie stark die einzelnen Kopien genutzt werden. Mit Beispieldaten liefert in Blüte 1 jede Kopie neun Proteinmoleküle, also 2·9 = 18. In Blüte 2 liefert jede Kopie sechs, also 3·6 = 18. Die Gendosis ist gestiegen, die Proteinmenge pro Zelle ist gleich geblieben. Darum können beide Blüten gleich aussehen. Aus der Gendosis allein kannst du weder die Farbe noch eine Krankheit vorhersagen.\n\n**Deine Aufgabe: „Eine Duftspur im Wasser“**\n\nEine erfundene Fischart erkennt einen Duftstoff mit Zellen in der Nase. Ein Protein auf diesen Zellen bindet den Duftstoff. Das Gen für das Protein liegt nur auf S, einmal pro Chromosom. In einer Vergleichszelle kommen die fünf Typen P, Q, R, S und T je zweimal vor. Das sind alle Typen.\n\nIm Karyogramm von Fisch D ist nur S dreimal vorhanden, alle anderen Typen je zweimal. Bei Fisch E kommt jeder Typ dreimal vor. Jede Genkopie liefert im Modell gleich viel Protein. Beide Fische haben so viele Riechzellen wie der Vergleichsfisch. Je mehr Protein jede Riechzelle enthält, desto weniger Duftstoff reicht hier aus, um ein Signal auszulösen.\n\n1. Welche Genommutationen zeigen die beiden Karyogramme? Vergleiche die Gendosis für das Protein und für ein Gen, das nur auf P liegt und dort einmal vorkommt.\n2. Erkläre für beide Fische eine mögliche Folge von der Riechzelle über die Nase bis zum Verhalten bei einer schwachen Duftspur.\n3. Was davon ist eine Vorhersage zum Phänotyp, und was ist als Änderung des Genotyps belegt? Lässt sich daraus eine Krankheit ableiten?\n\nLeg einfach los. Wenn etwas unklar ist, frag gern nach."
    ],
    "tools": [
     {
@@ -798,7 +755,8 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "8fb0e4eb-9822-564a-9c2d-f3a16f86a7f6",
-      "expectedStateVersion": 24
+      "expectedStateVersion": 14,
+      "language": "de"
      },
      "outcome": {
       "ok": true
@@ -815,18 +773,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.2,
-    "learner": 2
+    "coach": 9.8,
+    "learner": 2.1
    }
   },
   {
-   "index": 21,
-   "conversation": 4,
+   "index": 9,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Zu 1: Genommutationen**\nVergleich: P, Q, R, S, T je 2.\n- **Fisch D:** Nur S kommt dreimal vor, alle anderen zweimal. Das ist eine **Trisomie** von S.\n- **Fisch E:** P, Q, R, S und T kommen alle dreimal vor. Das sind drei vollständige Sätze, also eine **Triploidie** und damit eine **Polyploidie**.\n\n**Zu 2: Gendosis**\n- **Protein-Gen (liegt auf S, einmal pro Chromosom):**\n  - Vergleich: 2 Kopien.\n  - D: 3 Kopien, weil S dreimal vorkommt.\n  - E: 3 Kopien, weil S dreimal vorkommt.\n- **Gen auf P (einmal pro Chromosom):**\n  - Vergleich: 2 Kopien.\n  - D: 2 Kopien, weil P normal ist.\n  - E: 3 Kopien, weil P dreimal vorkommt.\n\nBeim Protein-Gen steigt die Dosis bei beiden Fischen von 2 auf 3. Beim P-Gen steigt sie nur bei E. Die Trisomie betrifft also nur die Gene auf S, die Triploidie die Gene aller Typen.\n\n**Zu 3: Mögliche Folge bis zum Verhalten**\nIm Modell liefert jede Kopie gleich viel Protein. Mit 3 statt 2 Kopien kann jede Riechzelle bei D und E etwa 1,5-mal so viel Protein bilden wie beim Vergleichsfisch (3/2 = 1,5). Die Fische haben gleich viele Riechzellen.\n- **Zelle:** Mehr Protein auf der Zelle, also bindet sie den Duftstoff leichter. Schon wenig Duftstoff reicht für ein Signal.\n- **Nase (Organ):** Mehr Riechzellen sprechen bei einer schwachen Duftspur an, also kommen mehr Signale zusammen.\n- **Verhalten:** D und E könnten eine schwache Duftspur früher bemerken und ihr eher folgen als der Vergleichsfisch.\n\nBei E sind auch alle anderen Gene dreifach vorhanden. Es könnten also noch weitere Merkmale verändert sein. Das Modell sagt dazu nichts.\n\n**Zu 4: Vorhersage, Beleg, Krankheit**\n- **Als Änderung des Genotyps belegt:** Die Karyogramme. D hat eine Trisomie von S, E eine Triploidie. Dazu gehört die höhere Gendosis des Protein-Gens (2 auf 3).\n- **Vorhersage zum Phänotyp:** Mehr Protein pro Riechzelle, empfindlicheres Riechen und besseres Folgen einer schwachen Duftspur. Das folgt nur aus dem Modell. Beobachtet wurde es nicht. In echten Zellen könnte die Proteinmenge auch anders geregelt sein.\n- **Krankheit:** Nein, daraus lässt sich keine Krankheit ableiten. Es gibt keinen Befund, der eine Krankheit zeigt. Ein besserer Geruchssinn wäre auch kein Krankheitszeichen. Eine Krankheit bräuchte weitere Untersuchungen.",
+   "learner": "**1. Genommutationen und Gendosis**\n\nNormal sind 5 Typen · 2 = 10 Chromosomen.\n\n- Fisch D: 2+2+2+3+2 = 11. Nur S liegt dreimal vor, das ist eine **Trisomie** (S). Kontrolle: 10 + 1 = 11.\n- Fisch E: 3+3+3+3+3 = 15. Alle Typen liegen dreimal vor, das ist **Triploidie** (Polyploidie). Kontrolle: 5 · 3 = 15.\n\nGendosis (vor der S-Phase gezählt):\n\n| | Vergleich | D | E |\n| --- | --- | --- | --- |\n| Protein-Gen (auf S) | 2 | 3 | 3 |\n| Gen auf P | 2 | 2 | 3 |\n\nBeim Protein-Gen haben D und E die gleiche Gendosis. Beim P-Gen ist nur bei E die Dosis erhöht. E hat also viel mehr Gene betroffen als D.\n\n**2. Mögliche Folge von der Riechzelle bis zum Verhalten**\n\nJede Kopie liefert gleich viel Protein, sagen wir x. Dann bildet eine Riechzelle im Vergleich 2x, bei D 3x und bei E 3x. Die Riechzellen von D und E tragen also mehr Protein auf der Oberfläche, das den Duftstoff bindet. Dann reicht schon weniger Duftstoff, um ein Signal auszulösen. Bei einer schwachen Duftspur könnte in der Nase bei D und E schon ein Signal entstehen, wo beim Vergleichsfisch noch keins entsteht. Das Signal würde über die Nervenzellen zum Gehirn geleitet. Die Fische könnten die Spur dann früher bemerken und ihr eher folgen. Bei E gilt das nur, wenn die anderen dreifachen Gene nichts Gegenteiliges bewirken. Bei E sind ja auch viele andere Gene betroffen, deshalb ist die Vorhersage dort unsicherer.\n\n**3. Vorhersage, Beleg und Krankheit**\n\n- Als Änderung des Genotyps belegt sind nur die Karyogramme: Trisomie S bei D und Triploidie bei E. Die Gendosis 3 für das Protein-Gen folgt direkt daraus.\n- Eine Vorhersage zum Phänotyp ist, dass D und E empfindlicher riechen und schwache Duftspuren eher wahrnehmen. Das gilt nur mit den Annahmen des Modells (gleich viel Protein pro Kopie, gleich viele Riechzellen). Man müsste es am Verhalten der Fische testen.\n- Eine Krankheit lässt sich daraus nicht ableiten. Ein empfindlicherer Geruchssinn ist ein Merkmal und keine Krankheit. Für eine Krankheit bräuchte man zusätzlich Befunde, zum Beispiel geschädigtes Gewebe oder Beschwerden. Die hat die Aufgabe nicht genannt.",
    "coach": [
-    "Auch dieses Lernziel („Genommutationen aus Karyogrammen ableiten\") ist gemeistert und gespeichert.\n\n- **Genommutationen:** Du hast Trisomie von S bei Fisch D und Triploidie bei Fisch E am Muster der Chromosomentypen erkannt.\n- **Gendosis:** Du hast sie für beide Gene richtig verglichen. Das S-Gen steigt bei beiden Fischen von 2 auf 3 Kopien. Das P-Gen steigt nur bei E.\n- **Wirkungskette:** Du hast die Folge von der Riechzelle über die Nase bis zum Verhalten nachvollziehbar verfolgt. Die 1,5-fache Proteinmenge hast du richtig berechnet.\n- **Beleg und Vorhersage:** Du hast den belegten Genotyp, die modellhafte Phänotyp-Vorhersage und den fehlenden Krankheitsnachweis sauber getrennt.\n\nAls Nächstes folgt die Prüfung „Die Nachtführung im Museum\". Sie ist eine schriftliche Aufgabe mit drei Teilen. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\nMöchtest du direkt damit weitermachen, oder bleibst du lieber noch bei diesem Thema und hast Fragen?"
+    "Das Lernziel „Genommutationen aus Karyogrammen ableiten“ ist gemeistert und gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Ableitung:** Fisch D hat 11 Chromosomen und damit eine Trisomie von S. Fisch E hat 15 und damit eine Triploidie. Beide Kontrollrechnungen waren richtig.\n- **Gendosis:** Beim Protein-Gen haben D und E beide Dosis 3. Beim Gen auf P ist nur E erhöht. Du hast richtig gesehen, dass bei E viel mehr Gene betroffen sind.\n- **Wirkungskette:** Mehr Protein pro Riechzelle bedeutet, dass schon weniger Duftstoff ein Signal auslöst. Das Signal läuft über die Nervenzellen zum Gehirn. Bei einer schwachen Duftspur reagieren D und E deshalb früher. Dass die Vorhersage bei E unsicherer ist, war ein starker Punkt.\n- **Trennung:** Belegt ist nur der Genotyp. Der empfindlichere Geruchssinn ist eine Vorhersage unter den Modellannahmen. Eine Krankheit lässt sich daraus nicht ableiten.\n\nAls Nächstes folgt die Prüfung „Die Nachtführung im Museum“. Sie läuft wie eine schriftliche Klausur: Du bekommst alle Teile auf einmal, bearbeitest sie allein und gibst am Ende einmal ab. Vorher gibt es keine Hinweise. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
    ],
    "tools": [
     {
@@ -834,7 +792,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "8fb0e4eb-9822-564a-9c2d-f3a16f86a7f6",
-      "expectedStateVersion": 24,
+      "expectedStateVersion": 14,
       "language": "de"
      },
      "outcome": {
@@ -842,7 +800,7 @@
       "status": "SUCCESS",
       "savedGoalId": "8fb0e4eb-9822-564a-9c2d-f3a16f86a7f6",
       "savedMastery": 1,
-      "stateVersion": 25,
+      "stateVersion": 15,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -870,18 +828,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.6,
-    "learner": 9.2
+    "coach": 8.4,
+    "learner": 12.7
    }
   },
   {
-   "index": 22,
-   "conversation": 4,
+   "index": 10,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "**Prüfung: Die Nachtführung im Museum** (maximal 20 Punkte)\n\nBearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Wenn du nur Teile abgibst, bestätige ich nur den Eingang und frage, ob noch mehr folgt.\n\nFür eine Nachtführung testet ein Museum neue Ausstellungstexte. Die Fälle und Messwerte sind erfunden.\n\n**A · Was verraten die Chromosomen?**\n\nEine erfundene Käferart hat ein Leuchtorgan und acht Chromosomentypen. Die Tabelle gibt vollständige Karyogramme von Zellen aus dem Leuchtorgan wieder. Jeder Eintrag zählt einzelne Chromosomen.\n\n| Probe | A | B | C | D | E | F | G | H |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Vergleich | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |\n| L | 2 | 1 | 2 | 2 | 3 | 2 | 2 | 2 |\n| M | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |\n\n1. Welche Genommutationen erkennst du in L und M gegenüber der Vergleichszelle? Begründe am Muster und gib für jede Zeile die Gesamtzahl an.\n\nEin Protein lässt die Zellen leuchten. Sein Gen liegt nur auf B, einmal pro Chromosom. Im Modell liefert jede Genkopie gleich viel davon. Jede Zelle mit weniger Protein als die Vergleichszelle bleibt dunkel. Ab der Vergleichsmenge leuchtet sie gleich hell wie die Vergleichszelle. Alle Leuchtzellen eines Käfers entsprechen seiner Probe. Alle Käfer haben gleich viele Leuchtzellen und finden einander im Dunkeln nur, wenn beide ein Lichtsignal senden.\n\n2. Wie wirkt sich die jeweilige Gendosis in L und M auf die Zelle, das Leuchtorgan und die Möglichkeit aus, im Dunkeln einen anderen Käfer zu finden? Begründe für beide Tiere und gib die Proteinmenge pro Zelle im Verhältnis zur Vergleichszelle an.\n\nAn der nächsten Station geht es um die Befruchtung beim Menschen. Im Modell tragen die beiden Chromosomen 21 der Spermienvorläuferzelle die Zeichen Stern und Ring. In der Vorläuferzelle der Eizelle sind die Zeichen Blatt und Welle. Beim Kopieren der DNA erhält jede Schwesterchromatide das Zeichen ihres Chromosoms. Es gibt keinen Austausch von Stücken. Genau einmal gelangen Paarpartner oder Schwesterchromatiden bei einer meiotischen Teilung zusammen in dieselbe Zelle, obwohl sie sich auf zwei Zellen verteilen müssten. Alle übrigen Chromosomen verteilen sich wie üblich. Nach der Befruchtung liegen Blatt, Ring und Ring auf getrennten Chromosomen 21 vor.\n\n3. Bei welcher Keimzellbildung und in welcher Teilung geschah die Fehlverteilung? Erkläre vom Ergebnis aus die Entstehung der freien Trisomie 21 als Genommutation.\n4. Angenommen, bei derselben Keimzellbildung wäre die Trennung in der anderen Teilung misslungen und eine Keimzelle hätte wieder zwei Chromosomen 21 erhalten. Welche Zeichen hätten sie getragen?\n\n**B · Ein Fund im Dunkeln**\n\nBei einem weiteren Käfer zeigt das Karyogramm eine zusätzliche Kopie von F. Seine Flügel sind kürzer als bei gleich alten Vergleichstieren. Sein Flug wurde noch nie beobachtet. Im Entwurf steht: „Das zusätzliche F verändert den Genotyp. Die kurzen Flügel beweisen deshalb, dass F den Käfer krank macht und dass er schlechter fliegt.\"\n\n5. Prüfe beide Sätze. Trenne Genotypänderung, Phänotypänderung und Krankheit.\n6. Nenne eine Beobachtung, mit der man die vermutete Einschränkung beim Fliegen prüfen könnte.\n\n**C · Eine lose Karte**\n\nZu Person J gehören ein Karyogramm mit XXY und ein Untersuchungsbericht über vorhandene Hoden. Daneben liegt eine Karte ohne Namen. Darauf steht: „Ich bin eine Frau.\" Die Karte könnte auch von einer anderen Person stammen.\n\n7. Ordne die drei Quellen dem Kerngeschlecht, dem somatischen Geschlecht und der Geschlechtsidentität zu. Was lässt sich über J jeweils belegen?\n8. Begründe, ob das Karyogramm allein ausreicht.\n9. Was müsste geklärt sein, um die Karte als Beleg für J zu verwenden?\n\nSchreib deine Antworten auf alle Teile und schick sie in einer Nachricht ab. Zeichnungen sind nicht verlangt."
+    "Dein aktives Lernziel: Die Nachtführung im Museum\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst einmal ab. Vorher gibt es keine Rückmeldung oder Hinweise zu einzelnen Teilen. Die Höchstpunktzahl ist 20. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\nFür eine Nachtführung testet ein Museum neue Ausstellungstexte. Die Fälle und Messwerte sind erfunden.\n\n**A · Was verraten die Chromosomen?**\n\nEine erfundene Käferart hat ein Leuchtorgan und acht Chromosomentypen. Die Tabelle gibt vollständige Karyogramme von Zellen aus dem Leuchtorgan wieder. Jeder Eintrag zählt einzelne Chromosomen.\n\n| Probe | A | B | C | D | E | F | G | H |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Vergleich | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |\n| L | 2 | 1 | 2 | 2 | 3 | 2 | 2 | 2 |\n| M | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |\n\nWelche Genommutationen erkennst du in L und M gegenüber der Vergleichszelle? Begründe am Muster und gib für jede Zeile die Gesamtzahl an.\n\nEin Protein lässt die Zellen leuchten. Sein Gen liegt nur auf B, einmal pro Chromosom. Im Modell liefert jede Genkopie gleich viel davon. Jede Zelle mit weniger Protein als die Vergleichszelle bleibt dunkel. Ab der Vergleichsmenge leuchtet sie gleich hell wie die Vergleichszelle. Alle Leuchtzellen eines Käfers entsprechen seiner Probe. Alle Käfer haben gleich viele Leuchtzellen und finden einander im Dunkeln nur, wenn beide ein Lichtsignal senden.\n\nWie wirkt sich die jeweilige Gendosis in L und M auf die Zelle, das Leuchtorgan und die Möglichkeit aus, im Dunkeln einen anderen Käfer zu finden? Begründe für beide Tiere und gib die Proteinmenge pro Zelle im Verhältnis zur Vergleichszelle an.\n\nAn der nächsten Station geht es um die Befruchtung beim Menschen. Im Modell tragen die beiden Chromosomen 21 der Spermienvorläuferzelle die Zeichen Stern und Ring. In der Vorläuferzelle der Eizelle sind die Zeichen Blatt und Welle. Beim Kopieren der DNA erhält jede Schwesterchromatide das Zeichen ihres Chromosoms. Es gibt keinen Austausch von Stücken. Genau einmal gelangen Paarpartner oder Schwesterchromatiden bei einer meiotischen Teilung zusammen in dieselbe Zelle, obwohl sie sich auf zwei Zellen verteilen müssten. Alle übrigen Chromosomen verteilen sich wie üblich. Nach der Befruchtung liegen Blatt, Ring und Ring auf getrennten Chromosomen 21 vor.\n\nBei welcher Keimzellbildung und in welcher Teilung geschah die Fehlverteilung? Erkläre vom Ergebnis aus die Entstehung der freien Trisomie 21 als Genommutation. Angenommen, bei derselben Keimzellbildung wäre die Trennung in der anderen Teilung misslungen und eine Keimzelle hätte wieder zwei Chromosomen 21 erhalten. Welche Zeichen hätten sie getragen?\n\n**B · Ein Fund im Dunkeln**\n\nBei einem weiteren Käfer zeigt das Karyogramm eine zusätzliche Kopie von F. Seine Flügel sind kürzer als bei gleich alten Vergleichstieren. Sein Flug wurde noch nie beobachtet. Im Entwurf steht:\n\n„Das zusätzliche F verändert den Genotyp. Die kurzen Flügel beweisen deshalb, dass F den Käfer krank macht und dass er schlechter fliegt.\"\n\nPrüfe beide Sätze. Trenne Genotypänderung, Phänotypänderung und Krankheit. Nenne eine Beobachtung, mit der man die vermutete Einschränkung beim Fliegen prüfen könnte.\n\n**C · Eine lose Karte**\n\nZu Person J gehören ein Karyogramm mit XXY und ein Untersuchungsbericht über vorhandene Hoden. Daneben liegt eine Karte ohne Namen. Darauf steht: „Ich bin eine Frau.\" Die Karte könnte auch von einer anderen Person stammen.\n\nOrdne die drei Quellen dem Kerngeschlecht, dem somatischen Geschlecht und der Geschlechtsidentität zu. Was lässt sich über J jeweils belegen? Begründe, ob das Karyogramm allein ausreicht. Was müsste geklärt sein, um die Karte als Beleg für J zu verwenden?\n\n---\n\nSchick deine Bearbeitung gern in einer oder mehreren Nachrichten. Sag mir dann, dass du fertig bist, und ich werte sie aus."
    ],
    "tools": [],
    "order": [
@@ -893,18 +851,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.5,
-    "learner": 1.9
+    "coach": 9.6,
+    "learner": 1.8
    }
   },
   {
-   "index": 23,
-   "conversation": 4,
+   "index": 11,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Prüfung: Die Nachtführung im Museum, meine Abgabe**\n\n**Zu 1: Genommutationen in L und M**\nVergleich: alle 8 Typen je 2, also 16 Chromosomen.\n- **L:** A=2, B=1, C=2, D=2, E=3, F=2, G=2, H=2. B kommt nur einmal vor, das ist eine **Monosomie** von B. E kommt dreimal vor, das ist eine **Trisomie** von E. Gesamtzahl: 2+1+2+2+3+2+2+2 = **16**. Die Gesamtzahl ist gleich wie im Vergleich, weil ein Chromosom fehlt und eines dazukommt. Trotzdem ist der Satz nicht normal.\n- **M:** Alle 8 Typen kommen viermal vor. Das sind vier vollständige Sätze, also eine **Tetraploidie** und damit eine **Polyploidie**. Gesamtzahl: 8 · 4 = **32**.\n\n**Zu 2: Gendosis, Leuchtorgan, Finden im Dunkeln**\nDas Gen liegt nur auf B. Der Vergleich hat 2 Kopien, das ist die Referenz (1,0).\n- **L:** B kommt nur einmal vor, also 1 Kopie. Die Proteinmenge pro Zelle ist 1/2 = **0,5-fach** und liegt unter der Vergleichsmenge. Jede Leuchtzelle bleibt dunkel, damit bleibt auch das ganze Leuchtorgan dunkel. L sendet kein Lichtsignal. Deshalb kann L im Dunkeln keinen anderen Käfer finden, auch keinen Vergleichskäfer, denn beide müssten senden.\n- **M:** B kommt viermal vor, also 4 Kopien. Die Proteinmenge ist 4/2 = **2-fach**. Das ist über der Vergleichsmenge, also leuchtet jede Zelle gleich hell wie die Vergleichszelle. Das Organ leuchtet normal, und M kann einen anderen leuchtenden Käfer genauso finden wie ein Vergleichskäfer. Mehr Protein macht im Modell nicht heller.\n\n**Zu 3: Fehlverteilung bei der Befruchtung**\nNach der Befruchtung liegen Blatt, Ring und Ring vor. Blatt kommt von der Eizelle, die beiden Ring kommen vom Spermium. Zwei gleiche Zeichen bedeuten, dass es **Schwesterchromatiden** desselben Chromosoms sind. Sie wurden nicht getrennt. Das geschah bei der **Spermienbildung (Meiose beim Vater) in der 2. Reifeteilung** (Meiose II). Die Paarpartner Stern und Ring waren in Meiose I schon richtig getrennt worden.\n\nDas Spermium hatte deshalb zwei Chromosomen 21 (n+1) und die Eizelle eines. Nach der Befruchtung hat die Zygote drei einzelne Chromosomen 21. Das ist die **freie Trisomie 21**, eine Genommutation, genauer eine Chromosomenzahlmutation. Die Zelle hat 47 statt 46 Chromosomen.\n\n**Zu 4: Fehler in der anderen Teilung**\nMisslingt die Trennung in **Meiose I**, gelangen die Paarpartner zusammen in eine Zelle. Die Keimzelle trägt dann **Stern und Ring**, also zwei verschiedene Zeichen. Ohne Austausch von Stücken sind das genau diese beiden.\n\n**Zu 5: Entwurf prüfen**\n- Satz 1: „Das zusätzliche F verändert den Genotyp.\" Das stimmt. Die zusätzliche Kopie im Karyogramm ist eine Trisomie von F und belegt.\n- Satz 2: „Die kurzen Flügel beweisen, dass F den Käfer krank macht und schlechter fliegt.\" Das ist falsch.\n  - **Genotypänderung:** Trisomie F (belegt).\n  - **Phänotypänderung:** kürzere Flügel (beobachtet). Das passt zur Trisomie, ist aber kein Beweis für die Ursache. Es könnten auch Umwelt oder Ernährung eine Rolle spielen.\n  - **Krankheit:** nicht belegt. Kurze Flügel sind allein kein Krankheitsbefund.\n  - Dass der Käfer schlechter fliegt, ist nur eine Vermutung. Sein Flug wurde nie beobachtet.\n\n**Zu 6: Beobachtung zur Flugfähigkeit**\nMan misst den Flug des Käfers und gleich alter Vergleichstiere unter gleichen Bedingungen. Man erfasst zum Beispiel, ob er abhebt, wie lange und wie weit er fliegt, am besten mit mehreren Tieren und per Video. Wenn er deutlich kürzer oder gar nicht fliegt, stützt das die Vermutung.\n\n**Zu 7: Drei Quellen zu J**\n- **Karyogramm XXY:** Das gehört zum **Kerngeschlecht**. Belegt ist, dass J die Chromosomen XXY hat.\n- **Untersuchungsbericht mit Hoden:** Das gehört zum **somatischen Geschlecht**. Belegt ist, dass bei J Hoden vorhanden sind.\n- **Karte „Ich bin eine Frau\":** Das wäre die **Geschlechtsidentität**. Über J ist damit **nichts belegt**, weil nicht bekannt ist, von wem die Karte stammt.\n\n**Zu 8: Reicht das Karyogramm allein?**\nNein. Das Karyogramm zeigt nur die Chromosomen. Daraus folgt nicht sicher, welche Keimdrüsen oder Körpermerkmale J hat. Das muss man untersuchen, wie im Bericht. Noch weniger lässt sich daraus die Geschlechtsidentität ableiten. Das sind drei getrennte Ebenen.\n\n**Zu 9: Was für die Karte geklärt sein müsste**\nEs müsste geklärt sein, dass die Karte wirklich von J stammt, also die Urheberschaft. Außerdem müsste klar sein, dass J sie selbst und freiwillig geschrieben hat und dass sie noch aktuell ist, am besten mit Datum. Am sichersten wäre es, J selbst zu fragen. Bis dahin ist die Karte kein Beleg für J.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Teil A**\n\n**Karyogramme**\n\nDie Vergleichszelle hat 8 · 2 = 16 Chromosomen.\n\n- **L:** 2+1+2+2+3+2+2+2 = 16. B liegt nur einmal vor, das ist eine **Monosomie von B**. E liegt dreimal vor, das ist eine **Trisomie von E**. Die Gesamtzahl 16 ist gleich wie beim Vergleich, weil ein Chromosom fehlt und eines dazukommt. Trotzdem sind es zwei Genommutationen (Aneuploidie), und die Zahl allein verrät sie nicht.\n- **M:** 8 · 4 = 32. Jeder Typ liegt viermal vor, das ist eine **Tetraploidie** (Polyploidie, 4n).\n- Kontrolle: L = 16 − 1 + 1 = 16, M = 32.\n\n**Gendosis und Leuchten**\n\nDas Gen liegt nur auf B. Jede Kopie liefert x Protein.\n\n- **Vergleich:** 2 Kopien, also 2x.\n- **L:** 1 Kopie, also 1x. Das ist die Hälfte der Vergleichsmenge. Die Zelle hat weniger Protein als der Vergleich und bleibt dunkel. Alle Leuchtzellen sind dunkel, also ist das ganze Leuchtorgan dunkel. L sendet kein Signal. Weil beide Käfer senden müssen, kann L keinen anderen Käfer finden und wird auch nicht gefunden.\n- **M:** 4 Kopien, also 4x. Das ist das Doppelte der Vergleichsmenge und liegt damit über der Vergleichsmenge. Die Zelle leuchtet gleich hell wie die Vergleichszelle. Das Leuchtorgan entspricht dem des Vergleichs, und M kann einen anderen leuchtenden Käfer finden. Mehr Protein macht hier nicht heller.\n\n**Befruchtung (Chromosom 21)**\n\nNach der Befruchtung liegen Blatt, Ring und Ring auf getrennten Chromosomen vor. Zweimal Ring heißt, dass beide Kopien vom selben Chromosom stammen. Es sind also Schwesterchromatiden, die nicht getrennt wurden.\n\n- **Wo und wann:** Der Fehler geschah bei der **Spermienbildung** in der **Meiose II**. Dort werden die Schwesterchromatiden getrennt.\n- **Entstehung:** Das Spermium erhielt beide Ring-Chromatiden, die nun als eigene Chromosomen vorliegen. Die Eizelle brachte ein Chromosom 21 mit (Blatt) ein. Die Zygote hat dadurch drei einzelne Chromosomen 21, also 47 Chromosomen. Das ist eine **freie Trisomie 21**. Sie ist eine Genommutation, weil die Chromosomenzahl verändert ist (Aneuploidie, durch Nondisjunktion) und kein Stück umgebaut wurde.\n- **Angenommen, die Meiose I wäre misslungen:** Dann blieben die beiden homologen Chromosomen zusammen. Die Keimzellen mit zwei Chromosomen 21 trügen **Stern und Ring**. Die anderen Keimzellen hätten kein Chromosom 21.\n\n**Teil B**\n\n- **Satz 1** stimmt. Die zusätzliche Kopie von F ist eine Änderung des Genotyps (Trisomie von F).\n- **Satz 2** ist nicht haltbar:\n  - Die kurzen Flügel sind eine beobachtete Änderung des Phänotyps.\n  - Dass F sie verursacht, ist damit nicht bewiesen. Auch Ernährung, Temperatur oder Alter könnten die Ursache sein.\n  - Krankheit ist nicht belegt. Dafür bräuchte man Befunde wie geschädigtes Gewebe oder Beschwerden.\n  - Schlechter fliegen ist nicht beobachtet, denn sein Flug wurde noch nie gesehen. Kurze Flügel sind nur ein möglicher Hinweis.\n- **Prüfung der Einschränkung:** Man lässt den Käfer und mehrere gleich alte Vergleichstiere unter gleichen Bedingungen fliegen (gleiche Temperatur, gleiche Fütterung). Dabei misst man Flugdauer und Flugstrecke und vergleicht sie. Nur so lässt sich sagen, ob er schlechter fliegt.\n\n**Teil C**\n\n- **Karyogramm XXY:** Das gehört zum **Kerngeschlecht**. Belegt ist, dass J zwei X-Chromosomen und ein Y-Chromosom hat. Mehr sagt es nicht.\n- **Bericht über Hoden:** Das gehört zum **somatischen Geschlecht**. Belegt ist, dass J Hoden hat. Über andere Körpermerkmale sagt der Bericht nichts.\n- **Karte „Ich bin eine Frau\":** Das gehört zur **Geschlechtsidentität**. Für J ist sie nicht belegt, weil die Karte keinen Namen trägt und von jemand anderem stammen könnte.\n- **Reicht das Karyogramm allein?** Nein. Es belegt nur das Kerngeschlecht. Daraus folgen weder der Körper noch die Identität, denn das sind getrennte Ebenen.\n- **Um die Karte für J zu nutzen:** Man müsste klären, dass J sie selbst geschrieben hat, etwa durch eine Unterschrift oder J selbst, und dass J der Verwendung zustimmt.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Meiner Einschätzung nach ist die Prüfung „Die Nachtführung im Museum\" damit gemeistert, und das ist gespeichert.\n\n**A1 · Genommutationen (4/4):** L hat eine Monosomie von B und eine Trisomie von E. Die Gesamtzahl bleibt 16, weil ein Chromosom fehlt und eines dazukommt. M hat vier vollständige Sätze, also eine Polyploidie mit 32 Chromosomen. Die Gesamtzahlen hast du richtig angegeben.\n\n**A2 · Gendosis und Leuchten (4/4):** Du hast L mit 0,5-facher Proteinmenge richtig als dunkel eingeordnet. Der Käfer sendet kein Signal und findet deshalb niemanden. M hat 2-fache Menge, leuchtet aber nur wie die Vergleichszelle. Dein Hinweis, dass mehr Protein im Modell nicht heller macht, war genau der Knackpunkt.\n\n**A3 · Trisomie 21 (4/4):** Blatt kommt von der Eizelle. Die beiden Ringe sind Schwesterchromatiden, die in Meiose II beim Vater nicht getrennt wurden. Daraus folgen drei getrennte Chromosomen 21, also eine freie Trisomie als Genommutation. Bei einem Fehler in Meiose I hätte das Spermium Stern und Ring getragen.\n\n**B · Entwurf prüfen (4/4):** Du hast den ersten Satz als belegt bestätigt. Beim zweiten Satz hast du Genotyp, Phänotyp und Krankheit getrennt und die Ursache und die Flugleistung als offen benannt. Dein Vorschlag, den Flug unter gleichen Bedingungen mit Vergleichstieren zu messen, passt.\n\n**C · Lose Karte (4/4):** Das Karyogramm gehört zum Kerngeschlecht, der Bericht zum somatischen Geschlecht. Die Karte betrifft die Geschlechtsidentität. Du hast richtig festgehalten, dass das Karyogramm allein nicht reicht. Du hast auch erkannt, dass zuerst geklärt sein muss, ob die Karte wirklich von J stammt.\n\nDie Musterlösung deckt sich in allen Punkten mit deinen Antworten, du musst also nichts nachbessern.\n\nAls Nächstes steht das Lernziel „Frühe Embryonalentwicklung skizzieren\" an. Es führt von der Befruchtung über die ersten Teilungen bis zur Blastocyste. Möchtest du damit weitermachen, oder hast du zur Prüfung noch Fragen?"
+    "Du hast die Prüfung „Die Nachtführung im Museum“ mit **20 von 20 Punkten** bestanden (Bestehensgrenze: 17). Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n| --- | --- | --- |\n| A1 – Karyogramme | 4/4 | L hat eine Monosomie B und eine Trisomie E. Du hast erkannt, dass die Gesamtzahl 16 die beiden Mutationen verdeckt. M ist tetraploid mit 32 Chromosomen. |\n| A2 – Gendosis und Leuchten | 4/4 | L hat die halbe Proteinmenge, bleibt dunkel und kann nicht gefunden werden. M hat die doppelte Menge und leuchtet wie der Vergleich, weil mehr Protein nicht heller macht. |\n| A3 – Chromosom 21 | 4/4 | Du hast aus den zwei Ring-Chromosomen auf die Nondisjunktion der Schwesterchromatiden bei der Spermienbildung in Meiose II geschlossen. Die Trisomie hast du als Genommutation erklärt. Bei einem Fehler in Meiose I wären es Stern und Ring gewesen. |\n| B – Fund im Dunkeln | 4/4 | Satz 1 stimmt. Bei Satz 2 hast du Phänotyp, offene Ursache, unbeobachtetes Fliegen und fehlenden Krankheitsbeleg getrennt. Als Test hast du einen Flugvergleich unter gleichen Bedingungen vorgeschlagen. |\n| C – Lose Karte | 4/4 | Kerngeschlecht, somatisches Geschlecht und Identität hast du den richtigen Quellen zugeordnet. Du hast gezeigt, dass das Karyogramm allein nicht reicht und dass erst die Herkunft der Karte von J geklärt sein müsste. |\n\nDamit ist alles in diesem Bereich gemeistert (7 von 7 Zielen).\n\nDer aktuelle Fokus hat jetzt kein Ziel mehr. Wenn du weitermachen möchtest, schaue ich mir mit dir die verfügbaren Lernbereiche an, und du wählst den nächsten. Möchtest du damit weitermachen, oder reicht es für heute?"
    ],
    "tools": [
     {
@@ -923,7 +881,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "6309ef1c-05a7-5b41-823f-a16aadded76b",
-      "expectedStateVersion": 25,
+      "expectedStateVersion": 15,
       "language": "de",
       "earnedPoints": 20
      },
@@ -932,11 +890,11 @@
       "status": "SUCCESS",
       "savedGoalId": "6309ef1c-05a7-5b41-823f-a16aadded76b",
       "savedMastery": 1,
-      "stateVersion": 26,
+      "stateVersion": 16,
       "offer": {
-       "requiredAction": "teachActiveGoal",
+       "requiredAction": "setScope",
        "guidance": "paused",
-       "activeGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+       "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -956,13 +914,121 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+    "activeGoalId": null,
     "masteredBlockGoals": 4,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 16.6,
-    "learner": 25.6
+    "coach": 16.8,
+    "learner": 24
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Sache möchte ich noch klären: Bei A3 habe ich geschrieben, dass bei einem Fehler in Meiose I nur Keimzellen mit Stern und Ring entstehen. Gilt das auch, wenn kein Stückaustausch stattfindet, wie in der Aufgabe angenommen?\n\nDanach würde ich gern weiterlernen und mir die verfügbaren Lernbereiche ansehen, damit ich den nächsten aussuchen kann.",
+   "coach": [
+    "Ja, in der Aufgabe gilt das. Eine kleine Präzisierung zu deiner Formulierung: Du hast geschrieben, dass die Keimzellen mit zwei Chromosomen 21 Stern und Ring tragen. Die anderen Keimzellen hätten dann kein Chromosom 21. Das passt zur Musterlösung.\n\nEs gilt, weil kein Stückaustausch stattfindet. Bei einem Fehler in Meiose I bleiben die beiden homologen Chromosomen (Stern und Ring) zusammen und gelangen in dieselbe Tochterzelle. Meiose II trennt dann die Schwesterchromatiden normal. Jede der beiden Keimzellen aus dieser Zelle bekommt ein Chromosom mit Stern und eines mit Ring. Die zwei Keimzellen aus der anderen Tochterzelle haben kein Chromosom 21.\n\nMit Stückaustausch (Crossing-over) wäre das anders. Die Chromatiden wären dann Mischungen aus Stern- und Ring-Anteilen. Das Spermium könnte zwei Chromosomen tragen, die nicht mehr reines „Stern“ und reines „Ring“ sind. Die Aufgabe schließt das aber ausdrücklich aus.\n\nJetzt schaue ich mir die verfügbaren Lernbereiche an.",
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **E2 · Einführungsphase**: Das ist der Bereich, in dem du gerade gelernt hast. Er enthält noch weitere Ziele und Prüfungen der Einführungsphase.\n2. **Sekundarstufe II**: Das ist der gesamte Oberstufenbereich in Biologie.\n3. **Biologie** (Gemeinsame Wurzel für Biologie am Gymnasium in Deutschland): Das ist der breiteste Bereich. Er baut auf der hessischen Oberstufe auf und bindet die Sekundarstufe I mit an.\n4. **Biologie** (geplanter Lernbereich aus der Curriculum-Ansicht): Das ist der Biologie-Gesamtbereich deines Grundkurses.\n\nWelchen Bereich möchtest du als Nächstes? Wenn du dir unsicher bist, passt **E2 · Einführungsphase** am besten zu dem, was du gerade gemacht hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das hat meine Frage geklärt. Ich nehme **E2 · Einführungsphase**, weil du das als passendsten Bereich nennst. Dort möchte ich mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Zellzyklusabschnitte erläutern\n\nAn der Spitze einer jungen Wurzel teilen sich viele Zellen. Aus einer werden zwei. Müsste dann nicht jede Tochterzelle mit der halben Erbinformation auskommen?\n\n**Der Ablauf** (nur die DNA der Chromosomen im Zellkern):\n\n- **G1-Phase:** Die Zelle wächst. Jedes Chromosom besteht aus einem Chromatid, also einem DNA-Molekül.\n- **S-Phase:** Die Zelle kopiert die DNA jedes Chromosoms. Die beiden Kopien hängen zusammen und heißen Schwesterchromatiden. Solange sie zusammenhängen, zählt das als ein Chromosom.\n- **G2-Phase:** Die DNA liegt schon doppelt vor, die Zelle bereitet die Teilung vor.\n- **M-Phase:** Die Chromosomen verdichten sich. In der Mitose trennen sich die Schwesterchromatiden, und jeder Tochterkern bekommt von jedem Chromosom eine Kopie. Jede getrennte Kopie zählt jetzt als eigenes Chromosom.\n\n**Beispiel mit sechs Chromosomen:**\n- In G1 sind es 6 DNA-Moleküle im Kern.\n- Nach der S-Phase sind es 12 DNA-Moleküle, aber noch 6 Chromosomen mit je zwei Chromatiden.\n- Am Ende der M-Phase hat jeder Tochterkern 6 Chromosomen mit je einem Chromatid. Das ist halb so viel DNA wie in G2 und genauso viel wie in G1.\n\nWeil vorher jedes Chromosom kopiert wurde, fehlt keiner Tochterzelle etwas.\n\n**Deine Aufgabe: „Ein hoher Wert im Blatt\"**\n\nIn einem jungen Blatt verfolgt eine Kamera die DNA einer Zelle. Der Messwert gibt die DNA-Menge im Kern an. Das sind Beispieldaten.\n\n| Abschnitt | Messwert und Beobachtung |\n| --- | --- |\n| K | konstant 10, die neue Zelle wächst |\n| L | Anstieg von 10 auf 20 |\n| V | konstant 20, die Zelle bereitet die Teilung vor |\n| W | Die Kopien trennen sich. Am Ende hat jeder Kern den Wert 10. |\n\n1. Ordne den Abschnitten die Phasen des Zellzyklus zu.\n2. Erkläre an einem einzelnen Chromosom, warum am Ende in jedem Kern der Wert 10 genügt.\n3. Bei einer Nachbarzelle ist nur der Wert 20 aus einer einzigen Aufnahme bekannt. Kannst du die Phase eindeutig angeben? Begründe und nenne eine hilfreiche weitere Beobachtung.\n\nSchreib einfach deine Gedanken auf. Wenn du irgendwo unsicher bist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-gk:structure:biology-e2"
+      ],
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e0d04e58-1591-5230-bfa6-5c685b56d25b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2.9
    }
   }
  ]

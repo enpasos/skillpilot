@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:9286bf7f9b8d3c3116435dd9adcea19ac5db3ec4c927fe3053e76e97a6c85943
+Edition: sha256:44b39558a69d93ea4a169d9f1aae0f0edf8f4a723ac47b8c2f216b04654e5cca
 
 Path:
+- Goal text: confirmed. Goal 1 (separate; explain the chromatogram by phase distribution) is taught and practised in the lab exercise; A1 plans the run, A2 explains. EN matches.
 - Goal 1: walkable; phases, 15/75, 48/75, sample lanes and overlap 16–24 mm are correct; lab work is bound to teacher, fume cupboard and goggles.
 - Goal 2: walkable; 24/96, 63/84 and 81 vs 36 are correct; energy transfer and water-splitting proteins are introduced before use.
 - Images fit and give away no answer. German and English agree in content, figures and scoring.

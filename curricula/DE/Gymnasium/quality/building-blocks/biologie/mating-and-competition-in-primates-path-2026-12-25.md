@@ -6,6 +6,7 @@ Path:
 - Goal 2: walkable; 46/44, 45/35, 32 %, 80 %, 60 %, 76 % and the pooled-classes case are correct.
 - Both images fit and reveal no solution. German and English agree in content, figures and scoring.
 - Goal images and their descriptions: both checked and confirmed; grooming, external/internal causes and comparison with humans are sound; no task solution shown.
+- Prior knowledge: The behaviour goal asks to explain behaviour by its effect on inclusive fitness; the block needs only this link of behaviour to reproductive success; it carries the path.
 
 Closing task:
 - A1: goals 1 and 2; transfer is an interaction in playback data (+4 vs +22 of 40) with a confounder question.

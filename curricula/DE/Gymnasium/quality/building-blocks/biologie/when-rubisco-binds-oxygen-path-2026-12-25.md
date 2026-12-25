@@ -5,6 +5,7 @@ Path:
 - Goal 1: walkable. Carbon balance of fixation, oxygenation and recovery is correct; exercise 12 phosphoglycolate, 24 C, 6 PGA, 18 C back, 6 CO2, net 42 (checked).
 - Goal 2: walkable with the Calvin-cycle prior. Tables 9/11/12/36 and 14/26/38/50 support exactly the stated conclusions.
 - Goal 3: walkable with the temperature prior. Differences 7 and 18 are correct; the school-lab experiment is safe.
+- Prior knowledge: The cell-type goal asks to classify cells as prokaryotic, plant or animal cells and justify it by their features; the block needs the plant cell only as the site of the reactions; it carries the path.
 
 Closing task:
 - A1: goal 1; transfer is inverting the balance (17 and 8 C lost give 34 and 16 oxygenations).

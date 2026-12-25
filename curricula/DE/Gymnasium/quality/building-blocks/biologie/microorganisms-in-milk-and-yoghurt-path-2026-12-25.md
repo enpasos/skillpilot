@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:f5b548aafe69262bcd42dde5145f853e902cb1a60cd69a34220bc89f0f2c4a45
+Edition: sha256:6fe339da688fa105199dff5422fb594839ee8788201f072ade69f2bcd0d31b84
 
 Path:
+- Goal text: confirmed. New goal 3 wording (explain via the mode of action, then compare) is taught for chilling, drying, heating; exercise practises chilling/drying, B tests drying/heating. EN matches.
 - Goal 1: bacterium and yeast, division, lactic acid and alcoholic fermentation; 480-300=180 checked.
 - Goal 2: transfer, multiplication (7, 14, 28), cold and hygiene; claims hold.
 - Goal 3: chilling, drying, heating; 250-25=225 checked. No home experiment, nothing is tasted.

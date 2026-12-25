@@ -5,6 +5,7 @@ Path:
 - Goal 1: walkable. Areas and timing correct (135/148/145 ms against 140 ms).
 - Goal 2: walkable. Reuptake and fractions correct (3/4, 3/5, 12.5 units).
 - Goal 3: walkable. Parkinson and Alzheimer statements are cautious; 18, 12, 3.75 mV checked.
+- Prior knowledge: The action-potential goal asks to explain how an action potential arises at the axon membrane and why information is coded by the frequency of equal-sized action potentials; the block needs the impulse at the terminal and the threshold; it carries the path.
 
 Closing task:
 - A1: goal 1; learnt response by summation with a control (23 and 31 mV).
