@@ -498,6 +498,8 @@ function reportedScores(text, maxPoints) {
       const after = suffix.replace(/[()]/gu, ' ')
       // "Du hast jetzt 42 von 160 Lernzielen" counts progress in the course, not marks.
       if (!/(?:Punkt|point)/iu.test(match[0]) && /^\s*(?:[a-zäöüß]+(?:e|en|er)\s+)?(?:(?:Lern|Teil)?ziele?n?|(?:Pflicht|Abschluss|Teil)?prüfung(?:en)?|Abschlussaufgaben?|Bausteine?n?|(?:Lern)?karten?|(?:learning\s+)?goals?|exams?|(?:building\s+)?blocks?|(?:flash)?cards?)\b/iu.test(after)) continue
+      // So does "alle Ziele erreicht (55 von 55)", with the counted things in front.
+      if (!/(?:Punkt|point)/iu.test(match[0]) && /(?<!\p{L})(?:(?:Lern|Teil)?ziele?n?|Bausteine?n?|(?:Lern)?karten?|goals?|blocks?|(?:flash)?cards?)(?!\p{L})(?:\s+(?!Punkt|point)\p{L}+){0,3}\s*:?\s*$/iu.test(before) && /\(\s*$/u.test(prefix)) continue
       // "Schutzpunkte (3/3)" and "Messergebnis (3/3)" name a part of the task, "Gesamtpunkte" and "Endergebnis" the whole.
       const explicit = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)?-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
       // "Du hast den Faktor 6 aus 90 : 15 hergeleitet" retells a calculation, and "Du hast 3 von 4 Proben erkannt" counts samples.
