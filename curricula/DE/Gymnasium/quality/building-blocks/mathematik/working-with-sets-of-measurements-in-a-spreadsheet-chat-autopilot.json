@@ -1,0 +1,1016 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "c6051b09-ec25-529f-9316-f3990963f4c3",
+ "label": "working-with-sets-of-measurements-in-a-spreadsheet",
+ "title": "Messreihen in der Tabellenkalkulation",
+ "taskId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+ "contentSha256": "sha256:ca68bb55afadcbb451b5d8bf69a6dee1a08e5c08bc0ff05c77cc716aacfa756d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet",
+   "the-spread-of-measurements",
+   "simulating-dice-rolls-on-a-computer",
+   "exponential-growth-with-a-fixed-base-amount"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 356,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-356.json",
+   "finalSha256": "sha256:eb4df22466e6cf0aae96828646438693c3632cae882c443b2b3fa1db69558249",
+   "sha256": "sha256:5933b0c2f45ce88a6eb927d3d3d91c497159184d62d5f649afe8ee45a06e6294",
+   "bytes": 1004767,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 229,
+   "firstGoalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+   "chosenBy": "backend",
+   "startedInTurn": 230
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+     "completed": true,
+     "turn": 233,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "83a5546e-0ea6-576e-83e2-3387b30872bb",
+     "completed": true,
+     "turn": 235,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+     "completed": true,
+     "turn": 238,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
+     "completed": true,
+     "turn": 241,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 236,
+   "conversation": 27,
+   "stoppedAtGoalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 237,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e95c0a215d27f5a6c7064aadabbb16aad01e971604044c6ccea28ea5d765ab40",
+    "rubricRevision": "sha256:d0622d91865d3404e8361d8e376cf46b54ecf4e218dc79747ff8de791de9ce08",
+    "fingerprint": "sha256:ef27c10e113f4a94dce78537ad7567e538b1f0753e202fcae1cdd022d64b8fb4",
+    "passedAt": "2026-12-25T05:52:59.300196Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 242,
+   "taskCoverage": 1,
+   "handedInTurn": 243,
+   "evaluatedInTurn": 243,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 243,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 243,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e95c0a215d27f5a6c7064aadabbb16aad01e971604044c6ccea28ea5d765ab40",
+    "rubricRevision": "sha256:d0622d91865d3404e8361d8e376cf46b54ecf4e218dc79747ff8de791de9ce08",
+    "fingerprint": "sha256:ef27c10e113f4a94dce78537ad7567e538b1f0753e202fcae1cdd022d64b8fb4",
+    "passedAt": "2026-12-25T05:52:59.300196Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+   "toTitle": "Kooperativ Ergebnisse erarbeiten",
+   "to": {
+    "block": "the-spread-of-measurements",
+    "unitId": "dc5594b9-5e97-54d5-af4a-7a800efc7d46"
+   },
+   "turn": 243,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 230,
+   "goalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 233,
+   "goalId": "83a5546e-0ea6-576e-83e2-3387b30872bb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 235,
+   "goalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 238,
+   "goalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 241,
+   "goalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 243,
+   "goalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:49:44.749Z",
+   "endedAt": "2026-12-25T05:51:18.081Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:51:18.615Z",
+   "endedAt": "2026-12-25T05:53:04.565Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f378917f-2ca7-4c68-bd66-3f9457095dd5": "Tupelsachverhalte in Tabellenkalkulation organisieren und Zellbezüge lesen",
+  "83a5546e-0ea6-576e-83e2-3387b30872bb": "Daten tabellarisch und grafisch aufbereiten",
+  "3019ed7f-8f74-5330-816c-17997156ed68": "Ergebnisse strukturiert präsentieren",
+  "75db9a04-d346-5968-953b-b20a8aea56c3": "Medien passend auswählen",
+  "c5a347b9-9c22-5e42-a817-3c5fb3720751": "Freigabe für das Kammerprotokoll",
+  "fc2cf102-dcde-5565-884f-7c9e3e3b54b6": "Kooperativ Ergebnisse erarbeiten",
+  "3095e125-fbb7-51c6-bf12-ffbb1735b9b7": "Sachkontexte modellieren und Entscheidungen begründen"
+ },
+ "cost": {
+  "coachUsd": 0.8516,
+  "learnerUsd": 0.2752,
+  "totalUsd": 1.1268
+ },
+ "startedAt": "2026-12-25T05:49:44.749Z",
+ "finishedAt": "2026-12-25T05:53:04.565Z",
+ "transcript": [
+  {
+   "index": 229,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sachkontexte modellieren und Entscheidungen begründen\n\nDas ist eine Prüfungsaufgabe mit **maximal 20 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie zusammen in einer Abgabe ab. Vorher gebe ich weder Hinweise noch Rückmeldung.\n\n---\n\n**Aufgabe**\n\nEine Schule plant für einen Projekttag ein Mittagessen und vergleicht zwei Caterer. Die Anzahl $x$ der Essen ist eine nichtnegative ganze Zahl.\n\n- Anbieter A verlangt eine Grundgebühr von $250\\,\\mathrm{EUR}$ und zusätzlich $4{,}20\\,\\mathrm{EUR}$ pro Essen.\n- Anbieter B verlangt eine Grundgebühr von $80\\,\\mathrm{EUR}$ und zusätzlich $5{,}10\\,\\mathrm{EUR}$ pro Essen.\n\n1. Stellen Sie für beide Anbieter Kostenfunktionen in Abhängigkeit von $x$ auf und erklären Sie die Bedeutung der Summanden im Sachkontext.\n2. Bestimmen Sie die kleinste Anzahl Essen, ab der Anbieter A günstiger ist als Anbieter B.\n3. Entscheiden und begründen Sie für $120$ erwartete Essen, welcher Anbieter zu wählen ist.\n4. Beurteilen Sie die Aussagekraft des Modells. Nennen Sie mindestens zwei Aspekte der Realität, die im Modell nicht oder nur unvollständig berücksichtigt werden."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3095e125-fbb7-51c6-bf12-ffbb1735b9b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f378917f-2ca7-4c68-bd66-3f9457095dd5"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3095e125-fbb7-51c6-bf12-ffbb1735b9b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 230,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Kostenfunktionen** (x = Anzahl der Essen, x ∈ ℕ₀, Kosten in EUR)\n\n- K_A(x) = 250 + 4,20x\n- K_B(x) = 80 + 5,10x\n\nDer erste Summand (250 bzw. 80) ist die Grundgebühr. Sie fällt einmal an, unabhängig von der Anzahl der Essen. Der zweite Summand (4,20x bzw. 5,10x) sind die variablen Kosten, also Preis pro Essen mal Anzahl der Essen.\n\n**Teil 2: Ab wann ist A günstiger?**\n\nK_A(x) < K_B(x)\n250 + 4,20x < 80 + 5,10x | −80 − 4,20x\n170 < 0,90x | : 0,90\nx > 188,9 (gerundet)\n\nDa x ganzzahlig ist, ist A **ab 189 Essen** günstiger.\n\nProbe:\n- x = 188: K_A = 1039,60 EUR und K_B = 1038,80 EUR, also ist B günstiger.\n- x = 189: K_A = 1043,80 EUR und K_B = 1043,90 EUR, also ist A günstiger.\n\n**Teil 3: Entscheidung bei 120 Essen**\n\nK_A(120) = 250 + 504 = 754 EUR\nK_B(120) = 80 + 612 = 692 EUR\n\nDie Schule sollte **Anbieter B** wählen, weil er 62 EUR günstiger ist. Das passt zu Teil 2, denn 120 liegt unter 189.\n\n**Teil 4: Aussagekraft des Modells**\n\nDas Modell eignet sich gut für einen reinen Preisvergleich, solange die genannten Gebühren und Stückpreise fest gelten. Als alleinige Entscheidungsgrundlage reicht es aber nicht:\n\n- **Qualität und Angebot:** Geschmack, Portionsgröße, vegetarische oder allergenfreie Gerichte kommen nicht vor. Ein teurerer Anbieter kann deshalb die bessere Wahl sein.\n- **Unsichere Anzahl:** 120 ist nur eine Erwartung. Kommen mehr oder weniger Personen, ändern sich die Kosten. Die Entscheidung für B bleibt aber bestehen, solange höchstens 188 Essen gebraucht werden.\n- **Preisbedingungen:** Mengenrabatte, Mindest- oder Höchstbestellmengen und mögliche Zusatzkosten (z. B. Geschirr oder Lieferung, falls nicht in der Grundgebühr enthalten) sind nicht berücksichtigt.\n- **Zuverlässigkeit:** Pünktlichkeit und Kapazität des Caterers fehlen ebenfalls.\n\nAußerdem sind nur ganze Zahlen für x sinnvoll. Die Graphen bestünden also eigentlich aus einzelnen Punkten und nicht aus durchgezogenen Geraden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**20 von 20 Punkten, bestanden.** Nach meiner Bewertung beherrschst du das Lernziel „Sachkontexte modellieren und Entscheidungen begründen“, und das ist gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| 1. Kostenfunktionen und Bedeutung der Summanden | 4 / 4 | Beide Funktionen stimmen, und du hast Grundgebühr und variable Kosten im Sachkontext erklärt. |\n| 2. Vergleichspunkt | 6 / 6 | Die Ungleichung ist richtig gelöst und korrekt auf 189 aufgerundet. Deine Probe mit 188 und 189 sichert das sauber ab. |\n| 3. Entscheidung bei 120 Essen | 4 / 4 | B mit 692 EUR statt 754 EUR, also 62 EUR günstiger, mit passendem Bezug zu Teil 2. |\n| 4. Güte und Grenzen des Modells | 6 / 6 | Du nennst mehr als die zwei verlangten Aspekte und sagst, wofür das Modell taugt und wofür nicht. |\n\n**Vergleich mit der Musterlösung:** Sie berechnet in Teil 2 den Schnittpunkt über eine Gleichung, du nutzt direkt die Ungleichung. Beides ist gleichwertig. In Teil 4 gehst du mit zwei Punkten über sie hinaus: Du gibst an, bis zu welcher Essenszahl die Wahl von B bestehen bleibt, und du weist darauf hin, dass die Graphen eigentlich aus einzelnen Punkten bestehen.\n\nAls Nächstes käme **„Tupelsachverhalte in Tabellenkalkulation organisieren und Zellbezüge lesen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3095e125-fbb7-51c6-bf12-ffbb1735b9b7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3095e125-fbb7-51c6-bf12-ffbb1735b9b7",
+      "expectedStateVersion": 95,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3095e125-fbb7-51c6-bf12-ffbb1735b9b7",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 231,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tupelsachverhalte in Tabellenkalkulation organisieren und Zellbezüge lesen\n\n**Worum es geht:** In einer Tabellenkalkulation hat jede Zelle einen Namen, den **Zellbezug**. Der Buchstabe nennt die Spalte, die Zahl die Zeile. Zusammengehörige Werte stehen in derselben Zeile und bilden ein **Tupel**, bei zwei Werten ein Paar.\n\nEin kleines Beispiel:\n\n| | A | B |\n|---|---|---|\n| **1** | Anzahl Tickets | Preis in EUR |\n| **2** | 1 | 8 |\n| **3** | 3 | 21 |\n\nB3 heißt hier: Drei Tickets kosten 21 EUR. Zeile 3 bildet das Paar (3 | 21).\n\n**Jetzt du:**\n\nBei einer Radtour wird notiert: Beim Start (0 Minuten) sind 0 km gefahren, nach 10 Minuten 3 km, nach 20 Minuten 7 km und nach 30 Minuten 12 km.\n\n1. Ordne die Daten in einer Tabelle ab Zelle A1 an, mit Überschriften. Gib an, was in welchen Zellen steht.\n2. Was bedeutet der Eintrag in B4 im Sachzusammenhang?\n3. Erkläre mit Fachbegriffen, wie deine Tabelle aufgebaut ist: Was steht in einer Spalte, was in einer Zeile, und welches Tupel liefert Zeile 3?\n\nWenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 232,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tabelle**\n\n| | A | B |\n|---|---|---|\n| **1** | Zeit in min | Strecke in km |\n| **2** | 0 | 0 |\n| **3** | 10 | 3 |\n| **4** | 20 | 7 |\n| **5** | 30 | 12 |\n\nIn A1 und B1 stehen die Überschriften, in A2 bis A5 die Zeiten und in B2 bis B5 die zugehörigen Strecken.\n\n**2. Bedeutung von B4**\n\nB4 enthält die 7. Nach 20 Minuten (A4, gleiche Zeile) sind seit dem Start insgesamt 7 km gefahren worden, nicht 7 km nur in den letzten 10 Minuten.\n\n**3. Aufbau**\n\n- Eine **Spalte** enthält Werte derselben Größe: Spalte A die Zeit in Minuten, Spalte B die Strecke in Kilometern.\n- Eine **Zeile** (ab Zeile 2) enthält die zusammengehörigen Werte eines Messzeitpunkts. Zeile 1 ist die Kopfzeile.\n- **Zeile 3** liefert das Paar (10 | 3), also: Nach 10 Minuten sind 3 km gefahren. Die Reihenfolge ist wichtig: zuerst die Zeit, dann die Strecke.",
+   "coach": [
+    "Alle drei Teile stimmen. Besonders gut ist, dass du bei B4 die Zeile mitliest und klarstellst, dass die 7 km die Gesamtstrecke sind, und dass du auf die Reihenfolge im Paar achtest.\n\nEs fehlt noch, was passiert, wenn man mit der Tabelle weiterarbeitet. Dazu eines vorab: Ein Diagramm bekommt **zwei Zellbereiche**. Es bildet aus den jeweils ersten Einträgen den ersten Punkt, aus den zweiten den zweiten und so weiter.\n\n**Neue Aufgabe**\n\nEin Heft nennt für die Minuten 2, 5, 8, 11 die Wasserstände 31, 38, 33, 36 (in cm). In A1 und B1 stehen die Überschriften, darunter in A2 bis B5 die Werte in dieser Reihenfolge.\n\n1. Ein Diagramm verwendet **A2 bis A4** für die Zeit und **B3 bis B5** für den Wasserstand. Welcher ist der erste falsche Bildpunkt, und warum? Welche Bereiche müssten es sein, damit die vollständige Reihe dargestellt wird?\n2. Jemand sortiert **nur Spalte B** aufsteigend. Was passiert mit den Paaren? Wie sortiert man richtig?\n3. Nach diesem Sortieren sieht jemand, dass der erste Punkt noch stimmt, und sagt: „Dann passt die Tabelle.“ Was hältst du davon?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 233,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Falsch gewählte Bereiche**\n\nA2 bis A4 enthält die Zeiten 2, 5, 8. B3 bis B5 enthält die Wasserstände 38, 33, 36. Daraus entstehen die Punkte (2 | 38), (5 | 33) und (8 | 36).\n\nSchon der **erste Punkt** ist falsch: (2 | 38) statt (2 | 31). Der Wasserstandsbereich beginnt eine Zeile zu tief, deshalb wird die Zeit aus Zeile 2 mit dem Wert aus Zeile 3 verbunden. Außerdem fehlt die Minute 11.\n\nRichtig sind **A2 bis A5** für die Zeit und **B2 bis B5** für den Wasserstand. Beide Bereiche beginnen und enden in derselben Zeile.\n\n**2. Nur Spalte B sortiert**\n\nSpalte B wird zu 31, 33, 36, 38, Spalte A bleibt 2, 5, 8, 11. Die neuen Paare sind (2 | 31), (5 | 33), (8 | 36) und (11 | 38).\n\nDie Zuordnung ist damit zerstört: Ursprünglich waren es (5 | 38), (8 | 33) und (11 | 36).\n\nRichtig markiert man **A2 bis B5 gemeinsam** und sortiert ganze Zeilen nach Spalte B. Dann ergibt sich (2 | 31), (8 | 33), (11 | 36), (5 | 38). Die Paare bleiben erhalten, nur ihre Reihenfolge ändert sich. Für einen zeitlichen Verlauf sollte man aber nach Spalte A sortiert lassen.\n\n**3. „Dann passt die Tabelle“**\n\nDas stimmt nicht. Der erste Punkt stimmt nur zufällig, weil 31 schon der kleinste Wert war und deshalb an seinem Platz geblieben ist. Die anderen drei Paare sind falsch. Ein richtiger Punkt reicht als Kontrolle nicht, man muss alle Zeilen mit den Originaldaten vergleichen.",
+   "coach": [
+    "Alles richtig. Nach meiner Bewertung beherrschst du jetzt **„Tupelsachverhalte in Tabellenkalkulation organisieren und Zellbezüge lesen“**, und das ist gespeichert.\n\n- **Bereiche:** Du hast den ersten falschen Punkt gefunden, den Versatz um eine Zeile erklärt und beide passenden Bereiche angegeben.\n- **Sortieren:** Du hast gezeigt, welche Paare zerstört werden und wie man ganze Zeilen gemeinsam sortiert.\n- **Kontrolle:** Deine Begründung trifft den Kern. Ein richtiger Punkt bestätigt nicht die ganze Tabelle.\n\nAls Nächstes käme **„Daten tabellarisch und grafisch aufbereiten“**, also Häufigkeitstabellen, Histogramme und die Wahl der passenden Darstellung. Ist es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f378917f-2ca7-4c68-bd66-3f9457095dd5",
+      "savedMastery": 1,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "83a5546e-0ea6-576e-83e2-3387b30872bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83a5546e-0ea6-576e-83e2-3387b30872bb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 7
+   }
+  },
+  {
+   "index": 234,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Daten tabellarisch und grafisch aufbereiten\n\n**Worum es geht:** Dieselben Daten lassen sich verschieden darstellen, und jede Darstellung macht etwas anderes sichtbar.\n\n- Eine **Häufigkeitstabelle** zählt, wie oft Werte vorkommen. Bei Messwerten fasst man sie oft in **Klassen** zusammen, also Bereiche mit klaren Grenzen.\n- Ein **Histogramm** zeigt diese Klassen als aneinandergrenzende Rechtecke. Bei gleich breiten Klassen kann die Höhe die Anzahl angeben.\n\n**Jetzt du:**\n\nJonas misst an 12 aufeinanderfolgenden Schultagen die Dauer seines Schulwegs in Minuten. In der Reihenfolge der Tage:\n\n**14, 22, 18, 31, 25, 12, 27, 19, 34, 21, 16, 23**\n\n1. Erstelle eine Häufigkeitstabelle mit Klassen der Breite 5, beginnend mit „10 bis unter 15“.\n2. Zeichne dazu ein Histogramm und teile ein Foto, oder beschreibe es genau (Achsen und Rechtecke).\n3. Welche Darstellung wählst du für die Frage „Wie hat sich die Dauer von Tag zu Tag verändert?“, und warum reicht das Histogramm dafür nicht?\n4. Jonas fragt außerdem seine Klasse nach dem Verkehrsmittel (Bus, Rad, Auto, zu Fuß). Wie würdest du diese Daten darstellen, und warum?\n5. Was passiert mit der Aussage, wenn du in Aufgabe 1 nur zwei Klassen verwendest: „10 bis unter 25“ und „25 bis unter 40“?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "83a5546e-0ea6-576e-83e2-3387b30872bb",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83a5546e-0ea6-576e-83e2-3387b30872bb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 235,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Häufigkeitstabelle**\n\n| Dauer in min | Werte | Anzahl |\n|---|---|---|\n| 10 bis unter 15 | 14, 12 | 2 |\n| 15 bis unter 20 | 18, 19, 16 | 3 |\n| 20 bis unter 25 | 22, 21, 23 | 3 |\n| 25 bis unter 30 | 25, 27 | 2 |\n| 30 bis unter 35 | 31, 34 | 2 |\n\nKontrolle: 2 + 3 + 3 + 2 + 2 = 12. Die 25 gehört zu „25 bis unter 30“.\n\n**2. Histogramm (Beschreibung)**\n\n- x-Achse: Dauer des Schulwegs in Minuten, von 10 bis 35, mit Markierungen alle 5 Minuten\n- y-Achse: Anzahl der Tage, von 0 bis 4\n- Fünf gleich breite Rechtecke ohne Lücken, über 10–15, 15–20, 20–25, 25–30 und 30–35, mit den Höhen 2, 3, 3, 2, 2\n\n**3. Veränderung von Tag zu Tag**\n\nIch würde ein Punktdiagramm nehmen, mit dem Schultag (1 bis 12) auf der x-Achse und der Dauer auf der y-Achse. Die Punkte kann man zur besseren Übersicht verbinden, die Linien sind aber keine Messwerte. Das Histogramm reicht nicht, weil es nur zählt, wie viele Tage in jede Klasse fallen. Die Reihenfolge der Tage geht dabei verloren.\n\n**4. Verkehrsmittel**\n\nIch würde ein Säulendiagramm mit getrennten Säulen nehmen, eine für jedes Verkehrsmittel, mit der Anzahl als Höhe. Es sind Kategorien und keine Zahlenbereiche, deshalb passt kein Histogramm. Wenn es um die Anteile an der Klasse geht und jede Person genau ein Verkehrsmittel nennt, geht auch ein Kreisdiagramm.\n\n**5. Nur zwei Klassen**\n\n„10 bis unter 25“ enthält 8 Tage, „25 bis unter 40“ enthält 4 Tage. Die Daten selbst ändern sich nicht, aber das Bild wird viel gröber. Es sieht so aus, als wären kurze Wege klar in der Überzahl (doppelt so viele). Man erkennt nicht mehr, dass sich die Werte ziemlich gleichmäßig verteilen und die meisten zwischen 15 und 25 Minuten liegen (6 von 12). Außerdem reicht die zweite Klasse bis 40, obwohl der größte Wert nur 34 ist.",
+   "coach": [
+    "Alles stimmt, auch deine Zuordnung der 25 zur richtigen Klasse. Nach meiner Bewertung beherrschst du jetzt **„Daten tabellarisch und grafisch aufbereiten“**, und das ist gespeichert.\n\n- **Tabelle und Histogramm:** Die Anzahlen sind richtig, du hast sie mit der Summe 12 kontrolliert und Achsen und Rechtecke vollständig beschrieben.\n- **Wahl der Darstellung:** Du hast Verlauf, Verteilung und Kategorien sauber unterschieden und jeweils begründet.\n- **Klassenbreite:** Du hast richtig erkannt, dass die gröbere Einteilung Information verdeckt.\n\nEine kleine Präzisierung zu Aufgabe 5: 6 von 12 Tagen zwischen 15 und 25 Minuten sind **genau die Hälfte**, also nicht „die meisten“. In einer Präsentation solltest du das so sagen.\n\nDas passt gut zum nächsten Thema, **„Ergebnisse strukturiert präsentieren“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "83a5546e-0ea6-576e-83e2-3387b30872bb",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "83a5546e-0ea6-576e-83e2-3387b30872bb",
+      "savedMastery": 1,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 236,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Die bestandene Prüfung und die beiden Lernziele danach sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 237,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ergebnisse strukturiert präsentieren\n\n**„Die Kammer ist jetzt trocken.“** Reichen dafür zwei Anzeigen? Beim Einschalten zeigt eine Trockenkammer 72 % relative Luftfeuchte, zehn Minuten später 64 %.\n\nSo lässt sich das in vier Schritten vorstellen:\n\n1. **Fragestellung:** Wie hat sich die Luftfeuchte zwischen den beiden Ablesungen verändert?\n2. **Vorgehen:** Ich vergleiche den späteren Wert mit dem früheren.\n3. **Ergebnis:** 72 − 64 = 8, also **8 Prozentpunkte weniger**.\n4. **Interpretation:** Bei der zweiten Ablesung war die Luft weniger feucht als bei der ersten.\n\nDas Ergebnis nennt die Zahl mit Einheit, die Interpretation sagt, was sie für die Frage bedeutet. Den Hauptbefund hebst du hervor. Ob die Kammer „trocken“ ist, bleibt offen, weil ein Grenzwert fehlt. Auch ein stetiges Sinken ist mit zwei Ablesungen nicht belegt.\n\n**Jetzt du:** Eine Schale wiegt morgens 185 g und abends 173 g. Im Bericht steht: „Sie hat den ganzen Tag gleichmäßig Masse verloren.“\n\nSchreib einen kurzen Beitrag mit Fragestellung, Vorgehen, Ergebnis und einer Interpretation, die wirklich durch die Daten gedeckt ist. Hebe deinen Hauptbefund hervor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fc2cf102-dcde-5565-884f-7c9e3e3b54b6"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 238,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fragestellung:** Wie hat sich die Masse der Schale zwischen morgens und abends verändert?\n\n**Vorgehen:** Ich ziehe den Abendwert vom Morgenwert ab.\n\n**Ergebnis:** 185 g − 173 g = 12 g. Probe: 173 g + 12 g = 185 g.\n\n**Interpretation:** **Hauptbefund: Die Schale wog abends 12 g weniger als morgens.** Das sind etwa 6,5 % vom Morgenwert (12 : 185 ≈ 0,065).\n\nDass sie „den ganzen Tag gleichmäßig“ Masse verloren hat, ist damit nicht belegt. Es gibt nur zwei Messungen, und man weiß nicht, was dazwischen passiert ist. Die 12 g könnten auch auf einmal weggekommen sein, oder die Masse war zwischendurch mal höher. Um das zu prüfen, müsste man mehrmals am Tag in gleichen Abständen wiegen.",
+   "coach": [
+    "**Richtig und gut aufgebaut.** Nach meiner Einschätzung hast du das Lernziel „Ergebnisse strukturiert präsentieren“ gemeistert, und es ist gespeichert.\n\n- **Struktur:** Fragestellung, Vorgehen, Ergebnis und Interpretation sind klar getrennt und in sinnvoller Reihenfolge.\n- **Hervorhebung:** Du hast den Hauptbefund fett markiert und als vollständigen Satz formuliert. Man versteht ihn auch, ohne den Rest zu lesen.\n- **Rechnung:** 12 g und etwa 6,5 % stimmen, und die Probe sichert das Ergebnis ab.\n- **Interpretation:** Du hast genau erklärt, warum „den ganzen Tag gleichmäßig“ nicht belegt ist, und auch vorgeschlagen, wie man es prüfen könnte.\n\nIst es für dich okay, zum nächsten Thema weiterzugehen, oder hast du noch Fragen dazu?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3019ed7f-8f74-5330-816c-17997156ed68",
+      "savedMastery": 1,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 239,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Medien passend auswählen\n\nWelches Medium passt, hängt davon ab, **wer** etwas sieht und **was diese Person damit tun soll**.\n\nEin Beispiel: Ein Lichtsensor meldet in den Minuten 1 bis 4 die Werte 34, 48, 39 und 35 Lux.\n\n- **Folie mit Diagramm:** Die Klasse soll aus der letzten Reihe erkennen, wann der Wert am höchsten war. Vier große Punkte, der höchste bei Minute 2 beschriftet, sind schnell zu erfassen. Eine Tabelle mit kleiner Schrift wäre dafür schlecht lesbar.\n- **Tabelle auf Papier oder digital:** Wer die Messung kontrolliert, soll jeden Wert mit dem Protokoll vergleichen. Dafür helfen Spaltenüberschriften und Zeilennummern.\n- **Tafel:** Sie passt, wenn ihr etwas gemeinsam Schritt für Schritt entwickelt.\n\n„Sieht schöner aus“ ist keine Begründung. Nenne immer, welche Handlung das Medium erleichtert.\n\n**Jetzt du:** Ein Lichtschrankenprotokoll nennt Durchfahrtszeiten von 42, 39 und 45 Millisekunden.\n\n- Eine Schulklasse soll beim Zuhören den **kürzesten** Durchgang erkennen.\n- Ein Techniker möchte später **jede Zahl** gegen das Original prüfen.\n\nEntwirf für beide ein Medium mit konkretem Inhalt, also mit Beschriftung und Anordnung, und begründe jeweils deine Wahl."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 240,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schulklasse: eine Folie mit Balkendiagramm**\n\n- **Titel:** „Durchgang 2 war am kürzesten: 39 ms“\n- **Anordnung:** drei Balken nebeneinander in der Reihenfolge der Messung. Unten steht „Durchgang 1, 2, 3“, links „Durchfahrtszeit in ms“. Die Achse beginnt bei 0.\n- **Werte:** groß über den Balken: 42 ms, 39 ms, 45 ms\n- **Hervorhebung:** Der Balken von Durchgang 2 ist farbig mit dem Wort „kürzester“, die anderen sind grau.\n\n**Begründung:** Die Klasse hört nebenbei zu und soll nur den kürzesten Durchgang erkennen. Das geht mit einem Blick auf den niedrigsten, markierten Balken. Bei einer Achse ab 0 sehen die Unterschiede nicht größer aus, als sie sind. Weil sie klein sind (39 zu 42 ms), stehen die Zahlen dabei.\n\n**2. Techniker: eine digitale Tabelle**\n\n| Durchgang | Zeit laut Protokoll in ms | mit Original verglichen |\n|---|---|---|\n| 1 | 42 | ☐ |\n| 2 | 39 | ☐ |\n| 3 | 45 | ☐ |\n\n**Begründung:** Er soll jede Zahl einzeln prüfen. Dafür braucht er die exakten Werte in der ursprünglichen Reihenfolge, also nicht nach Größe sortiert. So kann er Zeile für Zeile vergleichen und abhaken. Digital kann er sie später wieder öffnen und Abweichungen direkt daneben notieren. Ein Diagramm wäre hier unpraktischer, weil man Werte daran ablesen müsste.",
+   "coach": [
+    "**Diese Aufgabe hast du sehr gut gelöst.** Beide Medien passen zu dem, was die Person damit tun soll.\n\n- **Folie:** Der kürzeste Durchgang ist sofort erkennbar. Mit der Achse ab 0 und den Zahlen über den Balken bleibt die Darstellung ehrlich und trotzdem gut lesbar.\n- **Digitale Tabelle:** Die ursprüngliche Reihenfolge und die Spalte zum Abhaken unterstützen das Prüfen Zeile für Zeile. Du hast auch begründet, warum ein Diagramm hier schlechter wäre.\n\nFür das Lernziel fehlt noch eine Situation, die bisher nur in meinem Beispiel vorkam. Deshalb noch eine kurze Aufgabe:\n\nEine Lerngruppe weiß noch nicht, wie man aus den Zeiten 42, 39 und 45 ms den **Durchschnitt** bestimmt. Sie soll den Rechenweg **gemeinsam entwickeln**, mit eigenen Vorschlägen und auch mit Irrwegen.\n\nWelches Medium wählst du: Tafel, fertige Folie oder digitales Tool? Beschreibe kurz, was dort nacheinander entsteht, und begründe, warum das der Gruppe beim Verstehen hilft."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 241,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ich wähle die Tafel**, weil der Rechenweg dort erst im Gespräch entsteht und alles Bisherige sichtbar bleibt.\n\n**Was nacheinander entsteht:**\n\n1. **Frage und Werte:** „Welche eine Zeit steht für alle drei Durchgänge?“ Darunter: 42 ms, 39 ms, 45 ms.\n2. **Vorschläge sammeln**, auch falsche, zum Beispiel:\n   - „Den mittleren in der Liste nehmen“: 39 ms\n   - „Kleinsten und größten addieren und durch 2 teilen“: (39 + 45) : 2 = 42 ms\n   - „Alle addieren“: 42 + 39 + 45 = 126 ms\n3. **Vorschläge prüfen:**\n   - 39 ms ist der kleinste Wert und kann nicht für alle stehen. Bei anderer Reihenfolge käme außerdem etwas anderes heraus.\n   - 126 ms ist größer als jede einzelne Zeit, also kein Durchschnitt.\n   - (39 + 45) : 2 passt hier zufällig, lässt aber den dritten Wert beim Rechnen weg. Bei 39, 40, 45 gäbe es 42, der Durchschnitt ist aber 124 : 3 ≈ 41,3.\n4. **Gemeinsamer Rechenweg:** Die Summe auf alle drei gleich verteilen: 126 ms : 3 = **42 ms**.\n5. **Probe:** Abweichungen von 42 sind 0, −3 und +3, zusammen 0. Außerdem gilt 3 · 42 = 126.\n\n**Warum das beim Verstehen hilft:** Die Irrwege werden nicht weggewischt, sondern nur durchgestrichen, mit dem Grund daneben. So sieht die Gruppe nicht nur, *wie* man rechnet, sondern auch, *warum* man alle Werte addiert und durch ihre Anzahl teilt. Eine fertige Folie würde das Ergebnis schon vorgeben, und eigene Vorschläge hätten darauf kaum Platz.",
+   "coach": [
+    "**Stark gelöst.** Nach meiner Einschätzung hast du das Lernziel „Medien passend auswählen“ gemeistert, und es ist gespeichert.\n\n- **Medienwahl:** Du hast Folie, digitale Tabelle und Tafel jeweils danach ausgewählt, was die Menschen damit tun sollen.\n- **Tafelbild:** Frage, Vorschläge, Prüfung, Rechenweg und Probe bauen nachvollziehbar aufeinander auf.\n- **Besonders gut:** Du hast erkannt, dass (39 + 45) : 2 hier nur zufällig stimmt, und das mit einem Gegenbeispiel belegt (39, 40, 45).\n\nAls Nächstes kommt die Prüfung **„Freigabe für das Kammerprotokoll“**. Du bearbeitest sie allein und gibst sie einmal vollständig ab, ohne Hinweise zwischendurch. Möchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
+      "savedMastery": 1,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 242,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Freigabe für das Kammerprotokoll\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und schick mir deine Lösung als eine vollständige Abgabe. Vorher gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nDie Prüfkammer speichert die relative Luftfeuchte. Das Originalblatt sieht so aus.\n\n| Zeile | A | B |\n|---|---|---|\n| 5 | Minute | Relative Luftfeuchte in Prozent |\n| 6 | 16 | 42 |\n| 7 | 19 | 42 |\n| 8 | 23 | 58 |\n| 9 | 28 | 47 |\n| 10 | 34 | 51 |\n| 11 | leer | 51 |\n\nB11 enthält schon den ersten Wert des nächsten Laufs. Der Export nimmt die Zeit aus A6 bis A10 und die Feuchte aus fünf aufeinanderfolgenden Zellen in B. Er zeigt die Punkte (16 | 42), (19 | 58), (23 | 47), (28 | 51), (34 | 51). Weitere Zellen sind leer.\n\n**A.** „Beide Endpunkte stimmen. Der Export kann bleiben.“ Prüfe das Urteil am Original. Rekonstruiere den tatsächlich verwendeten Feuchtebereich und nenne die Einstellung für den vollständigen richtigen Lauf. Was bedeutet B8 in diesem Protokoll?\n\n**B.** Nun soll für denselben Lauf geprüft werden, ob der Export die Verteilung auf zwei Feuchtebereiche verändert hat: 40 bis unter 50 und 50 bis unter 60 Prozent. Entwirf dafür einen grafischen Vergleich von Original und Export. Beschreibe Achsen, Klassen und Höhen so, dass jemand danach zeichnen kann. Was würde ein Vergleich mit nur einer gemeinsamen Klasse von 40 bis unter 60 noch zeigen?\n\n**C.** Die Betriebsleitung fragt, ob die Feuchte zwischen Minute 19 und 28 die ganze Zeit unter 55 % blieb. Antworte in einem kurzen Bericht aus Fragestellung, Vorgehen, Ergebnis und Deutung. Hebe den entscheidenden Befund hervor und sage, was über die Dauer feststeht.\n\n**D.** Im Leitstand ist für die Schichtübergabe nur ein kurzer Blick auf einen Bildschirm vorgesehen. Später muss die Wartung am Arbeitsplatz jede Zuordnung nachprüfen können. Beide müssen sich auf dieselben Werte verlassen können. Wähle dafür ein Medium oder mehrere und entwirf die Ansicht für die Übergabe und die für die spätere Prüfung. Begründe, wie beide Empfänger damit ihre Aufgabe erledigen. Gib für die Übergabe eine kurze Überschrift an.\n\nJeder Teil zählt 3 Punkte. Zum Bestehen brauchst du 10 von 12 Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 243,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Export prüfen**\n\nIch vergleiche jede Minute mit ihrem Wert im Original:\n\n| Minute | Original (B6 bis B10) | Export |\n|---|---|---|\n| 16 | 42 | 42 |\n| 19 | 42 | 58 |\n| 23 | 58 | 47 |\n| 28 | 47 | 51 |\n| 34 | 51 | 51 |\n\n**Das Urteil ist falsch, der Export kann nicht bleiben.** Verwendet wurde **B7:B11** (42, 58, 47, 51, 51), also alles um eine Zeile nach unten verschoben. Die Endpunkte stimmen nur zufällig, weil B6 = B7 = 42 und B10 = B11 = 51 ist. In der Mitte sind die Werte bei Minute 19, 23 und 28 falsch.\n\nRichtige Einstellung: **Zeit A6:A10, Feuchte B6:B10**.\n\nB8 bedeutet: Bei **Minute 23** (A8) betrug die relative Luftfeuchte **58 %**.\n\n**B. Verteilung vergleichen**\n\nZählen:\n- Original: 40 bis unter 50: 42, 42, 47, also 3. 50 bis unter 60: 58, 51, also 2.\n- Export: 40 bis unter 50: 42, 47, also 2. 50 bis unter 60: 58, 51, 51, also 3.\n\nZeichnung: ein gruppiertes Säulendiagramm.\n- x-Achse: „Relative Luftfeuchte in %“ mit den Klassen [40; 50) und [50; 60)\n- y-Achse: „Anzahl der Messwerte“, von 0 bis 4 in Einerschritten\n- Je Klasse zwei gleich breite Säulen nebeneinander: links „Original“ (grau ausgefüllt), rechts „Export“ (schraffiert), mit Legende\n- Höhen: [40; 50): Original 3, Export 2. [50; 60): Original 2, Export 3.\n- Die Anzahl steht über jeder Säule.\n\nKontrolle: Beide Reihen haben zusammen 5 Werte.\n\nMit nur einer Klasse [40; 60) hätten Original und Export jeweils die Höhe 5. Man sähe nur, dass beide fünf Werte in diesem Bereich haben. Die Verschiebung zwischen den Bereichen wäre unsichtbar. Gleiche Säulen würden also nicht bedeuten, dass der Export stimmt.\n\n**C. Bericht**\n\n- **Fragestellung:** Blieb die Feuchte von Minute 19 bis 28 die ganze Zeit unter 55 %?\n- **Vorgehen:** Ich prüfe die Originalwerte in diesem Zeitraum (B7 bis B9) gegen die Grenze 55 %.\n- **Ergebnis:** Minute 19: 42 %, Minute 23: 58 %, Minute 28: 47 %.\n- **Deutung:** **Nein. Bei Minute 23 lag die Feuchte mit 58 % über 55 %.**\n\nÜber die Dauer steht nicht fest, wie lange der Wert über 55 % lag. Belegt ist nur der Zeitpunkt Minute 23. Zwischen den Messungen wurde nichts erfasst, deshalb kann man weder Beginn noch Ende angeben. Die 9 Minuten von 19 bis 28 sind also nicht die Dauer der Überschreitung.\n\n**D. Medien**\n\nIch nehme zwei Ansichten, beide aus demselben berichtigten Bereich A6:B10: einen Bildschirm für die Übergabe und eine digitale Tabelle für die Wartung.\n\n**Übergabe (Bildschirm)**\n- Überschrift: **„Feuchte nicht durchgehend unter 55 %: 58 % bei Minute 23“**\n- Punktdiagramm: x-Achse „Minute“ von 15 bis 35, maßstäblich. y-Achse „Relative Luftfeuchte in %“ von 0 bis 70.\n- Punkte (16 | 42), (19 | 42), (23 | 58), (28 | 47), (34 | 51), groß beschriftet\n- Waagerechte Linie „55 %“, der Punkt bei Minute 23 ist rot und zusätzlich mit „über 55 %“ beschriftet\n- Keine Verbindungslinien, darunter der Satz: „Einzelmessungen, Dauer der Überschreitung unbekannt“\n\nBegründung: Beim kurzen Blick erkennt man an Überschrift und markiertem Punkt sofort, dass und wann die Grenze überschritten war.\n\n**Prüfung am Arbeitsplatz (Tabelle)**\n\nTitel: „Originalbereich A6:B10, früherer Export B7:B11 war verschoben“\n\n| Zeile | Minute | Original in % | alter Export in % | berichtigte Anzeige in % | geprüft |\n|---|---|---|---|---|---|\n| 6 | 16 | 42 | 42 | 42 | ☐ |\n| 7 | 19 | 42 | 58 (falsch) | 42 | ☐ |\n| 8 | 23 | 58 | 47 (falsch) | 58 | ☐ |\n| 9 | 28 | 47 | 51 (falsch) | 47 | ☐ |\n| 10 | 34 | 51 | 51 | 51 | ☐ |\n\nBegründung: Die Wartung kann jede Zuordnung zeilenweise mit dem Originalblatt vergleichen und abhaken. Sie sieht auch, wo der alte Export falsch war. Die Werte in „berichtigte Anzeige“ sind genau die Punkte auf dem Bildschirm, so verlassen sich beide auf dieselben Daten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung hast du „Freigabe für das Kammerprotokoll“ gemeistert, und es ist gespeichert.\n\n**A: Export prüfen (3/3)**\nDu hast den falschen Bereich B7:B11 und den richtigen B6:B10 an den inneren Werten belegt. Du hast auch erklärt, warum die passenden Endpunkte den Fehler verdecken, und B8 korrekt gedeutet.\n\n**B: Verteilung vergleichen (3/3)**\nAchsen, Klassen und Höhen (3 und 2 gegen 2 und 3) sind so beschrieben, dass man danach zeichnen kann. Du hast auch erklärt, warum eine gemeinsame Klasse den Unterschied verbirgt. Ein kleiner Hinweis ohne Abzug: Die Musterlösung zeichnet aneinandergrenzende Rechtecke wie in einem Histogramm. Dein gruppiertes Säulendiagramm ist für den Vergleich genauso geeignet.\n\n**C: Bericht (3/3)**\nAlle vier Schritte sind da, und du widerlegst die Behauptung mit 58 % bei Minute 23. Dass die Dauer offenbleibt, hast du klar gesagt, einschließlich der Falle mit den 9 Minuten.\n\n**D: Medien (3/3)**\nBeide Ansichten sind auf ihre Aufgabe zugeschnitten und nutzen dieselben berichtigten Werte. Die Überschrift nennt den Befund direkt.\n\n**Vergleich mit der Musterlösung:** Sie schlägt eine Tabellenmappe mit zwei Blättern vor, eins für die Übergabe und eins für die Wartung. Das entspricht inhaltlich deinem Entwurf. Deine Spalte zum Abhaken und der Hinweis „Dauer unbekannt“ auf dem Bildschirm sind gute Ergänzungen.\n\nAls Nächstes käme **„Kooperativ Ergebnisse erarbeiten“**. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+      "expectedStateVersion": 100,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+      "savedMastery": 1,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 17.8
+   }
+  }
+ ]
+}
