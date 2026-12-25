@@ -112,10 +112,10 @@ class LearningPlanNationalCourseIntegrationTest {
         // Chemistry named this section after each course. The combined course folds the two into one.
         String combined = "composition:merged:" + move.view().replace("-gk", "-lk") + "+" + move.view()
                 + ":structure:" + move.formerSection().replace("chemistry-gk-", "chemistry-gk-lk-");
-        assertThat(views.resolveStructureReference(combined)).isEqualTo(previous.resolveStructureReference(combined));
-        // Biology had no advanced course without a Land before 25 December 2026 and therefore no combined one.
+        // Biology had no advanced course without a Land before 25 December 2026, so no plan names a combined one.
         if (BIOLOGY.equals(move.landscape())) assertThat(views.resolveStructureReference(combined)).isNull();
-        else assertThat(views.resolveStructureReference(combined)).isNotNull();
+        else assertThat(views.resolveStructureReference(combined)).isNotNull()
+                .isEqualTo(previous.resolveStructureReference(combined));
 
         String id = createLearner(move.landscape(), false);
         LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));

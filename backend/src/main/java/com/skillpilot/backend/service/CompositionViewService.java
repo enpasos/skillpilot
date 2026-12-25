@@ -196,12 +196,15 @@ public class CompositionViewService {
             "merged:de-de-gym-sekii-biology-lk+de-de-gym-sekii-biology-gk");
 
     /**
-     * The course without a Land leaves out what single Länder require, so it serves no learner of a Land. Where a Land
-     * has no view for a stage or course, the catalog of the subject stays the structure (Biology, 25 December 2026).
+     * The course without a Land leaves out what single Länder require. No Land but Saxony-Anhalt has a Biology view for
+     * these stages and courses yet, so a learner of a Land keeps the catalog as the structure (25 December 2026).
      */
+    private static final Set<String> COURSES_ONLY_WITHOUT_A_LAND = Set.of(
+            "de-de-gym-biology-lk", "de-de-gym-sekii-biology-gk", "de-de-gym-sekii-biology-lk");
+
     private static boolean servesRequestedLand(List<String> viewIds, Map<String, String> normalizedRequestedScope) {
         return !StringUtils.hasText(normalizedRequestedScope.get("jurisdiction"))
-                || !PREVIOUS_NATIONAL_COURSES.containsAll(viewIds);
+                || viewIds.stream().noneMatch(COURSES_ONLY_WITHOUT_A_LAND::contains);
     }
 
     /** The active national course of this subject, including a course supplied by a package. */

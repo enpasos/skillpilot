@@ -464,7 +464,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
             declared.merge(subject, (int) viewUnits.stream().filter(com.skillpilot.backend.composition.CompositionViewUnits.Unit::declared).count(),
                     Integer::sum);
         }
-        assertThat(fiveSubjects).isEqualTo(334);
+        assertThat(fiveSubjects).isEqualTo(365);
         var findings = compositionViews.unitFindings();
         Map<String, Long> byRule = new java.util.TreeMap<>(findings.values().stream().flatMap(List::stream)
                 .collect(java.util.stream.Collectors.groupingBy(finding -> finding.level() + " " + finding.rule(),

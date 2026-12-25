@@ -13,7 +13,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -694,7 +696,8 @@ class CompositionViewServiceTest {
                 }
             }
         }
-        assertThat(withoutView).hasSize(-1);
+        // The advanced course of sixteen Länder and the upper stage alone, with three choices of a course, of fifteen.
+        assertThat(withoutView).hasSize(16 + 3 * 15).noneMatch(scope -> scope.startsWith("DE-ST SekII"));
     }
 
     /** Both courses in Bavaria keep the one course their advanced view describes, as before the basic view existed. */
