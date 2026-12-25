@@ -1290,7 +1290,7 @@ export const GOAL_BOOK_STYLES = `
     .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
     .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
     /* KaTeX stacks can extend below the final line box in Chromium. */
-    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1mm; }
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1.5mm; }
     .goal-applicability { margin-top: 1.2mm; }
     .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
     .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }

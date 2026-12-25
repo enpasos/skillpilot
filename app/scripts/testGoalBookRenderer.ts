@@ -1127,6 +1127,8 @@ const runChromiumSmoke = async (required: boolean) => {
       }, {
         ...localAssetModel.pages[1],
         title: longTitle,
+        // A fraction in the final line reaches further down than a radical.
+        description: 'Die lernende Person kann die Struktur der Formel $V=\\frac13G\\cdot h$ für eine Pyramide durch einen geeigneten Zerlegungs- oder Vergleichsgedanken begründen und den Faktor $\\frac13$ fachlich deuten.',
       }],
     } satisfies GoalBookModel
     const browser = await chromium.launch({ executablePath })
