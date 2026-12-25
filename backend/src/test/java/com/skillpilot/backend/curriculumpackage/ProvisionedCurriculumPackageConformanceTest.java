@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:d798dfc4c538eb51e83f5ed425f97ec40b3c3929ff34f7044e407fb6b40be69d");
+                .isEqualTo("sha256:558b88188fd36635222658d705d6f7c7bc30b6e5dcc0ef80d2df636cbda011ff");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -63,8 +63,8 @@ class ProvisionedCurriculumPackageConformanceTest {
                 throw new AssertionError("real package deck is not readable JSON", error);
             }
         }).sum();
-        // Path B adds three probability cards in each language.
-        assertThat(cardCount).isEqualTo(152);
+        // The renewal script counts the cards of both languages.
+        assertThat(cardCount).isEqualTo(156);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
                 .hasSize(879);

@@ -5387,8 +5387,9 @@ public class LearnerService {
     }
 
     /**
-     * Catalog retirements, the goals a cut removed from the catalog ({@link RecutGoalIds}), and assessments retained
-     * only for history in the learner's matched view.
+     * Catalog retirements, the goals a cut removed from the catalog ({@link RecutGoalIds}), the older tasks that left the
+     * course without a Land ({@link #withdrawnNationalTasks}), and assessments retained only for history in the learner's
+     * matched view.
      */
     private Set<String> catalogRetiredGoalIds(Learner learner, String landscapeId) {
         SkillLandscape landscape = landscapeId == null ? null : landscapeService.getById(landscapeId);
@@ -5402,17 +5403,39 @@ public class LearnerService {
             }
             return ids;
         });
-        if (learner == null || !parsePersonalCurriculumConfig(learner.getPersonalCurriculum())
-                .getOrDefault(landscapeId, Map.of()).containsKey(SubjectExtensionScope.KEY)) {
-            return globallyRetired;
-        }
-        GoalProjection projection = getGoalProjection(learner);
-        if (!projection.explicitExtensionLandscapeIds().contains(landscapeId)) return globallyRetired;
+        Set<String> withdrawn = withdrawnNationalTasks(learner, landscapeId);
+        boolean extensionChoice = learner != null && parsePersonalCurriculumConfig(learner.getPersonalCurriculum())
+                .getOrDefault(landscapeId, Map.of()).containsKey(SubjectExtensionScope.KEY);
+        if (withdrawn.isEmpty() && !extensionChoice) return globallyRetired;
         Set<String> retired = new HashSet<>(globallyRetired);
+        retired.addAll(withdrawn);
+        if (!extensionChoice) return retired;
+        GoalProjection projection = getGoalProjection(learner);
+        if (!projection.explicitExtensionLandscapeIds().contains(landscapeId)) return retired;
         projection.learnerViews().values().stream().filter(view -> landscapeId.equals(view.get("landscapeId")))
                 .map(CompositionViewExtensions::retiredHistoricalAssessmentGoalId)
                 .filter(Objects::nonNull).forEach(retired::add);
         return retired;
+    }
+
+    /**
+     * The older tasks of the introductory year, and the collections that held nothing else, for a learner of the course
+     * without a Land that no longer offers them (25 December 2026, {@link NationalPlanHistory#withdrawnTasks}). They are
+     * named one by one: any other correction that takes a goal out of every course of the Land and stage still outdates
+     * a plan. A Land keeps its tasks.
+     */
+    private Set<String> withdrawnNationalTasks(Learner learner, String landscapeId) {
+        Set<String> tasks = NationalPlanHistory.withdrawnTasks(landscapeId);
+        if (tasks.isEmpty() || learner == null || compositionViewService == null
+                || learner.getSelectedCurriculum() == null || learner.getSelectedCurriculum().isBlank()
+                || !hasCompletedPersonalCurriculum(learner)
+                || !isUnitAssignmentSubjectSelected(learner, landscapeId)) return Set.of();
+        GoalProjection projection = getGoalProjection(learner);
+        if (projection.compositionViewIds().stream()
+                .noneMatch(id -> compositionViewService.isNationalCourse(id, () -> landscapeId))) return Set.of();
+        return tasks.stream().filter(id -> isCompositionStructureGoalId(id)
+                ? !learningPlanFocusResolves(learner, landscapeId, id)
+                : !projection.targetGoalIds().contains(id)).collect(Collectors.toSet());
     }
 
     /**

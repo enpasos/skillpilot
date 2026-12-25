@@ -5,6 +5,7 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import type { CompositionView, CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 import { buildApplicabilityCompilation } from './applicabilityCompiler'
 import { createRouteProfiles, evaluateRouteProfile } from './generateCurriculumQualityStatus'
+import { withdrawnNationalTasks } from './lib/nationalCourseEndpoints'
 
 const repository = resolve(import.meta.dirname, '../..')
 const canonicalDir = resolve(repository, 'curricula/DE/Gymnasium/canonical')
@@ -37,8 +38,9 @@ try {
   }
   const baseline = invoke(national)
   assert.equal(baseline.status, 'pass', `The real native BW fixture must initially pass: ${JSON.stringify(baseline.details)}`)
-  const terminal = 'dfd2628f-b44e-51b3-86e8-99158861be8c'
-  const prerequisite = '89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2'
+  // A task that both the course without a Land and Baden-Württemberg offer in the lower stage.
+  const terminal = '4996346f-ab5d-4d09-9b9e-b9e559af153d'
+  const prerequisite = 'cbb26ed2-6979-46f6-a4ae-128f5c5d9d76'
   const without = (source: CompositionView, goalId: string, removeContainingSubtrees = false) => {
     const candidate = structuredClone(source)
     const goalById = new Map(landscape.goals.map(goal => [goal.id, goal]))
@@ -79,6 +81,21 @@ try {
   assert(missingPreparation.details?.some(detail => detail.startsWith('Explicitly scoped terminal prerequisite(s) missing from projection:')
     && detail.includes(`${terminal}->${prerequisite}`)),
   'The actual CQR-104 invocation must reject missing whole-task preparation despite an intact Land route')
+  // An older task that left the course is no obligation there. Offered again, it is an error although Baden-Württemberg keeps it.
+  const older = 'dfd2628f-b44e-51b3-86e8-99158861be8c'
+  assert(withdrawnNationalTasks.has(older))
+  const returned = structuredClone(national)
+  const offerAgain = (nodes: CompositionViewNode[]): boolean => nodes.some(node => {
+    if (node.kind !== 'structure') return false
+    if (node.id !== 'physics-e1') return offerAgain(node.children)
+    node.children.push({ kind: 'goalEntry', goalId: older })
+    return true
+  })
+  assert(offerAgain(returned.rootNodes))
+  const again = invoke(returned)
+  assert.equal(again.status, 'fail')
+  assert(again.details?.some(detail => detail.includes('Unexpected national target: ' + older)),
+    'A withdrawn task must not come back into the course without a Land.')
   assert.deepEqual(JSON.parse(readFileSync(resolve(viewDir, 'de-de-gym-physics-gk.view.json'), 'utf8')), national)
   assert.deepEqual(JSON.parse(readFileSync(resolve(viewDir, 'de-bw-gk.view.json'), 'utf8')), bw)
   assert.deepEqual(JSON.parse(readFileSync(resolve(viewDir, 'de-bw-seki.view.json'), 'utf8')), bwStage)

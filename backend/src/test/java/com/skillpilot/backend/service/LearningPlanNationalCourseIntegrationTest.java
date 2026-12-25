@@ -6,11 +6,14 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.SignedLearnerDataDTO;
 import com.skillpilot.backend.curriculumpackage.PackageCompositionViewState;
 import com.skillpilot.backend.domain.Mastery;
+import com.skillpilot.backend.domain.PlannedGoal;
 import com.skillpilot.backend.landscape.GoalMappingService;
 import com.skillpilot.backend.landscape.LandscapeProperties;
 import com.skillpilot.backend.landscape.LandscapeService;
@@ -521,6 +524,121 @@ class LearningPlanNationalCourseIntegrationTest {
         }
     }
 
+    record OlderTask(String subject, String landscape, String view, String term, String collection,
+            String goal, String task, String other) {
+        String section(String node) { return "composition:" + view + ":structure:" + node; }
+    }
+
+    static Stream<OlderTask> olderTasks() {
+        return Stream.of(
+                new OlderTask("mathematik", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "de-de-gym-math-gk",
+                        "math-e2", "math-e2-practice", "6517427b-cf4e-5ebf-9a76-e1035617687c",
+                        "bbb340ed-1009-4966-ae96-bfea4437505a", "296fdd9f-59a4-5d3d-9512-cfc78c8ac3e0"),
+                new OlderTask("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-physics-gk",
+                        "physics-e1", "physics-e1-practice", "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+                        "3c5bfda6-7bce-5857-ba47-51e2f367a034", "22561c66-3957-5d55-b07a-25de1f359930"));
+    }
+
+    static Stream<Arguments> plansWithOlderTasks() {
+        return olderTasks().flatMap(example -> Stream.of(Arguments.of(example, true), Arguments.of(example, false)));
+    }
+
+    /** On 25 December 2026 the older tasks of the introductory year left the course without a Land. */
+    @ParameterizedTest
+    @MethodSource("plansWithOlderTasks")
+    void aSavedPlanContinuesWithoutTheTasksThatLeftTheCourse(OlderTask example, boolean beforeTheCut,
+            @TempDir Path directory) throws Exception {
+        String subject = example.landscape();
+        String term = example.section(example.term());
+        String collection = example.section(example.collection());
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        var topic = new LearnerLearningPlanApi.Block("stoff", "learning", term, "Stoff", day.minusDays(6), day, null,
+                List.of(example.goal(), example.task()), List.of(term, collection), true);
+        var tasks = new LearnerLearningPlanApi.Block("aufgaben", "learning", collection, "Weitere Aufgaben",
+                day.plusDays(1), day.plusDays(7), null, List.of(example.other()), List.of(collection), true);
+        var target = new LearnerLearningPlanApi.Block("fokus", "milestone", null, "Lernfokus", null, null,
+                day.plusDays(9), null, List.of(example.goal(), collection), true);
+        var request = new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(topic, tasks, target));
+        String id = createLearner(subject, false);
+        String other = createLearner(subject, false);
+        var before = new LearnerService(owners, clientState, masteries, focus, catalog, mapping, decks,
+                courseWithOlderTasks(example, directory), json, event -> {}, transactions, storedPlans);
+        var oldPlans = new LearnerLearningPlanService(storedPlans, before, json, event -> {}, catalog);
+        new TransactionTemplate(transactions).executeWithoutResult(status -> {
+            assertThat(oldPlans.upsert(id, subject, request, day).stale()).isFalse();
+            if (beforeTheCut) beforeMigration(id, subject);
+            creditPrerequisites(id, example.goal());
+            masteries.saveAndFlush(new Mastery(owners.findById(id).orElseThrow(), example.other(), 1.0));
+        });
+        String stored = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(id, subject).orElseThrow().getBlocksJson();
+        assertThat(stored).contains(example.task(), example.other(), collection);
+
+        var remaining = new LearnerLearningPlanApi.Block("stoff", "learning", term, "Stoff", day.minusDays(6), day, null,
+                List.of(example.goal()), List.of(term), true);
+        var remainingTarget = new LearnerLearningPlanApi.Block("fokus", "milestone", null, "Lernfokus", null, null,
+                day.plusDays(9), null, List.of(example.goal()), true);
+        var read = plans.getPlan(id, subject, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).containsExactly(remaining, remainingTarget);
+        assertThat(read.nextEligibleGoal()).isEqualTo(new LearnerLearningPlanApi.NextEligibleGoal(example.goal()));
+        assertThat(plans.resumeExplicitly(id, new LearnerLearningPlanApi.ReconcileRequest(day)).state().activeGoal().id())
+                .isEqualTo(example.goal());
+        // Reading writes nothing. The passed task remains a result, although the course no longer offers it.
+        assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(id, subject).orElseThrow().getBlocksJson())
+                .isEqualTo(stored);
+        assertThat(learners.getMastery(id)).containsEntry(example.other(), 1.0).doesNotContainKey(example.task());
+        // Nobody can plan these tasks anew.
+        assertThat(learners.getPlanningScope(other, subject).scopeAtomicGoalIds())
+                .contains(example.goal()).doesNotContain(example.task(), example.other());
+        assertThatThrownBy(() -> plans.upsert(other, subject, request, day)).isInstanceOfSatisfying(
+                ResponseStatusException.class, error -> assertThat(error.getStatusCode().is4xxClientError()).isTrue());
+        // The same holds for a backup, for both courses at once and for the next edit.
+        learners.importLearner(other, backupRoundTrip(id, !beforeTheCut));
+        assertThat(plans.getPlan(other, subject, day).stale()).isFalse();
+        assertThat(plans.getPlan(other, subject, day).blocks()).containsExactly(remaining, remainingTarget);
+        assertThat(learners.getMastery(other)).containsEntry(example.other(), 1.0);
+        selectCourse(id, config(subject, "CrossStage", "GK+LK"));
+        var combined = plans.getPlan(id, subject, day);
+        assertThat(combined.stale()).isFalse();
+        assertThat(combined.blocks()).extracting(LearnerLearningPlanApi.Block::id).containsExactly("stoff", "fokus");
+        assertThat(combined.blocks().getFirst().atomicGoalIds()).containsExactly(example.goal());
+        selectCourse(id, config(subject, "CrossStage", "GK"));
+        var edit = plans.upsert(id, subject,
+                new LearnerLearningPlanApi.UpsertRequest(read.revision(), "Umbenannt", read.blocks()), day);
+        assertThat(edit.stale()).isFalse();
+        assertThat(edit.blocks()).containsExactly(remaining, remainingTarget);
+    }
+
+    @ParameterizedTest
+    @MethodSource("olderTasks")
+    void aLandKeepsTheTasksThatLeftTheCourseWithoutALand(OlderTask example) throws Exception {
+        String subject = example.landscape();
+        String id = createLearner(subject, false);
+        Map<String, Map<String, Object>> hesse = json.readValue(config(subject, "CrossStage", "GK"), new TypeReference<>() {});
+        hesse.get(ROOT).putAll(Map.of("filterId", "DE-HE", "durationModel", "G9"));
+        assertThat(learners.retiredGoalIds(owners.findById(id).orElseThrow(), subject))
+                .contains(example.task(), example.other(), example.section(example.collection()));
+        selectCourse(id, json.writeValueAsString(hesse));
+        assertThat(learners.getPlanningScope(id, subject).scopeAtomicGoalIds()).contains(example.other());
+        assertThat(learners.retiredGoalIds(owners.findById(id).orElseThrow(), subject))
+                .doesNotContain(example.task(), example.other(), example.section(example.collection()));
+    }
+
+    @ParameterizedTest
+    @MethodSource("olderTasks")
+    void aStoredFocusOnTheEmptiedCollectionLeadsBackToTheCourse(OlderTask example) throws Exception {
+        String id = createLearner(example.landscape(), false);
+        var learner = owners.findById(id).orElseThrow();
+        learner.setFollowLearningPlans(false);
+        learner.setActiveGoalId(example.task());
+        owners.saveAndFlush(learner);
+        focus.saveAndFlush(new PlannedGoal(learner, example.section(example.collection())));
+        var state = learners.getLearnerState(id);
+        assertThat(state.activeGoal()).isNull();
+        assertThat(state.frontier()).isNotEmpty();
+        assertThat(learners.getPlannedGoals(id)).isNotEmpty().doesNotContain(example.section(example.collection()));
+    }
+
     record Topic(String stage, String section, int size, String cluster, int clusterSize) { }
 
     static Stream<Arguments> datedTopics() {
@@ -643,15 +761,47 @@ class LearningPlanNationalCourseIntegrationTest {
         return previous;
     }
 
-    private CompositionViewService previousCourse(String subject, Path directory) throws Exception {
-        var path = Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views").resolve(subject));
+    private Map<String, String> previousViews(String subject) throws Exception {
         String resource = "/curriculum-compatibility/" + subject
                 + ("chemie".equals(subject) ? "-20261223" : "-20261217") + ".json.gz";
         try (var stream = new GZIPInputStream(getClass().getResourceAsStream(resource))) {
             Map<String, String> files = json.readValue(stream, new TypeReference<>() {});
             assertThat(files).hasSize(5);
-            for (var entry : files.entrySet()) Files.writeString(path.resolve(entry.getKey()), entry.getValue());
+            return files;
         }
+    }
+
+    private CompositionViewService previousCourse(String subject, Path directory) throws Exception {
+        return course(subject, previousViews(subject), directory);
+    }
+
+    /** The current course with the collection of older tasks that closed the term until 24 December 2026. */
+    private CompositionViewService courseWithOlderTasks(OlderTask example, Path directory) throws Exception {
+        Path current = Path.of(curriculum.getDirectory()).resolve("DE/Gymnasium/composition-views").resolve(example.subject());
+        var files = new LinkedHashMap<String, String>();
+        for (String name : previousViews(example.subject()).keySet()) {
+            var view = json.readTree(Files.readString(current.resolve(name)));
+            addOlderTasks(view, example);
+            files.put(name, json.writeValueAsString(view));
+        }
+        return course(example.subject(), files, directory);
+    }
+
+    private static void addOlderTasks(JsonNode node, OlderTask example) {
+        if (example.term().equals(node.path("id").asText())) {
+            var collection = ((ArrayNode) node.get("children")).addObject()
+                    .put("kind", "structure").put("id", example.collection()).put("label", "Weitere Aufgaben");
+            for (String task : List.of(example.task(), example.other())) {
+                collection.withArray("children").addObject().put("kind", "goalEntry").put("goalId", task);
+            }
+        } else {
+            node.forEach(child -> addOlderTasks(child, example));
+        }
+    }
+
+    private CompositionViewService course(String subject, Map<String, String> files, Path directory) throws Exception {
+        var path = Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views").resolve(subject));
+        for (var entry : files.entrySet()) Files.writeString(path.resolve(entry.getKey()), entry.getValue());
         var properties = new LandscapeProperties();
         properties.setDirectory(directory.toString());
         // The application merges a combined course against the catalog: a deck that one course names as a preparation

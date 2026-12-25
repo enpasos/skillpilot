@@ -424,6 +424,11 @@ function withoutRowFormulas(text) {
   }).join('\n')
 }
 
+/** "10 Punkte sind nötig" names the pass mark. In "12 von 12 Punkten (zum Bestehen waren 10 nötig)" the pass mark has a number
+ * of its own, so the number before it is the score. */
+const PASS_MARK = /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu
+const OWN_PASS_MARK = /^\s*(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)(?:\s*:|\s+(?:sind|waren|ist|war|liegt|lag|brauchst|brauchtest|reichen|reichten|genügen|genügten|hätten|you\s+need(?:ed)?)(?:\s+(?:du|man|bei|nur|schon|mindestens))*)\s+\d/iu
+
 /** Overall marks in a grading, separating explicit results from standalone point values. */
 function reportedScores(text, maxPoints) {
   // Normalize before splitting clauses. Otherwise \(12{,}5/13\) is read as 5/13
@@ -499,7 +504,7 @@ function reportedScores(text, maxPoints) {
       if ((!personalMark && /(?:Bestehensgrenze|Schwelle)/iu.test(before))
         || /(?:(?:zum|fürs?|für das)\s+Bestehen|mindestens|benötig|brauch(?:st|en|t)|erforderlich|(?:bestanden|besteh(?:st|t|en))\s+ab|pass(?:ing)?\s+(?:mark|score|threshold)|to pass|at least|minimum)/iu.test(before)
         || (/\bab\s*$/iu.test(before) && /^\s*(?:bestanden|besteh(?:st|t|en))\b/iu.test(after))
-        || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig(?!\s+(?:sind|waren)\s+\d)|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu.test(after)) continue
+        || (PASS_MARK.test(after) && !OWN_PASS_MARK.test(after))) continue
       // A reference to the cause of a deduction can precede the overall result.
       // Keep "In Teil 2 erreichst du insgesamt ..." local to that part.
       const overall = /\b(?:trotz|wegen|aufgrund|durch)\b.*\b(?:insgesamt|gesamtpunktzahl|gesamtergebnis)\s*[:=]?\s*$/iu.test(before)

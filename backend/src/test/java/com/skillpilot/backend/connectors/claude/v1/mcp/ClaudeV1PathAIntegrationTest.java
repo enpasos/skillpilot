@@ -30,23 +30,23 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
     private static final String MATH_GK = "de-de-gym-math-gk";
     private static final String CART = "physics-motion-cart";
     private static final String FLASH = "cf93e0c9";
-    private static final Set<String> OPTIONAL = Set.of("cd182a3c", "74cc92a7", "092df3f3", "235a6d5f");
     private static final Set<String> BRIDGES = Set.of("31a2ef52", "a94cfe1c", "5f289cdc", "c1c71daa",
             "bbee4c52", "1730c01d", "9f59a088", "f1a078ae", "28237994", "53196a71");
 
     // Short IDs are resolved exactly once against the loaded graph, never by title.
-    private record Stage(String name, String lessons, String task, int maximum, int pass, int criteria) {}
+    private record Stage(String name, String lessons, String task, int maximum, double pass, int criteria) {}
 
     private static final List<Stage> PATH = List.of(
             new Stage("S1.06 Camera", "d848a3f7 ce431132 971beafa 1e459a1b bf8517a9", "eb19a416", 60, 51, 6),
-            new Stage("S1.07 Film", "19872eeb", "3c5bfda6", 20, 17, 5),
-            new Stage("S1.07 Protocol", "e4b38061 262f807a", "a8dc0290", 20, 17, 14),
-            new Stage("S1.07 Handover", "", "627f0953", 20, 17, 5),
-            new Stage("MA2.13 Tank", "ae20183e 2143e9e8 7e613c02 b1dcc191 01acfcc8", "44bfe7b6", 20, 17, 5),
-            new Stage("MA2.13 Print head", "b42bdfcc", "27c5c260", 20, 17, 5),
-            new Stage("MA2.14 Platform", "845440ce", "061a2dea", 20, 17, 5),
-            new Stage("MA2.14 Photo", "e9445479 dde9ae98 623cd47f", "7d059b8f", 20, 17, 5),
-            new Stage("MA2.16 Mill", "350fc8b1 b3604df4 e9c401b1", "a025cf8a", 20, 17, 5),
+            new Stage("S1.07 Ramp", "19872eeb e4b38061 677a192d", "bc2d44e7", 12, 10, 4),
+            new Stage("S1.07 Handover", "262f807a", "627f0953", 20, 17, 5),
+            new Stage("MA2.13 Rate", "ae20183e 2143e9e8", "a91ccbba", 12, 10, 4),
+            new Stage("MA2.13 Derivative", "7156558c b1dcc191 b42bdfcc 7e613c02 01acfcc8", "47a31060", 12, 10, 4),
+            new Stage("MA2.14 Graphs", "5518ceb3 845440ce", "0f708970", 12, 10, 4),
+            new Stage("MA2.14 Rules", "e9445479 dde9ae98 623cd47f 9f2fc0d1", "7982e06c", 12, 10, 4),
+            new Stage("MA2.16 Extrema", "350fc8b1 2850e8f6", "698250fa", 12, 10, 4),
+            new Stage("MA2.16 Curvature", "ad66009f b3604df4", "17d5efb6", 12, 10, 4),
+            new Stage("MA2.16 Polynomial", "d2b8f4e7 d5feba00 e9c401b1 d78946f9", "c8d21ed5", 15, 12.5, 5),
             new Stage("MA2.18 Reservoir", "269675a9", "eba9f2b4", 16, 13, 4),
             new Stage("MA2.18 Paint", "2afba4a2 94d63ad9 3862890e b559e2ea ece68088", "8c523d15", 20, 17, 5),
             new Stage("MA2.18b Pellets", "0404f20e 31be24f0 24f21c0c 90662398 8675a3d8 b9bbd2a8 649b673c 23c8b5f9",
@@ -119,7 +119,6 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
         }
         var results = learnerService.getMastery(learnerId);
         for (String goal : done) assertThat(results).containsEntry(goal, 1.0);
-        for (String key : OPTIONAL) assertThat(results.getOrDefault(id(key), 0.0)).isZero();
         for (String key : List.of("327d1635", "616e5896", "3701f1c3")) assertThat(results).containsEntry(id(key), 1.0);
         assertThat(reviewed).containsAll(CARD_ORIGIN.keySet());
         assertThat(verified).containsAll(CARD_ORIGIN.keySet());
@@ -265,7 +264,6 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
             for (var item : offer.required("frontier")) {
                 assertThat(item.has("examData")).as("unselected task in %s", stage.name()).isFalse();
             }
-            if (stage == PATH.getFirst()) for (String single : OPTIONAL) assertThat(offered).doesNotContain(id(single));
             if (!id(key).equals(active) && !offered.contains(id(key))) {
                 String opening = active.isBlank() ? offered.stream()
                         .filter(g -> CompletionProfileCompiler.isOrientation(graph.get(g))).findFirst().orElse(null) : active;
@@ -278,7 +276,7 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
             if (autoPilot && stage == PATH.getFirst() && !id(key).equals(proposed)) {
                 // Each block of the cart ends with its own task, and AutoPilot closes the finished block first.
                 // This pupil asks for the next topic of Weg A instead.
-                assertThat(NATIONAL_CLOSINGS.values()).as("joint assignment %s", key).contains(proposed);
+                assertThat(NATIONAL_CLOSINGS).as("joint assignment %s", key).contains(proposed);
                 assertThat(done).as("goals of the block closed by %s", proposed)
                         .containsAll(graph.get(proposed).getExamData().getCoveredGoalIds());
             }
@@ -363,9 +361,10 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
             int points = part.required("points").asInt();
             assertThat(points).isPositive();
             sum += points;
-            // Keep the earlier laboratory and acceleration rubrics unchanged.
-            if (!Set.of("a3c513d0", "a8dc0290").contains(stage.task())) {
-                assertThat(stage.maximum() - points).as("%s without %s", stage.name(), part.get("id")).isLessThan(stage.pass());
+            // Keep the earlier laboratory rubric unchanged.
+            if (!"a3c513d0".equals(stage.task())) {
+                assertThat((double) stage.maximum() - points).as("%s without %s", stage.name(), part.get("id"))
+                        .isLessThan(stage.pass());
             }
         }
         assertThat(sum).isEqualTo(stage.maximum());

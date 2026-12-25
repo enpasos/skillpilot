@@ -206,7 +206,7 @@ def main():
     catalog_path.write_text(encode(catalog), encoding="utf8")
     course_path.write_text(encode(course), encoding="utf8")
 
-    if not listed:
+    if not listed and not former_texts:
         return
     additions = source / "indispensable-performances.additions.json"
     if additions.is_file():

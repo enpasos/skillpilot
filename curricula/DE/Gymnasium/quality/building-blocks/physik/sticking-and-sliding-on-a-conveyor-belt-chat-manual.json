@@ -1,0 +1,892 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "388dc9c9-4ff5-5a4d-8c23-2336da31938b",
+ "label": "sticking-and-sliding-on-a-conveyor-belt",
+ "title": "Haften und Gleiten auf dem Förderband",
+ "taskId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+ "contentSha256": "sha256:85f8918711050da7bd5e8ee116b4c192a9783b5668b658a7fa6f4f4ca9837e4c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment sticking-and-sliding-on-a-conveyor-belt: 2 learner message(s) before the hand-in",
+  "pause Haften und Gleiten auf dem Förderband: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendBuild": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cef06a08736ac8413096aa64fee9d2483bcfc67781e987cabce4975d52242c71"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-13858c00",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "velocity-in-different-frames-of-reference",
+   "inertia-on-a-moving-train",
+   "force-mass-and-acceleration",
+   "action-and-reaction-forces",
+   "sticking-and-sliding-on-a-conveyor-belt",
+   "speed-and-force-on-a-carousel",
+   "finding-the-acceleration-due-to-gravity-from-a-series-of-measurements",
+   "using-a-sensor-to-detect-a-brief-reversal-of-direction",
+   "analysing-a-horizontal-launch-on-video"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 137,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-13858c00/manual/walk-manual-transcript-137.json",
+   "finalSha256": "sha256:6f47d141286fd76cd095e008cb3e4ea304e60b0d90210daf5cf9fe3729f9fb06",
+   "sha256": "sha256:e1d6acaa22b4e1f99d585cb96e32566a3b21cf4629554a61c23e1280ecc8f8c8",
+   "bytes": 423875,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 53,
+   "firstGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 52
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+     "completed": true,
+     "turn": 55,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 58,
+   "conversation": 9,
+   "stoppedAtGoalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 59,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f01631de2d258d9b8c13799e1dae037a4e06f3dfad3ea95675e6c9423ea4a861",
+    "rubricRevision": "sha256:af89cb6d13a7f2bcc32cfb29037085f8c113f84259d2fe5d48ddb1f5836d6169",
+    "fingerprint": "sha256:bc13f850dae7c1ed5fe07ae7a7d66c7ac70e8cccaadd5536d315104778bd3561",
+    "passedAt": "2026-12-25T03:08:27.435631Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 57,
+   "taskCoverage": 1,
+   "handedInTurn": 60,
+   "evaluatedInTurn": 60,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 60,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 60,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f01631de2d258d9b8c13799e1dae037a4e06f3dfad3ea95675e6c9423ea4a861",
+    "rubricRevision": "sha256:af89cb6d13a7f2bcc32cfb29037085f8c113f84259d2fe5d48ddb1f5836d6169",
+    "fingerprint": "sha256:bc13f850dae7c1ed5fe07ae7a7d66c7ac70e8cccaadd5536d315104778bd3561",
+    "passedAt": "2026-12-25T03:08:27.435631Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ec7a0a68-730b-5c94-ac72-a937508f8303",
+   "toTitle": "Bahn- und Winkelgeschwindigkeit",
+   "to": {
+    "block": "speed-and-force-on-a-carousel",
+    "unitId": "2bc4e833-480f-59f4-a845-ba1d472af754"
+   },
+   "turn": 61,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 52,
+   "goalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "ec7a0a68-730b-5c94-ac72-a937508f8303",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T03:06:45.526Z",
+   "endedAt": "2026-12-25T03:07:51.698Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T03:07:52.204Z",
+   "endedAt": "2026-12-25T03:08:49.627Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5fd45dbc-0eb1-591b-99a9-7386336f1456": "Reibungskräfte qualitativ verstehen",
+  "0a134e40-7270-5acd-9913-5c5ef3190105": "Bleibt der Druckbogen auf seiner Marke?",
+  "ec7a0a68-730b-5c94-ac72-a937508f8303": "Bahn- und Winkelgeschwindigkeit",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "d9a6ea85-f7e8-5cbd-afe9-62596e22040d": "Fall leichter und schwerer Körper vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.7905,
+  "learnerUsd": 0.1184,
+  "totalUsd": 0.9089
+ },
+ "startedAt": "2026-12-25T03:06:45.526Z",
+ "finishedAt": "2026-12-25T03:08:49.627Z",
+ "transcript": [
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reibungskräfte qualitativ verstehen\n\nReibung wird oft einfach als „Bremse“ gesehen. Hier geht es darum, genau zu klären, wann ein Körper haftet, wann er gleitet und wohin die Kraft jeweils zeigt.\n\n**Zwei Züge am Filzstück**\n\nEin Filzstück liegt auf einer waagerechten, ruhenden Holzplatte.\n\n- **Fall 1:** Ein Faden zieht es mit $2\\,\\mathrm N$ nach links, es bleibt liegen.\n- **Fall 2:** Bei stärkerem Zug gleitet es nach links. Dann beträgt die Reibungskraft der Platte auf den Filz $3\\,\\mathrm N$, die Zugkraft des Fadens auf den Filz $5\\,\\mathrm N$.\n\n1. Zeichne für beide Fälle den Reibungspfeil auf dem Filz mit dem Maßstab $1\\,\\mathrm{cm}$ je $1\\,\\mathrm N$, oder beschreibe ihn vollständig.\n2. Erkläre jeweils Reibungsart, Richtung und Wirkung auf die Bewegung.\n3. Welche Aussage über die Haftgrenze erlaubt der erste Versuch?\n\nProbier es einfach mit deiner ersten Idee. Wenn du lieber zuerst eine Erklärung an einem anderen Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec7a0a68-730b-5c94-ac72-a937508f8303"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reibungskräfte qualitativ verstehen\n\nDie Frage dahinter: Wann bleibt eine Kiste auf einem Förderband an ihrem Platz, und wann rutscht sie? Du lernst, **Haftreibung** und **Gleitreibung** zu unterscheiden, die Reibungskraft als Pfeil einzuzeichnen und zu erklären, was sie mit der Bewegung macht.\n\n**Zum Einstieg:** Eine Kiste steht auf einem waagerechten Förderband. Das Band fährt nach rechts an, und die Kiste fährt mit, ohne zu rutschen.\n\n1. Wirkt dabei eine Reibungskraft auf die Kiste? Wenn ja, in welche Richtung?\n2. Ist das Haft- oder Gleitreibung, und woran erkennst du das?\n\nAntworte einfach mit deiner ersten Vermutung und einer kurzen Begründung. Sie muss noch nicht stimmen. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec7a0a68-730b-5c94-ac72-a937508f8303"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ja, es wirkt eine Reibungskraft auf die Kiste, und zwar nach rechts, weil die Kiste beim Anfahren schneller wird und dafür eine Kraft in Fahrtrichtung braucht. Es ist Haftreibung, weil die Kiste nicht rutscht, sich also gegenüber dem Band nicht bewegt, obwohl sie sich gegenüber dem Boden bewegt.",
+   "coach": [
+    "**Das stimmt, und gut begründet.** Die Kiste wird nach rechts schneller, und dafür sorgt hier die Haftreibung des Bandes. Entscheidend für „Haft-“ ist, wie du sagst, dass sich Kiste und Band **gegeneinander** nicht bewegen. Die Bewegung gegenüber dem Boden spielt dafür keine Rolle.\n\nZur Richtung hilft noch ein zweiter Blickwinkel: Wäre das Band völlig glatt, bliebe die Kiste zurück, würde also relativ zum Band nach links rutschen. Die Reibung wirkt dieser **Gleittendenz** entgegen.\n\n**Jetzt ein neuer Fall: Zwei Züge am Filzstück**\n\nEin Filzstück liegt auf einer waagerechten, ruhenden Holzplatte.\n\n- **Fall 1:** Ein Faden zieht es mit 2 N nach links, es bleibt liegen.\n- **Fall 2:** Bei stärkerem Zug gleitet es nach links. Dann beträgt die Reibungskraft der Platte auf den Filz 3 N, die Zugkraft des Fadens auf den Filz 5 N.\n\nDeine Aufgaben:\n\n1. Zeichne für beide Fälle den Reibungspfeil auf dem Filz mit dem Maßstab 1 cm je 1 N (Foto) oder beschreibe ihn vollständig: an welchem Körper und wo er ansetzt, Richtung und Länge.\n2. Erkläre für jeden Fall Reibungsart, Richtung und Wirkung auf die Bewegung. Begründe die Bewegung mit allen waagerechten Kräften auf den Filz.\n3. Was verrät dir Fall 1 über die Haftgrenze, also die größtmögliche Haftreibung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reibungspfeile** (beschrieben, Maßstab 1 cm je 1 N)\n\n- **Fall 1:** Der Pfeil greift am Filzstück an, an seiner Unterseite, wo es die Platte berührt. Er zeigt nach rechts und ist 2 cm lang.\n- **Fall 2:** Gleicher Angriffspunkt, ebenfalls nach rechts, 3 cm lang.\n\n**2. Erklärung**\n\n- **Fall 1:** Es ist Haftreibung, weil sich der Filz gegenüber der Platte nicht bewegt. Waagerecht wirken 2 N Zug nach links und die Reibung nach rechts. Da der Filz in Ruhe bleibt, müssen sich beide ausgleichen: 2 N − 2 N = 0 N. Die Reibung verhindert also, dass er losrutscht.\n- **Fall 2:** Es ist Gleitreibung, weil der Filz über die Platte rutscht. Sie zeigt nach rechts, gegen die Gleitrichtung. Waagerecht wirken 5 N nach links und 3 N nach rechts, es bleiben 2 N nach links. Der Filz wird deshalb nach links schneller. Die Reibung stoppt ihn nicht, sorgt aber dafür, dass er weniger stark beschleunigt als ohne Reibung.\n\n**3. Haftgrenze**\n\nAus Fall 1 weiß ich nur, dass die Haftgrenze mindestens 2 N beträgt, weil die Platte diese 2 N noch aufbringen konnte. Wie groß sie genau ist, sieht man daran nicht. Die Haftreibung ist nämlich nicht immer maximal, sondern nur so groß, wie es gerade zum Ausgleichen nötig ist.",
+   "coach": [
+    "**Alles richtig, stark gelöst.**\n\n- **Pfeile:** Angriffspunkt, Richtung und Länge stimmen in beiden Fällen.\n- **Haften und Gleiten:** Du unterscheidest sie danach, ob sich Filz und Platte gegeneinander bewegen.\n- **Wirkung:** Du hast alle waagerechten Kräfte bilanziert. Im Fall 2 bleiben 2 N nach links, der Filz wird also trotz Reibung schneller.\n- **Haftgrenze:** Fall 1 zeigt nur, dass sie mindestens 2 N beträgt. Genau diese Feinheit wird oft übersehen.\n\n„Reibungskräfte qualitativ verstehen“ ist damit **gemeistert und gespeichert**.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme die Abschlussaufgabe **„Bleibt der Druckbogen auf seiner Marke?“**, eine Prüfungsaufgabe, die du ohne Hilfen löst.\n\nMöchtest du jetzt die Karte üben, oder hast du vorher noch Fragen zur Reibung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0a134e40-7270-5acd-9913-5c5ef3190105"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit **1 fälligen Karte** zu „Haften und Gleiten auf dem Förderband“ ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Danach geht es mit der Abschlussaufgabe **„Bleibt der Druckbogen auf seiner Marke?“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "388dc9c9-4ff5-5a4d-8c23-2336da31938b",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 44,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bleibt der Druckbogen auf seiner Marke?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile A bis D selbstständig und gib sie **zusammen in einem Mal** ab. Hinweise oder Zwischenkontrollen gibt es bis dahin nicht.\n\n---\n\nEine Druckmaschine bewegt eine waagerechte Trägerplatte geradlinig nach links und rechts. Ein dicker Druckbogen liegt lose darauf. Seine Masse beträgt \\(0{,}20\\,\\mathrm{kg}\\). Die Maschinenhalle gilt als Inertialsystem. Rechts zählt positiv. Erde und Platte gleichen ihre senkrechten Kräfte auf den Bogen aus. Ohne ausdrücklich genannten Faden wirkt nur die Platte waagerecht auf den Bogen. Im Modell kann die Haftreibung höchstens \\(0{,}40\\,\\mathrm N\\) betragen. Beim Gleiten beträgt die Reibungskraft \\(0{,}30\\,\\mathrm N\\). Verwende für Kraftpfeile den Maßstab \\(1\\,\\mathrm{cm}\\) je \\(0{,}10\\,\\mathrm N\\). Eine Zeichnung kannst du vollständig als Text abgeben.\n\n**A · Vor dem Druck.** Platte und Bogen fahren gemeinsam nach rechts. Die Beschleunigung der bremsenden Platte beträgt \\(1\\,\\mathrm{m/s^2}\\) nach links. Kann der Druckbogen ohne Verrutschen an seiner Plattenmarke bleiben? Erkläre an den Kontaktflächen, welche Bewegung droht und wie sich die Fahrt des Bogens in der Halle ändert. Zeichne die Reibungskraft auf den Bogen ein. Für die Textabgabe nenne Körper, Angriffspunkt, Richtung und Länge mit Maßstab.\n\n**B · Wie stark darf der Führungsfaden ziehen?** Bei einem neuen Durchlauf fahren beide nach links und sollen gemeinsam mit \\(1{,}5\\,\\mathrm{m/s^2}\\) nach links beschleunigen. Ein waagerechter Führungsfaden zieht den Bogen nach rechts. Welchen größten Zug des Fadens erlaubt die Bedingung, dass der Bogen auf seiner Marke bleibt? Begründe, in welche Richtung der Bogen bei einem etwas stärkeren Zug relativ zur Platte ausweicht.\n\n**C · Rücklauf ohne Faden.** In einem anderen Augenblick fährt der Bogen mit \\(0{,}60\\,\\mathrm{m/s}\\) nach links, die Platte mit \\(0{,}90\\,\\mathrm{m/s}\\) ebenfalls nach links. Wie schnell und in welche Richtung bewegt sich die Unterseite relativ zur Platte? Zeichne den jetzt passenden Reibungspfeil auf dem Bogen ein oder beschreibe ihn mit denselben Angaben wie in A. Entscheide begründet, was mit dem Tempo des Bogens in der Halle geschieht, solange die Platte schneller nach links fährt als er.\n\n**D · Freigabe durch den Sensor?** Ohne Faden meldet der Sensor in einem Augenblick genau gleiche Geschwindigkeiten von Platte und Bogen. „Jetzt bleibt das Druckbild auf jeden Fall an seiner Marke.“ Prüfe das für zwei mögliche Anschlüsse: Die Platte fährt gleichförmig weiter oder sie beschleunigt ab diesem Augenblick mit \\(3\\,\\mathrm{m/s^2}\\) nach rechts. Sage für beide Fälle voraus, ob die bisherige Lage des Bogens auf der Platte erhalten bleibt, und begründe die tatsächliche oder nötige Reibung. Gib bei einsetzendem Gleiten auch Betrag und Richtung der Reibung an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0a134e40-7270-5acd-9913-5c5ef3190105"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec7a0a68-730b-5c94-ac72-a937508f8303"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Von der Prüfungsaufgabe wird nichts bewertet, du kannst sie ein anderes Mal in Ruhe bearbeiten. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bleibt der Druckbogen auf seiner Marke?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Sie läuft wie eine Klassenarbeit: Bearbeite alle Teile selbstständig und gib sie **einmal gesammelt** ab. Vorher gibt es keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Druckmaschine bewegt eine waagerechte Trägerplatte geradlinig nach links und rechts. Ein dicker Druckbogen liegt lose darauf. Seine Masse beträgt \\(0{,}20\\,\\mathrm{kg}\\). Die Maschinenhalle gilt als Inertialsystem. Rechts zählt positiv. Erde und Platte gleichen ihre senkrechten Kräfte auf den Bogen aus. Ohne ausdrücklich genannten Faden wirkt nur die Platte waagerecht auf den Bogen. Im Modell kann die Haftreibung höchstens \\(0{,}40\\,\\mathrm N\\) betragen. Beim Gleiten beträgt die Reibungskraft \\(0{,}30\\,\\mathrm N\\). Verwende für Kraftpfeile den Maßstab \\(1\\,\\mathrm{cm}\\) je \\(0{,}10\\,\\mathrm N\\). Eine Zeichnung kannst du vollständig als Text abgeben.\n\n**A · Vor dem Druck**\nPlatte und Bogen fahren gemeinsam nach rechts. Die Beschleunigung der bremsenden Platte beträgt \\(1\\,\\mathrm{m/s^2}\\) nach links. Kann der Druckbogen ohne Verrutschen an seiner Plattenmarke bleiben? Erkläre an den Kontaktflächen, welche Bewegung droht und wie sich die Fahrt des Bogens in der Halle ändert. Zeichne die Reibungskraft auf den Bogen ein. Für die Textabgabe nenne Körper, Angriffspunkt, Richtung und Länge mit Maßstab.\n\n**B · Wie stark darf der Führungsfaden ziehen?**\nBei einem neuen Durchlauf fahren beide nach links und sollen gemeinsam mit \\(1{,}5\\,\\mathrm{m/s^2}\\) nach links beschleunigen. Ein waagerechter Führungsfaden zieht den Bogen nach rechts. Welchen größten Zug des Fadens erlaubt die Bedingung, dass der Bogen auf seiner Marke bleibt? Begründe, in welche Richtung der Bogen bei einem etwas stärkeren Zug relativ zur Platte ausweicht.\n\n**C · Rücklauf ohne Faden**\nIn einem anderen Augenblick fährt der Bogen mit \\(0{,}60\\,\\mathrm{m/s}\\) nach links, die Platte mit \\(0{,}90\\,\\mathrm{m/s}\\) ebenfalls nach links. Wie schnell und in welche Richtung bewegt sich die Unterseite relativ zur Platte? Zeichne den jetzt passenden Reibungspfeil auf dem Bogen ein oder beschreibe ihn mit denselben Angaben wie in A. Entscheide begründet, was mit dem Tempo des Bogens in der Halle geschieht, solange die Platte schneller nach links fährt als er.\n\n**D · Freigabe durch den Sensor?**\nOhne Faden meldet der Sensor in einem Augenblick genau gleiche Geschwindigkeiten von Platte und Bogen. „Jetzt bleibt das Druckbild auf jeden Fall an seiner Marke.“ Prüfe das für zwei mögliche Anschlüsse: Die Platte fährt gleichförmig weiter oder sie beschleunigt ab diesem Augenblick mit \\(3\\,\\mathrm{m/s^2}\\) nach rechts. Sage für beide Fälle voraus, ob die bisherige Lage des Bogens auf der Platte erhalten bleibt, und begründe die tatsächliche oder nötige Reibung. Gib bei einsetzendem Gleiten auch Betrag und Richtung der Reibung an.\n\n---\n\nSchick mir deine Lösungen zu A bis D, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec7a0a68-730b-5c94-ac72-a937508f8303"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vor dem Druck**\n\n- Für gemeinsames Bremsen braucht der Bogen a = 1 m/s² nach links.\n- Nötige Kraft: F = m·a = 0,20 kg · 1 m/s² = 0,20 N nach links.\n- Das ist kleiner als 0,40 N, **der Bogen bleibt also auf seiner Marke.**\n\nAn der Kontaktfläche droht die Unterseite des Bogens relativ zur Platte nach rechts zu rutschen, weil der Bogen wegen seiner Trägheit weiterfahren will, während die Platte bremst. Die Haftreibung der Platte auf den Bogen wirkt deshalb nach links. Sie ist entgegen der Fahrtrichtung gerichtet, der Bogen wird in der Halle also langsamer.\n\n**Pfeil:** Körper: Druckbogen. Angriffspunkt: Unterseite des Bogens (Kontaktfläche zur Platte). Richtung: links. Länge: 2 cm (≙ 0,20 N).\n\n**B · Führungsfaden**\n\n- Nötige resultierende Kraft: 0,20 kg · 1,5 m/s² = 0,30 N nach links.\n- Der Faden zieht nach rechts, die Haftreibung wirkt nach links: F_R − F_F = 0,30 N, also F_R = 0,30 N + F_F.\n- Bedingung: F_R ≤ 0,40 N, also **F_F ≤ 0,10 N**.\n\nProbe: 0,40 N − 0,10 N = 0,30 N ✓\n\nZieht der Faden etwas stärker, reicht die Haftreibung nicht mehr. Beim Gleiten sind es 0,30 N nach links, die Resultierende nach links ist dann 0,30 N − F_F und damit kleiner als 0,20 N. Der Bogen beschleunigt schwächer nach links als die Platte und **weicht relativ zur Platte nach rechts aus**.\n\n**C · Rücklauf ohne Faden**\n\n- v_rel = v_Bogen − v_Platte = (−0,60 m/s) − (−0,90 m/s) = +0,30 m/s.\n- Die Unterseite bewegt sich also **mit 0,30 m/s nach rechts relativ zur Platte**.\n- Die Gleitreibung wirkt dem entgegen, also nach links.\n\n**Pfeil:** Körper: Druckbogen. Angriffspunkt: Unterseite. Richtung: links. Länge: 3 cm (≙ 0,30 N).\n\nDie Kraft zeigt in die Fahrtrichtung des Bogens, **er wird in der Halle also schneller**, mit a = 0,30 N / 0,20 kg = 1,5 m/s². Die Reibung bremst hier nur die Relativbewegung, nicht den Bogen.\n\n**D · Freigabe durch den Sensor**\n\nDie Aussage stimmt so nicht. Gleiche Geschwindigkeit in einem Augenblick sagt nichts darüber, welche Beschleunigung danach nötig ist.\n\n**Fall 1, gleichförmig weiter:** Der Bogen braucht keine Kraft, die Reibung ist 0 N. Er fährt mit derselben Geschwindigkeit weiter, **die Lage auf der Platte bleibt erhalten**.\n\n**Fall 2, a = 3 m/s² nach rechts:**\n- Zum Mitkommen nötig: 0,20 kg · 3 m/s² = 0,60 N nach rechts.\n- Das ist mehr als die höchstens möglichen 0,40 N, **der Bogen beginnt zu gleiten und die Lage bleibt nicht erhalten**.\n- Gleitreibung: **0,30 N nach rechts**.\n- Beschleunigung des Bogens: 0,30 N / 0,20 kg = 1,5 m/s² nach rechts.\n\nEr bleibt also hinter der Platte zurück und verschiebt sich auf ihr nach links. Dabei nehme ich an, dass die Platte weiter mit 3 m/s² beschleunigt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Die Aufgabe „Bleibt der Druckbogen auf seiner Marke?“ ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Vor dem Druck** | 3 / 3 | Drohendes Rutschen nach rechts, nötige 0,20 N unterhalb der Haftgrenze, vollständig beschriebener Pfeil (2 cm nach links) und Langsamerwerden in der Halle. |\n| **B · Führungsfaden** | 3 / 3 | Haftkraft und Resultierende sauber getrennt, größter Fadenzug 0,10 N, Ausweichen nach rechts richtig begründet. |\n| **C · Rücklauf** | 3 / 3 | 0,30 m/s nach rechts relativ zur Platte, Gleitreibung 3 cm nach links und Schnellerwerden in der Halle. |\n| **D · Sensor** | 3 / 3 | Beide Anschlüsse geprüft: 0 N bei gleichförmiger Fahrt; bei 3 m/s² Haftverlust, weil 0,60 N > 0,40 N, dann 0,30 N Gleitreibung nach rechts. |\n\n**Besonders gelungen** ist dein Satz in C, dass die Reibung die Relativbewegung bremst, nicht den Bogen. Reibung wirkt also nicht immer gegen die Fahrtrichtung in der Halle: In A macht sie den Bogen langsamer, in C schneller.\n\n**Ein kleiner Feinschliff zu B (ohne Abzug):** Du vergleichst die Resultierende mit 0,20 N, was stimmt. Noch direkter ist der Vergleich mit den 0,30 N, die zum Mitbeschleunigen nötig sind. Die Musterlösung argumentiert so: Die linke Kraft reicht nicht, und die Platte läuft unter dem zurückbleibenden Bogen weg.\n\nIn den Ergebnissen und Begründungen stimmt deine Lösung mit der Musterlösung überein.\n\nAls Nächstes ist **Bahn- und Winkelgeschwindigkeit** bei Kreisbewegungen vorgeschlagen. Sollen wir damit weitermachen, oder hast du noch Fragen zum Druckbogen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a134e40-7270-5acd-9913-5c5ef3190105",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ec7a0a68-730b-5c94-ac72-a937508f8303"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bahn- und Winkelgeschwindigkeit\n\nDamit sind wir bei der Einheit „Bahntempo und Kraft auf dem Karussell“.\n\n**Beispiel:** Ein Leuchtpunkt sitzt auf einem Ventilatorflügel, \\(r = 0{,}20\\,\\mathrm m\\) von der Achse entfernt. Für eine Runde braucht er \\(T = 0{,}50\\,\\mathrm s\\) (die **Umlaufdauer**).\n\n- **Bahngeschwindigkeit \\(v\\):** Wie viel Weg legt der Punkt je Zeit zurück? Pro Runde ist es der Kreisumfang:\n  \\(v = \\dfrac{2\\pi r}{T} \\approx 2{,}51\\,\\mathrm{m/s}\\)\n  Ihre Richtung ist **tangential** zum Kreis, also senkrecht zum Radius, in Laufrichtung.\n- **Winkelgeschwindigkeit \\(\\omega\\):** Welchen Winkel überstreicht der Radius je Zeit? Eine volle Runde sind \\(2\\pi\\) im Bogenmaß:\n  \\(\\omega = \\dfrac{2\\pi}{T} = 4\\pi\\,\\mathrm{rad/s}\\)\n- **Zusammenhang:** Im Bogenmaß ist der Winkel „Bogenlänge geteilt durch Radius“. Deshalb ist die Bogenlänge „Winkel mal Radius“, und je Zeit ergibt das \\(v = \\omega r\\).\n\n**Jetzt du: Zwei Markierungen an einer Uhr**\nAuf einem gleichmäßig laufenden Sekundenzeiger liegen zwei Punkte \\(3\\,\\mathrm{cm}\\) und \\(6\\,\\mathrm{cm}\\) von der Achse entfernt. Der Zeiger macht eine Runde pro Minute und läuft im Uhrzeigersinn.\n\n1. Wie groß sind die Winkelgeschwindigkeiten der beiden Punkte? Begründe mit überstrichenem Winkel und Dauer.\n2. Wie groß sind ihre Bahntempi?\n3. In welche Richtung zeigt die Bahngeschwindigkeit der äußeren Marke, wenn der Zeiger gerade nach oben weist? Warum?\n\nVersuch es einfach. Wenn etwas unklar ist, frag vorher nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ec7a0a68-730b-5c94-ac72-a937508f8303",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec7a0a68-730b-5c94-ac72-a937508f8303",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9a6ea85-f7e8-5cbd-afe9-62596e22040d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ec7a0a68-730b-5c94-ac72-a937508f8303",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec7a0a68-730b-5c94-ac72-a937508f8303",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.4
+   }
+  }
+ ]
+}

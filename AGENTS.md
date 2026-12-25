@@ -37,6 +37,13 @@ digest of its block.
 `npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
 `app/` writes the packets for an independent reader.
 
+**Older tasks leave the course without a Land (25 December 2026).** Once every block of a half-year closes
+with its own task, the older tasks that examine the same goals a second time leave the four upper secondary
+views without a Land. The Product Owner sees their list first. In the introductory phase these are 35
+Mathematics and 34 Physics tasks (`withdrawn-national-tasks-20261225.json`). They stay in the catalog, in the
+Länder and as stored results, and a stored plan is read without them. The learning flow of `S1.06` without a
+Land rests on the M9 of its four blocks since then (`nationalBlocks` in `app/scripts/lib/learningFlowInventory.ts`).
+
 ## Work order of 23 December 2026 · Chemistry up to M9
 
 Chemistry takes the same way, side by side with

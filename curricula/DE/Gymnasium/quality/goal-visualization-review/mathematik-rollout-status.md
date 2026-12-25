@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-24T22:21:30.049Z
+Generated: 2026-12-25T03:10:21.568Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
