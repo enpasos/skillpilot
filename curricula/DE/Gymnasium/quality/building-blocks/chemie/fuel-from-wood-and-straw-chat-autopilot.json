@@ -1,0 +1,760 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d1e3e589-8f24-5d2b-90c3-c73abef9c828",
+ "label": "fuel-from-wood-and-straw",
+ "title": "Kraftstoff aus Holz und Stroh",
+ "taskId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+ "contentSha256": "sha256:0d312c72148d459e75997186334a58871f9817a1b4220cef166007f2049ee29b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order fuel-from-wood-and-straw: goals outside the block became active before its closing task: 13e856ab-f7be-53df-a32a-6d6e8242e26c",
+  "pause Kraftstoff aus Holz und Stroh: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 7: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b8d5e9cea5bc8566f721227344046652375964ed7b2abc3a7f18612fdaef785c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8895b78d",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "fuel-from-wood-and-straw"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-8895b78d/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:b7300d8e7d00705a48925c8afa730dc68d92418c721c9f75b65fbe6907976a0e",
+   "sha256": "sha256:2c4599f412a63fcfdc1b49459f6de33414b6a92e618b4d129d9d42bf6612121f",
+   "bytes": 42803,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "abfa609d-9764-5bd8-999c-1d10a7eeac78",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "abfa609d-9764-5bd8-999c-1d10a7eeac78",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "13e856ab-f7be-53df-a32a-6d6e8242e26c"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9319fce6d5ffc36f84a5faef18b911b4ef31cc149b655b2cc093587ef6220f87",
+    "rubricRevision": "sha256:f08e7e8fc6cb9c778a46493ad5af25df8ff0844a557ea6ab368299fa521b9ad9",
+    "fingerprint": "sha256:8fbed009de003d9032397221232c05e35ac6d3521ddd7ecbdd7ebb05945d625d",
+    "passedAt": "2026-12-24T20:02:01.874561Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9319fce6d5ffc36f84a5faef18b911b4ef31cc149b655b2cc093587ef6220f87",
+    "rubricRevision": "sha256:f08e7e8fc6cb9c778a46493ad5af25df8ff0844a557ea6ab368299fa521b9ad9",
+    "fingerprint": "sha256:8fbed009de003d9032397221232c05e35ac6d3521ddd7ecbdd7ebb05945d625d",
+    "passedAt": "2026-12-24T20:02:01.874561Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+   "toTitle": "Fette über Struktur und Eigenschaften erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "abfa609d-9764-5bd8-999c-1d10a7eeac78",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "13e856ab-f7be-53df-a32a-6d6e8242e26c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:59:45.731Z",
+   "endedAt": "2026-12-24T20:01:10.453Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:01:11.860Z",
+   "endedAt": "2026-12-24T20:02:50.149Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "abfa609d-9764-5bd8-999c-1d10a7eeac78": "BTL-Kraftstoffe über Fischer–Tropsch erklären",
+  "87615270-591f-5a0b-901c-83ac9f0884a9": "Was verrät das Gas aus dem Schilf?",
+  "13e856ab-f7be-53df-a32a-6d6e8242e26c": "Übung: BTL-Kraftstoffe über Fischer–Tropsch erklären",
+  "2f3cdec5-f845-5b0f-841e-8b1d47de0281": "Fette über Struktur und Eigenschaften erklären",
+  "9d97f628-c3ea-5dc0-8723-b17b16297af3": "Transesterifizierung planen"
+ },
+ "cost": {
+  "coachUsd": 0.6694,
+  "learnerUsd": 0.1765,
+  "totalUsd": 0.8459
+ },
+ "startedAt": "2026-12-24T19:59:45.731Z",
+ "finishedAt": "2026-12-24T20:02:50.149Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: BTL-Kraftstoffe über Fischer–Tropsch erklären\n\nSchön, dass du weitermachst. Es geht darum, wie aus einem Strohballen Diesel wird. Die Fabrik presst dabei kein Öl aus dem Stroh. Sie zerlegt das Stroh und baut daraus neue Kohlenwasserstoffe auf.\n\n**Kurz erklärt**\n1. **Vergasung:** Stroh reagiert bei großer Hitze mit Wasserdampf und wenig Sauerstoff. Für eine vollständige Verbrennung reicht der Sauerstoff nicht. Es entsteht Synthesegas aus CO und H₂.\n2. **Reinigung:** Schwefelverbindungen blockieren die Oberfläche des Eisenkatalysators. Deshalb reinigt man das Gas vor der Synthese.\n3. **Einstellung:** Für lange Alkane braucht man etwas mehr als 2 H₂ je CO. Dazu reagiert ein Teil des CO mit Wasserdampf: CO + H₂O ⇌ CO₂ + H₂. Das CO₂ wird abgetrennt.\n4. **Fischer-Tropsch-Synthese:** An heißem Eisen unter erhöhtem Druck wachsen aus CO und H₂ neue Ketten. Ein Beispiel ist 16 CO + 33 H₂ → C₁₆H₃₄ + 16 H₂O. Für ein Alkan mit k Kohlenstoffatomen braucht man 2k+1 H₂ je Kette.\n5. **Aufarbeitung:** Man trennt das Wasser ab. Die fraktionierte Destillation liefert die Dieselfraktion. Zu lange Ketten, also Wachs, werden gecrackt, und das Gemisch wird erneut getrennt.\n\n**Deine Aufgabe: „Gas aus Nussschalen“**\n\nEine Fabrik will aus Haselnussschalen flüssige Kraftstoffe herstellen. Hinter dem Vergaser misst man im Gas noch Schwefelverbindungen. Für die folgenden Rechnungen zählen aus einer Portion nur 39 mol CO und 54 mol H₂. Alle Mengen sind Modelldaten.\n\na) Wie gewinnt die Fabrik aus den Schalen dieses Gas? Erkläre, warum die Fabrik das Gas vor der Fischer-Tropsch-Synthese an Eisen reinigen muss.\n\nb) Zur Einstellung reagieren unter dem Strich 9 mol Kohlenstoffmonooxid mit Wasserdampf. Wie ändern sich die Stoffmengen beider Gase? Prüfe, ob sie danach genau für die folgende ideale Synthese ohne Rest reichen. Zähle dazu auch die Atome auf beiden Seiten. Wie viel Decan und Wasser entstehen im Modell?\n\n 10 CO + 21 H₂ → C₁₀H₂₂ + 10 H₂O\n\nc) In der Fabrik findet man nach der Synthese auch kürzere Ketten und Wachs. Widerspricht das deiner Rechnung? Erkläre, wie man die Fraktion abtrennt, die Decan enthält, und wie man aus dem Wachs kürzere Kohlenwasserstoffe gewinnt.\n\nDu kannst in Ruhe schreiben, in eigenen Worten und Schritt für Schritt. Wenn du an einer Stelle hängst, sag Bescheid. Dann erkläre ich dir die Lücke noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "abfa609d-9764-5bd8-999c-1d10a7eeac78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "abfa609d-9764-5bd8-999c-1d10a7eeac78",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "abfa609d-9764-5bd8-999c-1d10a7eeac78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Fabrik vergast die Nussschalen bei hoher Temperatur mit Wasserdampf und wenig Sauerstoff. Der Sauerstoff reicht nicht für eine vollständige Verbrennung, deshalb entsteht Synthesegas aus CO und H₂. Schwefelverbindungen im Gas blockieren die Oberfläche des Eisenkatalysators (Katalysatorgift). Dann können CO und H₂ dort nicht mehr reagieren, und die Synthese bricht ein. Darum reinigt man das Gas vorher.\n\n**b)** Ausgangsmenge: 39 mol CO und 54 mol H₂.\nEinstellung: CO + H₂O ⇌ CO₂ + H₂, 9 mol CO reagieren.\n- CO: 39 − 9 = 30 mol\n- H₂: 54 + 9 = 63 mol\n- Dazu entstehen 9 mol CO₂, das abgetrennt wird.\n\nPrüfung für 10 CO + 21 H₂ → C₁₀H₂₂ + 10 H₂O:\nVerhältnis CO : H₂ = 10 : 21. Für 30 mol CO brauche ich den Faktor 3, also 3 · 21 = 63 mol H₂. Das passt genau zu 63 mol H₂. Es bleibt also nichts übrig.\n\nAtomzählung für einen Formelumsatz:\n- links: C 10, H 42 (21 · 2), O 10\n- rechts: C 10 (in C₁₀H₂₂), H 22 + 20 = 42 (10 H₂O), O 10 (in H₂O)\nBeide Seiten stimmen.\n\nProdukte (Faktor 3):\n- Decan: 3 · 1 = 3 mol C₁₀H₂₂\n- Wasser: 3 · 10 = 30 mol H₂O\n\nKontrolle: C: 30 links, 3 · 10 = 30 rechts. O: 30 links, 30 in H₂O rechts. H: 126 links, 3 · 22 + 30 · 2 = 66 + 60 = 126 rechts. Passt.\n\n**c)** Nein, das ist kein Widerspruch. Die Gleichung zeigt nur die ideale Synthese mit einem einzigen Produkt, nämlich Decan. In der Realität wachsen die Ketten an der Katalysatoroberfläche zufällig und brechen unterschiedlich früh ab. Deshalb entsteht ein Gemisch aus kurzen Ketten, Decan, längeren Ketten und Wachs.\n\nAbtrennung: Zuerst trennt man das Wasser ab, weil es sich nicht mit den Kohlenwasserstoffen mischt. Dann trennt man die Kohlenwasserstoffe durch fraktionierte Destillation nach den Siedetemperaturen. Decan steckt in der Fraktion, die im passenden Siedebereich übergeht, also bei der Diesel- bzw. Mitteldestillat-Fraktion.\n\nWachs: Die langen Ketten werden gecrackt, also bei hoher Temperatur und mit Katalysator in kürzere Kohlenwasserstoffe gespalten. Danach trennt man das Gemisch erneut durch Destillation.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „BTL-Kraftstoffe über Fischer–Tropsch erklären“ ist gemeistert und gespeichert. Das war eine sehr saubere Abgabe.\n\n**Was überzeugt hat**\n- **Teil a:** Du hast die Vergasung mit Wasserdampf und zu wenig Sauerstoff richtig beschrieben. Die Schwefelverbindungen hast du als Gift für den Eisenkatalysator erkannt, der Grund für die Gasreinigung stimmt also.\n- **Teil b:** Aus 30 mol CO und 63 mol H₂ ergibt sich das Verhältnis 10 : 21 mit dem Faktor 3. Beide Gase reichen also genau, und es bleibt kein Rest. Du hast die Atome auf beiden Seiten gezählt, links wie rechts C 10, H 42 und O 10. Die Produkte stimmen: 3 mol Decan und 30 mol Wasser. Die Kontrolle für den dreifachen Umsatz war ein guter Zusatz.\n- **Teil c:** Du hast erklärt, warum das Produktgemisch der Decangleichung nicht widerspricht. Die Gleichung ist ein Idealmodell mit nur einem Produkt, real wachsen die Ketten unterschiedlich lang. Destillation und Cracken hast du in ihren Aufgaben richtig getrennt.\n\n**Ein kleiner Hinweis:** Decan (Siedepunkt etwa 174 °C) liegt eher im Bereich Kerosin und leichter Mitteldestillate als beim typischen Diesel. Das ändert nichts an deiner Argumentation.\n\nAls Nächstes steht eine Prüfung an: „Übung: BTL-Kraftstoffe über Fischer–Tropsch erklären“. Sie besteht aus zwei Fällen, die du allein bearbeitest und einmal vollständig abgibst. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "abfa609d-9764-5bd8-999c-1d10a7eeac78",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "abfa609d-9764-5bd8-999c-1d10a7eeac78",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13e856ab-f7be-53df-a32a-6d6e8242e26c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13e856ab-f7be-53df-a32a-6d6e8242e26c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fall 1**\n\n**Schritte und Funktion**\n1. **Vergasung:** Restholz reagiert bei hoher Temperatur mit Wasserdampf und wenig Sauerstoff. Für eine vollständige Verbrennung reicht der Sauerstoff nicht. Die Biomasse wird in Synthesegas (CO und H₂) zerlegt, dazu kommen Verunreinigungen.\n2. **Reinigung:** Schwefelverbindungen und andere Verunreinigungen sind Katalysatorgifte. Sie blockieren die Katalysatoroberfläche und werden deshalb entfernt.\n3. **Einstellung H₂/CO:** Für Alkane braucht man etwa 2 H₂ je CO, genauer (2n+1)/n. Dazu wandelt man mit der Wassergas-Shift-Reaktion CO + H₂O ⇌ CO₂ + H₂ einen Teil des CO um. Das CO₂ wird abgetrennt.\n4. **Fischer-Tropsch-Synthese:** An einem Katalysator (z. B. Eisen) bei hoher Temperatur und erhöhtem Druck wachsen aus CO und H₂ Kohlenwasserstoffketten, dabei entsteht Wasser.\n5. **Abtrennung und Aufarbeitung:** Man trennt das Wasser ab und zerlegt die Kohlenwasserstoffe durch fraktionierte Destillation nach den Siedetemperaturen. Zu lange Ketten (Wachs) werden durch Hydrocracken in kürzere gespalten. Isomerisieren verzweigt Ketten und verbessert die Eigenschaften des Kraftstoffs. Danach trennt man erneut. So erhält man die Kraftstofffraktionen.\n\n**Bilanz Octanmodell:** 8 CO + 17 H₂ → C₈H₁₈ + 8 H₂O\n- links: C 8, H 17·2 = 34, O 8\n- rechts: C 8, H 18 + 8·2 = 34, O 8\n\nDie Bilanz stimmt für C, H und O.\n\n**Rechnung (20 mol CO, 44 mol H₂):**\n- CO: 20 mol / 8 = 2,5 Formelumsätze\n- H₂: 44 mol / 17 ≈ 2,59 Formelumsätze\n- Der kleinere Wert gehört zu CO. **CO ist limitierend**, es reagiert vollständig, also 2,5 Formelumsätze.\n- Octan: 2,5 mol C₈H₁₈\n- Wasser: 2,5 · 8 = 20 mol H₂O\n- H₂-Verbrauch: 2,5 · 17 = 42,5 mol, **H₂-Rest: 44 − 42,5 = 1,5 mol**\n- Kontrolle O: 20 mol O in CO, 20 mol O in H₂O. Passt.\n\n**Gemisch und Aufarbeitung:** Die Gleichung ist ein Idealmodell mit nur einem Produkt. Real wachsen die Ketten an der Katalysatoroberfläche statistisch und brechen unterschiedlich früh ab. Es entsteht ein Gemisch aus kurzen Ketten, Benzin-, Kerosin- und Dieselbereich sowie Wachs. Daher braucht man Wasserabtrennung, Destillation, Cracken und Isomerisieren. Das Wasser mischt sich nicht mit den Kohlenwasserstoffen und lässt sich abtrennen.\n\n**Abgrenzung**\n- **BTL** (Biomass-to-Liquid) geht über Vergasung und Fischer-Tropsch-Synthese. Es werden also neue Kohlenwasserstoffe aus CO und H₂ aufgebaut. **Pflanzenöl** ist gepresstes Triglyceridöl. **FAME-Biodiesel** entsteht durch Umesterung dieser Triglyceride mit Alkohol. Beide werden nicht über Synthesegas hergestellt.\n- **Generation 1** nutzt Zucker, Stärke oder Speiseöl aus Nahrungspflanzen. Hier geht es um **Generation 2**, also lignocellulosische Reststoffe wie Restholz. Der Unterschied liegt im Rohstoff: Reststoff gegenüber Nahrungspflanze.\n\n**Prüfung „Zweite Generation ist immer CO₂-neutral“:** Das stimmt nicht. Das CO₂ aus der Verbrennung wurde zwar vorher von der Pflanze aufgenommen, aber eine Ökobilanz (LCA) muss mehr berücksichtigen:\n- Regeneration der Biomasse (der Wald muss nachwachsen)\n- Transport\n- Energie für den Prozess (kommt sie aus fossilen Quellen?)\n- Landnutzungs- und Opportunitätseffekte\n- Nebenprodukte\n- die Systemgrenze\n\nDas CO₂ aus der Shift-Reaktion entweicht außerdem, wenn es nicht gespeichert wird. Die Bilanz kann niedrig sein, ist aber nicht automatisch neutral.\n\n**Fall 2**\n\n**Name:** Kohle als Rohstoff ergibt **CTL** (Coal-to-Liquid), nicht BTL. Der Name „BTL-Diesel“ ist falsch. Ob das Gemisch Diesel enthält, hängt von der Aufarbeitung ab. Es ist ein FT-Gemisch aus mehreren Fraktionen.\n\n**Ideale Bilanz** (Octanmodell, 20 mol CO + 34 mol H₂):\n- CO: 20/8 = 2,5\n- H₂: 34/17 = 2,0\n- **H₂ ist limitierend** und reagiert vollständig, also 2,0 Formelumsätze.\n- Octan: 2,0 mol C₈H₁₈\n- Wasser: 2,0 · 8 = 16 mol H₂O\n- CO-Verbrauch: 16 mol, **CO-Rest: 4 mol**\n- Kontrolle: C 16 in Octan, 16 in CO. H: 2·18 + 16·2 = 68 = 34·2. O: 16 = 16. Passt.\n\nDas Verhältnis H₂/CO ist mit 1,7 zu klein (nötig wären 17/8 ≈ 2,13). Man müsste zuerst per Shift-Reaktion CO umsetzen. Dabei entsteht CO₂.\n\n**Klimafazit:** „Klimaneutral“ ist nicht begründet. Der Kohlenstoff stammt aus fossiler Kohle, die lange im Boden gebunden war. Bei der Nutzung des Kraftstoffs gelangt dieses CO₂ zusätzlich in die Atmosphäre. Dazu kommt das CO₂ aus der Shift-Reaktion und aus der Prozessenergie. Ein Ausgleich durch nachwachsende Biomasse fehlt. Nur mit nachgewiesener CO₂-Abscheidung und -Speicherung wäre die Bilanz besser, aber auch dann nicht automatisch neutral. Der Anbieter müsste eine vollständige Ökobilanz mit Systemgrenze vorlegen.\n\nDas ist meine vollständige Abgabe für beide Fälle.",
+   "coach": [
+    "Du hast die Prüfung mit **8 von 8 Punkten** bestanden. Sie ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n- **Verfahrensschritte (2/2):** Du hast Vergasung, Reinigung, Einstellung von H₂/CO, Fischer-Tropsch-Synthese und Aufarbeitung mit ihren Funktionen erklärt. Du hast kein reines Octanprodukt behauptet, sondern das reale Gemisch begründet.\n- **Octanbilanz (2/2):** Du hast 8 CO + 17 H₂ → C₈H₁₈ + 8 H₂O für C, H und O geprüft. CO limitiert, es entstehen 2,5 mol Octan und 20 mol Wasser, und 1,5 mol H₂ bleiben übrig. Das entspricht der Musterlösung.\n- **Abgrenzung (2/2):** Du hast BTL von Pflanzenöl/FAME und von Generation 1 getrennt. Du hast erklärt, dass Generation 2 nicht automatisch CO₂-neutral ist, und dafür die LCA-Faktoren genannt.\n- **Kohlefall (2/2):** Kohle führt zu CTL, nicht zu BTL. H₂ limitiert, es entstehen 2 mol Octan und 16 mol Wasser, und 4 mol CO bleiben übrig. Das Klimafazit war gut begründet: Die Fischer-Tropsch-Synthese ändert nichts daran, dass der Rohstoff fossil ist, und sie belegt keine Ökobilanz.\n\nZwei Dinge fand ich besonders gut. Du hast jede Bilanz mit einer Kontrolle über C, H und O abgesichert. Außerdem hast du das H₂/CO-Verhältnis von 1,7 mit dem Bedarf von etwa 2,13 verglichen.\n\nAls Nächstes steht die Prüfung **„Was verrät das Gas aus dem Schilf?“** an. Sie umfasst drei Teile (A, B, C) mit 20 Punkten. Geht es für dich damit weiter, oder möchtest du vorher noch Fragen zur eben bestandenen Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "13e856ab-f7be-53df-a32a-6d6e8242e26c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13e856ab-f7be-53df-a32a-6d6e8242e26c",
+      "expectedStateVersion": 9,
+      "earnedPoints": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13e856ab-f7be-53df-a32a-6d6e8242e26c",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 22.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das war eine starke Einheit. Beide Ziele sind gespeichert: die Erklärung der BTL-Kraftstoffe und die Prüfung dazu mit 8 von 8 Punkten.\n\nWenn du weitermachst, startest du auf skillpilot.com mit „Lernen starten“. Bis dahin!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Was verrät das Gas aus dem Schilf?\n\nDieses Lernziel ist eine Prüfung. Sie läuft wie eine schriftliche Klausur: Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher bespreche ich keine Teilaufgabe und gebe keine Hinweise. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nIm Modell einer Fabrik wird trockenes Schilf zu Ballen gepresst. Aus der Fabrik kommen unter anderem flüssige Kraftstoffe und festes Wachs. Zwischen der Presse und dem Behälter, in dem an Cobalt die Fischer-Tropsch-Synthese abläuft, findet man eine Gasleitung. Alle Angaben zur Fabrik sind erfunden.\n\n**A · Die Leitung zum Cobalt**\n\nVerfolge ein Kohlenstoffatom aus dem Schilf, das später in einem Wachsmolekül steckt. Erkläre, was mit dem Pflanzenmaterial in der Presse und im Vergaser geschieht und wie am Cobalt aus den Gasen die Wachskette entsteht. Nenne die Bedingungen im Vergaser.\n\nEine Portion Gas enthält im Rechenmodell vor der Einstellung nur 250 mol CO, 320 mol H₂ und 23 mol CO₂. Nach der Einstellung findet man 84 mol CO₂. Bis zu dieser Messung kommt nur Wasserdampf hinzu. Nichts wird abgetrennt. Es läuft nur die umkehrbare Reaktion von Kohlenstoffmonooxid mit Wasserdampf ab.\n\nWie viel Kohlenstoffmonooxid hat unter dem Strich reagiert? Leite aus den Messwerten mit der Reaktionsgleichung her, welche Stoffmengen an Kohlenstoffmonooxid und Wasserstoff jetzt vorliegen. Vergleiche das Verhältnis von Wasserstoff zu Kohlenstoffmonooxid vor und nach der Einstellung mit dem Bedarf für lange Alkanketten.\n\nNach der Messung werden Kohlenstoffdioxid und übriger Wasserdampf abgetrennt. Auf einem Rechenblatt steht: „Aus dem gesamten verbliebenen Gas entstehen ohne Rest 7 mol C₂₇H₅₆ und als einziges weiteres Produkt Wasser.“ Prüfe diese ideale Synthesebilanz für alle drei Atomsorten. Gib an, wie viel Wasser entstehen müsste. Um wie viel müsste sich bei gleicher Menge Kohlenstoffmonooxid die eingesetzte Stoffmenge an Wasserstoff für dieses Ergebnis ändern?\n\n**B · Die Probe aus einer anderen Schicht**\n\nIn einer vereinfachten Probe der Kohlenwasserstoffe liegen gleiche Stoffmengen zweier unverzweigter Alkane vor. Das eine hat 13, das andere 25 Kohlenstoffatome je Molekül. Im Modell gehören nur Moleküle mit 14 bis 20 Kohlenstoffatomen zur Dieselfraktion.\n\nEine Schülerin schreibt: „Im Mittel sind es 19 Kohlenstoffatome pro Molekül. Beim Destillieren müsste deshalb die ganze Probe in der Dieselfraktion landen.“ Prüfe die Rechnung und den Schluss. Erkläre, was die fraktionierte Destillation hier tatsächlich trennt und wie die Fabrik aus dem höher siedenden Anteil doch noch eine Dieselfraktion herstellen und abtrennen kann.\n\n**C · Wo soll die Gasreinigung sitzen?**\n\nIn einer weiteren Modellanlage strömt aus zwei Vergasern Gas mit Spuren von Schwefelverbindungen in eine gemeinsame Leitung. Sie führt zur Fischer-Tropsch-Synthese. Dort dient Cobalt als Katalysator. Wie bei Eisen können sich die Verunreinigungen an der Oberfläche des Cobalts festsetzen. Die Fabrik kann das Gas an einer einzigen Stelle reinigen. Wo sollte sie das tun? Begründe mit dem Weg beider Gasströme und der Wirkung der Verunreinigungen. Erkläre auch, was Cobalt als Katalysator leistet und ob es dabei verbraucht wird.\n\n---\n\nDu kannst schriftlich antworten oder deine Antworten sprechen. Schick deine Bearbeitung gern in einem Rutsch. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Was verrät das Gas aus dem Schilf?“**\n\n**A · Die Leitung zum Cobalt**\n\n*Weg des Kohlenstoffatoms:*\n- Im Schilf steckt das C-Atom in Cellulose und Lignin, also in organischen Molekülen mit C, H und O.\n- In der Presse wird das Material nur mechanisch verdichtet. Es ist ein physikalischer Vorgang, die Stoffe bleiben chemisch gleich.\n- Im Vergaser wird die Biomasse bei hoher Temperatur (etwa 800–1500 °C) mit wenig Sauerstoff und/oder Wasserdampf teilweise oxidiert. Die Zufuhr ist begrenzt, damit nicht alles zu CO₂ verbrennt. Der Druck liegt je nach Bauart zwischen etwa 1 bar und einigen MPa.\n- Das C-Atom landet überwiegend in CO. Dazu entsteht H₂, daneben etwas CO₂. Zusammen heißt das Gemisch Synthesegas.\n- Am Cobalt werden CO und H₂ an der Oberfläche adsorbiert. Das CO wird dort in C-Bausteine (CH₂-Gruppen) umgewandelt und mit H hydriert. Der Sauerstoff verlässt als H₂O.\n- Die Bausteine verknüpfen sich Schritt für Schritt zur Kette (bei etwa 200–240 °C und 20–40 bar). Bei genügender Länge löst sich die Kette als Alkan (Wachs) ab.\n- Gleichung: n CO + (2n+1) H₂ → CₙH₂ₙ₊₂ + n H₂O\n\n*Rechnung zur Einstellung (Wassergas-Shift):* CO + H₂O ⇌ CO₂ + H₂\n- CO₂ ist von 23 mol auf 84 mol gestiegen, also sind 84 − 23 = **61 mol CO₂** neu entstanden.\n- Das Verhältnis der Reaktionsgleichung ist 1:1:1:1. Also haben **61 mol CO** reagiert, und es sind 61 mol H₂ entstanden.\n- CO: 250 − 61 = **189 mol**\n- H₂: 320 + 61 = **381 mol**\n- Verhältnis H₂ : CO vorher 320/250 = **1,28**, nachher 381/189 ≈ **2,02**.\n- Bedarf für lange Alkane: (2n+1)/n, für n = 27 sind das 55/27 ≈ 2,04. Es gilt also etwa 2:1. Vorher war zu wenig H₂ da, nach der Einstellung passt es fast.\n\n*Prüfung der Bilanz (7 mol C₂₇H₅₆ + nur Wasser aus 189 mol CO und 381 mol H₂):*\n- C: 7 · 27 = 189 mol C, und es sind 189 mol CO da. ✓\n- O: 189 mol O aus CO müssen in 189 mol H₂O stecken. ✓ Es müssten also **189 mol Wasser** entstehen.\n- H: Produkte 7 · 56 = 392 H plus 189 · 2 = 378 H, zusammen 770 H, das sind 385 mol H₂. Vorhanden sind aber 381 mol H₂ = 762 H. ✗\n- Die Aussage stimmt also für C und O, aber nicht für H. Es fehlen 8 H-Atome.\n- Kontrolle mit der Gleichung: 27 CO + 55 H₂ → C₂₇H₅₆ + 27 H₂O. Mal 7 ergibt 189 CO + 385 H₂.\n- Bei gleicher CO-Menge müsste die H₂-Menge um **4 mol auf 385 mol erhöht** werden.\n\n**B · Die Probe aus einer anderen Schicht**\n\n- Rechnung: (13 + 25)/2 = 19. Bei gleichen Stoffmengen ist das als Mittelwert richtig.\n- Der Schluss ist falsch. Es gibt kein Molekül mit 19 C-Atomen. Die Probe besteht nur aus C₁₃ und C₂₅, und beide liegen außerhalb von 14–20. Der Mittelwert sagt nichts über die einzelnen Moleküle.\n- Die fraktionierte Destillation trennt nach Siedetemperatur, also nach Kettenlänge, und damit die einzelnen Stoffe. Sie trennt nicht nach dem Mittelwert. C₁₃ siedet niedriger und kommt in eine leichtere Fraktion, C₂₅ siedet höher und bleibt im Rückstand. Die Dieselfraktion bliebe in diesem Modell leer.\n- Aus dem höher siedenden Anteil macht die Fabrik durch **Cracken** (Hydrocracken, mit Katalysator, Wärme und H₂) kürzere Moleküle. Beispiel: C₂₅H₅₂ + H₂ → C₁₀H₂₂ + C₁₅H₃₂. Danach wird erneut destilliert, und die C₁₄–C₂₀-Moleküle werden als Dieselfraktion abgetrennt.\n\n**C · Wo soll die Gasreinigung sitzen?**\n\n- Die Reinigung gehört in die **gemeinsame Leitung** nach dem Zusammenfluss der beiden Gasströme und **vor den Fischer-Tropsch-Reaktor**.\n- Begründung: Beide Ströme laufen durch dieses Stück, also reicht eine einzige Anlage für beide Vergaser. Sie muss vor dem Cobalt sitzen, weil die Schwefelverbindungen sich an der Cobaltoberfläche festsetzen und aktive Zentren blockieren. Der Katalysator wird dadurch vergiftet und verliert an Wirkung. Eine Reinigung nach dem Reaktor käme zu spät.\n- Cobalt als Katalysator senkt die Aktivierungsenergie, indem er einen Reaktionsweg über die Oberfläche eröffnet. Dort werden CO und H₂ aktiviert und die Ketten aufgebaut. Die Reaktion läuft dadurch bei milderen Bedingungen schneller ab.\n- Das Gleichgewicht verschiebt er nicht. Er wird nicht verbraucht, sondern liegt nach jedem Zyklus wieder unverändert vor. Er kann nur durch Gifte oder Verschmutzung an Wirkung verlieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **20 von 20 Punkten** bestanden. Ich habe sie als bestanden gewertet und gespeichert.\n\n**Bewertung nach Kriterien**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 · Weg des Kohlenstoffatoms | 4/4 | Du hast den Weg von der mechanischen Verdichtung in der Presse über die Vergasung zu CO und H₂ bis zum Kettenaufbau am Cobalt erklärt. Du hast auch die Vergaserbedingungen genannt: Hitze, wenig Sauerstoff, Wasserdampf. |\n| A2 · Einstellung des Gases | 4/4 | Aus dem CO₂-Zuwachs von 61 mol hast du 189 mol CO und 381 mol H₂ hergeleitet. Die Verhältnisse 1,28 und 2,02 hast du richtig mit dem Bedarf von etwa 2,04 verglichen. |\n| A3 · Synthesebilanz | 4/4 | Du hast C, O und H geprüft: C und O stimmen, bei H fehlen 8 Atome. Es müssten 189 mol Wasser entstehen, und die H₂-Menge muss um 4 mol auf 385 mol steigen. |\n| B · Dieselfraktion | 4/4 | Den Mittelwert 19 hast du bestätigt. Du hast erkannt, dass keines der beiden Moleküle (C₁₃, C₂₅) im Dieselbereich liegt. Als Weg zum Diesel nennst du Cracken mit erneutem Destillieren. |\n| C · Gasreinigung | 4/4 | Du hast die gemeinsame Leitung vor dem Reaktor gewählt und mit der Vergiftung der Cobaltoberfläche durch beide Gasströme begründet. Cobalt beschleunigt die Reaktion und wird nicht verbraucht. |\n\n**Vergleich mit der Musterlösung**\n\n- **Teil A:** Deine Herleitung stimmt mit der Musterlösung überein. Sie schließt mit der ausgeglichenen Gleichung 189 CO + 385 H₂ → 7 C₂₇H₅₆ + 189 H₂O. Dein Kontrollweg über 27 CO + 55 H₂ → C₂₇H₅₆ + 27 H₂O, multipliziert mit 7, führt zum selben Ergebnis.\n- **Teil B:** Die Musterlösung wählt als Cracking-Beispiel C₂₅ → C₁₇ + C₈. Dein Beispiel C₂₅ → C₁₀ + C₁₅ ist gleichwertig, weil auch dabei ein Stück im Dieselbereich entsteht.\n- **Teil C:** Deine Begründung ist ausführlicher als die Musterlösung. Du erwähnst zusätzlich, dass eine Reinigung nach dem Reaktor zu spät käme und dass Cobalt das Gleichgewicht nicht verschiebt.\n\nDu kannst jetzt Fragen zur Aufgabe, zur Bewertung oder zur Musterlösung stellen. Du kannst auch nach einem nächsten Schritt fragen. Gerade ist kein weiteres Lernziel direkt freigegeben. Soll ich schauen, wie es weitergehen kann, oder möchtest du erst noch etwas besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "87615270-591f-5a0b-901c-83ac9f0884a9",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 26.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Beim Cracken habe ich als Beispiel C₂₅H₅₂ + H₂ → C₁₀H₂₂ + C₁₅H₃₂ geschrieben. Muss beim Hydrocracken immer H₂ verbraucht werden, oder entstehen bei normalem katalytischem Cracken auch Alkene, sodass man gar keinen Wasserstoff braucht?\n\nDanach möchte ich heute gern noch mit dem nächsten Thema weitermachen. Schau bitte, wie es weitergehen kann.",
+   "coach": [
+    "**Zu deiner Frage:** Dein Beispiel ist als Hydrocracken korrekt. C₂₅H₅₂ + H₂ → C₁₀H₂₂ + C₁₅H₃₂ geht bei C (25) und H (54 auf beiden Seiten) auf. Hydrocracken verbraucht aber nicht zwingend H₂ in jeder Gleichung. Es läuft definitionsgemäß unter H₂-Druck mit einem Katalysator, der Hydrierung und Spaltung verbindet, und liefert gesättigte Produkte.\n\nBeim normalen katalytischen oder thermischen Cracken braucht man keinen Wasserstoff. Eine C–C-Bindung bricht, und das H-Atom-Defizit steckt danach in einem Alken:\n\nC₂₅H₅₂ → C₁₀H₂₂ + C₁₅H₃₀\n\nAuch hier stimmt die Bilanz: C 25 = 10 + 15 und H 52 = 22 + 30. Du bekommst ein Alkan und ein Alken. Die Alkene sind als Ausgangsstoffe für Kunststoffe nützlich. Als Dieselkraftstoff sind sie weniger gut geeignet, weil sie reaktiver und weniger lagerstabil sind. Deshalb nimmt man für Diesel oft Hydrocracken, das gesättigte Produkte liefert. Dein Schluss „ohne H₂ entstehen Alkene“ ist also richtig.\n\n---\n\n**Wie es weitergehen kann:** Gerade ist kein einzelnes Lernziel automatisch ausgewählt. Du entscheidest, in welchem Lernbereich es weitergeht. Zur Auswahl stehen:\n\n1. **Fette und Kraftstoffe.** Das ist der Bereich, in dem du gerade gearbeitet hast. Er passt thematisch am besten.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie**, die allgemeine Wurzel des gesamten Chemie-Curriculums.\n\nWelchen Bereich möchtest du? Ich würde mit **Fette und Kraftstoffe** weitermachen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das war eine hilfreiche Erklärung! Dann ist klar: Ohne H₂ entstehen beim normalen Cracken Alkene, und fürs Hydrocracken braucht man Wasserstoff, dafür sind die Produkte gesättigt.\n\nIch möchte gern mit **Fette und Kraftstoffe** weitermachen, so wie du es empfiehlst.",
+   "coach": [
+    "Zuerst rendere ich das Bild zum Lernziel (neues Paar).",
+    "Dein aktives Lernziel: Fette über Struktur und Eigenschaften erklären\n\n**Der Einstieg:** In der Küche hast du bei 20 °C zwei pflanzliche Produkte vor dir. Das Olivenöl läuft vom Löffel, das Kokosfett musst du abstechen. Warum ist das eine flüssig und das andere fest?\n\nKurz zum Aufbau, den du dafür brauchst:\n\n- **Glycerin** ist ein Alkohol mit drei OH-Gruppen: HO–CH₂–CH(OH)–CH₂–OH.\n- Jede OH-Gruppe kann mit einer **Fettsäure** reagieren. Das sind Carbonsäuren mit meist langer Kohlenwasserstoffkette.\n- Reagieren alle drei Gruppen, werden drei Wassermoleküle frei. Am Glycerin sitzen dann drei Fettsäurereste, jeweils über eine Estergruppe –O–CO–. Das ist ein **Triacylglycerid**. Die drei Reste können verschieden sein.\n- Eine Kette ist **gesättigt**, wenn sie nur C–C-Einfachbindungen hat. Schon eine C=C-Doppelbindung macht sie **ungesättigt**.\n- Bei einer **cis**-Doppelbindung knickt die Kette ab. Bei **trans** bleibt sie fast gestreckt.\n\n**Deine Aufgabe zum Einstieg:** Was glaubst du, warum Olivenöl bei 20 °C flüssig und Kokosfett fest ist? Denk an die Ketten und daran, wie dicht sie nebeneinanderliegen können. Schreib einfach auf, was dir dazu einfällt, auch wenn es nur eine Idee ist.\n\nWenn dir etwas davon neu ist, sag es gern. Dann erkläre ich es dir an einem Beispiel, bevor du dich an die Aufgabe machst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:42e4456a-65c9-50c8-8dea-9730227f169b"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9d97f628-c3ea-5dc0-8723-b17b16297af3"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2.5
+   }
+  }
+ ]
+}

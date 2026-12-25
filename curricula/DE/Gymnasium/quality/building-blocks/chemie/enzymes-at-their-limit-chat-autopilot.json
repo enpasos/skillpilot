@@ -1,0 +1,810 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "579888ea-6433-51ba-a5ce-701fbe329574",
+ "label": "enzymes-at-their-limit",
+ "title": "Enzyme an ihrer Grenze",
+ "taskId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+ "contentSha256": "sha256:a37c02f4881295619c96cefeb4769812822f66ab2c0a21a65e485743a5fada97",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order enzymes-at-their-limit: goals outside the block became active before its closing task: 967fcb02-09cf-51b4-9840-37b0fc8345a6",
+  "pause Enzyme an ihrer Grenze: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 7: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:16715e9496349ec855983a406417a8d6b535e909ed50e053b9828321834195a9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  },
+  {
+   "fromConversation": 3,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  },
+  {
+   "fromConversation": 3,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:27ea952915763f44d653927185359b85a5360e724a8e75b69e789634bd88f792",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  },
+  {
+   "fromConversation": 3,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-67121575",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "enzymes-at-their-limit"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-67121575/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:d71dc9f499eb39a976bd6e2845efcc24913f39f966a01dd2db0746300e1da686",
+   "sha256": "sha256:bb19b71c3760878e36ea51f9b4addae031fc184322bc2c9bcdde70adbb3db0b8",
+   "bytes": 34937,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 44,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "967fcb02-09cf-51b4-9840-37b0fc8345a6"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b3bd646c683925e6289bea37e113314fe1df361927f797ce9ddccc71856027ea",
+    "rubricRevision": "sha256:08ac775d386bd73c2e3d8e6982bf3c495c762cf3d09605082134ee2d79b735c2",
+    "fingerprint": "sha256:42c188998810c288722364c3c290a42ffbdcea3470137971a4553bbba78a2703",
+    "passedAt": "2026-12-24T20:05:31.359739Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.963,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b3bd646c683925e6289bea37e113314fe1df361927f797ce9ddccc71856027ea",
+    "rubricRevision": "sha256:08ac775d386bd73c2e3d8e6982bf3c495c762cf3d09605082134ee2d79b735c2",
+    "fingerprint": "sha256:42c188998810c288722364c3c290a42ffbdcea3470137971a4553bbba78a2703",
+    "passedAt": "2026-12-24T20:05:31.359739Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+   "toTitle": "Aminocarbonsäuren und Peptide nachweisen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "967fcb02-09cf-51b4-9840-37b0fc8345a6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:03:48.481Z",
+   "endedAt": "2026-12-24T20:04:50.908Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:04:52.206Z",
+   "endedAt": "2026-12-24T20:06:18.299Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c245d5fd-ce46-5b45-ab2e-e610547b5f7c": "Enzymkinetik vertiefen",
+  "3bf1452d-654b-55f7-abef-a2e9fded17de": "Die Probe ohne Etikett",
+  "967fcb02-09cf-51b4-9840-37b0fc8345a6": "Prüfung: Enzymkinetik vertiefen",
+  "5c8f0bbb-103a-579f-87fc-c997afe4fd18": "Aminocarbonsäuren und Peptide nachweisen",
+  "cf270aaf-235a-55a7-94a2-c4d9d7570a6b": "Proteine mit der Biuret-Reaktion nachweisen und erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6436,
+  "learnerUsd": 0.1188,
+  "totalUsd": 0.7624
+ },
+ "startedAt": "2026-12-24T20:03:48.481Z",
+ "finishedAt": "2026-12-24T20:06:18.299Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Enzymkinetik vertiefen\n\nNach dem Frühstück steigt die Glucosekonzentration im Blut. Arbeiten deshalb alle Enzyme, die Glucose umsetzen, entsprechend schneller? Das schauen wir uns jetzt an.\n\n**Die Idee:** In jedem Glas ist gleich viel aktives Enzym, und nur die Substratkonzentration [S] steigt. Die Anfangsgeschwindigkeit v wächst zuerst fast proportional zu [S]. Danach flacht die Kurve ab, weil fast alle aktiven Zentren besetzt sind. Dann nähert sich v der Höchstgeschwindigkeit v_max. Im einfachen Michaelis-Menten-Modell gilt:\n\nv = v_max · [S] / (K_M + [S])\n\n- Bei [S] = K_M ist der Bruch 1/2. K_M ist also die Konzentration bei halber Höchstgeschwindigkeit.\n- Bei 3·K_M sind es 75 %, bei 4·K_M 80 % und bei 9·K_M 90 %.\n- Doppelt so viel aktives Enzym verdoppelt v_max. K_M bleibt gleich.\n\n**Beispiel:** Hexokinase hat K_M = 0,05 mmol/L. Bei 5 mmol/L Glucose ist sie schon zu etwa 99 % ausgelastet und kann kaum noch zulegen. Für Glucokinase setzen wir K_M = 8 mmol/L ein. Bei 5 mmol/L sind es etwa 38 %, bei 10 mmol/L etwa 56 %. Sie reagiert also deutlich auf den Anstieg.\n\n**Deine Aufgabe: „Wie schnell verschwindet der Duftstoff?“**\nIn einem Modell für eine Duftcreme wandelt ein Enzym einen gelösten Duftstoff um. Es gilt K_M = 0,7 mmol/L. Bei 1,4 mmol/L beträgt die Anfangsgeschwindigkeit 44 µmol/(L·min). Dabei ist 1 µmol ein Tausendstel mmol.\n\n1. Mit welchem Anteil der Höchstgeschwindigkeit arbeitet das Enzym? Berechne daraus v_max und gib die Einheit an.\n2. Bei welcher Konzentration würde die Anfangsgeschwindigkeit unter sonst gleichen Bedingungen 55 µmol/(L·min) betragen? Prüfe durch Einsetzen.\n3. Eine zweite Creme enthält im gleichen Volumen nur halb so viel aktives Enzym. Sonst bleibt alles gleich. Kann man dort durch mehr Duftstoff wenigstens die ursprünglichen 44 µmol/(L·min) erreichen? Begründe.\n\nVersuch es gern zuerst allein. Wenn du an einer Stelle unsicher bist, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Einsetzen: [S] / (K_M + [S]) = 1,4 / (0,7 + 1,4) = 1,4 / 2,1 = 2/3 ≈ 67 %.\nAlso v = (2/3) · v_max = 44 µmol/(L·min).\nv_max = 44 · 3/2 = 66 µmol/(L·min).\n\n**2.** Gesucht ist [S] bei v = 55 µmol/(L·min).\n55 = 66 · [S] / (0,7 + [S])\nAnteil: 55/66 = 5/6\n5/6 = [S] / (0,7 + [S])\n5 · (0,7 + [S]) = 6 · [S]\n3,5 + 5[S] = 6[S]\n[S] = 3,5 mmol/L\n\nProbe: 3,5 / (0,7 + 3,5) = 3,5 / 4,2 = 5/6. Dann 66 · 5/6 = 55 µmol/(L·min). Stimmt.\n\n**3.** Halb so viel Enzym heißt v_max' = 33 µmol/(L·min), K_M bleibt gleich. Da v = v_max' · [S]/(K_M + [S]) und der Bruch immer kleiner als 1 ist, bleibt v immer unter 33 µmol/(L·min). Auch bei sehr viel Duftstoff nähert sich v nur an 33 an. Die ursprünglichen 44 µmol/(L·min) kann man also nicht erreichen, egal wie viel Duftstoff man zugibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, alle drei Teile stimmen. Nach meiner Einschätzung hast du das Lernziel „Enzymkinetik vertiefen“ gemeistert, und es ist gespeichert.\n\n**Was du allein gezeigt hast:**\n- **Anteil und v_max:** Du hast aus [S] = 2·K_M den Anteil 2/3 bestimmt und daraus v_max = 66 µmol/(L·min) mit Einheit berechnet.\n- **Konzentration:** Für 55 µmol/(L·min) hast du den Anteil 5/6 angesetzt, nach [S] = 3,5 mmol/L aufgelöst und das Ergebnis durch Einsetzen geprüft.\n- **Halbe Enzymmenge:** Du hast erkannt, dass v_max halbiert wird (33 µmol/(L·min)) und K_M gleich bleibt. Weil der Bruch immer kleiner als 1 ist, bleibt v unter 33. Die 44 µmol/(L·min) sind deshalb nie erreichbar.\n\nAls Nächstes steht die **Prüfung: Enzymkinetik vertiefen** an. Sie läuft wie eine Klausur: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Währenddessen gibt es keine Hinweise.\n\nPasst es für dich, jetzt mit der Prüfung weiterzumachen? Oder möchtest du vorher noch Fragen klären oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "967fcb02-09cf-51b4-9840-37b0fc8345a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "967fcb02-09cf-51b4-9840-37b0fc8345a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nModell: v = v_max · [S] / (K_M + [S]) mit v_max = 100 µmol/(L·s), K_M = 2 mmol/L.\n\n- [S] = 0,5 mmol/L: Bruch = 0,5 / (2 + 0,5) = 0,5 / 2,5 = 0,2. Also v = 100 · 0,2 = 20 µmol/(L·s).\n- [S] = 2 mmol/L: Bruch = 2 / (2 + 2) = 1/2. Also v = 50 µmol/(L·s).\n- [S] = 8 mmol/L: Bruch = 8 / (2 + 8) = 0,8. Also v = 80 µmol/(L·s).\n\nProbe: Bei [S] = K_M muss v = v_max/2 sein, das stimmt (50). Bei 4·K_M sind es 80 %, das stimmt ebenfalls (80).\n\nDeutung: Bei kleiner Konzentration (0,5 mmol/L, also 0,25·K_M) sind viele aktive Zentren frei, und v steigt fast proportional zu [S]. Bei [S] = K_M ist das Enzym zur Hälfte ausgelastet. Bei 8 mmol/L, also 4·K_M, sind schon 80 % von v_max erreicht. Die Kurve flacht ab, weil fast alle aktiven Zentren besetzt sind. Von 2 auf 8 mmol/L vervierfacht sich [S], aber v steigt nur von 50 auf 80, also um den Faktor 1,6. Die Rate nähert sich v_max = 100 nur an und erreicht diesen Wert nie.\n\n**Teil 2**\n\nGleiche K_M, aber doppelte v_max: Bei doppelter aktiver Enzymmenge sind doppelt so viele aktive Zentren vorhanden. Bei jeder Konzentration [S] ist der Bruch [S]/(K_M + [S]) gleich, nur wird er mit dem doppelten v_max multipliziert. Deshalb ist v bei jedem [S] doppelt so groß. Mit v_max = 200 ergäbe sich zum Beispiel bei [S] = 2 mmol/L v = 100 µmol/(L·s). K_M bleibt gleich, weil K_M die Konzentration bei halber Höchstgeschwindigkeit ist und nicht von der Enzymmenge abhängt. Die Kurve wird also nur in der Höhe gestreckt, die halbe Höchstgeschwindigkeit liegt weiterhin bei [S] = K_M.\n\nGültigkeitsgrenze: Das einfache Modell gilt nur für Anfangsgeschwindigkeiten bei konstanter Temperatur und konstantem pH-Wert, mit einem Substrat und [S] viel größer als die Enzymmenge. Es setzt voraus, dass kein Produkt und keine Hemmung die Reaktion beeinflusst. Die Verdopplung von v_max gilt außerdem nur, solange das Enzym nicht verändert wird, zum Beispiel durch Denaturierung, und solange die doppelte Menge nicht durch andere Effekte begrenzt ist, etwa durch Diffusion oder durch Hemmstoffe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Volle Punktzahl, 4 von 4. Das Bestehen setzt 4 Punkte voraus.",
+    "**Ergebnis: 4 von 4 Punkten, bestanden.** Nach meiner Einschätzung ist die Prüfung „Enzymkinetik vertiefen“ bestanden, und das Ergebnis ist gespeichert.\n\n**Teil 1 (2 von 2 Punkten)**\n- Du hast die Raten 20, 50 und 80 µmol/(L·s) richtig berechnet.\n- Du hast sie als Anfangsraten gedeutet: Bei [S] = K_M ist v = v_max/2, bei 4·K_M sind es 80 %. Die Kurve flacht ab, weil fast alle aktiven Zentren besetzt sind, und v nähert sich v_max nur an.\n- Du hast daraus keine Produktmengen gemacht. Das war ein Punkt der Musterlösung, und du hast ihn erfüllt.\n\n**Teil 2 (2 von 2 Punkten)**\n- Du hast begründet, dass doppelte aktive Enzymmenge v_max verdoppelt, während K_M gleich bleibt. Deshalb ist v bei jedem [S] doppelt so groß.\n- Mit v_max = 200 und [S] = 2 mmol/L hast du das an einem Zahlenbeispiel gezeigt.\n- Du hast Modellgrenzen genannt: Anfangsraten, ein Substrat, konstante Temperatur und konstanter pH-Wert, keine Hemmung, keine Denaturierung. Die Musterlösung nennt Mehrsubstratsysteme, starke Inaktivierung und Zeitkurven. Deine Grenzen decken das fachlich gleichwertig ab.\n\nAls Nächstes steht die Prüfung **„Die Probe ohne Etikett“** an. Sie ist deutlich umfangreicher (12 Punkte). Du bestimmst K_M für zwei Enzyme, vergleichst sie bei wechselndem Substratangebot, ordnest eine unbekannte Probe zu und prüfst eine Erklärung für die Kurvenform.\n\nMöchtest du direkt damit weitermachen, oder bleibst du noch bei Fragen zur Enzymkinetik? Eine Pause ist ebenfalls jederzeit in Ordnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "967fcb02-09cf-51b4-9840-37b0fc8345a6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "967fcb02-09cf-51b4-9840-37b0fc8345a6",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 4
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "967fcb02-09cf-51b4-9840-37b0fc8345a6",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das war eine starke Einheit. Du hast heute das Lernziel „Enzymkinetik vertiefen“ gemeistert und die zugehörige Prüfung mit voller Punktzahl bestanden. Beides ist gespeichert.\n\nWenn du weitermachst, wartet „Die Probe ohne Etikett“ auf dich. Bis dahin, schönen Tag und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Probe ohne Etikett\n\nDas ist eine Prüfung. Bearbeite sie bitte allein und gib am Ende alles auf einmal ab. Bis zur vollständigen Abgabe bekommst du keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Insgesamt sind **12 Punkte** erreichbar.\n\n---\n\n**Aufgabe**\n\nEin Pflanzenauszug schmeckt bitter. Ein Betrieb will den Bitterstoff in einen geschmacksneutralen Stoff umwandeln. Dafür kommen die Enzyme X und Y infrage. Alle Angaben sind erfundene Modellwerte. Es gilt das einfache Michaelis-Menten-Modell. Temperatur, pH-Wert und Volumen sind gleich. Jede Probe enthält nur eine Enzymsorte. Für jede Enzymsorte ist die Menge an aktivem Enzym in allen Proben mit dieser Sorte gleich.\n\n**A · Zwei Enzyme zur Wahl.** Für X beträgt \\(v_\\mathrm{max}\\) genau \\(105\\,\\mathrm{\\mu mol/(L\\cdot min)}\\), für Y genau \\(126\\,\\mathrm{\\mu mol/(L\\cdot min)}\\). Die Tabelle zeigt Anfangsgeschwindigkeiten für den Abbau des Bitterstoffs.\n\n| \\([\\mathrm{S}]\\) in mmol/L | \\(v\\) mit X in µmol/(L·min) | \\(v\\) mit Y in µmol/(L·min) |\n| --- | --- | --- |\n| 12 | 52,5 | 50,4 |\n| 18 | 63 | 63 |\n\n1. Bestimme für beide Enzyme \\(K_\\mathrm{M}\\) mit Einheit. Erkläre an der Zeile mit gleichen Geschwindigkeiten, was die Konstante bedeutet. Welchen Anteil seiner eigenen Höchstgeschwindigkeit erreicht dort jedes Enzym?\n2. Der Betrieb bekommt abwechselnd Auszüge mit \\(6\\,\\mathrm{mmol/L}\\) und mit \\(38\\,\\mathrm{mmol/L}\\) Bitterstoff. Welches Enzym soll er jeweils wählen, wenn nur die Anfangsgeschwindigkeit zählt? Belege deine Wahl mit allen vier Geschwindigkeiten. Erkläre mit \\(K_\\mathrm{M}\\) und \\(v_\\mathrm{max}\\), wie sich die Reihenfolge ändern kann.\n3. Bei einer weiteren Probe fehlt das Etikett mit der Enzymsorte. Im Protokoll stehen nur die Anfangsgeschwindigkeit \\(81\\,\\mathrm{\\mu mol/(L\\cdot min)}\\) und der Vermerk, dass anfangs höchstens \\(37\\,\\mathrm{mmol/L}\\) Bitterstoff enthalten waren. Welche Enzymsorte stand auf dem Etikett? Berechne dazu für beide Enzyme die nötige Konzentration. Warum wäre die Geschwindigkeit allein nicht eindeutig?\n\n**B · Eine dritte Kurve.** Für ein weiteres Enzym trägt man nach rechts die Konzentration des Bitterstoffs und nach oben die Anfangsgeschwindigkeit auf.\n\n| \\([\\mathrm{S}]\\) in mmol/L | 13 | 39 | 65 |\n| --- | --- | --- | --- |\n| \\(v\\) in µmol/(L·min) | 78 | 117 | 130 |\n\n„Die Kurve wird flacher“, heißt es im erfundenen Protokoll. „Das liegt daran, dass gegen Ende der Messreihe fast der ganze Bitterstoff verbraucht ist.“\n\n4. Prüfe beide Sätze. Vergleiche die Zuwächse bei gleichen Schritten. Erkläre, was die Punkte bedeuten und was an den aktiven Zentren geschieht. In welcher Reihenfolge kämen die drei Konzentrationen in einem einzigen Gefäß vor, wenn der Bitterstoff nach und nach abgebaut wird und keiner dazukommt?\n\n---\n\nDu kannst schriftlich antworten. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen. Schick mir deine Lösung am besten in einer Nachricht und schreib dazu, dass es die vollständige Abgabe ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vollständige Abgabe, alle Teilaufgaben in dieser Nachricht.\n\n**A1**\nModell: v = v_max·[S]/(K_M + [S]).\n- X: Bei 12 mmol/L ist v = 52,5 = 105/2, also die Hälfte von v_max. Damit ist K_M(X) = 12 mmol/L. Kontrolle bei 18: 105·18/30 = 63 ✓.\n- Y: 50,4/126 = 0,4 = 12/(K_M+12). Daraus folgt K_M+12 = 30, also K_M(Y) = 18 mmol/L. Kontrolle bei 18: 126·18/36 = 63 ✓.\n\nBedeutung: K_M ist die Substratkonzentration, bei der ein Enzym die halbe Höchstgeschwindigkeit erreicht. Y hat bei 18 mmol/L genau 63 = 126/2, das passt zu K_M = 18. Ein kleines K_M heißt, dass das Enzym schon bei wenig Substrat stark ausgelastet ist.\n\nAnteil bei 18 mmol/L: X 63/105 = 0,6, also 60 %. Y 63/126 = 0,5, also 50 %. Beide haben dieselbe Geschwindigkeit, aber Y bei doppelt so hoher Höchstgeschwindigkeit.\n\n**A2**\n- Bei 6 mmol/L: X = 105·6/18 = 35. Y = 126·6/24 = 31,5. X ist besser.\n- Bei 38 mmol/L: X = 105·38/50 = 79,8. Y = 126·38/56 = 85,5. Y ist besser.\n\nDie Reihenfolge ändert sich, weil bei kleinem [S] gilt v ≈ (v_max/K_M)·[S]. Das Verhältnis ist bei X 105/12 = 8,75 und bei Y 126/18 = 7, also gewinnt das Enzym mit kleinem K_M. Bei großem [S] nähert sich v dem v_max, also gewinnt Y mit dem höheren v_max. Die Kurven schneiden sich bei 18 mmol/L.\n\n**A3**\nAuflösen nach [S]: [S] = v·K_M/(v_max − v).\n- X: [S] = 81·12/(105−81) = 972/24 = 40,5 mmol/L. Das liegt über 37 und ist damit ausgeschlossen.\n- Y: [S] = 81·18/(126−81) = 1458/45 = 32,4 mmol/L. Das liegt unter 37 und ist möglich.\n\nAuf dem Etikett stand also Y. Die Geschwindigkeit allein wäre nicht eindeutig, weil beide Enzyme 81 erreichen können, nur bei verschiedenen Konzentrationen (40,5 bzw. 32,4 mmol/L). Erst die Angabe „höchstens 37\" schließt X aus.\n\n**B / 4**\nDie Schritte sind gleich groß: 13→39 und 39→65 sind jeweils +26 mmol/L. Der Zuwachs von v ist aber +39 im ersten und nur +13 im zweiten Schritt. Die Kurve wird also flacher.\n\nDer Satz „Die Kurve wird flacher\" stimmt. Die Begründung „der Bitterstoff ist verbraucht\" stimmt nicht. Jeder Punkt ist eine eigene Probe mit der Anfangsgeschwindigkeit bei der jeweils vorgegebenen Startkonzentration. Dort ist noch fast nichts verbraucht. Die Kurve wird flacher, weil die aktiven Zentren zunehmend besetzt sind (Sättigung). Bei höherem [S] finden zusätzliche Substratmoleküle immer seltener ein freies Zentrum, und v nähert sich v_max.\n\nDie Daten passen zu K_M = 13 mmol/L und v_max = 156 µmol/(L·min):\n- Bei 13: 156·13/26 = 78 ✓.\n- Bei 39: 156·39/52 = 117 ✓.\n- Bei 65: 156·65/78 = 130 ✓.\n\nReihenfolge in einem Gefäß, wenn der Bitterstoff abgebaut wird: erst 65, dann 39, dann 13 mmol/L, denn die Konzentration sinkt nur.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden, und die Prüfung „Die Probe ohne Etikett“ ist als gemeistert gespeichert.**\n\n**A1 (3/3).** Du hast K_M(X) = 12 mmol/L und K_M(Y) = 18 mmol/L richtig aus der halben Höchstgeschwindigkeit bestimmt und beide Werte kontrolliert. Auch die Bedeutung von K_M stimmt. Die Anteile bei 18 mmol/L sind richtig: 60 % für X und 50 % für Y.\n\n**A2 (3/3).** Alle vier Geschwindigkeiten sind korrekt (35 / 31,5 und 79,8 / 85,5). Du wählst bei 6 mmol/L X und bei 38 mmol/L Y. Deine Begründung über v_max/K_M bei kleinem [S] und über v_max bei großem [S] ist stimmig. Dass sich die Kurven bei 18 mmol/L schneiden, hast du als Zusatz genannt.\n\n**A3 (3/3).** Du hast die Konzentrationen 40,5 und 32,4 mmol/L richtig berechnet. Mit der Obergrenze von 37 mmol/L schließt du X aus, also stand Y auf dem Etikett. Du erklärst auch, warum die Geschwindigkeit allein nicht eindeutig ist.\n\n**B (3/3).** Du hast die Zuwächse +39 und +13 bei gleichen Schritten verglichen und den ersten Satz als richtig bewertet. Die Begründung „Substrat verbraucht“ hast du zu Recht verworfen. Jeder Punkt ist ein eigener Ansatz mit Anfangsgeschwindigkeit. Die Kurve wird flacher, weil die aktiven Zentren zunehmend besetzt sind. Die Reihenfolge 65 → 39 → 13 in einem Gefäß ist richtig. Die Anpassung mit K_M = 13 mmol/L und v_max = 156 µmol/(L·min) war nicht verlangt, bestätigt aber alle drei Werte.\n\nDie Musterlösung deckt sich mit deinem Weg. Das einzige Detail, das du nicht ausdrücklich genannt hast, ist, dass nach dem Besetzen noch Umwandeln und Freigeben Zeit braucht. Das war für die Wertung nicht nötig.\n\nIm Moment ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du noch Fragen zur Aufgabe besprechen, oder sollen wir für heute Schluss machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3bf1452d-654b-55f7-abef-a2e9fded17de",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 17.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich freue mich über die 12 Punkte. Eine Frage hätte ich noch: Du schreibst, dass nach dem Besetzen noch Umwandeln und Freigeben Zeit braucht. Heißt das, dass v_max genau durch diesen Schritt bestimmt wird, weil das Enzym nie schneller arbeiten kann, als es das Produkt freigibt?\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Ja, im Kern stimmt das, mit einer Einschränkung.\n\n**Was stimmt.** Bei Sättigung ist jedes aktive Zentrum ständig besetzt. Mehr Substrat bringt dann nichts mehr, weil kein Zentrum auf ein Molekül wartet. Die Geschwindigkeit ist dann die Zahl der Zentren mal die Zahl der Umsätze pro Zentrum und Zeit:\n\nv_max = k_cat · [E]gesamt\n\nDabei ist k_cat die Wechselzahl. Sie wird vom langsamsten Schritt nach dem Binden bestimmt. Das passt zu deiner Aufgabe: „Die Menge an aktivem Enzym ist in allen Proben gleich“ heißt, dass v_max nur von k_cat abhängt, solange [E] konstant bleibt.\n\n**Die Einschränkung.** Es muss nicht immer die Produktfreigabe sein. Im einfachen Michaelis-Menten-Modell fasst k_cat alle Schritte nach dem Binden zusammen, also die chemische Umwandlung und die Freigabe des Produkts. Bei manchen Enzymen ist die chemische Umwandlung der langsamste Schritt, bei anderen die Freigabe. Welcher es ist, muss man für jedes Enzym messen. Mein Satz „Umwandeln und Freigeben brauchen Zeit“ meinte genau diese beiden zusammen. „v_max wird durch den langsamsten dieser Schritte bestimmt“ ist die genauere Formulierung.\n\nZum nächsten Thema: Im Moment ist kein Lernziel automatisch ausgewählt, du kannst dir einen Lernbereich aussuchen. Zur Auswahl stehen:\n\n- **Proteine und Enzyme** (passt direkt an das eben Gelernte an)\n- **Erweiterungen ohne festes Halbjahr**\n- **Sekundarstufe II**\n- **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium)\n\nWelchen Bereich möchtest du? Mein Vorschlag wäre **Proteine und Enzyme**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das ist jetzt klar: v_max = k_cat · [E]gesamt, und k_cat wird vom langsamsten Schritt nach dem Binden bestimmt, egal ob Umwandlung oder Produktfreigabe.\n\nIch möchte gern weiterlernen und wähle **Proteine und Enzyme**, wie du es vorgeschlagen hast.",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Aminocarbonsäuren und Peptide nachweisen\n\n**Einstieg.** Auf einem Briefumschlag ist kein Fingerabdruck zu sehen. Im Labor erscheinen beim Erwärmen mit Ninhydrin plötzlich blauviolette Linien. Der Schweiß hat winzige Mengen freier Aminosäuren auf dem Papier hinterlassen, und Ninhydrin bildet mit den meisten von ihnen einen blauvioletten Farbstoff.\n\nDas Ziel sind Nachweisreaktionen für Aminosäuren und Peptide. Du sollst mit Kontrollproben begründen, was eine Beobachtung zeigt und was nicht.\n\n**Zwei Fakten für den Vergleich**\n- **Glycin** hat eine freie Aminogruppe und wird mit Ninhydrin blauviolett.\n- **Prolin** hat sein Stickstoffatom in einem Ring und gibt einen gelben Farbstoff. Wer nur auf Blauviolett achtet, übersieht es.\n\n**Ein Rätsel aus dem Fachraum.** Eine Klasse prüft vier gleich große Proben mit gleich viel Ninhydrin, gleich lange im selben Wasserbad:\n- reines Wasser: kein Farbumschlag (Blindprobe)\n- Glycinlösung: blauviolett (Positivprobe)\n- Erbsenkochwasser: blauviolett\n- Lösung eines bekannten Proteins: blauviolett\n\n**Erste Frage an dich.** Was sagt dir die Blindprobe, und was die Positivprobe? Und was kannst du aus dem Blauviolett beim Kochwasser und beim Protein schließen, was nicht? Überleg dabei, welche Gruppen im Protein mit Ninhydrin reagieren könnten. Schreib mir einfach deine ersten Gedanken. Wenn dir etwas unklar ist, erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:caa040d3-6687-5619-8032-7811606ded5e"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cf270aaf-235a-55a7-94a2-c4d9d7570a6b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 2.4
+   }
+  }
+ ]
+}

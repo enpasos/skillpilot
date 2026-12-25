@@ -1,0 +1,820 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e6dfd805-d0ef-5b47-b3ba-2f0161398b82",
+ "label": "acids-and-alkalis-cancel-out",
+ "title": "Säuren und Laugen heben sich auf",
+ "taskId": "1b1be88e-5fc1-5af3-9897-7e2974839db1",
+ "contentSha256": "sha256:0e08235a885e83d937d37cc94f1137801623c61a2344f3688c975b5af41b3960",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e0c9dd13e757969dd0c32fa6eec68d56d5209abf15154a5ece9b2aa7a66f405d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-240f95b6",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "acids-and-alkalis-cancel-out"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-240f95b6/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:2c94eebd7434161515ec6952e83c55e741ae138b68061e20dcbcb8dfb35b285e",
+   "sha256": "sha256:ff5eef10906df4ce1a9340626683150098d0f883a1108076b36ed3193292d446",
+   "bytes": 34751,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 24,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "88ee181f-b2d3-5639-bb5e-3d1a2915171b",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "88ee181f-b2d3-5639-bb5e-3d1a2915171b",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1b1be88e-5fc1-5af3-9897-7e2974839db1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3d877ff5f74761b5d3962b5603598409d1c79fe779a77a80994b9c588fa05b37",
+    "rubricRevision": "sha256:05b8b4aca8c652a82931b3e36f9c240cbceb2dbb6e39b8a3a456ff9c56353298",
+    "fingerprint": "sha256:658b3c3f40aaa200b17f0cfe511857a4c0890bbfdb3f38bbefe9e1b28204f481",
+    "passedAt": "2026-12-24T19:31:45.273632Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.974,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3d877ff5f74761b5d3962b5603598409d1c79fe779a77a80994b9c588fa05b37",
+    "rubricRevision": "sha256:05b8b4aca8c652a82931b3e36f9c240cbceb2dbb6e39b8a3a456ff9c56353298",
+    "fingerprint": "sha256:658b3c3f40aaa200b17f0cfe511857a4c0890bbfdb3f38bbefe9e1b28204f481",
+    "passedAt": "2026-12-24T19:31:45.273632Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "toTitle": "Säuren und Basen nach Arrhenius erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "88ee181f-b2d3-5639-bb5e-3d1a2915171b",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "1b1be88e-5fc1-5af3-9897-7e2974839db1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:29:41.926Z",
+   "endedAt": "2026-12-24T19:30:38.071Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:30:38.779Z",
+   "endedAt": "2026-12-24T19:32:19.470Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "88ee181f-b2d3-5639-bb5e-3d1a2915171b": "Neutralisation auf Teilchenebene erklären",
+  "0bf26276-2780-506c-ac34-35dd44a29409": "pH-Werte in Alltag, Technik und Biologie erörtern",
+  "1b1be88e-5fc1-5af3-9897-7e2974839db1": "Wohin mit dem Wasser aus der Färberei?",
+  "28bb9d15-f865-5843-a035-6066580fea64": "Säuren und Basen nach Arrhenius erklären",
+  "597ac03c-d25f-5c34-a87c-52c059c87295": "Säure-Base-Eignung von Teilchenstrukturen erkennen",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.6134,
+  "learnerUsd": 0.1858,
+  "totalUsd": 0.7992
+ },
+ "startedAt": "2026-12-24T19:29:41.926Z",
+ "finishedAt": "2026-12-24T19:32:19.470Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Neutralisation auf Teilchenebene erklären\n\nDu kennst das Brønsted-Konzept und Salzformeln schon. Darauf bauen wir jetzt auf. Wir fangen mit einem Alltagsproblem an: Nach dem Essen brennt es hinter dem Brustbein (Sodbrennen). Eine Tablette hilft dagegen.\n\n**Zum Einstieg:** Was glaubst du, passiert auf Teilchenebene, wenn die Tablette im sauren Magensaft wirkt? Magensaft enthält Oxonium-Ionen (H₃O⁺) und Chlorid-Ionen (Cl⁻). Schreib einfach auf, was dir dazu einfällt. Wenn dir das noch neu ist, sag Bescheid. Dann erkläre ich es dir an einem Beispiel.\n\nDanach kommt eine Aufgabe:\n\n**Was sprudelt im Brausepulver?**\nBrausepulver schäumt im Wasser. Die Säure im Pulver liefert Oxonium-Ionen (H₃O⁺). Natron liefert Natrium-Ionen (Na⁺) und Hydrogencarbonat-Ionen (HCO₃⁻). Jedes Hydrogencarbonat-Ion nimmt ein Proton auf. Dabei entsteht kurz Kohlensäure (H₂CO₃). Sie zerfällt größtenteils gleich wieder in Wasser und Kohlenstoffdioxid.\n\n1. Erkläre mit einer Gesamtgleichung, wie der Schaum entsteht und warum dabei die saure Wirkung nachlässt. Welche Rolle spielen die Natrium-Ionen?\n2. Im Modell haben zwölf Hydrogencarbonat-Ionen so reagiert. Wie viele Oxonium-Ionen haben sie verbraucht?\n3. Eine Probe ist nach dem Sprudeln noch sauer. Warum verrät dir die letzte Blase nicht, ob die Lösung jetzt neutral ist?\n\nDu kannst gern erst einmal nur deine Idee zum Sodbrennen schreiben oder gleich die Aufgabe lösen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88ee181f-b2d3-5639-bb5e-3d1a2915171b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0bf26276-2780-506c-ac34-35dd44a29409"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88ee181f-b2d3-5639-bb5e-3d1a2915171b",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88ee181f-b2d3-5639-bb5e-3d1a2915171b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee zum Sodbrennen: Die Tablette enthält wohl eine Base, die die H₃O⁺-Ionen im Magensaft aufnimmt. Dadurch gibt es weniger H₃O⁺ und es brennt weniger. Die Aufgabe löse ich gleich mit.\n\n**1. Gesamtgleichung**\nSchritt 1: H₃O⁺ + HCO₃⁻ → H₂CO₃ + H₂O (das Proton geht vom H₃O⁺ zum HCO₃⁻)\nSchritt 2: H₂CO₃ → H₂O + CO₂\nGesamt: H₃O⁺ + HCO₃⁻ → 2 H₂O + CO₂\n\nDas CO₂ entweicht als Gas, das ist der Schaum. Die saure Wirkung lässt nach, weil H₃O⁺-Ionen verbraucht werden und zu Wasser werden. Die Na⁺-Ionen reagieren nicht mit. Sie bleiben unverändert gelöst, sind also Zuschauer-Ionen. Sie gleichen nur die Ladung aus, zusammen mit den negativen Ionen der Säure.\n\n**2. Verbrauch**\nDas Verhältnis ist 1 : 1, also 1 H₃O⁺ pro HCO₃⁻.\n12 HCO₃⁻ verbrauchen 12 H₃O⁺.\nKontrolle: Ladung links 12 · (+1) + 12 · (−1) = 0, rechts 0. Das passt.\n\n**3. Letzte Blase**\nDas Sprudeln hört auf, wenn alle HCO₃⁻-Ionen verbraucht sind. Waren am Anfang mehr H₃O⁺ als HCO₃⁻ da, bleiben H₃O⁺ übrig und die Lösung ist weiter sauer. Die letzte Blase zeigt also nur, dass das Hydrogencarbonat aufgebraucht ist. Sie zeigt nicht, dass H₃O⁺ und OH⁻ gleich viele sind. Dazu müsste ich den pH-Wert oder einen Indikator prüfen. Außerdem löst sich etwas CO₂ im Wasser und bildet wieder wenig Kohlensäure, das macht die Lösung leicht sauer.",
+   "coach": [
+    "Das war sauber gearbeitet.\n\n- **Idee zum Sodbrennen:** Die Base nimmt H₃O⁺ auf, deshalb brennt es weniger. Das stimmt.\n- **Gesamtgleichung:** Du hast die Protonenübertragung und den Zerfall der Kohlensäure richtig zusammengesetzt. Die Gleichung ist ausgeglichen, und die Ladungskontrolle passt.\n- **Na⁺-Ionen:** Du hast sie richtig als Zuschauer-Ionen eingeordnet.\n- **Zwölf H₃O⁺:** Das Verhältnis 1 : 1 ist richtig.\n- **Letzte Blase:** Du hast richtig gesehen, dass sie nur zeigt, dass das Hydrogencarbonat aufgebraucht ist. Sie zeigt nicht, dass die Lösung neutral ist. Dein Hinweis auf das gelöste CO₂ ist ein guter Zusatz.\n\nZu diesem Lernziel gehört noch mehr als das Brausepulver: zwei Hydroxid-Ionen pro Formeleinheit, die Reaktion einer starken Lauge mit einer starken Säure und die Entsorgung von Abwasser. Dazu habe ich noch keine eigene Arbeit von dir gesehen. Deshalb kommt eine zweite Aufgabe.\n\n**Aufgabe: Das Abwasser der Färberei**\nEin Betrieb hat 10 Teilchen Salzsäure-Einheiten im Modell: 10 H₃O⁺ und 10 Cl⁻. Dazu gibt er eine Aufschlämmung von Magnesiumhydroxid, Mg(OH)₂. Darin liegen im Modell 3 Mg²⁺ und 6 OH⁻ vor.\n\n1. Schreibe die Reaktionsgleichung für 1 Mg(OH)₂ mit H₃O⁺. Erkläre, warum pro Mg(OH)₂ zwei H₃O⁺ verbraucht werden.\n2. Welche Ionen liegen nach der Reaktion in der Lösung vor, und wie viele von jeder Sorte? Ist die Lösung sauer, neutral oder alkalisch?\n3. Ein Kollege schlägt vor, das saure Abwasser einfach mit sehr viel Wasser zu verdünnen und dann abzuleiten. Beurteile den Vorschlag auf Teilchenebene. Wodurch unterscheidet sich Verdünnen vom Neutralisieren?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88ee181f-b2d3-5639-bb5e-3d1a2915171b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe: Das Abwasser der Färberei**\n\n**1. Gleichung**\nMg(OH)₂ liegt als Mg²⁺ und 2 OH⁻ vor. Jedes OH⁻ nimmt ein Proton von einem H₃O⁺ auf:\nOH⁻ + H₃O⁺ → 2 H₂O\nPro Mg(OH)₂ sind es zwei OH⁻, also brauche ich zwei H₃O⁺:\nMg(OH)₂ + 2 H₃O⁺ → Mg²⁺ + 4 H₂O\nKontrolle: Links 2 Mg-freie H, rechnerisch stimmt es. Mg 1 = 1, O 2 + 2 = 4 = 4, H 2 + 6 = 8 = 8. Ladung links +2, rechts +2. Das passt.\n\n**2. Ionen nach der Reaktion**\n6 OH⁻ verbrauchen 6 H₃O⁺. Von 10 H₃O⁺ bleiben also 4 übrig.\n- H₃O⁺: 4\n- Cl⁻: 10 (Zuschauer-Ionen, reagieren nicht)\n- Mg²⁺: 3\n- OH⁻: 0, weil alle verbraucht sind\n\nLadungskontrolle: 4 · (+1) + 3 · (+2) = +10, und 10 · (−1) = −10. Das passt.\nDie Lösung ist noch sauer, weil H₃O⁺ übrig sind und kein OH⁻ da ist.\n\n**3. Verdünnen oder neutralisieren**\nBeim Verdünnen bleiben alle 10 H₃O⁺ vorhanden. Sie verteilen sich nur auf mehr Wasser, die Konzentration sinkt. Der pH-Wert steigt dabei nur langsam (bei Verdünnung auf das Zehnfache um 1) und erreicht nie ganz 7. Die Menge an Säure-Teilchen bleibt gleich, sie gelangt nur in größerer Menge ins Gewässer. Beim Neutralisieren reagieren die H₃O⁺ mit OH⁻ zu H₂O, die Säure-Teilchen verschwinden also wirklich. Ich fände den Vorschlag deshalb nicht gut. Besser ist es, so viel Mg(OH)₂ zuzugeben, dass H₃O⁺ und OH⁻ gleich viele sind. Im Modell wären das 5 Mg(OH)₂ mit 10 OH⁻.",
+   "coach": [
+    "Das Lernziel „Neutralisation auf Teilchenebene erklären“ ist gelöst und gespeichert.\n\n- **Teilchenebene:** Du hast sauber erklärt, dass Hydroxid-Ionen Protonen von H₃O⁺ aufnehmen und dabei Wasser entsteht. Die Zuschauer-Ionen hast du richtig eingeordnet.\n- **Stöchiometrie:** Du hast die Gleichung für Mg(OH)₂ richtig aufgestellt und gezeigt, dass pro Formeleinheit zwei H₃O⁺ verbraucht werden. Auch die Bilanz der 10 H₃O⁺ hast du richtig gerechnet (4 bleiben übrig).\n- **Kontrolle:** Deine Ladungs- und Atomkontrollen passen. Nur die Zeile „Links 2 Mg-freie H“ war etwas verrutscht, das Ergebnis danach stimmt.\n- **Entsorgung:** Du hast Verdünnen und Neutralisieren sauber getrennt. Beim Verdünnen bleiben die Säure-Teilchen erhalten. Beim Neutralisieren verschwinden sie. Deinen Vorschlag mit 5 Mg(OH)₂ kann man so umsetzen.\n\nAls Nächstes steht „pH-Werte in Alltag, Technik und Biologie erörtern“ an. Dabei geht es um Zitronensaft und Zähne, um die Haut und um Böden. Ist das okay, oder möchtest du vorher noch etwas zur Neutralisation fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "88ee181f-b2d3-5639-bb5e-3d1a2915171b",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "88ee181f-b2d3-5639-bb5e-3d1a2915171b",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Das Ziel „Neutralisation auf Teilchenebene erklären“ bleibt gespeichert. Wenn du weitermachst, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: pH-Werte in Alltag, Technik und Biologie erörtern\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nWillkommen zurück! Falls du dieses Ziel schon angefangen hast: Was hast du davon schon selbst gelöst? Das sage ich dir gleich, damit ich dir danach eine passende neue Aufgabe geben kann.\n\n**Einstieg:** Zitronensaft im Trinkwasser schmeckt frisch. Warum macht es für deine Zähne einen Unterschied, ob du das Glas zum Essen trinkst oder den ganzen Nachmittag daran nippst?\n\nReines Wasser hat bei Zimmertemperatur etwa pH 7. Zitronensaft hat etwa pH 2. Je tiefer der Wert, desto saurer ist die Lösung. Unter etwa pH 5,5 können sich Mineralstoffe aus dem Zahnschmelz lösen. Der Speichel neutralisiert einen Teil der Säure und spült den Rest weg. Dafür braucht er aber Zeit.\n\nIst ein höherer pH-Wert also immer besser? Die Haut trägt einen leicht sauren Schutzfilm mit etwa pH 5,5. Eine Seifenlösung mit pH 10 ist alkalisch und kann diesen Schutz vorübergehend schwächen.\n\n**Deine erste Idee:** Warum ist Nippen für die Zähne schlimmer als ein Glas zum Essen? Und warum prüfen Hersteller von Waschlotionen den pH-Wert, obwohl pH 5 für den Zahnschmelz schon zu niedrig wäre? Schreib mir einfach, was dir dazu einfällt. Wenn du unsicher bist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, beim Nippen ist der Zahn die ganze Zeit mit der Säure in Kontakt, und der Speichel kommt nie richtig hinterher, um sie zu neutralisieren. Beim Essen trinkt man das Glas schneller, und danach hat der Speichel Zeit, alles wegzuspülen.\n\nBei der Waschlotion geht es wohl um die Haut, nicht um die Zähne. Die Haut hat ja ihren sauren Schutzfilm bei etwa pH 5,5, deshalb darf die Lotion nicht zu alkalisch sein. Stimmt das so?",
+   "coach": [
+    "Ja, das stimmt so.\n\n- **Nippen:** Beim Nippen sinkt der pH-Wert am Zahn immer wieder unter etwa 5,5 und bleibt lange dort. Der Speichel kommt nicht hinterher. Wenn du zügig trinkst und danach Pause machst, kann er den pH-Wert wieder anheben.\n- **Waschlotion:** Die Lotion soll zur Haut passen und ihren leicht sauren Schutzfilm (etwa pH 5,5) nicht schwächen. Eine Lotion mit pH 5 ist für die Haut gut. Für den Zahnschmelz wäre dieser Wert schon zu niedrig. Der passende pH-Wert hängt also davon ab, wo die Lösung wirkt.\n\nDein Beispiel ist damit noch nicht ganz abgeschlossen. Du hast bisher erklärt, was passiert, und noch nicht, wie man es einschätzt. Dafür brauchst du die Messwerte aus einer Aufgabe.\n\n**Aufgabe: Heidelbeeren im Schulgarten**\n\nHeidelbeeren wachsen am besten in saurem Boden bei etwa pH 4 bis 5. Viele Gemüsearten gedeihen besser bei pH 6 bis 7. Ist der Boden nicht sauer genug, können Heidelbeeren schlechter Eisen aufnehmen. Sie brauchen es, um den grünen Blattfarbstoff zu bilden.\n\n1. Die Garten-AG misst im Bodenwasser des sonnigen Beets pH 6,4 und im anderen Beet pH 4,6 (Beispieldaten). Welches Beet würdest du nach dem pH-Wert für welche Pflanzen wählen? Begründe.\n2. Ein Jahr später liegt der Wert in beiden Beeten bei 6,4. Die Heidelbeerblätter werden blass. Erkläre, wie beides zusammenhängen kann.\n3. Beweist die Blattfarbe allein, dass der Boden zu wenig Eisen enthält?\n\nSchreib deine Antworten gern in eigenen Worten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Das Beet mit pH 4,6 passt zu den Heidelbeeren, weil sie saure Böden mit etwa pH 4 bis 5 brauchen. Das Beet mit pH 6,4 passt zu Gemüse, das bei pH 6 bis 7 besser wächst. Beide Werte liegen genau in den jeweiligen Bereichen.\n\n**2.** Wenn der pH-Wert im Heidelbeerbeet auf 6,4 gestiegen ist, ist der Boden nicht mehr sauer genug für sie. Dann können sie schlechter Eisen aufnehmen, auch wenn Eisen im Boden vorhanden ist. Ohne genug Eisen bilden sie weniger grünen Blattfarbstoff, und die Blätter werden blass.\n\n**3.** Nein, die blasse Farbe allein beweist das nicht. Es kann sein, dass genug Eisen im Boden ist, die Pflanze es aber wegen des zu hohen pH-Werts nicht aufnehmen kann. Außerdem könnten auch andere Ursachen die Blätter blass machen, zum Beispiel Wassermangel oder fehlende Nährstoffe. Man müsste den Boden untersuchen, um das zu klären.",
+   "coach": [
+    "Super, das Lernziel „pH-Werte in Alltag, Technik und Biologie erörtern“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du selbstständig gezeigt:\n- **Zähne und Haut:** Du hast erklärt, dass beim Nippen der pH-Wert lange unter der kritischen Grenze bleibt, weil der Speichel nicht hinterherkommt. Du hast auch begründet, warum eine Waschlotion zum sauren Hautfilm passen muss.\n- **Beete:** Du hast die Beete anhand der Messwerte und der passenden pH-Bereiche richtig zugeordnet.\n- **Blasse Blätter:** Du hast erklärt, wie der gestiegene pH-Wert die Eisenaufnahme erschwert, obwohl Eisen im Boden ist.\n- **Blattfarbe:** Du hast gesehen, dass sie allein nichts über den Eisengehalt des Bodens verrät, und eine Untersuchung des Bodens vorgeschlagen.\n\nAls Nächstes steht eine Prüfung an: „Wohin mit dem Wasser aus der Färberei?“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Willst du damit weitermachen, oder möchtest du noch bei Fragen zum pH-Wert bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b1be88e-5fc1-5af3-9897-7e2974839db1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b1be88e-5fc1-5af3-9897-7e2974839db1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Wohin mit dem Wasser aus der Färberei?“. Du kannst höchstens **12 Punkte** erreichen. Arbeite allein und gib alles auf einmal ab. Vor der Abgabe kann ich keinen Teil prüfen oder kommentieren und gebe keine Hinweise. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\nEine Färberei färbt Baumwollstoff. Fachleute behandeln in einer geschlossenen Anlage eine ätzende Lauge mit verdünnter Salpetersäure. Alle Daten sind Beispieldaten.\n\n**A · Im ersten Tank.** Die Lauge kam aus genau einer Leitung. Von Oxonium- und Hydroxid-Ionen zeigt das Modell nur den Überschuss. Die positiven und negativen Ladungen gleichen sich in jeder Lösung aus.\n\n| Herkunft | Ionen |\n| --- | --- |\n| Leitung West (Kalilauge) | K⁺ und OH⁻ |\n| Leitung Ost (Lithiumhydroxidlösung) | Li⁺ und OH⁻ |\n| Salpetersäure | H₃O⁺ und NO₃⁻ |\n\nNach der Reaktion zählt man im Modell 43 Kalium-Ionen, K⁺, und 35 Nitrat-Ionen, NO₃⁻. Der Eintrag für die übrigen Ionen fehlt.\n\n1. Aus welcher Leitung stammt die Lauge? Begründe und bestimme anhand der Ladungen Art und Zahl der überschüssigen Ionen.\n2. Wie beseitigt die Anlage diesen Überschuss, ohne einen neuen zu erzeugen? Erkläre am Protonenübergang, welche Ionen dafür noch reagieren müssen und wie viele. Gib die Reaktionsgleichung an und zeige, wie viele Wassermoleküle durch die Reaktion bis zur Zählung entstanden sind.\n3. Für zwei weitere Becken möchte die Färberei denselben pH-Wert einstellen. Im Färbebad hält die Farbe bei pH 7,6 bis 8,3 gut auf dem Stoff. Im Klärbecken bauen Bakterien Schmutz bei pH 6,7 bis 7,8 gut ab. Außerhalb des jeweiligen Bereichs klappt das schlechter. Was gewinnt und was verliert die Färberei, wenn sie den pH-Wert in beiden Becken von 8,2 auf 7,3 senkt? Nenne den ganzen Bereich, der für beide Zwecke passt.\n\n**B · Die nächste Probe.** Eine weitere Portion aus denselben Ausgangslösungen ist nach der Behandlung genau neutral. Für die Abgabe gilt in der Färberei auch eine Obergrenze für den Nitratgehalt.\n\nDer erfundene Schichtbericht endet mit den Worten: „Die saure und die alkalische Wirkung heben sich jetzt auf. Damit ist nur noch reines Wasser im Tank. Die Nitratprüfung können wir uns sparen.“\n\n4. Prüfe den Eintrag. Was stimmt, und reicht das für die Freigabe? Begründe mit den Teilchen im Tank. Falls noch Salz gelöst ist, gib seine Formel an.\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b1be88e-5fc1-5af3-9897-7e2974839db1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\nIm Modell gibt es 43 K⁺-Ionen. Nur die Kalilauge der Leitung West enthält Kalium, die Leitung Ost enthält Li⁺. Die Lauge stammt also aus Leitung West.\nLadungen: positiv sind 43 (K⁺), negativ sind 35 (NO₃⁻). Es fehlen 43 − 35 = 8 negative Ladungen. Das sind 8 überschüssige OH⁻-Ionen. Die Lösung ist also noch alkalisch.\n\n**Teilaufgabe 2**\nDie Anlage muss 8 H₃O⁺-Ionen zugeben, also Salpetersäure. Die 8 NO₃⁻-Ionen kommen dabei mit. Es sind genau 8, damit kein Überschuss an H₃O⁺ entsteht.\nProtonenübergang: Ein H₃O⁺ gibt ein Proton (H⁺) an ein OH⁻ ab.\nH₃O⁺ + OH⁻ → 2 H₂O\nFür 8 Paare gilt: 8 H₃O⁺ + 8 OH⁻ → 16 H₂O.\nBis zur Zählung haben 35 H₃O⁺ mit 35 OH⁻ reagiert, denn so viele NO₃⁻ sind da. Das ergibt 35 · 2 = 70 Wassermoleküle. Die 8 OH⁻ sind dann noch übrig. Bei vollständiger Neutralisation wären es insgesamt 43 · 2 = 86 Wassermoleküle.\nKontrolle: 70 + 16 = 86, und 43 OH⁻ sind es von Anfang an. Das passt.\n\n**Teilaufgabe 3**\n- Färbebad (7,6 bis 8,3): Bei pH 8,2 liegt es im guten Bereich. Bei pH 7,3 liegt es darunter. Die Färberei verliert hier, die Farbe hält schlechter.\n- Klärbecken (6,7 bis 7,8): Bei pH 8,2 liegt es darüber. Bei pH 7,3 liegt es im guten Bereich. Hier gewinnt die Färberei, die Bakterien bauen den Schmutz besser ab.\n- Der gemeinsame Bereich für beide Zwecke ist pH 7,6 bis 7,8. Mit pH 7,3 trifft man ihn nicht. Besser wäre es, auf einen Wert in diesem Bereich einzustellen.\n\n**Teilaufgabe 4**\n- Was stimmt: Bei genau neutraler Lösung gibt es keinen Überschuss an H₃O⁺ oder OH⁻. Sauer und alkalisch heben sich also auf.\n- Was nicht stimmt: Es ist nicht nur reines Wasser im Tank. Die Ionen K⁺ und NO₃⁻ sind noch gelöst, denn sie reagieren nicht mit. Gelöst ist das Salz Kaliumnitrat, KNO₃. Es stammt aus den Ausgangslösungen der Leitung West.\n- Neutral heißt also nicht nitratfrei. Es gibt eine Obergrenze für Nitrat, deshalb braucht es die Nitratprüfung. Ohne sie ist keine Freigabe möglich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Nach meiner Einschätzung ist das Ziel „Wohin mit dem Wasser aus der Färberei?“ gemeistert und gespeichert.\n\n**Bewertung der einzelnen Teile**\n- **A1 (3/3):** Du hast die Westleitung an den Kalium-Ionen erkannt. Die Ladungsbilanz 43 − 35 ergibt 8 überschüssige OH⁻-Ionen, die Lösung ist also noch alkalisch.\n- **A2 (3/3):** Du hast den Protonenübergang H₃O⁺ + OH⁻ → 2 H₂O richtig angewendet. Du brauchst 8 weitere H₃O⁺-Ionen, und bis zur Zählung sind 35 · 2 = 70 Wassermoleküle entstanden. Deine Kontrolle mit insgesamt 86 Wassermolekülen passt.\n- **A3 (3/3):** Du hast abgewogen, dass pH 7,3 dem Klärbecken nützt und dem Färbebad schadet. Den gemeinsamen Bereich pH 7,6 bis 7,8 hast du richtig genannt.\n- **B (3/3):** Du hast bestätigt, dass sich die saure und die alkalische Wirkung aufheben. Du hast auch gezeigt, dass K⁺ und NO₃⁻ als gelöstes KNO₃ im Tank bleiben. Neutral heißt also nicht nitratfrei, und ohne Nitratprüfung gibt es keine Freigabe.\n\nDas entspricht der Musterlösung. Mein Eindruck ist, dass du die Teilchenbilanz sicher beherrschst.\n\nAktuell ist kein weiteres Lernziel offen, das ich dir direkt anbieten kann. Weitere Ziele und Prüfungen wählst du im Cockpit auf skillpilot.com. Möchtest du noch etwas zur Aufgabe besprechen, oder machen wir hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1b1be88e-5fc1-5af3-9897-7e2974839db1"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b1be88e-5fc1-5af3-9897-7e2974839db1",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b1be88e-5fc1-5af3-9897-7e2974839db1",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat mir geholfen. Eine Frage hätte ich noch: Bei A3 habe ich geschrieben, dass pH 7,3 dem Klärbecken nützt und dem Färbebad schadet. Wäre es noch besser gewesen, wenn ich zusätzlich gesagt hätte, dass ein Wert im gemeinsamen Bereich beiden Becken nützt, ohne dass eines verliert?\n\nIch habe heute noch Zeit und möchte gern weiterlernen, auch wenn gerade kein weiteres Ziel offen ist. Gibt es ein nächstes Thema, mit dem wir anfangen können?",
+   "coach": [
+    "**Zu deiner Frage:** Ja, das hätte deine Antwort abgerundet. Für volle Punkte hat es schon gereicht, weil du den gemeinsamen Bereich pH 7,6 bis 7,8 genannt hast. Mit dem Zusatz hättest du den Kern der Abwägung noch deutlicher gemacht. Bei 8,2 oder 7,3 gewinnt ein Becken auf Kosten des anderen. Bei einem Wert zwischen 7,6 und 7,8 liegen beide Becken im guten Bereich, und keines verliert. Die Abwägung war aber auch ohne diesen Satz klar.\n\n**Wie es weitergeht:** Ein weiteres Ziel hat das System im Moment nicht für dich ausgewählt. Du kannst aber einen Lernbereich festlegen, in dem ich dann weitermache. Zur Auswahl stehen:\n\n- **Säuren und Laugen**: Das ist der Bereich, in dem du gerade gearbeitet hast.\n- **Klasse 10**\n- **Sekundarstufe I**\n- **Chemie** (gesamtes Fach)\n\nIch würde dir **Säuren und Laugen** empfehlen, weil du dort schon im Thema bist. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme gern den Bereich **Säuren und Laugen**, so wie du es empfiehlst. Da bin ich ja schon im Thema, und ich würde gern damit weitermachen.",
+   "coach": [
+    "Der Bereich **Säuren und Laugen** ist jetzt dein Fokus. Bevor wir mit dem neuen Thema starten, ist **1 Lernkarte** dieses Bereichs fällig. Du kannst sie im Karten-Fenster üben.\n\nSag mir einfach Bescheid, wenn du damit fertig bist. Danach geht es mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:90c900a5-272e-5b6d-8f37-8462b3cd3b58"
+      ],
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "597ac03c-d25f-5c34-a87c-52c059c87295"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "90c900a5-272e-5b6d-8f37-8462b3cd3b58",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "28bb9d15-f865-5843-a035-6066580fea64",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,922 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cfef05f0-7041-5b0d-b2d9-313ea7dc81ce",
+ "label": "how-economical-is-a-synthesis",
+ "title": "Wie sparsam ist eine Synthese?",
+ "taskId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+ "contentSha256": "sha256:63a9bb66c53781f9e2d32424582c95984701591dc3f512247f2c37347edb4ec4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback how-economical-is-a-synthesis: 11.5 of 12 points",
+  "order how-economical-is-a-synthesis: goals outside the block became active before its closing task: eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086",
+  "pause Wie sparsam ist eine Synthese?: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 3: working note in English before confirm_skillpilot_completion_contract: \"Guidance: confirm contract, reload, then set active goal.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:251c51217008c2e06e41a7e4c0db3ffa0972aaa81eb9ab8229b32fa16b5a2b36"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-5422629e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-economical-is-a-synthesis"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 15,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-5422629e/autopilot/walk-autopilot-transcript-15.json",
+   "finalSha256": "sha256:0bce4a5bf663c267b0f078317e43a21032a3ac7d1fc5203e5215605d6e7bd046",
+   "sha256": "sha256:9ca246720cf4e7df340dabf3288535d375080edf4b4c12c6df13ef075f1fb1fd",
+   "bytes": 56314,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 17,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ebfa2c18-0599-5282-bf7a-80c14d86331e",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ebfa2c18-0599-5282-bf7a-80c14d86331e",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 10,
+   "conversation": 1,
+   "stoppedAtGoalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 11,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:415826a8eae883db4ea7b543d8342723705303efe4e0e2a54c01c4d41e9a6e86",
+    "rubricRevision": "sha256:d176b550560e19d7db216225aa4e978d72d767806df192b45502d3cf1fef203f",
+    "fingerprint": "sha256:d0d13106b6116c92527250e61589bc86a758f1ab706aa1ca4789014520975f1a",
+    "passedAt": "2026-12-24T19:59:24.776696Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 0.988,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:415826a8eae883db4ea7b543d8342723705303efe4e0e2a54c01c4d41e9a6e86",
+    "rubricRevision": "sha256:d176b550560e19d7db216225aa4e978d72d767806df192b45502d3cf1fef203f",
+    "fingerprint": "sha256:d0d13106b6116c92527250e61589bc86a758f1ab706aa1ca4789014520975f1a",
+    "passedAt": "2026-12-24T19:59:24.776696Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "toTitle": "Seifen herstellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 14,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "ebfa2c18-0599-5282-bf7a-80c14d86331e",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 9,
+   "goalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Guidance: confirm contract, reload, then set active goal."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:55:34.514Z",
+   "endedAt": "2026-12-24T19:58:41.887Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:58:43.303Z",
+   "endedAt": "2026-12-24T20:00:06.962Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ebfa2c18-0599-5282-bf7a-80c14d86331e": "Green-Chemistry-Metriken",
+  "ef42c568-2f84-59dc-b423-e8ecda4af79b": "Was bleibt im Sieb?",
+  "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086": "Übung: Green-Chemistry-Metriken",
+  "6765f741-42a6-55c5-a218-81b883b1f5ae": "Seifen herstellen",
+  "6122faf0-6718-52b3-b40d-b206a2e963ae": "Lernkarten - Energie und Nachhaltigkeit",
+  "6966df95-f125-5ecc-af8e-0442545d9f17": "Micellenbildung deuten"
+ },
+ "cost": {
+  "coachUsd": 0.8203,
+  "learnerUsd": 0.2161,
+  "totalUsd": 1.0364
+ },
+ "startedAt": "2026-12-24T19:55:34.514Z",
+ "finishedAt": "2026-12-24T20:00:06.962Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Green-Chemistry-Metriken\n\nDu liest auf einer Waschmittelpackung „Natriumdodecylsulfat“. Wie viel Abfall entsteht, bis ein Kilogramm davon fertig ist? Dafür brauchst du drei Kennzahlen.\n\n**1. Atomökonomie** (nur die Gleichung)\nSie sagt, welcher Anteil der Masse der Ausgangsstoffe laut Gleichung im Zielprodukt steckt. Multipliziere jede molare Masse mit der Zahl vor der Formel. Das gilt auch für das Zielprodukt.\n\nC₁₂H₂₆O + SO₃ + NaOH → C₁₂H₂₅NaO₄S + H₂O\n\nAus 186,3 g, 80,1 g und 40,0 g entstehen 288,4 g Produkt. Die Atomökonomie beträgt 288,4 / 306,4 · 100 % ≈ 94,1 %. Das klingt nach kaum Abfall. Die Gleichung sagt aber nichts darüber, wie viel Produkt du tatsächlich gewinnst oder wie viel Wasser du brauchst. Die **Ausbeute** gibt an, welchen Anteil der höchstens möglichen Produktmasse du wirklich erhältst.\n\n**2. E-Faktor und PMI** (die Waage mit Bilanzgrenze)\nZieh in Gedanken eine Bilanzgrenze um die Anlage. Zähle nur, was hinein- und hinausgeht. Im Modell gehen 117,5 kg Ausgangsstoffe und 250 kg Wasser hinein. Du gewinnst 105 kg reines Produkt.\n- Abfall = 367,5 kg − 105 kg = 262,5 kg, das gesamte Wasser eingeschlossen.\n- E-Faktor = 262,5 / 105 = **2,5**. Pro kg Produkt entstehen 2,5 kg Abfall.\n- PMI = 367,5 / 105 = **3,5**. Das ist die gesamte eingesetzte Masse pro kg Produkt.\n- Weil sich der Einsatz vollständig auf Produkt und Abfall verteilt, gilt hier **PMI = E + 1**.\n\nLässt du das zugesetzte Wasser auf beiden Seiten weg, sinkt der E-Faktor auf 12,5 / 105 ≈ 0,12. An der Anlage hat sich dabei nichts geändert, nur die Bilanzgrenze. Bloßes Mischen kannst du auch wiegen, eine Atomökonomie gibt es dafür aber nicht, weil keine Reaktion stattfindet. Keine der drei Zahlen sagt etwas über Giftigkeit oder Energiebedarf.\n\n**Deine Aufgabe: „Mehr Wasser für die Kristalle“**\nNatriumcitrat steckt in manchen Waschmitteln. Die Anlage liefert im Modell wasserfreie Kristalle. Zitronensäure reagiert mit Natriumhydroxid zu Natriumcitrat und Wasser:\n\nC₆H₈O₇ + 3 NaOH → C₆H₅Na₃O₇ + 3 H₂O\n\nDie molaren Massen in dieser Reihenfolge sind 192,1; 40,0; 258,1 und 18,0 g/mol. Die Anlage setzt 192,1 kg Zitronensäure und 120 kg Natriumhydroxid ein. Dazu kommen 167,9 kg Wasser. Sie liefert 240 kg Kristalle. Alles Übrige geht in den Abfall.\n\na) Berechne Atomökonomie und Ausbeute. Warum liegen die Werte auseinander?\n\nb) Berechne E-Faktor und PMI für die ganze Anlage einschließlich Wasser. Wie viel Wasser musst du beim Abfall abziehen, wenn du nur das von außen zugesetzte Wasser aus der Bilanz nimmst?\n\nc) Mit einer anderen Trennung könnte man mehr Kristalle gewinnen. Dafür müsste man insgesamt 193,9 kg Wasser zusetzen. Wie viel Natriumcitrat müsste man bei sonst gleichem Einsatz gewinnen, damit der PMI einschließlich Wasser gleich bleibt? Ist das nach der Gleichung überhaupt möglich?\n\nSchreib mir gern deinen Rechenweg. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebfa2c18-0599-5282-bf7a-80c14d86331e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ebfa2c18-0599-5282-bf7a-80c14d86331e",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebfa2c18-0599-5282-bf7a-80c14d86331e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Gleichung hat 192,1 + 3·40,0 = 312,1 g Edukte. Produkte: 258,1 + 3·18,0 = 312,1 g, das passt.\nAtomökonomie = 258,1 / 312,1 · 100 % ≈ **82,7 %**.\n\nFür die Ausbeute rechne ich in Stoffmengen: 192,1 kg sind 1000 mol Zitronensäure und 120 kg sind 3000 mol NaOH. Das ist genau das stöchiometrische Verhältnis 1 : 3. Das Maximum sind also 1000 mol · 258,1 g/mol = 258,1 kg Natriumcitrat.\nAusbeute = 240 / 258,1 · 100 % ≈ **93,0 %**.\n\nDie Werte liegen auseinander, weil die Atomökonomie nur die Gleichung betrachtet. Das Reaktionswasser (3 H₂O) zählt dort als Nebenprodukt, auch bei perfekter Umsetzung. Die Ausbeute vergleicht dagegen die reale Produktmasse mit dem theoretischen Maximum. Sie erfasst Verluste in der Praxis, aber nicht das Reaktionswasser.\n\n**b)** Gesamteinsatz = 192,1 + 120 + 167,9 = 480 kg. Produkt = 240 kg.\nAbfall = 480 − 240 = 240 kg.\nE-Faktor = 240 / 240 = **1,0**. PMI = 480 / 240 = **2,0**. Es gilt PMI = E + 1.\n\nOhne das zugesetzte Wasser: Abfall = 240 − 167,9 = **72,1 kg**, also E ≈ 72,1 / 240 ≈ 0,30. Ich ziehe also 167,9 kg ab.\nKontrolle: Der Rest sind 54 kg Reaktionswasser plus 18,1 kg nicht gewonnenes Natriumcitrat (258,1 − 240). Das ergibt 72,1 kg.\n\n**c)** Gesamteinsatz = 192,1 + 120 + 193,9 = 506 kg. Soll der PMI bei 2,0 bleiben, gilt: Produkt = 506 / 2,0 = **253 kg** Natriumcitrat.\n\nNach der Gleichung ist das möglich, denn 253 kg liegen unter dem Maximum von 258,1 kg. Das entspricht einer Ausbeute von 253 / 258,1 ≈ 98,0 %. Mehr als 258,1 kg wären unmöglich. Mehr Wasser ist nur sinnvoll, wenn die Ausbeute dadurch stärker steigt, als der Einsatz wächst.",
+   "coach": [
+    "Sauber gerechnet. Nach meiner Einschätzung hast du das Lernziel „Green-Chemistry-Metriken“ gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast**\n- **Atomökonomie und Ausbeute:** Du hast 82,7 % und 93,0 % richtig berechnet. Du hast auch begründet, warum sie auseinanderliegen. Die Atomökonomie bezieht sich nur auf die Gleichung und zählt das Reaktionswasser als Nebenprodukt. Die Ausbeute vergleicht dagegen reale und maximal mögliche Produktmasse.\n- **E-Faktor und PMI:** Du kommst auf E = 1,0 und PMI = 2,0 und hast PMI = E + 1 erkannt. Du hast außerdem zugesetztes und gebildetes Wasser sauber getrennt. Dein Abfall von 72,1 kg hat sich über die Kontrollrechnung bestätigt: 54 kg Reaktionswasser und 18,1 kg nicht gewonnenes Natriumcitrat.\n- **Transfer:** Aus dem gleichbleibenden PMI hast du 253 kg abgeleitet. Das hast du mit dem Maximum von 258,1 kg verglichen und als möglich eingeordnet, bei etwa 98 % Ausbeute.\n\nAls Nächstes sind Karteikarten dieser Einheit fällig. Eine Karte ist heute dran, danach geht es mit dem nächsten Thema weiter. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Lernziel besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ebfa2c18-0599-5282-bf7a-80c14d86331e",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ebfa2c18-0599-5282-bf7a-80c14d86331e",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt im Karten-Fenster üben. Sag mir danach einfach Bescheid, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "6122faf0-6718-52b3-b40d-b206a2e963ae",
+      "practiceScopeId": "cfef05f0-7041-5b0d-b2d9-313ea7dc81ce",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Karte geübt und bewertet. Weiter mit dem nächsten Thema.",
+   "coach": [
+    "Guidance: confirm contract, reload, then set active goal.",
+    "Dein aktives Lernziel: Übung: Green-Chemistry-Metriken\n\nDas ist eine Prüfung im Stil einer Klausur. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher kann ich keine Teile prüfen oder kommentieren und gebe auch keine Hinweise. Erreichbar sind maximal **14 Punkte**. Begründe deine Antworten aus den konkreten Angaben. Die vorgegebenen Modellwerte sind keine eigenen Messungen. Eine reale Durchführung wird nicht verlangt.\n\n**Fall 1**\nEigene Seifensynthese: C₁₂H₂₄O₂ + NaOH → C₁₂H₂₃O₂Na + H₂O\nM = 200,4; 40,0; 222,3; 18,0 g/mol (so in der Aufgabe angegeben: „M 200, 40, 222, 18 g/mol“).\nEin Batch besteht aus 200 g Säure, 40 g NaOH, 600 g Prozesswasser und 100 g Lösemittel. Isoliert werden 180 g Zielprodukt. Der Rest ist vollständig Abfall. Es gibt keine Rückgewinnung oder Gutschrift, der Katalysator ist 0. Betrachte zwei getrennte Bilanzgrenzen: mit und ohne Prozesswasser. Es wird kein Versuch durchgeführt.\n\n- Berechne Atomökonomie, Ausbeute, E-Faktor und PMI und begründe, warum die Aussagen verschieden sind.\n- Prüfe PMI = E + 1 für beide Bilanzgrenzen.\n- Warum ist das keine Atomökonomie für bloßes Zusammenmischen eines Waschpulvers?\n- **Frischer Transfer:** Bei gleicher Reaktion wird das Lösemittelvolumen halbiert. Welche Kennzahl bleibt gleich, und welche Massendaten brauchen eine neue Bestimmung?\n\n**Fall 2**\nEigene Formulierung: 6 kg Tensid + 2 kg Builder + 2 kg Wasser werden ohne Reaktion gemischt. Der Input beträgt 10 kg, der Abfüllverlust 0,2 kg, das Produkt 9,8 kg. Es gibt keine Verpackung und keine Rückgewinnung. Mögliche vorgeschaltete Synthese: C₁₃H₂₆O₂ + NaOH → C₁₂H₂₃O₂Na + CH₃OH\nM = 214,4; 40,0; 222,0; 32,0 g/mol (angegeben als „M 214, 40, 222, 32 g/mol“). Eine gleichwertige reale Waschleistung beider Synthesewege wird nicht angenommen.\n\n- Berechne PMI und E-Faktor der Formulierung.\n- Warum ist „100 % Atomökonomie beim Mischen“ methodisch falsch?\n- Berechne die Atomökonomie der Reaktion und vergleiche sie mit der aus Fall 1. Beweist ein größerer Wert stets eine geringere Umweltlast?\n- **Frischer Transfer:** Nur Wasser geht verloren, und die Produktkonzentration ändert sich. Warum sichern gleiche Masse und PMI = E + 1 jetzt keine gleiche Nutzfunktion?\n\nBitte gib alle Teile gemeinsam ab, schriftlich oder als Foto deiner Rechnung. Du kannst auch abgeben, was du bis dahin hast. Dann wird es so bewertet, wie es ist.\n\nHinweis: Die Molmassen habe ich oben nach der Originalangabe wiedergegeben. Falls dort Dezimalstellen fehlen, rechne bitte mit den Werten aus der Aufgabe, wie sie im Wortlaut „M 200, 40, 222, 18 g/mol“ bzw. „M 214, 40, 222, 32 g/mol“ stehen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ef42c568-2f84-59dc-b423-e8ecda4af79b"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe, zweiter Versuch: Übung Green-Chemistry-Metriken**\n\nIch rechne mit M = 200, 40, 222, 18 g/mol (Fall 1) und M = 214, 40, 222, 32 g/mol (Fall 2).\n\n## Fall 1\n\n**Atomökonomie:** Edukte 200 + 40 = 240, Produkte 222 + 18 = 240 (stimmt).\nAÖ = 222 / 240 · 100 % = **92,5 %**\n\n**Ausbeute:** 200 g Säure = 1,0 mol, 40 g NaOH = 1,0 mol, also 1 : 1. Das Maximum ist 1,0 mol · 222 g/mol = 222 g.\nAusbeute = 180 / 222 · 100 % ≈ **81,1 %**\n\n**Mit Prozesswasser:**\n- Input = 200 + 40 + 600 + 100 = 940 g, Produkt = 180 g, Abfall = 760 g\n- E = 760 / 180 ≈ **4,22**\n- PMI = 940 / 180 ≈ **5,22**\n\n**Ohne Prozesswasser:**\n- Input = 340 g, Produkt = 180 g, Abfall = 160 g\n- E = 160 / 180 ≈ **0,89**\n- PMI = 340 / 180 ≈ **1,89**\n\n**Warum die Aussagen verschieden sind:**\n- Die Atomökonomie betrachtet nur die Gleichung. Das Reaktionswasser gilt dort als Nebenprodukt, auch bei vollständiger Umsetzung.\n- Die Ausbeute vergleicht die reale Produktmasse mit dem Maximum. Sie erfasst Verluste, aber weder Lösemittel noch Prozesswasser.\n- E-Faktor und PMI bilanzieren alles, was über die Bilanzgrenze geht, einschließlich Lösemittel und Wasser.\n- Die zwei Ränder unterscheiden sich nur darin, ob die 600 g Wasser mitgezählt werden. An der Anlage ändert sich nichts.\n\n**PMI = E + 1:**\n- Mit Wasser: 4,22 + 1 = 5,22 ✓\n- Ohne Wasser: 0,89 + 1 = 1,89 ✓\n- Es gilt, weil Input = Produkt + Abfall: PMI = (P + A)/P = 1 + E.\n- **Grenze:** Das ist reine Massenbuchhaltung für eine gewählte, geschlossene Bilanzgrenze. Es ist kein Naturgesetz. Aus der Identität folgt nichts über Energiebedarf, Giftigkeit oder Gefährlichkeit. 1 kg Wasser und 1 kg giftiges Lösemittel zählen im Abfall gleich.\n\n**Mischen eines Waschpulvers:** Beim bloßen Mischen läuft keine Reaktion ab. Es gibt keine Gleichung, keine Koeffizienten und keine Edukte und Produkte im chemischen Sinn. Die Atomökonomie ist deshalb nicht definiert. Wiegen und bilanzieren kann man trotzdem, also E-Faktor und PMI.\n\n**Frischer Transfer (Lösemittel halbiert):**\n- Die **Atomökonomie** bleibt gleich (92,5 %), denn sie hängt nur von der Gleichung ab.\n- Neu bestimmt werden müssen:\n  - Lösemittelmasse (bei gleicher Dichte 50 g statt 100 g)\n  - Gesamtinput (890 g mit Wasser, 290 g ohne)\n  - tatsächlich isolierte Produktmasse\n  - Abfall, E-Faktor und PMI\n- Die Ausbeute bleibt nur gleich, wenn weiterhin 180 g isoliert werden. Das ist nicht gesichert, weil weniger Lösemittel Umsetzung und Aufarbeitung verändern kann.\n- Beispiel mit 180 g Produkt: Abfall mit Wasser 710 g, E ≈ 3,94, PMI ≈ 4,94.\n\n## Fall 2\n\n**Formulierung:**\n- Input = 6 + 2 + 2 = 10 kg, Produkt = 9,8 kg, Abfall = 0,2 kg\n- PMI = 10 / 9,8 ≈ **1,02**\n- E = 0,2 / 9,8 ≈ **0,020**\n- Kontrolle: 0,020 + 1 = 1,02 ✓\n\n**Warum „100 % Atomökonomie beim Mischen“ methodisch falsch ist:**\n- Es gibt keine Reaktion und keine Gleichung, also keine Atomökonomie.\n- Die „100 %“ wären eine leere Aussage, weil nichts umgewandelt wird. Der Abfüllverlust von 0,2 kg würde nicht erfasst. Er zeigt sich erst in E-Faktor und PMI.\n\n**Atomökonomie der Synthese:**\n- Edukte 214 + 40 = 254, Produkte 222 + 32 = 254 (stimmt).\n- AÖ = 222 / 254 · 100 % ≈ **87,4 %**\n\n**Vergleich mit Fall 1:** 92,5 % gegenüber 87,4 %. Fall 2 liegt niedriger, weil das Nebenprodukt Methanol (32) schwerer ist als Wasser (18).\n\n**Beweist ein größerer Wert stets eine geringere Umweltlast?** Nein.\n- Die Atomökonomie sagt nichts über Ausbeute, Lösemittel, Energie, Toxizität, Gefährlichkeit oder Entsorgung.\n- Methanol ist giftiger als Wasser. Das ist aber eine eigene Information, die die Zahl nicht enthält.\n- Eine gleichwertige Waschleistung ist nicht angenommen, der Vergleich ist also ohnehin eingeschränkt.\n- Ein größerer Wert ist höchstens ein Hinweis, kein Beweis.\n\n**Grenzen der Massenkennzahlen:**\n- E-Faktor und PMI sind Massenbilanzen und erfassen keine Energie für Heizen, Kühlen, Rühren oder Trocknen. Sie unterscheiden auch nicht zwischen harmlosem und giftigem Abfall.\n- Ein PMI nahe 1, wie die 1,02 hier, zeigt nur, dass kaum Masse verloren geht. Er beweist keine Nachhaltigkeit und keine geringe Umwelt- oder Gefahrenbelastung. Ein Prozess mit PMI 1,02 kann viel Energie brauchen oder problematische Stoffe einsetzen.\n- Die Kennzahlen taugen für Vergleiche bei gleicher Bilanzgrenze und gleichem Nutzen. Für ein Gesamturteil braucht man zusätzlich Energie-, Toxizitäts- und Gefahrenbewertung.\n\n**Frischer Transfer (nur Wasser geht verloren, Konzentration ändert sich):**\n- Gleiche Produktmasse und PMI = E + 1 sind reine Massenbuchhaltung. Sie sagen nichts darüber, wie viel Wirkstoff im Produkt steckt.\n- Geht nur Wasser verloren, enthält das Produkt bei gleicher Masse einen anderen Wirkstoffanteil. Beispiel: 8 kg Wirkstoff in 9,8 kg sind 81,6 %, gegenüber 8 kg in 10 kg mit 80 %.\n- Die Nutzfunktion (Waschleistung, nötige Dosierung) hängt vom Wirkstoffgehalt ab, nicht von der Gesamtmasse.\n- Für einen fairen Vergleich braucht man eine funktionelle Einheit, zum Beispiel Masse pro Waschgang bei gleicher Waschleistung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle Kriterien erfüllt: 14/14.",
+    "Diesmal hast du **14 von 14 Punkten** erreicht und die Prüfung „Übung: Green-Chemistry-Metriken“ bestanden. Sie ist gespeichert.\n\n| Kriterium | Punkte |\n|---|---|\n| Neutralisation, Ausbeute und Prozessrand unterschieden. Keine Atomökonomie fürs Mischen. | 2 / 2 |\n| Fall 1: Atomökonomie 92,5 %, Ausbeute 81,1 %, PMI und E-Faktor mit und ohne Prozesswasser | 2 / 2 |\n| PMI = E + 1 für die geschlossene Grenze, keine Aussage über Energie oder Toxizität | 2 / 2 |\n| Fall 2: PMI 1,02, E 0,020 und Atomökonomie 87,4 % im Vergleich zu 92,5 % | 2 / 2 |\n| Grenzen der Massenkennzahlen: gleiche Nutzgrenze nötig, kein Beweis für Waschleistung, Nachhaltigkeit, Energie oder Gefährlichkeit | 2 / 2 |\n| Transfer: Lösemittel halbiert | 2 / 2 |\n| Transfer: reiner Wasserverlust | 2 / 2 |\n\n**Was zum Bestehen geführt hat:** Die Rechnungen waren wieder alle korrekt. Neu und entscheidend war die Grenze der Massenbilanz. PMI = E + 1 ist nur Buchhaltung für eine geschlossene Grenze. Ein PMI nahe 1 beweist keine Nachhaltigkeit, und Energie und Toxizität fehlen in dieser Rechnung. Bei den Transferfragen hast du selbstständig argumentiert: Die Atomökonomie bleibt, die Massendaten brauchen eine neue Bestimmung, und gleiche Masse bedeutet nicht gleiche Nutzfunktion.\n\n**Zur Musterlösung:** Sie stimmt mit deinen Ergebnissen überein. Die Rundung 81,08 % statt 81,1 % ist gleichwertig. Das Beispiel mit dem Wirkstoffgehalt von 81,63 % gegenüber 80 % hast du fast wörtlich genauso gebracht.\n\nAls Nächstes steht die Prüfung „Was bleibt im Sieb?“ an. Dort berechnest du die Atomökonomie einer Silicat-Synthese, vergleichst E-Faktor und PMI für zwei Bilanzgrenzen und prüfst, wie viel Pulver die Mühle zurückgewinnen muss. Passt das für dich, oder möchtest du vorher noch etwas zur bestandenen Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086",
+      "expectedStateVersion": 11,
+      "earnedPoints": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eaf7cf9a-7ede-53bf-a268-a1dc4b3dd086",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Du hast heute gute Arbeit geleistet: „Green-Chemistry-Metriken“ und die zugehörige Prüfung sind beide bestanden und gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Was bleibt im Sieb?\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Maximal erreichbar sind **12 Punkte**. Antworten kannst du schriftlich oder gesprochen geben.\n\n---\n\nIn manchen Waschpulvern steckt Natriumdisilicat, Na₂Si₂O₅. In unserem Modell reagieren im Ofen Soda, Na₂CO₃, und reiner Quarzsand, SiO₂, vollständig miteinander. Die Schmelze erstarrt. Eine Mühle mahlt die Stücke zu Pulver. Nur was durch ein Sieb passt, kommt in den Sack.\n\nNa₂CO₃ + 2 SiO₂ → Na₂Si₂O₅ + CO₂\n\nWir rechnen mit gerundeten Atommassen. Die molaren Massen sind in der Reihenfolge der Gleichung 106,0, 60,1, 182,2 und 44,0 g/mol. In den Ofen gehen 530 kg Soda und 601 kg Quarzsand. Im Sack landen 840 kg Pulver. Das Gas und die groben Körner im Sieb zählen als Abfall. Weitere Stoffe, auch Wasser und Verpackung, spielen im Modell keine Rolle.\n\n**A · Vom Ofen bis zum Sack**\n\n1. Berechne die Atomökonomie für Natriumdisilicat. Welche Masse an Kohlenstoffdioxid entweicht bei diesem Ansatz? Zeig deinen Rechenweg.\n2. Zieh die Grenze einmal um die Mühle samt Sieb und einmal um die ganze Anlage. Berechne für beide Grenzen E-Faktor und PMI. Zeig dazu, welche Massen du jeweils als Einsatz, Produkt und Abfall zählst. Warum unterscheiden sich die Ergebnisse trotz desselben Sacks?\n3. Die ganze Anlage soll bei unverändertem Einsatz einen E-Faktor von höchstens 0,30 erreichen. Dazu kann die Mühle grobe Körner ein zweites Mal mahlen. Welche Masse muss dadurch mindestens zusätzlich in den Sack gelangen? Der zweite Durchgang schafft höchstens 28 kg zusätzliches feines Pulver. Reicht das? Begründe rechnerisch.\n\n**B · Zwei Angebote**\n\nZwei erfundene Betriebe liefern je 72 kg eines weiteren Waschmittelzusatzes. Beide stellen denselben Stoff her und zählen von der Anlieferung der Stoffe bis zum fertigen Zusatz. Alle Reste gehen in den Abfall. Die Hilfsstoffe dienen zum Reinigen des Produkts und reagieren nicht mit. Die Angaben umfassen sämtliche Stoffe einschließlich Wasser.\n\n| Betrieb | Atomökonomie | Ausgangsstoffe der Reaktion | Hilfsstoffe |\n| --- | --- | --- | --- |\n| Nord | 96 % | 78 kg | 57 kg |\n| Süd | 90 % | 84 kg | 24 kg |\n\nIn einer fiktiven Notiz steht: „Bei Nord landet laut Gleichung ein größerer Anteil der Masse im Zielprodukt. Also fällt dort je Kilogramm Zusatz weniger Abfall an.“\n\nPrüfe beide Sätze. Belege dein Urteil mit den Abfallmassen je Kilogramm und erkläre, welche Rolle die Hilfsstoffe in den beiden Rechnungen spielen.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\n**A1 Atomökonomie und CO₂**\nAÖ = M(Na₂Si₂O₅) / Σ M(Edukte) = 182,2 / (106,0 + 2·60,1) = 182,2 / 226,2 = 0,8055, also **≈ 80,6 %**.\n\nStoffmengen:\n- n(Na₂CO₃) = 530 kg / 106,0 g/mol = 5,00 kmol\n- n(SiO₂) = 601 kg / 60,1 g/mol = 10,0 kmol\n\nDas ist genau das Verhältnis 1 : 2, also ist nichts im Überschuss.\n\nm(CO₂) = 5,00 kmol · 44,0 g/mol = **220 kg**.\n\nKontrolle: 530 + 601 = 1131 kg, und 1131 − 220 = 911 kg. Das passt zu 5,00 kmol · 182,2 g/mol = 911 kg Disilicat.\n\n**A2 E-Faktor und PMI für zwei Grenzen**\n\n*Grenze Mühle + Sieb:*\n- Einsatz: 911 kg erstarrte Stücke\n- Produkt: 840 kg im Sack\n- Abfall: 911 − 840 = 71 kg grobe Körner\n- E = 71 / 840 = **0,085**\n- PMI = 911 / 840 = **1,085**\n\n*Ganze Anlage:*\n- Einsatz: 1131 kg (Soda + Sand)\n- Produkt: 840 kg\n- Abfall: 220 kg CO₂ + 71 kg Grobkorn = 291 kg\n- E = 291 / 840 = **0,346**\n- PMI = 1131 / 840 = **1,346**\n\nKontrolle: Es gilt jeweils PMI = E + 1.\n\nDie Ergebnisse unterscheiden sich, weil der Sack derselbe bleibt, aber Einsatz und Abfall anders gezählt werden. Bei der ganzen Anlage gehören die 220 kg CO₂ aus der Reaktion zum Abfall und die Rohstoffe zum Einsatz. Bei der Mühle ist das CO₂ schon vorher entwichen und zählt nicht mit.\n\n**A3 Ziel E ≤ 0,30**\nDer Einsatz bleibt bei 1131 kg, also gilt Abfall = 1131 − P.\n\nBedingung: (1131 − P) / P ≤ 0,30\n→ 1131 ≤ 1,30·P\n→ P ≥ 870 kg.\n\nEs müssen also mindestens 870 − 840 = **30 kg** zusätzlich in den Sack.\n\nDer zweite Durchgang bringt höchstens 28 kg. Das ergibt P = 868 kg, Abfall = 263 kg und E = 263 / 868 = 0,303. Das ist größer als 0,30. **Es reicht nicht**, es fehlen 2 kg.\n\n**B Zwei Angebote**\nBei beiden Betrieben ist die Produktmasse 72 kg.\n\n*Nord:*\n- Gesamteinsatz: 78 + 57 = 135 kg\n- Abfall: 135 − 72 = 63 kg\n- Abfall je kg Produkt: 63 / 72 = **0,875 kg/kg**\n\n*Süd:*\n- Gesamteinsatz: 84 + 24 = 108 kg\n- Abfall: 108 − 72 = 36 kg\n- Abfall je kg Produkt: 36 / 72 = **0,50 kg/kg**\n\nZum Vergleich der Reaktionsabfälle ohne Hilfsstoffe: Nord 78 − 72 = 6 kg (0,083 kg/kg), Süd 84 − 72 = 12 kg (0,167 kg/kg).\n\n*Urteil:*\n- Satz 1 stimmt. Nord hat die höhere Atomökonomie (96 % gegenüber 90 %), laut Gleichung landet dort also ein größerer Massenanteil im Produkt.\n- Satz 2 ist falsch. Süd hat mit 0,50 gegenüber 0,875 kg Abfall je kg Zusatz weniger Abfall.\n\n*Rolle der Hilfsstoffe:*\n- Die Atomökonomie betrachtet nur die Ausgangsstoffe der Reaktion laut Gleichung. Hilfsstoffe, die nicht mitreagieren, tauchen darin nicht auf.\n- E-Faktor und PMI zählen dagegen alle eingesetzten Stoffe, auch Wasser und Reinigungshilfen. Nord braucht 57 kg Hilfsstoffe, Süd nur 24 kg. Das überwiegt den Vorteil bei der Reaktion.\n- Die Atomökonomie allein sagt also nichts über den gesamten Abfall.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 11,5 von 12 Punkten. Bestanden.** Das Lernziel „Was bleibt im Sieb?“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Atomökonomie und CO₂ (2,5 von 3):** Dein Ansatz mit 182,2 / 226,2 stimmt, und die Stoffmengen 5,00 und 10,0 kmol im Verhältnis 1 : 2 hast du sauber geprüft. Die 220 kg CO₂ und die Massenkontrolle (911 kg) sind richtig. Abzug von 0,5 Punkten: 182,2 / 226,2 ergibt 0,8055, und das rundest du zu 80,6 %. Richtig gerundet sind es **80,5 %**. Das ist nur ein kleiner Rundungsfehler, das Verständnis stimmt.\n- **A2, E-Faktor und PMI für beide Grenzen (3 von 3):** Die Mühle liegt bei E = 0,085 und PMI = 1,085. Die ganze Anlage liegt bei E = 0,346 und PMI = 1,346. Du zählst das Zwischenprodukt nicht doppelt, weist die 71 kg Grobkorn getrennt aus und erklärst den Unterschied richtig: Die 220 kg CO₂ und die Rohstoffe gehören nur bei der ganzen Anlage zur Bilanz.\n- **A3, Rückwärtsfrage (3 von 3):** Die Bedingung (1131 − P)/P ≤ 0,30 führt zu P ≥ 870 kg, also zu 30 kg zusätzlich. Die 28 kg reichen nicht, es fehlen 2 kg. Deine Gegenprobe mit E = 0,303 belegt das.\n- **B, Ansatzprüfung (3 von 3):** Du hast die Abfallmassen je kg richtig berechnet: Nord 0,875 und Süd 0,50. Satz 1 bestätigst du für die reagierenden Stoffe, Satz 2 widerlegst du. Außerdem erklärst du, dass die Hilfsstoffe nur in E-Faktor und PMI zählen und nicht in der Atomökonomie.\n\n**Zur Musterlösung:** Dein Weg deckt sich mit ihr. Sie nutzt bei A3 noch den Kurzweg über PMI = E + 1, also 1131 / 1,30 = 870 kg. Das ist eine elegante Abkürzung, aber dein Weg ist gleichwertig.\n\nStand der Karteikarten: Aktuell sind keine fällig. Ein nächstes Lernziel zeigt der Kontext im Moment nicht an.\n\nMöchtest du hier einen Schlusspunkt setzen, oder hast du noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+      "expectedStateVersion": 12,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ef42c568-2f84-59dc-b423-e8ecda4af79b",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Eine Frage habe ich noch zu A1: Bei 182,2 / 226,2 komme ich auf 0,80548, also gerundet auf 80,5 %. Ich hatte 0,8055 zu 80,6 % aufgerundet, das war ein Rundungsfehler durch das vorzeitige Runden. Habe ich das so richtig verstanden: Man rundet erst am Ende vom ungerundeten Wert und nicht von einem schon gerundeten Zwischenwert?\n\nDanach möchte ich heute gern weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Ja, das hast du richtig verstanden. Man rundet erst am Ende und geht dabei vom ungerundeten Wert aus. 182,2 / 226,2 = 0,80548… ergibt 80,548… %, also **80,5 %**. Dein Zwischenwert 0,8055 war schon aufgerundet. Eine zweite Rundung davon hat dann 80,6 % ergeben (Doppelrundung). In der Praxis rechnest du mit dem vollen Taschenrechnerwert weiter und rundest nur das Endergebnis. Bei Zwischenwerten, die du aufschreibst, nimmst du ein bis zwei Stellen mehr als am Ende.\n\nIch schaue jetzt nach, was als Nächstes ansteht.",
+    "Danke für deine Rückfrage. Dein Weg, erst am Ende zu runden, ist der richtige.\n\nZum Weiterlernen: Im Moment ist kein nächstes Lernziel automatisch ausgewählt, und ich habe keinen Lernplan, der eins vorgeben würde. Du kannst deshalb einen Lernbereich wählen, in dem ich weitermache. Zur Auswahl stehen:\n\n1. **Seifen und Waschmittel**: Das passt thematisch direkt an die Aufgabe von eben an (Waschmittelzusätze, Tenside).\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (die ganze Chemie-Wurzel)\n\nIch würde dir **Seifen und Waschmittel** empfehlen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Seifen und Waschmittel**, so wie du es empfiehlst. Das passt gut zur Aufgabe von eben. Ich bin bereit, damit anzufangen.",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Seifen herstellen\n\nAuf einer Seifenbanderole steht „aus Sonnenblumenöl“. Wie wird aus flüssigem Öl feste Seife? Kaltstellen allein reicht nicht, das Öl bleibt Öl.\n\nZur Einordnung: Ein Fettmolekül besteht aus einem Glycerinrest und drei Fettsäureresten, die über drei Estergruppen daran hängen. Natronlauge spaltet diese Estergruppen. Dabei entstehen Glycerin und die Natriumsalze der Fettsäuren, und diese Salze sind die Seife. Anschließend trennt man die Seife mit Kochsalz ab. Das nennt man Aussalzen.\n\n**Deine erste Aufgabe, bitte mit eigenen Worten:**\n\nWas passiert bei der Verseifung mit einem einzelnen Fettmolekül, wenn Hydroxid-Ionen darauf treffen? Beschreibe,\n\n1. welche Bindung bricht,\n2. was am Glycerinrest entsteht,\n3. wie viele Hydroxid-Ionen ein Fettmolekül insgesamt verbraucht.\n\nWenn du unsicher bist, sag es einfach. Dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:74779a54-65b4-593b-b502-7c167aefede4"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6966df95-f125-5ecc-af8e-0442545d9f17"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,823 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "87721206-d137-5169-af47-89112b8c501c",
+ "label": "equilibria-that-share-a-particle",
+ "title": "Gleichgewichte mit gemeinsamen Teilchen",
+ "taskId": "656aa71c-3bb1-562d-9753-50b69d6d3fc1",
+ "contentSha256": "sha256:c1d4b4629df280388fa50729db3fed57b350248e02f7e8747eba59552623bc61",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in German before render_skillpilot_goal_visualization: \"Ich habe den Namen falsch geschrieben, deshalb versuche ich es noch einmal mit dem richtigen Tool.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f98500e1c5061449858eb4ddb42c87e054dae29f7d0e6d7345aa1da3d0d05bf8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f88ef8c1",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "equilibria-that-share-a-particle"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f88ef8c1/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:0d3f4d816c3c6a98a8446315fb6723ea0a43068638124e8bb42971be7061b79a",
+   "sha256": "sha256:501bfa552fb51634eca7fccdc377f0566fb68f360778c5a8e591e6b294507517",
+   "bytes": 41452,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 55,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "1a51362e-fd84-5964-89b5-b435772c2149",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1a51362e-fd84-5964-89b5-b435772c2149",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "656aa71c-3bb1-562d-9753-50b69d6d3fc1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:075b16b27a3091fd25f539be287b2da985cf4eb8f8dc381e134cb328946947b2",
+    "rubricRevision": "sha256:5adec78e59da8de71fd9459220801d6a48223e9e462062ee84777405ac099a76",
+    "fingerprint": "sha256:2443cdaac484492e2233e32ab32f4f58fe49020e67941525b4c5152ab1d90c5f",
+    "passedAt": "2026-12-24T20:29:12.642891Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.889,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:075b16b27a3091fd25f539be287b2da985cf4eb8f8dc381e134cb328946947b2",
+    "rubricRevision": "sha256:5adec78e59da8de71fd9459220801d6a48223e9e462062ee84777405ac099a76",
+    "fingerprint": "sha256:2443cdaac484492e2233e32ab32f4f58fe49020e67941525b4c5152ab1d90c5f",
+    "passedAt": "2026-12-24T20:29:12.642891Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+   "toTitle": "Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "1a51362e-fd84-5964-89b5-b435772c2149",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "656aa71c-3bb1-562d-9753-50b69d6d3fc1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Ich habe den Namen falsch geschrieben, deshalb versuche ich es noch einmal mit dem richtigen Tool."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:26:41.503Z",
+   "endedAt": "2026-12-24T20:27:22.112Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:27:24.322Z",
+   "endedAt": "2026-12-24T20:30:00.280Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1a51362e-fd84-5964-89b5-b435772c2149": "Mehrfachgleichgewichte",
+  "dc0470f1-0676-5949-a5cc-02783d478406": "Polyprotische Systeme",
+  "656aa71c-3bb1-562d-9753-50b69d6d3fc1": "Das Bad ohne Etikett",
+  "a0f6ba09-f072-5887-a797-fa369453c62a": "Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen",
+  "a8ddb351-3501-5b6d-a908-c82a5d2f14d4": "Gleichgewichtskonstanten für Drücke und Konzentrationen umrechnen"
+ },
+ "cost": {
+  "coachUsd": 0.7133,
+  "learnerUsd": 0.2546,
+  "totalUsd": 0.9679
+ },
+ "startedAt": "2026-12-24T20:26:41.503Z",
+ "finishedAt": "2026-12-24T20:30:00.280Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben, deshalb versuche ich es noch einmal mit dem richtigen Tool.",
+    "Dein aktives Lernziel: Mehrfachgleichgewichte\n\nDu hast die Voraussetzungen schon: Le-Chatelier-Prinzip, pK-Werte und Löslichkeitsgleichgewichte. Darauf bauen wir jetzt auf.\n\n**Worum es geht:** Regenwasser löst Kalkstein, und das Meer wird saurer, wenn es mehr CO₂ aufnimmt. Beides hängt an einem Teilchen, das in mehreren Gleichgewichten vorkommt, dem Carbonat. Wird Carbonat in einem Gleichgewicht verbraucht, verschiebt sich das andere. Addierst du die Gleichgewichte, kürzt sich das gemeinsame Teilchen weg. Die Konstanten multiplizierst du dabei. Dreht sich eine Reaktion um, nimmst du den Kehrwert.\n\nEin Beispiel dazu: Für das Lösen von Kalk durch CO₂ gilt K = K_L · K₁/K₂ ≈ 3,2·10⁻⁵ mol²/L². Mit der Ladungsbilanz c(HCO₃⁻) ≈ 2s und der Kohlenstoffbilanz kommt man auf s ≈ 0,48 mmol/L gelöstes Calcium.\n\n**Deine Aufgabe: „Das Salz im Filter“**\n\nAuf einem Filter bleibt ein schwer lösliches Salz XY zurück. Wasser steht darüber, bis es gesättigt ist. Anfangs enthielt das Wasser weder die Ionen des Salzes noch die Säure HY. Ein Puffer hält den pH-Wert bei 4,00. Er reagiert mit den Ionen nur durch Protonenübertragung auf Y⁻.\n\n- XY(s) ⇌ X⁺ + Y⁻, K_L = 3,0·10⁻⁸ mol²/L²\n- HY + H₂O ⇌ H₃O⁺ + Y⁻, K_S = 1,0·10⁻⁵ mol/L\n\n1. Wie hängen die beiden Gleichgewichte zusammen? Stelle die Gleichung für das Lösen unter Bildung von HY auf und berechne die zugehörige Konstante.\n2. In welchem Verhältnis liegen beide Formen des Säurerests vor? Berechne mit einer Stoffbilanz, wie viel Salz sich pro Liter löst.\n3. Ein zweiter Filter trägt dasselbe Salz. Hier gilt in der gesättigten Lösung c(X⁺) = 3,0·10⁻⁴ mol/L. Was kannst du bei sonst gleichen Bedingungen über den pH-Wert des zweiten Puffers sagen? Rechne nach.\n\nFang gern mit deiner ersten Idee an. Wenn du irgendwo nicht weiterkommst, sag Bescheid, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a51362e-fd84-5964-89b5-b435772c2149",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc0470f1-0676-5949-a5cc-02783d478406"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "1a51362e-fd84-5964-89b5-b435772c2149",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1a51362e-fd84-5964-89b5-b435772c2149",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a51362e-fd84-5964-89b5-b435772c2149",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter geht's mit meinem Rechenweg:\n\n**1. Zusammenhang der Gleichgewichte**\nDas Y⁻ aus dem Lösen wird vom Puffer protoniert. Ich addiere also das Lösen und die umgekehrte Säurereaktion (Kehrwert von K_S):\nXY(s) + H₃O⁺ ⇌ X⁺ + HY + H₂O\nK = K_L / K_S = 3,0·10⁻⁸ / 1,0·10⁻⁵ = 3,0·10⁻³ mol/L\nDie Einheit stimmt: (mol²/L²) / (mol/L) = mol/L.\n\n**2. Verhältnis und gelöste Menge**\nc(H₃O⁺) = 10⁻⁴ mol/L\nc(HY)/c(Y⁻) = c(H₃O⁺)/K_S = 10⁻⁴ / 10⁻⁵ = 10\nDas Verhältnis HY : Y⁻ beträgt also 10 : 1.\n\nStoffbilanz: Anfangs gab es weder X⁺ noch Y⁻ noch HY. Also gilt c(X⁺) = c(Y⁻) + c(HY) = 11·c(Y⁻).\nMit s = c(X⁺) ist c(Y⁻) = s/11.\nK_L = c(X⁺)·c(Y⁻) = s²/11\ns² = 11 · 3,0·10⁻⁸ = 3,3·10⁻⁷\ns ≈ 5,7·10⁻⁴ mol/L\n\nProbe: c(Y⁻) = 5,74·10⁻⁴/11 = 5,2·10⁻⁵ mol/L. Dann ist 5,74·10⁻⁴ · 5,2·10⁻⁵ ≈ 3,0·10⁻⁸ ✓.\nEs lösen sich also etwa 5,7·10⁻⁴ mol Salz pro Liter.\n\n**3. Zweiter Filter**\nc(X⁺) = 3,0·10⁻⁴ mol/L\nc(Y⁻) = K_L / c(X⁺) = 3,0·10⁻⁸ / 3,0·10⁻⁴ = 1,0·10⁻⁴ mol/L\nBilanz: c(HY) = c(X⁺) − c(Y⁻) = 2,0·10⁻⁴ mol/L\nc(HY)/c(Y⁻) = 2\nc(H₃O⁺) = K_S · c(HY)/c(Y⁻) = 1,0·10⁻⁵ · 2 = 2,0·10⁻⁵ mol/L\npH = −lg(2,0·10⁻⁵) ≈ 4,70\n\nDer zweite Puffer hat also einen pH-Wert von etwa 4,70. Das ist höher als 4,00. Weniger H₃O⁺ bedeutet weniger HY, und deshalb löst sich weniger Salz (3,0·10⁻⁴ statt 5,7·10⁻⁴ mol/L). Das passt zum Le-Chatelier-Prinzip.\n\nStimmt das so?",
+   "coach": [
+    "Ja, dein Rechenweg stimmt in allen drei Teilen. Ich habe das Lernziel **Mehrfachgleichgewichte** als gemeistert gespeichert.\n\n- **Teil 1:** Du hast das Lösen und die umgekehrte Säurereaktion über das gemeinsame Ion Y⁻ addiert. Die Konstante K = K_L/K_S = 3,0·10⁻³ mol/L ist richtig, und die Einheitenprobe passt.\n- **Teil 2:** Das Verhältnis HY : Y⁻ = 10 : 1 stimmt. Mit der Stoffbilanz c(X⁺) = 11·c(Y⁻) bekommst du s ≈ 5,7·10⁻⁴ mol/L. Deine Probe war ein guter Schritt.\n- **Teil 3:** Aus c(Y⁻) = 1,0·10⁻⁴ mol/L, c(HY) = 2,0·10⁻⁴ mol/L und dem Verhältnis 2 folgt pH ≈ 4,70. Dein Schluss mit Le Chatelier passt auch: Weniger H₃O⁺ heißt weniger HY, und deshalb löst sich weniger Salz.\n\nAls Nächstes steht **Polyprotische Systeme** an. Dabei geht es um pH-Werte mehrprotoniger Säuren, etwa Phosphorsäure, und um ihre Pufferbereiche. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu Mehrfachgleichgewichten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1a51362e-fd84-5964-89b5-b435772c2149",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1a51362e-fd84-5964-89b5-b435772c2149",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert, und Mehrfachgleichgewichte hast du geschafft. Beim nächsten Mal geht es mit Polyprotische Systeme weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Polyprotische Systeme\n\nAuf der Flasche eines Rostentferners steht Phosphorsäure, H₃PO₄. Drei Wasserstoffatome stehen vorn in der Formel. Liefert jedes Molekül deshalb gleich drei Oxonium-Ionen?\n\nRechne mit c₀ = 0,10 mol/L bei 25 °C. Die Säure gibt ihre Protonen nacheinander an Wasser ab:\n\n| Säure | Base | pKS |\n| --- | --- | --- |\n| H₃PO₄ | H₂PO₄⁻ | 2,15 |\n| H₂PO₄⁻ | HPO₄²⁻ | 7,21 |\n| HPO₄²⁻ | PO₄³⁻ | 12,3 |\n\n**Kurz erklärt:**\n- Rechne zuerst nur mit der ersten Zeile. Mit h = c(H₃O⁺) gilt K₁ = h²/(c₀ − h). Die Näherung √(K₁c₀) ginge hier nicht. Sie ergäbe einen Anteil von etwa 27 %, und so viel darfst du im Nenner nicht übergehen. Du löst also die quadratische Gleichung und erhältst h ≈ 0,0233 mol/L, das ist pH 1,63.\n- Ob die zweite Stufe noch zählt, prüfst du mit K₂. Es gilt c(HPO₄²⁻)/c(H₂PO₄⁻) = K₂/h ≈ 2,6·10⁻⁶. Die vorhandenen Oxonium-Ionen drängen die zweite Protolyse zurück. Für die dritte Stufe ist das Verhältnis noch kleiner.\n- Ein Paar puffert etwa im Bereich pH = pKS ± 1. Dort liegt c(A)/c(HA) = 10^(pH − pKS) zwischen 1:10 und 10:1, wenn vom Paar insgesamt genug da ist.\n\n**Deine Aufgabe: Glycin zwischen zwei Stufen**\n\nGlycin liegt in Wasser in drei Formen vor:\n- G⁺ = H₃N⁺–CH₂–COOH\n- G = H₃N⁺–CH₂–COO⁻ (die mittlere Form, mit zwei entgegengesetzten Ladungen im selben Teilchen)\n- G⁻ = H₂N–CH₂–COO⁻\n\nEine Lösung von G⁺ mit Chlorid als Gegenion wird bei 25 °C mit Natronlauge titriert. Die pKS-Werte der beiden Stufen sind 2,34 und 9,60.\n\n1. Welche Paare puffern nacheinander? Zeige jeweils, an welcher Stelle im Molekül das Proton abgeht. Welches Verhältnis von Base zu Säure erwartest du im passenden Paar bei pH 9,30?\n2. Nach Zugabe von 1 mol OH⁻ je mol Glycin liegt vor allem die mittlere Form G vor. Nimm zunächst c(G⁺) ≈ c(G⁻) an. Multipliziere die beiden Säurekonstanten und berechne daraus den pH-Wert. Ist die Lösung neutral?\n3. Prüfe die Annahme mit c(G) ≈ 0,50 mol/L. Vergleiche dazu die Konzentrationen von G⁺ und H₃O⁺ und nutze die Ladungsbilanz. Warum darfst du dort auch die Hydroxid-Ionen vernachlässigen?\n\nFang gern mit Teil 1 an. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nErste Stufe, Paar G⁺/G (pKS 2,34): Hier geht das Proton von der Carboxylgruppe ab. Die –COOH-Gruppe ist die stärkere Säure.\nH₃N⁺–CH₂–COOH + OH⁻ → H₃N⁺–CH₂–COO⁻ + H₂O\nDieses Paar puffert etwa bei pH 1,3 bis 3,3.\n\nZweite Stufe, Paar G/G⁻ (pKS 9,60): Hier geht das Proton von der Ammoniumgruppe ab.\nH₃N⁺–CH₂–COO⁻ + OH⁻ → H₂N–CH₂–COO⁻ + H₂O\nDieses Paar puffert etwa bei pH 8,6 bis 10,6.\n\nBei pH 9,30 ist das zweite Paar das passende, denn 9,30 liegt innerhalb von 9,60 ± 1. Dann gilt:\nc(G⁻)/c(G) = 10^(pH − pKS) = 10^(9,30 − 9,60) = 10^(−0,30) ≈ 0,50\n\nBase zu Säure ist also etwa 1:2. Auf ein G⁻ kommen zwei G. Die Probe passt: pH < pKS, also muss die saure Form überwiegen, und das tut sie.\n\nBei Teil 2 bin ich mir noch nicht sicher, ob ich K₁·K₂ richtig verwenden soll. Ich würde erst h² = K₁·K₂ ansetzen. Ist das der richtige Ansatz?",
+   "coach": [
+    "Teil 1 ist vollständig richtig: beide Paare, die Abgabestellen und das Verhältnis 1:2 bei pH 9,30 stimmen. Die Plausibilitätsprobe mit pH < pKS ist genau die richtige Kontrolle.\n\n**Zu Teil 2:** Ja, dein Ansatz h² = K₁·K₂ ist richtig. Der Grund dafür:\n\n- Es gilt K₁ = h·c(G)/c(G⁺) und K₂ = h·c(G⁻)/c(G).\n- Im Produkt kürzt sich c(G): K₁·K₂ = h²·c(G⁻)/c(G⁺).\n- Mit der Annahme c(G⁺) ≈ c(G⁻) wird der Bruch 1, und es bleibt h² = K₁·K₂.\n\nDu kannst damit pH = ½(pK₁ + pK₂) berechnen. Rechne das aus. Meine Kontrollfrage dazu: Warum ist der pH-Wert hier nicht 7, obwohl G als Teilchen nach außen ungeladen ist? Die Ladung des Teilchens ist etwas anderes als die Säure-Base-Eigenschaft der Lösung.\n\nDanach folgt Teil 3, die Prüfung der Annahme mit c(G) ≈ 0,50 mol/L:\n- Vergleiche c(G⁺) mit c(H₃O⁺).\n- Stelle die Ladungsbilanz auf. Natrium- und Chlorid-Ionen sind gleich konzentriert, also heben sie sich auf.\n- Begründe, warum du OH⁻ weglassen darfst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 2**\n\nK₁ = 10^(−2,34), K₂ = 10^(−9,60)\nh² = K₁·K₂ = 10^(−11,94), also h = 10^(−5,97) ≈ 1,07·10⁻⁶ mol/L\npH = ½(2,34 + 9,60) = 5,97\n\nDie Lösung ist nicht neutral, sondern schwach sauer. Dass G nach außen ungeladen ist, sagt nur etwas über die Gesamtladung des Teilchens. Der pH hängt davon ab, wie leicht G Protonen abgibt (pKS 9,60 an der NH₃⁺-Gruppe) und wie leicht es Protonen aufnimmt (über die Säurekonstante von G⁺, pKS 2,34). Der pH liegt in der Mitte der beiden pKS-Werte, und die Mitte ist 5,97, nicht 7.\n\n**Teil 3**\n\nMit c(G) = 0,50 mol/L und h = 1,07·10⁻⁶ mol/L:\nc(G⁺) = h·c(G)/K₁ = 1,07·10⁻⁶ · 0,50 / 4,57·10⁻³ ≈ 1,2·10⁻⁴ mol/L\nc(G⁻) = K₂·c(G)/h = 2,51·10⁻¹⁰ · 0,50 / 1,07·10⁻⁶ ≈ 1,2·10⁻⁴ mol/L\n\nBeide Werte sind gleich groß, das passt zur Annahme. Außerdem sind sie viel kleiner als c(G), also ist c(G) ≈ 0,50 mol/L in Ordnung.\n\nLadungsbilanz: c(Na⁺) + c(G⁺) + c(H₃O⁺) = c(Cl⁻) + c(G⁻) + c(OH⁻)\nNa⁺ und Cl⁻ sind gleich konzentriert und fallen weg. Es bleibt:\nc(G⁺) + h = c(G⁻) + c(OH⁻), also c(G⁻) − c(G⁺) = h − c(OH⁻)\n\nVergleich: h ≈ 1,1·10⁻⁶ mol/L, c(G⁺) ≈ 1,2·10⁻⁴ mol/L. Das Oxonium-Ion macht nur etwa 1 % von c(G⁺) aus. Der Unterschied zwischen G⁺ und G⁻ beträgt also etwa 1 %, und c(G⁺) ≈ c(G⁻) stimmt gut.\n\nOH⁻ darf ich weglassen: c(OH⁻) = 10⁻¹⁴/1,07·10⁻⁶ ≈ 9,3·10⁻⁹ mol/L. Das ist rund 100-mal kleiner als h und damit noch viel kleiner als c(G⁺). Die Lösung ist sauer, deshalb ist OH⁻ kaum vorhanden.",
+   "coach": [
+    "Das Lernziel „Polyprotische Systeme“ ist gemeistert und gespeichert. Das zeigt deine Arbeit:\n\n- **Teil 1:** Du hast beide Pufferpaare mit der jeweiligen Abgabestelle benannt: die Carboxylgruppe bei G⁺/G und die Ammoniumgruppe bei G/G⁻. Das Verhältnis bei pH 9,30 hast du richtig berechnet (≈ 1:2) und mit pH < pKS gegengeprüft.\n- **Teil 2:** Du hast h² = K₁·K₂ sauber hergeleitet, weil sich c(G) kürzt. Daraus kam pH 5,97. Außerdem hast du die Ladung des Teilchens von der Säure-Base-Eigenschaft der Lösung unterschieden.\n- **Teil 3:** Du hast die Annahme c(G⁺) ≈ c(G⁻) mit Zahlen belegt (beide ≈ 1,2·10⁻⁴ mol/L). Über die Ladungsbilanz hast du gezeigt, dass der Unterschied nur etwa 1 % ausmacht. Dass OH⁻ (≈ 9·10⁻⁹ mol/L) vernachlässigbar ist, hast du ebenfalls begründet.\n\nAls Nächstes steht eine Prüfung an: **„Das Bad ohne Etikett“**. Dabei löst du mehrere Teilaufgaben allein und gibst sie einmal gesammelt ab. Sie verbindet pH-Berechnung, Löslichkeit eines Salzes und Pufferwahl. Währenddessen gibt es keine Hinweise.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu Glycin oder zu mehrprotonigen Säuren fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc0470f1-0676-5949-a5cc-02783d478406",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "656aa71c-3bb1-562d-9753-50b69d6d3fc1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "656aa71c-3bb1-562d-9753-50b69d6d3fc1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Bad ohne Etikett\n\nDas ist eine Prüfung. Du arbeitest allein an allen Teilen und gibst sie einmal gesammelt ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Wenn du nur einen Teil schickst, bestätige ich bloß den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst auch ohne Wertung aussteigen. Die Höchstpunktzahl beträgt **12 Punkte**.\n\n**Aufgabe**\n\nEin Labor untersucht, wie viel von einem festen Farbstoff sich in einem Färbebad löst. Der Fall ist erfunden. Im Modell ist der Farbstoff ein Salz der zweiprotonigen Säure H₂Z. Die Buchstaben M und Z stehen für ein Metall und einen Säurerest. Rechne mit Konzentrationen. Im Modell gelten nur die drei Gleichgewichte der Tabelle und die Autoprotolyse des Wassers. Für das Wasser gilt K_W = 10⁻¹⁴ mol²/L².\n\n| Gleichgewicht | Konstante |\n| --- | --- |\n| H₂Z + H₂O ⇌ HZ⁻ + H₃O⁺ | K_S⁽¹⁾ = 1,0·10⁻³ mol/L |\n| HZ⁻ + H₂O ⇌ Z²⁻ + H₃O⁺ | K_S⁽²⁾ = 1,0·10⁻⁸ mol/L |\n| M₂Z(s) ⇌ 2 M⁺ + Z²⁻ | K_L = 1,08·10⁻¹¹ mol³/L³ |\n\n**A · Vom Säureglas zum Färbebad**\n\nFür eine Vergleichsprobe wird nur die Säure in reinem Wasser gelöst, mit c₀ = 0,012 mol/L.\n1. Berechne den pH-Wert.\n2. Prüfe mit Zahlen, welche Beiträge der beiden Protolysestufen und des Wassers du dabei vernachlässigen darfst.\n3. Wie groß ist die Konzentration der freien Z²⁻-Ionen in der Vergleichsprobe?\n\nIm gesättigten Bad liegt noch festes Salz. Ein Gerät hält den pH-Wert durch Zugabe von Säure oder Lauge auf dem gewählten Wert. Die Zusätze enthalten weder M⁺ noch Teilchen mit dem Säurerest Z.\n4. Stelle die Gesamtgleichung dafür auf, dass sich Salz löst und dabei die ungeladene Säure entsteht.\n5. Leite die Gleichgewichtskonstante dieser Reaktion her und berechne ihren Wert mit Einheit.\n6. Erkläre am gemeinsamen Ion, wie sich ein tiefer eingestellter pH-Wert auf die Löslichkeit auswirkt.\n\nVon einem Bad, das anfangs weder Metall noch Säurerest enthielt, ist das Etikett verloren gegangen. Der pH-Wert lag zwischen 6 und 10. Für die gesättigte Lösung gilt im Modell c(M⁺) = 6,00·10⁻⁴ mol/L.\n7. Mit welcher Stoffbilanz kannst du den fehlenden pH-Wert bestimmen?\n8. Berechne den pH-Wert.\n9. Prüfe mit einem Konzentrationsverhältnis, ob du eine Form des Säurerests vernachlässigen darfst.\n\n**B · Drei Vergleichsproben**\n\nDrei Proben enthalten weder Feststoff noch M⁺. Die Formen der Säure sollen den pH-Wert ohne das Gerät stabil halten. Ihre Gesamtkonzentration beträgt in jeder Probe 0,040 mol/L. Zur Wahl stehen die pH-Werte 3,3, 5,5 und 8,7.\n\nIm Labor meint jemand, die Wahl sei klar: „Bei pH 5,5 liegt fast nur HZ⁻ vor. Das Ion kann Protonen aufnehmen und abgeben. Also puffert diese Probe am besten gegen kleine Zusätze von Säure und Lauge.“\n\n10. Prüfe den Vorschlag. Bei welchen der drei pH-Werte ist ein korrespondierendes Paar zum Puffern gut vertreten?\n11. Belege dein Urteil für jede Probe mit den Verhältnissen der jeweils wichtigen Formen.\n12. Gib für die mittlere Probe an, welche Teilchen bei Säurezugabe und bei Laugenzugabe aus dem Ion entstehen.\n\nDu kannst schriftlich antworten. Schick deine Lösung gesammelt ab, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "656aa71c-3bb1-562d-9753-50b69d6d3fc1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Säureglas zum Färbebad**\n\n**1.** Ich rechne nur mit der ersten Stufe, h = c(H₃O⁺):\nK_S⁽¹⁾ = h²/(c₀ − h), also h² + 1,0·10⁻³·h − 1,2·10⁻⁵ = 0.\nDiskriminante: (1,0·10⁻³)² + 4·1,2·10⁻⁵ = 4,9·10⁻⁵, Wurzel = 7,0·10⁻³.\nh = (−1,0·10⁻³ + 7,0·10⁻³)/2 = 3,0·10⁻³ mol/L, also **pH = 2,52**.\nProbe: 9,0·10⁻⁶/(0,012 − 0,003) = 1,0·10⁻³. ✔\n\n**2.**\n- Erste Stufe: Es sind c(HZ⁻) = 3,0·10⁻³ mol/L und c(H₂Z) = 9,0·10⁻³ mol/L. Der Anteil h/c₀ beträgt 25 %. Diese Stufe darf ich nicht vernachlässigen, die √-Näherung geht nicht.\n- Zweite Stufe: c(Z²⁻) = K_S⁽²⁾·c(HZ⁻)/h = 1,0·10⁻⁸·3,0·10⁻³/3,0·10⁻³ = 1,0·10⁻⁸ mol/L. Das sind etwa 3·10⁻⁶ von h, also vernachlässigbar.\n- Wasser: c(OH⁻) = 10⁻¹⁴/3,0·10⁻³ ≈ 3,3·10⁻¹² mol/L. Das ist gegen h vernachlässigbar.\n\n**3.** c(Z²⁻) ≈ **1,0·10⁻⁸ mol/L**.\n\n**4.** M₂Z(s) + 2 H₃O⁺ ⇌ 2 M⁺ + H₂Z + 2 H₂O\n\n**5.** K = c(M⁺)²·c(H₂Z)/h².\nErweitert mit c(Z²⁻) ergibt das K = [c(M⁺)²·c(Z²⁻)]·[c(H₂Z)/(c(Z²⁻)·h²)] = K_L·1/(K_S⁽¹⁾·K_S⁽²⁾).\nK = 1,08·10⁻¹¹/(1,0·10⁻³·1,0·10⁻⁸) = **1,08 mol/L**.\nEinheit: (mol³/L³)/(mol²/L²) = mol/L.\n\n**6.** Ein tieferer pH-Wert bedeutet mehr H₃O⁺. Dieses bindet Z²⁻ zu HZ⁻ und H₂Z, sodass c(Z²⁻) sinkt. Dann ist c(M⁺)²·c(Z²⁻) < K_L, die Lösung ist ungesättigt, und es löst sich mehr Salz, bis das Produkt wieder K_L erreicht. Die Löslichkeit steigt also bei tieferem pH.\n\n**7.** Das Salz M₂Z liefert M⁺ und Z im Verhältnis 2:1. Die Stoffbilanz lautet daher:\nc(M⁺) = 2·[c(H₂Z) + c(HZ⁻) + c(Z²⁻)].\nDie Ladungsbilanz taugt hier nicht, weil das Gerät Säure oder Lauge zugibt.\n\n**8.**\n- Aus der Bilanz folgt c_ges(Z) = 6,00·10⁻⁴/2 = 3,00·10⁻⁴ mol/L.\n- Aus K_L folgt c(Z²⁻) = 1,08·10⁻¹¹/(6,00·10⁻⁴)² = 1,08·10⁻¹¹/3,6·10⁻⁷ = 3,0·10⁻⁵ mol/L.\n- Es gilt c_ges = c(Z²⁻)·(1 + h/K_S⁽²⁾ + h²/(K_S⁽¹⁾K_S⁽²⁾)), also 10 = 1 + h/10⁻⁸ + h²/10⁻¹¹.\n- Zwischen pH 6 und 10 darf der letzte Term wegfallen (Kontrolle in 9). Dann gilt 9 = h/10⁻⁸, also h = 9,0·10⁻⁸ mol/L und **pH ≈ 7,05**.\n- Kontrolle: Der letzte Term ist (9·10⁻⁸)²/10⁻¹¹ = 8,1·10⁻⁴, also gegen 9 vernachlässigbar. ✔\n\n**9.** c(H₂Z)/c(HZ⁻) = h/K_S⁽¹⁾ = 9,0·10⁻⁸/1,0·10⁻³ = 9·10⁻⁵. H₂Z darf ich daher vernachlässigen, es macht etwa 0,009 % von HZ⁻ aus. HZ⁻ und Z²⁻ dagegen darf ich nicht weglassen, denn c(HZ⁻)/c(Z²⁻) = 9.\n\n**B · Drei Vergleichsproben**\n\nEs gilt pK₁ = 3 und pK₂ = 8. Das Paar H₂Z/HZ⁻ puffert also etwa bei pH 2 bis 4, das Paar HZ⁻/Z²⁻ bei pH 7 bis 9.\n\n**10./11.**\n- **pH 3,3:** c(HZ⁻)/c(H₂Z) = 10^0,3 ≈ 2,0. Es sind c(HZ⁻) ≈ 0,027 mol/L und c(H₂Z) ≈ 0,013 mol/L. Z²⁻ spielt keine Rolle (10^−4,7 gegenüber HZ⁻). Das Paar H₂Z/HZ⁻ ist gut vertreten, die Probe puffert gut.\n- **pH 5,5:** c(HZ⁻)/c(H₂Z) = 10^2,5 ≈ 320 und c(Z²⁻)/c(HZ⁻) = 10^−2,5 ≈ 1/320. Es sind c(HZ⁻) ≈ 0,040 mol/L und je etwa 1,3·10⁻⁴ mol/L H₂Z und Z²⁻. Beide Paare sind extrem einseitig, also puffert die Probe schlecht.\n- **pH 8,7:** c(Z²⁻)/c(HZ⁻) = 10^0,7 ≈ 5,0. Es sind c(Z²⁻) ≈ 0,033 mol/L und c(HZ⁻) ≈ 0,0067 mol/L. Das Paar HZ⁻/Z²⁻ ist gut vertreten (zwischen 1:10 und 10:1), die Probe puffert gut.\n\nDer Vorschlag ist falsch. HZ⁻ kann zwar Protonen aufnehmen und abgeben, aber ein Puffer braucht beide Partner eines Paares in ähnlicher Menge. Bei pH 5,5 liegt jeweils nur eine Spur des Partners vor. Gut puffern pH 3,3 und pH 8,7, am schlechtesten pH 5,5.\n\n**12.** Bei pH 5,5:\n- Säurezugabe: HZ⁻ + H₃O⁺ → H₂Z + H₂O. Es entsteht H₂Z.\n- Laugenzugabe: HZ⁻ + OH⁻ → Z²⁻ + H₂O. Es entsteht Z²⁻.\n\nDie Partner H₂Z und Z²⁻ sind aber nur mit je etwa 1,3·10⁻⁴ mol/L da. Schon wenig Zusatz verbraucht sie, und der pH springt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Das Bad ohne Etikett“ bestanden. Nach meiner Bewertung ist das Ziel gemeistert, und der Erfolg ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3/3):** Dein pH-Wert von 2,52 stimmt. Du hast belegt, dass die erste Stufe mit 25 % Anteil nicht vernachlässigbar ist. Die zweite Stufe und das Wasser hast du mit Zahlen als vernachlässigbar gezeigt. Auch c(Z²⁻) ≈ 1,0·10⁻⁸ mol/L ist richtig.\n- **A2 (3/3):** Die Gesamtgleichung M₂Z(s) + 2 H₃O⁺ ⇌ 2 M⁺ + H₂Z + 2 H₂O stimmt. Du hast K = K_L/(K₁K₂) = 1,08 mol/L mit Einheit hergeleitet. Die Löslichkeit hast du über das gemeinsame Ion Z²⁻ erklärt.\n- **A3 (3/3):** Die Stoffbilanz c(M⁺) = 2·c_ges(Z) und c(Z²⁻) aus K_L sind richtig. Daraus folgt pH ≈ 7,05. Mit h/K₁ ≈ 9·10⁻⁵ hast du belegt, dass H₂Z vernachlässigbar ist, und HZ⁻ zu Recht beibehalten.\n- **B (3/3):** Du hast den Vorschlag widerlegt. Bei pH 5,5 sind die Partner der Zwischenform nur mit etwa 1/320 vertreten. pH 3,3 und pH 8,7 puffern gut. Die Produkte bei Säure- und Laugenzugabe hast du richtig zugeordnet (H₂Z bzw. Z²⁻).\n\nBesonders gut war, dass du jede Vernachlässigung mit einem Zahlenvergleich geprüft hast. Zu deinem Ergebnis gibt es nichts zu korrigieren.\n\nWie möchtest du weitermachen? Ich kann dir eine Frage zur Aufgabe oder zur Musterlösung beantworten. Oder wir machen eine Pause. Im Moment ist in diesem Kontext kein weiteres Lernziel direkt angeboten. Sag mir, wenn du weiterlernen willst, dann schaue ich nach, was als Nächstes möglich ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "656aa71c-3bb1-562d-9753-50b69d6d3fc1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "656aa71c-3bb1-562d-9753-50b69d6d3fc1",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "656aa71c-3bb1-562d-9753-50b69d6d3fc1",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 28.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir. Eine offene Frage habe ich noch: Bei Aufgabe 6 habe ich mit dem gemeinsamen Ion Z²⁻ argumentiert. Hätte ich zusätzlich die Gesamtreaktion aus Aufgabe 4 und 5 heranziehen sollen, also dass K = 1,08 mol/L mit h² im Nenner steht und die Löslichkeit deshalb mit sinkendem pH stark zunimmt?\n\nDanach möchte ich heute gern weiterlernen und mit dem nächsten Thema anfangen. Schau bitte nach, was als Nächstes möglich ist.",
+   "coach": [
+    "**Zu deiner Frage:** Ja, das wäre eine sinnvolle Ergänzung gewesen. Dein Argument über das gemeinsame Ion war schon richtig und hat die volle Punktzahl bekommen. Die Gesamtreaktion macht die Aussage aber quantitativ:\n\n- Aus K = c(M⁺)²·c(H₂Z)/h² folgt c(M⁺)²·c(H₂Z) = K·h². Bei festem Wert von c(H₂Z) gilt also: Wird h um den Faktor 10 größer (pH um 1 tiefer), steigt c(M⁺)²·c(H₂Z) um den Faktor 100.\n- Das gemeinsame Ion erklärt die **Richtung**: Mehr H₃O⁺ bindet Z²⁻, c(Z²⁻) sinkt, und das Salz löst sich nach.\n- Die Gesamtreaktion mit h² im Nenner erklärt die **Stärke** des Effekts. Zwei Protonen pro Z²⁻ bedeuten h² im Nenner und damit eine quadratische Abhängigkeit.\n\nEinschränkung: „stark“ gilt nur, solange H₂Z nicht selbst begrenzt. Im Bereich pH 6 bis 10 liegt fast alles als HZ⁻ und Z²⁻ vor, dort wirkt der Effekt schwächer. Der volle h²-Effekt gilt, wenn H₂Z die dominante Form ist.\n\n**Was als Nächstes möglich ist:** Im Moment ist kein Lernziel aktiv, und es wird auch keines automatisch vorgeschlagen. Du musst dafür einen Lernbereich wählen. Diese stehen zur Auswahl:\n\n1. **Gleichgewichte berechnen**. Dort gibt es noch offene Prüfungen, zum Beispiel „Die Lücke im Protokoll“ und „Zwei Einträge für Schwefeltrioxid“.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (das ganze Fach)\n\nDa du gerade bei Gleichgewichten bist, würde ich Bereich 1 empfehlen. Welchen möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das macht den Unterschied klar: Das gemeinsame Ion erklärt die Richtung, die Gesamtreaktion mit h² im Nenner die Stärke des Effekts. Und dass der volle h²-Effekt nur gilt, wenn H₂Z die dominante Form ist, nehme ich so mit.\n\nIch möchte gern weiterlernen und wähle den Bereich, den du empfiehlst: **Gleichgewichte berechnen**.",
+   "coach": [
+    "Dein aktives Lernziel: Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen\n\nZwei Gläser stehen auf dem Küchentisch. Du schöpfst Wasser vom linken ins rechte Glas und vom rechten ins linke. Nach einer Weile ändern sich die Wasserstände kaum noch, obwohl du ständig Wasser hin und her trägst. Wie geht das?\n\n**Das Modell**\n\n- Glas A gibt pro Runde einen festen Bruchteil seines Inhalts ab, Glas B ebenfalls, aber einen anderen.\n- Messen musst du **zu Rundenbeginn**. Beide Portionen stellst du getrennt bereit und tauschst sie erst dann. Würdest du B erst nach dem Eingießen messen, käme schon in Runde 1 etwas zu früh zurück.\n- Beispiel: A hat 120 mL und gibt 1/5 ab, B ist leer und gibt 1/10 ab. In Runde 1 gehen 24 mL nach rechts und nichts zurück. In Runde 2 gibt A 19,2 mL ab und B 2,4 mL, danach sind es 79,2 mL in A und 40,8 mL in B. Die Summe bleibt 120 mL.\n- Der Zustand ist **stationär**, wenn die beiden Portionen pro Runde gleich groß sind. Das passiert nicht bei gleich vollen Gläsern. Im Beispiel liegt er bei 80 mL und 40 mL, mit je 8 mL in beide Richtungen. Das Verhältnis 80/40 = (1/5)/(1/10) = 2 sagt dir den Weg dorthin.\n- Die beiden Portionen stehen für die Geschwindigkeiten von Hin- und Rückreaktion. Der Bruchteil steht für die Wahrscheinlichkeit, dass ein Teilchen in einem Zeitabschnitt reagiert.\n- Rundung und Messfehler verändern die Endmengen. Lege deshalb vorab fest, wie viel Abweichung du zulässt.\n\n**Deine Aufgabe: Ein Kreuz auf einem Plättchen**\n\nSchneide aus Altpapier 92 kleine Plättchen aus und lege sie alle auf Teller B. Teller A ist anfangs leer. In jeder Runde gibt A fünf Achtel seiner Plättchen ab und B ein Drittel. Runde auf ganze Plättchen, halbe aufwärts.\n\n1. Führe fünf Runden durch. Lege beide Portionen erst neben ihre Teller, bevor du sie tauschst. Notiere den Start. Halte pro Runde fest, wie viele Plättchen von A nach B und wie viele von B nach A wandern, wie viele danach auf jedem Teller liegen und wie viele es zusammen sind.\n2. Markiere vor der letzten Runde eines der Plättchen auf A mit einem Kreuz und lege es in die Portion, die A abgibt. Wo ist es danach?\n3. Erkläre an den letzten drei Runden, woran du den stationären Zustand erkennst. Was darfst du aus dem Weg des markierten Plättchens über eine chemische Reaktion **nicht** schließen?\n4. Jemand kennt nur noch die beiden Endmengen. Könnte man auch mit kleineren Portionen dieselben Mengen halten? Gib ein Beispiel mit beiden Bruchteilen.\n\nFalls dir Plättchen fehlen, kannst du diese berechneten Daten auswerten: Nach zwei Runden liegen 32 auf A und 60 auf B, und in jeder weiteren Runde wechseln 20 in jede Richtung. Dein eigenes Protokoll bleibt dann offen.\n\nLeg gern los. Wenn du bei einer Stelle nicht weiterkommst, sag Bescheid, dann erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:0d5468bc-0f49-5544-b1ae-1ba79f06e29d"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a8ddb351-3501-5b6d-a908-c82a5d2f14d4"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 2.4
+   }
+  }
+ ]
+}

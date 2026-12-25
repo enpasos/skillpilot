@@ -1,0 +1,1017 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "068a5e6f-a7bc-5adb-abda-2b6dab9250f6",
+ "label": "choosing-the-right-synthetic-route",
+ "title": "Den passenden Syntheseweg wählen",
+ "taskId": "7a78df29-c192-5b39-9b39-238b5e775f3f",
+ "contentSha256": "sha256:7d42c898013e61475292d0a9f4292e2c4e996313ccd01b11bf4b905d8cb12ee9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order choosing-the-right-synthetic-route: goals outside the block became active before its closing task: 036701ad-a62f-5c91-bb68-9abc00802efb"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:312ead6e5482361d0729f9ad62a35aaf6de381ae537557f70e4e2e3a7eaa2121"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b160da72",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "choosing-the-right-synthetic-route"
+  ],
+  "leftOpen": [
+   "Diolbausteine durch zwei Substitutionsschritte erschließen"
+  ],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-b160da72/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:1371d8f38ab9108a89aa874299762657da5193def55793bf5bffeb90acf50f48",
+   "sha256": "sha256:a6bea3cfb3dd9366fa77a0b149102008b983dc60139e273bfd103667cc6b89b9",
+   "bytes": 65611,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "c3077d95-f3fe-5579-8493-cb92992809c4",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c3077d95-f3fe-5579-8493-cb92992809c4",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "036701ad-a62f-5c91-bb68-9abc00802efb"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7a78df29-c192-5b39-9b39-238b5e775f3f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:41bf401b50465be090582d5825c0b82a674f91030b49c24a7249a235965bd915",
+    "rubricRevision": "sha256:43bfb3c0f1ebcdb84580a91a88af99b223b5bf31a32930868a274d9140956ed1",
+    "fingerprint": "sha256:bd6df18037702483da25341d4b22b5818ebdddef637405d4c2e2e89bb7e8c6d5",
+    "passedAt": "2026-12-24T20:23:13.197187Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:41bf401b50465be090582d5825c0b82a674f91030b49c24a7249a235965bd915",
+    "rubricRevision": "sha256:43bfb3c0f1ebcdb84580a91a88af99b223b5bf31a32930868a274d9140956ed1",
+    "fingerprint": "sha256:bd6df18037702483da25341d4b22b5818ebdddef637405d4c2e2e89bb7e8c6d5",
+    "passedAt": "2026-12-24T20:23:13.197187Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "71ebedcf-e1ef-52cc-957c-0a81bf479a78",
+   "toTitle": "Diolbausteine durch zwei Substitutionsschritte erschließen",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "c3077d95-f3fe-5579-8493-cb92992809c4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "036701ad-a62f-5c91-bb68-9abc00802efb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "7a78df29-c192-5b39-9b39-238b5e775f3f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "71ebedcf-e1ef-52cc-957c-0a81bf479a78",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:18:52.947Z",
+   "endedAt": "2026-12-24T20:20:05.444Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:20:06.730Z",
+   "endedAt": "2026-12-24T20:23:38.604Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c3077d95-f3fe-5579-8493-cb92992809c4": "Alkoholmonomere durch nukleophile Substitution erklären",
+  "0559cec7-330b-57f1-a409-31cf1b4ac9fb": "Reaktionsbedingungen der Kunststoffsynthesen vergleichen",
+  "7a78df29-c192-5b39-9b39-238b5e775f3f": "Eine dichte Zeltnaht",
+  "036701ad-a62f-5c91-bb68-9abc00802efb": "Drei Kunststoffsynthesen anhand ihrer Bedingungen vergleichen",
+  "71ebedcf-e1ef-52cc-957c-0a81bf479a78": "Diolbausteine durch zwei Substitutionsschritte erschließen"
+ },
+ "cost": {
+  "coachUsd": 0.987,
+  "learnerUsd": 0.3144,
+  "totalUsd": 1.3014
+ },
+ "startedAt": "2026-12-24T20:18:52.947Z",
+ "finishedAt": "2026-12-24T20:23:38.604Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du lernst Chemie (Leistungskurs, Sekundarstufe II). Gerade ist noch kein Lernziel aktiv, und du kannst zwischen zwei Zielen wählen:\n\n1. **Alkoholmonomere durch nukleophile Substitution erklären**\n   Du stellst mit Strukturformeln und Elektronenpaarpfeilen dar, wie aus einem einfachen Halogenalkan ein Alkoholmonomer für Polyester entsteht. Dabei erklärst du den Angriff des Nukleophils, die Abgangsgruppe und die entstehenden Hydroxygruppen.\n\n2. **Reaktionsbedingungen der Kunststoffsynthesen vergleichen**\n   Du vergleichst an Beispielen die radikalische Kettenpolymerisation, die Polykondensation und die Polyaddition. Du begründest die Unterschiede mit der jeweiligen Gruppenreaktion, mit Initiierung oder Katalyse, mit der Temperatur und mit der nötigen Reaktionsführung.\n\nWelches möchtest du angehen? Ziel 1 liefert dir die Grundlage für den Synthesevergleich in Ziel 2."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c3077d95-f3fe-5579-8493-cb92992809c4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Render comes first (new pair).",
+    "Dein aktives Lernziel: Alkoholmonomere durch nukleophile Substitution erklären\n\nDer Faden in deinem Sporthemd kann aus Polyester bestehen. Dort verbinden kurze Alkoholstücke die Reste einer Dicarbonsäure. Damit der Alkohol sich an beiden Seiten anbinden kann, braucht er zwei OH-Gruppen. Wie er die bekommt, siehst du am Modell 1,8-Dibromoctan.\n\n**Schritt 1 (links):** Brom zieht das Bindungspaar zu sich. Das benachbarte C-Atom trägt deshalb eine Teilladung δ⁺. Das Hydroxid-Ion greift es von der Rückseite an, also gegenüber dem Brom. Dabei passieren zwei Dinge gleichzeitig:\n- Ein freies Elektronenpaar am Sauerstoff wird zur neuen C–O-Bindung.\n- Das Bindungspaar C–Br geht ganz zum Brom. Brom verlässt das Molekül als Bromid-Ion Br⁻, nicht als neutrales Atom.\n\nBr–(CH₂)₈–Br + OH⁻ → HO–(CH₂)₈–Br + Br⁻\n\n**Schritt 2 (rechts):** Genauso läuft es am anderen Ende ab.\n\nHO–(CH₂)₈–Br + OH⁻ → HO–(CH₂)₈–OH + Br⁻\n\nDas Produkt ist Octan-1,8-diol. Jede seiner beiden OH-Gruppen kann mit einer Carboxygruppe einen Ester bilden. So lässt sich das Diol mitten in eine Polyesterkette einbauen.\n\n**Deine Aufgabe: Wo bleibt das markierte Sauerstoffatom?**\nIm Modell reagiert I–(CH₂)₉–I nacheinander mit zwei Hydroxid-Ionen. Beim ersten Ion ist das Sauerstoffatom markiert (\\*OH⁻). Die Markierung ändert die Reaktion nicht. Iodid geht leicht als Abgangsgruppe ab. Betrachte nur die beiden Substitutionen. Der erste Angriff erfolgt in deiner Formel rechts.\n\n1. Schreibe beide Teilgleichungen mit Halbstrukturformeln. Behalte die Markierung in den Formeln bei. Beschreibe für jeden Schritt in Worten die Elektronenpaarpfeile: Wo startet jedes Paar und wohin geht es?\n2. Woran erkennst du an den Ladungen, dass in jedem Schritt ein Ion abgeht?\n3. Welches der beiden organischen Produkte kann zwei Carboxygruppen über Esterbindungen verknüpfen? Begründe.\n4. Du bekommst nur das fertige Diol mit einem markierten Sauerstoffatom. Verrät es dir, ob das erste oder das zweite Hydroxid-Ion markiert war? Begründe am Bau des Diols.\n\nProbiere es gern zuerst allein. Wenn du irgendwo unsicher bist, erkläre ich dir das jeweils genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3077d95-f3fe-5579-8493-cb92992809c4",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3077d95-f3fe-5579-8493-cb92992809c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0559cec7-330b-57f1-a409-31cf1b4ac9fb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3077d95-f3fe-5579-8493-cb92992809c4",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3077d95-f3fe-5579-8493-cb92992809c4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Teilgleichungen**\n\nSchritt 1 (erster Angriff rechts, markiertes Hydroxid):\nI–(CH₂)₉–I + \\*OH⁻ → I–(CH₂)₉–\\*OH + I⁻\n\nElektronenpaarpfeile: Ein freies Elektronenpaar am \\*O des Hydroxid-Ions zeigt auf das C-Atom, das am rechten Iod hängt (δ⁺), und wird zur neuen C–\\*O-Bindung. Gleichzeitig wandert das Bindungspaar der C–I-Bindung ganz zum Iod, das als I⁻ abgeht. Der Angriff kommt von der Rückseite, gegenüber dem Iod.\n\nSchritt 2 (zweites, unmarkiertes Hydroxid, links):\nI–(CH₂)₉–\\*OH + OH⁻ → HO–(CH₂)₉–\\*OH + I⁻\n\nElektronenpaarpfeile: Ein freies Elektronenpaar am O des zweiten OH⁻ greift das C-Atom am linken Iod an (Rückseite) und wird zur neuen C–O-Bindung. Das C–I-Bindungspaar geht zum Iod, I⁻ verlässt das Molekül. Die \\*O–C-Bindung am rechten Ende bleibt unverändert.\n\n**2. Ladungen**\n\nSchritt 1: Links steht 1 negative Ladung (OH⁻), das organische Edukt ist neutral. Rechts ist das organische Produkt neutral, also muss die Ladung als I⁻ abgehen. Schritt 2 genauso. Die Ladungssumme bleibt −1 auf beiden Seiten. Das Iod nimmt das Bindungspaar mit und hat dann 8 Valenzelektronen, deshalb ist es I⁻.\n\n**3. Welches Produkt verknüpft zwei Carboxygruppen?**\n\nDas Diol HO–(CH₂)₉–OH, weil es zwei OH-Gruppen hat und damit an beiden Enden Esterbindungen bilden kann. Das Zwischenprodukt I–(CH₂)₉–\\*OH hat nur eine OH-Gruppe, das andere Ende ist Iod und bildet keinen Ester. Es könnte die Kette nur abbrechen.\n\n**4. Verrät das markierte Diol die Reihenfolge?**\n\nNein. Das Diol ist symmetrisch gebaut: HO–(CH₂)₉–\\*OH. Die beiden Enden sind gleich, beide OH sitzen an einer CH₂-Gruppe. Ob das erste oder das zweite Hydroxid markiert war, ist am Produkt nicht zu erkennen, denn es gibt nur eine Verbindung mit einem markierten O an einem der beiden Enden. Nur wenn ich den Zwischenschritt isoliere, sehe ich, dass das \\*O vom ersten Ion stammt. Beim fertigen Diol geht das nicht mehr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gemacht. Nach meiner Einschätzung hast du das Lernziel **„Alkoholmonomere durch nukleophile Substitution erklären“** gemeistert, und ich habe es gespeichert.\n\nDas hast du gezeigt:\n- **Mechanismus:** Du hast beide Substitutionen mit Teilgleichungen angegeben. Für jeden Schritt hast du beide Elektronenpaare verfolgt: das freie Paar vom Sauerstoff, das zur neuen C–O-Bindung wird, und das C–I-Bindungspaar, das ganz zum Iod geht. Auch die Rückseitenangriffe hast du richtig beschrieben.\n- **Ladungen:** Du hast die Ladungsbilanz geprüft. Iod nimmt das Bindungspaar mit und geht deshalb als I⁻ ab.\n- **Eignung als Monomer:** Du hast begründet, dass nur das Diol zwei Esterbindungen bilden kann. Das Zwischenprodukt mit nur einer OH-Gruppe würde die Kette abbrechen.\n- **Markiertes Sauerstoffatom:** Du hast gesehen, dass die beiden Enden des Diols gleich sind. Deshalb verrät es nicht, welches Hydroxid-Ion markiert war.\n\nAls Nächstes stehen zwei Möglichkeiten zur Wahl:\n- **Diolbausteine durch zwei Substitutionsschritte erschließen:** eine materialgestützte Abschlussaufgabe zu diesem Thema.\n- **Reaktionsbedingungen der Kunststoffsynthesen vergleichen:** der Vergleich von Kettenpolymerisation, Polykondensation und Polyaddition.\n\nMöchtest du weitermachen? Wenn ja, sag mir, welche der beiden Möglichkeiten du nehmen willst. Du kannst auch noch beim jetzigen Thema bleiben und Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3077d95-f3fe-5579-8493-cb92992809c4",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3077d95-f3fe-5579-8493-cb92992809c4",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "71ebedcf-e1ef-52cc-957c-0a81bf479a78"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsbedingungen der Kunststoffsynthesen vergleichen\n\nEine Spur Klebstoff wird unter einer Lampe fest. Einen anderen Kleber musst du aus zwei Pasten genau abmessen. Warum reicht der einen Synthese ein bisschen Starter, während die andere das genaue Mengenverhältnis braucht?\n\n**Radikalische Kettenpolymerisation**\n- Licht oder Wärme spaltet den Starter in Radikale. Ein Radikal greift eine C=C-Doppelbindung an, und am neuen Kettenende sitzt wieder ein ungepaartes Elektron.\n- Ein einziger Start fügt viele Monomere aneinander. Deshalb gibt es schon früh lange Ketten.\n- Die Reaktionswärme muss abfließen.\n- Der Starter ist kein Katalysator. Ein Stück davon sitzt danach an der Kette, er wird also verbraucht.\n\n**Polyaddition (zum Beispiel Polyurethan)**\n- Hydroxygruppen reagieren mit Isocyanatgruppen zu Urethanbindungen. Dabei wird nichts abgespalten.\n- Ein Katalysator beschleunigt die Reaktion schon bei Raumtemperatur.\n- Die Reaktion gibt Wärme ab. Man arbeitet trocken, weil Wasser mit Isocyanat CO₂-Blasen erzeugt.\n\n**Polykondensation (zum Beispiel Polyester)**\n- Eine Hydroxygruppe reagiert mit einer Carboxygruppe zum Ester. Das geht beim Erhitzen schneller.\n- Das entstehende Wasser kann die Esterbindung wieder spalten. Deshalb zieht man es oft bei vermindertem Druck ab.\n\n**Stufenwachstum (Polyaddition und Polykondensation)**\n- Jede Gruppe braucht einen passenden Partner. Zwei Moleküle können sich verbinden, egal wie lang sie schon sind.\n- Bei zweifunktionellen Molekülen, gleicher Zahl beider Gruppen und ohne Nebenreaktionen gilt für die mittlere Zahl der Bausteine pro Kette: n̄ = 1/(1 − p). Dabei ist p der Anteil der Gruppen, die reagiert haben.\n- Bei p = 95 % sind es 20 Bausteine, bei p = 99 % schon 100. Erst zum Schluss werden die Ketten im Mittel lang.\n- Bei einem Überschuss bleiben nach Verbrauch der anderen Gruppen nur gleichartige Enden übrig. Dann hilft auch längeres Warten nicht.\n\n**Deine Aufgabe: Wann kann man schon lange Ketten finden?**\nEin Labor vergleicht drei Kunststoffsynthesen. Die Daten sind erfunden. Im Modell entstehen nur unverzweigte Ketten, ohne Ringbildung und ohne Nebenreaktionen.\n\n| Probe | Ausgangsstoffe und Bedingungen |\n| --- | --- |\n| Rot | Zu CH₂=CH–CO–NH₂ kommt ein Starter. Bei 78 °C zerfällt er in Radikale. |\n| Gelb | Moleküle von HO–(CH₂)₁₁–COOH reagieren bei 170 °C mit einem Katalysator. |\n| Blau | 54 Moleküle mit je zwei Isocyanatgruppen und 57 mit je zwei Hydroxygruppen reagieren mit einem Katalysator bei 42 °C. |\n\n1. Für welche Probe ist es typisch, dass schon bei geringem Monomerverbrauch lange Ketten entstehen? Vergleiche für alle drei Proben, welche Gruppen reagieren, was der Zusatz bei der angegebenen Temperatur leistet und wo man Wärme abführen, Wasser entfernen oder Feuchtigkeit fernhalten muss. Begründe.\n2. Warum stimmt bei Gelb das Verhältnis der Gruppen von selbst? Berechne die mittlere Kettenlänge, wenn 96 % der Gruppen reagiert haben.\n3. Bei Blau sind alle Isocyanatgruppen verbraucht. Wie viele Ketten bleiben, wenn du auch einzelne Moleküle mitzählst? Wie lang sind sie im Mittel? Was bringt mehr Katalysator jetzt noch?\n\nProbiere es gern zuerst allein. Wenn dir etwas unklar ist, erkläre ich es dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71ebedcf-e1ef-52cc-957c-0a81bf479a78"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein erstes Lernziel ist gespeichert. Die Aufgabe zu den Reaktionsbedingungen der Kunststoffsynthesen wartet auf dich, wenn du weitermachst. Schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsbedingungen der Kunststoffsynthesen vergleichen\n\nDu hattest dieses Ziel schon angefangen. Sag mir bitte in einem Satz, was du dazu schon allein gelöst hast. Dann gebe ich dir eine Aufgabe, die daran anschließt.\n\n**Der Einstieg:** Eine Spur Klebstoff wird unter einer Lampe fest. Bei einem anderen Kleber musst du zwei Pasten genau abmessen. Warum reicht dem einen ein wenig Starter, während der andere das genaue Mengenverhältnis braucht?\n\nDas Ziel hat drei Teile:\n- **Radikalische Kettenpolymerisation:** Ein Radikal greift eine C=C-Doppelbindung an, und am neuen Kettenende sitzt wieder ein ungepaartes Elektron. Ein einziger Start fügt so viele Monomere aneinander, deshalb gibt es früh lange Ketten. Die Reaktionswärme muss abfließen. Der Starter wird dabei verbraucht, er ist also kein Katalysator.\n- **Polyaddition:** Hydroxy- und Isocyanatgruppen bilden Urethanbindungen, und es wird nichts abgespalten. Ein Katalysator beschleunigt das schon bei Raumtemperatur. Man arbeitet trocken, weil Wasser mit Isocyanat CO₂-Bläschen bildet.\n- **Polykondensation:** Hydroxy- und Carboxygruppen bilden Ester, und das geht beim Erhitzen schneller. Das entstehende Wasser spaltet die Bindung wieder, deshalb zieht man es ab, oft bei vermindertem Druck.\n\nPolyaddition und Polykondensation sind Stufenreaktionen. Hier gilt für bifunktionelle Monomere n̄ = 1/(1−p), wobei p der Anteil der umgesetzten Gruppen ist. Bei 95 % sind es 20 Bausteine pro Kette, bei 99 % schon 100. Bei einem Überschuss einer Gruppenart bleiben am Ende nur gleichartige Enden übrig, und dann hilft auch längeres Warten nicht.\n\n**Aufgabe:** Ein Labor vergleicht drei Kunststoffsynthesen. Die Daten sind erfunden. Im Modell entstehen nur unverzweigte Ketten, ohne Ringbildung und ohne Nebenreaktionen.\n\n| Probe | Ausgangsstoffe und Bedingungen |\n| --- | --- |\n| Rot | Zu CH₂=CH–CO–NH₂ kommt ein Starter. Bei 78 °C zerfällt er in Radikale. |\n| Gelb | Moleküle von HO–(CH₂)₁₁–COOH reagieren bei 170 °C mit einem Katalysator. |\n| Blau | 54 Moleküle mit je zwei Isocyanatgruppen und 57 mit je zwei Hydroxygruppen reagieren mit einem Katalysator bei 42 °C. |\n\n1. Für welche Probe ist es typisch, dass schon bei geringem Monomerverbrauch lange Ketten entstehen? Vergleiche für alle drei Proben, welche Gruppen reagieren, was der Zusatz bei der angegebenen Temperatur leistet und wo man Wärme abführen, Wasser entfernen oder Feuchtigkeit fernhalten muss. Begründe.\n2. Warum stimmt bei Gelb das Verhältnis der Gruppen von selbst? Berechne die mittlere Kettenlänge, wenn 96 % der Gruppen reagiert haben.\n3. Bei Blau sind alle Isocyanatgruppen verbraucht. Wie viele Ketten bleiben, wenn du auch einzelne Moleküle mitzählst? Wie lang sind sie im Mittel? Was bringt mehr Katalysator jetzt noch?\n\nVersuch es zuerst allein. Wenn du irgendwo nicht weiterkommst, erkläre ich dir den Punkt gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71ebedcf-e1ef-52cc-957c-0a81bf479a78"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Allein gelöst habe ich bisher die Berechnung der mittleren Kettenlänge mit n̄ = 1/(1−p). Bei Überschuss und Kettenenden war ich unsicher.\n\n**1.** Typisch für lange Ketten schon bei geringem Monomerverbrauch ist **Rot**.\n- **Rot** (Acrylamid, radikalische Kettenpolymerisation): Die C=C-Doppelbindung reagiert. Der Starter zerfällt bei 78 °C in Radikale und wird dabei verbraucht, er ist also kein Katalysator. Jedes Radikal startet eine Kette, die sofort weiterwächst. Wärme muss abgeführt werden, weil die Reaktion exotherm ist. Wasser abziehen oder Feuchtigkeit fernhalten ist nicht nötig, denn es wird nichts abgespalten.\n- **Gelb** (Polykondensation): Hydroxy- und Carboxygruppen bilden Ester. Der Katalysator beschleunigt die Reaktion, und 170 °C machen sie zusätzlich schneller. Das entstehende Wasser muss abgezogen werden, sonst spaltet es die Esterbindungen wieder (Gleichgewicht).\n- **Blau** (Polyaddition): Hydroxy- und Isocyanatgruppen bilden Urethanbindungen, und es wird nichts abgespalten. Der Katalysator ermöglicht die Reaktion schon bei 42 °C. Feuchtigkeit muss ferngehalten werden, weil Wasser mit Isocyanat CO₂ bildet.\n- Gelb und Blau sind Stufenreaktionen. Die Kette wächst, indem Moleküle, Dimere und Oligomere miteinander reagieren, und lange Ketten gibt es erst bei sehr hohem Umsatz.\n\n**2.** Jedes Molekül HO–(CH₂)₁₁–COOH trägt eine OH- und eine COOH-Gruppe. Beide Gruppenarten sind also immer im Verhältnis 1:1 vorhanden.\nRechnung mit p = 0,96: n̄ = 1/(1−0,96) = 1/0,04 = **25 Bausteine pro Kette**.\n\n**3.** Es gibt 54 + 57 = 111 Moleküle. Die 54 Diisocyanate haben 108 NCO-Gruppen, und alle sind verbraucht. Es sind also 108 Urethanbindungen entstanden. Jede Bindung verbindet zwei Einheiten und verringert die Zahl der Teilchen um 1.\n- Ketten (einzelne Moleküle mitgezählt): 111 − 108 = **3**\n- Mittlere Länge: 111/3 = **37 Bausteine**\n- Probe: Der Überschuss beträgt 114 − 108 = 6 OH-Gruppen. Bei 3 Ketten mit je 2 OH-Enden sind das 6, es passt. Mit der Carothers-Gleichung n̄ = (1+r)/(1−r) mit r = 108/114 und p = 1 komme ich ebenfalls auf etwa 37.\n- Mehr Katalysator bringt jetzt nichts mehr für die Kettenlänge. Es sind keine Isocyanatgruppen mehr da, und die Enden sind nur noch OH. Der Katalysator könnte höchstens Reaktionen beschleunigen, die ohnehin nicht mehr stattfinden. Längere Ketten gäbe es nur, wenn man noch Diisocyanat zugibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine sehr gute Abgabe. Die Rechnungen stimmen alle, und deine Begründungen tragen.\n\n**Was du gezeigt hast:**\n- **Rot:** Du hast die frühen langen Ketten aus Radikalstart und Kettenwachstum begründet. Du hast sie dem stufenweisen Wachstum bei Gelb und Blau gegenübergestellt. Dass der Starter verbraucht wird, hast du richtig vom Katalysator abgegrenzt.\n- **Gelb:** Das 1:1-Verhältnis folgt daraus, dass jedes Molekül eine OH- und eine COOH-Gruppe trägt. Du kommst bei p = 0,96 auf 25 Bausteine. Das Wasser musst du abziehen, sonst spaltet es die Ester wieder.\n- **Blau:** Mit 111 − 108 = 3 Ketten und 111/3 = 37 Bausteinen stimmt dein Ergebnis. Du erklärst auch richtig, warum mehr Katalysator nichts bringt. Es sind keine NCO-Gruppen mehr da, nur noch OH-Enden. Dein Carothers-Check bestätigt das Ergebnis.\n\n**Was noch fehlt:** Für Blau hast du Feuchtigkeit und Katalysator erklärt, aber nicht die Wärme. Bei Gelb hast du nicht gesagt, ob dort überhaupt Wärme abzuführen ist. Deshalb speichere ich das Lernziel noch nicht.\n\n**Eine Frage dazu:** Muss man bei Blau (Polyaddition) Wärme abführen oder eher zuführen? Begründe das mit der Reaktion. Sag dann auch, wie es sich bei Gelb mit der Temperatur verhält: Wofür braucht Gelb die 170 °C, und was ist dort das Wärme-Thema?\n\nAntworte gern in zwei bis drei Sätzen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei Blau muss man eher Wärme abführen: Die Urethanbildung ist exotherm, und weil sie dank Katalysator schon bei 42 °C läuft, braucht man keine Heizung, bei viel Ansatz kann sich die Mischung aber erwärmen. Bei Gelb dienen die 170 °C dazu, die Veresterung zu beschleunigen und das Wasser zu verdampfen, also muss hier Wärme zugeführt werden. Die Reaktion ist nur schwach exotherm, das Wärme-Thema ist deshalb eher das Heizen, nicht das Abführen.",
+   "coach": [
+    "Das stimmt, und damit ist alles gezeigt. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Warum:**\n- **Blau:** Die Urethanbildung ist exotherm, und der Katalysator macht die Heizung bei 42 °C überflüssig. Bei größeren Ansätzen musst du daher Wärme abführen, und Feuchtigkeit musst du fernhalten.\n- **Gelb:** Die 170 °C beschleunigen die Veresterung und verdampfen das Wasser. Hier geht es um Wärme zuführen, nicht abführen.\n- **Rot:** Du hast Radikalstart und Kettenwachstum richtig gegen das stufenweise Wachstum abgegrenzt.\n- **Rechnungen:** n̄ = 25 bei Gelb und 3 Ketten mit im Mittel 37 Bausteinen bei Blau sind richtig. Du hast auch erklärt, warum mehr Katalysator nichts ändert.\n\nAls Nächstes steht eine Abschlussaufgabe an: „Drei Kunststoffsynthesen anhand ihrer Bedingungen vergleichen“. Sie behandelt genau diese Themen. Die anderen verfügbaren Optionen sind „Diolbausteine durch zwei Substitutionsschritte erschließen“ und „Eine dichte Zeltnaht“.\n\nPasst es dir, mit der Abschlussaufgabe zu Kunststoffsynthesen weiterzumachen? Oder möchtest du noch bei Fragen zu diesem Lernziel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0559cec7-330b-57f1-a409-31cf1b4ac9fb",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "71ebedcf-e1ef-52cc-957c-0a81bf479a78"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Kunststoffsynthesen anhand ihrer Bedingungen vergleichen\n\nDas ist eine Abschlussaufgabe, also eine schriftliche Prüfung. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Du kannst die Prüfung auch ohne Wertung verlassen. Insgesamt sind **12 BE** möglich. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n---\n\n### Vollständige gebundene Materialkarte (zu Aufgabe 1)\nDie vollständig angegebenen Fenster sind qualitative Aufgabenmodelle, keine Labor- oder Industrieanleitung.\n\n- **R:** Styrol CH₂=CH–Ph, thermisch zerfallender Radikalstarter, Modellfenster 70 °C, Sauerstoffeintrag begrenzt, Reaktionswärme kontrolliert. Addition an C=C, kein kleines Abspaltungsprodukt.\n- **K:** Terephthalsäure HOOC–C₆H₄–COOH mit Ethandiol HO–CH₂CH₂–OH, geeigneter Esterbildungskatalysator, Modellfenster 240 °C, entstehendes Wasser wird abgeführt. Es bilden sich Esterverknüpfungen.\n- **A:** OCN–(CH₂)₆–NCO mit HO–(CH₂)₄–OH, geeigneter Urethan-Katalysator, Modellstart 25 °C mit Wärmeabfuhr, trockenes System und annähernd ausgeglichene NCO/OH-Gruppenzahlen. Bei der NCO/OH-Addition entsteht kein kleines Abspaltungsprodukt. Wasser kann bei diesem Isocyanat mit NCO unter CO₂-Entstehung reagieren.\n\nDie Zahlen sind zur Interpretation gegebene Beispiele, keine Klassenkonstanten.\n\n### Aufgabe 1 (6 BE)\nErstelle einen ausdrücklichen Vergleich aller drei Routen: Reaktionstyp, Gruppenreaktion/Verknüpfung, Initiierung bzw. Katalyse, Temperatur und Reaktionsführung. Begründe die Bedingungen chemisch. Unterscheide Starter von Katalysator und begründe, weshalb ein Katalysator allein die Gleichgewichtslage nicht verschiebt.\n\nTransfer: Für A wird das System feucht. Für K wird die Wasserabfuhr unterbrochen. Sind die Folgen identisch? Begründe Unterschiede, ohne eine vollständige Kinetik zu behaupten.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\n### Vollständige gebundene Materialkarte (zu Aufgabe 2)\nZweite vollständige Beispielsammlung, reine Datenanalyse.\n\n- **R2:** Ein Methacrylat-Monomer mit CH₂=C(CH₃)–C(=O)–OR. Ein gegebener Photoinitiator bildet unter geeignetem Licht Radikale bei 20 °C. Im Dunkeln fehlt diese Initiierung.\n- **K2:** Modell der Grenzflächen-Polykondensation. H₂N–(CH₂)₆–NH₂ und Cl–C(=O)–(CH₂)₄–C(=O)–Cl bilden bei 20 °C Amidverknüpfungen und HCl. Eine zugegebene Base fängt HCl ab. Der Kontakt der getrennten Phasen ist relevant.\n- **A2:** OCN–R–NCO plus HO–R′–OH reagieren katalysiert bei 25 °C zu Urethanverknüpfungen, trocken und mit kontrollierter Wärmeabfuhr.\n\nFür den Störfall ist die Wassernebenreaktion R–NCO + H₂O → R–NH₂ + CO₂ angegeben. Es sind keine tatsächliche Durchführung, keine allgemeinen Geschwindigkeitszahlen und keine vollständigen Industrieparameter gegeben.\n\n### Aufgabe 2 (6 BE)\nVergleiche erneut alle drei Routen vollständig hinsichtlich Gruppenreaktion, Initiierung/Katalyse, Temperatur und Reaktionsführung. Erläutere, warum 20 °C allein weder R2 noch K2 klassifiziert.\n\nPrüfe diese Änderungen:\n- R2 bleibt dunkel.\n- Bei K2 wird die HCl-Abfangbase weggelassen.\n- A2 enthält Wasser.\n\nBegründe jeweils die Folge aus der Chemie. Vergleiche die neuen Beispiele mit den heißen Beispielen aus Fall 1. Korrigiere die Behauptung, Polykondensation brauche immer hohe Temperatur und Polyaddition immer denselben Katalysator.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nSchick mir deine vollständige Bearbeitung in einer Abgabe, schriftlich oder gesprochen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "036701ad-a62f-5c91-bb68-9abc00802efb",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "036701ad-a62f-5c91-bb68-9abc00802efb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71ebedcf-e1ef-52cc-957c-0a81bf479a78"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "036701ad-a62f-5c91-bb68-9abc00802efb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine dichte Zeltnaht\n\nDas ist wieder eine Abschlussaufgabe, also eine schriftliche Prüfung. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Du kannst die Prüfung auch ohne Wertung verlassen. Insgesamt sind **12 BE** möglich.\n\n---\n\nEin Kunststoff soll direkt zwischen zwei Stofflagen entstehen und eine Zeltnaht abdichten. Ein Labor prüft drei Wege. Die Daten sind für die Aufgabe erfunden. Es geht nur um die Reaktionen im Modell. Die Versuche gehören ins Fachlabor.\n\n### A · Zwischen zwei Stofflagen\n\nFür zwei der Wege braucht das Labor denselben Alkohol. Er soll aus Br–CH₂–(CH₂)₈–CH₂–Cl und Hydroxid-Ionen entstehen. Betrachte den Weg, auf dem nach dem ersten Austausch noch Chlor im Molekül sitzt. Andere Reaktionen lässt du außer Acht.\n\nZeige mit Halbstrukturformeln den Mechanismus bis zum Alkohol mit zwei Hydroxygruppen. Gib für jeden Schritt an, wer wo angreift und welche Gruppe wie abgeht. Zeige beide Elektronenpaarpfeile je Schritt. Du kannst sie in Worten zu den Teilgleichungen beschreiben. Erkläre dabei, warum der Alkohol erst nach dem zweiten Schritt zwei Säurereste in einem Polyester verbinden kann.\n\nDas Labor hat diese drei Verfahren geprüft. Die angegebenen Temperaturen sind für die jeweiligen Zusätze und die verfügbare Zeit nötig. Bei K und U liegen gleich viele Gruppen beider Sorten vor.\n\n| Weg | Ausgangsstoffe für die Kette | Zusatz und Temperatur |\n| --- | --- | --- |\n| F | CH₂=CH–CO–O–(CH₂)₃–CH₃ | Ein Zusatz zerfällt bei 115 °C in Radikale. |\n| K | der Alkohol und HOOC–(CH₂)₃–COOH | Ein Katalysator beschleunigt die Verknüpfung bei 185 °C. |\n| U | der Alkohol und O=C=N–(CH₂)₈–N=C=O | Ein anderer Katalysator wirkt schon bei 85 °C. |\n\nDas Gewebe und die Ausgangsstoffe sind trocken. Die Naht ist beim Verkleben dicht eingespannt. Wasser kann weder abfließen noch als Dampf entweichen. Die Maschine kann durch Heizen und Kühlen jede der angegebenen Temperaturen halten. Über 93 °C verzieht sich das Gewebe. Es dürfen keine Blasen entstehen.\n\nWelcher Weg eignet sich unter diesen Bedingungen für die Naht? Begründe deine Wahl durch einen Vergleich aller drei Verfahren. Erkläre jeweils aus der Gruppenreaktion, wozu der Zusatz bei der angegebenen Temperatur dient und wie man mit Wärme und Wasser umgehen muss. Nenne auch die drei Reaktionstypen. Lass bei F die schon im Monomer vorhandene Estergruppe unverändert.\n\nIn einem früheren Versuch mit K stimmte das Mischungsverhältnis nicht. Aus insgesamt 492 Molekülen beider Sorten entstanden im Mittel 41 Bausteine pro Kette. Jedes Ausgangsmolekül zählt als ein Baustein. Einzelne Monomere zählen als Ketten der Länge eins. Es gab nur offene Ketten, keine Nebenreaktionen und keine freien Carboxygruppen mehr. Wie viele Moleküle jeder Sorte hatte das Labor eingesetzt? Begründe mit der Zahl der Verknüpfungen. Welche Gruppen saßen noch an den Kettenenden und wie viele waren es insgesamt?\n\n### B · Markierte Moleküle\n\nEin Labor untersucht ein weiteres Monomer. Jede der beiden Hälften eines Startermoleküls trägt eine Markierung. Alle Startermoleküle zerfallen. Jede Hälfte beginnt eine wachsende Kette und bleibt an ihr. Zum Schluss verbinden sich je zwei wachsende Ketten zu einer fertigen Kette. Andere Abbrüche gibt es im Modell nicht.\n\nIn beiden Proben werden je 18 000 Monomermoleküle eingebaut. In der ersten Probe findet man 60 Markierungen an den fertigen Ketten, in der zweiten 120.\n\nIm erfundenen Laborheft steht: „In der zweiten Probe haben doppelt so viele Hälften eine Kette begonnen. Der Starter wirkt also wie ein Katalysator. Mit mehr davon werden die fertigen Ketten im Mittel länger.\"\n\nPrüfe den Eintrag anhand des Verbleibs der Markierungen. Berechne zum Vergleich für beide Proben die mittlere Zahl eingebauter Monomere je fertiger Kette.\n\n---\n\nSchick mir deine vollständige Bearbeitung in einer Abgabe, schriftlich oder gesprochen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7a78df29-c192-5b39-9b39-238b5e775f3f",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a78df29-c192-5b39-9b39-238b5e775f3f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71ebedcf-e1ef-52cc-957c-0a81bf479a78"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a78df29-c192-5b39-9b39-238b5e775f3f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Eine dichte Zeltnaht\n\n## A · Zwischen zwei Stofflagen\n\n**Mechanismus zum Alkohol (SN2, zwei Schritte)**\n\nBr ist die bessere Abgangsgruppe als Cl, denn Br⁻ ist die stabilere Base und die C–Br-Bindung ist schwächer. Deshalb reagiert zuerst die Br-Seite. Danach sitzt noch Chlor im Molekül.\n\n1. Schritt: HO⁻ + Br–CH₂–(CH₂)₈–CH₂–Cl → HO–CH₂–(CH₂)₈–CH₂–Cl + Br⁻\n   - Das OH⁻ greift mit einem freien Elektronenpaar am C-Atom an, das Br trägt (Rückseitenangriff). Pfeil 1 geht vom freien Elektronenpaar des O zum C.\n   - Pfeil 2 geht von der C–Br-Bindung zum Br. Die Bindung bricht heterolytisch, und Br⁻ geht mit dem Bindungselektronenpaar ab.\n2. Schritt: HO⁻ + HO–CH₂–(CH₂)₈–CH₂–Cl → HO–CH₂–(CH₂)₈–CH₂–OH + Cl⁻\n   - Pfeil 1 geht vom freien Elektronenpaar des O zum C–Cl-Kohlenstoff.\n   - Pfeil 2 geht von der C–Cl-Bindung zum Cl. Cl⁻ geht mit dem Bindungselektronenpaar ab.\n\nDas Produkt ist HO–(CH₂)₁₀–OH.\n\nNach dem ersten Schritt ist das Molekül monofunktionell. Es hat eine OH-Gruppe, die mit COOH verestern kann. Das Cl-Ende bildet keinen Ester. Es würde die Kette an dieser Stelle beenden. Erst nach dem zweiten Schritt trägt das Molekül zwei OH-Gruppen. Dann kann es zwei Säurereste verbinden und die Kette weiterwachsen lassen.\n\n**Vergleich der drei Wege**\n\n- **F (Polymerisation, radikalische Kettenpolymerisation):**\n  - Das Radikal addiert an die C=C-Doppelbindung des Acrylats. Das neue Kettenende ist wieder ein Radikal, und die Estergruppe bleibt unverändert.\n  - Der Zusatz ist ein Starter. Er zerfällt bei 115 °C in Radikale und wird dabei verbraucht. Das ist kein Katalysator.\n  - Es wird nichts abgespalten, Wasser spielt also keine Rolle. Die Reaktion ist exotherm, die Wärme muss abgeführt werden.\n- **K (Polykondensation):**\n  - COOH und OH bilden einen Ester, dabei wird H₂O abgespalten.\n  - Der Katalysator beschleunigt die Einstellung des Gleichgewichts bei 185 °C. Er verschiebt die Lage nicht.\n  - Das Wasser muss abgeführt werden, sonst hydrolysiert es die Ester.\n- **U (Polyaddition):**\n  - NCO und OH bilden eine Urethanbindung. Es wird nichts abgespalten.\n  - Der Katalysator macht die Reaktion schon bei 85 °C schnell genug.\n  - Die Reaktion ist exotherm, man muss kühlen. Das System muss trocken bleiben, weil Wasser mit NCO CO₂ bildet. Das Gruppenverhältnis muss 1:1 sein, und hier ist es das.\n\n**Wahl: Weg U**\n- F braucht 115 °C. Das liegt über 93 °C, und das Gewebe verzieht sich.\n- K braucht 185 °C und liegt damit ebenfalls zu hoch. Außerdem entsteht Wasser, das in der dichten Naht nicht entweichen kann. Es hydrolysiert die Ester, die Ketten bleiben kurz, und Dampf könnte Blasen bilden.\n- U läuft bei 85 °C unter der Grenze, bildet kein Abspaltungsprodukt und im trockenen System auch kein CO₂. Die Maschine kann die Reaktionswärme durch Kühlen abführen, sodass 93 °C nicht überschritten werden.\n\n**Früherer Versuch mit K**\n- Ketten: 492 / 41 = 12\n- Verknüpfungen: 492 − 12 = 480 Esterbindungen, denn jede Bindung verringert die Teilchenzahl um 1.\n- Es sind keine COOH-Gruppen mehr frei. Jede COOH-Gruppe hat also eine Esterbindung gebildet, und eine Disäure hat zwei COOH-Gruppen. Disäure: 480 / 2 = **240 Moleküle**\n- Diol: 492 − 240 = **252 Moleküle**\n- OH-Gruppen insgesamt: 2 · 252 = 504. Davon sind 480 verbraucht, es bleiben 504 − 480 = **24 OH-Gruppen** an den Kettenenden.\n- Probe: 12 Ketten mit je 2 OH-Enden ergeben 24. Das passt.\n\n## B · Markierte Moleküle\n\n**Verbleib der Markierungen:** Jede Starterhälfte beginnt eine Kette und bleibt an ihr. Zwei wachsende Ketten verbinden sich zu einer fertigen Kette. Jede fertige Kette trägt also genau 2 Markierungen.\n\n**Probe 1**\n- 60 / 2 = 30 Ketten\n- 18 000 / 30 = **600 Monomere je Kette**\n\n**Probe 2**\n- 120 / 2 = 60 Ketten\n- 18 000 / 60 = **300 Monomere je Kette**\n\n**Prüfung des Eintrags**\n- Richtig ist, dass in der zweiten Probe doppelt so viele Hälften eine Kette begonnen haben (120 gegenüber 60).\n- Falsch ist, dass der Starter wie ein Katalysator wirkt. Er wird verbraucht, und seine Hälften sitzen als Endgruppen an den fertigen Ketten. Das zeigen die Markierungen.\n- Falsch ist auch, dass mehr Starter längere Ketten bringt. Bei gleicher Monomermenge verteilen sich die Monomere auf mehr Ketten, die Ketten werden im Mittel kürzer. Doppelt so viel Starter halbiert hier die Kettenlänge von 600 auf 300.\n\n**Grenze:** Das gilt nur im Modell. Es nimmt an, dass alle Starter zerfallen, dass jede Hälfte eine Kette beginnt und dass ausschließlich Kombination abbricht. Bei anderen Abbrüchen oder Übertragungen würde die Zählung nicht mehr stimmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark: **12 von 12 BE**, bestanden. Nach meiner Einschätzung ist dieses Lernziel gemeistert, und es ist gespeichert.\n\n**A · Diolbildung (3 von 3 BE)**\n- Du hast zuerst das Brom abgehen lassen und das mit der besseren Abgangsgruppe begründet. Danach sitzt noch Chlor im Molekül.\n- Beide Substitutionsschritte hast du mit den Wegen beider Elektronenpaare dargestellt. Das Elektronenpaar vom Sauerstoff geht zum Kohlenstoff, und das Bindungspaar geht zum Halogen.\n- Auch der Grund stimmt: Nach dem ersten Schritt hat das Molekül nur eine OH-Gruppe, und das Cl-Ende würde die Kette abbrechen. Erst das Diol kann zwei Säurereste verbinden.\n\n**A · Wahl des Wegs (3 von 3 BE)**\n- Du hast U gewählt und alle drei Wege über ihre Gruppenreaktion verglichen, nicht nur über die Temperaturen.\n- F scheidet wegen 115 °C aus, und der Starter wird dabei verbraucht. K scheidet wegen 185 °C und wegen des eingeschlossenen Wassers aus.\n- Bei U hast du Wärmeabfuhr und Trockenheit richtig begründet. Die drei Reaktionstypen hast du fachsprachlich benannt.\n\n**A · Rückwärtsfrage (3 von 3 BE)**\n- 492/41 = 12 Ketten und 480 Verknüpfungen, also 240 Säuremoleküle und 252 Diolmoleküle.\n- Die 24 freien OH-Gruppen hast du richtig angegeben und mit den 12 Ketten zu je zwei OH-Enden gegengeprüft.\n\n**B · Markierungen (3 von 3 BE)**\n- Jede fertige Kette trägt 2 Markierungen, also 30 und 60 Ketten. Daraus folgen 600 und 300 Monomere je Kette.\n- Die Aussage „Der Starter wirkt wie ein Katalysator\" hast du widerlegt: Der Starter wird verbraucht und sitzt als Endgruppe an den Ketten. Mit mehr Starter werden die Ketten kürzer, nicht länger. Dazu hast du die Modellgrenze genannt.\n\nDeine Abgabe stimmt mit der Musterlösung überein. Ein Punkt zur Gewichtung: Gerade die Rückwärtsrechnung und die Markierungsaufgabe sind der typische Weg, an Zahlen zu zeigen, wie Kettenlänge und Gruppenverhältnis zusammenhängen.\n\nAls Nächstes steht noch eine Abschlussaufgabe im Abschnitt an: „Diolbausteine durch zwei Substitutionsschritte erschließen\". Sie knüpft an den Mechanismus aus Teil A an.\n\nPasst es dir, damit weiterzumachen? Oder möchtest du noch bei Fragen zu dieser Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7a78df29-c192-5b39-9b39-238b5e775f3f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a78df29-c192-5b39-9b39-238b5e775f3f",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a78df29-c192-5b39-9b39-238b5e775f3f",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "71ebedcf-e1ef-52cc-957c-0a81bf479a78"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 23.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Ich möchte gern weiterlernen und mit „Diolbausteine durch zwei Substitutionsschritte erschließen“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Diolbausteine durch zwei Substitutionsschritte erschließen\n\nDas ist die dritte Abschlussaufgabe, wieder eine schriftliche Prüfung. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Du kannst die Prüfung auch ohne Wertung verlassen. Insgesamt sind **12 BE** möglich. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n---\n\n### Ergänztes vollständiges Aufgabenmaterial\n\nVollständige Ausgangskarten:\n- **Fall 1:** Br–(CH₂)₆–Br mit 2 OH⁻. Erwünscht ist der Diolbaustein HO–(CH₂)₆–OH für eine Polyesterkette mit Dicarbonsäure.\n- **Transfer:** CH₃CH₂Br mit OH⁻.\n- **Fall 2:** Br–(CH₂)₃–Br mit 2 OH⁻, mit ausdrücklich vorgegebenem Zwischenprodukt X = HO–(CH₂)₃–Br.\n- **Fehlerbild A:** Pfeil vom H des OH⁻ zum primären C und C–Br-Paar zu Br.\n- **Fehlerbild B:** bloße Gesamtgleichung ohne lokale Elektronenpaarpfeile, beschriftet als „vollständiger Mechanismus\".\n\nDies sind schriftliche vereinfachte Substitutionsmodelle, keine Versuchsanleitung.\n\n### Aufgabe 1 (6 BE)\n\nZeige beide Substitutionsschritte mit Strukturformeln und je zwei Elektronenpaarpfeilen. Erkläre Nukleophil, angegriffenes C und Abgangsgruppe. Formuliere Zwischenprodukt, Gesamtgleichung und Ladungsbilanz. Begründe die Diol-Monomereignung. Übertrage den Mechanismus auf Bromethan und erkläre, weshalb dessen Alkoholprodukt nicht dieselbe zweifunktionelle Brücke bildet. Eine Gesamtgleichung allein reicht nicht als Mechanismus.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Aufgabe 2 (6 BE)\n\nEntwickle beide lokalen Elektronenpaar-Pfeilfolgen und die ausgeglichene Gesamtgleichung. Erkläre X und den noch nötigen Schritt zum vollständigen Diol. Beurteile die Monomereignung von X, korrigiere beide Skizzen und übertrage die Erklärung auf die gegenüber Fall 1 geänderte Kettenlänge. Prüfe zusätzlich die Behauptung: Ein OH⁻-Äquivalent je Dihalogenalkan beweist, dass jedes Molekül genau als X vorliegt.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nSchick mir deine vollständige Bearbeitung in einer Abgabe, schriftlich oder gesprochen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "71ebedcf-e1ef-52cc-957c-0a81bf479a78",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71ebedcf-e1ef-52cc-957c-0a81bf479a78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "71ebedcf-e1ef-52cc-957c-0a81bf479a78",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 3.2
+   }
+  }
+ ]
+}

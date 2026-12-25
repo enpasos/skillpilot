@@ -1,0 +1,990 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cfd78da0-983a-5463-9a33-946034f730b7",
+ "label": "molecules-or-ions",
+ "title": "Moleküle oder Ionen?",
+ "taskId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+ "contentSha256": "sha256:605cf9029ba4d471c46d509d0e1c1b83f5372c7d445ccfaf870ecb14f4108727",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of start_skillpilot_memory_practice; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 4: working note before render_skillpilot_goal_visualization: \"New (goalId, stateVersion 9) pair: render.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:70a213a76f720f60774c73e27a4336222ce6fd6c8ac5737e8b93fe01f68227cc"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-9841a8d7",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "molecules-or-ions"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-9841a8d7/autopilot/walk-autopilot-transcript-12.json",
+   "finalSha256": "sha256:45c0d3e107ad6c7034de7e8b7a844588cd7731f44e295897d0de67c8cf8566f8",
+   "sha256": "sha256:23146f6d8b129a721d46125d06d687ea3cedd55329c1042e8678e346369db569",
+   "bytes": 40805,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 21,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "448815cc-4127-54b7-96bf-e54b3d2a38c5",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "448815cc-4127-54b7-96bf-e54b3d2a38c5",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "79db6d68-b402-5563-a348-f2784fed8867",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7964cb36-e9b1-5176-9426-a82041a5b72f",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2d59c48f2a10e4aa054207adab44c5605413acad42f61340f3c460d396d3b6d6",
+    "rubricRevision": "sha256:d498ce864b9810c702e07ea34214128b75304b9a6e67007fb638d5072f0ffeba",
+    "fingerprint": "sha256:0bc965e01060b567640f43dcc5205795198818b8d02be830d823d6f0a5da1c38",
+    "passedAt": "2026-12-24T19:27:46.659423Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2d59c48f2a10e4aa054207adab44c5605413acad42f61340f3c460d396d3b6d6",
+    "rubricRevision": "sha256:d498ce864b9810c702e07ea34214128b75304b9a6e67007fb638d5072f0ffeba",
+    "fingerprint": "sha256:0bc965e01060b567640f43dcc5205795198818b8d02be830d823d6f0a5da1c38",
+    "passedAt": "2026-12-24T19:27:46.659423Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "toTitle": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "448815cc-4127-54b7-96bf-e54b3d2a38c5",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "79db6d68-b402-5563-a348-f2784fed8867",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "7964cb36-e9b1-5176-9426-a82041a5b72f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 4,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "New (goalId, stateVersion 9) pair: render."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:25:30.878Z",
+   "endedAt": "2026-12-24T19:26:02.718Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:26:03.358Z",
+   "endedAt": "2026-12-24T19:28:21.150Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "448815cc-4127-54b7-96bf-e54b3d2a38c5": "Bindungstypen sicher erläutern",
+  "79db6d68-b402-5563-a348-f2784fed8867": "Molekulare und ionogene Verbindungen unterscheiden",
+  "7964cb36-e9b1-5176-9426-a82041a5b72f": "Molekülformeln und Verhältnisformeln unterscheiden",
+  "22991e2d-8dbf-57f6-a5a0-6558acf65b34": "Stickstoff in zwei Modellen",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "23533087-89ea-5f29-8ec1-9f2e01197bb6": "Valenzstrichformeln aufstellen"
+ },
+ "cost": {
+  "coachUsd": 0.8284,
+  "learnerUsd": 0.2227,
+  "totalUsd": 1.0511
+ },
+ "startedAt": "2026-12-24T19:25:30.878Z",
+ "finishedAt": "2026-12-24T19:28:21.150Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bindungstypen sicher erläutern\n\nDu kennst schon das Metallmodell, die Ionengitter und die Elektronenpaarbindung. Heute geht es um die Frage, die bei jeder Bindung dahintersteckt: **Wer zieht wen an, und welche Rolle spielen die Elektronen?**\n\nHier ist deine Aufgabe, **„Wo bleiben die Elektronen?“**:\n\nSilber ist ein Metall. Drei Modelle zeigen einen Silberdraht, ein Brommolekül Br₂ und einen Kristall aus Kaliumbromid KBr. Im Kristall sitzen K⁺ und Br⁻. Im Brommolekül teilen sich die Atome ein Elektronenpaar.\n\n1. Wie heißt die Bindung in jedem Modell, und wer zieht wen an?\n2. Vergleiche die Rolle der Elektronen in den beiden Modellen mit Brom (Br₂ und KBr).\n3. Angenommen, jedes Außenelektron im Silber wäre fest an einen Atomrumpf gebunden. Welche Eigenschaft des Drahts könntest du dann nicht mehr erklären, und warum?\n\nAntworte gern in deinen eigenen Worten. Wenn du unsicher bist, sag es mir. Dann erkläre ich dir zuerst einen Teil am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "448815cc-4127-54b7-96bf-e54b3d2a38c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "79db6d68-b402-5563-a348-f2784fed8867"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "448815cc-4127-54b7-96bf-e54b3d2a38c5",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "448815cc-4127-54b7-96bf-e54b3d2a38c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bindungen und wer wen anzieht**\n- Silberdraht: Das ist die Metallbindung. Die positiven Silber-Atomrümpfe (Ag⁺) werden von den frei beweglichen Außenelektronen angezogen, dem „Elektronengas“.\n- Br₂: Das ist die Elektronenpaarbindung. Beide Atomkerne ziehen das gemeinsame Elektronenpaar zwischen sich an, und so halten die Atome zusammen.\n- KBr: Das ist die Ionenbindung. Die positiven K⁺-Ionen und die negativen Br⁻-Ionen ziehen sich wegen ihrer entgegengesetzten Ladungen an.\n\n**2. Rolle der Elektronen bei Br₂ und KBr**\nBei Br₂ werden die Elektronen geteilt. Das Paar gehört beiden Atomen gleichzeitig und sitzt zwischen den Kernen. Beide Atome sind gleich, deshalb ziehen sie gleich stark daran.\nBei KBr wird ein Elektron übertragen. Kalium gibt sein Außenelektron an Brom ab, und dadurch entstehen K⁺ und Br⁻. Das Elektron gehört danach ganz zum Br⁻ und wird nicht mehr geteilt. Die Bindung entsteht dann durch die Anziehung der Ladungen.\n\n**3. Elektronen fest an Atomrümpfe gebunden**\nDann könnte ich die elektrische Leitfähigkeit des Silberdrahts nicht mehr erklären. Zum Stromfluss braucht man frei bewegliche Ladungsträger, und das sind im Metall die Elektronen. Wären sie fest gebunden, könnten sie nicht durch den Draht wandern, und Silber wäre ein Nichtleiter. Auch die gute Verformbarkeit wäre schwieriger zu erklären. Dazu müssen sich die Schichten gegeneinander verschieben können, und das geht, weil das Elektronengas die Rümpfe weiter zusammenhält. Mit festen Elektronen wäre Silber eher spröde wie ein Ionenkristall.\n\nIst das so richtig? Beim Unterschied zwischen „teilen“ und „übertragen“ bin ich mir noch nicht ganz sicher.",
+   "coach": [
+    "Ja, das ist richtig. Dein Lernziel **Bindungstypen sicher erläutern** ist damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Metallbindung:** Die positiven Atomrümpfe und die beweglichen Elektronen ziehen sich an. Du hast richtig begründet, dass der Silberdraht Strom nur leitet, weil diese Elektronen frei wandern können.\n- **Elektronenpaarbindung (Br₂):** Beide Kerne ziehen das gemeinsame Paar an, und das hält die Atome zusammen.\n- **Ionenbindung (KBr):** Du hast sauber getrennt. Die Übertragung des Elektrons erklärt, *wie die Ionen entstehen*. Die Anziehung von K⁺ und Br⁻ erklärt, *was sie zusammenhält*.\n\nDein Zusatz zur Verformbarkeit war richtig und stärker als gefordert. Die Elektronen halten die Rümpfe auch dann zusammen, wenn sich die Schichten verschieben.\n\n**Zu deiner Unsicherheit bei „teilen“ und „übertragen“:** Dein Verständnis passt schon. Merke dir noch dies: Bei der Elektronenpaarbindung bleibt das Paar zwischen den Kernen und gehört beiden. Bei der Ionenbindung sitzt das Elektron nach der Übertragung ganz beim Br⁻. Dort hält dann die Anziehung der entgegengesetzten Ladungen die Teilchen zusammen. Bei zwei Nichtmetallen wird meist geteilt. Bei einem Metall und einem Nichtmetall wird meist übertragen.\n\nAls Nächstes warten zuerst Lernkarten zu Atombau und Bindung auf dich. Eine Karte ist fällig. Danach geht es um das Ziel **„Molekulare und ionogene Verbindungen unterscheiden“**. Dabei begründest du, ob eine Verbindung aus Molekülen oder aus Ionen besteht.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "448815cc-4127-54b7-96bf-e54b3d2a38c5",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "448815cc-4127-54b7-96bf-e54b3d2a38c5",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das war eine gute Einheit. Dein Fortschritt ist gespeichert. Starte beim nächsten Mal einfach über skillpilot.com mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Card step first.",
+    "Heute ist 1 Lernkarte aus dieser Einheit fällig. Du kannst sie jetzt in der Kartenansicht üben. Sag mir danach einfach Bescheid, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:2a3f5940f25816fd]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "cfd78da0-983a-5463-9a33-946034f730b7",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "79db6d68-b402-5563-a348-f2784fed8867",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Wie geht es jetzt mit meinem Lernziel weiter?",
+   "coach": [
+    "New (goalId, stateVersion 9) pair: render.",
+    "Dein aktives Lernziel: Molekulare und ionogene Verbindungen unterscheiden\n\nEin Eiskristall und ein Kochsalzkristall können beide farblos sein. Würdest du für beide ein Modell aus lauter einzelnen Molekülen bauen?\n\nDie Frage ist, woran man erkennt, ob eine Verbindung aus Molekülen oder aus Ionen besteht. Zwei Hinweise helfen dabei:\n\n- **Welche Elemente sind beteiligt?** Bei zwei Nichtmetallen (z. B. Wasserstoff und Sauerstoff) teilen sich die Atome Elektronenpaare. Dann entstehen einzelne Moleküle, hier das Wassermolekül H₂O. Bei einem Metall und einem Nichtmetall (z. B. Natrium und Chlor) geht ein Elektron über. Es entstehen Na⁺ und Cl⁻. Diese Ionen ziehen sich von allen Seiten an und bilden ein zusammenhängendes Gitter.\n- **Was zeigt das Teilchenmodell?** Einzelne, getrennte Teilchen deuten auf Moleküle. Ein durchgehendes Gitter aus geladenen Teilchen deutet auf Ionen.\n\nDas ist nur eine Faustregel, es gibt Ausnahmen. Prüfe deshalb immer, welche Teilchen tatsächlich vorliegen.\n\n**Deine Aufgabe: Schwefel mit zwei verschiedenen Partnern**\n\nKalium ist ein Metall mit einem Außenelektron. Kohlenstoff und Schwefel sind Nichtmetalle. Schwefel hat sechs Außenelektronen. Aus Kalium und Schwefel entsteht Kaliumsulfid. Aus Kohlenstoff und Schwefel kann Kohlenstoffdisulfid entstehen.\n\nEin Modell zeigt getrennte Gruppen aus je drei Atomen. Das andere zeigt ein Gitter aus geladenen Teilchen.\n\n1. Ordne die beiden Modelle den beiden Stoffen zu und benenne die Art der Verbindung.\n2. Erkläre, was bei den Reaktionen mit den Außenelektronen geschieht.\n3. Wie viele Kaliumatome liefern die Elektronen, die ein Schwefelatom für eine volle Außenschale braucht?\n\nSchreib gern deine eigenen Gedanken dazu auf. Wenn du irgendwo unsicher bist, sag es, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "79db6d68-b402-5563-a348-f2784fed8867",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Das Modell mit dem Gitter aus geladenen Teilchen gehört zu Kaliumsulfid. Kalium ist ein Metall und Schwefel ein Nichtmetall, also ist es eine ionogene Verbindung (Ionenverbindung). Das Modell mit den getrennten Dreiergruppen gehört zu Kohlenstoffdisulfid, CS₂. Kohlenstoff und Schwefel sind beides Nichtmetalle, also ist es eine molekulare Verbindung. Ein Molekül besteht aus einem C-Atom und zwei S-Atomen.\n\n**Zu 2:**\n- Bei Kaliumsulfid gibt jedes Kaliumatom sein einziges Außenelektron ab und wird zu K⁺. Das Schwefelatom nimmt Elektronen auf und wird zu S²⁻. Dann hat es acht Außenelektronen. Die entgegengesetzt geladenen Ionen ziehen sich an und bilden das Gitter.\n- Bei Kohlenstoffdisulfid geht kein Elektron ganz über. Kohlenstoff und Schwefel teilen sich Elektronenpaare. Kohlenstoff hat vier Außenelektronen, jedes Schwefelatom sechs. Jedes S-Atom teilt sich zwei Elektronenpaare mit dem C-Atom (S=C=S). So kommen alle Atome auf acht Außenelektronen.\n\n**Zu 3:** Rechenweg: Schwefel hat 6 Außenelektronen und braucht 8, also fehlen ihm 8 − 6 = 2 Elektronen. Ein Kaliumatom liefert 1 Elektron. Also brauche ich 2 Kaliumatome pro Schwefelatom. Das passt zur Formel K₂S. Die Ladung stimmt auch: 2 · (+1) + (−2) = 0.\n\nBin ich bei der Beschreibung der Bindung in CS₂ genau genug, oder fehlt da noch etwas?",
+   "coach": [
+    "Das Lernziel „Molekulare und ionogene Verbindungen unterscheiden“ ist damit gemeistert und gespeichert. Deine Antworten waren in allen Teilen richtig.\n\n- **Zuordnung:** Du hast Kaliumsulfid dem Ionengitter zugeordnet, weil Metall und Nichtmetall beteiligt sind. Kohlenstoffdisulfid hast du den getrennten Dreiergruppen zugeordnet, weil zwei Nichtmetalle beteiligt sind.\n- **Elektronen bei K₂S:** Jedes Kaliumatom gibt sein Außenelektron ab und wird zu K⁺. Schwefel wird zu S²⁻. Das hast du richtig mit der fehlenden Elektronenzahl von 8 − 6 = 2 und der Ladungsbilanz begründet.\n- **Bindung in CS₂:** Deine Beschreibung war genau genug. Du hast gemeinsame Elektronenpaare statt Elektronenübergang genannt und S=C=S mit je zwei Paaren pro Schwefelatom beschrieben. Du hast auch gezeigt, dass alle Atome acht Außenelektronen erreichen.\n\nAls Nächstes steht „Molekülformeln und Verhältnisformeln unterscheiden“ an. Dabei geht es darum, warum bei H₂O die Atomzahl im Molekül zählt, bei NaCl aber nur das kleinste Zahlenverhältnis der Ionen. Passt es für dich, damit weiterzumachen? Du kannst auch noch bei Fragen zu diesem Ziel bleiben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "79db6d68-b402-5563-a348-f2784fed8867",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "79db6d68-b402-5563-a348-f2784fed8867",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7964cb36-e9b1-5176-9426-a82041a5b72f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7964cb36-e9b1-5176-9426-a82041a5b72f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Molekülformeln und Verhältnisformeln unterscheiden\n\nAuf einer Trinkflasche steht H₂O, auf einer Packung Kochsalz NaCl. Kannst du an beiden Formeln ablesen, wie viele Atome ein einzelnes Teilchen enthält?\n\n- **Molekülformel (H₂O):** Im Wasser bindet ein Sauerstoffatom genau zwei Wasserstoffatome. Jede Bindung zeigt zu einem festen Partner, sie ist *gerichtet*. Die drei Atome bilden ein Molekül. Die Formel zählt die Atome darin genau. Man darf sie nicht kürzen. Bei Ethin, C₂H₂, würde CH die Hälfte der Atome weglassen.\n- **Verhältnisformel (NaCl):** Im Kochsalz zieht jedes Na⁺ die Cl⁻-Ionen in alle Richtungen an. Diese Anziehung ist *ungerichtet*. Im Inneren hat ein Na⁺ sechs gleich nahe Cl⁻ als Nachbarn. Jedes Cl⁻ hat aber selbst sechs Na⁺ als Nachbarn, du zählst also jedes Ion mehrfach mit. Im Mittel kommt auf ein Na⁺ genau ein Cl⁻ (6 : 6 = 1 : 1). Die Formel gibt das kleinste ganzzahlige Verhältnis der Ionen an, und zwar für einen kleinen wie für einen großen Kristall. Einzelne NaCl-Moleküle gibt es darin nicht.\n- **Verhältnis über die Ladungen:** Die Ladungen müssen zusammen null ergeben. Suche die kleinsten Ionenzahlen, bei denen das gelingt. Im Kaliumoxid gleichen zwei K⁺ ein O²⁻ aus, also K₂O.\n\n**Deine Aufgabe: Was zählt das Modell?**\n\nEin Modell von Ethan zeigt fünf getrennte Gruppen. In jeder Gruppe sind zwei Kohlenstoffatome und sechs Wasserstoffatome fest miteinander verbunden. Ein Ausschnitt aus einem Lithiumoxidgitter enthält zehn Li⁺ und fünf O²⁻. Der Ausschnitt ist so gewählt, dass das Zahlenverhältnis dem im ganzen Kristall entspricht.\n\n1. Welche Formel schreibst du jeweils unter das Modell?\n2. Erkläre mit der Richtung der Bindungen, was du jeweils zählst.\n3. Stell dir von jedem Modell zwei Exemplare nebeneinander vor. Ändern sich die Formeln? Wie viele Moleküle und wie viele Ionen jeder Sorte siehst du jetzt?\n\nSchreib deine Gedanken gern auf. Wenn du bei einem Schritt unsicher bist, sag es, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7964cb36-e9b1-5176-9426-a82041a5b72f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7964cb36-e9b1-5176-9426-a82041a5b72f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\n- Ethan-Modell: C₂H₆ (Molekülformel). Es sind fünf getrennte Moleküle.\n- Lithiumoxid: Li₂O (Verhältnisformel). 10 Li⁺ : 5 O²⁻ = 2 : 1, das ist das kleinste ganzzahlige Verhältnis.\n\n**Zu 2:**\n- Bei Ethan sind die Bindungen gerichtet. Jedes Atom gehört zu einem festen Molekül. Ich zähle die Atome in einem einzelnen Molekül: 2 C und 6 H. Die Formel darf ich nicht kürzen, CH₃ wäre falsch, weil es nicht der wirklichen Atomzahl im Molekül entspricht.\n- Bei Lithiumoxid ist die Anziehung ungerichtet. Jedes Ion zieht Gegenionen von allen Seiten an, es gibt keine abgegrenzten Moleküle. Ich zähle deshalb das Zahlenverhältnis der Ionen. Die Ladungen müssen null ergeben: 2 · (+1) + (−2) = 0.\n\n**Zu 3:**\n- Zwei Exemplare Ethan: Die Formel bleibt C₂H₆. Ich sehe jetzt 10 Moleküle (2 · 5). Insgesamt sind das 20 C-Atome und 60 H-Atome.\n- Zwei Exemplare Lithiumoxid: Die Formel bleibt Li₂O, weil das Verhältnis gleich bleibt. Ich sehe jetzt 20 Li⁺ und 10 O²⁻ (20 : 10 = 2 : 1). Moleküle gibt es hier keine.\n\nPrüfung: Bei Ethan zählt die Formel die Atome pro Molekül, bei Li₂O nur das Verhältnis. Das passt zu den Ergebnissen oben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Molekülformeln und Verhältnisformeln unterscheiden“ ist gemeistert und gespeichert. Du hast alle drei Teile richtig gelöst.\n\n- **Formeln:** C₂H₆ für Ethan und Li₂O für Lithiumoxid. Bei Li₂O hast du das Verhältnis 10 : 5 auf 2 : 1 gekürzt.\n- **Begründung mit der Bindungsrichtung:** Bei Ethan sind die Bindungen gerichtet. Du zählst deshalb die Atome in einem Molekül und darfst nicht zu CH₃ kürzen. Bei Lithiumoxid ist die Anziehung ungerichtet. Du zählst deshalb nur das Ionenverhältnis, und die Ladungen gleichen sich aus.\n- **Verdoppeltes Modell:** Beide Formeln bleiben gleich. Du hast 10 Ethan-Moleküle genannt und 20 Li⁺ und 10 O²⁻.\n\nAls Nächstes folgt die Prüfung „Stickstoff in zwei Modellen“. Sie fasst Metallbindung, Ionenbindung und Elektronenpaarbindung zusammen. Sie ist wie eine Klausur aufgebaut. Du bearbeitest alles allein und gibst es einmal komplett ab. Während der Bearbeitung gibt es keine Hilfen oder Rückmeldungen.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch etwas zu diesem Lernziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7964cb36-e9b1-5176-9426-a82041a5b72f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7964cb36-e9b1-5176-9426-a82041a5b72f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stickstoff in zwei Modellen\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Du kannst maximal 12 Punkte erreichen.\n\n**A · Vom Metall zu zwei Verbindungen.**\nFür einen Lernfilm sollst du die fehlenden Erklärungen schreiben. Magnesium ist ein Metall mit zwei Außenelektronen. Stickstoff und Wasserstoff sind Nichtmetalle. Ein Stickstoffatom hat fünf Außenelektronen.\n\nIm ersten Bild wandert ein Außenelektron im reinen Magnesium weit von seinem ursprünglichen Atomrumpf weg. Warum hält das Metall trotzdem zusammen? Erkläre mit der Bewegung der Elektronen auch, warum es Strom leitet.\n\nDann reagiert Magnesium mit Stickstoff zu Magnesiumnitrid. Welche Art von Verbindung erwartest du bei diesen beiden Elementen? Erkläre mit der Edelgasregel, wie die Teilchen entstehen. Was hält sie im festen Stoff zusammen? Leite die Formel aus dem Ladungsausgleich ab.\n\nDie letzte Szene zeigt eine Verbindung aus Stickstoff und Wasserstoff. Im Modell stecken in neun gleichen, voneinander getrennten Teilchen insgesamt 18 Stickstoffatome und 36 Wasserstoffatome. Leite aus diesen Zahlen die Formel für das Schild ab. Erkläre, welche Art von Verbindung hier vorliegt und wie die Elektronen die Atome im Teilchen zusammenhalten. Begründe mit der Richtung der Bindungen, warum du hier anders mit den Zahlen umgehst als bei Magnesiumnitrid.\n\n**B · Ein Schild für Flussspat.**\nIm Inneren des Kristalls hat jedes Calcium-Ion acht Fluorid-Ionen als nächste Nachbarn. Um jedes Fluorid-Ion sitzen vier Calcium-Ionen. Die Ionen sind Ca²⁺ und F⁻.\n\nEin erfundener Vorschlag lautet: „Ich zähle vom Calcium-Ion aus acht gleich nahe Fluorid-Ionen. Also schreibe ich CaF₈ als Molekülformel auf das Schild.“ Prüfe die Zählung und verbessere das Schild. Zeige mit beiden Nachbarzahlen, wie oft jedes Fluorid-Ion mitgezählt wird. Begründe die Art der Formel mit der Anziehung im Kristall und prüfe dein Ergebnis an den Ladungen.\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Du kannst sie schreiben oder sprechen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n*Metall (Magnesium):*\n- Die Außenelektronen gehören nicht mehr zu einem einzelnen Atom. Sie sind frei beweglich (Elektronengas) und umgeben die positiv geladenen Magnesium-Atomrümpfe.\n- Die negativen Elektronen ziehen die positiven Atomrümpfe von allen Seiten an. Das hält das Metall zusammen (Metallbindung).\n- Beim Anlegen einer Spannung wandern die freien Elektronen gerichtet durch das Metall. Das ist der elektrische Strom.\n\n*Magnesiumnitrid:*\n- Magnesium ist ein Metall und Stickstoff ein Nichtmetall. Ich erwarte daher eine ionogene Verbindung.\n- Mg gibt seine 2 Außenelektronen ab und wird zu Mg²⁺. Das hat die Edelgasschale von Neon.\n- N hat 5 Außenelektronen und nimmt 3 auf. Es wird zu N³⁻ mit 8 Außenelektronen.\n- Im festen Stoff hält die Anziehung zwischen den entgegengesetzt geladenen Ionen zusammen (Ionenbindung). Sie ist ungerichtet und ergibt ein Gitter.\n- Ladungsausgleich: Das kleinste gemeinsame Vielfache von 2 und 3 ist 6. Das ergibt 3 Mg²⁺ (+6) und 2 N³⁻ (−6). Die Formel ist **Mg₃N₂**.\n\n*Stickstoff-Wasserstoff-Verbindung:*\n- 18 N und 36 H verteilen sich auf 9 gleiche Teilchen. Pro Teilchen sind das 18 : 9 = 2 N und 36 : 9 = 4 H. Die Formel ist **N₂H₄**.\n- Beide Elemente sind Nichtmetalle, also liegt eine molekulare Verbindung vor.\n- Die Atome teilen sich Elektronenpaare (Elektronenpaarbindung). Jedes N bildet 3 Bindungen: eine N–N-Bindung und zwei N–H-Bindungen. Dazu kommt ein freies Elektronenpaar, also hat jedes N 8 Außenelektronen. Jedes H hat durch sein gemeinsames Paar 2 Elektronen.\n- Die Bindungen sind gerichtet, jedes Atom hat feste Partner. Deshalb gehören die Atome zu einem abgegrenzten Molekül, und ich zähle die tatsächlichen Atome darin. Ich darf nicht zu NH₂ kürzen.\n- Bei Magnesiumnitrid ist die Anziehung ungerichtet. Es gibt keine Moleküle, deshalb gebe ich dort nur das kleinste Ionenverhältnis an.\n\n**Teil B: Flussspat**\n\n- Die Zählung vom Calcium aus ist richtig: 8 F⁻ als Nachbarn. Aber jedes F⁻ hat 4 Ca²⁺ als Nachbarn, wird also von 4 Calcium-Ionen mitgezählt. Die Zahl 8 ist deshalb keine Atomzahl pro Teilchen.\n- Verhältnis: Pro 1 Ca²⁺ sind es 8 Nachbarkontakte zu F⁻. Jedes F⁻ wird 4-mal mitgezählt, also gehören 8 : 4 = 2 F⁻ zu einem Ca²⁺. Genauso ergibt sich 4 Ca : 8 F = 1 : 2.\n- Die Anziehung im Kristall ist ungerichtet. Es gibt keine einzelnen Moleküle, also ist es eine Verhältnisformel.\n- Das verbesserte Schild lautet **CaF₂**.\n- Ladungsprüfung: (+2) + 2 · (−1) = 0. Bei CaF₈ wäre es +2 − 8 = −6, das passt nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Stickstoff in zwei Modellen“ mit **12 von 12 Punkten** bestanden (Bestehensgrenze: 10). Das Lernziel ist in meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A1 Metallbindung | 3 / 3 | Du hast die Anziehung zwischen den positiven Atomrümpfen und den frei beweglichen Elektronen als Zusammenhalt erklärt. Den Strom hast du als gerichtete Wanderung dieser Elektronen begründet. |\n| A2 Magnesiumnitrid | 3 / 3 | Mg gibt zwei Elektronen ab (Mg²⁺), N nimmt drei auf (N³⁻), beide erreichen die Edelgasschale. Die ungerichtete Anziehung der Ionen hält das Gitter zusammen. Aus dem Ladungsausgleich 3 · (+2) und 2 · (−3) hast du Mg₃N₂ abgeleitet. |\n| A3 Stickstoff-Wasserstoff-Verbindung | 3 / 3 | Aus 18 : 9 und 36 : 9 hast du N₂H₄ abgeleitet. Du hast auf gemeinsame Elektronenpaare und gerichtete Bindungen verwiesen und erklärt, warum man nicht zu NH₂ kürzen darf. Den Unterschied zur Verhältnisformel hast du ebenfalls erklärt. |\n| B Flussspat | 3 / 3 | Die Zählung 8 : 4 = 2 hat zu CaF₂ geführt. Du hast beide Nachbarzahlen genutzt, mit der ungerichteten Anziehung begründet und die Ladungen geprüft: +2 − 2 = 0. Dass CaF₈ nicht passt, hast du mit +2 − 8 = −6 gezeigt. |\n\nDeine Lösung stimmt mit der Musterlösung überein. Sie ist auch gleichwertig, wo du eigene Formulierungen gewählt hast, zum Beispiel bei der Lewis-Struktur von N₂H₄.\n\nDamit sind alle vier Ziele dieses Abschnitts abgeschlossen. Im Moment ist kein weiteres Ziel automatisch vorgeschlagen. Zur Auswahl stehen weitere Prüfungen und Abschnitte deines Personal Curriculums. Möchtest du damit weitermachen, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Ich würde gern mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Der Abschnitt „Moleküle oder Ionen?“ ist abgeschlossen. Ein weiteres Thema schlägt das System von sich aus nicht vor, du wählst den Bereich selbst. Zur Auswahl stehen diese Lernbereiche:\n\n- **Klasse 10**: der Bereich, in dem du gerade gearbeitet hast. Hier geht es mit den übrigen Themen der Klasse weiter.\n- **Sekundarstufe I**: alle Themen der Sekundarstufe I.\n- **Chemie**: das ganze Fach, ohne Einschränkung auf eine Stufe.\n\nAm naheliegendsten ist „Klasse 10“, weil du dort schon im Thema bist. Welchen Bereich möchtest du? Dann lege ich den Fokus darauf und wir starten das nächste Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Klasse 10“, weil du das als nächsten Schritt empfiehlst und ich dort schon im Thema bin. Bitte starte damit das nächste Thema.",
+   "coach": [
+    "Dein aktives Lernziel: Orbitalmodell und Valenzstrichschreibweise anwenden\n\nAuf einer Tube Zahnpasta steht „mit Fluorid“. Wie zeigst du auf einem Zettel, was ein Fluorid-Ion von einem Fluoratom unterscheidet? Dafür brauchst du nur die äußeren Elektronen, die Valenzelektronen.\n\n- **Orbitalmodell:** Für jedes äußere Orbital zeichnest du einen kleinen Kreis. Er steht für den Raum um den Kern, in dem du ein Elektron sehr wahrscheinlich antriffst. Ein Punkt im Kreis heißt einfach besetzt, zwei Punkte heißen voll. Bei Atomen der zweiten und dritten Periode zeichnest du vier gleichwertige Kreise. Setze zuerst in jeden Kreis einen Punkt und bilde erst danach Paare.\n- **Valenzstrichschreibweise:** Du denkst dir an jeder Seite des Symbols einen Kreis. Ein einzelnes Elektron zeichnest du als Punkt, ein Paar als Strich.\n- **Fluor:** Es hat 7 Valenzelektronen. Nach der ersten Runde bleiben 3 übrig, sie füllen drei Kreise zu Paaren. Ein Kreis bleibt einfach besetzt. Um F stehen also drei Striche und ein Punkt.\n- **Fluorid-Ion:** Nimmt F ein Elektron auf, sind alle vier Orbitale voll. Du zeichnest vier Striche um F, setzt alles in eckige Klammern und schreibst die Ladung als Minus rechts oben außen.\n- **Natrium-Ion:** Gibt Na sein einziges Valenzelektron ab, schreibst du Na⁺ ohne Punkt. Die volle Schale darunter zeichnest du hier nicht mit.\n\n**Deine Aufgabe: Ein Strich zu früh?**\n\nEin Stickstoffatom hat fünf Valenzelektronen. In einem erfundenen Hefteintrag stehen um N zwei Striche und ein Punkt.\n\n1. Stimmt die Zahl der Elektronen? Zeige mit vier Kreisen, wie du die Elektronen im Modell verteilst.\n2. Erkläre und berichtige den Fehler.\n3. In einem Salz kommt Stickstoff als Nitrid-Ion N³⁻ vor. Was ändert sich in den Kreisen und am Symbol? Zeichne oder beschreibe beide Darstellungen für das Ion.\n\nDu kannst alle Zeichnungen auch in Worten beschreiben, zum Beispiel „oben ein Strich, rechts ein Punkt“. Wenn du bei einem Schritt unsicher bist, sag es, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "23533087-89ea-5f29-8ec1-9f2e01197bb6"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.7
+   }
+  }
+ ]
+}

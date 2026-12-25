@@ -1,0 +1,1016 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "24841a7d-0e44-516b-868b-a9af3c28d1af",
+ "label": "what-is-in-laundry-detergent",
+ "title": "Was in Waschmitteln steckt",
+ "taskId": "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50",
+ "contentSha256": "sha256:5aae3da4b13b4ddcc29975a21ce31b41c467f8305192111e3a3beac24f79331b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 12 the backend offered bf6c39f0-1e44-53b2-8ff6-025f2e36e125 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "order what-is-in-laundry-detergent: goals outside the block became active before its closing task: 4a2477e3-3bae-5452-8058-58e6ed9cc3e3",
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 3: working note in German before render_skillpilot_goal_visualization: \"Ich habe den Namen falsch geschrieben und rufe das Tool mit dem richtigen Namen noch einmal auf.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ed4d5c035b57a8ddf3fcb5e7c2a7cf13685dd309ea66ae3cbcc73b2a670ae9c2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3b97ef90",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-is-in-laundry-detergent"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-3b97ef90/autopilot/walk-autopilot-transcript-13.json",
+   "finalSha256": "sha256:abfec70de03d7876aff60ba0ae6ec95b5980f0040fa011404b85d31f71247016",
+   "sha256": "sha256:61d39011dd86cef50934f7b51fad1f7c3262561473f1a6d746e5c85b05660851",
+   "bytes": 60700,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "551d81a7-2308-540f-8323-df35c6871d62",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "4a2477e3-3bae-5452-8058-58e6ed9cc3e3"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:532cc8f74924357088c3b6199d0cbd459d95bc5b8c5caff745b7a0868549ccc7",
+    "rubricRevision": "sha256:40f21dc63ed27cdafb9a7d5ef3936cf7c32023d727c9bdd578016338ec987fa3",
+    "fingerprint": "sha256:38d88d46a03fda460b5666841e5c5164c181e20867961d3b0b46603d115872b8",
+    "passedAt": "2026-12-24T19:56:34.423613Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 9,
+   "taskCoverage": 0.982,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:532cc8f74924357088c3b6199d0cbd459d95bc5b8c5caff745b7a0868549ccc7",
+    "rubricRevision": "sha256:40f21dc63ed27cdafb9a7d5ef3936cf7c32023d727c9bdd578016338ec987fa3",
+    "fingerprint": "sha256:38d88d46a03fda460b5666841e5c5164c181e20867961d3b0b46603d115872b8",
+    "passedAt": "2026-12-24T19:56:34.423613Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+   "toTitle": "Campingseife in hartem Wasser",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "551d81a7-2308-540f-8323-df35c6871d62",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "4a2477e3-3bae-5452-8058-58e6ed9cc3e3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Ich habe den Namen falsch geschrieben und rufe das Tool mit dem richtigen Namen noch einmal auf."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:53:24.498Z",
+   "endedAt": "2026-12-24T19:53:55.640Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:53:57.552Z",
+   "endedAt": "2026-12-24T19:57:25.627Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d465d82b-4bf2-5527-bb7c-dad5a92605fe": "Tensidstrukturen analysieren",
+  "a78aacf9-92ea-5627-8776-a595111f754c": "Zusammensetzung moderner Waschmittel",
+  "551d81a7-2308-540f-8323-df35c6871d62": "Nachhaltigkeit bewerten",
+  "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50": "Bis zur nächsten Vorstellung",
+  "4a2477e3-3bae-5452-8058-58e6ed9cc3e3": "Waschmittelkonzentrat und Temperaturwahl",
+  "bf6c39f0-1e44-53b2-8ff6-025f2e36e125": "Campingseife in hartem Wasser",
+  "6765f741-42a6-55c5-a218-81b883b1f5ae": "Seifen herstellen"
+ },
+ "cost": {
+  "coachUsd": 1.0128,
+  "learnerUsd": 0.392,
+  "totalUsd": 1.4048
+ },
+ "startedAt": "2026-12-24T19:53:24.498Z",
+ "finishedAt": "2026-12-24T19:57:25.627Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tensidstrukturen analysieren\n\nAuf der Waschmittelflasche steht „anionische und nichtionische Tenside“, auf dem Weichspüler „kationische Tenside“. Alle drei Arten sind **amphiphil**. Eine lange unpolare Kette ragt ins Fett, und der wasserfreundliche Kopf bleibt im Wasser. Für die Einteilung zählt der Kopf:\n\n- **Anionisch:** Das lange Teilchen trägt eine negative Ladung, zum Beispiel die Sulfatgruppe –SO₃⁻. Das Gegenion (Na⁺) ist ein eigenes Teilchen und bestimmt den Namen nicht.\n- **Kationisch:** Das lange Teilchen trägt eine positive Ladung, zum Beispiel ein Stickstoffatom mit vier Substituenten, R₂N⁺(CH₃)₂.\n- **Nichtionisch:** Der Kopf ist polar, hat aber nur Teilladungen. Beim Alkylpolyglucosid bilden viele –OH-Gruppen Wasserstoffbrücken zu Wasser.\n\nZu diesem Ziel hast du die Vorstufe „Micellenbildung deuten“ bereits belegt. Jetzt bist du dran:\n\n**Die verwischten Ladungszeichen**\n\nAuf einem Arbeitsblatt sind bei zwei Tensiden die Ladungszeichen am Kopf verwischt. Du kannst noch lesen, welche Teilchen sich beim Lösen voneinander trennen. Zu jedem langen Teilchen gehört genau ein Gegenion.\n\n- Bei **M** hängt am Ende einer langen Kohlenwasserstoffkette eine Gruppe aus einem Schwefelatom und drei Sauerstoffatomen. Das Gegenion ist K⁺.\n- Bei **N** ist eine Kette aus zehn Kohlenstoffatomen an ein Stickstoffatom gebunden. Daran sitzen auch drei Methylgruppen. Das Gegenion ist Br⁻.\n\nWelche Ladungen fehlen? Begründe und ordne beide Tenside ein.\n\nBei einem dritten Tensid **T** steht auf dem Blatt C₁₁H₂₃–C(=O)–O–CH₂–CH(OH)–CH₂–OH. Die Schreibweise C(=O) zeigt ein doppelt gebundenes Sauerstoffatom. Das Molekül bleibt im Wasser ganz.\n\n- Zu welcher Gruppe gehört T?\n- Erkläre an der Formel, wie es sich um einen Öltropfen im Wasser legt.\n\nIn einer Probe mit T findet man auch Kalium-Ionen. Die Probe enthält zugesetztes Kaliumchlorid. Ändert sich dadurch deine Einordnung von T? Begründe.\n\nSchreib gern, was dir einfällt. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**M:** Die Gruppe aus S und drei O am Kettenende ist die Sulfonat-/Sulfatgruppe –SO₃⁻. Das Gegenion K⁺ ist positiv, also muss das lange Teilchen negativ sein, denn die Gesamtladung ist null. Es fehlt ein Minuszeichen am Kopf. M ist ein **anionisches** Tensid.\n\n**N:** Das Gegenion Br⁻ ist negativ, also muss das lange Teilchen positiv sein. Das Stickstoffatom hat vier Substituenten (eine C₁₀-Kette und drei CH₃), also R–N⁺(CH₃)₃. Es fehlt ein Pluszeichen am Stickstoff. N ist ein **kationisches** Tensid.\n\n**T:** Das Molekül ist im Wasser ungeladen und bleibt ganz. Der Kopf –CH(OH)–CH₂–OH hat zwei OH-Gruppen, dazu kommt die polare Estergruppe. Er bildet nur Teilladungen und Wasserstoffbrücken. T ist also **nichtionisch**.\n\nAnordnung am Öltropfen: Die unpolare Kette C₁₁H₂₃– (Alkylrest) ragt in das Öl, weil sie hydrophob und lipophil ist und über van-der-Waals-Kräfte bindet. Der polare Kopf mit den OH-Gruppen bleibt im Wasser und bildet dort Wasserstoffbrücken. So umhüllen viele T-Moleküle den Tropfen und senken die Grenzflächenspannung.\n\n**KCl in der Probe:** Nein, die Einordnung ändert sich nicht. K⁺ und Cl⁻ sind eigene Ionen aus dem zugesetzten Salz und gehören nicht zum Tensidmolekül. T selbst trägt weiterhin keine Ladung und bleibt nichtionisch. Die Einordnung richtet sich nur nach dem Kopf des Tensidteilchens, nicht nach Ionen in der Lösung.",
+   "coach": [
+    "Das war sauber gelöst, und das Lernziel „Tensidstrukturen analysieren“ ist damit gemeistert und gespeichert.\n\n- **M und N:** Du hast die fehlenden Ladungen aus den Gegionen abgeleitet. Mit K⁺ als Gegenion trägt M ein fehlendes Minus am Kopf und ist anionisch. Mit Br⁻ als Gegenion trägt N ein fehlendes Plus am Stickstoff und ist kationisch.\n- **T:** Du hast T als nichtionisch eingeordnet, weil der Kopf ungeladen und polar ist. Die Lage am Öltropfen hast du mit der Kette und den OH-Gruppen begründet.\n- **KCl:** K⁺ und Cl⁻ sind eigene Ionen aus dem Salz. Sie gehören nicht zum Tensidmolekül, deshalb ändert sich die Einordnung von T nicht.\n\nAls Nächstes steht „Zusammensetzung moderner Waschmittel“ an. Dabei geht es um Wasserenthärter, Bleichsysteme, Enzyme und Hilfsstoffe. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu den Tensiden fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Das nächste Mal geht es mit „Zusammensetzung moderner Waschmittel“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben und rufe das Tool mit dem richtigen Namen noch einmal auf.",
+    "Dein aktives Lernziel: Zusammensetzung moderner Waschmittel\n\nStell dir vor, die Heidelbeermarmelade landet auf der weißen Tischdecke. Die Butter geht beim Waschen ab, aber ein violetter Fleck bleibt. Warum steckt in einem Waschmittel so viel Verschiedenes? Dafür gibt es vier Aufgaben:\n\n- **Wasserenthärter (Builder):** Sie fangen Ca²⁺ und Mg²⁺ ab. Zeolith nimmt zum Beispiel ein Ca²⁺ auf und gibt dafür zwei Na⁺ ab. Die Ladungen bleiben gleich.\n- **Bleichsystem:** Natriumpercarbonat setzt Wasserstoffperoxid frei, das Farbstoffe oxidiert. Ein Aktivator lässt das schon bei kühlen 30–40 °C wirken.\n- **Enzyme:** Amylase spaltet Stärke, Protease spaltet Eiweiß und Lipase spaltet Fett.\n- **Hilfsstoffe:** Ein optischer Aufheller nimmt UV-Licht auf und gibt blaues Licht ab. Das gleicht einen Gelbstich aus, entfernt aber keinen Fleck.\n\n**Aufgabe: Das Trikot am Fenster**\n\nEin weißes Trikot hat einen gelblichen Stich und einen Fleck aus eingetrocknetem Eiweiß. Ein Labor wäscht gleiche Stücke mit demselben Grundwaschmittel, das Tenside und Zeolith enthält. Nur die Zusätze wechseln. Die Stücke werden am Fenster im Tageslicht (mit UV-Anteil) und unter einer Lampe ohne UV-Licht betrachtet. Die Beobachtungen sind erfunden.\n\n| Zusatz | Beobachtung |\n| --- | --- |\n| keiner | Gelbstich und Eiweißreste |\n| F | weniger Gelbstich am Fenster, unveränderter Gelbstich unter der Lampe |\n| G | weniger Gelbstich unter beiden Lichtquellen, der gelbe Farbstoff ist chemisch verändert |\n\n1. Ein Zusatz ist ein optischer Aufheller, der andere ein Bleichsystem mit Aktivator. Ordne sie zu und erkläre die Unterschiede. Wozu dient der Aktivator bei einer kühlen Wäsche?\n2. In beiden Proben mit Zusatz bleibt das Eiweiß zurück. Welches Enzym könnte helfen? Warum wäre derselbe Zusatz für einen dünnen Wollschal riskant? Wollfasern bestehen selbst aus Eiweiß.\n3. In hartem Wasser hat der Zeolith fast alle seine Na⁺ gegen Ca²⁺ getauscht. Warum kann er jetzt kaum noch weitere Ca²⁺ aufnehmen? Wie viele Na⁺ hat er für sechs aufgenommene Ca²⁺ abgegeben?\n\nSchreib gern deine eigenen Gedanken dazu. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zuordnung:**\nF ist der optische Aufheller: Er wirkt nur am Fenster, also nur wenn UV-Licht da ist, und er wandelt UV in blaues Licht um. Der gelbe Farbstoff bleibt dabei unverändert, der Stich wird nur überdeckt. G ist das Bleichsystem: Der Farbstoff ist chemisch verändert (oxidiert durch H₂O₂ aus dem Percarbonat), deshalb wirkt es unter beiden Lichtquellen. Der Aktivator sorgt dafür, dass die Bleiche schon bei 30–40 °C ausreichend wirkt, weil das H₂O₂ allein erst bei höheren Temperaturen schnell genug reagiert.\n\n**2. Enzym:**\nEiweiß wird von einer Protease gespalten. Bei einem Wollschal ist das riskant, weil Wolle selbst aus Eiweiß besteht. Die Protease könnte die Fasern angreifen und spalten, der Schal würde dünn, brüchig oder löchrig.\n\n**3. Zeolith:**\nAustausch: 1 Ca²⁺ gegen 2 Na⁺ (Ladung 2+ bleibt gleich). Wenn fast alle Na⁺ schon gegen Ca²⁺ getauscht sind, sind kaum noch Na⁺ zum Abgeben da, der Zeolith ist erschöpft und kann kaum noch Ca²⁺ aufnehmen.\nRechnung: 6 Ca²⁺ · 2 Na⁺ pro Ca²⁺ = 12 Na⁺.\nKontrolle: Ladung aufgenommen 6 · 2+ = 12+, abgegeben 12 · 1+ = 12+. Passt.",
+   "coach": [
+    "Alle drei Kriterien sind erfüllt. Ich speichere das Lernziel.",
+    "Das war sauber gelöst, und deine Rechnung stimmt.\n\n- **Zuordnung:** Du hast F dem optischen Aufheller und G dem Bleichsystem zugeordnet. Als Begründung hast du die Lichtquelle und die chemische Veränderung des Farbstoffs genannt. Dass der Aktivator die Bleiche schon bei 30–40 °C wirksam macht, hast du ebenfalls richtig erklärt.\n- **Enzym:** Eine Protease passt zum Eiweißfleck. Bei Wolle greift sie die Faser selbst an, weil Wolle aus Eiweiß besteht.\n- **Zeolith:** Du hast erklärt, dass er erschöpft ist, wenn kaum noch Na⁺ zum Austauschen da sind. Aus den Ladungen hast du 12 Na⁺ für 6 Ca²⁺ abgeleitet und das mit der Ladungsbilanz kontrolliert.\n\nNach meiner Einschätzung hast du das Lernziel „Zusammensetzung moderner Waschmittel“ beherrscht, und ich habe es gespeichert.\n\nAls Nächstes kommt „Nachhaltigkeit bewerten“. Dabei wägst du ökologische, ökonomische und soziale Aspekte von Waschmitteln gegeneinander ab. Passt das für dich, oder möchtest du noch bei den Zutaten bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a78aacf9-92ea-5627-8776-a595111f754c",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "551d81a7-2308-540f-8323-df35c6871d62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "551d81a7-2308-540f-8323-df35c6871d62",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nachhaltigkeit bewerten\n\nAusgangsfrage: Auf einer Packung steht „Mit Tensiden aus Pflanzenöl“. Lohnt sich dafür ein Aufpreis? Pflanzenöl heißt noch nicht automatisch nachhaltig. Man muss ökologische, ökonomische und soziale Kriterien einzeln prüfen und dann gewichten.\n\nEin kurzes Beispiel mit erfundenen Zahlen: Mittel 1 kostet 9 EUR für 36 Wäschen, das sind 0,25 EUR je Wäsche. Mittel 2 kostet 7,20 EUR für 24 Wäschen, das sind 0,30 EUR je Wäsche. Die billigere Packung ist also nicht die billigere Wäsche. Beim Tensid stammt das erste Mittel aus Erdöl. Das zweite nutzt Palmöl, und für dessen Plantage belegt eine Prüfung, dass sie auf altem Ackerland steht und bezahlte Pausen gewährt. Zu den Arbeitsbedingungen beim ersten Mittel gibt es keine Angaben. Wie du das gewichtest, ist eine Wertung, die du begründen musst. Wer sehr wenig Geld hat, kann den Preis stärker gewichten.\n\n**Aufgabe: Nachfüllen im Waschraum**\n\nEin Wohnheim kauft Waschmittel für 90 Wäschen im Monat. Für die gleiche Menge sauberer Wäsche gibt es zwei Angebote mit demselben flüssigen Mittel. Die Daten sind erfunden.\n\n| Angebot | Wäschen je Packung | Preis je Packung | Verpackungsabfall je Packung |\n| --- | --- | --- | --- |\n| Flasche | 15 | 4 EUR | 65 g |\n| Nachfüllbeutel | 45 | 11 EUR | 55 g |\n\nFür die Beutel mietet das Haus einen fest montierten Spender für 3 EUR im Monat. Der Hausdienst füllt ihn nach. Beim Ausprobieren konnten alle im Wohnheim den Hebel bedienen. Einige konnten den Schraubverschluss der Flasche nicht allein öffnen.\n\n1. Wie viel kostet jedes Angebot im Monat, und wie viel Verpackungsabfall fällt jeweils an? Beziehe den Spender ein.\n2. Welches Angebot empfiehlst du? Wäge Abfall, Kosten und die Möglichkeit, ohne fremde Hilfe zu waschen, gegeneinander ab. Welche Information fehlt, wenn du auch die Herstellung des Spenders je Wäsche berücksichtigen willst?\n3. Eine Person schlägt vor, bei den Flaschen weniger als angegeben zu nehmen, damit sie länger reichen. Wie würdest du prüfen, ob der Kostenvergleich dann noch fair ist?\n\nVersuch es gern zuerst allein. Wenn du eine Stelle erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "551d81a7-2308-540f-8323-df35c6871d62",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "551d81a7-2308-540f-8323-df35c6871d62",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kosten und Abfall pro Monat (90 Wäschen)**\n\nFlasche: 90 : 15 = 6 Flaschen. Kosten: 6 · 4 EUR = 24 EUR. Abfall: 6 · 65 g = 390 g.\n\nNachfüllbeutel: 90 : 45 = 2 Beutel. Kosten: 2 · 11 EUR = 22 EUR, dazu 3 EUR Spender, also 25 EUR. Abfall: 2 · 55 g = 110 g.\n\nKontrolle je Wäsche: Flasche 24 : 90 ≈ 0,27 EUR, Beutel 25 : 90 ≈ 0,28 EUR. Abfall: 390 g − 110 g = 280 g weniger bei den Beuteln, das sind etwa 72 % weniger.\n\n**2. Empfehlung**\n\nIch empfehle die Nachfüllbeutel mit Spender. Ökologisch ist der Abfall mit 110 g statt 390 g deutlich geringer. Ökonomisch kostet es nur 1 EUR mehr im Monat (25 statt 24 EUR), also etwa 0,01 EUR mehr je Wäsche. Sozial ist wichtig, dass alle den Hebel bedienen können, während einige die Flasche nicht allein öffnen können. Damit können alle ohne fremde Hilfe waschen. Das gewichte ich am höchsten, weil es um Selbstständigkeit geht. Der Mehrpreis ist klein, und der Abfall spricht ebenfalls für die Beutel. Wer sehr knapp bei Kasse ist, könnte den Preis stärker gewichten, aber bei 1 EUR Unterschied reicht das nicht für die Flasche.\n\nFehlende Information: Wie viel Material und Energie bei der Herstellung des Spenders anfallen (z. B. in g CO₂ oder kg Material) und wie viele Jahre er genutzt wird. Dann könnte man das auf eine Wäsche umrechnen. Außerdem wäre der Aufwand für den Hausdienst (Nachfüllen) interessant.\n\n**3. Weniger Waschmittel nehmen**\n\nDer Vergleich ist nur fair, wenn die Reinigungsleistung gleich bleibt. Ich würde prüfen:\n- Gilt die Dosierung auch bei den Beuteln, also nehmen alle dort auch weniger? Sonst vergleicht man verschiedene Mengen.\n- Wird die Wäsche mit der geringeren Menge noch genauso sauber (gleiche Flecken, gleiche Wasserhärte, gleiche Temperatur)? Sonst müssten mehr Wäschen wiederholt werden, und die Kosten pro saubere Wäsche steigen.\n- Dann rechne ich neu mit der angepassten Zahl an Wäschen je Packung, für beide Angebote mit derselben Dosierung. Bei gleicher Reduktion verändert sich der Vergleich kaum, nur beide Angebote werden günstiger. Der Spender kostet dann aber weiter 3 EUR, sein Anteil je Wäsche bleibt gleich.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war stark. Deine Rechnungen stimmen, und du hast Abfall, Kosten und Selbstständigkeit begründet gewichtet.\n\n- **Rechnung:** Die Flasche kostet 24 EUR im Monat und verursacht 390 g Abfall. Die Beutel kosten 25 EUR einschließlich Spender und verursachen 110 g Abfall.\n- **Abwägung:** Du empfiehlst die Beutel. Dafür nennst du den geringeren Abfall, den kleinen Aufpreis und die Bedienbarkeit für alle. Außerdem hast du erkannt, dass der Preis stärker zählen kann, wenn das Geld knapp ist. Als fehlende Angabe hast du Material und Energie für die Herstellung des Spenders und seine Nutzungsdauer genannt.\n- **Fairer Vergleich:** Du verlangst gleiche Sauberkeit und gleiche Dosierung bei beiden Angeboten. Du rechnest auch mit möglichen Wiederholungswäschen.\n\nNach meiner Einschätzung hast du das Lernziel „Nachhaltigkeit bewerten“ beherrscht, und ich habe es gespeichert.\n\nAls Nächstes kommt die Prüfung „Waschmittelkkonzentrat und Temperaturwahl“. Das ist eine Aufgabe wie in einer Klausur mit 30 BE. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher gibt es keine Hinweise. Möchtest du damit weitermachen, oder bleibst du noch bei den Waschmitteln und stellst Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "551d81a7-2308-540f-8323-df35c6871d62",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "551d81a7-2308-540f-8323-df35c6871d62",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a2477e3-3bae-5452-8058-58e6ed9cc3e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a2477e3-3bae-5452-8058-58e6ed9cc3e3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Zuordnung und Wirkung (6 BE)**\n\nA: C₁₂H₂₅–OSO₃⁻ Na⁺ ist ein anionisches Tensid (negativ geladene Kopfgruppe, Na⁺ als Gegenion).\nB: C₁₆H₃₃–N⁺(CH₃)₃ Cl⁻ ist ein kationisches Tensid (positiv geladene Kopfgruppe, Cl⁻ als Gegenion).\nC: C₁₂H₂₅–(O–CH₂–CH₂)₆–OH ist ein nichtionisches Tensid (ungeladene, aber polare Kopfgruppe aus Ethergruppen und OH, die Wasserstoffbrücken bildet).\n\nAmphiphiler Bau: Alle drei haben einen langen unpolaren Alkylrest (hydrophob, lipophil) und eine wasserfreundliche Kopfgruppe (hydrophil). Im Waschwasser setzen sich die Alkylreste in den fettigen Schmutz (van-der-Waals-Kräfte), die Kopfgruppen zeigen ins Wasser. Dadurch sinkt die Grenzflächenspannung, und das Wasser benetzt Faser und Schmutz besser. Durch Bewegung löst sich der Fettschmutz ab und wird von Tensidmolekülen umhüllt. Oberhalb der kritischen Mizellkonzentration entstehen Mizellen, in deren unpolarem Inneren das Fett eingeschlossen ist. Die Kopfgruppen an der Außenseite bilden mit Wasser Wechselwirkungen (Ion-Dipol bzw. Wasserstoffbrücken). Bei ionischen Tensiden stoßen sich die gleich geladenen Mizellen ab. So bleibt der Schmutz als Emulsion fein verteilt und setzt sich nicht wieder auf der Faser ab. Er wird mit dem Wasser weggespült.\n\n**Aufgabe 2: Energieeinsparung (8 BE)**\n\nEinsparung je Waschgang: 1,10 kWh − 0,55 kWh = 0,55 kWh.\nPro Jahr: 250 · 0,55 kWh = 137,5 kWh.\nKontrolle: 250 · 1,10 = 275 kWh bei 60 °C und 250 · 0,55 = 137,5 kWh bei 30 °C. Die Differenz ist 137,5 kWh. Das ist die Hälfte, passend zum halbierten Energiebedarf je Waschgang.\n\nDie jährliche Energieeinsparung beträgt 137,5 kWh.\n\n**Aufgabe 3: Geringere Dosis des Konzentrats (6 BE)**\n\nDas Konzentrat enthält je Gramm mehr waschaktive Bestandteile (Tenside, Enzyme, Bleichsystem). Entscheidend ist die Menge der Wirkstoffe je Waschgang, nicht die Gesamtmasse. 18 g Konzentrat liefern also etwa so viel Wirkstoff wie 30 g Standardprodukt. Das ist im Modell für den untersuchten Alltagsschmutz so dokumentiert. Dann reichen die Tenside, um den Fettschmutz abzulösen und in Mizellen zu halten.\n\nEnthärter (z. B. Zeolith) binden Ca²⁺ und Mg²⁺. Sie verhindern, dass Tenside mit diesen Ionen unlösliche Verbindungen bilden und dadurch verloren gehen. Bei ausreichender Enthärterwirkung bleibt die Tensidwirkung erhalten. Das Material gibt keine Wasserhärte an, daher gilt die Aussage nur für das Modell.\n\nEnzyme (z. B. Protease, Amylase, Lipase) wirken katalytisch und werden nicht verbraucht. Schon kleine Mengen spalten Eiweiß-, Stärke- oder Fettflecken, wenn die Flecken zum Enzym passen. Deshalb kann die Dosis sinken, ohne dass die Leistung bei diesen Flecken abnimmt.\n\nEinschränkung: Das gilt nur bei korrekter Dosierung und für den untersuchten Alltagsschmutz. Für hygienisch kritische Verschmutzung gibt es keine Daten.\n\n**Aufgabe 4: Bewertung Konzentrat bei 30 °C (10 BE)**\n\nÖkologisch: Bei 30 °C werden 137,5 kWh im Jahr eingespart, das ist ein klarer Vorteil. Das Konzentrat braucht 18 g statt 30 g je Waschgang, also 12 g weniger. Bei 250 Wäschen sind das 3 kg weniger Waschmittelmasse im Jahr (250 · 12 g = 3000 g). Aber die Zusammensetzungen sind verschieden. Aus der Gesamtmasse allein lässt sich keine Rangfolge der Ökotoxizität ableiten. Ob das Konzentrat die Gewässer weniger belastet, ist also nicht belegt. Das bleibt offen.\n\nÖkonomisch: Konzentrat 0,22 Euro statt 0,25 Euro, also 0,03 Euro Ersparnis je Waschgang. Pro Jahr sind das 250 · 0,03 Euro = 7,50 Euro. Dazu kommen die Stromkosten, die durch die Energieeinsparung sinken. Einen Strompreis nennt das Material nicht, deshalb kann ich diese Ersparnis nicht in Euro angeben.\n\nNutzungsbezogen: Eine verständliche Dosieranleitung ist wichtig. Bei kleineren Mengen (18 g) wirkt sich eine Fehldosierung stärker aus. Wird zu wenig dosiert, leidet die Reinigung. Zuverlässige Reinigung ist belegt, aber nur bei korrekter Dosierung.\n\nEmpfehlung: Für gleichartig alltäglich verschmutzte Wäsche empfehle ich Konzentrat bei 30 °C, weil Energie und Kosten sinken und die gleiche Reinigungsleistung dokumentiert ist. Ich gewichte die belegte Leistung und die Energieeinsparung am höchsten. Für hygienisch kritische Verschmutzung (z. B. Wäsche von kranken Personen) gebe ich keine Empfehlung, weil dafür keine Leistungsdaten vorliegen. Auch zur Ökotoxizität treffe ich keine Aussage. Die Empfehlung gilt nur für die belegten Fälle.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **30 von 30 BE** bestanden (Bestehensgrenze: 18 BE). Nach meiner Einschätzung ist das Lernziel „Waschmittelkonzentrat und Temperaturwahl“ beherrscht und gespeichert.\n\n- **Aufgabe 1 (6/6):** Du hast A, B und C richtig als anionisch, kationisch und nichtionisch eingeordnet. Auch den amphiphilen Bau, die geringere Grenzflächenspannung und die Mizellen, die den Schmutz verteilt halten, hast du richtig erklärt.\n- **Aufgabe 2 (8/8):** Die Einsparung je Waschgang beträgt 0,55 kWh. Mit 250 Wäschen ergibt das 137,5 kWh im Jahr, und die Probe über beide Programme passt dazu.\n- **Aufgabe 3 (6/6):** Du hast den höheren Wirkstoffanteil und die Aufgabe der Enthärter genannt. Auch die katalytische Wirkung der Enzyme hast du erwähnt. Dabei hast du sauber an die dokumentierte gleiche Leistung gebunden und die Grenzen benannt.\n- **Aufgabe 4 (10/10):** Du hast Energie (137,5 kWh) und Dosis (3 kg weniger Waschmittelmasse im Jahr) berechnet. Bei den Kosten kommst du auf 0,03 EUR je Wäsche, also 7,50 EUR im Jahr. Dass die Gesamtmasse nichts über die Ökotoxizität aussagt, hast du erkannt. Die Dosieranleitung hast du als Nutzungskriterium einbezogen. Deine Empfehlung bleibt auf die belegten Fälle begrenzt.\n\nDie Musterlösung rechnet bei der Masse mit 4,5 statt 7,5 kg im Jahr. Das ist dasselbe Ergebnis wie dein Unterschied von 3 kg. Bei den Waschmittelkosten nennt sie 55 statt 62,50 EUR, was deinem Unterschied von 7,50 EUR entspricht.\n\nAls Nächstes kommt die Prüfung „Bis zur nächsten Vorstellung“ mit 20 BE. Sie umfasst Tensidstrukturen, Waschzusätze anhand von Tests und den Vergleich zweier Waschpläne für ein Theater. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du noch Fragen zu dieser Prüfung oder ihrer Lösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4a2477e3-3bae-5452-8058-58e6ed9cc3e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a2477e3-3bae-5452-8058-58e6ed9cc3e3",
+      "expectedStateVersion": 11,
+      "earnedPoints": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a2477e3-3bae-5452-8058-58e6ed9cc3e3",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bis zur nächsten Vorstellung\n\nDas ist wieder eine Prüfung wie eine schriftliche Klausur mit insgesamt 20 BE. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Bei Zeichnungen oder Rechnungen darfst du auch schriftlich antworten. Erklärende Teile kannst du schriftlich oder gesprochen beantworten.\n\nEin Theater zieht um. Am neuen Ort ist das Wasser härter. Die Kostümgruppe lässt sich von einem Labor beraten. Der Fall und alle Testergebnisse sind erfunden.\n\n**A · Die Proben aus dem Labor.**\n\nDas Labor zeigt der Gruppe drei Tenside. Alle enthalten Stickstoff. Die Formeln zeigen die Teilchen im Wasser. Bei Z hängt die Gruppe in den eckigen Klammern zweimal am selben Stickstoffatom.\n\n| Tensid | Teilchen |\n| --- | --- |\n| X | NH₄⁺ und C₁₄H₂₉–O–SO₃⁻ |\n| Y | C₁₃H₂₇–C(=O)–O–CH₂–CH₂–N⁺(CH₃)₃ und Cl⁻ |\n| Z | C₁₃H₂₇–C(=O)–N[CH₂–CH₂–OH]₂ |\n\nOrdne die drei Tenside anhand ihrer unpolaren Kette und ihres wasserfreundlichen Kopfs ein. Wo sitzt jeweils der Stickstoff und welche Ladung trägt das Teilchen, zu dem er gehört? Welche besonders starke Anziehung können die Hydroxygruppen von Z mit Wassermolekülen ausbilden?\n\nDas Labor prüft zwei Zusätze getrennt an gleichen Stoffproben in hartem Wasser. Mit P bleiben viel weniger Calcium- und Magnesium-Ionen frei im Wasser. Mit Q bleiben gleich viele frei wie ohne Zusatz. Dafür gleiten die Fasern nach dem Spülen mit Q leichter aneinander vorbei.\n\nWelcher Zusatz schützt beim Waschen vor Kalkseife? Warum kannst du das nicht daran erkennen, wie weich sich der Stoff anfühlt? Begründe mit beiden Befunden. Nenne auch einen möglichen Grund dafür, dass Q an der Faser haftet.\n\nAuf einem weißen Kragen klebt Bühnenschminke. Sie enthält einen Farbstoff und Guar, einen Stoff aus langen Molekülketten, der die Schminke dickflüssig macht. Das Labor prüft ein Grundwaschmittel mit genau zwei dieser drei Zusätze.\n\n- Mannanase ist ein Enzym, das auf die langen Ketten im Guar wirkt.\n- Ein Bleichsystem mit Sauerstoffbleiche entfärbt den Farbstoff unter den Testbedingungen vollständig.\n- Ein Hilfsstoff bindet gelösten Farbstoff im Wasser. Gebundener Farbstoff kann kaum noch auf andere Fasern übergehen.\n\nDas Grundwaschmittel allein löst etwas Farbe vom Kragen. Ein weißer Stoffstreifen in derselben Wäsche färbt sich mit. Die Guarketten bleiben lang.\n\nMit den beiden Zusätzen bleibt der Streifen weiß. Das Labor findet kurze Bruchstücke der Guarketten. Aus dem Waschwasser kann es den Farbstoff unverändert zurückgewinnen. Im Modell wirkt jeder Zusatz wie beschrieben, auch zusammen mit einem zweiten.\n\nWelche beiden Zusätze waren in der Probe? Erkläre die Befunde mit der Wirkung der Zusätze. Wie hätte der fehlende Zusatz den Farbstoff chemisch verändert? Nenne ein weiteres Paar, bei dem der Streifen ebenfalls weiß bliebe.\n\n**B · Mehr Pulver für die Hemden?**\n\nDas Theater wäscht gleich große Ladungen gleich stark verschmutzter Baumwollhemden. Nur die Menge desselben Pulvers wechselt. Für diese Wasserhärte, Wäschemenge und Verschmutzung stehen 48 g je Waschgang auf der Packung. Bei dieser Menge und bei 72 g sind jeweils 17 von 21 Ladungen nach dem ersten Waschen sauber. In beiden Gruppen sind die restlichen Flecken gleich deutlich zu sehen.\n\nJule hat einen Vorschlag: „Mit der größeren Portion gebe ich mehr Tenside in die Maschine. Damit wird die Wäsche immer sauberer. Wir sollten jedes Mal die größere Portion nehmen.“\n\nPrüfe beide Aussagen und beurteile den Vorschlag anhand des Tests. Wie viel Pulver würde die Gruppe mit der größeren Portion bei 21 Waschgängen zusätzlich verbrauchen?\n\n**C · Wann ist Feierabend?**\n\nFür die nächste Spielzeit rechnet das Theater mit 16 Ladungen Hemden. Die Gruppe vergleicht zwei Pläne. Für beide Pläne verwendet sie dasselbe Waschmittel in gleicher Menge je Waschgang.\n\n- **Plan „Spät“:** Nach der ersten Wäsche sind noch vier Ladungen fleckig. Die Gruppe behandelt die Flecken mit einem Waschgel und wäscht diese Ladungen je ein zweites Mal.\n- **Plan „Früh“:** Die Gruppe behandelt alle Ladungen vor der ersten Wäsche mit demselben Gel. Ein Waschgang je Ladung reicht dann aus.\n\nIn beiden Fällen sind am Ende alle Hemden sauber.\n\nEin Waschgang braucht 44 L Wasser und kostet insgesamt 80 ct, einschließlich Pulver. Die Behandlung der Flecken kostet zusätzlich 35 ct je behandelter Ladung und braucht kein zusätzliches Wasser. Sie passt in die reguläre Arbeitszeit. Jedes Mal, wenn eine Ladung noch einmal in die Maschine muss, hat jemand später Feierabend. Lohnkosten sind in diesen Beträgen nicht enthalten.\n\nWelchen Plan empfiehlst du? Berechne für beide Pläne, wie viel Wasser und Geld das Theater braucht, bis alle Hemden sauber sind. Beziehe auch die Folgen für die Beschäftigten ein. Begründe, was für dich am stärksten wiegt. Um welchen Betrag unterscheiden sich die Ausgaben?\n\nViel Erfolg! Gib alles zusammen in einer Nachricht ab, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A**\n\n**Tenside X, Y, Z**\nAlle drei haben eine lange unpolare Kette (C₁₃ bzw. C₁₄, hydrophob) und einen wasserfreundlichen Kopf.\n\n- **X** ist ein anionisches Tensid (Alkylsulfat). Der Kopf ist –OSO₃⁻, das Tensid-Ion ist also negativ geladen. Der Stickstoff sitzt nicht im Tensid-Ion, sondern im Gegenion NH₄⁺, das positiv geladen ist.\n- **Y** ist ein kationisches Tensid. Der Stickstoff ist ein quartäres Ammonium N⁺(CH₃)₃ im Kopf des Tensid-Ions, das Teilchen ist positiv. Cl⁻ ist das Gegenion.\n- **Z** ist ein nichtionisches Tensid. Der Stickstoff sitzt als Amid-N (an C=O und an zwei CH₂CH₂OH). Das Teilchen ist ungeladen. Der Kopf ist polar durch die Amidgruppe und die zwei OH-Gruppen.\n\nDie OH-Gruppen von Z bilden mit Wassermolekülen Wasserstoffbrücken. Das ist die besonders starke Anziehung, die hier gefragt ist.\n\n**Zusätze P und Q**\nP schützt vor Kalkseife. Mit P bleiben viel weniger Ca²⁺ und Mg²⁺ frei, P bindet sie also. Dann fallen sie nicht mit Tensiden oder Fettsäureanionen als unlösliche Calcium- und Magnesiumseifen aus. Q lässt gleich viele Ionen frei wie ohne Zusatz und schützt deshalb nicht.\n\nWie weich der Stoff sich anfühlt, sagt darüber nichts. Q macht die Fasern gleitfähiger, das ist ein Weichspüleffekt an der Faser. Er hat mit der Menge freier Härtebildner im Wasser nichts zu tun. Ein weicher Griff kann also auch ohne Schutz vor Kalkseife auftreten.\n\nQ haftet vermutlich, weil es kationisch ist. Baumwolle ist im Wasser leicht negativ geladen, daher ziehen sie sich elektrostatisch an. Zusätzlich kann die unpolare Kette an der Faser haften.\n\n**Schminke**\nIn der Probe waren **Mannanase und der Hilfsstoff**.\n\n- Die kurzen Bruchstücke der Guarketten zeigen, dass Mannanase die Ketten gespalten hat.\n- Der Farbstoff wurde unverändert zurückgewonnen. Er wurde also nicht chemisch zerstört, das Bleichsystem fehlt. Der Streifen blieb weiß, weil der Hilfsstoff den gelösten Farbstoff im Wasser gebunden hat.\n\nDas fehlende Bleichsystem hätte den Farbstoff oxidiert. Der farbgebende Teil (die konjugierten Doppelbindungen) wäre zerstört worden, und der Farbstoff wäre farblos geworden.\n\nEin weiteres Paar mit weißem Streifen ist Bleichsystem + Hilfsstoff. Das Bleichsystem entfärbt den Farbstoff vollständig, der Hilfsstoff bindet Reste. Auch Bleichsystem + Mannanase würde den Streifen weiß lassen, weil der Farbstoff zerstört wird. Dann blieben aber die Guarketten bei Bleiche + Hilfsstoff lang, und bei Bleiche + Mannanase würde kein Farbstoff unverändert zurückgewonnen.\n\n**Aufgabe B**\n\n- **Aussage 1** („mehr Tenside in der Maschine“) stimmt. 72 g enthalten das 1,5-Fache von 48 g, also mehr Tenside.\n- **Aussage 2** („immer sauberer“) wird vom Test nicht gestützt. Bei 48 g und bei 72 g sind jeweils 17 von 21 Ladungen sauber, und die Restflecken sind gleich deutlich. Mehr Pulver bringt hier keinen Vorteil.\n\nDer Vorschlag ist nicht begründet. Die größere Portion kostet mehr und belastet das Abwasser stärker, ohne dass die Reinigung besser wird. Bei der Packungsangabe von 48 g bleibe ich. Die Aussage gilt nur für diese Härte, Wäschemenge, Verschmutzung und die kleine Stichprobe von 21 Ladungen.\n\nMehrverbrauch bei 21 Waschgängen: 21 · (72 g − 48 g) = 21 · 24 g = **504 g**.\n\n**Aufgabe C**\n\n**Plan „Spät“**\n- Waschgänge: 16 + 4 = 20\n- Wasser: 20 · 44 L = 880 L\n- Geld: 20 · 80 ct = 1600 ct, dazu 4 · 35 ct = 140 ct. Das sind 1740 ct = **17,40 €**.\n\n**Plan „Früh“**\n- Waschgänge: 16\n- Wasser: 16 · 44 L = 704 L\n- Geld: 16 · 80 ct = 1280 ct, dazu 16 · 35 ct = 560 ct. Das sind 1840 ct = **18,40 €**.\n\n**Kontrolle:** Der Unterschied beim Wasser beträgt 4 · 44 L = 176 L (880 − 704). Beim Geld sind es 1840 − 1740 = 100 ct.\n\n**Unterschied der Ausgaben:** „Früh“ kostet **1,00 € mehr** als „Spät“.\n\n**Empfehlung:** Ich empfehle Plan „Früh“.\n\n- Er spart 176 L Wasser.\n- Bei „Spät“ haben viermal Beschäftigte später Feierabend. Bei „Früh“ passt die Behandlung in die reguläre Arbeitszeit.\n- Der Mehrpreis von 1 € ist klein. Die Lohnkosten für die Überstunden sind in den Beträgen nicht enthalten und könnten „Spät“ teurer machen als „Früh“.\n\nAm stärksten wiegt für mich der Feierabend der Beschäftigten, dann das Wasser. Der Betrag von 1 € fällt kaum ins Gewicht. Wäre das Geld sehr knapp, könnte man den Preis höher gewichten und „Spät“ wählen. Die Rechnung gilt nur für diese Modellwerte mit genau vier fleckigen Ladungen.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **20 von 20 BE** bestanden (Bestehensgrenze: 17 BE). Nach meiner Einschätzung ist das Lernziel „Bis zur nächsten Vorstellung“ beherrscht und gespeichert.\n\n- **A, Tenside (4/4):** X ist anionisch, und der Stickstoff steckt im Gegenion NH₄⁺. Y ist kationisch, weil der Stickstoff im Kopf die Ladung trägt. Z ist nichtionisch und bildet über die OH-Gruppen Wasserstoffbrücken.\n- **A, Zusätze (4/4):** P ist der Enthärter, weil er Ca²⁺ und Mg²⁺ bindet. Q ist ein Weichspüler. Dass der Griff nichts über die Härtebildner sagt, hast du klar begründet. Als Grund für das Haften von Q hast du die kationische Ladung genannt.\n- **A, Schminke (4/4):** Du hast Mannanase und den Hilfsstoff richtig erschlossen. Dafür hast du die kurzen Guarbruchstücke und den unverändert zurückgewonnenen Farbstoff genutzt. Außerdem hast du erklärt, wie das Bleichsystem den Farbstoff verändert hätte, und ein weiteres Paar genannt.\n- **B (4/4):** Du hast die Tensidmenge bestätigt und „immer sauberer“ mit 17 von 21 in beiden Gruppen widerlegt. Der Mehrverbrauch beträgt 504 g.\n- **C (4/4):** „Spät“ braucht 880 L und 17,40 EUR. „Früh“ braucht 704 L und 18,40 EUR. Der Unterschied beträgt 1 EUR, dazu kommen 176 L Wasserersparnis. Du empfiehlst „Früh“ und gewichtest den Feierabend der Beschäftigten am stärksten.\n\nDie Musterlösung kommt zum selben Ergebnis, und zwar mit denselben Zahlen.\n\nDamit sind alle fünf Lernziele dieser Einheit „Was in Waschmitteln steckt“ geschafft. Im Moment ist kein weiteres Lernziel zur Auswahl freigegeben. Ein Lernplan ist nicht eingerichtet. Das kannst du auf skillpilot.com unter „Kurse planen“ nachholen. Möchtest du jetzt eine Pause machen, oder soll ich schauen, ob es weiteres Lernmaterial gibt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50",
+      "expectedStateVersion": 12,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2b07d5fb-f9f5-5fc8-8e88-a6afb9b08a50",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 23.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die hat mir viel gebracht. Eine Frage hätte ich noch: Bei Aufgabe A hatte ich für das weitere Paar zwei Möglichkeiten genannt. Hätte es gereicht, nur eins zu nennen, oder war es richtig, beide mit ihren Unterschieden zu erklären?\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Gibt es weiteres Lernmaterial, mit dem ich zum nächsten Thema anfangen kann?",
+   "coach": [
+    "Zu deiner Frage: Du musstest nur ein Paar nennen. Die Aufgabe hieß „Nenne ein weiteres Paar“. Dafür gab es nur 0,5 BE als Detailpunkt, und die hattest du schon mit dem ersten Paar. Dass du zwei Paare und ihre Unterschiede erklärt hast, war aber nicht falsch. Es hat gezeigt, dass du die Wirkungen der Zusätze wirklich auseinanderhältst. Du hast zum Beispiel gesehen, dass Bleiche den Farbstoff zerstört und der Hilfsstoff ihn nur bindet. Bei Klausuren lohnt es sich eher, einen Zusatz gut zu begründen als mehrere kurz zu nennen.\n\nZum Weiterlernen: Im Moment ist kein einzelnes Lernziel direkt freigegeben, und der automatische Plan ist aus. Ich kann den Lernbereich aber eingrenzen. Das Curriculum bietet diese Bereiche an:\n\n- **Seifen und Waschmittel**: Dort liegen die Aufgaben, die an Waschmittel anschließen, zum Beispiel „Campingseife in hartem Wasser“ oder „Seife praktisch herstellen und durch Aussalzen abtrennen“.\n- **Erweiterungen ohne festes Halbjahr**\n- **Sekundarstufe II**\n- **Chemie**\n\nWelchen Bereich möchtest du als Schwerpunkt wählen? Ich würde „Seifen und Waschmittel“ vorschlagen, weil es thematisch direkt anschließt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hilft mir: Ein Paar zu nennen und es gut zu begründen reicht also. Ich wähle den Bereich „Seifen und Waschmittel“, weil er direkt an das anschließt, was ich gerade gelernt habe. Ich möchte gern damit anfangen, zum Beispiel mit „Campingseife in hartem Wasser“.",
+   "coach": [
+    "Dein aktives Lernziel: Campingseife in hartem Wasser\n\nDas ist eine Prüfung wie eine schriftliche Klausur mit insgesamt 40 BE. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du lieber erst die Grundlagen übst, kann ich auch das Lernziel „Seifen herstellen“ vorziehen. Dann wechsle ich dorthin.\n\n**Kontext:** Ein Trekking-Team testet eine biologisch abbaubare Seife für Touren in Regionen mit hartem Wasser.\n\n**Material 1 (Beobachtungen):**\n- in weichem Wasser: starke Schaumbildung\n- in hartem Wasser: kaum Schaum, sichtbare Rückstände\n\n**Material 2 (Reaktion mit Wasserhärte):**\n2 C₁₇H₃₅COO⁻ + Ca²⁺ → (C₁₇H₃₅COO)₂Ca\n\n**Material 3 (Mengenangaben):**\nIn einer Probe sind 0,020 mol Stearat-Ionen vorhanden. Das harte Wasser enthält 0,0060 mol Ca²⁺.\n\n**Material 4 (Praxisnotiz):**\nFür Geschirr auf Trekkingtouren ist gute Reinigungswirkung wichtig. Rückstände auf Oberflächen und hoher Seifenverbrauch sind unerwünscht.\n\n**Aufgaben:**\n1. Erklären Sie den Aufbau eines Seifenmoleküls und begründen Sie, wie Micellen Fette von Oberflächen lösen. (8 BE)\n2. Berechnen Sie mit Material 2 und 3, wie viel Stoffmenge an Calciumstearat maximal entstehen kann. (7 BE)\n3. Erklären Sie mithilfe von Material 1 und 2, warum hartes Wasser die Verfügbarkeit aktiver Seifenteilchen vermindert. Unterscheide Schaumbeobachtung von einem direkten Reinigungsnachweis. (7 BE)\n4. Beurteilen Sie mit Material 4, ob für Trekkingtouren in hartem Wasser klassische Seife oder eher ein anderes Tensidsystem sinnvoll ist. (8 BE)\n\n**Zusatzmaterial 5 – kontrollierte synthetische Modellreihe**\n\nDas Modell-Seifenanion ist C₁₇H₃₅–COO⁻: langer unpolarer Kohlenwasserstoffrest, negativ geladener polarer Carboxylatkopf. Na⁺ ist das Gegenion. Alle Ansätze verwenden gleich verschmutzte Modellflächen, gleiche Ölmenge, zehn Minuten gleiche Bewegung, dasselbe Seifengemisch und gleiche Flüssigkeitsmenge. Angegeben ist der unabhängig von Schaum bestimmte entfernte Ölanteil. Die Werte sind von den Autoren erfundene Papierdaten, keine Labor- oder Lernendenmessungen. Konzentration meint die vor dem Kontakt mit dem Schmutz eingesetzte Seifenmasse pro Volumen.\n\n| Ansatz | Temperatur/°C | Seife/(g/L) | Ca²⁺/(mmol/L) | entfernter Ölanteil/% |\n| --- | --- | --- | --- | --- |\n| A | 20 | 0,10 | 0 | 20 |\n| B | 20 | 1,00 | 0 | 65 |\n| C | 40 | 1,00 | 0 | 80 |\n| D | 40 | 1,00 | 0,50 | 45 |\n\n5. Beschreibe die Orientierung der Seifenanionen an einer Wasser-Luft-Grenzfläche und an der Wasser-Öl-Grenzfläche. Erkläre damit Grenzflächenaktivität, Verringerung der Oberflächenspannung und Stabilisierung dispergierter Fetttröpfchen. Grenze die Grenzflächenanordnung von einer Micelle ab. (4 BE)\n6. Vergleiche B mit A, C mit B und D mit C. Erkläre jeweils den isolierten Einfluss von Tensidkonzentration, Temperatur beziehungsweise Wasserhärte auf Dispergiervermögen/Waschwirkung unter Einbezug von Micellen und Kalkseifen. Begründe, warum aus den Daten weder „mehr Seife hilft immer“ noch „mehr Schaum beweist bessere Reinigung“ folgt. (6 BE)\n\nDie Fragen prüfen theoretische Auswertung, keine selbst durchgeführte Seifenherstellung. Eine biologische Abbaubarkeit wird als Anwendungskriterium genannt, aber durch diese Daten nicht nachgewiesen.\n\nGib alles zusammen in einer Nachricht ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:74779a54-65b4-593b-b502-7c167aefede4"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bf6c39f0-1e44-53b2-8ff6-025f2e36e125"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+      "expectedStateVersion": 14,
+      "redirect": true
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6765f741-42a6-55c5-a218-81b883b1f5ae"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.3,
+    "learner": 2.8
+   }
+  }
+ ]
+}

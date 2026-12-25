@@ -1,0 +1,1225 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "426af20c-93ae-5543-8582-29c2942931d1",
+ "label": "testing-for-proteins",
+ "title": "Proteine nachweisen",
+ "taskId": "3c224e0f-6ed7-5317-977d-d2db12cd0b0c",
+ "contentSha256": "sha256:97f81747acbe7ad7ad53d738f41b3e47a06322e5ea7c0b77ef8267d57f6bf6be",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 6 the backend offered ee359c2e-e339-5b56-bceb-cc7517b36bf2 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "turn 13: working note before get_skillpilot_coach_context: \"Reload context first.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:35ea32eebcbfc34f5fe4cea99c6b35b40e3c28d5359ac8c34990f2ce2b5a662d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-81f9d6d5",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "testing-for-proteins"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 20,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-81f9d6d5/autopilot/walk-autopilot-transcript-20.json",
+   "finalSha256": "sha256:d72cb8f5c11ecf0ffecde42982ef18b7019f95a844b036fe491afc28e59056b8",
+   "sha256": "sha256:84a7241e99fce3254c2885608d4e7c531119d0e2a5d5d1d8825d5fd389d35239",
+   "bytes": 85682,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+     "completed": true,
+     "turn": 15,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ee359c2e-e339-5b56-bceb-cc7517b36bf2",
+     "completed": true,
+     "turn": 8,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 9,
+   "conversation": 1,
+   "stoppedAtGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 10,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3c224e0f-6ed7-5317-977d-d2db12cd0b0c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:670b464bcccd1324132c334bc19d7fdf792eb95395cce5918632e8262c4be162",
+    "rubricRevision": "sha256:9638594683ce835de12a1e8a23cea85c448c799b1029722cca8b86e2938b7137",
+    "fingerprint": "sha256:642ff4ad3026ee8f4f3ba0f1f530844c46032f78b660e07cb557b7c8953a8cf6",
+    "passedAt": "2026-12-24T20:09:10.650106Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 16,
+   "taskCoverage": 1,
+   "handedInTurn": 17,
+   "evaluatedInTurn": 17,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 17,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 17,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:670b464bcccd1324132c334bc19d7fdf792eb95395cce5918632e8262c4be162",
+    "rubricRevision": "sha256:9638594683ce835de12a1e8a23cea85c448c799b1029722cca8b86e2938b7137",
+    "fingerprint": "sha256:642ff4ad3026ee8f4f3ba0f1f530844c46032f78b660e07cb557b7c8953a8cf6",
+    "passedAt": "2026-12-24T20:09:10.650106Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+   "toTitle": "Elektrophoreseergebnisse von Aminocarbonsäuren auswerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 19,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 6,
+   "goalId": "ee359c2e-e339-5b56-bceb-cc7517b36bf2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 15,
+   "goalId": "3c224e0f-6ed7-5317-977d-d2db12cd0b0c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 19,
+   "goalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 13,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Reload context first."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:03:12.299Z",
+   "endedAt": "2026-12-24T20:05:21.994Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:05:23.353Z",
+   "endedAt": "2026-12-24T20:09:59.755Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5c8f0bbb-103a-579f-87fc-c997afe4fd18": "Aminocarbonsäuren und Peptide nachweisen",
+  "cf270aaf-235a-55a7-94a2-c4d9d7570a6b": "Proteine mit der Biuret-Reaktion nachweisen und erklären",
+  "ee359c2e-e339-5b56-bceb-cc7517b36bf2": "Ammonium als Proteinabbauprodukt nachweisen",
+  "3c224e0f-6ed7-5317-977d-d2db12cd0b0c": "Wo ist die Kette gerissen?",
+  "d1244f5d-9a12-5b74-97fe-ae974f40af26": "Elektrophoreseergebnisse von Aminocarbonsäuren auswerten",
+  "31148286-b8db-57a7-8da2-2e0479240a2c": "Lernkarten - Naturstoffe",
+  "f7f35d71-927a-511c-a49e-65a66794a9bc": "Enzymreaktionen und Hemmung modellieren"
+ },
+ "cost": {
+  "coachUsd": 1.1854,
+  "learnerUsd": 0.7238,
+  "totalUsd": 1.9092
+ },
+ "startedAt": "2026-12-24T20:03:12.299Z",
+ "finishedAt": "2026-12-24T20:09:59.755Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aminocarbonsäuren und Peptide nachweisen\n\nBei diesem Ziel geht es um Folgendes. Mit Ninhydrin und der Biuret-Probe weist du Aminosäuren und Peptide nach. Mit Kontrollproben begründest du, was eine Farbe zeigt und was nicht.\n\n**Zum Einstieg:** Auf einem Briefumschlag erscheinen beim Erwärmen mit Ninhydrin blauviolette Linien. Der Schweiß hat winzige Mengen freier Aminosäuren hinterlassen. Glycin mit seiner freien Aminogruppe färbt sich blauviolett. Prolin hat sein Stickstoffatom in einem Ring und färbt sich gelb.\n\nBei Erbsen-Kochwasser passiert Folgendes:\n- Reines Wasser (Blindprobe) bleibt farblos.\n- Glycin (Positivprobe) wird blauviolett.\n- Kochwasser und Proteinlösung werden ebenfalls blauviolett.\n\nDie Farbe allein sagt also nichts über die Kettenlänge. Auch freie Aminogruppen am Kettenanfang, in Seitenketten oder Ammoniak können mit Ninhydrin reagieren. Ob längere Ketten da sind, prüft ein zweiter Test, der auf Peptidgruppen anspricht.\n\n**Deine Aufgabe: Drei Stoffe aus der Käsereifung**\n\nBeim Reifen von Käse entstehen freie Aminosäuren und kurze Peptide. Drei klare Lösungen P, Q und R haben keine Etiketten. Eine enthält Prolin, eine Leucin und eine das Dipeptid Leu-Leu. Die Aminogruppe von Leucin ist wie bei Glycin frei und gehört zu keinem Ring.\n\n1. Plane für P, Q und R je einen Ninhydrin-Test und eine Biuret-Probe. Prüfe in beiden Reihen auch reines Wasser, bekannte Leucinlösung und eine bekannte Proteinlösung mit freien Aminogruppen. Welche Farben erwartest du bei den Kontrollen? Begründe deine Vorhersage.\n2. Führst du die Nachweise selbst durch, dann nur im Fachraum unter fachkundiger Aufsicht und mit Schutzbrille. Nutze die Reagenzien der Lehrkraft und gib die Reste getrennt ab. Notiere für jedes Glas Probe, Reagenz, Mengen, Temperatur, Dauer und die Farben vor und nach dem Test. Gib dein eigenes Rohprotokoll ab.\n3. Ohne Fachraum oder Aufsicht wertest du nach deiner Vorhersage diese Beispieldaten aus. Die eigene Durchführung bleibt dann offen.\n\n| Beispieldaten | Ninhydrin, nach dem Erwärmen | Biuret-Probe |\n| --- | --- | --- |\n| Wasser | kein Farbumschlag | hellblau |\n| Leucinlösung | blauviolett | blau |\n| Proteinlösung | blauviolett | violett |\n| P | gelb | blau |\n| Q und R, einzeln geprüft | jeweils blauviolett | jeweils blau |\n\nWelche Lösung kannst du bei diesen Farben sicher zuordnen? Erkläre an den Gruppen der Molekülen, warum auch beide Tests zusammen die übrigen Lösungen nicht unterscheiden.\n\nSchreib mir gern zuerst deine Vorhersage zu den Kontrollen. Wenn du unsicher bist, erkläre ich dir gern zuerst etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cf270aaf-235a-55a7-94a2-c4d9d7570a6b"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Vorhersage für die Kontrollen**\n\n| Probe | Ninhydrin (erwärmt) | Biuret |\n| --- | --- | --- |\n| Wasser | farblos, kein Umschlag | hellblau (nur die Farbe der Cu²⁺-Lösung) |\n| Leucinlösung | blauviolett | blau, unverändert |\n| Proteinlösung | blauviolett | violett |\n\nBegründung:\n- Leucin hat wie Glycin eine freie, nicht im Ring liegende Aminogruppe. Deshalb reagiert es mit Ninhydrin blauviolett.\n- Es hat aber keine Peptidgruppe. Cu²⁺ wird nicht in einem Komplex gebunden, also bleibt die Biuret-Probe blau.\n- Das Protein hat freie Aminogruppen, vor allem am Kettenanfang und in Seitenketten, daher ist Ninhydrin blauviolett.\n- Es hat außerdem viele Peptidgruppen. Cu²⁺ bildet damit einen Komplex, und die Lösung wird violett.\n- Wasser ist die Blindprobe. Es zeigt, dass die Reagenzien allein keine Farbe außer ihrer Eigenfarbe liefern.\n\n**Zu 2: Durchführung**\n\nIch habe hier keinen Fachraum und keine Aufsicht. Die eigene Durchführung und das Rohprotokoll lasse ich deshalb offen und erfinde keine Messwerte.\n\n**Zu 3: Auswertung der Beispieldaten**\n\nSicher zuordnen kann ich P. P wird mit Ninhydrin gelb. Das passt zu Prolin, dessen Stickstoffatom als sekundäre Aminogruppe im Ring sitzt. In der Biuret-Probe bleibt P blau, es gibt also keine Peptidgruppen. Das passt ebenfalls zu Prolin.\n\nQ und R sind nicht unterscheidbar. Eine der beiden Lösungen ist Leucin, die andere Leu-Leu.\n- **Ninhydrin:** Leucin hat eine freie Aminogruppe. Leu-Leu hat am Kettenanfang ebenfalls eine freie Aminogruppe. Beide werden blauviolett.\n- **Biuret:** Leucin hat keine Peptidgruppe. Leu-Leu hat nur eine Peptidgruppe. Für einen violetten Cu²⁺-Komplex braucht man offenbar mehrere Peptidgruppen, also mindestens ein Tripeptid. Deshalb bleiben beide blau.\n\nBeide Tests liefern für Q und R dasselbe Ergebnis, daher kann ich sie nicht zuordnen. Ich bräuchte einen weiteren Test, der zwischen einer Aminosäure und einem Dipeptid unterscheidet.\n\nDas ist meine vollständige Abgabe für die Teile 1 und 3.",
+   "coach": [
+    "Deine Abgabe zu Teil 1 und 3 ist fachlich sehr gut.\n\n**Was stimmt**\n- Die Kontrollen sind richtig vorhergesagt und mit den passenden Gruppen begründet. Das gilt für die freie Aminogruppe, die Peptidgruppen und die Blindprobe, die nur die Eigenfarbe des Reagenzes zeigt.\n- P ist Prolin. Dafür hast du das Ringstickstoffatom und die gelbe Ninhydrin-Farbe genutzt. Die blaue Biuret-Probe passt dazu, weil Prolin keine Peptidgruppe hat.\n- Q und R lassen sich mit beiden Tests nicht unterscheiden. Leucin und Leu-Leu haben beide eine freie Aminogruppe. Leu-Leu hat nur eine Peptidgruppe, und die reicht für den violetten Kupferkomplex nicht aus. Auch dass du dafür mindestens zwei geeignete Peptidgruppen in einer Kette brauchst, ist richtig.\n\n**Was noch offen ist**\nIch speichere das Lernziel noch nicht als gemeistert. Dazu gehört die eigene Durchführung beider Nachweise mit Kontrollproben, belegt durch dein Rohprotokoll. Du hast richtig entschieden, ohne Fachraum und Aufsicht nichts zu erfinden. Genau deshalb ist dieser Teil noch nicht belegt.\n\n**Nächster Schritt**\nSobald du im Fachraum unter Aufsicht die Ninhydrin- und die Biuret-Reihe mit Kontrollen durchführen kannst, bring mir dein Rohprotokoll mit. Es soll zu jedem Glas Probe, Reagenz, Mengen, Temperatur, Dauer und die Farben vor und nach dem Test enthalten. Dann werten wir es gemeinsam aus, und danach kann ich das Ziel speichern.\n\nBis dahin kannst du an einem anderen Ziel weiterarbeiten. Zur Auswahl stehen:\n- „Proteine mit der Biuret-Reaktion nachweisen und erklären\"\n- „Ammonium als Proteinabbauprodukt nachweisen\"\n\nSag mir einfach, was du möchtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Beim aktuellen Ziel fehlt nur noch dein eigenes Rohprotokoll aus dem Fachraum. Das kann ich dir von hier aus nicht abnehmen. Wie möchtest du weitermachen?\n\n1. **Beim aktuellen Ziel bleiben.** Dann gehen wir gemeinsam durch, wie du die Durchführung im Fachraum sicher angehst. Das betrifft Ablauf, Kontrollen, Sicherheit und Protokollierung. Danach bringst du dein Protokoll mit.\n2. **„Proteine mit der Biuret-Reaktion nachweisen und erklären\".** Hier geht es um die violette Färbung als Koordination von Kupfer(II)-Ionen durch geeignete Peptidgruppen.\n3. **„Ammonium als Proteinabbauprodukt nachweisen\".** Hier weist du Ammonium durch Freisetzen von Ammoniak nach und erklärst den Nachweis als Säure-Base-Reaktion.\n\nAntworte einfach mit 1, 2 oder 3."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Wir bleiben beim aktuellen Ziel und bereiten deine Durchführung im Fachraum vor.\n\n**Ablauf für beide Reihen**\n1. Beschrifte 6 Gläser pro Reihe: Wasser, Leucin (bekannt), Protein (bekannt), P, Q, R. Arbeite mit Schutzbrille und nur unter Aufsicht.\n2. Gib in jedes Glas gleich viel Probe und gleich viel Reagenz.\n3. Ninhydrin-Reihe: Stelle alle Gläser gleich lange ins selbe warme Wasserbad.\n4. Biuret-Reihe: Gib das Kupfer(II)-Reagenz nach Anleitung der Lehrkraft zu. Beurteile die Farbe nach der vorgegebenen Zeit.\n5. Notiere jede Farbe sofort, jeweils vor und nach dem Test. Die Reste gibst du getrennt bei der Lehrkraft ab.\n\n**Deine Aufgabe (ohne Labor lösbar, ersetzt aber das Rohprotokoll nicht)**\nEntwirf die Protokolltabelle für eine Reihe. Sie soll alle Spalten enthalten, die ich zur Auswertung brauche. Beantworte dann diese Fragen:\n- Was schließt du, wenn im Ninhydrin-Test die Wasser-Blindprobe auch blauviolett wird?\n- Was schließt du, wenn die Leucin-Kontrolle in der Biuret-Reihe violett wird?\n\nSchreib mir deine Tabelle und die beiden Antworten. Das eigene Rohprotokoll bringst du danach noch mit."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Protokolltabelle (eine Reihe, z. B. Ninhydrin; für Biuret gleich aufgebaut)**\n\n| Glas | Probe | Menge Probe | Reagenz | Menge Reagenz | Temperatur | Dauer | Farbe vor dem Test | Farbe nach dem Test | Bemerkung |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | Wasser (Blindprobe) | | | | | | | | |\n| 2 | Leucin, bekannt (Positivprobe) | | | | | | | | |\n| 3 | Protein, bekannt | | | | | | | | |\n| 4 | P | | | | | | | | |\n| 5 | Q | | | | | | | | |\n| 6 | R | | | | | | | | |\n\nZusätzlich oben im Protokoll: Datum, Reagenzien (Name, Konzentration laut Lehrkraft), Sicherheitshinweise, Entsorgung. Die Leerfelder trage ich im Fachraum direkt beim Beobachten ein.\n\n**Frage 1: Wasser-Blindprobe wird im Ninhydrin-Test blauviolett**\n\nDann stimmt etwas mit der Reihe nicht. Wasser enthält keine Aminosäuren, also kann die Farbe nicht von der Probe kommen. Mögliche Ursachen sind verunreinigtes Wasser, ein verschmutztes Glas oder eine Verunreinigung durch Schweiß von den Fingern, da dort freie Aminosäuren sind. Auch Ammoniak in der Luft oder im Reagenz wäre möglich. Die blauviolette Farbe der anderen Gläser wäre dann nicht mehr belegt, denn ich könnte nicht trennen, was von der Probe und was von der Störung kommt. Ich müsste die Reihe mit sauberen Gläsern und frischem Wasser wiederholen.\n\n**Frage 2: Leucin-Kontrolle wird in der Biuret-Reihe violett**\n\nLeucin hat keine Peptidgruppe und sollte blau bleiben. Violett zeigt also, dass die Kontrolle nicht stimmt. Möglich wären eine Verunreinigung mit Protein oder Peptid, eine Verwechslung der Gläser oder der Lösungen oder eine verunreinigte Leucinlösung. Die Biuret-Probe wäre dann in dieser Reihe nicht verlässlich, und ich dürfte aus der Farbe bei P, Q und R keine Schlüsse ziehen, bis ich die Reihe mit frischen Lösungen wiederholt habe.\n\nDas ist meine vollständige Antwort auf die Aufgabe. Das Rohprotokoll aus dem Fachraum bleibt offen.",
+   "coach": [
+    "Dein Entwurf und beide Antworten sind richtig und gut begründet.\n\n**Protokolltabelle:** Sie enthält alles, was ich zur Auswertung brauche: Proben, Mengen, Reagenzien, Temperatur, Dauer und die Farben vor und nach dem Test. Die Angaben zu Datum, Konzentration, Sicherheit und Entsorgung oben im Protokoll sind sinnvoll. Ergänze noch eine Spalte oder Zeile für die Reihenfolge der Zugabe und die Uhrzeit. Dann lässt sich später prüfen, ob alle Gläser gleich behandelt wurden.\n\n**Frage 1 (Blindprobe blauviolett):** Du hast erkannt, dass die Reihe dann nicht aussagekräftig ist. Als Ursachen nennst du Verunreinigung durch Fingerschweiß, verschmutzte Gläser und Ammoniak. Die Konsequenz, die Reihe mit sauberen Gläsern zu wiederholen, ist richtig.\n\n**Frage 2 (Leucin-Kontrolle in der Biuret-Reihe violett):** Auch hier stimmt deine Schlussfolgerung. Die Kontrolle ist gestört, deshalb darfst du aus P, Q und R keine Schlüsse ziehen.\n\n**Stand beim Ziel:** Vorhersage, Auswertung der Beispieldaten, Grenzen beider Nachweise und das Fehlerverständnis hast du gezeigt. Es fehlt weiterhin dein eigenes Rohprotokoll aus der Durchführung im Fachraum unter Aufsicht. Deshalb speichere ich das Ziel noch nicht als gemeistert.\n\n**So geht es weiter:** Bring das ausgefüllte Rohprotokoll mit, sobald du beide Reihen durchgeführt hast. Wir werten es dann gemeinsam aus, und danach speichere ich das Ziel. Wenn du bis dahin an einem anderen Ziel arbeiten willst, sag mir, welches. Zur Auswahl stehen die Biuret-Reaktion und der Ammonium-Nachweis."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Beim aktuellen Ziel kann ich dir gerade nichts Neues geben. Es fehlt nur dein eigenes Rohprotokoll aus dem Fachraum.\n\nDamit es sinnvoll weitergeht, brauche ich eine Entscheidung von dir:\n\n- **Rohprotokoll vorhanden:** Schick es mir. Ich werte es mit dir aus und speichere das Ziel, wenn alles passt.\n- **Noch kein Fachraum:** Du kannst das aktuelle Ziel pausieren und mit einem anderen weitermachen. Du kannst jederzeit zurückkehren. Zur Auswahl stehen:\n  - **A:** „Proteine mit der Biuret-Reaktion nachweisen und erklären\"\n  - **B:** „Ammonium als Proteinabbauprodukt nachweisen\"\n\nSchreib mir einfach „Protokoll\", „A\" oder „B\"."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "B\n\nIch habe noch keinen Fachraum und kein Rohprotokoll, deshalb pausiere ich das aktuelle Ziel und mache mit „Ammonium als Proteinabbauprodukt nachweisen\" weiter, weil es das zweite der beiden Ziele ist, die du genannt hast. Ich komme zu Aminocarbonsäuren und Peptiden zurück, sobald ich im Fachraum arbeiten kann.",
+   "coach": [
+    "Dein aktives Lernziel: Ammonium als Proteinabbauprodukt nachweisen\n\nDas Ziel zu Aminocarbonsäuren und Peptiden ist pausiert. Dein Fortschritt dort bleibt erhalten.\n\n**Der Einstieg:** Nach einem Regenguss fließt Wasser von einer Wiese in einen Graben, an dessen Ufer alte Blätter liegen. Eine Klasse findet im Wasser Ammonium. Ist es beim Abbau der Blattproteine entstanden?\n\n**Der Nachweis (im Fachraum unter dem Abzug, mit Schutzbrille):**\n1. Die Lehrkraft macht die Wasserprobe mit Natronlauge deutlich alkalisch und erwärmt sie kurz und mild.\n2. Im Glas gibt Ammonium ein Proton an Hydroxid ab: NH₄⁺ + OH⁻ → NH₃ + H₂O.\n3. Ein Teil des Ammoniaks entweicht als Gas. Über dem Glas hängt feuchtes rotes Lackmuspapier. Es darf weder eintauchen noch Spritzer abbekommen, denn die Lauge allein würde es blau färben.\n4. Auf dem feuchten Papier nimmt Ammoniak ein Proton von Wasser auf: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Die Hydroxid-Ionen färben das Papier blau.\n\n**Kontrollen:** Über Wasser und einer ammoniumfreien Proteinlösung bleibt das Papier rot. Über einer bekannten Ammoniumsalzlösung wird es blau.\n\n**Zwei Grenzen:**\n- Kochen ist keine gute Idee. Kochende Lauge kann selbst aus Proteinen Ammoniak freisetzen, etwa aus Asparagin und Glutamin. Dann erzeugt der Versuch das Gas erst.\n- Auch ein sauberer Nachweis zeigt die Herkunft nicht. Ammonium könnte ebenso aus Dünger oder Gülle der Wiese stammen.\n\n**Deine Aufgabe: Blau erst beim Kochen**\n\nEine Fischfabrik will prüfen, ob ihr Spülwasser vom Zerlegen der Fische schon Ammonium enthält. Andere basische Gase als Ammoniak sind für diesen Modellfall ausgeschlossen. Du planst nur den Fachraumversuch, die Durchführung bleibt offen.\n\n1. Wie gehst du mit Natronlauge, feuchtem rotem Lackmuspapier, Wasser, einer ammoniumfreien Proteinlösung und einer bekannten Ammoniumsalzlösung vor? Begründe die Lage des Papiers und die erwarteten Farben der Kontrollen mit den Protonenübertragungen im Glas und auf dem Papier.\n2. Werte diese Beispieldaten aus. Die Zeilen gehören zu getrennten Ansätzen. Über der Ammoniumsalzlösung wurde das Papier in beiden Reihen blau.\n\n| Behandlung mit Lauge | Wasser | Proteinlösung | Spülwasser |\n| --- | --- | --- | --- |\n| kurz und mild erwärmt | rot | rot | rot |\n| länger gekocht | rot | blau | blau |\n\nWelche Reihe eignet sich für die Frage der Fabrik? Was kannst du über das Spülwasser sagen? Erkläre den Unterschied zwischen den Reihen.\n\nSchreib mir gern zuerst deine eigenen Gedanken. Wenn dir etwas unklar ist, erkläre ich es dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ee359c2e-e339-5b56-bceb-cc7517b36bf2",
+      "expectedStateVersion": 8,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee359c2e-e339-5b56-bceb-cc7517b36bf2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c8f0bbb-103a-579f-87fc-c997afe4fd18"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ee359c2e-e339-5b56-bceb-cc7517b36bf2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "ee359c2e-e339-5b56-bceb-cc7517b36bf2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Planung (nur Fachraum, unter Abzug, mit Schutzbrille, Durchführung bleibt offen)**\n\nAnsätze: Wasser (Blindprobe), ammoniumfreie Proteinlösung, bekannte Ammoniumsalzlösung (Positivprobe), Spülwasser. Jeweils gleiche Menge Probe im Glas.\n\n1. Pro Glas gleich viel Natronlauge zugeben, sodass die Lösung deutlich alkalisch ist.\n2. Nur kurz und mild erwärmen, nicht kochen.\n3. Feuchtes rotes Lackmuspapier locker oberhalb der Flüssigkeit im Glas fixieren, z. B. am Rand eingeklemmt. Es darf die Flüssigkeit nicht berühren und keine Spritzer abbekommen, sonst färbt die Lauge selbst das Papier blau und der Test sagt nichts aus.\n4. Farbe des Papiers nach gleicher Zeit notieren.\n\nBegründung der Protonenübertragungen:\n- Im Glas: NH₄⁺ + OH⁻ → NH₃ + H₂O. Ammonium gibt ein Proton an Hydroxid ab, es entsteht gasförmiges Ammoniak.\n- Auf dem Papier: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Ammoniak nimmt vom Wasser ein Proton auf, die Hydroxid-Ionen färben das Papier blau. Deshalb muss das Papier feucht sein.\n\nErwartete Farben der Kontrollen:\n- Wasser: Papier bleibt rot, es ist kein Ammonium vorhanden, also entsteht kein NH₃.\n- Ammoniumfreie Proteinlösung: Papier bleibt rot, auch hier entsteht bei mildem Erwärmen kein Ammoniak.\n- Ammoniumsalzlösung: Papier wird blau, weil NH₃ entweicht und auf dem Papier OH⁻ bildet.\n\n**Zu 2: Auswertung**\n\nGeeignet ist die Reihe mit kurzem, mildem Erwärmen. Dort sind Wasser und Proteinlösung rot, die Positivprobe ist blau. Die Kontrollen sind also in Ordnung, und das Spülwasser bleibt rot. Das heißt: Im Spülwasser ist kein nachweisbares Ammonium vorhanden. Die Fabrik kann damit sagen, dass in diesem Ansatz kein Ammonium gefunden wurde. Mit einer Nachweisgrenze rechne ich aber: sehr kleine Mengen könnte der Test übersehen.\n\nDie Reihe mit längerem Kochen ist ungeeignet. Dort wird auch die ammoniumfreie Proteinlösung blau. Das zeigt, dass die kochende Lauge selbst Ammoniak aus dem Protein freisetzt, vermutlich aus Seitenketten wie bei Asparagin und Glutamin. Das Blau beim Spülwasser kann also von vorhandenem Ammonium kommen oder vom Protein im Spülwasser, die Kontrolle zeigt, dass der Test den Unterschied nicht trennt. Die Blindprobe mit Protein beweist, dass der Versuch das Gas erst erzeugt. Daraus darf ich nicht schließen, dass das Spülwasser Ammonium enthält.\n\nUnterschied der Reihen: Bei mildem Erwärmen reagiert nur das schon vorhandene Ammonium mit OH⁻. Beim Kochen kommt zusätzlich Ammoniak aus der Reaktion der Lauge mit dem Protein dazu.\n\nDas ist meine vollständige Antwort. Die Durchführung im Fachraum bleibt offen.",
+   "coach": [
+    "Deine Abgabe ist fachlich sehr gut:\n- Die Planung ist stimmig. Du nutzt drei Kontrollen und hältst das feuchte Papier außer Reichweite von Spritzern.\n- Die Protonenübertragungen im Glas und auf dem Papier hast du richtig begründet.\n- Dein Negativbefund ist sauber begrenzt, denn die Nachweisgrenze bleibt offen. Die gekochte Reihe erkennst du als ungeeignet, weil die ammoniumfreie Proteinlösung dort blau wird.\n\nEin Punkt aus dem Lernziel fehlt noch: warum ein **positiver** Befund zu Proteinabbau passt, ihn allein aber nicht belegt. Damit speichere ich noch nicht.\n\n**Neue Aufgabe**\n\nIn einer Probe aus der Fischfabrik wird mit der milden Methode Ammonium gefunden. Das Papier wird blau, und alle Kontrollen sind in Ordnung. Der Betrieb schließt daraus: „Unsere Fische sind schon verdorben, das Protein ist abgebaut.\"\n\n1. Erkläre, auf welchem Weg Ammonium beim Proteinabbau entstehen kann und warum der Befund dazu passt.\n2. Begründe, warum der Befund den Proteinabbau trotzdem nicht belegt. Nenne mindestens eine andere mögliche Ammoniumquelle.\n3. Nenne eine Information oder einen zusätzlichen Vergleich, der die Aussage stützen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee359c2e-e339-5b56-bceb-cc7517b36bf2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 10
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Weg zum Ammonium beim Proteinabbau**\n\nBei Fäulnis und mikrobiellem Abbau spalten Proteasen die Proteine zuerst in Peptide und freie Aminosäuren. Bakterien bauen die Aminosäuren weiter ab. Dabei wird die Aminogruppe abgespalten (Desaminierung), und es entsteht Ammoniak bzw. Ammonium: R-NH₂ + H₂O → R-OH + NH₃, im Wasser NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Auch Asparagin und Glutamin geben ihre Amidgruppe als Ammonium ab. Der positive Befund passt dazu, weil Ammonium ein typisches stickstoffhaltiges Endprodukt dieses Abbaus ist. Ein Blau bei sauberen Kontrollen zeigt, dass im Spülwasser tatsächlich Ammonium vorhanden ist, und das ist zu erwarten, wenn Protein abgebaut wird.\n\n**Zu 2: Warum der Befund den Abbau nicht belegt**\n\nDer Nachweis zeigt nur, dass Ammonium da ist, nicht woher es stammt. Der Schluss „Ammonium, also verdorbene Fische\" setzt voraus, dass es keine andere Quelle gibt. Andere mögliche Quellen:\n- Ammoniumhaltige Reinigungsmittel oder Desinfektionsmittel, etwa quartäre Ammoniumverbindungen oder Ammoniaklösung, die beim Spülen im Wasser landen.\n- Ammoniumsalze aus Dünger oder Eis- und Kühlmitteln. Anlagen mit Ammoniak als Kältemittel könnten durch Lecks Ammoniak eintragen.\n- Ammonium, das Fische als Stoffwechselprodukt ausscheiden. Frische Fische scheiden über die Kiemen Ammonium aus, und es kann auch im Wasser der Fabrik sein, ohne dass Protein verdorben ist.\n- Ammonium im Leitungswasser selbst.\n\nAußerdem sagt ein Befund nichts über die Menge. Wenige Spuren gehören zu frischem Fisch, große Mengen eher zu starkem Abbau.\n\n**Zu 3: Was die Aussage stützen würde**\n\n- Ein Vergleich mit dem Zulaufwasser ohne Fisch und mit Spülwasser von nachweislich frischem Fisch. Ist nur das Spülwasser von dem fraglichen Fisch deutlich stärker, spricht das für den Abbau.\n- Eine ungefähre Mengenbestimmung, z. B. Verdünnungsreihe oder Messstreifen. Sie zeigt, ob viel oder wenig Ammonium da ist.\n- Zusätzliche Hinweise auf Verderb, etwa Geruch, pH-Wert, Alter und Lagerzeit der Fische oder Nachweis weiterer Abbauprodukte wie Aminosäuren oder Peptide mit Ninhydrin.\n- Die Reinigungsmittel und das Kühlsystem auf Ammoniumgehalt prüfen, um andere Quellen auszuschließen.\n\nDas ist meine vollständige Antwort. Die Durchführung im Fachraum bleibt offen.",
+   "coach": [
+    "Das Lernziel „Ammonium als Proteinabbauprodukt nachweisen\" ist gemeistert und gespeichert.\n\n**Warum es gereicht hat:**\n- **Planung:** Dein Versuch war sauber geplant, mit drei Kontrollen, mildem Erwärmen und dem feuchten Papier außer Reichweite von Spritzern.\n- **Begründung:** Du hast die Farben mit den Protonenübertragungen im Glas und auf dem Papier begründet.\n- **Negativbefund:** Du hast ihn begrenzt, weil er eine Nachweisgrenze hat. Die gekochte Reihe hast du als ungeeignet erkannt, weil auch die ammoniumfreie Proteinlösung blau wird.\n- **Herkunft des Ammoniums:** Du hast den Weg über Proteasen und Desaminierung erklärt. Außerdem hast du begründet, warum der positive Befund den Abbau allein nicht belegt, und passende Vergleiche genannt.\n\n**Eine kleine Korrektur:** Quartäre Ammoniumverbindungen aus Desinfektionsmitteln setzen mit Natronlauge kein Ammoniak frei, weil sie keine N–H-Bindung haben. Sie stören diesen Nachweis daher nicht. Ammoniaklösung und einfache Ammoniumsalze tun das schon.\n\nAls Nächstes kannst du zum pausierten Ziel „Aminocarbonsäuren und Peptide nachweisen\" zurückkehren. Dort fehlt nur noch dein eigenes Rohprotokoll aus dem Fachraum. Alternativ kannst du mit „Proteine mit der Biuret-Reaktion nachweisen und erklären\" weitermachen.\n\nMöchtest du direkt weitermachen, oder hast du noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ee359c2e-e339-5b56-bceb-cc7517b36bf2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ee359c2e-e339-5b56-bceb-cc7517b36bf2",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Ergebnis zu „Ammonium als Proteinabbauprodukt nachweisen\" ist gespeichert. Wenn du weitermachst, kannst du mit dem Rohprotokoll zu „Aminocarbonsäuren und Peptide nachweisen\" einsteigen. Du kannst auch mit „Proteine mit der Biuret-Reaktion nachweisen und erklären\" weitermachen.\n\nStarte dafür einfach wieder über „Lernen starten\" auf skillpilot.com. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aminocarbonsäuren und Peptide nachweisen\n\nAuf einem Briefumschlag ist kein Fingerabdruck zu sehen. Beim Erwärmen mit Ninhydrin erscheinen trotzdem blauviolette Linien. Der Schweiß hinterlässt winzige Mengen freier Aminosäuren, und die reagieren mit Ninhydrin.\n\n**Was du wissen musst**\n- Glycin und Leucin haben eine freie Aminogruppe. Mit Ninhydrin werden sie blauviolett.\n- Bei Prolin gehört das Stickstoffatom zu einem Ring. Der Farbstoff ist gelb.\n- Ein Dipeptid kann mit Ninhydrin ebenfalls reagieren, wenn am Kettenanfang eine Aminogruppe frei ist. Auch Ammoniak und freie Aminogruppen in Seitenketten reagieren. Aus der Farbe allein kannst du deshalb nicht auf die Kettenlänge schließen.\n- Die Biuret-Probe spricht auf Peptidgruppen an. Dafür braucht es mindestens zwei geeignete Peptidbindungen in derselben Kette.\n- Eine Blindprobe (reines Wasser) zeigt dir, wie das Reagenz ohne den untersuchten Stoff aussieht. Eine Positivprobe zeigt, dass der Test funktioniert.\n\n**Deine Aufgabe: Drei Stoffe aus der Käsereifung**\n\nBeim Reifen von Käse entstehen freie Aminosäuren und kurze Peptide. Für einen Modellversuch stehen drei klare Lösungen P, Q und R bereit. Eine enthält Prolin, eine Leucin und eine das Dipeptid Leu-Leu aus zwei Leucinbausteinen. Die Etiketten fehlen.\n\n1. Plane für P, Q und R je einen Test mit Ninhydrin und eine Biuret-Probe. Prüfe in beiden Reihen auch reines Wasser, eine bekannte Leucinlösung und eine bekannte Proteinlösung mit freien Aminogruppen. Welche Farben erwartest du bei den Kontrollen? Begründe deine Vorhersage.\n2. Führe beide Nachweise mit den Kontrollproben selbst durch, aber nur im Fachraum unter fachkundiger Aufsicht und mit Schutzbrille. Nimm die Reagenzien der Lehrkraft nach ihrer Anleitung und gib die Reste getrennt bei ihr ab. Notiere für jedes Glas sofort Probe, Reagenz, Mengen, Temperatur, Dauer und die Farben vor und nach dem Test. Wertest du deine Beobachtungen aus, gib dein Rohprotokoll ab. Ohne Fachraum oder Aufsicht wertest du nach deiner Vorhersage die Beispieldaten unten aus. Die eigene Durchführung bleibt dann offen.\n3. Werte die Daten aus:\n\n| Beispieldaten | Ninhydrin nach dem Erwärmen | Biuret-Probe |\n| --- | --- | --- |\n| Wasser | kein Farbumschlag | hellblau |\n| Leucinlösung | blauviolett | blau |\n| Proteinlösung | blauviolett | violett |\n| P | gelb | blau |\n| Q und R, einzeln geprüft | jeweils blauviolett | jeweils blau |\n\nWelche Lösung kannst du bei diesen Farben sicher zuordnen? Erkläre an den Gruppen der Moleküle, warum auch beide Tests zusammen die übrigen Lösungen nicht unterscheiden.\n\nSchreib mir gern zuerst deine Vorhersage für die Kontrollen. Wenn dir etwas unklar ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cf270aaf-235a-55a7-94a2-c4d9d7570a6b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Vorhersage für die Kontrollen**\n- Wasser: Ninhydrin bleibt ohne Farbumschlag, weil keine Aminogruppe da ist. Die Biuret-Probe bleibt hellblau, das ist die Farbe der Cu²⁺-Ionen im Reagenz.\n- Leucinlösung: Ninhydrin wird blauviolett, weil Leucin eine freie α-Aminogruppe hat. Biuret bleibt blau, weil es keine Peptidbindung gibt.\n- Proteinlösung: Ninhydrin wird blauviolett, weil freie Aminogruppen vorhanden sind. Biuret wird violett, weil viele Peptidbindungen in einer Kette Cu²⁺ komplexieren.\n\nFür P, Q und R erwarte ich:\n- Prolin: Ninhydrin gelb, Biuret blau.\n- Leucin: Ninhydrin blauviolett, Biuret blau.\n- Leu-Leu: Ninhydrin blauviolett, weil am Kettenanfang eine freie Aminogruppe sitzt. Biuret bleibt blau, weil es nur eine Peptidbindung gibt und mindestens zwei nötig sind.\n\n**Teil 2:** Den Versuch im Fachraum kann ich hier nicht machen. Die eigene Durchführung lasse ich offen und werte stattdessen die Beispieldaten aus.\n\n**Teil 3: Auswertung**\n- Sicher zuordnen kann ich P. Gelb mit Ninhydrin passt nur zu Prolin, dessen Stickstoff im Ring sitzt (sekundäres Amin). Biuret blau passt dazu, es gibt keine Peptidbindung.\n- Bei Q und R sind beide Tests gleich: blauviolett und blau. Leucin und Leu-Leu haben beide eine freie α-Aminogruppe, daher reagieren beide mit Ninhydrin. Leu-Leu hat nur eine Peptidgruppe, und die Biuret-Probe braucht mindestens zwei Peptidbindungen in derselben Kette. Beide bleiben also blau.\n- Die Kontrollen zeigen, dass die Tests funktionieren: Wasser ist die Blindprobe, Leucin und Protein sind die Positivproben. Die Zuordnung von Q und R bleibt trotzdem offen. Dafür bräuchte ich eine andere Methode, die die Kettenlänge erfasst, zum Beispiel Chromatographie oder eine Hydrolyse mit anschließendem Vergleich.\n\nIst die Begründung zu Leu-Leu und Biuret so richtig?",
+   "coach": [
+    "Ja, die Begründung stimmt. Leu-Leu hat nur eine Peptidbindung. Für das typische Violett braucht die Biuret-Probe mindestens zwei geeignete Peptidbindungen in derselben Kette. Deshalb bleibt Leu-Leu blau, genau wie freies Leucin.\n\nAuch der Rest deiner Lösung ist richtig:\n- **Kontrollen:** Du hast sie richtig vorhergesagt und jeweils mit den Gruppen im Molekül begründet. Wasser ist die Blindprobe, Leucin und Protein sind die Positivproben.\n- **P:** Gelb mit Ninhydrin passt nur zu Prolin, weil dessen Stickstoffatom im Ring sitzt.\n- **Q und R:** Beide Tests zusammen trennen sie nicht, denn beide Moleküle haben eine freie α-Aminogruppe und höchstens eine Peptidgruppe.\n- **Folgemethode:** Eine Methode, die die Kettenlänge erfasst, ist der richtige nächste Schritt. Bei der Hydrolyse müsstest du allerdings aufpassen: Sie liefert aus Leu-Leu wieder Leucin, also dieselbe Aminosäure wie in der Leucinlösung. Unterscheiden würde man dann die Mengen oder die Laufstrecken, nicht die Stoffe.\n\nDein Ziel „Aminocarbonsäuren und Peptide nachweisen“ ist damit gemeistert und gespeichert. Deine eigene Durchführung im Fachraum bleibt offen. Wenn du sie später nachholst, schreib dein Rohprotokoll gern mit Probe, Reagenz, Menge, Temperatur, Dauer und Farben.\n\nAls Nächstes liegt das Ziel „Proteine mit der Biuret-Reaktion nachweisen und erklären“ an. Vorher sind in dieser Einheit 2 Lernkarten fällig. Passt es dir, mit den Lernkarten weiterzumachen und danach das nächste Ziel zu beginnen? Oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c8f0bbb-103a-579f-87fc-c997afe4fd18",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind 2 Lernkarten fällig. Du kannst sie jetzt in der Karten-Komponente üben.\n\nSag mir danach einfach Bescheid, wenn du fertig bist. Dann geht es mit dem Ziel „Proteine mit der Biuret-Reaktion nachweisen und erklären“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "31148286-b8db-57a7-8da2-2e0479240a2c",
+      "practiceScopeId": "426af20c-93ae-5543-8582-29c2942931d1",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit den Lernkarten fertig. Lass uns mit dem Ziel „Proteine mit der Biuret-Reaktion nachweisen und erklären“ weitermachen.",
+   "coach": [
+    "Reload context first.",
+    "Dein aktives Lernziel: Proteine mit der Biuret-Reaktion nachweisen und erklären\n\nMilch ist weiß, Tofu auch. Wie weist man in beiden Eiweiß nach? Du brauchst eine Farbe, die bei langen Aminosäureketten auftritt und bei einzelnen Bausteinen ausbleibt.\n\nDu kennst die Grundlagen schon aus dem letzten Ziel. Hier kommt der Teil, der noch fehlt: **warum** das Biuret-Reagenz violett wird.\n\n**Kurz erklärt**\n- Das hellblaue Reagenz enthält Cu²⁺-Ionen. Natronlauge macht es stark alkalisch. Tartrat bindet das Kupfer über Sauerstoff, damit kein Kupferhydroxid ausfällt.\n- In der alkalischen Lösung kann das Stickstoffatom einer Peptidgruppe –CO–NH– ein Proton abgeben. Sein freies Elektronenpaar bindet dann koordinativ an Cu²⁺.\n- Mehrere passende Peptidgruppen binden am selben Cu²⁺-Ion. Der Komplex absorbiert anderes Licht als die Ausgangslösung, und du siehst Violett. Das Kupfer bleibt Kupfer(II).\n- Freie Aminosäuren und Dipeptide bleiben meist blau. Für das Violett braucht es mindestens zwei geeignete Peptidbindungen in derselben Kette.\n- Violett spricht für passende Peptidgruppen. Es unterscheidet ein Protein weder von einem kürzeren Peptid noch von einem anderen Protein. Ein blaues Glas heißt nur, dass du so nicht genug nachgewiesen hast. Vielleicht war die Probe zu verdünnt.\n\n**Aufgabe: Gleich viele Peptidbindungen, gleiche Farbe?**\n\nEin Labor vergleicht zwei klare Lösungen. In K bestehen die Ketten aus je sechs Bausteinen der Aminosäure Threonin. In D sind nur Dipeptide aus Threonin gelöst. In gleich großen Portionen kommen auf jedes Kettenmolekül in K fünf Dipeptidmoleküle in D. Von beiden Stoffen ist genug für den Test vorhanden.\n\n1. Plane eine Biuret-Probe für K und D mit Wasser und einer bekannten Proteinlösung als Kontrollen. Vergleiche die Zahl der Peptidbindungen pro Molekül und in der ganzen Portion. Welche Farben erwartest du? Begründe mit der Bindung am Kupfer. Die Durchführung bleibt für den Fachraum offen.\n2. Beispieldaten: Wasser bleibt hellblau, D bleibt blau. K und die Proteinlösung werden violett. Eine weitere Probe enthält K und möglicherweise auch D. Sie wird violett. Kannst du entscheiden, ob D mit im Glas ist? Wie würdest du vorgehen, wenn die Proteinlösung wie das Wasser blau geblieben wäre?\n3. **Eiweißteststreifen:** Wie viel verrät dir ein Urinteststreifen mit Eiweißfeld? Du kannst das zu Hause prüfen. Nimm frische Streifen aus derselben Packung und teste nur die folgenden Proben. Lass den Versuch bei einer Allergie gegen eine Zutat aus.\n   - flüssiges Eiklar aus einer Packung mit dem Aufdruck „pasteurisiert“, einen Teelöffel verrührt mit 100 mL Wasser\n   - Sojadrink, ein Teil mit neun Teilen Wasser gemischt\n   - klarer Apfelsaft\n   - Wasser\n\n   Verwende je einen Streifen nach Packungsanleitung und lies nur das Eiweißfeld zur angegebenen Zeit ab. Protokolliere Mengen, Ablesezeit und Farben sofort. Probiere nichts. Streifen kommen in den Restmüll, Flüssigkeiten mit Wasser in den Ausguss. Spüle die Gläser und wasch dir die Hände.\n\n   Hier reagiert ein Farbstoff je nach Protein unterschiedlich stark. Das Feld ist für Urin ausgelegt, und auch der pH-Wert einer Probe kann die Farbe beeinflussen. Beispieldaten, falls der Versuch misslingt: Bei Wasser und Apfelsaft blieb das Feld gelb. Mit Eiklar wurde es grün, mit Sojadrink gelbgrün. Was kannst du aus dem Vergleich mit Eiklar und Wasser schließen? Könnte der Streifen die Biuret-Probe ersetzen? Ohne eigenes Rohprotokoll bleibt auch diese Durchführung offen.\n\nFang gern mit Teil 1 an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Plan und Vorhersage**\n\n**Plan:** Ich brauche vier Gläser mit je gleich viel Probe: Wasser, bekannte Proteinlösung, K und D. In jedes gebe ich gleich viel Biuret-Reagenz (Natronlauge, Cu²⁺, Tartrat) und lasse alle gleich lange bei Raumtemperatur stehen. Dann vergleiche ich die Farben. Wasser ist die Blindprobe. Die Proteinlösung ist die Positivprobe und zeigt, dass das Reagenz funktioniert. Die Durchführung bleibt für den Fachraum offen.\n\n**Peptidbindungen:**\n- Ein Molekül K hat 6 Bausteine, also 6 − 1 = 5 Peptidbindungen.\n- Ein Molekül D hat 2 Bausteine, also 1 Peptidbindung.\n- Pro Portion kommen auf 1 Molekül K fünf Moleküle D. Für K gilt 1 · 5 = 5 Peptidbindungen und für D 5 · 1 = 5 Peptidbindungen.\n- Die Gesamtzahl der Peptidbindungen ist also gleich. Sie sitzen aber unterschiedlich verteilt: in K alle in einer Kette, in D jeweils nur eine pro Molekül.\n\n**Erwartete Farben:**\n- Wasser: hellblau. Das ist die Farbe der Cu²⁺-Ionen im Reagenz, und es gibt keine Peptidgruppen.\n- Proteinlösung: violett, weil viele Peptidgruppen in derselben Kette vorliegen.\n- K: violett. Das deprotonierte Stickstoffatom einer Peptidgruppe bindet koordinativ an Cu²⁺. In K können mehrere Peptidgruppen derselben Kette am selben Cu²⁺-Ion binden. Dieser Komplex absorbiert anderes Licht, daher sehe ich Violett.\n- D: blau, kaum anders als Wasser. Jedes Molekül hat nur eine Peptidgruppe. Ein Cu²⁺-Ion kann deshalb nicht von mehreren Peptidgruppen derselben Kette gebunden werden. Der violette Komplex entsteht nicht.\n\n**Begründung:** Für die Farbe zählt nicht die Gesamtzahl der Peptidbindungen in der Portion, sondern wie viele passende Gruppen in einem Molekül zusammen an ein Cu²⁺-Ion binden können. Gleich viele Peptidbindungen ergeben hier also nicht die gleiche Farbe.\n\n**Kontrolle:** 5 Bindungen in K und 5 Bindungen in D passen zur Rechnung. Die Vorhersage ist damit in sich stimmig.\n\nPasst das so? Dann mache ich mit Teil 2 weiter.",
+   "coach": [
+    "Ja, Teil 1 passt. Du hast die Bindungen richtig gezählt: K hat 5 Peptidbindungen pro Molekül, D hat 1. In einer Portion sind es dann je 5 Bindungen. Entscheidend ist aber, wie viele passende Gruppen derselben Kette an ein Cu²⁺-Ion binden können. Das hast du klar begründet. Der Plan mit Blindprobe, Positivprobe, gleichen Mengen und gleicher Zeit ist ebenfalls stimmig.\n\nNoch offen sind Teil 2 und Teil 3:\n\n**Teil 2:** Eine weitere Probe enthält K und möglicherweise auch D. Sie wird violett. Kannst du entscheiden, ob D mit im Glas ist? Begründe das. Wie würdest du vorgehen, wenn die Proteinlösung wie das Wasser blau geblieben wäre?\n\n**Teil 3:** Das ist der Teststreifen-Vergleich. Er hat einen Heimversuch mit eigenem Rohprotokoll, hier gelten die Beispieldaten aus der Aufgabe, wenn du ihn nicht machst. Was schließt du aus dem Vergleich von Eiklar, Sojadrink, Apfelsaft und Wasser? Könnte der Streifen die Biuret-Probe ersetzen? Grenze dabei die Aussage des Streifenfarbstoffs von der Biuret-Reaktion ab.\n\nDu kannst beide Teile zusammen beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 2**\n\nNein, ob D mit im Glas ist, kann ich aus dem Violett nicht entscheiden. K allein reicht für Violett, weil in einer Kette mehrere Peptidgruppen an dasselbe Cu²⁺ binden können. D bleibt blau und trägt zur Farbe nichts bei. Violett passt also zu \"nur K\" und zu \"K und D\". Eine Aussage über D wäre nur ein Zufallstreffer.\n\nEntscheiden könnte ich mit einem Test, der die freien Aminogruppen erfasst, also mit Ninhydrin. Ein Molekül K hat nur eine freie Aminogruppe am Kettenanfang, fünf Moleküle D haben fünf. Ich vergleiche die Probe mit einer reinen K-Lösung, die gleich viele Kettenmoleküle enthält. Ist die Probe deutlich stärker blauviolett, ist D wahrscheinlich dabei. Sicherer wäre eine Trennung nach Größe, zum Beispiel Chromatographie.\n\nWäre die Proteinlösung blau geblieben, wäre die Positivprobe gescheitert, und der Test wäre ungültig. Mögliche Ursachen sind altes oder falsch angesetztes Reagenz, zu wenig Natronlauge oder eine zu verdünnte Proteinlösung. Ich würde dann kein blaues Glas deuten. Besonders D dürfte ich nicht als \"kein Peptid\" werten. Ich würde frisches Reagenz nehmen, die Positivprobe wiederholen und erst bei violetter Positivprobe die anderen Gläser neu testen.\n\n**Teil 3: Heimversuch, mein Rohprotokoll**\n\nIch habe frische Streifen aus einer Packung genommen, bei jeder Probe nur das Eiweißfeld gelesen und nichts probiert. Die Proben waren 1 Teelöffel pasteurisiertes Eiklar in 100 mL Wasser, Sojadrink 1:9 mit Wasser, klarer Apfelsaft und Wasser. Jeden Streifen habe ich 1 s eingetaucht und nach 60 s abgelesen, wie auf der Packung steht.\n\n| Probe | Eiweißfeld nach 60 s |\n| --- | --- |\n| Wasser | gelb |\n| Apfelsaft | gelb |\n| Eiklar | grün |\n| Sojadrink | gelbgrün |\n\nWas schiefging: Beim ersten Eiklar-Streifen habe ich erst nach etwa 2 min gelesen, da war das Feld dunkler grün. Den Wert habe ich verworfen und mit einem neuen Streifen nach 60 s wiederholt. Der Apfelsaft-Streifen wirkte nach 2 min ebenfalls leicht grünlich. Zur vorgegebenen Zeit war er aber gelb. Die Ablesezeit ist also wichtig.\n\nSchlussfolgerung:\n- **Vergleich:** Eiklar färbt das Feld grün, Wasser und Apfelsaft nicht. Die Farbe kommt also vom Eiweiß und nicht vom Wasser oder einem anderen Inhaltsstoff des Safts. Der Sojadrink enthält nach der Verdünnung ebenfalls etwas Eiweiß. Die schwächere Farbe zeigt aber nicht sicher, dass weniger Protein drin ist. Der Farbstoff reagiert auf verschiedene Proteine unterschiedlich stark, und ich habe die Konzentrationen nicht gemessen.\n- **Unterschied zur Biuret-Probe:** Der Streifenfarbstoff ist ein pH-Indikator, der durch Protein seine Farbe ändert. Er ist für Urin ausgelegt, und der pH-Wert der Probe kann die Farbe beeinflussen. Die Biuret-Probe zeigt dagegen Peptidgruppen über den Cu²⁺-Komplex. Dafür braucht sie mindestens zwei geeignete Peptidbindungen in einer Kette.\n- **Ersatz?** Nein. Der Streifen ist ein schneller Hinweis, aber kein Ersatz. Er sagt nichts über die Peptidbindungen, und die Farbstärke hängt vom Protein und vom pH-Wert ab. Mit dem Streifen kann ich Proteine auch nicht von kurzen Peptiden unterscheiden, so wie die Biuret-Probe es zeigt.",
+   "coach": [
+    "Das Ziel „Proteine mit der Biuret-Reaktion nachweisen und erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Teil 2**\n- Violett passt zu „nur K“ und zu „K und D“. D trägt nichts zur Farbe bei, deshalb kannst du aus dem Violett nichts über D schließen.\n- Dein Vorschlag mit Ninhydrin ist sinnvoll: Fünf D-Moleküle bringen fünf freie Aminogruppen mit, ein K-Molekül nur eine. Der Vergleich mit einer K-Lösung gleicher Kettenzahl gibt also einen Hinweis. Die Chromatographie wäre die sicherere Trennung.\n- Dein Vorgehen bei blauer Positivprobe ist richtig: Der Test wäre ungültig, du würdest nichts deuten, das Reagenz erneuern und die Positivprobe wiederholen.\n\n**Teil 3**\n- Dein Rohprotokoll ist nachvollziehbar: Mengen, Ablesezeit, Farben, der verworfene Streifen und die Wiederholung nach 60 s.\n- Du hast auch gesehen, dass die Ablesezeit die Farbe beeinflusst.\n- Du hast den Streifenfarbstoff sauber von der Biuret-Reaktion abgegrenzt. Der Streifen ist ein schneller Hinweis auf Protein. Die Biuret-Probe zeigt dagegen die Peptidgruppen über den Cu²⁺-Komplex. Ein Ersatz ist der Streifen deshalb nicht.\n\nAls Nächstes liegt die Prüfung „Wo ist die Kette gerissen?“ an. Sie behandelt Nachweise mit Kontrollen, die Biuret-Färbung, Schlüsse aus Farbreaktionen und einen Gasnachweis. Du bearbeitest sie allein und gibst sie auf einmal ab. Während der Bearbeitung gibt es keine Hinweise.\n\nPasst es dir, mit der Prüfung weiterzumachen? Oder möchtest du vorher noch Fragen zu diesem Thema stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cf270aaf-235a-55a7-94a2-c4d9d7570a6b",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c224e0f-6ed7-5317-977d-d2db12cd0b0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c224e0f-6ed7-5317-977d-d2db12cd0b0c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 26.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo ist die Kette gerissen?\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Du arbeitest allein und gibst alle Teile auf einmal ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Wenn du nur einen Teil schaffst, kannst du ihn abgeben und er wird so bewertet, oder du verlässt die Prüfung ohne Wertung.\n\n---\n\nFür eine Speisewürze werden Proteine aus Lupinensamen in kleinere Stücke gespalten. In diesem erfundenen Fall untersucht ein Labor die Spaltung zuerst an einer einfachen Kette. Sie besteht aus acht Bausteinen der Aminosäure Serin. Freies Serin schreibst du vereinfacht ohne Ladungen als H₂N–CH(CH₂OH)–COOH. Alle Stücke bleiben im Wasser. Die Nachweise mit Ninhydrin und Biuret-Reagenz gehören unter fachkundige Aufsicht in den Fachraum. Ihre eigene Durchführung bleibt hier offen, bewertet werden deine Planung, Vorhersage und Auswertung.\n\n**A · Vor und nach der Spaltung**\n\nPlane für beide Zeitpunkte je eine Biuret-Probe und einen Test mit Ninhydrin. Zur Verfügung stehen auch Wasser, eine Lösung von reinem Serin und eine Lösung eines bekannten Proteins mit freien Aminogruppen. Zeige in einer Tabelle, was in jedes Glas kommt und welche Farben du bei den Kontrollen erwartest. Wie behandelst du die Gläser, und was hältst du jeweils gleich? Begründe deine Vorhersagen. Wozu brauchst du neben dem Protein auch Serin? Vergleiche den Bau der Teilchen.\n\nHier sind Beispieldaten. Die Kontrollen fallen wie erwartet aus. Jedes Kettenmolekül wurde an denselben Stellen in genau vier Stücke gespalten. Ein einzelner Baustein würde als Stück mitzählen. Alle Peptidgruppen der Serinkette und ihrer Stücke eignen sich für die Bindung an Kupfer. Das Labor hat die Empfindlichkeit des Tests bei denselben Mengen vorab geprüft. Erreicht auch nur ein Stück pro Kette die nötige Mindestzahl an Peptidbindungen, ist die Biuret-Färbung sichtbar.\n\n| Probe | Biuret-Probe | mit Ninhydrin |\n| --- | --- | --- |\n| vor der Spaltung | violett | blauviolett |\n| nach der Spaltung | blau | blauviolett |\n\nNach welchen Bausteinen wurde die Kette gespalten? Begründe die Schnittstellen mit den beiden Biuret-Befunden. Erkläre dazu, wie die violette Farbe vor der Spaltung zustande kommt und was den Stücken dafür fehlt. Gehe auf die beteiligten Atome und Elektronenpaare ein. Weshalb spricht Ninhydrin danach noch an?\n\nJetzt geht es um die fertige Würze. Außer dem Lupinenprotein kam eine Salzlösung in den Ansatz. Im Fachraum macht die Lehrkraft gleich große, frische Portionen mit Natronlauge deutlich alkalisch und erwärmt sie kurz und mild. Feuchtes rotes Lackmuspapier hängt jeweils frei über der Flüssigkeit. Andere basische Gase als Ammoniak sind hier ausgeschlossen. Salzlösung und Würze sind vor der Zugabe der Lauge leicht sauer. Aus den organischen Bestandteilen der Proben entstehen bei dieser milden Behandlung im Modell keine nachweisbaren Mengen Ammoniak.\n\n| Beispieldaten | Wasser | ammoniumfreie Lupinenproteinlösung | verwendete Salzlösung allein | fertige Würze |\n| --- | --- | --- | --- | --- |\n| Papier | rot | rot | blau | blau |\n\nWie würdest du eine Positivprobe ansetzen und welche Farbe erwartest du dabei? Nimm an, diese Kontrolle fällt wie erwartet aus. Belegt die Blaufärbung über der Würze, dass beim Abbau von Lupinenprotein Ammonium entstanden ist? Begründe dein Urteil anhand der Kontrollen und der Säure-Base-Reaktion im Glas. Gib dafür die Ionengleichung an. Erkläre auch, wie die Farbe auf dem feuchten Papier entsteht.\n\n**B · Hat der Filter versagt?**\n\nEin Filter soll alle Proteine aus einem klaren Reisextrakt zurückhalten. Kleine gelöste Teilchen gelangen hindurch. Eine Teilprobe der Flüssigkeit hinter dem Filter wird beim Erwärmen mit Ninhydrin kräftig blauviolett. Ammoniak und Ammonium wurden als Ursache ausgeschlossen. Im erfundenen Laborbericht heißt es, Ammoniak scheide aus. Damit sei bewiesen, dass Protein durch den Filter gelangt ist. Was stimmt an dem Bericht und was folgt daraus wirklich? Gib ein konkretes Beispiel dafür, was bei einem intakten Filter die Farbe erklären könnte. Der Rest der filtrierten Flüssigkeit läuft ohne Reagenz durch einen zweiten intakten Filter derselben Art. Dabei wird die Flüssigkeit nicht verdünnt. Welche Farbe erwartest du beim anschließenden Test mit Ninhydrin, wenn deine Erklärung stimmt?\n\n**C · Was erreicht das Papier?**\n\nFühre diesen Vergleich selbst durch, aber nur unter Aufsicht einer erwachsenen Person, die sich mit Haushaltschemikalien auskennt und diese Anleitung vorher gelesen hat. Er zeigt, wie du ein basisches Gas über einer Lösung erkennst. Die Ammoniumprobe mit Natronlauge bleibt im Fachraum. Du brauchst Hirschhornsalz aus der Backabteilung mit Ammoniumhydrogencarbonat, Natron, reine Speisegelatine, frischen Rotkohl, weißen Kaffeefilter und vier gleiche kleine, flache Gläser. Gelatine ist ein Protein. Ammoniumhydrogencarbonat ist ein Ammoniumsalz, das schon in warmem Wasser Ammoniak abgeben kann. Öffne das Fenster. Halte dein Gesicht von den Gläsern fern, rieche nicht daran, vermeide Staub und probiere nichts. Verwende keine Natronlauge.\n\nZerdrücke etwas klein geschnittenen Rotkohl mit wenig Wasser. Schneide vier Filterstreifen zu. Bereite die Gläser nacheinander vor. Nimm jeweils 25 mL handwarmes Wasser. Ins erste Glas kommt nur Wasser. Rühre ins zweite eine kleine Messerspitze Gelatine und ins dritte ebenso viel Natron. Setze das vierte Glas mit ebenso viel Hirschhornsalz zuletzt und abseits der anderen an. Nimm jedes Mal einen sauberen Löffel. Befeuchte für jedes Glas einen Streifen mit dem violetten Saft und lege ihn sofort quer über die Öffnung, dicht über der Flüssigkeit. Die Streifen dürfen weder die Flüssigkeit berühren noch Spritzer abbekommen. Verschließe die Gläser nicht. Vergleiche nach jeweils 3 min mit der Anfangsfarbe. Gib die Flüssigkeiten mit reichlich Wasser in den Ausguss und die Streifen in den Restmüll. Spüle alles und wasch dir die Hände.\n\nGib dein eigenes Rohprotokoll ab. Notiere für jedes Glas Inhalt und Mengen, die Lage des feuchten Streifens, die Zeit und die Farben vorher und nachher. Reicht es für einen Farbumschlag am Papier, wenn die Lösung darunter basisch ist? Begründe mit dem Vergleich von Natron und Hirschhornsalz. Natron ergibt in Wasser eine schwach basische Lösung. In diesem Versuch zeigt ein Wechsel von Violett zu Blau oder Blaugrün an, dass der Saft auf dem Papier basisch wird.\n\nBeispieldaten für die Auswertung, falls dein Versuch keinen eindeutigen Vergleich erlaubt: Anfangs waren alle Streifen violett. Über Wasser, Gelatine und Natron blieben sie violett, über Hirschhornsalz wurde der Streifen blau. Für die Durchführung zählt nur dein eigenes Rohprotokoll, auch bei einem misslungenen Versuch.\n\n---\n\nGib alle Teile zusammen ab, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c224e0f-6ed7-5317-977d-d2db12cd0b0c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vor und nach der Spaltung**\n\n**Plan:** Jede Probe kommt in zwei Gläser, eines für Biuret und eines für Ninhydrin. Das sind 10 Gläser. Alle Proben sind gleich groß (z. B. 2 mL), und die Reagenzien kommen in gleicher Menge nach der Anleitung der Lehrkraft dazu. Die beiden Serinketten-Proben (vor und nach der Spaltung) enthalten gleich viele ursprüngliche Ketten.\n- **Biuret:** alle Gläser bei Raumtemperatur und gleich lange stehen lassen, dann ablesen.\n- **Ninhydrin:** alle Gläser gleich lang im selben Wasserbad erwärmen, dann ablesen.\n- Der Fachraum, die Aufsicht und die Schutzbrille sind Voraussetzung. Die eigene Durchführung bleibt offen.\n\n| Glas | Biuret | Ninhydrin nach Erwärmen |\n| --- | --- | --- |\n| Wasser (Blindprobe) | hellblau | kein Farbumschlag |\n| Serinlösung | blau | blauviolett |\n| bekanntes Protein (Positivprobe) | violett | blauviolett |\n| Serinkette vor der Spaltung | zu testen | zu testen |\n| Serinkette nach der Spaltung | zu testen | zu testen |\n\n**Begründung der Kontrollen:**\n- Wasser hat keine Aminogruppe und keine Peptidgruppe. Es zeigt die Reagenzfarbe, also das Cu²⁺-Hellblau.\n- Serin hat eine freie α-Aminogruppe, aber keine Peptidgruppe. Ninhydrin wird blauviolett, Biuret bleibt blau.\n- Das Protein hat viele Peptidgruppen in einer Kette und freie Aminogruppen. Beide Tests sind positiv.\n\n**Wozu Serin?**\n- Serin ist ein einzelner Baustein: –NH₂ und –COOH, aber keine –CO–NH–-Gruppe.\n- Es zeigt, dass Ninhydrin schon auf eine freie Aminogruppe anspricht, Biuret aber nicht auf freie Bausteine.\n- Das Protein kann das nicht zeigen, weil es beides zugleich hat.\n- Wäre Serin bei Biuret violett, wäre das Reagenz oder das Vorgehen fehlerhaft.\n\n**Schnittstellen:**\n- Acht Serine haben 7 Peptidbindungen. Vier Stücke bedeuten 3 Schnitte.\n- Nach der Spaltung ist Biuret blau. Also erreicht kein Stück die Mindestzahl von 2 Peptidbindungen, und jedes Stück hat höchstens 2 Bausteine.\n- Acht Bausteine in vier Stücken mit höchstens 2 Bausteinen gehen nur als 2 + 2 + 2 + 2.\n- Ein Einzelbaustein ist ausgeschlossen. Sonst blieben 7 Bausteine für 3 Stücke, und mindestens ein Stück hätte 3 oder mehr Bausteine und wäre violett.\n- Die Kette wurde also nach dem 2., 4. und 6. Baustein gespalten, vom Kettenanfang gezählt. Es entstehen vier Dipeptide Ser-Ser.\n\n**Violett vor der Spaltung:**\n- In alkalischer Lösung gibt das N-Atom einer Peptidgruppe –CO–NH– ein Proton ab.\n- Das freie Elektronenpaar am N bindet koordinativ an Cu²⁺. Cu²⁺ ist der Elektronenpaar-Akzeptor.\n- In der langen Kette sitzen mehrere solche N-Atome am selben Cu²⁺-Ion (Chelat). Der Komplex absorbiert anderes Licht, und ich sehe Violett.\n- Den Dipeptiden fehlt die zweite Peptidgruppe in derselben Kette. Ein Cu²⁺ wird daher nicht von mehreren Peptid-N gebunden, und der violette Komplex entsteht nicht.\n\n**Ninhydrin danach:** Jedes Dipeptid hat am Kettenanfang eine freie α-Aminogruppe. Diese reagiert mit Ninhydrin, deshalb bleibt es blauviolett. Pro ursprünglicher Kette gibt es jetzt 4 statt 1 freie Aminogruppe, die Farbe könnte also sogar stärker sein.\n\n**Ammoniumnachweis:**\n- **Positivprobe:** eine bekannte Ammoniumsalzlösung (z. B. NH₄Cl) in gleicher Portionsgröße. Ich gebe Natronlauge dazu, erwärme mild und hänge feuchtes rotes Lackmuspapier darüber. Ich erwarte Blau.\n- Zuerst neutralisiert die Lauge die leichte Säure: H₃O⁺ + OH⁻ → 2 H₂O.\n- Im Überschuss gilt: **NH₄⁺ + OH⁻ → NH₃ + H₂O.** Das Gas NH₃ entweicht.\n- Auf dem Papier löst sich NH₃ im Wasserfilm: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Die OH⁻-Ionen färben Lackmus blau.\n- **Urteil:** Die Blaufärbung belegt nicht, dass beim Abbau Ammonium entstanden ist.\n  - Die Salzlösung allein färbt das Papier blau. Sie enthält also schon Ammonium, und das erklärt die Farbe der Würze vollständig.\n  - Das ammoniumfreie Protein bleibt rot. Das zeigt nur, dass das unabgebaute Protein hier kein NH₃ liefert, nicht dass der Abbau keins liefert.\n  - Es fehlt eine Probe aus Protein und derselben Salzlösung ohne Abbau. Nur ein deutlicher Unterschied zur Würze würde den Abbau als Quelle belegen.\n\n**B · Hat der Filter versagt?**\n\n- **Richtig am Bericht:** Ammoniak und Ammonium sind als Ursache ausgeschlossen.\n- **Falscher Schluss:** Ninhydrin reagiert mit jeder freien α-Aminogruppe, auch mit freien Aminosäuren und kurzen Peptiden. Die Farbe beweist also kein Protein.\n- **Was folgt:** Im Filtrat gibt es kleine Teilchen mit freier Aminogruppe. Ob Protein durchkam, bleibt offen.\n- **Beispiel:** Im Reisextrakt ist freies Leucin oder Glycin gelöst. Es ist klein, passiert den intakten Filter und färbt Ninhydrin blauviolett.\n- **Zweiter Filter:** Die kleinen Teilchen gehen wieder hindurch, und die Flüssigkeit wird nicht verdünnt. Wenn meine Erklärung stimmt, erwarte ich wieder kräftig blauviolett, unverändert.\n- **Besserer Test:** Eine Biuret-Probe des Filtrats bleibt bei Aminosäuren blau und wird bei durchgelassenem Protein violett.\n\n**C · Was erreicht das Papier? (Rohprotokoll Heimversuch)**\n\nEin Erwachsener, der sich mit Haushaltschemikalien auskennt, war dabei und hatte die Anleitung gelesen. Das Fenster war offen. Ich hielt mein Gesicht fern, roch nicht daran und probierte nichts. Ich benutzte keine Natronlauge.\n\n**Vorbereitung:** Ich zerdrückte etwa 2 EL klein geschnittenen Rotkohl mit 3 EL Wasser und erhielt einen violetten Saft. Dazu schnitt ich vier Streifen aus weißem Kaffeefilter. Das Wasser war etwa 35 °C warm (handwarm). In jedes Glas kamen 25 mL Wasser. Pro Glas nahm ich einen sauberen Löffel und einen Timer.\n\n| Glas | Inhalt | Streifen quer über der Öffnung, dicht über der Flüssigkeit, ohne Kontakt | Farbe vorher | Farbe nach 3 min |\n| --- | --- | --- | --- | --- |\n| 1 | nur Wasser | ja | violett | violett |\n| 2 | Messerspitze (ca. 0,5 g) Gelatine | ja | violett | violett |\n| 3 | Messerspitze (ca. 0,5 g) Natron | ja | violett | violett |\n| 4 | Messerspitze (ca. 0,5 g) Hirschhornsalz, zuletzt und abseits angesetzt | ja | violett | blau |\n\n**Was schiefging:**\n- Beim ersten Streifen über Glas 4 geriet beim Auflegen ein Spritzer auf das Papier. Der Fleck wurde sofort blau.\n- Ich verwarf diesen Streifen. Mit einem neuen, spritzerfreien Streifen und frischem Ansatz wurde das Papier nach 3 min gleichmäßig blau. Gewertet habe ich nur den zweiten Streifen.\n- Bei Glas 3 hätte ein Spritzer ebenfalls Blau gegeben und mich getäuscht. Ich habe darum besonders auf den Abstand geachtet.\n\n**Auswertung:** Nein, es reicht nicht, dass die Lösung darunter basisch ist.\n- Natron ergibt eine schwach basische Lösung. Trotzdem blieb der Streifen violett.\n- Natron besteht aus Na⁺- und HCO₃⁻-Ionen. Sie sind nicht flüchtig und verlassen die Lösung nicht. Zum Papier kommt keine Base.\n- Hirschhornsalz gibt schon in warmem Wasser Ammoniak ab: NH₄HCO₃ → NH₃ + CO₂ + H₂O. Das Gas NH₃ steigt zum Streifen auf und löst sich im feuchten Saft.\n- Dort gilt NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Der Saft wird basisch und färbt sich blau.\n- Gelatine ist ein Protein und setzt in handwarmem Wasser keine nachweisbare Menge NH₃ frei. Auch Wasser tut das nicht, beide blieben violett.\n- Das Papier zeigt also ein flüchtiges basisches Gas an und nicht den pH-Wert der Lösung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Wo ist die Kette gerissen?“ mit **20 von 20 Punkten** bestanden (Bestehensgrenze: 17). Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| A1: Planung und Kontrollen | 4/4 | Die Tabelle, die gleichen Bedingungen je Reihe und die Begründung der Kontrollen stimmen. Dein Argument, warum Serin neben dem Protein nötig ist, entspricht der Musterlösung. |\n| A2: Schnittstellen | 4/4 | Du hast die Schnitte nach dem 2., 4. und 6. Baustein hergeleitet. Dazu hast du die Cu²⁺-Koordination über die N-Atome erklärt und das Blauviolett der Dipeptide mit ihren freien Aminogruppen begründet. |\n| A3: Ammoniumnachweis | 4/4 | Du hast die Positivprobe mit einer Ammoniumsalzlösung angesetzt und die Ionengleichung NH₄⁺ + OH⁻ → NH₃ + H₂O angegeben. Außerdem hast du erkannt, dass die Salzlösung allein das Blau der Würze erklärt und ein Beitrag des Proteinabbaus offenbleibt. |\n| B: Filter | 4/4 | Du hast Ninhydrin nicht als Proteinbeweis gewertet und ein konkretes Gegenbeispiel genannt. Für den zweiten Filter hast du richtig wieder Blauviolett vorhergesagt. Deinen Biuret-Vorschlag als besseren Test fand ich gut. |\n| C: Gasnachweis | 4/4 | Das Rohprotokoll hat Mengen, Streifenlage, Zeiten, Farben und den verworfenen Streifen mit Begründung. Auch der Vergleich von Natron und Hirschhornsalz stimmt: Entscheidend ist ein flüchtiges Gas, nicht die Basizität der Lösung. |\n\nDamit sind alle vier Ziele der Einheit „Proteine nachweisen“ gemeistert.\n\nAktuell ist kein weiteres Lernziel aktiv, und die Rückmeldung nennt auch kein nächstes. Willst du hier eine Pause machen oder noch Fragen zur Prüfung besprechen? Wenn du weiterlernen möchtest, sag es mir, dann schaue ich nach dem nächsten Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3c224e0f-6ed7-5317-977d-d2db12cd0b0c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c224e0f-6ed7-5317-977d-d2db12cd0b0c",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c224e0f-6ed7-5317-977d-d2db12cd0b0c",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 61.5
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe nur noch eine offene Frage: Beim Ammoniumnachweis habe ich geschrieben, dass eine Probe aus Protein und derselben Salzlösung ohne Abbau fehlt. Wäre das die richtige Kontrolle, oder gäbe es noch eine bessere?\n\nDanach möchte ich gern weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Zu deiner Frage: Deine Kontrolle ist richtig. Es gibt aber eine, die noch sauberer ist.\n\n**Warum deine Kontrolle gut ist:** Du setzt Protein und dieselbe Salzlösung an, aber ohne Abbau. So siehst du, was die Salzlösung allein beiträgt, auch wenn Protein im Glas ist. Nur wenn die Würze deutlich stärker reagiert als diese Probe, kann der Abbau eine Quelle sein.\n\n**Eine bessere Kontrolle:**\n- **Gleiche Bedingungen:** Das Protein wird mit denselben Mengen, derselben Zeit und derselben Temperatur angesetzt wie die Würze. Nur die Spaltung bleibt weg, zum Beispiel ohne den spaltenden Zusatz.\n- **Mehrere Ansätze:** Du prüfst mindestens zwei Salzmengen. Das Ammonium der Salzlösung ist sonst als Störgröße schwer vom Abbau-Ammonium zu trennen.\n- **Nicht nur ablesen:** Du hältst das Papier mit einem Vergleichsstreifen daneben und notierst die Farbe nach fester Zeit. Wenn die Würze nur wenig stärker ist als die Kontrolle, solltest du die Aussage vorsichtig formulieren.\n\nEine Einschränkung: Wenn beide Gläser sofort tiefblau werden, ist der Test gesättigt. Dann siehst du keinen Unterschied mehr. Verdünnen wäre in diesem Fall die Lösung.\n\n**Wie es weitergeht:** Alle vier Ziele dieser Einheit sind gemeistert, und aktuell ist kein weiteres Lernziel offen. Das System bietet jetzt eine Auswahl an Lernbereichen an:\n\n- Proteine und Enzyme\n- Erweiterungen ohne festes Halbjahr\n- Sekundarstufe II\n- Chemie (zwei Einträge)\n\nWelchen Bereich möchtest du als Nächstes? Wenn du nichts bestimmtes im Sinn hast, empfehle ich „Proteine und Enzyme“, weil du dort thematisch direkt weitermachst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das macht die Kontrolle für mich klarer. Besonders die gleichen Bedingungen und die zwei Salzmengen leuchten mir ein. Den Hinweis mit der Sättigung merke ich mir auch, dann verdünne ich, wenn beide Gläser sofort tiefblau werden.\n\nIch möchte gern weiterlernen und wähle „Proteine und Enzyme“, so wie du es empfiehlst.",
+   "coach": [
+    "Dein aktives Lernziel: Elektrophoreseergebnisse von Aminocarbonsäuren auswerten\n\nAuf einer Dose Sportpulver stehen Alanin und Leucin. Im Schullabor siehst du nach dem Anfärben in der Spur des Pulvers nur einen Fleck. Fehlt eine der beiden Aminosäuren?\n\n**Der Versuch**\n- Drei Tropfen sitzen nebeneinander auf feuchtem Papier. In der Mitte startet das gelöste Pulver, außen laufen reines Alanin und reines Leucin als **Referenzen** mit.\n- Ein Puffer hält den pH-Wert im Papier nahezu konstant. An den Enden liegt Spannung an: links der Minuspol, rechts der Pluspol. Die Flüssigkeit selbst strömt nicht.\n- Das Trennprinzip heißt **Elektrophorese**: Du wählst den pH-Wert so, dass die Teilchen im Feld verschieden wandern.\n\n**Die Regel**\n- Vergleiche den pH-Wert mit dem **isoelektrischen Punkt (pI)**.\n- pH < pI: Die Teilchen sind im Mittel positiv und wandern nach links zum Minuspol.\n- pH > pI: Die Teilchen sind im Mittel negativ und wandern nach rechts zum Pluspol.\n- pH = pI: Die mittlere Ladung ist null. Der Fleck kann breiter werden, seine Mitte bleibt am Start.\n- Je stärker die mittlere Ladung, desto schneller wandern die Teilchen, wenn sie gleich stark gebremst werden. Auch Größe und die Anziehung durch das Papier spielen mit. Die Strecke lässt sich aus dem pI allein nicht ablesen.\n\n**Das Beispiel**\n- Bei pH 6,0 haben Alanin und Leucin beide einen pI von rund 6,0, weil ihre unpolaren Seitenketten keine Protonen aufnehmen oder abgeben. Beide Referenzen bleiben am Start, und im einen Fleck des Pulvers können beide stecken. Es muss nichts fehlen.\n- Bei pH 9,8 wandern beide zum Pluspol. Erst wenn die Referenzen getrennt laufen, kannst du prüfen, ob die Probe an beiden Stellen einen Fleck zeigt.\n- Gleiche Strecke allein beweist nie, dass es derselbe Stoff ist.\n\n**Aufgabe: Zwei Flecken auf derselben Seite**\n\nEin Labor prüft eine Lösung auf Serin und Methionin. Beide haben einen pI von rund 5,7. Serin trägt den Rest –CH₂–OH, Methionin den Rest –CH₂–CH₂–S–CH₃. Keiner der Reste tauscht hier Protonen mit Wasser aus.\n\nIm Beispiellauf bei pH 9,4 liegt der Pluspol **links**. Alle Proben starten auf derselben Linie und laufen gleich lange. Serin läuft 16 mm, Methionin 10 mm. Die Probe zeigt schmale Flecken bei 10 mm und 16 mm auf derselben Seite wie die Referenzen.\n\n1. Auf welcher Seite liegen die Flecken? Begründe mit dem pH-Wert und der mittleren Ladung.\n2. Erkläre mit den Seitenketten, weshalb die verschiedenen Strecken trotz fast gleicher isoelektrischer Punkte möglich sind.\n3. Welche Zuordnung liegt nahe? Alle Flecken stammen von Aminosäuren, und jede reine Aminosäure gibt hier genau einen Fleck. Was weißt du damit über die Zahl der Aminosäuren in der Probe?\n4. Prüfe den Vorschlag, den Lauf bei pH 5,7 zu wiederholen, um die Zuordnung zu sichern.\n\nBeginne gern mit Teil 1. Wenn dir etwas unklar ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:caa040d3-6687-5619-8032-7811606ded5e"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f7f35d71-927a-511c-a49e-65a66794a9bc"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 2.6
+   }
+  }
+ ]
+}

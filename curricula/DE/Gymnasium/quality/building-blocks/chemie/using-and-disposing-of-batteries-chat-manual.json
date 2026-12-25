@@ -1,0 +1,1382 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d156b43f-1109-51ef-b3ab-1a51e0aa023b",
+ "label": "using-and-disposing-of-batteries",
+ "title": "Batterien nutzen und entsorgen",
+ "taskId": "79a44e19-8592-5ec2-92de-b260c2c7801a",
+ "contentSha256": "sha256:c5e72d3dffc7519ec5d50d08f11e17e9ca837b505aa69194ab31bc1a7ca9706a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order using-and-disposing-of-batteries: goals outside the block became active before its closing task: c5394fb8-9411-5533-b2af-831c4c67b4be, 4238e88b-7d6c-5eef-b94f-d6d87659649e",
+  "turn 0: working note in German before set_skillpilot_active_goal: \"Es gibt genau ein Ziel im Frontier, also aktiviere ich es.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:da5232de69ede044819b47659d375083d2741a8f94b92d224b30c2c16dddfd2a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-cd9e18a8",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "using-and-disposing-of-batteries"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 23,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-cd9e18a8/manual/walk-manual-transcript-23.json",
+   "finalSha256": "sha256:8e204b3516de1185ef868a32f890f32aa99d48d01a0f392c9e27886c91a790e5",
+   "sha256": "sha256:b89df54b44559621b3aa8235f98a907a8a7ada4543e608b5ad95057e1e31a182",
+   "bytes": 90291,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 23,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f54b2c33-11f1-571f-aa1c-cf969cc141c4",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "c5394fb8-9411-5533-b2af-831c4c67b4be",
+    "4238e88b-7d6c-5eef-b94f-d6d87659649e"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "79a44e19-8592-5ec2-92de-b260c2c7801a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2a95b97f6274b40fdd42fee45df273962e4602aa23cc644bcc082ec6d6179195",
+    "rubricRevision": "sha256:0579d52473aecd36a9da82f862eb8ac2cacf3e334a5a92e3af45e4240bc03221",
+    "fingerprint": "sha256:1ebe8274bda620785b5ce8c07b0ec6c1f3c47500411375d1d5a25e8086fd01f3",
+    "passedAt": "2026-12-24T19:17:03.932906Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 18,
+   "taskCoverage": 1,
+   "handedInTurn": 19,
+   "evaluatedInTurn": 19,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 19,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 19,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2a95b97f6274b40fdd42fee45df273962e4602aa23cc644bcc082ec6d6179195",
+    "rubricRevision": "sha256:0579d52473aecd36a9da82f862eb8ac2cacf3e334a5a92e3af45e4240bc03221",
+    "fingerprint": "sha256:1ebe8274bda620785b5ce8c07b0ec6c1f3c47500411375d1d5a25e8086fd01f3",
+    "passedAt": "2026-12-24T19:17:03.932906Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "toTitle": "Spannungsreihen nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 22,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "f54b2c33-11f1-571f-aa1c-cf969cc141c4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "c5394fb8-9411-5533-b2af-831c4c67b4be",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "79a44e19-8592-5ec2-92de-b260c2c7801a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "set_skillpilot_active_goal",
+   "text": "Es gibt genau ein Ziel im Frontier, also aktiviere ich es."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:11:45.660Z",
+   "endedAt": "2026-12-24T19:13:03.017Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:13:03.789Z",
+   "endedAt": "2026-12-24T19:18:01.734Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c8844ac6-c414-5a0e-9fcd-7d0a82177d09": "Primärzellen und Batterietypen fachlich beurteilen",
+  "f9e6d689-6e59-59a4-9f21-8c2d44413244": "Entsorgung und Recycling von Batterien und Akkumulatoren bewerten",
+  "f54b2c33-11f1-571f-aa1c-cf969cc141c4": "Gewinnung seltener Metalle für Spannungsquellen diskutieren",
+  "79a44e19-8592-5ec2-92de-b260c2c7801a": "Vierzehn Tage am Arm",
+  "c5394fb8-9411-5533-b2af-831c4c67b4be": "Übung: Entsorgung und Recycling von Batterien und Akkumulatoren bewerten",
+  "8be14f15-2258-58e6-ae4e-38953f5d0570": "Spannungsreihen nutzen",
+  "4238e88b-7d6c-5eef-b94f-d6d87659649e": "Übung: Gewinnung seltener Metalle für Spannungsquellen diskutieren",
+  "f81fdd93-360c-5863-8a5a-ac3bf86abc85": "Strom für ein Herz"
+ },
+ "cost": {
+  "coachUsd": 1.3121,
+  "learnerUsd": 0.7065,
+  "totalUsd": 2.0186
+ },
+ "startedAt": "2026-12-24T19:11:45.660Z",
+ "finishedAt": "2026-12-24T19:18:01.734Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Es gibt genau ein Ziel im Frontier, also aktiviere ich es.",
+    "Dein aktives Lernziel: Primärzellen und Batterietypen fachlich beurteilen\n\nWillkommen zurück! Wir starten mit einer Alltagsfrage. Im Autoschlüssel steckt eine Knopfzelle mit nur 3 g, die 3 V liefert. Die dicke Taschenlampenbatterie wiegt 140 g und liefert nur 1,5 V. **Wie kommt die kleine Zelle auf mehr Spannung?**\n\nSchreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich es dir auch direkt.\n\nDer Kern in Kürze:\n- Beide sind galvanische Zellen mit einem Donator am Minuspol und einem Akzeptor am Pluspol.\n- In der Alkali-Mangan-Zelle ist Zink der Donator (Zn + 2 OH⁻ → ZnO + H₂O + 2 e⁻). Mangandioxid (MnO₂) ist der Akzeptor.\n- In der Knopfzelle ist Lithium der Donator, der Akzeptor ist wieder MnO₂ (Li + MnO₂ → LiMnO₂). Lithium gibt Elektronen leichter ab als Zink.\n- Die Spannung hängt von beiden Elektrodenreaktionen und vom Elektrolyten ab. Mehr Material hält die Lampe länger am Leuchten, erhöht für sich allein aber die Spannung nicht.\n\nDanach schauen wir uns an, wie man Batterietypen technisch und gesellschaftlich beurteilt, zum Beispiel bei Preis, Kälte, Umwelt und Sicherheit. Dafür gibt es eine Übungsaufgabe mit einer Wildkamera im Winter. Möchtest du zuerst deine Idee zur Spannung nennen oder gleich zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c8844ac6-c414-5a0e-9fcd-7d0a82177d09"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c8844ac6-c414-5a0e-9fcd-7d0a82177d09"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass es am Material liegt: Lithium gibt Elektronen noch leichter ab als Zink, deshalb ist der Unterschied zwischen den beiden Polen größer und die Spannung höher. Die Größe der Zelle ist dafür wohl egal, sie bestimmt nur, wie lange die Zelle hält. Stimmt das so?",
+   "coach": [
+    "Ja, das stimmt im Kern. Du hast zwei Dinge richtig erkannt:\n\n- **Material:** Lithium gibt Elektronen leichter ab als Zink. Dadurch ist der Unterschied zwischen Minus- und Pluspol größer, und die Spannung steigt.\n- **Größe:** Mehr Material verlängert die Laufzeit, erhöht aber für sich allein die Spannung nicht.\n\nEine Ergänzung: Die Spannung hängt von beiden Elektroden ab, nicht nur vom Donator. Hier ist der Akzeptor in beiden Zellen MnO₂, deshalb macht der Donator den Unterschied. Auch der Elektrolyt spielt mit hinein. Das brauchst du gleich bei Teil 2 der Aufgabe.\n\n**Aufgabe: Wo nachts der Luchs vorbeikommt**\n\nIm Bergwald filmt eine Wildkamera nachts Luchse. Es wird dort bis zu −25 °C kalt, und der Weg dorthin dauert zu Fuß zwei Stunden. Kamera und Küchenuhr sind für beide Primärzellen geeignet. Hier sind die gerundeten Daten zweier Modelle. In Zelle B läuft insgesamt diese Reaktion ab:\n\n4 Li + FeS₂ → Fe + 2 Li₂S\n\n| | Zelle A | Zelle B |\n| --- | --- | --- |\n| Stoffe | Zink und Mangandioxid | Lithium und Eisendisulfid, FeS₂ |\n| Nennspannung (aufgedruckter Richtwert) | 1,5 V | 1,5 V |\n| Masse | 23 g | 15 g |\n| arbeitet zwischen | −18 °C und 55 °C | −40 °C und 60 °C |\n| Preis (Beispiel) | 0,50 Euro | 2,50 Euro |\n\n1. Übertrage den Bau einer galvanischen Zelle auf Zelle B. Nenne Donator, Akzeptor, Minuspol und Pluspol und gib die Reaktion am Minuspol an. Welchen Weg nehmen die Elektronen, welchen die Ionen, und wozu dient der Separator?\n2. Lithium ist viel unedler als Zink. Trotzdem haben beide Zellen dieselbe Nennspannung. Wie kann das sein?\n3. Welche Zelle nimmst du im Winter für die Wildkamera, welche für eine Küchenuhr? Beurteile beide Male mit einem technischen und einem gesellschaftlichen Grund, etwa Preis, Arbeit, Umwelt oder Sicherheit.\n\nNimm dir Zeit und antworte in deinen eigenen Worten. Wenn du bei einem Teil hängst, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Aufbau von Zelle B**\n\n- Donator: Lithium (Li). Akzeptor: Eisendisulfid (FeS₂).\n- Minuspol: Lithium-Elektrode. Pluspol: FeS₂-Elektrode.\n- Reaktion am Minuspol: Li → Li⁺ + e⁻. Für die Gesamtgleichung 4 Li + FeS₂ → Fe + 2 Li₂S heißt das: 4 Li → 4 Li⁺ + 4 e⁻.\n- Am Pluspol nehmen FeS₂ und die Elektronen auf: FeS₂ + 4 e⁻ → Fe + 2 S²⁻. Die S²⁻ bilden mit den Li⁺ dann Li₂S. Die Ladungen stimmen: 4 e⁻ links, 2 · (2−) = 4− rechts.\n- Elektronen laufen außen über den Verbraucher (Kamera) vom Minuspol zum Pluspol.\n- Ionen wandern im Elektrolyten: Li⁺ zum Pluspol, S²⁻ bzw. Anionen zum Minuspol. So bleibt der Stromkreis geschlossen.\n- Separator: Er trennt die beiden Elektroden räumlich, damit kein direkter Kurzschluss entsteht. Er lässt aber die Ionen durch.\n\n**Teil 2: Gleiche Nennspannung**\n\nDie Spannung hängt von beiden Elektroden ab, nicht nur vom Donator. Lithium ist zwar unedler als Zink, aber der Akzeptor ist ein anderer: FeS₂ nimmt Elektronen weniger stark auf als MnO₂. Der größere Donator-Vorteil wird also durch den schwächeren Akzeptor ausgeglichen, und die Differenz beider Elektroden ist am Ende ähnlich, nämlich etwa 1,5 V. Auch der Elektrolyt ist anders. Außerdem ist 1,5 V ein aufgedruckter Richtwert, die tatsächliche Spannung kann etwas abweichen.\n\n**Teil 3: Auswahl**\n\n*Wildkamera im Winter:* Zelle B.\n- Technisch: Sie arbeitet bis −40 °C, Zelle A nur bis −18 °C. Bei −25 °C würde A wohl ausfallen. B ist außerdem leichter (15 g statt 23 g), das hilft beim zweistündigen Aufstieg.\n- Gesellschaftlich: Weniger Arbeit und weniger Ausfälle. Man muss nicht so oft hochlaufen, um Batterien zu wechseln, und stört die Tiere seltener. Der Preis (2,50 € statt 0,50 €) ist hier kein starkes Gegenargument. Ein Nachteil ist, dass Lithium ein Rohstoff mit Umweltkosten ist.\n\n*Küchenuhr:* Zelle A.\n- Technisch: In der Küche hat es etwa 20 °C, das liegt im Bereich von A. Die Kälte-Vorteile von B braucht man nicht.\n- Gesellschaftlich: A ist deutlich billiger (0,50 € statt 2,50 €). Der Wechsel ist einfach, und die Uhr verbraucht wenig. Man sollte die leere Zelle aber zur Batteriesammelstelle bringen, damit die Rohstoffe recycelt werden.\n\nBei Teil 2 bin ich mir nicht ganz sicher, ob die Begründung mit dem schwächeren Akzeptor so stimmt. Das ist mein Stand.",
+   "coach": [
+    "Sehr gut, das Ziel „Primärzellen und Batterietypen fachlich beurteilen“ ist aus meiner Sicht gemeistert und gespeichert.\n\n**Teil 1:** Du hast Donator (Li), Akzeptor (FeS₂), Pole und die Reaktion am Minuspol richtig angegeben. Die Ladungsbilanz am Pluspol (FeS₂ + 4 e⁻ → Fe + 2 S²⁻) stimmt. Auch die Wege von Elektronen (außen über den Verbraucher) und Ionen (im Elektrolyten) sowie die Aufgabe des Separators hast du richtig beschrieben.\n\n**Teil 2:** Deine Begründung ist richtig, du musst dir nicht unsicher sein. Die Spannung entsteht aus dem Zusammenspiel beider Elektrodenreaktionen. Der stärkere Donator Lithium wird durch den schwächeren Akzeptor FeS₂ im Vergleich zu MnO₂ ausgeglichen. Dass 1,5 V nur ein Richtwert ist, passt ebenfalls.\n\n**Teil 3:** Du hast für beide Geräte eine Zelle gewählt und jeweils technisch und gesellschaftlich begründet. Dabei hast du den Temperaturbereich, die Masse, den Preis, den Aufwand und das Recycling einbezogen.\n\nAls Nächstes stehen zwei Themen zur Wahl:\n- Entsorgung und Recycling von Batterien und Akkumulatoren bewerten\n- Gewinnung seltener Metalle für Spannungsquellen diskutieren\n\nMöchtest du mit einem davon weitermachen (und mit welchem), oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f9e6d689-6e59-59a4-9f21-8c2d44413244"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Es stehen zwei Themen zur Wahl, und dafür brauche ich deine Entscheidung:\n\n1. **Entsorgung und Recycling von Batterien und Akkumulatoren bewerten.** Hier diskutierst du an Beispielen, was mit Batterien nach dem Gebrauch geschieht, und bewertest die Umweltfolgen.\n2. **Gewinnung seltener Metalle für Spannungsquellen diskutieren.** Hier geht es um die Rohstoffgewinnung für Batterien und Akkus, ebenfalls an Beispielen.\n\nWelches möchtest du zuerst, 1 oder 2?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entsorgung und Recycling von Batterien und Akkumulatoren bewerten\n\nDu hast zweimal „weiter“ geschrieben, ohne eines der beiden Themen zu nennen. Deshalb habe ich das erste genommen. Das zweite, die Gewinnung seltener Metalle, kannst du jederzeit danach wählen.\n\n**Einstieg:** Auf der leeren Batterie aus deiner Fernbedienung siehst du eine durchgestrichene Mülltonne. Was kann an ihr noch schaden oder nützen? Viele denken, das Metall einer leeren Batterie sei weg. Stimmt das?\n\nEin Beispiel dazu: 4 g Zink reagieren in einer Alkali-Mangan-Zelle zu Zinkoxid. Auf jedes Zinkatom (65 u) kommt ein Sauerstoffatom (16 u), also 4 g · 81/65 ≈ 5 g ZnO. Das Zink ist also nicht verschwunden, es steckt jetzt im Oxid. Bleibt die Zelle dicht, wiegt sie leer genauso viel wie voll.\n\nWas danach passiert, hängt vom Entsorgungsweg ab:\n- **Restmüll und Verbrennung:** Zink verteilt sich in Schlacke und Filterstaub, das erschwert die Rückgewinnung. Zerquetschte Akkus können Feuer fangen.\n- **Sammelstelle und Recycling:** Aus ZnO lässt sich mit Kohlenstoff im heißen Ofen wieder Zink gewinnen (ZnO + C → Zn + CO). Das kostet Energie, kann aber Zink aus neuem Erz ersetzen.\n- **Sammelquote:** In Deutschland lag sie 2024 bei 53,8 %. Das ist ein Wert für die Masse. Wie viel eines einzelnen Metalls ankommt, sagt sie nicht.\n\n**Aufgabe: Der Schrauber in der Schublade**\n\nEin alter Akkuschrauber liegt seit drei Jahren in der Schublade. In seinem Akku stecken Cobalt, Nickel, etwas Lithium und eine brennbare Flüssigkeit.\n\n1. Vergleiche drei Wege: Der Akku bleibt in der Schublade, er kommt in den Restmüll, oder er geht zur Sammelstelle. Was wird jeweils aus den Metallen, und welche Folge hat das für die Umwelt oder für Menschen?\n2. Nimm an, in allen alten Akkuschraubern zusammen stecken 1000 kg Cobalt. Alle Akkus im Beispiel enthalten gleich viel Cobalt. Zunächst werden 54 % der Akkus gesammelt, und der Betrieb gewinnt 90 % des Cobalts daraus zurück.\n   - Vorschlag A: Der Betrieb verbessert seinen Ofen und schafft 95 %.\n   - Vorschlag B: Die Sammlung steigt auf 73 %, entsprechend dem EU-Sammelziel für Gerätebatterien Ende 2030.\n   - Die jeweils andere Quote bleibt gleich.\n\n   Wie viel Cobalt kommt anfangs und bei jedem Vorschlag zurück? Womit sollte man anfangen, um möglichst viel Cobalt zurückzugewinnen?\n3. Jemand sagt: „Recycling braucht selbst Energie und Chemikalien. Dann kann man die Akkus auch gleich wegwerfen.“ Bewerte den Satz anhand der Umweltfolgen. Was wäre noch besser als Recycling?\n\nAntworte gern in deinen eigenen Worten. Wenn du bei einem Teil hängst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f54b2c33-11f1-571f-aa1c-cf969cc141c4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Lerneinheit! Das Ziel „Primärzellen und Batterietypen fachlich beurteilen“ ist gespeichert. Bis zum nächsten Mal, schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Entsorgung und Recycling von Batterien und Akkumulatoren bewerten\n\nSchön, dass du weitermachst. Heute geht es darum, den Weg einer leeren Batterie oder eines Akkus zu bewerten. Dabei zählen die Umweltfolgen und auch ein bisschen Rechnen.\n\n**Zum Einstieg:** Auf der leeren Batterie aus deiner Fernbedienung ist eine durchgestrichene Mülltonne. Was kann an ihr noch schaden oder nützen? Schreib mir kurz deine erste Idee. Wenn du unsicher bist, erkläre ich dir die Grundlagen an einem Beispiel.\n\nDanach kommt eine Übung, die alles verbindet:\n\n**Der Schrauber in der Schublade**\nEin alter Akkuschrauber liegt seit drei Jahren in der Schublade. In seinem Akku stecken Cobalt, Nickel, etwas Lithium und eine brennbare Flüssigkeit.\n\n1. Vergleiche drei Wege: Der Akku bleibt in der Schublade, er kommt in den Restmüll, oder er geht zur Sammelstelle. Was wird jeweils aus den Metallen, und welche Folge hat das für die Umwelt oder für Menschen?\n2. Nimm an, in allen alten Akkuschraubern zusammen stecken 1000 kg Cobalt. Alle Akkus im Beispiel enthalten gleich viel Cobalt. Zunächst werden 54 % der Akkus gesammelt, und der Betrieb gewinnt 90 % des Cobalts daraus zurück.\n   - Vorschlag A: Der Betrieb verbessert seinen Ofen und schafft 95 %.\n   - Vorschlag B: Die Sammlung steigt auf 73 %, entsprechend dem EU-Sammelziel für Gerätebatterien Ende 2030.\n   - Die jeweils andere Quote bleibt gleich.\n\n   Wie viel Cobalt kommt anfangs und bei jedem Vorschlag zurück? Womit sollte man anfangen, um möglichst viel Cobalt zurückzugewinnen?\n3. Jemand sagt: „Recycling braucht selbst Energie und Chemikalien. Dann kann man die Akkus auch gleich wegwerfen.“ Bewerte den Satz anhand der Umweltfolgen. Was wäre noch besser als Recycling?\n\nFang gern mit der Frage zur Fernbedienungsbatterie an oder gleich mit der Übung."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f54b2c33-11f1-571f-aa1c-cf969cc141c4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, in der Batterie stecken Schwermetalle und andere Stoffe, die giftig sein und die Umwelt verschmutzen können, wenn sie im Müll oder in der Natur landen. Nützlich ist, dass man die Metalle zurückgewinnen und wiederverwenden kann.",
+   "coach": [
+    "Das ist ein guter Start. Du hast beide Seiten genannt: Schaden durch Giftstoffe und Nutzen durch Rückgewinnung.\n\nZwei Punkte kann ich ergänzen:\n\n- **Das Metall ist nicht „weg“.** Wenn eine Batterie leer ist, steckt das umgesetzte Zink als Zinkoxid noch in der Zelle. Sie wiegt leer genauso viel wie voll. Aus 4 g Zink werden rund 5 g Zinkoxid, weil der Sauerstoff schon in der Zelle war. Deshalb lohnt sich das Sammeln auch bei „leeren“ Batterien.\n- **Der Weg entscheidet.** Im Restmüll kann sich Zink in Schlacke und Filterstaub verteilen. Das erschwert die Rückgewinnung. Zu viele gelöste Zink-Ionen im Bach schaden Algen und Wasserflöhen. Viele Akkus enthalten außerdem Lithiumverbindungen und eine brennbare Flüssigkeit. Wird ein Akku im Müllauto zerquetscht, kann er Feuer fangen.\n\nJetzt bist du dran mit der Übung „Der Schrauber in der Schublade“. Sie hat drei Teile. Ich fasse sie hier noch einmal zusammen:\n\n1. Vergleiche drei Wege: Schublade, Restmüll, Sammelstelle. Was wird jeweils aus den Metallen, und welche Folge hat das für Umwelt oder Menschen?\n2. Rechne den Cobalt-Rücklauf aus (1000 kg Cobalt insgesamt). Verglichen werden der Ausgangsfall (54 % gesammelt, 90 % zurückgewonnen), Vorschlag A (Ofen schafft 95 %) und Vorschlag B (Sammlung steigt auf 73 %). Womit sollte man anfangen?\n3. Bewerte den Satz „Recycling braucht selbst Energie und Chemikalien, dann kann man die Akkus auch gleich wegwerfen.“ Was wäre noch besser als Recycling?\n\nAntworte am besten in deinen eigenen Worten und schreib deinen Rechenweg dazu. Du kannst alle Teile auf einmal bearbeiten oder einen nach dem anderen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich mache alle drei Teile auf einmal.\n\n**1. Drei Wege**\n- **Schublade:** Die Metalle (Cobalt, Nickel, Lithium) bleiben im Akku, sind aber nicht nutzbar. Nach Jahren kann der Akku tiefentladen sein oder undicht werden. Die brennbare Flüssigkeit kann auslaufen oder sich entzünden. Das ist ein Brandrisiko für Menschen im Haushalt.\n- **Restmüll:** Der Akku kann im Müllauto oder in der Sortieranlage zerquetscht werden und Feuer fangen. Bei der Verbrennung verteilen sich die Metalle auf Schlacke und Filterstaub, und die Rückgewinnung wird schwer. Auf einer Deponie können Metall-Ionen ausgewaschen werden und ins Grundwasser oder in Bäche gelangen. Das schadet dort Lebewesen.\n- **Sammelstelle:** Die Akkus werden getrennt gesammelt und fachgerecht recycelt. Cobalt und Nickel kommen zu einem großen Teil zurück in den Kreislauf, und man muss weniger neu abbauen. Das Brandrisiko ist besser kontrolliert.\n\n**2. Rechnung**\nRücklauf = Gesamtmenge · Sammelquote · Rückgewinnungsquote\n- Anfang: 1000 kg · 0,54 · 0,90 = 486 kg\n- Vorschlag A: 1000 kg · 0,54 · 0,95 = 513 kg, also +27 kg\n- Vorschlag B: 1000 kg · 0,73 · 0,90 = 657 kg, also +171 kg\n\nProbe: 0,54 · 0,90 = 0,486 und 0,73 · 0,90 = 0,657. Das passt.\nMan sollte mit der Sammlung anfangen (B). Sie bringt 171 kg mehr, der bessere Ofen nur 27 kg. Der Grund: Was nicht gesammelt wird, kann der beste Ofen nicht zurückgewinnen. Die Sammelquote wirkt auf alle Akkus, die Ofenverbesserung nur auf die schon gesammelten.\n\n**3. Der Satz**\nDer Satz stimmt nur zum Teil. Recycling braucht wirklich Energie und Chemikalien. Aber neues Cobalt und Nickel zu gewinnen braucht auch viel Energie, Wasser und Chemikalien und zerstört Landschaften durch Bergbau. Dazu kommen schwierige Arbeitsbedingungen. Beim Wegwerfen gehen die Metalle verloren, und es kann zusätzlich Schaden durch Giftstoffe und Brände entstehen. Deshalb ist Recycling meistens besser als Wegwerfen. Noch besser ist es, Akkus gar nicht erst zu verbrauchen. Man kann Geräte lange nutzen, reparieren, einen defekten Akku austauschen, statt das ganze Gerät zu entsorgen, und Geräte weitergeben oder wiederverwenden. Erst danach kommt das Recycling.",
+   "coach": [
+    "Sehr gut gemacht. In meiner Einschätzung ist dieses Lernziel damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Drei Wege:** Du hast für Schublade, Restmüll und Sammelstelle jeweils gesagt, wo die Metalle bleiben. Du hast auch Folgen genannt: Brandrisiko, Verteilung in Schlacke und Filterstaub, Auswaschung ins Grundwasser.\n- **Rechnung:** Deine Werte stimmen: 486 kg, 513 kg und 657 kg. Dein Argument überzeugt. Die Sammelquote wirkt auf alle Akkus, der bessere Ofen nur auf die schon gesammelten. Darum kommt das Sammeln zuerst.\n- **Bewertung:** Du hast den Energieaufwand des Recyclings gegen Bergbau und Wegwerfen abgewogen. Du hast auch Vermeidung genannt: länger nutzen, reparieren, Akku tauschen und weitergeben.\n\n**Wie geht es weiter?** Als Nächstes steht „Gewinnung seltener Metalle für Spannungsquellen diskutieren“ an. Dort geht es darum, woher Cobalt, Lithium und Co. eigentlich kommen. Möchtest du damit weitermachen, oder bleibst du noch bei diesem Thema für Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9e6d689-6e59-59a4-9f21-8c2d44413244",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f54b2c33-11f1-571f-aa1c-cf969cc141c4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gewinnung seltener Metalle für Spannungsquellen diskutieren\n\nJetzt geht es um die Frage, woher die Metalle in Akkus kommen und was ihr Abbau bewirkt.\n\n**Zum Einstieg:** Im Akku eines E-Bikes stecken etwa 50 g Lithium. Woher könnte es kommen, und welche Folgen hat das? Schreib mir kurz deine Idee. Wenn du es lieber erklärt bekommen möchtest, sag Bescheid. Ich zeige dir dann zwei Wege an einem Beispiel: Sole in Chile und Gestein in Australien.\n\nDanach kommt die Übung:\n\n**Sechs Gramm Cobalt**\nRechne für einen Handyakku mit 6 g Cobalt. Nach Schätzung des US Geological Survey kamen knapp drei Viertel des 2025 geförderten Cobalts aus der Demokratischen Republik Kongo. Nimm für ein Erz dort diese Massenanteile an: 3 % Kupfer und 0,4 % Cobalt. Den größten Teil holen Maschinen aus großen Bergwerken. Einen Teil graben Menschen von Hand aus engen Stollen. Viele Familien leben davon. Aber Stollen stürzen ein, der Staub schadet der Lunge, und immer wieder arbeiten auch Kinder mit.\n\n1. Wie viel Erz muss man für einen Handyakku mindestens abbauen? Wie viel Kupfer steckt in derselben Menge?\n2. Die großen Bergwerke leben vor allem vom Kupfer. Angenommen, die Welt braucht mehr Akkus, aber weniger Kupfer. Wie könnte das die Cobaltförderung dieser Bergwerke beeinflussen? Erkläre.\n3. Ein Handyhersteller überlegt: Soll er im Kongo gar nichts mehr kaufen? Soll er nur noch Cobalt aus unabhängig geprüften Gruben kaufen? Oder soll er Akkus ohne Cobalt einbauen, die für dieselbe Energie schwerer sind? Diskutiere alle drei Möglichkeiten: Wem oder was nützt sie, wem oder was schadet sie? Welche Angabe fehlt dir noch?\n\nDu kannst gern mit der Lithium-Frage anfangen oder direkt die Übung bearbeiten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f54b2c33-11f1-571f-aa1c-cf969cc141c4",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f54b2c33-11f1-571f-aa1c-cf969cc141c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c5394fb8-9411-5533-b2af-831c4c67b4be"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f54b2c33-11f1-571f-aa1c-cf969cc141c4",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54b2c33-11f1-571f-aa1c-cf969cc141c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, das Lithium kommt aus Salzseen in Südamerika oder aus Gestein in Ländern wie Australien. Beim Abbau wird wohl viel Wasser verbraucht und die Landschaft verändert, was vor Ort Menschen und Natur belasten kann.",
+   "coach": [
+    "Das stimmt, und du hast beide Herkunftswege genannt. Ich ergänze drei Punkte:\n\n- **Lithium liegt in Verbindungen vor.** Es ist so unedel, dass es in den Lagerstätten als Li⁺-Ionen vorkommt, im Salzwasser und im Gestein.\n- **Die beiden Wege unterscheiden sich stark.**\n  - **Sole (Chile):** Man pumpt salziges Wasser aus dem Untergrund in flache Becken. Dort verdunstet es rund anderthalb Jahre lang. Zum Schluss fällt man mit Soda Lithiumcarbonat aus. Das braucht Fläche und Wasser in einer sehr trockenen Gegend. Menschen dort fürchten um ihr Grundwasser. Wie stark die Förderung die Süßwasservorräte wirklich beeinflusst, ist umstritten. Sie bringt aber auch Arbeit und Steuern.\n  - **Gestein (Australien):** Man zerkleinert das Gestein und trennt das lithiumreiche Mineral ab. Dann erhitzt man es auf rund 1000 °C und behandelt es mit Schwefelsäure. Das braucht viel Energie. Nach der Internationalen Energieagentur (2021) liegen die Treibhausgasemissionen je Tonne Lithiumcarbonat etwa dreimal so hoch wie bei der Sole. Dazu bleiben Gruben und Berge von gemahlenem Gestein zurück.\n- **Für 50 g Lithium braucht man viel Material.** Bei etwa 2 g Lithium pro Liter Sole sind es 50 g : 2 g/L = 25 L, selbst wenn man alles gewinnt. Lithium ist in der Erdkruste übrigens weit verbreitet. Es lohnt sich aber nur an wenigen Stellen, und selbst dort muss man für wenig Lithium viel Sole oder Gestein bewegen. Lithium aus alten Akkus kann einen Teil dieses Aufwands sparen.\n\nEine faire Diskussion nennt bei jedem Weg die Folge, wodurch sie entsteht, wen sie trifft und was man noch nicht weiß.\n\nJetzt bist du dran mit der Übung „Sechs Gramm Cobalt“ mit ihren drei Teilen von oben. Du kannst alle auf einmal bearbeiten. Schreib bei Teil 1 deinen Rechenweg dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54b2c33-11f1-571f-aa1c-cf969cc141c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnung**\nCobalt-Anteil im Erz: 0,4 % = 0,004\nErz = 6 g : 0,004 = 1500 g = 1,5 kg\nKupfer = 1500 g · 0,03 = 45 g\n\nProbe: 1500 g · 0,004 = 6 g. Das passt.\nMan muss mindestens 1,5 kg Erz abbauen (mindestens, weil man in der Praxis nicht alles Cobalt gewinnt). Im selben Erz stecken 45 g Kupfer, also gut siebenmal so viel Kupfer wie Cobalt (45 : 6 = 7,5).\n\n**2. Weniger Kupfer, mehr Akkus**\nDie großen Bergwerke leben vor allem vom Kupfer. Cobalt ist dort ein Nebenprodukt, das mit dem Kupfer im Erz steckt. Wenn die Welt weniger Kupfer braucht, sinkt der Preis oder die Nachfrage nach Kupfer. Dann bauen die Bergwerke weniger Erz ab, und damit fällt auch weniger Cobalt an, obwohl man mehr Cobalt bräuchte. Die Cobaltförderung dieser Bergwerke hängt also vom Kupfer ab und nicht nur von den Akkus. Das Cobalt wird dann knapper und teurer. Das könnte den Anreiz erhöhen, mehr Cobalt aus anderen Quellen zu holen, zum Beispiel aus Kleinbergbau von Hand, oder alte Akkus zu recyceln.\n\n**3. Die drei Möglichkeiten des Herstellers**\n- **Nichts mehr im Kongo kaufen:** Das nützt dem Hersteller für sein Image, weil er keine Kinderarbeit im Lieferweg riskiert. Es schadet aber vielen Familien, die vom Cobaltabbau leben, denn sie verlieren Einkommen. Die Probleme (einstürzende Stollen, Kinderarbeit) verschwinden nicht, weil andere Käufer das Cobalt weiter abnehmen. Der Kongo liefert knapp drei Viertel des Cobalts, deshalb ist ein Ausweichen schwierig.\n- **Nur Cobalt aus unabhängig geprüften Gruben:** Das nützt den Arbeitern dort, wenn Sicherheit, Schutz vor Staub und das Verbot von Kinderarbeit wirklich kontrolliert werden. Der Hersteller bekommt ein besseres Lieferkettenbild. Es kostet mehr, und es hilft nur den Gruben, die geprüft werden. Ungeprüfte Gruben könnten ihr Cobalt an andere verkaufen, und es könnte vermischt werden.\n- **Akkus ohne Cobalt, aber schwerer:** Das nützt den Menschen und der Umwelt im Cobaltabbau und macht den Hersteller unabhängiger von einem Land. Es schadet aber den Nutzern, weil das Gerät schwerer wird, und der Mehrbedarf an Material und Transportenergie belastet die Umwelt. Außerdem fehlt dann Einkommen im Kongo. Wird dafür mehr Nickel oder Eisen gebraucht, entstehen dort neue Folgen.\n\n**Welche Angabe fehlt mir noch?** Ich weiß nicht, wie viel Prozent des Cobalts im Kongo aus Kleinbergbau stammen und wie sicher die Prüfungen wirklich sind. Auch fehlen mir die Mehrkosten und die genaue Mehrmasse der cobaltfreien Akkus sowie die Umweltfolgen der Ersatzmetalle.",
+   "coach": [
+    "Stark. Aus meiner Sicht ist dieses Lernziel damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Rechnung:** 6 g : 0,004 = 1,5 kg Erz und 45 g Kupfer. Deine Probe stimmt, und du hast richtig gesagt, dass 1,5 kg nur das Minimum ist.\n- **Nebenprodukt:** Du hast erkannt, dass Cobalt dort am Kupfer hängt. Sinkt die Kupfernachfrage, fällt auch weniger Cobalt an, selbst wenn mehr Akkus gebraucht werden.\n- **Diskussion:** Du hast alle drei Möglichkeiten des Herstellers mit Nutzen und Schaden abgewogen. Auch deine fehlenden Angaben waren sinnvoll, zum Beispiel der Anteil des Kleinbergbaus und die Verlässlichkeit der Prüfungen.\n- **Lithium:** Du hast schon am Anfang beide Herkunftswege genannt, Salzseen und Gestein.\n\n**Wie geht es weiter?** Zur Auswahl stehen drei Prüfungsaufgaben, die auf diesen Themen aufbauen:\n- „Vierzehn Tage am Arm“\n- „Übung: Entsorgung und Recycling von Batterien und Akkumulatoren bewerten“\n- „Übung: Gewinnung seltener Metalle für Spannungsquellen diskutieren“\n\nDas sind schriftliche Aufgaben, die du allein bearbeitest. Möchtest du mit einer davon weitermachen, oder bleibst du noch bei diesem Thema für Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f54b2c33-11f1-571f-aa1c-cf969cc141c4",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f54b2c33-11f1-571f-aa1c-cf969cc141c4",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "79a44e19-8592-5ec2-92de-b260c2c7801a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Du kannst jetzt zwischen drei Prüfungsaufgaben wählen. Jede ist ein schriftlicher Fall, den du allein bearbeitest und einmal abgibst:\n\n1. **Vierzehn Tage am Arm.** Das ist ein größerer Fall. Du erschließt aus Messwerten, wie eine unbekannte Knopfzelle arbeitet, und wählst eine Zelle für ein Messpflaster. Dazu diskutierst du den Abbau von Silber, bewertest zwei Entsorgungswege und prüfst eine Behauptung über das Verbrennen.\n2. **Übung: Entsorgung und Recycling von Batterien und Akkumulatoren bewerten.** Dazu gibt es einen Papierfall. Du begründest deine fachliche Einschätzung anhand der angegebenen Bedingungen.\n3. **Übung: Gewinnung seltener Metalle für Spannungsquellen diskutieren.** Das ist derselbe Aufbau wie bei Nr. 2, nur mit dem Thema Rohstoffgewinnung.\n\nDie Nummern 2 und 3 passen direkt zu dem, was du gerade geübt hast. Welche möchtest du angehen? Sag mir einfach die Nummer oder den Titel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich möchte Nr. 2 machen: „Übung: Entsorgung und Recycling von Batterien und Akkumulatoren bewerten“.",
+   "coach": [
+    "Dein aktives Lernziel: Übung: Entsorgung und Recycling von Batterien und Akkumulatoren bewerten\n\nDas ist eine schriftliche Prüfungsaufgabe. Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder mit Hinweisen unterstützen. Es gibt maximal **6 Punkte**. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch etwas folgt.\n\n**Papierfall**\n\nP ist eine nicht wiederaufladbare Zink/Mangan-Batterie mit alkalischem Elektrolyten. Q ist ein Bleiakkumulator mit Blei(-verbindungen) und saurem Elektrolyten. Das Material ordnet unkontrolliert freigesetzte Elektrolyte und Bleiverbindungen als umweltkritisch ein.\n\nWeg U lässt die enthaltenen Stoffe unkontrolliert mit der Umwelt in Kontakt kommen. Stoffe werden nicht zurückgewonnen.\n\nWeg K erfasst beide Arten getrennt und kontrolliert. Die nachfolgende Aufbereitung gewinnt für P 60 % und für Q 90 % der jeweils enthaltenen Metallmenge zurück. Sie benötigt Energie, und die übrigen Reststoffe werden kontrolliert behandelt.\n\nBei einer neuen Variante K* werden Q-Metalle vollständig zurückgewonnen, der Energiebedarf bleibt aber positiv.\n\nDie Modellangaben beschreiben keine reale Anlage oder Handlungsanweisung.\n\n**Aufgaben**\n\n1. Diskutiere die Folgen von U und K für P **und** Q und verknüpfe Stoffangaben mit Umweltfolgen.\n2. Erkläre, was Erfassung und was tatsächliche Rückgewinnung leisten. Benenne je einen Nutzen und eine verbleibende Folge der Aufbereitung.\n3. Beurteile K gegenüber U unter diesen Angaben. Widerlege oder begrenze: „Bei Q werden viele Metalle zurückgewonnen, also ist Q-Recycling umweltneutral.“ Übertrage deine Begründung auf K*.\n\nKeine praktische Behandlung und keine Elektrodenreaktionen sind verlangt.\n\nSchick mir deine Bearbeitung, wenn du fertig bist. Du kannst sie schreiben oder sprechen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c5394fb8-9411-5533-b2af-831c4c67b4be",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5394fb8-9411-5533-b2af-831c4c67b4be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "79a44e19-8592-5ec2-92de-b260c2c7801a"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5394fb8-9411-5533-b2af-831c4c67b4be",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vierzehn Tage am Arm\n\nDas ist die große schriftliche Prüfungsaufgabe. Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich nichts prüfen, bestätigen oder mit Hinweisen unterstützen. Es gibt maximal **12 Punkte**.\n\n**Papierfall**\n\nEin Pflaster mit Sensor klebt vierzehn Tage lang am Oberarm. Es misst die Körpertemperatur von Kranken und funkt sie an ein Handy. Danach kommt ein neues. Den Strom liefert eine Knopfzelle, die fest im Pflaster sitzt. Firma, Versuchsdaten, Preise und Bergwerk sind erfunden. Solche Zelltypen gibt es. Öffne selbst nie eine Batterie.\n\n**A · Zwei Zellen zur Wahl**\n\nDas Labor der Firma prüft zwei gleich große Primärzellen. Beide reichen für die vierzehn Tage. In beiden gibt Zink die Elektronen ab. In Zelle X läuft insgesamt diese Reaktion ab:\n\n\\[\n\\mathrm{Zn+Ag_2O\\rightarrow ZnO+2\\,Ag}\n\\]\n\nZu Zelle Y fehlt das Datenblatt. Rechne im Modell mit Luft aus Stickstoff und Sauerstoff. Nur die Zellreaktion kann die Masse verändern. Dabei entsteht in Y nur ein Produkt, in dem auf ein Zinkatom ein Atom des Reaktionspartners kommt.\n\n| | Zelle X | Zelle Y |\n| --- | --- | --- |\n| Spannung | \\(1{,}55\\,\\mathrm{V}\\) | \\(1{,}4\\,\\mathrm{V}\\) |\n| Masse neu | \\(2{,}30\\,\\mathrm{g}\\) | \\(1{,}80\\,\\mathrm{g}\\) |\n| Masse nach vollständigem Entladen an der Luft | \\(2{,}30\\,\\mathrm{g}\\) | \\(1{,}96\\,\\mathrm{g}\\) |\n| Entladen in reinem Stickstoff | läuft wie an der Luft | bleibt nach wenigen Minuten stehen |\n| Preis je Stück | \\(0{,}90\\) Euro | \\(0{,}35\\) Euro |\n\n1. Erschließe aus der Massenänderung und dem Versuch in Stickstoff, wer in Y an welchem Pol Elektronen abgibt und wer sie wo aufnimmt. Woher kommt der Akzeptor? Stelle die Gesamtgleichung auf. In Y trennt ein Separator mit Elektrolytpaste das Zink von der Elektrode, an der der Akzeptor die Elektronen aufnimmt. Wozu dient dieser Aufbau? Welchen Weg nehmen die Elektronen, welchen die Ionen?\n2. Für die Hülle des Pflasters gibt es zwei Entwürfe. Der eine lässt kein Wasser und keine Luft durch und enthält praktisch keine Luft. Der andere hat feine Löcher und muss die ganze Zeit trocken bleiben. Welche Zelle in welcher Hülle empfiehlst du? Vergleiche beide Zellen mit mindestens einem technischen und einem gesellschaftlichen Argument. Denk etwa an Kranke, Kosten oder den Umgang mit seltenen Metallen. Nenne auch einen Nachteil deiner Wahl.\n3. Die Firma prüft, woher das Silber für X kommen könnte. Jede Zelle enthält \\(0{,}60\\,\\mathrm{g}\\) Silber in Silberoxid. Ein Bergwerk gewinnt aus je \\(250\\,\\mathrm{kg}\\) Erz bis zu \\(20\\,\\mathrm{g}\\) Silber sowie Blei und Zink. Der größte Teil des gemahlenen Erzes bleibt als Schlamm hinter einem Damm zurück. Aus Schwefelverbindungen im Schlamm kann mit Luft und Regen Säure entstehen, die giftige Bleiverbindungen herauslöst. Das Bergwerk ist der größte Arbeitgeber der Gegend.\n   - Wie viel Erz muss für das Silber eines Pflasters mindestens verarbeitet werden?\n   - Wäge mit deinem Ergebnis einen Nutzen des Abbaus gegen eine Folge für Umwelt oder Menschen ab. Ist der Abbau dafür vertretbar?\n   - Erkläre auch, warum eine geringere Nachfrage nach Silber den Erzabbau dort nicht im gleichen Verhältnis senken muss.\n\n**B · Wohin mit dem Pflaster?**\n\nNach vierzehn Tagen ist X fast leer. Im Probelauf gibt die Klinik die gebrauchten Pflaster an einen Fachbetrieb. Er trennt die Zellen ab und gewinnt einen großen Teil des Silbers zurück. In diesem erfundenen Forumsbeitrag geht es um die verbotene Entsorgung im Restmüll:\n\n> „Spart euch die Rückgabe. Beim Verbrennen der Kunststoffhülle entstehen Kohlenstoffdioxid und Wasser. Mit der leeren Zelle passiert dasselbe. Da bleibt nichts mehr, was schaden oder nützen könnte.“\n\nDie Hülle enthält nur Kohlenstoff, Wasserstoff und Sauerstoff.\n\n4. Bewerte den Vorschlag im Vergleich zur Rückgabe anhand der Umweltfolgen. Verfolge dazu die Atome von Zink und Silber beim Entladen und Verbrennen. Was folgt für die Rückgewinnung? Gehe von einer vollständigen Verbrennung der Hülle aus. Was stimmt am Beitrag, was nicht? Nenne auch einen Umweltnachteil der Rückgabe mit Recycling.\n\nSchick mir deine Bearbeitung, wenn du fertig bist. Du kannst sie schreiben oder sprechen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "79a44e19-8592-5ec2-92de-b260c2c7801a",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79a44e19-8592-5ec2-92de-b260c2c7801a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79a44e19-8592-5ec2-92de-b260c2c7801a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Zelle Y**\n\nRechnung: Die Masse steigt von 1,80 g auf 1,96 g, also um 0,16 g. Nur die Zellreaktion kann die Masse ändern, also nimmt Y etwas aus der Luft auf. In Stickstoff bleibt Y stehen, also kann der Stickstoff nicht der Partner sein. Es ist der Sauerstoff, der Akzeptor kommt aus der Luft. 0,16 g Sauerstoff sind 0,16 g : 16 g/mol = 0,010 mol O. Das entspricht 0,010 mol Zn, also etwa 0,65 g. Das passt dazu, dass im Produkt auf ein Zinkatom ein Sauerstoffatom kommt: ZnO.\n\n- Zink gibt am Minuspol Elektronen ab.\n- Sauerstoff aus der Luft nimmt sie am Pluspol, der Luftelektrode, auf.\n- Gesamtgleichung: 2 Zn + O₂ → 2 ZnO\n- Probe: Zn + O hat 65 u + 16 u = 81 u, und es kommen 16 u dazu. Das Massenverhältnis passt.\n- Der Separator mit Elektrolytpaste hält Zink und Luftelektrode getrennt. Die Elektronen können nicht direkt vom Zink zum Sauerstoff wandern, sondern müssen über den äußeren Stromkreis durch den Sensor. Nur dort leisten sie Arbeit. Die Paste leitet aber Ionen und schließt so den Stromkreis.\n- Die Elektronen fließen im Draht vom Zink durch den Sensor zur Luftelektrode. Die Ionen wandern im Elektrolyten, negative Ionen (z. B. OH⁻) in Richtung Zink.\n\n**2. Empfehlung**\n\nIch empfehle Zelle X in der dichten Hülle (Entwurf 1).\n\n- **Technisch:** X bringt ihren Sauerstoff im Silberoxid selbst mit. Sie läuft auch ohne Luft, wie der Stickstoffversuch zeigt. Y braucht Luft und muss trocken bleiben. In der dichten Hülle ohne Luft würde Y nach wenigen Minuten stehen bleiben. In der Hülle mit Löchern könnte Schweiß oder Duschwasser eindringen. X hat außerdem die höhere Spannung (1,55 V gegen 1,4 V).\n- **Gesellschaftlich:** Das Pflaster misst die Temperatur von Kranken. Ein Ausfall nach wenigen Minuten oder nach dem Duschen wäre gefährlich, denn Fieber würde nicht gemeldet. Verlässlichkeit zählt hier mehr als der Preis.\n- **Y im Vergleich:** Y ist billiger (0,35 € gegen 0,90 €) und kommt ohne Silber aus. Das schont Rohstoffe und spart die Folgen des Silberabbaus. Y wäre nur in der Löcher-Hülle möglich, und nur wenn sie dauerhaft trocken bleibt.\n- **Nachteil meiner Wahl:** X kostet 0,55 € mehr je Pflaster. Außerdem steckt 0,60 g Silber darin, dessen Abbau Folgen hat (siehe Teil 3). Die Zelle ist auch schwerer (2,30 g gegen 1,80 g).\n\n**3. Silber**\n\nRechnung: 20 g Silber stecken in höchstens 250 kg Erz. Gebraucht werden 0,60 g.\nErz = 0,60 g : 20 g · 250 kg = 0,03 · 250 kg = 7,5 kg.\nProbe: 7,5 kg : 250 kg = 0,03 und 0,03 · 20 g = 0,60 g. Das passt.\nEs sind mindestens 7,5 kg Erz, weil \"bis zu 20 g\" ein Höchstwert ist. Bei weniger Silber im Erz wird es mehr.\n\n- **Abwägung:** Der Nutzen ist, dass das Bergwerk der größte Arbeitgeber der Gegend ist. Viele Menschen haben dort Einkommen. Eine Folge ist der Schlamm hinter dem Damm. Aus den Schwefelverbindungen kann mit Luft und Regen Säure entstehen, die giftige Bleiverbindungen herauslöst. Das kann Gewässer und Menschen belasten. 7,5 kg Erz je Pflaster, fast alles davon Schlamm, sind viel für 0,6 g Silber.\n- **Vertretbar?** Nur bedingt. Er ist vertretbar, wenn der Damm sicher ist und das saure Wasser behandelt wird. Sonst ist das Risiko für Gewässer und Menschen zu groß. Ich weiß nicht, wie gut das Bergwerk gesichert ist. Das müsste man prüfen. Silber aus Recycling würde den Abbau verringern.\n- **Nachfrage:** Das Bergwerk gewinnt neben Silber auch Blei und Zink. Silber ist nur ein Teil des Erlöses, und das Erz enthält nur wenig davon (20 g je 250 kg, also 0,008 %). Sinkt die Silbernachfrage, wird das Erz trotzdem für Blei und Zink abgebaut. Die Erzmenge und der Schlamm sinken dann nicht im gleichen Verhältnis. Dazu hängen die Arbeitsplätze am ganzen Betrieb.\n\n**Teil B**\n\n**4. Forumsbeitrag**\n\n- **Atome beim Entladen:** In X wird Zn zu ZnO, und Ag₂O wird zu Ag. Die Atome bleiben erhalten, nur ihre Partner ändern sich. Deshalb wiegt X leer 2,30 g, genauso viel wie neu.\n- **Atome beim Verbrennen:** Die Hülle besteht nur aus C, H und O. Aus ihr entstehen CO₂ und H₂O. Zink und Silber sind andere Elemente. Aus ihnen kann kein CO₂ und kein Wasser werden. Sie verschwinden nicht, sondern bleiben als Zinkverbindungen und Silber in Schlacke und Filterstaub. Dort sind sie fein verteilt, und die Rückgewinnung wird schwer. Das Silber geht verloren, und man muss neu abbauen (7,5 kg Erz je Pflaster). Zink- und Silberverbindungen können außerdem ausgewaschen werden und Wasserlebewesen schaden.\n- **Was stimmt:** Die vollständige Verbrennung der Hülle liefert wirklich CO₂ und Wasser.\n- **Was nicht stimmt:** Mit der Zelle passiert nicht dasselbe. Es bleibt nicht \"nichts\", sondern Zink und Silber bleiben. Sie können schaden, und sie wären nützlich, wenn man sie zurückgewinnt. Auch das CO₂ ist nicht folgenlos, denn es verstärkt den Treibhauseffekt.\n- **Vergleich mit der Rückgabe:** Die Rückgabe ist besser. Der Fachbetrieb gewinnt einen großen Teil des Silbers zurück und ersetzt damit Neuabbau und Schlamm. Die Metalle werden kontrolliert behandelt.\n- **Nachteil der Rückgabe:** Transport und Recycling brauchen Energie und Chemikalien, und es bleiben Reststoffe. Auch nicht alles Silber kommt zurück, nur ein großer Teil.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (Bestehensgrenze: 10). Die Prüfung ist als bestanden gespeichert, und in meiner Einschätzung ist „Vierzehn Tage am Arm“ gemeistert.\n\n**Bewertung der Kriterien**\n\n- **A1, Zelle Y (3/3):** Du hast aus der Massenzunahme von 0,16 g und dem Stillstand in Stickstoff geschlossen, dass Sauerstoff aus der Luft der Akzeptor ist. Du hast sogar nachgerechnet: 0,010 mol O gehören zu 0,010 mol Zn, also etwa 0,65 g. Zink gibt am Minuspol Elektronen ab, der Sauerstoff nimmt sie am Pluspol auf. Die Gleichung 2 Zn + O₂ → 2 ZnO stimmt. Beim Aufbau hast du gezeigt: Der Separator trennt die Elektroden. Die Elektronen fließen außen durch den Sensor, die Ionen wandern innen durch die Paste.\n- **A2, Empfehlung (3/3):** Du hast X in der dichten Hülle gewählt. Technisch hast du begründet, dass X ihren Akzeptor selbst mitbringt und auch ohne Luft läuft, während Y Luft braucht und trocken bleiben muss. Gesellschaftlich hast du Verlässlichkeit bei Kranken über den Preis gestellt. Als Nachteil hast du die Mehrkosten, das Silber und das höhere Gewicht genannt.\n- **A3, Silber (3/3):** 0,60 g : 20 g · 250 kg = 7,5 kg Erz, mit Probe und dem Hinweis, dass das ein Mindestwert ist. Du hast Arbeitsplätze gegen die Gefahr aus dem Schlamm abgewogen und die Vertretbarkeit an Bedingungen geknüpft (sicherer Damm, behandeltes Wasser). Dass Silber nur ein Teil des Erlöses ist und Blei und Zink den Abbau weitertragen, hast du richtig begründet.\n- **B, Forumsbeitrag (3/3):** Du hast die Atome von Zink und Silber verfolgt. Aus der C-H-O-Hülle entstehen nur CO₂ und H₂O, Zink und Silber bleiben dagegen in Schlacke und Filterstaub erhalten. Dort sind sie schwer zurückzugewinnen. Du hast klar gesagt, was am Beitrag stimmt und was nicht. Dazu hast du einen Nachteil der Rückgabe genannt: Energie, Chemikalien und Reststoffe.\n\n**Vergleich mit der Musterlösung:** Deine Gleichung, Empfehlung und Abwägung entsprechen ihr. Dein Gedanke, dass Y in der Hülle mit Löchern nur dann sinnvoll ist, wenn sie dauerhaft trocken bleibt, steht dort ebenfalls.\n\nDu kannst jetzt Fragen zur Aufgabe oder zur Lösung stellen.\n\n**Wie geht es weiter?** Mit diesem Ergebnis sind alle 6 Lernziele in diesem Abschnitt gemeistert. Im Moment gibt es keinen weiteren Vorschlag von mir. Wie es mit deinem Personal Curriculum weitergeht, legst du auf skillpilot.com fest. Möchtest du hier noch etwas besprechen, oder machst du für heute Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "79a44e19-8592-5ec2-92de-b260c2c7801a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "79a44e19-8592-5ec2-92de-b260c2c7801a",
+      "expectedStateVersion": 20,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "79a44e19-8592-5ec2-92de-b260c2c7801a",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 32
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich freue mich über die 12 Punkte. Ich habe noch Zeit und möchte gern weiterlernen. Eine Frage vorher: Bei A2 habe ich Y in der Hülle mit Löchern nur kurz erwähnt. Hätte ich dazu mehr schreiben müssen, oder reichte das für die volle Punktzahl?",
+   "coach": [
+    "Das reichte für die volle Punktzahl. Bei A2 verlangt die Bewertung als Kern eine passende Zelle-Hülle-Kombination. Diese muss mit einem technischen und einem gesellschaftlichen Argument im Vergleich beider Zellen begründet sein. Als Detail kommt ein Nachteil der eigenen Wahl dazu. Wer Y in die dichte Hülle setzt, erfüllt den Kern nicht, und das hast du nicht getan.\n\nDein Vergleich war schon im technischen Argument enthalten. Y braucht Luft und muss trocken bleiben, X bringt den Akzeptor selbst mit. Dass Y nur in der Hülle mit Löchern läuft und nur, wenn sie dauerhaft trocken bleibt, hast du kurz, aber richtig gesagt. Die Musterlösung sagt dazu inhaltlich dasselbe. Ausführlicher hättest du nur schreiben müssen, wenn dabei etwas Falsches oder Fehlendes gestanden hätte. Ein langer Text bringt keine zusätzlichen Punkte.\n\nIch schaue jetzt nach, was für dich als Nächstes zur Auswahl steht.",
+    "Schön, dass du noch Zeit hast. Der Abschnitt „Batterien nutzen und entsorgen“ ist abgeschlossen. Du kannst jetzt einen größeren Lernbereich als Schwerpunkt wählen:\n\n1. **Strom aus Stoffen.** Hier fehlen noch „Im Ätzbad“ und „Strom für ein Herz“.\n2. **Halbjahr Q3.** Dieser Bereich enthält unter anderem „Zitronenbatterie und Metallvergleich“, „Korrosionsschutz an einer Schiffsschraube“ und „Brennstoffzellenbus im Winterbetrieb“.\n3. **Sekundarstufe II** (die ganze Oberstufe).\n4. **Chemie** (das gesamte Fach).\n\nDer Bereich „Strom aus Stoffen“ liegt thematisch am nächsten an dem, was du gerade gemacht hast. Welchen möchtest du? Sag mir einfach die Nummer oder den Titel. Dann setze ich den Schwerpunkt und wir starten mit dem nächsten Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme Nr. 1: „Strom aus Stoffen“, da du sagst, dass er thematisch am nächsten an dem liegt, was ich gerade gemacht habe. Ich würde gern mit dem nächsten Lernziel dort starten.",
+   "coach": [
+    "Der Schwerpunkt „Strom aus Stoffen“ ist gesetzt. Hier stehen zwei Lernziele zur Auswahl:\n\n1. **Spannungsreihen nutzen.** Du lernst, Standard-Reduktionspotenziale als relative Potenziale gegenüber der Standard-Wasserstoffelektrode zu verstehen. Du sagst mit der Spannungsreihe die Richtung einer Redoxreaktion voraus und berechnest Standard-Leerlaufspannungen galvanischer Zellen als Potenzialdifferenzen. Das ist ein normales Lernziel mit Erklärung und Übung.\n2. **Strom für ein Herz.** Das ist eine Prüfungsaufgabe. Du erschließt aus den Veränderungen in einer Zelle ohne Flüssigkeit die Reaktionen beider Seiten und den Weg der Ladungen. Du ordnest zwei Zellspannungen den passenden Stoffen zu und prüfst einen Vorschlag zum Umbau der Zelle.\n\nIch empfehle, mit Nr. 1 zu beginnen. Das Zuordnen von Zellspannungen zu Stoffen in der Prüfung baut auf genau diesem Wissen auf. Du kannst aber auch direkt Nr. 2 wählen. Welches möchtest du? Sag mir einfach die Nummer oder den Titel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:32074a79-d156-5c8c-aeb4-8c870bb3e0f0"
+      ],
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f81fdd93-360c-5863-8a5a-ac3bf86abc85"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme Nr. 1: „Spannungsreihen nutzen“, weil du das empfiehlst und die Prüfung „Strom für ein Herz“ darauf aufbaut. Ich bin bereit für die Erklärung und die Übung.",
+   "coach": [
+    "Dein aktives Lernziel: Spannungsreihen nutzen\n\nDu kennst galvanische Elemente schon. Jetzt geht es darum, Zellspannungen vorherzusagen, ohne jede Zelle messen zu müssen.\n\n**Warum eine Spannungsreihe?** Eine Zelle aus Zink und Kupfer zeigt unter Standardbedingungen etwa 1,10 V. Zehn Redoxpaare ergeben 45 Kombinationen. Man müsste also 45 Zellen messen. Das ist nicht nötig, denn jeder Halbzelle ordnet man ein **Potenzial** zu, so wie Berghöhen auf den Meeresspiegel bezogen sind. Messbar ist nur der Unterschied. Als Nullpunkt dient die **Standard-Wasserstoffelektrode** mit 0 V. Das **Standardpotenzial E⁰** ist die Spannung einer Halbzelle gegen diese Elektrode, bei 25 °C und 1 mol/L. Ist die Halbzelle der Minuspol, ist der Wert negativ. Nach E⁰ geordnet bilden die Paare die **Spannungsreihe**. Links steht der Donator, rechts der Akzeptor.\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| Cu/Cu²⁺ | +0,34 V |\n| H₂/2 H⁺ | 0 V |\n| Zn/Zn²⁺ | −0,76 V |\n\n**Zellspannung:** Vom Potenzial der Kathode (Akzeptorseite) ziehst du das der Anode (Donatorseite) ab:\n\nU = 0,34 V − (−0,76 V) = 1,10 V\n\nDas ist die Leerlaufspannung, bei der kein Strom fließt. Zehn Werte gegen Wasserstoff reichen also für alle 45 Kombinationen.\n\n**Richtung der Reaktion:** Schließt du den Stromkreis, gibt der Donator des Paars mit dem kleineren Potenzial Elektronen an den Akzeptor des anderen Paars ab. Zink liegt unter Wasserstoff und gibt Elektronen an H⁺-Ionen ab, Kupfer tut das nicht. Ein Minus bedeutet also nicht „reagiert nicht“. Es heißt, dass der Donator leichter Elektronen abgibt als Wasserstoff. Wie schnell eine Reaktion abläuft, verrät die Reihe nicht. Je höher der Wert, desto stärker ist der Akzeptor.\n\nVerdoppelst du eine Teilgleichung, bleibt das Potenzial gleich. Eine Spannung ist Energie je Ladung, und beide verdoppeln sich im gleichen Verhältnis. Auch ein Berg wird nicht höher, wenn zwei Leute hinaufgehen.\n\nWenn du dazu eine Frage hast, stell sie gern. Sonst starte ich mit der Übung.\n\n**Brom aus Meerwasser**\nIm Meerwasser gibt es Bromid-Ionen, Br⁻. Um daraus Brom zu gewinnen, leitet man in geschlossenen Anlagen Chlor hinein. Chlor und Brom sind giftig, zu Hause geht das nicht.\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| 2 Cl⁻/Cl₂ | +1,36 V |\n| 2 Br⁻/Br₂ | +1,07 V |\n| 2 I⁻/I₂ | +0,54 V |\n\n1. Vergleiche die Standardpotenziale. Warum kann Chlor Bromid-Ionen zu Brom oxidieren? Warum eignet sich Iod dafür nicht? Schreib die Gleichung für die Reaktion mit Chlor auf.\n2. Betrachte eine Modellzelle unter Standardbedingungen. Zwei Grafitstäbe leiten den Strom, ohne selbst zu reagieren. Der eine steht in einer Lösung mit I⁻-Ionen in Kontakt mit festem I₂, der andere in einer Lösung mit Br⁻-Ionen in Kontakt mit flüssigem Br₂. Eine Salzbrücke verbindet die Lösungen. Welcher Stab ist der Minuspol? Ist er Anode oder Kathode? Berechne die Leerlaufspannung.\n3. Ein Spannungsmesser zeigt das Potenzial am roten Anschluss minus das am schwarzen an. Rot bleibt am Stab auf der Iodseite. Schwarz liegt zuerst an der Standard-Wasserstoffelektrode, dann am Stab auf der Bromseite. Welche Werte zeigt das Gerät jeweils an? Ein Mitschüler meint, bei negativer Anzeige könnten Iodid-Ionen keine Elektronen abgeben. Erkläre ihm das Vorzeichen und prüfe seine Aussage.\n\nSchreib deine Lösung in deinen eigenen Worten und gib den Rechenweg mit an. Du kannst alle Teile auf einmal bearbeiten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f81fdd93-360c-5863-8a5a-ac3bf86abc85"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 2.3
+   }
+  }
+ ]
+}

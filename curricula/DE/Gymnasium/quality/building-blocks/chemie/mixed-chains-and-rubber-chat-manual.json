@@ -1,0 +1,1015 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f98b7d34-8147-5702-8d4e-47c0f2fbbf6a",
+ "label": "mixed-chains-and-rubber",
+ "title": "Gemischte Ketten und Kautschuk",
+ "taskId": "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5",
+ "contentSha256": "sha256:0a951dd811152f0fab7453c65ebfe8a4975c4fa52690a1e703eeb08e8d0c377b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 8: working note before get_skillpilot_coach_context: \"Ratings change state, so reload context first.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4ef46c2282d04e19a5b417f7c48a0c0d934945a82e574e0d5ce351662314bf2a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-2ec54de9",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "mixed-chains-and-rubber"
+  ],
+  "leftOpen": [
+   "Konformationsänderung einer Polymerkette abrufen"
+  ],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-2ec54de9/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:90a7135bdf3e500ab004da7dd497da4a05a9b194eb56687ad579f28030d761b8",
+   "sha256": "sha256:ebaf7df26bfe2960c70fd9824a5e3376d3757559850371776246ef7f61622e3e",
+   "bytes": 46817,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "7f8c990a-c207-5b86-a60f-860af295c0a9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7f8c990a-c207-5b86-a60f-860af295c0a9",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d3ecbc29aa0a872f9ecf80a734899003f9b9fcf439d927c9edc287d1e984249e",
+    "rubricRevision": "sha256:712520fce1876a576765ace8b5ce72fce384830d7076ce89b5946cc8f1e29ae5",
+    "fingerprint": "sha256:7cb0d93f545ac3eb088176070e67f0df6684c2c3b61a6a02a33c72f7305a2ba0",
+    "passedAt": "2026-12-24T20:20:56.720279Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d3ecbc29aa0a872f9ecf80a734899003f9b9fcf439d927c9edc287d1e984249e",
+    "rubricRevision": "sha256:712520fce1876a576765ace8b5ce72fce384830d7076ce89b5946cc8f1e29ae5",
+    "fingerprint": "sha256:7cb0d93f545ac3eb088176070e67f0df6684c2c3b61a6a02a33c72f7305a2ba0",
+    "passedAt": "2026-12-24T20:20:56.720279Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d3e04497-93bf-5e9c-a707-19cae50a2b3f",
+   "toTitle": "Konformationsänderung einer Polymerkette abrufen",
+   "to": {
+    "deck": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "7f8c990a-c207-5b86-a60f-860af295c0a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 10,
+   "goalId": "d3e04497-93bf-5e9c-a707-19cae50a2b3f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 8,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Ratings change state, so reload context first."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:17:43.648Z",
+   "endedAt": "2026-12-24T20:19:07.728Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:19:09.055Z",
+   "endedAt": "2026-12-24T20:21:17.012Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7f8c990a-c207-5b86-a60f-860af295c0a9": "Copolymere verstehen",
+  "4955f745-b946-5d3d-82d6-5e52dc8549a3": "Synthetischen Kautschuk und Vulkanisation erklären",
+  "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5": "Eine neue Blase für den Fußball",
+  "d3e04497-93bf-5e9c-a707-19cae50a2b3f": "Konformationsänderung einer Polymerkette abrufen"
+ },
+ "cost": {
+  "coachUsd": 0.9129,
+  "learnerUsd": 0.1891,
+  "totalUsd": 1.102
+ },
+ "startedAt": "2026-12-24T20:17:43.648Z",
+ "finishedAt": "2026-12-24T20:21:17.012Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! In Chemie (Leistungskurs, Sek. II) stehen gerade zwei Themen zur Auswahl. Beide gehören zum Abschnitt „Gemischte Ketten und Kautschuk“.\n\n1. **Copolymere verstehen**: Du erläuterst Aufbau und Eigenschaften einfacher Copolymere und diskutierst ihre Vorteile gegenüber Homopolymeren.\n2. **Synthetischen Kautschuk und Vulkanisation erklären**: Du erläuterst an einem gegebenen Monomer, wie man einen synthetischen Kautschuk herstellt. Außerdem erklärst du auf molekularer Ebene, warum er elastisch ist und wie die Vulkanisation das verändert.\n\nDie Reihenfolge ist offen. Wenn du noch keinen Favoriten hast, würde ich mit Copolymere anfangen, weil das Thema gut zum Kautschuk hinführt.\n\nDu kannst auch eine der Prüfungen direkt versuchen, zum Beispiel „Eine neue Blase für den Fußball“, wenn du dein Vorwissen zeigen möchtest.\n\nWomit möchtest du loslegen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f8c990a-c207-5b86-a60f-860af295c0a9"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f8c990a-c207-5b86-a60f-860af295c0a9"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich fange gern mit Copolymere an.",
+   "coach": [
+    "Dein aktives Lernziel: Copolymere verstehen\n\n**Der Laufschuh**\nDie Sohle deines Laufschuhs soll sich bei Frost noch biegen lassen. Beim Auftreten soll sie aber auch einen Teil des Stoßes dämpfen. Reines Polystyrol, also nur Styrol als Monomer, ist hart und spröde. Trotzdem steckt Styrol in manchen Sohlen. Das geht, weil die Sohle ein **Copolymer** ist, nämlich Styrol-Butadien-Kautschuk.\n\n**Die Grundidee**\nEntscheidend ist, was beim Wachsen einer Kette an ihr Ende gelangt.\n- **Homopolymer:** Es ist immer dieselbe Monomersorte, zum Beispiel SSSSSSSS.\n- **Copolymer:** Es sind verschiedene Monomere in derselben Kette. Es gibt dafür verschiedene Anordnungen:\n  - zufällig, etwa BBSBBBSB\n  - streng abwechselnd, SBSBSBSB\n  - in Blöcken, also lange S-Stücke und dann lange B-Stücke\n- **Gemisch zweier Homopolymere:** Das ist kein Copolymer. Verfolgst du eine einzelne Kette, bleibst du immer beim selben Buchstaben, auch wenn du gründlich mischst.\n\n**Eigenschaften und Glasübergang**\nOberhalb des Glasübergangs sind Kettenstücke beweglich, darunter sind sie starr. Polybutadien hat ihn bei etwa −100 °C, Polystyrol bei etwa 100 °C. Der Grund ist der sperrige Sechserring am Styrolbaustein, der Drehungen an den Einfachbindungen der Kette erschwert.\n\nIn der Sohle sind etwa 23,5 % Styrol nach Masse zufällig verteilt. Auch die vereinzelten Ringe bremsen das Drehen. Der Glasübergang liegt dann bei etwa −55 °C.\n- Bei −10 °C sind die Kettenstücke noch beweglich, die Sohle bleibt also biegsam. Polystyrol wäre dort längst starr.\n- Gegenüber Polybutadien verlierst du etwas Beweglichkeit in großer Kälte. Dafür liegt der Glasübergang näher an der Temperatur der Sohle.\n- Bei einem schnellen Stoß reagieren die Kettenstücke langsamer auf die Verformung. Ein Teil der Bewegungsenergie wird dabei zu Wärme, und das dämpft.\n\n**Deine Aufgabe: Ein Klebstoff für den Buchrücken**\nBeim Aufschlagen soll der Klebstoff im Buchrücken nachgeben. Im Regal darf er unter dem Gewicht der Seiten nicht langsam wegfließen.\n\nIm Modell heißen die beiden Bausteine H und W.\n- Bei Raumtemperatur bilden lange H-Stücke kleine harte Bereiche. Dort sitzen die Stücke vieler Ketten gemeinsam fest.\n- Lange W-Stücke bleiben beweglich.\n- Die Glasübergänge liegen für lange H-Abschnitte bei 85 °C und für lange W-Abschnitte bei −35 °C.\n- **Probe X:** Jede Kette hat einen langen Mittelteil aus W und an beiden Enden je einen langen H-Abschnitt. Die beiden Enden stecken meist in verschiedenen harten Bereichen.\n- **Probe Y:** Sie enthält gleich viel H und W wie X, aber jede Kette enthält nur eine Sorte Baustein.\n\n1. Wie ordnest du X und Y ein? Beschreibe den Weg entlang einer Kette, die in X zwei harte Bereiche verbindet.\n2. Warum eignet sich X bei 22 °C besser für den Buchrücken als jedes Homopolymer für sich? Weshalb fehlt Y gerade die Verbindung, auf die es bei X ankommt?\n3. Beim Binden erwärmt die Maschine X auf 115 °C, und der Klebstoff lässt sich leicht verstreichen. Erkläre das und sag vorher, was beim Abkühlen im Buch geschieht.\n\nSchreib einfach auf, was dir dazu einfällt. Wenn du an einer Stelle unsicher bist, frag ruhig nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7f8c990a-c207-5b86-a60f-860af295c0a9",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f8c990a-c207-5b86-a60f-860af295c0a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4955f745-b946-5d3d-82d6-5e52dc8549a3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f8c990a-c207-5b86-a60f-860af295c0a9",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f8c990a-c207-5b86-a60f-860af295c0a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einordnung von X und Y**\nX ist ein Blockcopolymer (H–W–H, ein ABA-Typ). Entlang einer Kette, die zwei harte Bereiche verbindet, geht der Weg so: Er beginnt in einem harten Bereich, in dem das H-Ende festsitzt. Danach folgt der lange, bewegliche W-Mittelteil, und am Ende steckt das andere H-Ende in einem zweiten harten Bereich. Die W-Brücke verbindet also die beiden harten Bereiche.\n\nY ist dagegen ein Gemisch aus Homopolymeren, nämlich Ketten nur aus H und Ketten nur aus W. Es ist kein Copolymer.\n\n**2. Warum X bei 22 °C besser ist**\nBei 22 °C liegt 22 °C unter 85 °C, also sind die H-Bereiche glasartig und starr. Sie wirken wie Verknüpfungspunkte, die die Ketten festhalten. Die W-Mittelteile liegen weit über −35 °C und sind beweglich, deshalb gibt der Klebstoff beim Aufschlagen nach, denn die Mittelstücke lassen sich strecken. Im Regal fließt er nicht weg, weil jede Kette an beiden Enden fest verankert ist. Das ergibt ein elastisches Netzwerk ohne chemische Vernetzung.\n\nEin reines H-Polymer wäre bei 22 °C hart und spröde, der Buchrücken würde brechen. Ein reines W-Polymer wäre weich und würde unter Last langsam fließen, weil nichts die Ketten festhält. Beides zusammen in einer Kette leistet X.\n\nY fehlt die Verbindung innerhalb der Kette. In Y sind H-Ketten und W-Ketten nicht aneinander gebunden. Die W-Ketten sind nirgends verankert, sie können aneinander vorbeigleiten und fließen. Die H-Ketten sind spröde. Die H-Bereiche wirken nicht als Ankerpunkte für die W-Ketten.\n\n**3. Erwärmen auf 115 °C**\n115 °C liegt über 85 °C, dem Glasübergang von H. Die H-Abschnitte werden beweglich, die harten Bereiche lösen sich auf, und die Verankerung geht verloren. Die Ketten können aneinander abgleiten, der Klebstoff wird zähflüssig und lässt sich verstreichen.\n\nBeim Abkühlen im Buch sinkt die Temperatur unter 85 °C. Die H-Abschnitte werden wieder starr und lagern sich zu harten Bereichen zusammen. Dabei sitzen die Enden einer Kette meist in verschiedenen Bereichen. Das Netzwerk bildet sich neu, der Klebstoff wird fest, bleibt aber elastisch. Der Vorgang ist reversibel, also lässt sich der Klebstoff wieder erwärmen und neu verarbeiten.\n\nEine Frage noch: Sind die harten Bereiche hier nur physikalische Verknüpfungen und keine echten chemischen Bindungen, anders als bei der Vulkanisation?",
+   "coach": [
+    "Das war stark. Aus meiner Sicht hast du „Copolymere verstehen“ gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Aufbau:** Du hast X über den Weg entlang einer Kette als Blockcopolymer (H–W–H) erkannt und es sauber von Y abgegrenzt. Y ist ein Gemisch aus Homopolymeren, weil jede Kette nur eine Bausteinsorte enthält.\n- **Eigenschaften und Vorteile:** Bei 22 °C liegt der Glasübergang von H bei 85 °C, also wirken die harten H-Bereiche als Verankerung. Die W-Mitte ist bei −35 °C Glasübergang beweglich. Damit hast du X mit beiden Homopolymeren verglichen: reines H bricht, reines W fließt weg.\n- **Erwärmen und Abkühlen:** Bei 115 °C liegt die Temperatur über 85 °C, die Verankerung löst sich, und der Klebstoff lässt sich verstreichen. Beim Abkühlen bilden sich die harten Bereiche neu, und das Material ist wieder fest und elastisch. Dass der Vorgang reversibel ist, hast du auch erkannt.\n\n**Zu deiner Frage:** Ja, genau. Die harten Bereiche halten nur durch physikalische Wechselwirkungen und das Glasartig-Werden der H-Abschnitte. Es gibt keine neuen chemischen Bindungen. Deshalb lässt sich der Klebstoff beim Erwärmen wieder erweichen und neu verarbeiten. Bei der Vulkanisation entstehen dagegen echte kovalente Schwefelbrücken zwischen den Ketten. Das Netzwerk ist dauerhaft und lässt sich nicht mehr aufschmelzen. Das ist ein guter Anknüpfungspunkt für das nächste Thema.\n\nAls Nächstes steht **„Synthetischen Kautschuk und Vulkanisation erklären“** an. Möchtest du direkt weitermachen, oder hast du vorher noch Fragen zu Copolymeren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f8c990a-c207-5b86-a60f-860af295c0a9",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f8c990a-c207-5b86-a60f-860af295c0a9",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4955f745-b946-5d3d-82d6-5e52dc8549a3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Synthetischen Kautschuk und Vulkanisation erklären\n\n**Warum schnellt ein Gummiband zurück?**\nWird ein Gummiband auf die doppelte Länge gedehnt, werden die Bindungen in den Ketten kaum länger. Die Elastizität kommt also nicht von gedehnten Bindungen, sondern von der Form der Kettenstücke.\n\n**1. Herstellung: 1,4-Addition**\nButadien, CH₂=CH–CH=CH₂, hat zwei Doppelbindungen. Zähle die C-Atome von links nach rechts. Das erste C-Atom bindet an die wachsende Kette, am vierten geht sie weiter. Die beiden äußeren Bindungen werden einfach, die mittlere wird doppelt. Das ist die **1,4-Addition**. Ein Baustein im Polybutadien sieht so aus:\n\n–CH₂–CH=CH–CH₂–\n\nDie Striche außen führen zu den Nachbarn. Kein Atom fehlt. Das Monomer findest du wieder, indem du die Nachbarn abtrennst, die mittlere Bindung einfach machst und die äußeren wieder doppelt. Seitengruppen bleiben dabei an ihrem Platz.\n\n**2. Roher Kautschuk und Vulkanisation**\n- **Roh:** Lange Ketten liegen durcheinander. Bei langem Ziehen gleiten sie aneinander vorbei, und ein Teil der Dehnung bleibt.\n- **Vulkanisieren:** Man erhitzt den Kautschuk in seiner Form mit Schwefel und Hilfsstoffen. Nahe den Doppelbindungen entstehen Brücken aus einem oder mehreren Schwefelatomen. Sie halten benachbarte Ketten an einzelnen Stellen dauerhaft zusammen.\n\n**3. Molekulare Erklärung der Elastizität**\n- Zwischen den Brücken können sich lange Stücke um Einfachbindungen drehen. Das ändert nur die **Konformation**, also die räumliche Form. Die **Konstitution** (welche Atome verbunden sind) und die **Konfiguration** (die Anordnung, die sich durch Drehen nicht ändern lässt) bleiben gleich.\n- Beim Ziehen richten sich die Stücke aus. Ein Stück kann auf wenige Arten fast gerade sein, aber auf unzählige Arten ein Knäuel bilden.\n- Bei Raumtemperatur ändert die Wärmebewegung ständig die Form der Stücke. Lässt du los, überwiegen wieder die Knäuelformen. Die Brücken verhindern das Weggleiten, das Netz behält die Form, in der es entstand.\n- Mehr Schwefel hilft nicht immer mehr. Bei sehr vielen Brücken bleiben nur kurze Stücke dazwischen. Das Material wird hart und lässt sich kaum noch dehnen.\n\n**Deine Aufgabe: Die Walze mit der Delle**\nEine weiche Walze drückt Papier an. Wenn die Maschine über Nacht stillsteht, drückt eine Schiene immer auf dieselbe Stelle. Im Modell besteht der Belag aus einem synthetischen Kautschuk. Sein Monomer ist\n\nCH₂=C(CH₃)–C(CH₃)=CH₂\n\nDie Gruppen in Klammern hängen seitlich am Kohlenstoffatom davor.\n\n1. Gib für die Verknüpfung über die Enden einen Baustein als Halbstrukturformel an. Wo können beim Vulkanisieren Schwefelbrücken entstehen?\n2. Ein roher Belag behält morgens eine Delle. Ein weitmaschig vernetzter Belag wird nach dem Abheben der Schiene wieder rund. Bei beiden sind die Kettenstücke beweglich. Erkläre den Unterschied bis hin zur Bewegung der Kettenstücke.\n3. In einem kleinen Ausschnitt des Netzes stecken 48 Schwefelatome in Brücken zwischen verschiedenen Ketten. Jede Brücke enthält entweder zwei oder drei Schwefelatome. Wie viele Brücken sind mindestens und höchstens möglich? Warum genügt es für die genaue Zahl nicht, die Schwefelatome zu zählen?\n\nSchreib auf, was dir einfällt. Wenn du irgendwo unsicher bist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, bis zum nächsten Mal! „Copolymere verstehen“ ist gespeichert. Bei „Synthetischen Kautschuk und Vulkanisation erklären“ steht die Aufgabe „Die Walze mit der Delle“ noch offen. Wenn du das nächste Mal startest, machen wir dort weiter.\n\nFrohe Weihnachten und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Synthetischen Kautschuk und Vulkanisation erklären\n\nWarum schnellt ein Gummiband zurück, obwohl sich beim Dehnen die Bindungen in den Ketten kaum verlängern? Das erklären wir heute auf molekularer Ebene.\n\nWenn du früher schon an diesem Ziel gearbeitet hast, sehe ich das hier nicht. Was davon hast du schon allein gelöst? Falls du neu einsteigst, ist das auch in Ordnung. Dann starten wir direkt mit der Aufgabe.\n\n**Aufgabe: Die Walze mit der Delle**\n\nEine weiche Walze drückt Papier an. Wenn die Maschine über Nacht stillsteht, drückt eine Schiene immer auf dieselbe Stelle. Im Modell besteht der Belag aus einem synthetischen Kautschuk. Sein Monomer ist CH₂=C(CH₃)–C(CH₃)=CH₂. Die Gruppen in Klammern hängen seitlich am Kohlenstoffatom davor.\n\n1. Gib für die Verknüpfung über die Enden (1,4-Addition) einen Baustein als Halbstrukturformel an. Wo können beim Vulkanisieren Schwefelbrücken entstehen?\n2. Ein roher Belag behält morgens eine Delle. Ein weitmaschig vernetzter Belag wird nach dem Abheben der Schiene wieder rund. Bei beiden sind die Kettenstücke beweglich. Erkläre den Unterschied bis hin zur Bewegung der Kettenstücke.\n3. In einem kleinen Ausschnitt des Netzes stecken 48 Schwefelatome in Brücken zwischen verschiedenen Ketten. Jede Brücke enthält entweder zwei oder drei Schwefelatome. Wie viele Brücken sind mindestens und höchstens möglich? Warum genügt es für die genaue Zahl nicht, die Schwefelatome zu zählen?\n\nSchreib deine Antworten gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir die Idee dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Beim 1,4-Baustein bleibt eine C=C-Doppelbindung in der Kette erhalten:\n–CH₂–C(CH₃)=C(CH₃)–CH₂–\nSchwefelbrücken können an den Doppelbindungen entstehen. Wahrscheinlicher sind die benachbarten (allylischen) CH₂-Gruppen, weil die Doppelbindung dort reaktiv macht. Die Brücken verbinden dann zwei verschiedene Ketten, z. B. –S–S– oder –S–S–S–.\n\n**2.** Beim rohen Belag sind die Ketten nicht verbunden. Unter dem Druck der Schiene gleiten die Ketten durch die Bewegung der Kettenstücke aneinander vorbei, sie ordnen sich um und bleiben dann so liegen. Das ist eine bleibende (plastische) Verformung, die Delle bleibt.\n\nBeim weitmaschig vernetzten Belag halten die Schwefelbrücken die Ketten an einzelnen Punkten fest. Die Kettenstücke dazwischen bewegen sich weiter, aber die Ketten können nicht mehr abgleiten. Beim Eindrücken werden die Knäuel nur gedehnt und etwas geordnet. Das ist ein unwahrscheinlicherer Zustand mit geringerer Entropie. Nach dem Abheben bringt die thermische Bewegung der Kettenstücke die Ketten wieder in den wahrscheinlicheren, ungeordneten Knäuelzustand zurück. Das Netz geht dabei in die Ausgangsform zurück, die Delle verschwindet. Es sind also nicht die Bindungen, die sich dehnen, sondern die Entropie und die Brücken bewirken die Rückstellung.\n\n**3.** Rechnung:\n- Minimum: Jede Brücke hat 3 S, also 48 : 3 = 16 Brücken.\n- Maximum: Jede Brücke hat 2 S, also 48 : 2 = 24 Brücken.\n- Probe: 16·3 = 48 und 24·2 = 48.\n\nEs sind also mindestens 16 und höchstens 24 Brücken.\n\nDie genaue Zahl lässt sich nicht aus den 48 S allein bestimmen, weil es mehrere Mischungen gibt. Mit x Zweier- und y Dreierbrücken gilt 2x + 3y = 48. Dafür gibt es mehrere Lösungen, z. B. y = 16, x = 0 oder y = 8, x = 12 (Probe: 24 + 24 = 48) oder y = 0, x = 24. Man müsste zusätzlich wissen, wie sich die Brücken auf Zweier- und Dreierbrücken verteilen.",
+   "coach": [
+    "Das war sauber gelöst, und aus meiner Sicht ist dieses Lernziel damit gemeistert und gespeichert.\n\n- **Baustein:** Du hast ihn mit beiden Methylgruppen und der mittleren C=C-Doppelbindung angegeben. Die Brücken an der Doppelbindung und an den benachbarten CH₂-Gruppen hast du richtig verortet, dazu die Verknüpfung zwischen verschiedenen Ketten.\n- **Delle und Rückstellung:** Du hast beide Fälle über die Kettenstücke erklärt. Im rohen Belag gleiten die Ketten ab, und die Verformung bleibt. Im vernetzten Belag halten die Brücken die Ketten fest. Die Knäuel werden nur geordnet, und die Wärmebewegung bringt sie in den wahrscheinlicheren Zustand zurück. Dass nicht die Bindungen selbst federn, hast du auch gesagt.\n- **Schwefelrechnung:** Du hast 16 bis 24 Brücken hergeleitet und die Probe gemacht. Mit 2x + 3y = 48 hast du außerdem begründet, warum die Schwefelzahl allein die genaue Brückenzahl nicht festlegt.\n\nAls Nächstes ist eine Lernkarte zu dieser Einheit fällig. Es geht um „Konformationsänderung einer Polymerkette abrufen“. Danach käme als weiteres Ziel eine Aufgabe zu Butylkautschuk („Eine neue Blase für den Fußball“).\n\nMöchtest du mit der Lernkarte weitermachen, oder bleibst du lieber noch bei Fragen zum Kautschuk?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4955f745-b946-5d3d-82d6-5e52dc8549a3",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d3e04497-93bf-5e9c-a707-19cae50a2b3f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 13
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Du bearbeitest sie im Kartenfenster, nicht hier im Chat. Sag mir Bescheid, wenn du fertig bist. Dann schauen wir, wie es weitergeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d3e04497-93bf-5e9c-a707-19cae50a2b3f",
+      "practiceScopeId": "f98b7d34-8147-5702-8d4e-47c0f2fbbf6a",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte fertig bearbeitet und bewertet. Ich würde jetzt gern mit dem nächsten Ziel weitermachen, der Aufgabe zu Butylkautschuk („Eine neue Blase für den Fußball“).",
+   "coach": [
+    "Ratings change state, so reload context first.",
+    "Dein aktives Lernziel: Eine neue Blase für den Fußball\n\nDas ist eine Prüfungsaufgabe, ähnlich einer Klausur. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Antworten kannst du schriftlich oder gesprochen geben.\n\n---\n\n**Eine neue Blase für den Fußball**\n\nIm Innern eines Fußballs steckt eine dünne Hülle, die Blase. Durch ihre Wand soll möglichst wenig Luft entweichen. Außerdem will man die Blase mit Schwefel vulkanisieren.\n\n**A · Die Blase.** Für einen synthetischen Kautschuk stehen zwei Monomere bereit. M ist CH₂=C(CH₃)₂, I ist CH₂=C(CH₃)–CH=CH₂. Bei M steht die Zwei hinter der Klammer für zwei Methylgruppen am selben Kohlenstoffatom. Jede Methylgruppe ist ein seitlich gebundenes CH₃. In Butylkautschuk sitzen zwischen langen Folgen von M vereinzelt Bausteine aus I. Bei I reagieren die beiden Enden. Hier trägt das wachsende Kettenende eine positive Ladung. Einen Reaktionsmechanismus brauchst du nicht anzugeben.\n\nErkläre die Herstellung dieser Ketten durch gemeinsame Polymerisation. Zeige an der Halbstrukturformel für die Folge M, I, M, wie sich die Bindungen ändern. Weshalb gibt diese kurze Folge den Anteil von I im ganzen Kautschuk schlecht wieder?\n\nIm Labor liegen Butylkautschuk und die beiden Homopolymere aus M und aus I. Die Etiketten fehlen. Die Tabelle zeigt erfundene Beispieldaten. An gleich großen und gleich dicken Häuten misst man unter gleichen Bedingungen, wie viel Luft an einem Tag hindurchgeht. An weiteren Proben prüft man, ob sich mit Schwefel ein Netz bildet. Betrachte nur das Innere der Ketten. Im Test können Brücken nur nahe den Doppelbindungen der Hauptkette entstehen. Häute mit langen Folgen aus M lassen weniger Luft durch als das Homopolymer aus I.\n\n| Probe | Luft an einem Tag | Netz im Schwefeltest |\n| --- | --- | --- |\n| P | 18 mL | ja |\n| Q | 3 mL | nein |\n| R | 4 mL | ja |\n\nWelche Probe ist der gesuchte Kautschuk? Begründe den Vorteil seines Kettenbaus gegenüber jedem Homopolymer anhand beider Prüfungen. Welchen kleinen Nachteil nimmt man dafür gegenüber der dichtesten Haut in Kauf? Gib ihn als Luftmenge pro Tag an.\n\nAus derselben unvernetzten Masse formt man einen kurzen und einen langen Streifen. Man lässt die Ketten in jeder Form lange genug ruhen, bis keine Zugkraft mehr nötig ist. Erst jetzt vulkanisiert man beide Streifen gleich weitmaschig. Im warmen Zimmer zieht man beide auf dieselbe Länge, deutlich über die des längeren Streifens hinaus. Nach dem Loslassen werden sie wieder unterschiedlich lang. Erkläre auf Teilchenebene, wie die Streifen trotz gleicher Zusammensetzung ihre jeweilige Länge wiederfinden. Welche Rolle spielt dabei die Wärmebewegung? Erkläre auch, was nach langem Festhalten ohne Vulkanisation anders wäre.\n\n**B · Ein Zugband für die Sporttasche.** Zwei gleich große Bänder aus einem anderen Kautschuk sind unbelastet je 12 cm lang. Im Modell hat S mehr Schwefel erhalten und nachweislich mehr Brücken als T. Eine Zugkraft von 9 N (Newton) bringt S auf 15 cm und T auf 21 cm. Beide kehren danach vollständig zur Ausgangslänge zurück.\n\nEin Schüler begründet seine Wahl so (erfunden): „S setzt dem Dehnen mehr Widerstand entgegen. Mehr Schwefel macht ein Band also immer elastischer. Für unsere Tasche nehme ich S.“ Zum Öffnen muss das Band bei höchstens 9 N eine Länge von mindestens 19 cm erreichen und danach zurückschnellen.\n\nPrüfe die einzelnen Aussagen anhand der Netze und der Messwerte. Unterscheide dabei den Widerstand beim Dehnen von der Rückkehr zur Ausgangslänge. Welches Band passt? Um wie viel verfehlt das andere bei der angegebenen Kraft die nötige Länge?\n\n---\n\nGib alles zusammen ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d3e04497-93bf-5e9c-a707-19cae50a2b3f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3e04497-93bf-5e9c-a707-19cae50a2b3f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Eine neue Blase für den Fußball\n\n## A · Die Blase\n\n**Herstellung durch Copolymerisation**\nM (Isobuten) und I (Isopren) werden gemeinsam zur Kette verknüpft. Das wachsende Kettenende trägt eine positive Ladung (kationisch). Es lagert nacheinander Monomere an, überwiegend M und nur gelegentlich I. Bei jedem Anlagern öffnet sich eine C=C-Doppelbindung. Aus dem Doppelbindungs-π-Anteil entstehen neue C–C-Einfachbindungen zwischen den Monomeren.\n\n- M: CH₂=C(CH₃)₂ wird zu –CH₂–C(CH₃)₂–. Die Doppelbindung ist verbraucht.\n- I bei 1,4-Verknüpfung: CH₂=C(CH₃)–CH=CH₂ wird zu –CH₂–C(CH₃)=CH–CH₂–. Beide Enden reagieren, die beiden Doppelbindungen öffnen sich, und dazwischen entsteht eine neue C=C-Doppelbindung. Pro I-Baustein bleibt also genau eine Doppelbindung in der Hauptkette.\n\nFolge M, I, M:\n–CH₂–C(CH₃)₂–CH₂–C(CH₃)=CH–CH₂–CH₂–C(CH₃)₂–\n\n**Warum gibt M, I, M den Anteil schlecht wieder?**\nIn dieser Folge ist ein Drittel der Bausteine I. Im echten Butylkautschuk sitzen nur vereinzelt I-Bausteine zwischen langen M-Folgen, nur wenige Prozent. Der Einbau von I ist statistisch verteilt. Ein kurzer Ausschnitt sagt deshalb nichts über den Anteil in der ganzen Kette oder im ganzen Kautschuk.\n\n**Zuordnung der Proben**\n- Q (3 mL, kein Netz): Homopolymer aus M. Es hat keine Doppelbindungen in der Kette, also keine Brücken, aber lange M-Folgen und damit die dichteste Haut.\n- P (18 mL, Netz): Homopolymer aus I. Es hat viele Doppelbindungen und daher ein Netz. Es lässt aber am meisten Luft durch.\n- R (4 mL, Netz): **Butylkautschuk ist R.**\n\n**Vorteil des Kettenbaus**\n- Gegenüber dem Homopolymer aus M (Q): R lässt sich vulkanisieren, weil die wenigen I-Bausteine Doppelbindungen für Schwefelbrücken liefern. Q bildet kein Netz.\n- Gegenüber dem Homopolymer aus I (P): R lässt nur 4 mL statt 18 mL pro Tag durch, also 14 mL weniger, etwa ein Viertel. Die langen M-Folgen machen die Haut dicht.\n- R kombiniert also Dichtheit und Vernetzbarkeit.\n\n**Nachteil:** R lässt 4 mL − 3 mL = **1 mL Luft pro Tag mehr** durch als die dichteste Haut Q.\n\n**Die zwei Streifen**\n- Beide Streifen ruhten vor dem Vulkanisieren lange in ihrer Form. Die Ketten lagen dann ungeordnet und spannungsfrei, also im wahrscheinlichsten Zustand für diese Länge.\n- Beim Vulkanisieren fixieren die Schwefelbrücken genau diese Anordnung. Das Netz „merkt“ sich die Länge, bei der es entstanden ist. Der kurze Streifen hat sein Netz bei kurzer Länge bekommen, der lange bei großer Länge. Das gilt trotz gleicher Zusammensetzung.\n- Beim Dehnen werden die Kettenknäuel gestreckt und geordnet. Das ist ein unwahrscheinlicher Zustand mit geringerer Entropie.\n- Nach dem Loslassen bewegen sich die Kettenstücke durch die Wärmebewegung und streben den wahrscheinlicheren, knäueligen Zustand an. Die Brücken verhindern, dass die Ketten aneinander abgleiten. Das Netz zieht sich deshalb auf die jeweilige Ausgangsform zusammen: der kurze Streifen auf kurz, der lange auf lang.\n- Im warmen Zimmer ist die Wärmebewegung stärker. Die Rückstellung ist dadurch kräftiger und läuft schneller ab.\n- Ohne Vulkanisation würden die Ketten beim langen Festhalten aneinander vorbeigleiten und sich in der gestreckten Lage neu anordnen und entspannen. Es gäbe keine Brücken und kein Gedächtnis. Nach dem Loslassen bliebe der Streifen weitgehend verlängert, die Verformung wäre plastisch und bleibend.\n\n## B · Das Zugband\n\n**Messwerte bei 9 N**\n- S: 15 cm − 12 cm = 3 cm Dehnung.\n- T: 21 cm − 12 cm = 9 cm Dehnung.\n\n**Prüfung der Aussagen des Schülers**\n1. „S setzt dem Dehnen mehr Widerstand entgegen“ ist **richtig**. S hat mehr Brücken, das Netz ist engmaschiger und steifer. Bei gleicher Kraft dehnt es sich nur um 3 cm statt 9 cm.\n2. „Mehr Schwefel macht ein Band also immer elastischer“ ist **falsch**. Widerstand beim Dehnen (Steifigkeit) und Rückkehr zur Ausgangslänge sind zwei verschiedene Dinge. Beide Bänder kehren vollständig zurück, die Rückkehr kommt von der Entropie und den Brücken, die das Abgleiten verhindern. S ist also nur steifer, nicht „mehr“ elastisch. Außerdem gilt „immer“ nicht. Bei sehr vielen Brücken sind die Kettenstücke kaum noch beweglich, das Material wird hart und lässt sich kaum dehnen.\n3. „Für unsere Tasche nehme ich S“ ist **falsch**. Die Wahl folgt aus einem falschen Schluss.\n\n**Welches Band passt?**\nGefordert sind bei höchstens 9 N mindestens 19 cm.\n- T erreicht bei 9 N 21 cm. Das sind 2 cm mehr als nötig, und T kehrt zurück. **T passt.**\n- S erreicht nur 15 cm. Es verfehlt die nötige Länge um 19 cm − 15 cm = **4 cm**.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Aus meiner Sicht ist dieses Lernziel damit gemeistert und gespeichert.\n\n**A · Herstellung und Formel (3/3)**\n- Du hast die gemeinsame Polymerisation über das kationische Kettenende erklärt.\n- Die Halbstrukturformel für M, I, M stimmt. Bei I bleibt eine Doppelbindung in der Hauptkette.\n- Du hast begründet, warum der Ausschnitt den I-Anteil überschätzt: Ein Drittel der Bausteine stammt aus I, im echten Kautschuk sind es nur wenige Prozent.\n\n**A · Probenzuordnung (3/3)**\n- R ist der Butylkautschuk. Q ist das Homopolymer aus M und P das aus I.\n- Die Begründung über beide Prüfungen ist vollständig. Die langen M-Folgen machen die Haut dicht, und die I-Bausteine liefern die Doppelbindungen für die Brücken.\n- Der Nachteil gegenüber Q beträgt 1 mL pro Tag.\n\n**A · Die Streifen (3/3)**\n- Du hast erklärt, dass die Brücken die Nachbarschaft festhalten, die beim Vulkanisieren in der jeweiligen Form bestand.\n- Das Netz kehrt durch Entropie und Wärmebewegung zu den zahlreichen Knäuelformen und damit zur eigenen Ruhelänge zurück. Die Bindungen wirken dabei nicht wie Federn.\n- Ohne Brücken würden ganze Ketten abgleiten, und die Dehnung bliebe teilweise erhalten.\n\n**B · Das Zugband (3/3)**\n- Du hast Steifigkeit und Rückkehr zur Ausgangslänge sauber getrennt. Beide Bänder kehren vollständig zurück, S ist nur steifer.\n- „Mehr Schwefel macht immer elastischer“ hast du korrekt widerlegt, auch mit dem Hinweis auf zu harte, stark vernetzte Bänder.\n- T passt, und S verfehlt die nötige Länge um 4 cm.\n\nZur Musterlösung gibt es nichts Wesentliches anzumerken, denn dein Lösungsweg entspricht ihr. Als Ergänzung zu B: Die Schwefelmenge allein legt die Brückenzahl nicht fest, weil eine Brücke mehrere Schwefelatome enthalten kann. Das kennst du schon aus der Aufgabe mit den 48 Schwefelatomen.\n\nAls Nächstes steht noch das Ziel „Konformationsänderung einer Polymerkette abrufen“ an, eine Lernkarte dieser Einheit. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05447e4b-7115-5dc2-bd00-8eb6a7ff38d5",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d3e04497-93bf-5e9c-a707-19cae50a2b3f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 26.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und würde gern weiterlernen. Ja, machen wir mit „Konformationsänderung einer Polymerkette abrufen“ weiter.",
+   "coach": [
+    "Dein aktives Lernziel: Konformationsänderung einer Polymerkette abrufen\n\nDas ist ein Gedächtnisziel. Dabei geht es darum, einen Begriff sicher abzurufen, den du schon kennst. Dafür gibt es zwei Wege:\n\n1. **Karteikarten lernen:** Du übst die Karte im Cockpit mit Wiederholung. Das ist normales Üben und keine Prüfung.\n2. **Mit Lerncoach prüfen:** Ich frage dich hier im Chat ohne Hilfestellung ab. Diese harte Abfrage ist der Nachweis für das Ziel.\n\nWelchen Weg möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d3e04497-93bf-5e9c-a707-19cae50a2b3f",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "d3e04497-93bf-5e9c-a707-19cae50a2b3f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d3e04497-93bf-5e9c-a707-19cae50a2b3f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.2
+   }
+  }
+ ]
+}

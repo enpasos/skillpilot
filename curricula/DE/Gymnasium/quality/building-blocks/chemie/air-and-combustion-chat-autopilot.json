@@ -1,0 +1,871 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "efe7000e-525a-55ea-96a6-73417c4a0874",
+ "label": "air-and-combustion",
+ "title": "Luft und Verbrennung",
+ "taskId": "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed",
+ "contentSha256": "sha256:5e31b0e38d739480360b7832ceb84681f207e261a5503079c952ec0cd567cffa",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 4: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 5: working note in English before set_skillpilot_mastery: \"All aspects shown. Write mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:dbb359223bf2acfe82526f1535f39b2d71b4c96ab03bc7e3efe4a9dfba181791"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-5ca97f8a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "air-and-combustion"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-5ca97f8a/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:bbb7e7b354f401f13b92e94ae7ee4bec1ff151450f3bbec411c95bc85f32abb9",
+   "sha256": "sha256:cb5f1c1a990a4cf36f6f1beb10ed0c1cba1a8bfeceaa0124e95514753605dbbb",
+   "bytes": 33892,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 6,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:98766e6c7ea6ee60eb7d0f003aee432b278d9b43002089169adca64afb4b8693",
+    "rubricRevision": "sha256:4089c05fc2eec7f5a80d795ef1e5a0c79d879119a03dbecb1aa6cbf0cac35ae1",
+    "fingerprint": "sha256:667447e2556344869865018a4cc050da4dcbec90262a92f1b78dd499c71361c2",
+    "passedAt": "2026-12-24T19:47:48.815065Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:98766e6c7ea6ee60eb7d0f003aee432b278d9b43002089169adca64afb4b8693",
+    "rubricRevision": "sha256:4089c05fc2eec7f5a80d795ef1e5a0c79d879119a03dbecb1aa6cbf0cac35ae1",
+    "fingerprint": "sha256:667447e2556344869865018a4cc050da4dcbec90262a92f1b78dd499c71361c2",
+    "passedAt": "2026-12-24T19:47:48.815065Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+   "toTitle": "Energieprofile chemischer Reaktionen deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All aspects shown. Write mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:46:09.457Z",
+   "endedAt": "2026-12-24T19:46:46.167Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:46:46.924Z",
+   "endedAt": "2026-12-24T19:48:26.376Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2dae4132-40a9-5ee3-ac0c-11c5d1302f36": "Luftzusammensetzung für Verbrennungen beschreiben",
+  "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3": "Einfache Verbrennungsvorgänge chemisch deuten",
+  "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed": "Welcher Film gehört zu welchem Blatt?",
+  "542d88e9-4cd3-5f90-bd20-b50ab030d72a": "Energieprofile chemischer Reaktionen deuten",
+  "350a394f-e0d4-5e42-8e9a-39da9df33518": "Wirkung geeigneter Löschmittel erklären"
+ },
+ "cost": {
+  "coachUsd": 0.667,
+  "learnerUsd": 0.1417,
+  "totalUsd": 0.8087
+ },
+ "startedAt": "2026-12-24T19:46:09.457Z",
+ "finishedAt": "2026-12-24T19:48:26.376Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Luftzusammensetzung für Verbrennungen beschreiben\n\nStell dir eine Kerze unter einem umgestülpten Glas vor. Nach kurzer Zeit geht sie aus, obwohl das Glas noch voller Gas ist. Was fehlt der Flamme? Hast du dazu eine erste Idee?\n\nSag es gern in deinen Worten. Wenn dir das Thema neu ist, erkläre ich es dir auch zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der Flamme fehlt der Sauerstoff. Im Glas ist er irgendwann aufgebraucht, die anderen Gase sind noch da, aber die brennen nicht mit.",
+   "coach": [
+    "Du liegst im Kern richtig: Die Flamme braucht Sauerstoff, und die anderen Gase brennen nicht mit. Stickstoff reagiert bei der Verbrennung kaum.\n\nEine Sache stimmt aber nicht ganz: Der Sauerstoff ist nicht komplett aufgebraucht. Die Kerze kann schon ausgehen, wenn im Glas noch etwa 16 % Sauerstoff sind. Normale Luft hat rund 21 %. Der Anteil sinkt, weil kaum frische Luft nachkommt, und irgendwann reicht er für die Flamme nicht mehr. Im Glas sind dann noch Stickstoff und restlicher Sauerstoff, dazu Kohlenstoffdioxid und Wasserdampf aus der Verbrennung.\n\nTrockene Luft besteht ungefähr aus:\n- 78 % Stickstoff\n- 21 % Sauerstoff\n- 1 % anderen Gasen (darunter etwa 0,9 % Argon und 0,04 % Kohlenstoffdioxid)\n\nDer Anteil bleibt gleich, egal wie viel Luft du nimmst. In 50 L Luft stecken also die Hälfte von 21 L, rund 10,5 L Sauerstoff.\n\n**Aufgabe: Wo steckt mehr Sauerstoff?**\nIn einem Ausstellungsmodell stehen zwei Kästen nebeneinander, beide bei gleichem Druck und gleicher Temperatur:\n- Der kleine Kasten enthält 20 L trockene Luft.\n- Im großen Kasten sind 40 L eines Gasgemischs mit 15 % Sauerstoff. Der Rest ist Stickstoff.\n\n1. Wie viele Liter Stickstoff, Sauerstoff und übrige Gase enthält der kleine Kasten ungefähr?\n2. Welcher Kasten enthält mehr Sauerstoff (in Litern)?\n3. Eine bestimmte Flamme geht im Modell bei weniger als 19 % Sauerstoff aus. In welchem Kasten wäre der Anteil von Anfang an zu klein?\n4. Erkläre mit der Aufgabe des Sauerstoffs in der Flamme, warum die Literzahl allein nicht entscheidet.\n\nSchreib mir gern deinen Rechenweg dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kleiner Kasten (20 L trockene Luft):**\n- Stickstoff: 78 % von 20 L = 0,78 · 20 = 15,6 L\n- Sauerstoff: 21 % von 20 L = 0,21 · 20 = 4,2 L\n- Übrige Gase: 1 % von 20 L = 0,01 · 20 = 0,2 L\n- Kontrolle: 15,6 + 4,2 + 0,2 = 20 L ✓\n\n**2. Großer Kasten (40 L, 15 % Sauerstoff):**\n- Sauerstoff: 0,15 · 40 = 6 L\n- Vergleich: 6 L > 4,2 L. Der große Kasten enthält mehr Sauerstoff in Litern.\n\n**3. Grenze 19 %:**\n- Kleiner Kasten: 21 % ≥ 19 %, die Flamme brennt.\n- Großer Kasten: 15 % < 19 %, der Anteil ist von Anfang an zu klein.\n- Also ist es der große Kasten.\n\n**4. Erklärung:**\nIn der Flamme reagiert der Brennstoff mit Sauerstoff, der direkt an der Flamme ankommen muss. Entscheidend ist, wie viel Sauerstoff pro Menge Gas in der Umgebung der Flamme vorhanden ist, also der Anteil. Im großen Kasten ist zwar insgesamt mehr Sauerstoff (6 L), aber er ist stark mit Stickstoff verdünnt. Die Flamme \"sieht\" nur die Umgebung direkt um sich herum, und dort sind nur 15 %. Das reicht nicht, damit die Reaktion weiterläuft. Die Gesamtliterzahl sagt also nichts darüber, ob die Flamme brennt.\n\nPrüfung: Alle Teilergebnisse passen zusammen, 6 L gegenüber 4,2 L, aber 15 % gegenüber 21 %.",
+   "coach": [
+    "Sehr gut gemacht, deine Lösung ist vollständig und sauber gerechnet:\n- Im kleinen Kasten hast du 15,6 L Stickstoff, 4,2 L Sauerstoff und 0,2 L übrige Gase berechnet. Mit der Kontrollsumme hast du geprüft, dass das zusammen 20 L ergibt.\n- Der große Kasten hat mit 6 L mehr Sauerstoff in Litern, der kleine mit 21 % den höheren Anteil.\n- Du hast erkannt, dass der große Kasten mit 15 % unter der 19-%-Grenze liegt.\n- Deine Begründung stimmt: Die Flamme braucht Sauerstoff aus ihrer unmittelbaren Umgebung, und dort zählt der Anteil. Die Literzahl allein sagt dazu nichts.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und ich habe es gespeichert.\n\nAls Nächstes wäre „Einfache Verbrennungsvorgänge chemisch deuten“ dran. Dabei geht es um Ausgangsstoffe, Produkte und Energieabgabe bei Verbrennungen, zum Beispiel beim Gasherd. Passt das für dich, oder möchtest du zuerst noch etwas zur Luftzusammensetzung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2dae4132-40a9-5ee3-ac0c-11c5d1302f36",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt beim Lernziel „Luftzusammensetzung für Verbrennungen beschreiben“ ist gespeichert. Frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Verbrennungsvorgänge chemisch deuten\n\nStell dir vor, du kochst auf einem Gasherd. Der Topf wird heiß und das Gas strömt in die blaue Flamme. Danach liegt unter dem Topf kein Häufchen Asche. Wo ist das Gas geblieben?\n\n**Die Idee:** Erdgas besteht größtenteils aus Methan. Bei der Verbrennung reagiert es mit Sauerstoff aus der Luft. Dabei entstehen zwei neue Stoffe:\n\nMethan + Sauerstoff → Kohlenstoffdioxid + Wasser\n\n- **Edukte** stehen links vom Pfeil. **Produkte** stehen rechts.\n- Kohlenstoffdioxid ist ein farbloses Gas. Das Wasser ist in der heißen Flamme gasförmig. Beide steigen unbemerkt mit der warmen Luft auf.\n- Licht und Wärme zeigen, dass **Energie abgegeben** wird. Sie sind aber keine Stoffe.\n- Eine **chemische Reaktion** erkennst du daran, dass **neue Stoffe** entstehen. Licht oder ein heißer Topf allein beweisen das nicht.\n\n**Deine Aufgabe: Was verrät das weiße Pulver?**\n\nIn einem erfundenen Film aus dem Fachraum verbrennt ein dünner Streifen Aluminiumfolie in reinem Sauerstoff. Du siehst einen hellen Lichtschein. Nach dem Abkühlen bleibt ein weißes Pulver. Das Labor hat es als Aluminiumoxid bestimmt. Im Modell sinkt das Volumen des Sauerstoffs von 250 mL auf 190 mL. Beide Werte gelten bei gleicher Temperatur und gleichem Druck. Es entweicht kein Gas und es strömt keines nach.\n\n1. Schreibe die Wortgleichung und berechne, wie viel Sauerstoff reagiert hat.\n2. Welche Beobachtung passt zur Energieabgabe? Welcher Befund belegt, dass ein neuer Stoff entstanden ist?\n3. Im Film ist auch ein zweites Stück Aluminiumfolie zu sehen. Es wurde nur in silbrige Schnipsel geschnitten. Im Protokoll steht zum ersten Stück: „Aus dem Streifen wurden kleine Stücke.“ Warum reicht das nicht als Beleg für eine Reaktion?\n\nVersuch es gern zuerst allein. Wenn dir etwas unklar ist, erkläre ich es dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wortgleichung und Rechnung**\n\nAluminium + Sauerstoff → Aluminiumoxid\n\nSauerstoff vorher: 250 mL\nSauerstoff nachher: 190 mL\nReagiert: 250 mL − 190 mL = 60 mL\n\nProbe: 190 mL + 60 mL = 250 mL ✓\n\nEs haben also 60 mL Sauerstoff reagiert.\n\n**2. Energieabgabe und neuer Stoff**\n\n- Zur Energieabgabe passt der helle Lichtschein (Licht und Wärme).\n- Dass ein neuer Stoff entstanden ist, belegt das weiße Pulver, das das Labor als Aluminiumoxid bestimmt hat. Aluminium ist silbrig und fest, Aluminiumoxid ist weiß und hat andere Eigenschaften. Dazu passt auch, dass der Sauerstoff weniger wird, weil er in den neuen Stoff eingebaut wird.\n\n**3. Warum reicht „Aus dem Streifen wurden kleine Stücke“ nicht?**\n\nDas zweite Stück Folie wurde nur zerschnitten. Es ist danach immer noch silbriges Aluminium, also kein neuer Stoff. Das ist nur eine Formänderung, also eine physikalische Veränderung. Der Satz im Protokoll beschreibt nur, wie die Form aussieht, aber nicht, ob sich die Stoffe verändert haben. Als Beleg für eine Reaktion bräuchte man neue Stoffe mit neuen Eigenschaften, zum Beispiel das weiße Pulver oder den Verbrauch von Sauerstoff.\n\nStimmt das so?",
+   "coach": [
+    "All aspects shown. Write mastery.",
+    "Ja, das stimmt so. In deiner Lösung ist alles richtig.\n\n- **Wortgleichung und Rechnung:** Aluminium + Sauerstoff → Aluminiumoxid. Von 250 mL auf 190 mL heißt 60 mL reagierter Sauerstoff, und deine Probe passt.\n- **Energie und neuer Stoff:** Der helle Lichtschein passt zur Energieabgabe. Das weiße Pulver, das das Labor als Aluminiumoxid bestimmt hat, belegt den neuen Stoff. Dass der Sauerstoff weniger wird, stützt das zusätzlich.\n- **Die Schnipsel:** Nur die Form ändert sich, das Aluminium bleibt silbrig und es entsteht kein neuer Stoff. Eine Reaktion belegen erst neue Stoffe mit neuen Eigenschaften.\n\nDamit hast du alle Teile des Lernziels „Einfache Verbrennungsvorgänge chemisch deuten“ selbstständig gezeigt. Nach meiner Einschätzung ist es gemeistert und gespeichert.\n\nAls Nächstes steht eine Prüfung an: „Welcher Film gehört zu welchem Blatt?“. Sie umfasst Luftzusammensetzung, Gasvolumina und Wortgleichungen. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann geht es jetzt mit der Prüfung weiter. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich nichts prüfen oder kommentieren. Du kannst in Worten oder schriftlich antworten. Es sind höchstens 12 Punkte möglich.\n\n**Welcher Film gehört zu welchem Blatt?**\n\nZwei erfundene Filme zeigen Versuche, die nur in den Fachraum gehören. In einem glüht feine Eisenwolle ohne sichtbare Flamme. Im anderen brennt reiner Schwefel mit blauer Flamme. Von beiden Filmen hast du nur die Messblätter Nord und Süd. Die Titel fehlen. Die folgenden Zahlen sind gerundete Beispieldaten für ein vereinfachtes Modell. Alle Gasvolumina sind bei gleicher Temperatur und gleichem Druck angegeben. Kein Gas entweicht oder kommt von außen hinzu.\n\n**A · Die fehlenden Titel.**\nVorher enthält jedes Gerät 400 mL trockene Luft. Auf beiden Blättern stehen 312 mL, 84 mL und 4 mL. Ordne die Werte den beiden Hauptgasen und den übrigen Gasen zu. Begründe mit der Zusammensetzung der Luft und nenne ein Gas aus der kleinen Restgruppe.\n\nNach dem Abkühlen sind laut Blatt Nord noch 370 mL Gas im Gerät, laut Blatt Süd wieder 400 mL. In jedem Gerät hat gleich viel vom selben Luftbestandteil reagiert. Eisen bildet hier festes Eisenoxid. Schwefel bildet hier nur Schwefeldioxid. Dieses Gas nimmt im Modell genauso viel Platz ein wie das verbrauchte Gas.\n\nWelcher Film gehört zu welchem Blatt? Erkläre für jedes Blatt, wie das Gasvolumen zum Produkt passt. Berechne, wie viel Gas in jedem Film reagiert hat.\n\nSchreibe zu jedem Film eine Wortgleichung. Erkläre damit, welcher Luftbestandteil mitreagiert und woran du auch ohne sichtbare Flamme eine chemische Reaktion erkennst. Was verraten Glühen und Flammenlicht über die Energie?\n\n**B · Fast nichts bleibt zurück.**\nIn einem dritten Film verbrennt ein Stück Baumwollstoff. Am Ende ist die Flamme aus und es bleibt nur wenig Asche. Das Labor findet im Abgas neue, farblose Stoffe, die beim Verbrennen entstanden sind. Der Sauerstoffanteil beträgt am Ende 14 %.\n\n„Die Flamme ist aus und es ist kaum Asche da“, heißt es im erfundenen Kommentar. „Also ist fast der ganze Stoff spurlos verschwunden und der Sauerstoff ist aufgebraucht.“\n\nWas wurde richtig beobachtet? Verbessere beide Schlüsse mit den Laborergebnissen und nenne dabei den gemessenen Restanteil an Sauerstoff.\n\nGib deine Antworten gesammelt ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Welcher Film gehört zu welchem Blatt?**\n\n**A · Die fehlenden Titel**\n\n*Zuordnung der Werte (400 mL Luft):*\n- 312 mL = Stickstoff, denn 78 % von 400 mL = 312 mL.\n- 84 mL = Sauerstoff, denn 21 % von 400 mL = 84 mL.\n- 4 mL = übrige Gase, denn 1 % von 400 mL = 4 mL. Ein Gas aus dieser Gruppe ist Argon (auch Kohlenstoffdioxid gehört dazu).\n- Probe: 312 + 84 + 4 = 400 mL ✓\n\n*Welcher Film gehört zu welchem Blatt?*\n- Blatt Nord: Das Volumen sinkt von 400 mL auf 370 mL. Es verschwindet also Gas. Das passt zu Eisen, weil Eisenoxid fest ist und kein Gasvolumen einnimmt. Der Sauerstoff wird in den Feststoff eingebaut. Nord gehört zum Film mit der glühenden Eisenwolle.\n- Blatt Süd: Das Volumen bleibt bei 400 mL. Das passt zu Schwefel, weil das entstehende Schwefeldioxid genauso viel Platz einnimmt wie der verbrauchte Sauerstoff. Süd gehört zum Film mit dem brennenden Schwefel.\n\n*Wie viel Gas hat reagiert?*\n- Nord: 400 mL − 370 mL = 30 mL. Es haben 30 mL Sauerstoff reagiert.\n- Süd: 30 mL Sauerstoff sind verbraucht und 30 mL Schwefeldioxid sind entstanden. 400 mL − 30 mL + 30 mL = 400 mL ✓. Auch hier haben 30 mL Sauerstoff reagiert.\n- Der Sauerstoff reicht aus, denn 30 mL sind weniger als 84 mL. Es bleiben 84 mL − 30 mL = 54 mL Sauerstoff übrig.\n\n*Wortgleichungen:*\n- Eisen + Sauerstoff → Eisenoxid\n- Schwefel + Sauerstoff → Schwefeldioxid\n\n*Welcher Luftbestandteil reagiert mit?*\nEs ist der Sauerstoff. Er steht in beiden Gleichungen links. Stickstoff und die übrigen Gase sind nicht beteiligt. In beiden Fällen haben 30 mL vom selben Luftbestandteil reagiert.\n\n*Woran erkenne ich ohne Flamme eine Reaktion?*\nBei der Eisenwolle entsteht ein neuer Stoff, nämlich festes Eisenoxid mit anderen Eigenschaften als Eisen. Außerdem sinkt das Gasvolumen um 30 mL, weil Sauerstoff verbraucht wird. Das Glühen allein würde nicht ausreichen, der neue Stoff und der Sauerstoffverbrauch belegen die Reaktion.\n\n*Was verraten Glühen und Flammenlicht über die Energie?*\nBeide zeigen, dass bei der Reaktion Energie abgegeben wird, nämlich als Licht und Wärme. Licht und Wärme sind aber keine Stoffe und beweisen für sich allein keine Reaktion.\n\n**B · Fast nichts bleibt zurück**\n\n*Richtig beobachtet:* Die Flamme ist aus, und es bleibt nur wenig Asche übrig.\n\n*Verbesserung des ersten Schlusses („fast der ganze Stoff ist spurlos verschwunden“):*\nDer Stoff ist nicht verschwunden. Er hat mit Sauerstoff reagiert und ist in neue, farblose Gase umgewandelt worden. Das sind zum Beispiel Kohlenstoffdioxid und Wasserdampf. Sie steigen unbemerkt auf, deshalb bleibt kaum Asche zurück. Das Labor hat diese neuen Stoffe im Abgas gefunden. Wortgleichung: Baumwolle + Sauerstoff → Kohlenstoffdioxid + Wasser (+ wenig Asche).\n\n*Verbesserung des zweiten Schlusses („der Sauerstoff ist aufgebraucht“):*\nDas stimmt nicht, denn am Ende sind noch 14 % Sauerstoff vorhanden. In der Luft sind es 21 %, es wurde also nur ein Teil verbraucht. Die Flamme ist wahrscheinlich erloschen, weil der Stoff verbraucht war. Aufgebrauchter Sauerstoff wäre dafür nicht die Ursache.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden, mit **12 von 12 Punkten**. Das Ergebnis ist gespeichert.\n\n**Teil A, Zuordnung der Luftgase (3/3):** Du hast die Werte richtig zugeordnet: 312 mL Stickstoff (78 %), 84 mL Sauerstoff (21 %) und 4 mL übrige Gase (1 %). Argon als Beispiel aus der Restgruppe stimmt, und deine Probe über 400 mL war sauber.\n\n**Teil A, Welcher Film gehört zu welchem Blatt? (3/3):** Nord sinkt auf 370 mL. Eisenoxid ist fest und nimmt kein Gasvolumen ein, also gehört Nord zum Eisen. Süd bleibt bei 400 mL, weil das Schwefeldioxid genauso viel Platz einnimmt wie der verbrauchte Sauerstoff. Das ergibt für beide Filme 30 mL Sauerstoffverbrauch. Dein Zusatz, dass noch 54 mL Sauerstoff übrig bleiben, passt auch.\n\n**Teil A, Wortgleichungen und Energie (3/3):** Beide Gleichungen waren richtig, und Sauerstoff war der mitreagierende Luftbestandteil. Bei der glühenden Eisenwolle hast du die Reaktion über den neuen Stoff Eisenoxid und den Sauerstoffverbrauch belegt. Glühen und Flammenlicht hast du mit der Energieabgabe verknüpft und richtig gesagt, dass Licht und Wärme keine Stoffe sind.\n\n**Teil B, Baumwolle (3/3):** Du hast die Beobachtung richtig bestätigt. Du hast erklärt, dass der Stoff nicht spurlos verschwindet, sondern zu farblosen Gasen wie Kohlenstoffdioxid und Wasserdampf reagiert. Mit den 14 % Restsauerstoff hast du auch den zweiten Schluss richtig widerlegt. Deine Vermutung, warum die Flamme erlosch, ist nur eine Annahme. Die Aufgabe verlangt sie nicht, und sie hat keine Punkte gekostet.\n\nIn der Musterlösung steht dasselbe in kürzerer Form. Du hast alle Kernpunkte erreicht und an einigen Stellen mehr geliefert, zum Beispiel mit der Probe und der Restmenge Sauerstoff.\n\nNach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert. In diesem Lernkontext stehen jetzt keine weiteren Ziele zur Auswahl an. Möchtest du für heute hier aufhören, oder soll ich schauen, was als Nächstes im Curriculum ansteht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 16.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das war super verständlich. Ich habe heute noch Zeit und möchte gern weiterlernen. Kannst du schauen, was als Nächstes im Curriculum ansteht?",
+   "coach": [
+    "Ich habe nachgesehen, was im Curriculum offen ist. Gerade ist kein Lernziel aktiv, und es steht auch keins zur direkten Auswahl bereit. Du kannst aber einen Lernbereich als Schwerpunkt wählen. Danach suche ich dir daraus das nächste passende Lernziel.\n\n- **Feuer und Brandschutz:** Dieser Bereich schließt direkt an das an, was du gerade gemacht hast. Dort sind noch drei Prüfungen offen: „Die fehlende Bahn im Museum“, „Energieprofile von Katalyse und Erwärmung unterscheiden“ und „Funken am Bahndamm“.\n- **Klasse 8:** Der Bereich ist größer und enthält noch viele offene Aufgaben.\n- **Sekundarstufe I:** Das ist der gesamte Stufenbereich.\n- **Chemie:** Das ist das ganze Fach.\n\nIch würde mit **Feuer und Brandschutz** weitermachen, weil du dort schon im Thema bist. Soll ich diesen Bereich als Schwerpunkt setzen, oder möchtest du einen anderen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte setz **Feuer und Brandschutz** als Schwerpunkt, das passt gut zu dem, was ich gerade gemacht habe. Dann können wir mit dem nächsten passenden Lernziel daraus weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Energieprofile chemischer Reaktionen deuten\n\nDer Schwerpunkt **Feuer und Brandschutz** ist gesetzt. Dieses Ziel passt gut dazu. Eine Voraussetzung, „Exotherme und endotherme Reaktionen unterscheiden“, ist bei dir noch nicht belegt. Ich erkläre das kurz mit, wo es gebraucht wird.\n\n**Die Frage:** Am Lagerfeuer gibt das Holz Energie ab. Warum geht die Linie für so eine Reaktion trotzdem zuerst bergauf?\n\n**Das Energieprofil:**\n- Es ist eine Linie, die Edukte und Produkte verbindet. Nach rechts liegt der Reaktionsweg, nach oben die Energie in kJ.\n- Dazwischen liegt ein **Energieberg**. Der Anstieg von den Edukten bis zum Gipfel ist die **Aktivierungsenergie E_A**. Das ist die Energie, die zum Start nötig ist.\n- Die **Energieänderung ΔE** ist Endwert minus Startwert. Ist ΔE negativ, liegen die Produkte tiefer. Die Reaktion gibt dann Energie ab und ist **exotherm**. Ist ΔE positiv, nimmt sie Energie auf und ist **endotherm**.\n- Ein **Katalysator** ermöglicht einen Weg über einen niedrigeren Gipfel. Start und Ende bleiben gleich, also bleibt auch ΔE gleich. Nur E_A wird kleiner.\n\n**Beispiel mit Modellwerten:** Die Edukte liegen bei 0 kJ. Die Linie steigt auf 50 kJ und sinkt dann auf −90 kJ. Dann ist E_A = 50 kJ und ΔE = −90 kJ − 0 kJ = −90 kJ. Die Reaktion ist exotherm, obwohl es zuerst bergauf geht. Mit Katalysator liegt der Gipfel bei 20 kJ. Dann ist E_A = 20 kJ, und ΔE bleibt −90 kJ.\n\n**Deine Aufgabe: Ein Knick im Zeichenblatt**\n\nAuf einem gefalteten Blatt fehlt die Mitte eines Energieprofils. Links stehen die Edukte bei 12 kJ und rechts die Produkte bei 46 kJ. Am Rand stehen zwei Gipfelhöhen, 78 kJ und 58 kJ. Das sind Modellwerte für dieselbe Portion mit und ohne Katalysator.\n\n1. Zeichne beide Linien in ein beschriftetes Diagramm und ordne sie zu. Du kannst auch genau beschreiben, wie man sie zeichnet.\n2. Wie groß ist jeweils die Aktivierungsenergie?\n3. Ein Schüler misst vom höheren Gipfel bis zum Ende und hält diesen Abstand für die insgesamt abgegebene Energie. Prüfe mit einer Rechnung, ob die Reaktion insgesamt Energie abgibt oder aufnimmt.\n\nProbier es gern zuerst allein. Wenn etwas unklar ist, erkläre ich es dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:eb8394a2-808a-5138-a963-1bf5f57c5747"
+      ],
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "350a394f-e0d4-5e42-8e9a-39da9df33518"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 2.3
+   }
+  }
+ ]
+}

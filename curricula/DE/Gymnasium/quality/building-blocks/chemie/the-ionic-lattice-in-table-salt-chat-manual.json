@@ -1,0 +1,1030 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "439a82f6-9620-55ee-b4cc-c63a0bc7e1ff",
+ "label": "the-ionic-lattice-in-table-salt",
+ "title": "Das Ionengitter im Kochsalz",
+ "taskId": "0b9f491f-1f6f-5263-a22d-ae2172e46359",
+ "contentSha256": "sha256:31af041a3f29ddd53f8350317ef1679a4fcf883cbfdd503fbe40485bb18b68be",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 3: working note in German before render_skillpilot_goal_visualization: \"Der Tool-Name war falsch; ich nutze den registrierten.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:992d7090c794f024eb1422398514a700404deeba3f1cd95c7033acff4af72f2f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-aea0d170",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "the-ionic-lattice-in-table-salt"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-aea0d170/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:5808fbcea9c73ffd8286940b0eca83340011d74e6ee16f9ab1b261764618fe00",
+   "sha256": "sha256:4f121ae0d8d8588ed91ac13f394471d15ce2150536c3e2910475617fb35e9954",
+   "bytes": 42090,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0b9f491f-1f6f-5263-a22d-ae2172e46359",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:06cff06edf5092a5541604a42d4fc50bf8ce4f1bee2d80500fa73e1188393745",
+    "rubricRevision": "sha256:c10b52ee30abf4a0e2d806f09664e33db561494b1d2afec7bd22a54c02c5b77b",
+    "fingerprint": "sha256:c0a8102937acd02270e1e0925bd2a851255ee4dc9bfda3ca3ba441ff9496a2f4",
+    "passedAt": "2026-12-24T19:38:48.767412Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:06cff06edf5092a5541604a42d4fc50bf8ce4f1bee2d80500fa73e1188393745",
+    "rubricRevision": "sha256:c10b52ee30abf4a0e2d806f09664e33db561494b1d2afec7bd22a54c02c5b77b",
+    "fingerprint": "sha256:c0a8102937acd02270e1e0925bd2a851255ee4dc9bfda3ca3ba441ff9496a2f4",
+    "passedAt": "2026-12-24T19:38:48.767412Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+   "toTitle": "Salzformeln aus Ionenladungen ableiten",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "0b9f491f-1f6f-5263-a22d-ae2172e46359",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Der Tool-Name war falsch; ich nutze den registrierten."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:36:43.781Z",
+   "endedAt": "2026-12-24T19:37:22.981Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:37:23.681Z",
+   "endedAt": "2026-12-24T19:39:48.515Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "950c73c6-4ed1-488a-9267-1142e95e0055": "Einfache Ionengitter modellieren und Stoffeigenschaften erklären",
+  "0b9f491f-1f6f-5263-a22d-ae2172e46359": "Modelle für die Vitrine",
+  "965ca297-5dbf-5e58-b5f0-6559a4433646": "Salzformeln aus Ionenladungen ableiten",
+  "3cde74ac-54ee-59cb-b314-b5b8ceecbd77": "Alarm im Lager",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.8,
+  "learnerUsd": 0.2432,
+  "totalUsd": 1.0432
+ },
+ "startedAt": "2026-12-24T19:36:43.781Z",
+ "finishedAt": "2026-12-24T19:39:48.515Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Ionengitter modellieren und Stoffeigenschaften erklären\n\nIn der Salzmühle knackt es. Die Körner zerbrechen in kleine Stücke, biegen sich aber nicht. Warum ist das so?\n\nStell dir ein Körnchen Kochsalz stark vergrößert vor. Positive Natrium-Ionen (Na⁺) und negative Chlorid-Ionen (Cl⁻) wechseln sich in jeder Reihe ab. Das gilt auch für die nächste Reihe und die Schicht darüber, und es geht in alle drei Raumrichtungen weiter. Diese regelmäßige Anordnung heißt **Ionengitter**.\n\n- **Koordinationszahl:** Setz dich in Gedanken auf ein Na⁺ mitten im Kristall. Links, rechts, vorn, hinten, oben und unten sitzt je ein Cl⁻. Das sind 6 nächste Nachbarn. Diese Anzahl heißt Koordinationszahl. Für ein Cl⁻ im Inneren gilt dasselbe, nur sind seine Nachbarn Na⁺-Ionen.\n- **Elektrostatische Kräfte:** Entgegengesetzte Ladungen ziehen sich an, gleiche stoßen sich ab. Die Anziehung wirkt in alle Richtungen. Ein Na⁺ bildet also kein Molekül mit genau einem Cl⁻.\n- **Hoher Schmelzpunkt:** Die Ionen halten so fest zusammen, dass Kochsalz erst bei 801 °C schmilzt. In der Schmelze können die Ionen wandern und Strom tragen.\n- **Sprödigkeit:** Druck kann eine Schicht um einen Platz verschieben. Dann stehen sich gleiche Ladungen gegenüber und stoßen sich ab. Der Kristall bricht entlang dieser Schicht, statt sich zu verformen.\n\n**Deine Aufgabe: „Die Kugel auf der Oberseite\"**\n\nBaue einen Ausschnitt aus dem Ionengitter von Lithiumfluorid. Du brauchst 14 rote Kugeln für Li⁺ und 13 blaue für F⁻, alle gleich groß. Statt Knete kannst du auch Farbnamen für jede Reihe aufschreiben.\n\nLege drei quadratische Schichten aus je drei Reihen mit je drei Kugeln übereinander. Vorn links unten beginnt Rot. Wechsle die Farbe bei jedem Schritt nach rechts, nach hinten und nach oben.\n\n1. Wie sehen die drei Schichten aus?\n2. Gib für die Kugel genau in der Mitte die Farbe und die Zahl ihrer nächsten Nachbarn an.\n3. Oben in der Mitte zählt jemand weniger Nachbarn. Welche Zahl findest du dort? Begründe, welche Koordinationszahl du für das Innere eines großen Kristalls angeben würdest.\n4. Die roten Kugeln stehen für Li⁺, die blauen für F⁻. Warum leitet eine feste Probe trotz der Ladungen praktisch keinen Strom? Was ändert sich beim Schmelzen?\n\nWenn dir etwas unklar ist, frag einfach nach. Ich erkläre dir gern noch etwas, bevor du loslegst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "950c73c6-4ed1-488a-9267-1142e95e0055"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Lösung:\n\n**1. Die drei Schichten** (Schicht für Schicht, Reihen von vorn nach hinten, R = rot/Li⁺, B = blau/F⁻)\n\nIch habe die Farbe an Position (x, y, z) so bestimmt: Ist die Summe der Schritte vom Start (vorn links unten) gerade, ist die Kugel rot, sonst blau.\n\nUnten (Schicht 1):\n- vorn: R B R\n- Mitte: B R B\n- hinten: R B R\n\nMitte (Schicht 2), also genau umgekehrt:\n- vorn: B R B\n- Mitte: R B R\n- hinten: B R B\n\nOben (Schicht 3), wie unten:\n- vorn: R B R\n- Mitte: B R B\n- hinten: R B R\n\nKontrolle: Rot sind 5 + 4 + 5 = 14, Blau sind 4 + 5 + 4 = 13. Das passt zu den Kugelzahlen.\n\n**2. Kugel in der Mitte**\nSie liegt in Schicht 2, mittlere Reihe, mittlere Position. Die Schrittsumme ist 1 + 1 + 1 = 3, also ungerade, damit ist sie blau (F⁻). Sie hat links, rechts, vorn, hinten, oben und unten je eine rote Kugel. Das sind **6 nächste Nachbarn**.\n\n**3. Oben in der Mitte**\nDie Position ist (1, 1, 2), die Summe ist 4, also gerade, damit ist sie rot (Li⁺). Sie hat links, rechts, vorn, hinten und unten je eine blaue Kugel, aber oben keine. Das sind **5 Nachbarn**.\nFür das Innere eines großen Kristalls würde ich **6** angeben. Dort ist die Kugel in allen sechs Richtungen von Nachbarn umgeben. Die 5 entsteht nur, weil sie an der Oberfläche liegt und oben nichts mehr kommt.\n\n**4. Strom und Schmelzen**\nIm festen Kristall sitzen die Ionen fest auf ihren Gitterplätzen. Sie schwingen nur ein bisschen, können aber nicht wandern. Es gibt also keine frei beweglichen Ladungsträger, deshalb fließt praktisch kein Strom. Beim Schmelzen bricht das Gitter auf und die Ionen werden beweglich. Li⁺ wandert dann zum Minuspol und F⁻ zum Pluspol, und die Schmelze leitet Strom.",
+   "coach": [
+    "Deine Lösung stimmt in allen Teilen.\n\n- **Schichten:** Die Schichten sind richtig aufgebaut. Dass die Schrittsumme gerade oder ungerade ist, ist ein sauberer Weg dafür. Deine Kontrolle mit 14 roten und 13 blauen Kugeln geht auf.\n- **Koordinationszahl:** Die blaue Mitte hat 6 Nachbarn, die obere Mitte nur 5. Du erklärst richtig, dass die 5 vom Rand kommt und im Inneren 6 gelten.\n- **Strom:** Du begründest den Unterschied zwischen fester Probe und Schmelze richtig mit der Beweglichkeit der Ionen.\n\nDamit ist diese Aufgabe abgeschlossen. Für das Lernziel fehlt mir noch ein Aspekt. Du sollst Eigenschaften auch mit den **elektrostatischen Kräften** erklären, und das habe ich bisher nicht von dir gesehen. Dazu eine kurze Aufgabe:\n\nEin Lithiumfluorid-Kristall wird kräftig mit einem Hammer getroffen und zerspringt, statt sich zu verbiegen. Außerdem schmilzt er erst bei sehr hoher Temperatur (etwa 845 °C).\n\n1. Erkläre, was im Gitter passiert, wenn eine Schicht um einen Platz verschoben wird. Beschreibe, welche Ionen sich danach gegenüberstehen und welche Kräfte dann wirken. Erkläre damit, warum der Kristall bricht.\n2. Erkläre mit den elektrostatischen Kräften, warum der Schmelzpunkt so hoch liegt.\n\nSchreib einfach auf, wie du es dir vorstellst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die gute Arbeit heute! Wenn du weitermachst, starte eine neue Lernsitzung auf skillpilot.com mit „Lernen starten“. Dann knüpfen wir am Ionengitter an. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Der Tool-Name war falsch; ich nutze den registrierten.",
+    "Dein aktives Lernziel: Einfache Ionengitter modellieren und Stoffeigenschaften erklären\n\nIn der Salzmühle knackt es, und die Körner zerbrechen in kleine Stücke. Warum biegt sich ein Salzkristall nicht einfach, sondern bricht?\n\nStell dir ein Körnchen Kochsalz stark vergrößert vor. Positive Natrium-Ionen und negative Chlorid-Ionen wechseln sich in allen drei Raumrichtungen ab. Das nennt man Ionengitter. Sitzt du gedanklich auf einem Na⁺ mitten im Kristall, hast du sechs nächste Nachbarn, nämlich Cl⁻ links, rechts, vor, hinter, über und unter dir. Diese Zahl heißt Koordinationszahl.\n\nZum Einstieg habe ich eine Frage: **Was passiert in diesem Modell, wenn der Druck in der Mühle eine Schicht um einen Platz verschiebt?** Schreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich es dir Schritt für Schritt mit einem Beispiel.\n\nDanach bauen wir zusammen ein Gitter aus Lithiumfluorid. Dabei geht es um die Koordinationszahl im Inneren und an der Oberfläche. Außerdem geht es darum, warum der Feststoff keinen Strom leitet und die Schmelze schon."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, dass sich die Schicht dann so verschiebt, dass plötzlich gleich geladene Ionen direkt nebeneinander sitzen, also Na⁺ neben Na⁺ und Cl⁻ neben Cl⁻. Die stoßen sich ab, und deshalb bricht der Kristall auseinander, statt sich zu biegen.",
+   "coach": [
+    "Genau, das passt. Wird eine Schicht um einen Platz verschoben, stehen sich gleiche Ladungen gegenüber. Sie stoßen sich ab, und der Kristall bricht entlang dieser Schicht. Deshalb ist er spröde und lässt sich nicht dauerhaft verformen.\n\nJetzt kommt die Anwendung. Du kannst dir das Modell in Gedanken bauen oder die Reihen aufschreiben.\n\n**Aufgabe: Lithiumfluorid**\nDu hast 14 rote Kugeln für Li⁺ und 13 blaue für F⁻, alle gleich groß. Lege drei quadratische Schichten mit je drei Reihen aus je drei Kugeln übereinander. Vorn links unten beginnt Rot. Die Farbe wechselt bei jedem Schritt nach rechts, nach hinten und nach oben.\n\n1. Wie sehen die drei Schichten aus? Beschreibe sie Reihe für Reihe oder mit Farbnamen.\n2. Welche Farbe hat die Kugel genau in der Mitte, und wie viele nächste Nachbarn hat sie?\n3. Wie viele nächste Nachbarn hat die Kugel oben in der Mitte? Welche Koordinationszahl würdest du für das Innere eines großen Kristalls angeben? Begründe das.\n4. Warum leitet eine feste Probe trotz der Ladungen praktisch keinen Strom? Was ändert sich beim Schmelzen?\n\nSchreib mir deine Antworten. Bei einem Schritt darfst du auch nachfragen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich baue das Gitter mit Koordinaten auf. Ich zähle von 0 bis 2 nach rechts, nach hinten und nach oben. Die Kugel ist rot, wenn die Summe der drei Zahlen gerade ist, sonst blau. Kontrolle: Das ergibt 14 rote und 13 blaue Kugeln, das passt zu den vorhandenen Kugeln.\n\n**1. Die drei Schichten** (R = rot/Li⁺, B = blau/F⁻; Reihen von vorn nach hinten, in jeder Reihe von links nach rechts)\n\n- Untere Schicht: R B R / B R B / R B R\n- Mittlere Schicht: B R B / R B R / B R B\n- Obere Schicht: R B R / B R B / R B R\n\nRot: 5 + 4 + 5 = 14. Blau: 4 + 5 + 4 = 13.\n\n**2. Kugel in der Mitte** (Position 1,1,1)\nDie Summe ist 3, also ungerade, und die Kugel ist blau (F⁻). Ihre sechs nächsten Nachbarn sind links, rechts, vorn, hinten, oben und unten. Alle haben eine gerade Summe und sind rot. Sie hat also 6 nächste Nachbarn, alle Li⁺.\n\n**3. Kugel oben in der Mitte** (Position 1,1,2)\nDie Summe ist 4, also ist sie rot (Li⁺). Nachbarn hat sie links, rechts, vorn, hinten und unten, das sind 5, alle blau. Nach oben fehlt der Nachbar, weil dort die Oberfläche ist.\nFür das Innere eines großen Kristalls gebe ich die Koordinationszahl 6 an. Dort hat jedes Ion in allen sechs Richtungen einen Nachbarn mit der entgegengesetzten Ladung. An der Oberfläche fehlen Nachbarn, deshalb ist die Zahl dort kleiner.\n\n**4. Stromleitung**\nIm festen Kristall sitzen die Ionen fest auf ihren Gitterplätzen und können sich nicht bewegen. Es gibt keine frei beweglichen Ladungsträger, deshalb fließt praktisch kein Strom. Beim Schmelzen bricht das Gitter auf, und die Li⁺- und F⁻-Ionen werden frei beweglich. Sie wandern dann zu den Elektroden, Li⁺ zum Minuspol und F⁻ zum Pluspol, und die Schmelze leitet den Strom.",
+   "coach": [
+    "Sehr sauber gearbeitet. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nDas hast du gezeigt:\n- **Modell:** Du hast das Gitter mit Koordinaten aufgebaut (Summe gerade = rot, sonst blau). Die Schichten stimmen, und du hast selbst kontrolliert, dass 14 rote und 13 blaue Kugeln herauskommen.\n- **Koordinationszahl:** Die blaue Mitte hat 6 Nachbarn, die obere Mitte nur 5, weil dort die Oberfläche liegt. Daraus hast du richtig die Koordinationszahl 6 für das Innere abgeleitet.\n- **Eigenschaften:** Du hast die Sprödigkeit mit abstoßenden gleichen Ladungen nach einer Verschiebung erklärt. Außerdem hast du erklärt, dass der Feststoff nicht leitet, weil die Ionen fest sitzen, und dass die Schmelze leitet, weil die Ionen beweglich werden.\n\nAls Nächstes steht im Curriculum die Prüfung „Modelle für die Vitrine“. Sie fragt die Umgebung beider Ionensorten sowie Leitfähigkeit, Schmelztemperatur und Bruchverhalten ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Ionengitter?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0b9f491f-1f6f-5263-a22d-ae2172e46359"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modelle für die Vitrine\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst es einmal komplett ab. Vor der Abgabe gebe ich keine Hinweise und bespreche keine Teile. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**A · Die Modelle und ihre Beschriftung**\n\nFür eine Schulausstellung sollst du ein Modell von Caesiumchlorid entwerfen. Stell dir gleich große Würfel vor, die den Raum lückenlos füllen. Ihre Flächen liegen genau aufeinander. In jeder Würfelmitte sitzt ein Caesium-Ion. Die Chlorid-Ionen sitzen an den Ecken. Der Abstand von der Mitte zu einer Ecke ist kürzer als eine Würfelkante. Bei zwei Würfeln mit gemeinsamer Fläche liegen die Mitten eine Kantenlänge auseinander.\n\nBaue im Kopf um ein Chlorid-Ion tief im Kristall weiter. Zeige in Worten oder mit einer Skizze für beide Ionensorten, wo die nächsten Nachbarn liegen. Gib die Koordinationszahl für beide Ionensorten an. Zeige, wie du die Nachbarn oberhalb und unterhalb des Chlorid-Ions gezählt hast.\n\nEin erfundener Modellfilm zeigt zwei andere Salze. Die Namen auf den Aufnahmen fehlen. Hier sind die Angaben für die Vitrine.\n\n| Salz | Ionen | Schmelztemperatur |\n| --- | --- | --- |\n| Natriumbromid | Na⁺ und Br⁻ | 747 °C |\n| Calciumoxid | Ca²⁺ und O²⁻ | rund 2600 °C |\n\nIm Film sind beide reinen Salze gleich heiß. Die Temperatur liegt unter beiden Siedetemperaturen. Keines der Salze ist genau an seinem Schmelzpunkt. Im Modell ist jede Probe entweder ganz fest oder ganz geschmolzen. X leitet deutlich, Y praktisch nicht. Welches Salz steckt in welcher Probe? Begründe mit der Beweglichkeit der Ionen. Gib für jede Schmelztemperatur den Wert an und sag, ob er im Film schon überschritten ist.\n\nFür einen ersten Vergleich nimmst du in beiden Modellen dasselbe Gittermuster und gleiche Abstände an. Wie passt der Unterschied der Schmelztemperaturen zu den Ladungen der Ionen? Was passiert mit der Anziehung, wenn du im Modell von Calciumoxid die Abstände verkleinerst?\n\n**B · Ein bewegliches Modell**\n\nBei einem weiteren Salz wechseln sich in jeder Reihe positive und negative Ionen ab. In der Reihe darunter sind die Vorzeichen vertauscht. Der erfundene Begleittext lautet:\n\n„Wenn die obere Schicht um zwei Plätze nach rechts gleitet, stehen wieder entgegengesetzte Ladungen übereinander. Also lässt sich der Kristall so gefahrlos biegen. Jedes Ion bleibt unterwegs mit demselben Partner als Molekül zusammen.\"\n\nPrüfe den Text für das Innere des Modells. Vergleiche die Lage nach einem Platz mit der nach zwei Plätzen. Begründe den Unterschied. Erkläre mit den Kräften im Gitter, was schon unterwegs passieren kann und ob feste Ionenpaare eigene Moleküle bilden.\n\n---\n\nWenn du eine Skizze brauchst, kannst du sie als Foto im Chat schicken. Die Erklärungen kannst du schreiben oder sprechen. Schick mir deine komplette Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0b9f491f-1f6f-5263-a22d-ae2172e46359",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b9f491f-1f6f-5263-a22d-ae2172e46359",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b9f491f-1f6f-5263-a22d-ae2172e46359",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Modelle für die Vitrine**\n\n**A · Die Modelle und ihre Beschriftung**\n\n*Caesiumchlorid*\n\n- Ein Chlorid-Ion tief im Kristall sitzt an einer Würfelecke. An jeder Ecke treffen 8 Würfel zusammen: 4 in der Schicht oberhalb und 4 in der Schicht unterhalb.\n- In jedem dieser 8 Würfel sitzt in der Mitte ein Cs⁺. Das Cl⁻ hat also 8 nächste Nachbarn: 4 Cs⁺ oberhalb und 4 Cs⁺ unterhalb. Das ergibt 4 + 4 = 8.\n- Der Abstand Mitte–Ecke ist kürzer als die Kante (etwa 0,87 · Kantenlänge). Die Cs⁺ in den Nachbarwürfeln mit gemeinsamer Fläche liegen eine Kantenlänge entfernt und sind weiter weg. Sie zählen deshalb nicht zu den nächsten Nachbarn.\n- Ein Cs⁺ in der Würfelmitte hat die 8 Ecken-Cl⁻ als nächste Nachbarn.\n- **Koordinationszahl: Cl⁻ = 8, Cs⁺ = 8.**\n\n*Welches Salz steckt in X und Y?*\n\n- Beide Proben haben dieselbe Temperatur T. Sie liegt unter beiden Siedetemperaturen, also unter der von NaBr (etwa 1390 °C). Das ist weniger als 2600 °C.\n- Calciumoxid (rund 2600 °C) ist bei T also sicher noch fest. Seine Ionen sitzen fest auf den Gitterplätzen. Es gibt keine frei beweglichen Ladungsträger, also leitet es praktisch nicht. **Calciumoxid ist Y.**\n- Also muss Natriumbromid die geschmolzene Probe sein. Seine Ionen sind frei beweglich, deshalb leitet es deutlich. **Natriumbromid ist X.**\n- NaBr schmilzt bei 747 °C. Dieser Wert ist im Film überschritten, denn T > 747 °C.\n- CaO schmilzt bei rund 2600 °C. Dieser Wert ist im Film nicht überschritten.\n- Die Temperatur im Film liegt also zwischen 747 °C und etwa 1390 °C.\n\n*Vergleich der Schmelztemperaturen*\n\n- Bei gleichem Gittermuster und gleichen Abständen hängt die Anziehung von den Ladungen ab. Sie wächst mit dem Produkt der Ladungen.\n- Bei NaBr gilt 1 · 1 = 1, bei CaO gilt 2 · 2 = 4. Die Anziehung ist im CaO also etwa 4-mal so stark.\n- Dann braucht man mehr Energie, um die Ionen aus dem Gitter zu lösen. Deshalb ist die Schmelztemperatur von CaO viel höher.\n- Verkleinere ich im CaO-Modell die Abstände, wird die Anziehung noch größer. Sie nimmt mit dem Abstand ab, wenn er wächst. Die Schmelztemperatur würde dann noch höher liegen.\n\n**B · Ein bewegliches Modell**\n\n- **Ein Platz verschoben:** In der oberen Reihe stehen dann über jedem Ion Ionen mit gleicher Ladung (+ über +, − über −). Das stößt stark ab.\n- **Zwei Plätze verschoben:** Das Muster ist wieder wie am Anfang, denn + − + − liegt wieder über − + − +. Entgegengesetzte Ladungen stehen übereinander und ziehen sich an. Der Endzustand ist also stabil.\n- Der Text stimmt nur für diesen Endzustand. Die Schicht muss aber über die Lage nach einem Platz gleiten. Dort wirkt starke Abstoßung, und der Kristall spaltet entlang dieser Schicht. Er lässt sich also nicht gefahrlos biegen, sondern ist spröde.\n- Der Satz mit dem Molekül ist falsch. Im Gitter wirkt die Anziehung nicht nur zwischen zwei Partnern. Jedes Ion wird von allen benachbarten Ionen entgegengesetzter Ladung angezogen (z. B. von 6 oder 8). Es gibt keine festen Ionenpaare.\n- Beim Gleiten ändern sich außerdem die Nachbarn. Ein Ion bleibt nicht bei „seinem\" Partner. Die Formel gibt nur das Zahlenverhältnis der Ionen an und beschreibt kein Molekül.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Modelle für die Vitrine“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert, und es ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 – Caesiumchlorid (3/3):** Du hast das Chlorid-Ion an der gemeinsamen Ecke von 8 Würfeln platziert und 4 + 4 = 8 Cs⁺-Nachbarn gezählt, oberhalb und unterhalb. Du hast erkannt, dass die Cs⁺ in den Nachbarwürfeln mit gemeinsamer Fläche weiter entfernt sind. Beide Koordinationszahlen sind 8.\n- **A2 – X und Y (3/3):** Du hast über die Beweglichkeit der Ionen argumentiert. Calciumoxid ist noch fest und leitet nicht, also ist es Y. Natriumbromid ist geschmolzen und leitet, also ist es X. Du hast beide Schmelztemperaturen eingeordnet: 747 °C ist überschritten, rund 2600 °C nicht. Dass die Filmtemperatur zwischen 747 °C und der Siedetemperatur von NaBr liegt, war ein schöner Zusatz.\n- **A3 – Schmelztemperaturen (3/3):** Du hast die höhere Schmelztemperatur von CaO mit den doppelt geladenen Ionen erklärt. Dein Ladungsprodukt (1 gegenüber 4) zeigt das gut. Du hast auch genannt, dass kleinere Abstände die Anziehung weiter erhöhen.\n- **B – Bewegliches Modell (3/3):** Nach einem Platz liegen gleiche Ladungen übereinander, es gibt Abstoßung, und der Kristall spaltet. Nach zwei Plätzen stehen wieder entgegengesetzte Ladungen übereinander. Der Text übersieht, dass die Schicht über die Lage nach einem Platz gleiten muss. Du hast außerdem begründet, dass es keine festen Ionenpaare oder Moleküle gibt, weil jedes Ion von mehreren Nachbarn angezogen wird.\n\n**Vergleich mit der Musterlösung:** Sie deckt sich mit deiner Lösung. Ein Punkt ist dort nur knapper formuliert: Das Ion direkt unter einem anderen ist nach zwei Plätzen ein anderes als zu Beginn. Du hast das ähnlich beschrieben („die Nachbarn ändern sich\").\n\nMöchtest du die Aufgabe oder die Lösung noch besprechen? Oder soll es mit dem nächsten Schritt weitergehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0b9f491f-1f6f-5263-a22d-ae2172e46359",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b9f491f-1f6f-5263-a22d-ae2172e46359",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b9f491f-1f6f-5263-a22d-ae2172e46359",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 20.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Das Ionengitter-Thema ist damit abgeschlossen, und im Moment ist kein nächstes Lernziel vorgewählt. Dafür brauche ich deine Wahl. Diese Lernbereiche stehen zur Auswahl:\n\n1. **Vom Kochsalz und seinen Ionen**: der Bereich, in dem du gerade gearbeitet hast. Hier warten noch weitere Ziele und Prüfungen.\n2. **Klasse 9**: der Bereich für die Klassenstufe 9.\n3. **Sekundarstufe I**: alle Lernziele der Sekundarstufe I.\n4. **Chemie**: das gesamte Fach.\n\nIch empfehle Nummer 1, weil du dort direkt an dein Thema anschließen kannst. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle Nummer 1: **Vom Kochsalz und seinen Ionen**. Dort kann ich direkt an das Ionengitter anschließen. Ich bin bereit für das nächste Ziel in diesem Bereich.",
+   "coach": [
+    "Der Bereich „Vom Kochsalz und seinen Ionen“ ist jetzt dein Fokus. Zuerst gibt es eine Möglichkeit zum Wiederholen: **2 Karteikarten** dieses Bereichs sind fällig. Möchtest du sie zuerst durchgehen?\n\nDanach kannst du aus diesen Zielen wählen:\n\n1. **Salzformeln aus Ionenladungen ableiten**: Verhältnisformel und Name eines Salzes angeben, auch bei Molekül-Ionen. Das Zahlenverhältnis begründest du mit dem Ladungsausgleich.\n2. **Salzbildung energetisch mit Gitterenergie erklären**: Du beschreibst die Salzbildung als Elektronenübergang und erklärst mit der Gitterenergie, warum sie exotherm verläuft.\n3. **Elektrolyse einfacher Salze deuten**: Du deutest Ionenwanderung, Elektrodenprozesse und Abscheidung bei Salzlösungen und Salzschmelzen.\n4. **Prüfung „Alarm im Lager“**: Du wählst einen Stoff für einen Melder nach seiner Leitfähigkeit aus und erklärst die Bewegung der Ladungsträger.\n5. **Prüfung „Die fehlenden Namen im Trickfilm“**: Du deutest die Ionenbildung mit der Edelgasregel und rekonstruierst eine Elektronenübertragung.\n\nIch empfehle **Nummer 1**, weil die Ladungen der Ionen direkt an dein Ionengitter anschließen. Sag mir einfach, ob du zuerst die Karten möchtest und womit es danach weitergeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:94186ec0-d42e-5455-b25f-0ef0085a5984"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich möchte zuerst die 2 Karteikarten durchgehen. Danach wähle ich **Salzformeln aus Ionenladungen ableiten**, weil du das empfiehlst.",
+   "coach": [
+    "Die Karteikarten sind bereit. Du gehst sie in der Karten-Ansicht durch und bewertest sie dort selbst. Sag mir danach einfach Bescheid, dann machen wir mit **Salzformeln aus Ionenladungen ableiten** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "94186ec0-d42e-5455-b25f-0ef0085a5984",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe die 2 Karteikarten durchgearbeitet und bewertet. Jetzt möchte ich mit dem Ziel **Salzformeln aus Ionenladungen ableiten** weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Salzformeln aus Ionenladungen ableiten\n\nAuf einer Packung Streusalz steht „Calciumchlorid“ und daneben CaCl₂. Die kleine Zwei steht beim Chlorid, obwohl das Calcium-Ion die doppelte Ladung trägt. Woran liegt das?\n\nEin Salz ist insgesamt neutral. Ein Ca²⁺ bringt zwei positive Ladungen mit, und ein Cl⁻ gleicht nur eine davon aus. Du brauchst also zwei Chlorid-Ionen. Die Zwei zählt hier einzelne Ionen, es gibt keine Cl₂-Moleküle im Salz. Die Verhältnisformel gibt das kleinste Zahlenverhältnis der Ionen an, und das positive Ion steht zuerst.\n\nBei Aluminiumoxid zählst du für Al³⁺ in Dreierschritten und für O²⁻ in Zweierschritten. Bei sechs gleichen sich die Ladungen zum ersten Mal aus. Zwei Al³⁺ und drei O²⁻ ergeben Al₂O₃, und die Probe ist 2·(+3) + 3·(−2) = 0.\n\nZwei Besonderheiten:\n- **Metalle mit wechselnder Ladung:** Die römische Zahl gibt die Ladung des Metall-Ions an. Kupfer(II)-chlorid ist CuCl₂.\n- **Molekül-Ionen:** Gehört ein Molekül-Ion mehrfach in die Formel, kommt es in Klammern. Magnesiumnitrat ist Mg(NO₃)₂.\n\n**Aufgabe: Rotes und schwarzes Pulver**\n\nEin rotes Pulver hat die Formel Cu₂O, ein schwarzes die Formel CuO. Beide enthalten Oxid-Ionen O²⁻. In jedem Pulver haben alle Kupfer-Ionen dieselbe Ladung.\n\n1. Wie heißen die beiden Stoffe? Erkläre jeweils, wie du auf die Ladung eines Kupfer-Ions kommst.\n2. Im Modell des schwarzen Pulvers zählst du zehn Kupfer-Ionen und zehn Oxid-Ionen. Warum steht in der Formel keine Zehn?\n3. Ein blaues Pulver heißt Kupfer(II)-hydroxid. Das Hydroxid-Ion hat die Formel OH⁻. Leite die Formel des Pulvers ab. Wie viele Wasserstoffatome kommen auf zehn Kupfer-Ionen?\n\nSchreib mir deine Lösung. Wenn dir ein Schritt unklar ist, erkläre ich ihn dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 2.4
+   }
+  }
+ ]
+}

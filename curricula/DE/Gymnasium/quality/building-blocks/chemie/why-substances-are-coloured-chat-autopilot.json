@@ -1,0 +1,739 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "3a67e0ec-271d-5bc8-93dd-224639d29eb1",
+ "label": "why-substances-are-coloured",
+ "title": "Warum Stoffe farbig sind",
+ "taskId": "6d6a998e-f6e2-5a25-9f63-a98999904f29",
+ "contentSha256": "sha256:1d8775ad3132cfa72f7d55f57ccee363980b9a30f26d453e2ce7ed851258c401",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a380b87629deb4c507afd4002e56e9a71c63ed2010b00bbaab263c6706276ece"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-80579b2b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "why-substances-are-coloured"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-80579b2b/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:62b7857917ab4f8e78baa6f8753bb2a3591e60d150ed40cde530bed972ad5b11",
+   "sha256": "sha256:0f316c9764ca176c6f0354073c628474248620ba29ad8b3c6b3d48512d1003bb",
+   "bytes": 42124,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 23,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "87d8cc68-fe82-5273-9e43-c18b566ecb6c",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6d6a998e-f6e2-5a25-9f63-a98999904f29",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:26a9f0d89fbba966153d2bedc80ec815108d12172a8a15fed204eb443a54085d",
+    "rubricRevision": "sha256:a134dbbde0f43e4eadf64968062ded6d9c36f3a0d77973ed7fde113e1c0ef743",
+    "fingerprint": "sha256:e67de84e7390c736f0f1423e06b3e560956ce1fcee8f88d30d5c6d383fa59740",
+    "passedAt": "2026-12-24T19:13:26.188370Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.993,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:26a9f0d89fbba966153d2bedc80ec815108d12172a8a15fed204eb443a54085d",
+    "rubricRevision": "sha256:a134dbbde0f43e4eadf64968062ded6d9c36f3a0d77973ed7fde113e1c0ef743",
+    "fingerprint": "sha256:e67de84e7390c736f0f1423e06b3e560956ce1fcee8f88d30d5c6d383fa59740",
+    "passedAt": "2026-12-24T19:13:26.188370Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0e883c00-0980-5ca0-a958-19c843596ddf",
+   "toTitle": "Übung: Farbigkeit durch delokalisierte Elektronen erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "87d8cc68-fe82-5273-9e43-c18b566ecb6c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "6d6a998e-f6e2-5a25-9f63-a98999904f29",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "0e883c00-0980-5ca0-a958-19c843596ddf",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:10:43.118Z",
+   "endedAt": "2026-12-24T19:11:13.865Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:11:15.104Z",
+   "endedAt": "2026-12-24T19:13:33.460Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "54bc6ca0-b770-5f10-ac54-bcc1d04298f5": "Emission und Absorption zur Farbigkeit unterscheiden",
+  "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c": "Absorbiertes und reflektiertes Licht verknüpfen",
+  "87d8cc68-fe82-5273-9e43-c18b566ecb6c": "Farbigkeit durch delokalisierte Elektronen erklären",
+  "6d6a998e-f6e2-5a25-9f63-a98999904f29": "Eine Tomate wird reif",
+  "0e883c00-0980-5ca0-a958-19c843596ddf": "Übung: Farbigkeit durch delokalisierte Elektronen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6501,
+  "learnerUsd": 0.1984,
+  "totalUsd": 0.8485
+ },
+ "startedAt": "2026-12-24T19:10:43.118Z",
+ "finishedAt": "2026-12-24T19:13:33.460Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Emission und Absorption zur Farbigkeit unterscheiden\n\n**Der Einstieg:** Im dunklen Keller siehst du nur das grüne Lämpchen der Gefriertruhe. Die Karotten in der Kiste gegenüber sind unsichtbar. Du drückst den Schalter, und sie sind kräftig orange. Warum braucht die Karotte eine Lampe und das Lämpchen nicht?\n\nVorab zwei Begriffe, die man leicht verwechselt:\n- **Emission:** Ein Körper sendet selbst Licht aus. Dafür braucht er Energie, zum Beispiel Strom, Wärme oder anderes Licht. Das Lämpchen sendet Licht um 530 nm aus, also grünes.\n- **Absorption:** Ein Stoff nimmt Licht auf, das von außen kommt. Diese Energie wird meist zu Wärme. Was er nicht aufnimmt, wirft er zurück oder lässt es durch.\n\nBei der Karotte sendet die Deckenlampe weißes Licht aus. Die Karotte absorbiert davon vor allem den blauen Teil. Der Rest wird zurückgeworfen und erreicht dein Auge. Dieses Gemisch sieht orange aus.\n\n**Deine Aufgabe: „Zwei rötliche Punkte am Himmel“**\n\nAn manchen Winterabenden stehen zwei helle, rötliche Punkte am Himmel. Der eine ist der Planet Mars. Stell dir seine staubige Oberfläche vereinfacht als undurchsichtige Schicht vor. Sie wirft vom blauen Sonnenlicht bei 445 nm einen viel kleineren Anteil zurück als vom roten bei 658 nm. Der andere Punkt ist der Stern Beteigeuze, eine riesige Gaskugel. Seine Oberfläche ist etwa 3300 °C heiß und sendet mehr rotes als blaues Licht aus.\n\n1. Bei welchem der beiden Punkte entsteht die Farbe durch Emission, bei welchem durch Absorption? Beschreib für jeden den Weg des Lichts bis in dein Auge.\n2. In einem erfundenen Gespräch sagt Jonas: „Ich sehe den Mars mitten in der Nacht, also leuchtet er selbst.“ Was hat Jonas übersehen?\n3. Zwei Gedankenversuche: Die Sonne erlischt. Welcher Punkt verschwindet, welcher bleibt? Und wie sähe der Mars aus, wenn die Sonne nur noch blaues Licht von 445 nm aussenden würde? Begründe beide Vorhersagen.\n\nAntworte in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich dir die fehlende Idee."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mars und Beteigeuze**\n\nBeteigeuze: Hier entsteht die Farbe durch Emission. Die heiße Gasoberfläche (ca. 3300 °C) sendet selbst Licht aus, und zwar mehr rotes als blaues. Das Licht läuft direkt vom Stern durch den Weltraum in mein Auge, und das Gemisch sieht rötlich aus.\n\nMars: Hier entsteht die Farbe durch Absorption. Die Sonne sendet weißes Licht aus. Die Marsoberfläche absorbiert viel vom blauen Licht (445 nm) und wirft vom roten (658 nm) viel mehr zurück. Dieses zurückgeworfene, überwiegend rote Licht läuft von der Sonne zum Mars und dann zu meinem Auge.\n\n**2. Jonas**\n\nJonas hat übersehen, dass der Mars zwar nachts am Himmel steht, aber trotzdem von der Sonne angestrahlt wird. Für uns ist es dunkel, weil unsere Seite der Erde von der Sonne abgewandt ist. Der Mars liegt aber im Sonnenlicht, und das Licht, das er zurückwirft, sehe ich. Dass ich ihn sehe, heißt also nur, dass Licht bei mir ankommt, nicht dass er es selbst erzeugt.\n\n**3. Gedankenversuche**\n\na) Die Sonne erlischt: Der Mars verschwindet, weil er kein Licht mehr bekommt, das er zurückwerfen könnte. Er sendet selbst nichts aus, was ich sehen kann. Beteigeuze bleibt, weil er seine eigene Energiequelle hat und selbst leuchtet, unabhängig von der Sonne.\n\nb) Die Sonne sendet nur blaues Licht (445 nm): Der Mars absorbiert davon den größten Teil und wirft nur einen kleinen Anteil zurück. Es kommt kein rotes Licht an, das er zurückwerfen könnte. Er würde also sehr dunkel erscheinen, fast schwarz, und nicht mehr rötlich. Die rötliche Farbe kommt nur zustande, wenn im einfallenden Licht auch Rot enthalten ist.\n\nUnsicher bin ich bei 3b nur, ob \"fast schwarz\" ganz stimmt. Ich nehme an, der kleine zurückgeworfene Blauanteil wäre noch sichtbar, aber schwach und bläulich.",
+   "coach": [
+    "Das war sehr gut. In meiner Einschätzung hast du das Lernziel „Emission und Absorption zur Farbigkeit unterscheiden“ gemeistert, und es ist gespeichert.\n\n- **Teil 1:** Du hast Beteigeuze der Emission und den Mars der Absorption zugeordnet. Für beide hast du den Weg des Lichts bis ins Auge richtig beschrieben.\n- **Teil 2:** Du hast erkannt, dass der Mars auch nachts von der Sonne angestrahlt wird. Dass Licht bei dir ankommt, heißt nicht, dass der Körper selbst leuchtet.\n- **Teil 3:** Du hast richtig vorhergesagt, dass der Mars ohne Sonne verschwindet und Beteigeuze bleibt. Auch deine Begründung für rein blaues Sonnenlicht stimmt.\n\nZu deiner Unsicherheit bei 3b: Deine Annahme stimmt. Der Mars wirft den kleinen Blauanteil noch zurück. Er wäre sehr dunkel und schwach bläulich, nicht rötlich. „Fast schwarz“ passt also.\n\nAls Nächstes kommt das Ziel „Absorbiertes und reflektiertes Licht verknüpfen“. Dabei erklärst du die Farbe eines Stoffes aus dem einfallenden Licht und den absorbierten Wellenlängen. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Lernrunde. Dein Fortschritt ist gespeichert. Beim nächsten Mal machst du mit „Absorbiertes und reflektiertes Licht verknüpfen“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Absorbiertes und reflektiertes Licht verknüpfen\n\nUnter der Küchenlampe ist eine Karotte orange. Im dunklen Zimmer, nur von einem blauen Handybildschirm beleuchtet, wirkt sie fast schwarz. Was ändert sich dabei?\n\nDer Farbstoff β-Carotin bleibt derselbe. Er absorbiert stark zwischen etwa 400 und 500 nm. Die Karotte lässt kaum Licht hindurch und reflektiert den Rest. Die Farbe ergibt sich in drei Schritten:\n\n1. **Welches Licht fällt ein?** Die weiße Lampe liefert 400 bis 700 nm. Der blaue Bildschirm liefert vor allem Licht um 450 nm.\n2. **Was wird absorbiert?** Bei der Karotte ist es vor allem Licht von 400 bis 500 nm.\n3. **Was bleibt übrig?** Unter der Lampe sind es 500 bis 700 nm, also viel Gelb, Orange und Rot. Das wirkt orange. Beim blauen Bildschirm bleibt fast nichts übrig, deshalb wirkt die Karotte dunkel.\n\nEin häufiger Denkfehler lautet: „Die Karotte nimmt Blau auf, also wird sie blau.“ Das absorbierte Licht ist aber weg und erwärmt den Stoff ein wenig. Ins Auge kommt nur, was der Stoff nicht aufnimmt.\n\n**Deine Aufgabe: Kirschsaft auf dem T-Shirt**\n\nEin Tropfen Kirschsaft ist auf dein weißes T-Shirt gefallen. Nimm als einfaches Modell an: Der Fleck absorbiert von 490 bis 560 nm fast alles Licht und sonst nur wenig. Das weiße Gewebe reflektiert alle sichtbaren Farben gut.\n\n1. Welches Licht gelangt unter der weißen Deckenlampe vom Fleck in dein Auge? Welche Farbe erwartest du ungefähr?\n2. Du machst das Zimmer dunkel und beleuchtest das T-Shirt nur mit einem Handybildschirm, erst rot (630 nm), dann grün (530 nm). Wie sehen Gewebe und Fleck jeweils aus? Begründe mit Absorption und Reflexion.\n3. Daneben ist ein Fleck von Eigelb. Unter der Deckenlampe ist er gelb. Welchen Bereich absorbiert sein Farbstoff vermutlich? Wie sieht dieser Fleck aus, wenn der Bildschirm blau leuchtet (450 nm)?\n\nSchreib mir gern deine Überlegungen. Wenn dir ein Teil unklar ist, erkläre ich ihn dir auch noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die weiße Lampe liefert 400 bis 700 nm. Der Fleck absorbiert 490 bis 560 nm (Blaugrün bis Grün) fast vollständig. Übrig bleiben 400 bis 490 nm (Violett/Blau) und 560 bis 700 nm (Gelb, Orange, Rot). Das Auge sieht die Mischung daraus, ich erwarte ein rötliches bis purpurnes Rot. Das passt zu Kirschsaft. Das Gewebe daneben reflektiert alles und bleibt weiß.\n\n**2.** Rotes Licht (630 nm): Das Gewebe reflektiert es gut und wirkt rot. Der Fleck absorbiert bei 630 nm nur wenig, also reflektiert er auch viel Rot. Fleck und Gewebe sehen fast gleich rot aus, der Fleck ist kaum zu erkennen.\n\nGrünes Licht (530 nm): Das Gewebe reflektiert es gut und wirkt grün. Der Fleck absorbiert 530 nm fast vollständig, es kommt kaum Licht zurück. Er wirkt dunkel bis schwarz, auf grünem Untergrund deutlich sichtbar.\n\n**3.** Eigelb ist unter weißem Licht gelb. Gelb sehen wir, wenn Blau fehlt, also absorbiert der Farbstoff vermutlich etwa 400 bis 500 nm (Violett/Blau), ähnlich wie β-Carotin. Bei blauem Licht (450 nm) wird fast alles absorbiert, es kommt kaum etwas zurück. Der Eigelbfleck wirkt dunkel bis schwarz, während das weiße Gewebe blau erscheint.\n\nIst das so richtig? Besonders bei Teil 1 bin ich unsicher, ob man das Ergebnis eher als Rot oder als Purpur beschreiben sollte.",
+   "coach": [
+    "Ja, das ist richtig, und dein Ergebnis ist gespeichert. Das Lernziel „Absorbiertes und reflektiertes Licht verknüpfen“ ist damit gemeistert.\n\n**Zu deiner Unsicherheit bei Teil 1:** Der Fleck absorbiert den grünen Bereich, also fehlt im Rest vor allem Grün. Nach der Komplementärfarben-Tabelle gehört zu „Grün absorbiert“ die Farbe Purpur. Übrig bleiben Violett und Blau am kurzwelligen Ende sowie Gelb, Orange und Rot am langwelligen Ende. Beides zusammen wirkt rötlich-purpurn. „Rötliches Purpur“ trifft es also gut, und das passt zu Kirschsaft. Deine Frage war berechtigt, denn der genaue Farbton hängt davon ab, wie viel Licht bei jeder Wellenlänge ins Auge kommt.\n\n**Was du gut gemacht hast:**\n- Du bist in allen Teilen vom übrig bleibenden Licht ausgegangen und nicht vom absorbierten.\n- Bei Rot und Grün hast du Gewebe und Fleck sauber getrennt begründet. Bei Rot ist der Fleck kaum zu sehen, bei Grün erscheint er dunkel.\n- Bei Eigelb hast du von „gelb“ auf „absorbiert Blau“ zurückgeschlossen. Daraus hast du richtig vorhergesagt, dass der Fleck im blauen Licht dunkel wirkt und das Gewebe blau.\n\nAls Nächstes steht das Lernziel „Farbigkeit durch delokalisierte Elektronen erklären“ an. Dort geht es darum, warum β-Carotin gerade Blau absorbiert und Butan farblos ist. Möchtest du direkt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c8f51eac-c131-58a8-8d00-0fcbbe4bc18c",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "87d8cc68-fe82-5273-9e43-c18b566ecb6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87d8cc68-fe82-5273-9e43-c18b566ecb6c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Farbigkeit durch delokalisierte Elektronen erklären\n\nβ-Carotin absorbiert blaues Licht, deshalb ist die Karotte orange. Butan besteht auch nur aus Kohlenstoff und Wasserstoff und ist farblos. Woran liegt der Unterschied?\n\n**Das Modell:** Im Molekül gibt es Energiestufen, wir betrachten nur zwei. Im Grundzustand ist die untere besetzt und die obere leer. Nimmt das Molekül eine passende Lichtportion auf, springt ein Elektron nach oben. Die Energie der Lichtportion entspricht dem Abstand der beiden Stufen.\n\n**Konjugation:** In β-Carotin wechseln sich elf Doppelbindungen mit Einfachbindungen ab (–CH=CH–CH=CH–). Solche Doppelbindungen heißen konjugiert. Ihre Elektronen sind über das ganze System delokalisiert, ähnlich wie im Carbonat-Ion. Je länger das System ist, desto kleiner wird meist der Stufenabstand.\n\n**Rechnen:** Näherungsweise gilt E = 1240 eV·nm / λ. Dabei ist λ die Wellenlänge der stärksten Absorption.\n\n| Stoff | konjugiert | λ | Abstand |\n| --- | --- | --- | --- |\n| Buta-1,3-dien | 2 | 217 nm | 5,71 eV |\n| Hexa-1,3,5-trien | 3 | 258 nm | 4,81 eV |\n| β-Carotin | 11 | 450 nm | 2,76 eV |\n\nSichtbares Licht bringt höchstens 3,10 eV mit (bei 400 nm). Butadien braucht mehr und absorbiert deshalb nur im UV, Butan erst recht. β-Carotin passt zu blauem Licht. Das Blau fehlt im Rest, und du siehst Orange. Fällt das Elektron zurück, wird die Energie meist zu Wärme.\n\nZwei Stolperfallen:\n- „Farblos heißt, es wird nichts absorbiert“ stimmt nicht. Butadien absorbiert UV-Licht, du siehst es nur nicht.\n- Zähle nur Doppelbindungen, die wirklich konjugiert sind. In Penta-1,4-dien trennt eine CH₂-Gruppe die beiden, und die Absorption liegt unter 200 nm.\n\n**Deine Aufgabe: Zwei Pulver gegen Pilze**\n\nNatamycin (E 235) schützt die Rinde mancher Käsesorten vor Schimmel. Amphotericin B ist ein Medikament gegen Pilzinfektionen. Unter weißem Licht ist Natamycin weiß und Amphotericin B gelb. Das erste reflektiert alle sichtbaren Farben gut, das zweite nur wenig Violett und Blau. Die Moleküle enthalten eine Kette aus vier beziehungsweise sieben konjugierten Doppelbindungen. Als Richtwerte für die stärkste Absorption dienen 303 nm (Natamycin) und 405 nm (Amphotericin B).\n\n1. Berechne für beide Stoffe den Abstand der Stufen. Zeichne ein Energiestufenschema, in dem beide nebeneinanderstehen, oder beschreib es in Worten. Trag auch ein, wie viel Energie sichtbares Licht höchstens mitbringt.\n2. Erkläre anhand der Abstände, warum nur eines der Pulver deutlich farbig ist. Welche Elektronen werden angeregt? Warum ist der Abstand bei Amphotericin B kleiner? Nutze für den Farbton auch die Angaben zur Reflexion.\n3. Auch Nystatin wirkt gegen Pilze. Sein Molekül enthält sechs C=C-Doppelbindungen in dieser Anordnung:\n\n$$\\mathrm{{-}CH{=}CH{-}CH{=}CH{-}CH_2{-}CH_2{-}CH{=}CH{-}CH{=}CH{-}CH{=}CH{-}CH{=}CH{-}}$$\n\nEine Mitschülerin vermutet, die stärkste Absorption liege ungefähr in der Mitte zwischen 303 nm und 405 nm, weil sechs zwischen vier und sieben liegt. Prüfe ihre Begründung. Wo erwartest du das Maximum?\n\nSchreib mir gern deine Lösung. Wenn etwas unklar ist, erkläre ich es dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "87d8cc68-fe82-5273-9e43-c18b566ecb6c",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87d8cc68-fe82-5273-9e43-c18b566ecb6c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Energieabstände**\n\nRechnung mit E = 1240 eV·nm / λ:\n- Natamycin: E = 1240 / 303 ≈ 4,09 eV\n- Amphotericin B: E = 1240 / 405 ≈ 3,06 eV\n- Sichtbares Licht: höchstens 1240 / 400 = 3,10 eV\n\nKontrolle: 303 · 4,09 ≈ 1239 und 405 · 3,06 ≈ 1239, das passt.\n\nEnergiestufenschema in Worten (Energie nach oben):\n- Links Natamycin: untere Stufe (besetzt) ganz unten, obere Stufe (leer) 4,09 eV darüber.\n- Rechts Amphotericin B: untere Stufe auf gleicher Höhe, obere Stufe nur 3,06 eV darüber.\n- Quer durch das Schema eine gestrichelte Linie bei 3,10 eV über der unteren Stufe: das ist die maximale Energie sichtbaren Lichts.\n- Die obere Stufe von Natamycin liegt über dieser Linie, die von Amphotericin B knapp darunter.\n\n**2. Warum ist nur ein Pulver deutlich farbig?**\n\n- Natamycin braucht 4,09 eV. Das ist mehr, als sichtbares Licht liefert (max. 3,10 eV). Es absorbiert nur im UV, reflektiert alle sichtbaren Farben und wirkt weiß.\n- Amphotericin B braucht 3,06 eV. Das liegt gerade noch im sichtbaren Bereich, nämlich bei Violett und Blau (um 405 nm). Es absorbiert also Violett und Blau und reflektiert nur wenig davon. Übrig bleiben Grün, Gelb, Orange und Rot, das wirkt gelb.\n- Angeregt werden die delokalisierten π-Elektronen des konjugierten Systems. Ein Elektron springt von der oberen besetzten zur unteren leeren Stufe.\n- Bei Amphotericin B ist das System mit sieben statt vier konjugierten Doppelbindungen länger. Die Elektronen sind über mehr Atome delokalisiert, und der Stufenabstand wird kleiner. Deshalb liegt die Absorption bei größerer Wellenlänge.\n\n**3. Nystatin**\n\nIn der Kette trennt die CH₂–CH₂-Gruppe die Doppelbindungen in zwei getrennte Systeme:\n- vorne 2 konjugierte Doppelbindungen (CH=CH–CH=CH)\n- hinten 4 konjugierte Doppelbindungen (CH=CH–CH=CH–CH=CH–CH=CH)\n\nDie Begründung der Mitschülerin stimmt nicht. Man darf die Doppelbindungen nicht einfach zählen (6 liegt zwischen 4 und 7), denn nur die tatsächlich konjugierten zählen. Die sechs sind keine durchgehende Kette von sechs.\n\nDas Elektronensystem hinten mit vier Doppelbindungen entspricht dem von Natamycin. Das Maximum erwarte ich daher bei etwa 300 nm (ca. 4,1 eV), im UV. Das vordere System mit zwei Doppelbindungen absorbiert noch kurzwelliger, bei etwa 220 nm, wie Butadien. Nystatin müsste also im Sichtbaren kaum absorbieren und weiß oder farblos wirken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe. Das Lernziel „Farbigkeit durch delokalisierte Elektronen erklären“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Was richtig und überzeugend war:**\n- **Rechnung:** 4,09 eV für Natamycin und 3,06 eV für Amphotericin B stimmen. Auch der Vergleich mit den höchstens 3,10 eV sichtbaren Lichts passt. Dein Schema mit der gestrichelten Linie bei 3,10 eV zeigt das gut.\n- **Farben:** Natamycin absorbiert nur im UV und ist deshalb weiß. Amphotericin B absorbiert Violett und Blau, übrig bleiben Grün bis Rot, also Gelb.\n- **Längeres System:** Du hast richtig begründet, dass der Abstand bei Amphotericin B kleiner ist, weil die Elektronen über mehr Atome delokalisiert sind.\n- **Nystatin:** Du hast die CH₂–CH₂-Gruppe als Unterbrechung erkannt und 2 plus 4 konjugierte Doppelbindungen gezählt. Damit hast du das Maximum bei etwa 300 nm vorhergesagt und das Argument „6 liegt zwischen 4 und 7“ zu Recht widerlegt.\n\n**Eine kleine Korrektur:** In Teil 2 hast du geschrieben, das Elektron springe „von der oberen besetzten zur unteren leeren Stufe“. Richtig ist umgekehrt: Es springt von der unteren, besetzten Stufe auf die obere, leere. In deinem Schema hattest du das richtig, es war also nur ein Versprecher.\n\nAls Nächstes steht eine Prüfung an: „Eine Tomate wird reif“. Dort verbindest du alles, was du gerade gelernt hast, in einer Aufgabe mit einer Sortieranlage und einer Lösung unter UV-Licht. Sie läuft wie eine schriftliche Klausur, du bearbeitest alles allein und gibst einmal ab. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "87d8cc68-fe82-5273-9e43-c18b566ecb6c",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "87d8cc68-fe82-5273-9e43-c18b566ecb6c",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d6a998e-f6e2-5a25-9f63-a98999904f29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d6a998e-f6e2-5a25-9f63-a98999904f29",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Tomate wird reif\n\nDas ist eine Prüfung, die wie eine schriftliche Klausur läuft. Du bearbeitest alle Teile allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Zeichnungen kannst du als lesbares Foto schicken oder in Worten beschreiben. Erklärungen kannst du schreiben oder sprechen.\n\n---\n\nBeim Reifen einer Tomate wird Chlorophyll abgebaut, und Lycopin entsteht. Für eine Sortieranlage gilt folgendes vereinfachtes Modell. Die Früchte sind undurchsichtig und leuchten nicht selbst. Beide absorbieren violettes und blaues Licht fast vollständig. Die unreife Frucht absorbiert auch Rot stark, Grün dagegen nur schwach. Bei der reifen Frucht sind die Rollen von Rot und Grün vertauscht. Andere Farben spielen im Modell keine Rolle. Die Kamera kann helle und dunkle Flächen unterscheiden, aber keine Helligkeitsunterschiede zwischen zwei fast schwarzen Flächen.\n\nAus Phytoen entsteht über mehrere Zwischenstufen Lycopin. Dabei bilden sich nacheinander vier weitere Doppelbindungen. Alle Moleküle auf diesem Weg haben vierzig Kohlenstoffatome. Die Tabelle nennt Richtwerte für verdünnte Lösungen. Die Wellenlänge der stärksten Absorption des konjugierten Systems nimmt in dieser Reihe mit jedem Schritt zu.\n\n| Stoff | Doppelbindungen | davon konjugiert | stärkste Absorption |\n| --- | --- | --- | --- |\n| Phytoen | 9 | 3 | 286 nm |\n| Phytofluen | 10 | 5 | 348 nm |\n| Lycopin | 13 | 11 | 470 nm |\n\nRechne mit E = 1240 eV·nm / λ. Für die Abschätzung genügt das Modell mit zwei Stufen. Betrachte nur die angegebenen Übergänge. Im Modell ist die Absorption auf einen schmalen Bereich um den jeweiligen Tabellenwert begrenzt.\n\n**A · Die Sortieranlage.**\n\nErkläre die Farben der beiden Früchte unter weißem Licht mit Absorption und Reflexion. Für die Schwarz-Weiß-Bilder in einer dunklen Kammer stehen drei Lampen zur Wahl. Sie liefern jeweils nur blauviolettes Licht bei 430 nm, grünes bei 550 nm oder rotes bei 660 nm. Welche Lampe taugt nicht zum Sortieren? Begründe deine Entscheidung mit der Helligkeit beider Früchte unter jeder Lampe.\n\nBerechne für alle drei Stoffe die Energieabstände und stelle sie in einem gemeinsamen Energiestufenschema dar. Zeichne es oder beschreib es in Worten. Welche der drei klaren Lösungen kannst du im Modell unter weißem Licht ohne UV-Anteil allein an ihrer Farbe von den anderen unterscheiden? Begründe mit dem Schema. Welche Elektronen werden jeweils von welchem Licht angeregt? Warum sind die Abstände trotz gleicher Zahl an Kohlenstoffatomen verschieden?\n\nVon Phytoen zu Phytofluen steigt die Zahl der Doppelbindungen um eine, die der konjugierten aber um zwei. Hier siehst du einen Ausschnitt aus dem Phytoenmolekül. Rechts beginnt sein konjugiertes System.\n\n$$\\mathrm{{-}C(CH_3){=}CH{-}CH_2{-}CH_2{-}C(CH_3){=}CH{-}CH{=}CH{-}}$$\n\nDie beiden CH₂-Gruppen verlieren je ein Wasserstoffatom. Zwischen ihnen entsteht eine Doppelbindung. Erkläre am Ausschnitt, warum nun zwei weitere Doppelbindungen zum konjugierten System gehören. Bei jeder der folgenden drei neuen Doppelbindungen setzt sich das gleiche Muster fort.\n\nZwischen Phytofluen und Lycopin fehlen in der Tabelle zwei Zwischenstufen Y und Z. Ihre Reihenfolge ist unbekannt. Y absorbiert am stärksten an der Grenze zwischen UV und sichtbarem Licht. Die klare gelbe Lösung von Z lässt bei 440 nm den kleinsten Anteil des Lichts hindurch. Reflexion und Eigenleuchten sind hier vernachlässigbar. Wie viele Doppelbindungen hat Z insgesamt, wie viele davon sind konjugiert? Leite die Zahlen aus der Lichtdurchlässigkeit und dem Muster der Bindungen her. Wie passt die gelbe Farbe dazu?\n\n**B · Die wahre Farbe?**\n\nAn einem Glas mit einer klaren Lösung klebt ein grünes, undurchsichtiges Etikett, das selbst nicht leuchtet. Im dunklen Raum beleuchtet eine UV-Lampe die Lösung mit Licht von 365 nm. Die Lampe gibt kein sichtbares Licht ab. Die Lösung leuchtet grünlich. In einem erfundenen Gespräch sagt Mia: „Von der Lösung kommt grünes Licht, genau wie vom Etikett unter weißem Licht. Also werfen beide einfach das Grün der Lampe zurück.“\n\nWas hat Mia richtig beobachtet? Prüfe ihre Erklärung für beide Fälle. Zwischen Lampe und Lösung kommt nun eine Folie, die UV-Licht vollständig aufnimmt und sichtbares Licht durchlässt. Sie leuchtet selbst nicht. Was siehst du, wenn die Folie dort sitzt, und was, wenn sie stattdessen zwischen Lösung und Auge sitzt? Begründe.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Du kannst sie auch in mehreren Nachrichten schicken, ich sage dir dann Bescheid, ob noch etwas fehlt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d6a998e-f6e2-5a25-9f63-a98999904f29",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Sortieranlage**\n\n**Farben unter weißem Licht:**\n- Beide Früchte absorbieren Violett und Blau fast vollständig. Weißes Licht enthält alle Farben, ins Auge kommt nur der Rest.\n- Unreife Frucht: Rot wird stark absorbiert, Grün nur schwach. Reflektiert wird vor allem Grün, die Frucht wirkt grün.\n- Reife Frucht: Grün wird stark absorbiert, Rot nur schwach. Reflektiert wird vor allem Rot, die Frucht wirkt rot.\n\n**Lampen:**\n- 430 nm (blauviolett): Beide Früchte absorbieren fast alles. Es kommt von beiden kaum Licht zurück, beide sind fast schwarz. Die Kamera kann zwei fast schwarze Flächen nicht unterscheiden. Diese Lampe taugt nicht.\n- 550 nm (grün): Die unreife Frucht reflektiert viel und ist hell. Die reife absorbiert stark und ist dunkel. Das taugt.\n- 660 nm (rot): Die unreife absorbiert stark und ist dunkel. Die reife reflektiert viel und ist hell. Das taugt ebenfalls, mit vertauschten Rollen.\n\n**Energieabstände (E = 1240 eV·nm / λ):**\n- Phytoen: 1240 / 286 ≈ 4,34 eV\n- Phytofluen: 1240 / 348 ≈ 3,56 eV\n- Lycopin: 1240 / 470 ≈ 2,64 eV\n- Kontrolle: 286 · 4,34 ≈ 1241, 348 · 3,56 ≈ 1239, 470 · 2,64 ≈ 1241. Das passt.\n- Sichtbares Licht bringt höchstens 1240 / 400 = 3,10 eV mit (bei 700 nm sind es etwa 1,77 eV).\n\n**Schema in Worten:**\n- Die untere, besetzte Stufe liegt bei 0 und ist für alle drei gleich.\n- Die obere, leere Stufe liegt bei Phytoen 4,34 eV darüber, bei Phytofluen 3,56 eV und bei Lycopin 2,64 eV.\n- Eine gestrichelte Linie bei 3,10 eV markiert die Obergrenze für sichtbares Licht. Der sichtbare Bereich reicht von etwa 1,77 bis 3,10 eV.\n- Phytoen und Phytofluen liegen über der Linie, Lycopin darunter.\n\n**Unterscheidung nach Farbe:** Nur Lycopin lässt sich unter weißem Licht ohne UV-Anteil an der Farbe erkennen.\n- Phytoen und Phytofluen brauchen mehr als 3,10 eV, absorbieren also nur im UV. Sie reflektieren oder transmittieren alle sichtbaren Farben und sind beide klar und farblos, also nicht unterscheidbar.\n- Lycopin absorbiert bei 470 nm Blau. Es fehlt Blau im Rest, also erscheint die Lösung gelb-orange.\n\n**Angeregte Elektronen:**\n- Es sind jeweils die delokalisierten π-Elektronen des konjugierten Systems. Sie springen von der unteren besetzten auf die obere leere Stufe.\n- Bei Phytoen geschieht das durch UV-Licht um 286 nm, bei Phytofluen durch UV um 348 nm.\n- Bei Lycopin geschieht es durch blaues Licht um 470 nm.\n\n**Warum unterschiedliche Abstände:**\n- Die Zahl der Kohlenstoffatome ist gleich, aber die Länge des konjugierten Systems nicht: 3, 5 und 11.\n- Je mehr Doppelbindungen konjugiert sind, über desto mehr Atome sind die Elektronen delokalisiert. Der Stufenabstand wird kleiner, und die Absorption verschiebt sich zu größeren Wellenlängen.\n- Die bloße Zahl der Doppelbindungen entscheidet nicht. Phytoen hat 9 Doppelbindungen, aber nur 3 konjugierte.\n\n**Ausschnitt aus Phytoen:**\n\n–C(CH₃)=CH–CH₂–CH₂–C(CH₃)=CH–CH=CH–\n\n- Die linke Doppelbindung ist durch die zwei CH₂-Gruppen vom rechten konjugierten System getrennt.\n- Verlieren die CH₂-Gruppen je ein H, entsteht dort eine neue Doppelbindung: –C(CH₃)=CH–CH=CH–C(CH₃)=CH–CH=CH–\n- Jetzt wechseln sich Doppel- und Einfachbindungen durchgehend ab. Die neue Doppelbindung ist über eine Einfachbindung mit der rechten verbunden und über eine weitere Einfachbindung mit der alten linken.\n- Damit gehören zwei Doppelbindungen mehr zum konjugierten System: die neue und die bisher isolierte linke. Insgesamt steigt die Zahl der Doppelbindungen nur um eins.\n- Dasselbe Muster wiederholt sich bei den nächsten drei neuen Doppelbindungen.\n\n**Zählen:**\n\n| Stoff | Doppelbindungen | davon konjugiert |\n| --- | --- | --- |\n| Phytoen | 9 | 3 |\n| Phytofluen | 10 | 5 |\n| Zwischenstufe 1 | 11 | 7 |\n| Zwischenstufe 2 | 12 | 9 |\n| Lycopin | 13 | 11 |\n\nDas passt zu Lycopin mit 13 und 11. Die Zwischenstufen haben also 11/7 und 12/9.\n\n**Y und Z:**\n- Die Absorptionswellenlänge nimmt mit jedem Schritt zu: 348 nm (5 konjugiert), dann die Stufe mit 7, dann die mit 9, dann 470 nm (11).\n- Y absorbiert bei etwa 400 nm, Z bei 440 nm, denn der kleinste Durchlassanteil heißt stärkste Absorption. Da 400 < 440 gilt, kommt Y zuerst: Y hat 11 Doppelbindungen, davon 7 konjugierte.\n- Z folgt danach und liegt zwischen Y und Lycopin (470 nm), das passt. Z hat **12 Doppelbindungen, davon 9 konjugiert**.\n- Farbe: Z absorbiert bei 440 nm (E ≈ 2,82 eV) Violett und Blau. Durch die klare Lösung gelangt der Rest, vor allem Grün bis Rot, und das wirkt gelb.\n\n**B · Die wahre Farbe?**\n\n**Was Mia richtig beobachtet hat:**\n- Von der Lösung kommt tatsächlich grünes Licht.\n- Das Etikett wirkt unter weißem Licht grün, weil es Grün reflektiert und die übrigen Farben absorbiert.\n\n**Ihre Erklärung prüfen:**\n- Beim Etikett stimmt sie. Das weiße Licht enthält Grün, und das Etikett wirft es zurück.\n- Bei der Lösung stimmt sie nicht. Die UV-Lampe gibt kein sichtbares Licht ab, es gibt also kein Grün, das zurückgeworfen werden könnte.\n- Stattdessen absorbiert die Lösung UV bei 365 nm (E = 1240 / 365 ≈ 3,40 eV). Ein Elektron wird angeregt.\n- Ein Teil der Energie geht als Wärme verloren. Den Rest strahlt die Lösung selbst als energieärmeres grünes Licht ab (grün bei 550 nm entspricht etwa 2,25 eV). Das ist Eigenleuchten, keine Reflexion.\n- Das Etikett leuchtet nicht selbst und erscheint im UV-Licht dunkel.\n\n**Folie zwischen Lampe und Lösung:**\n- Sie nimmt das UV vollständig auf, und die Lösung wird nicht angeregt.\n- Es entsteht kein grünes Licht, und die Lösung bleibt dunkel.\n\n**Folie zwischen Lösung und Auge:**\n- Die Lösung wird weiter vom UV angeregt und leuchtet grün.\n- Dieses sichtbare Licht lässt die Folie durch, du siehst das grüne Leuchten also weiterhin.\n- Die Folie hält nur UV zurück, das man ohnehin nicht sieht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Eine Tomate wird reif“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, das Lernziel ist gemeistert.\n\n**Bewertung nach Kriterien:**\n\n- **A, Farben und Lampen (3/3):** Du hast die Farben aus dem nicht absorbierten Licht erklärt. Die Lampe mit 430 nm hast du richtig ausgeschlossen, weil beide Früchte dort fast schwarz sind. Bei 550 nm ist die unreife Frucht hell, bei 660 nm die reife.\n- **A, Energiestufenschema (3/3):** Deine Abstände sind richtig: 4,34 eV, 3,56 eV und 2,64 eV. Mit der Grenze bei 3,10 eV erkennst du, dass nur Lycopin im Sichtbaren absorbiert. Die kleineren Abstände führst du zu Recht auf das längere konjugierte System zurück und nicht auf die Zahl der Kohlenstoffatome.\n- **A, Rückwärtsfrage (3/3):** Du hast am Ausschnitt erklärt, dass die neue Doppelbindung die linke, bisher isolierte mit anschließt. Deine Zählung 11/7 für Y und 12/9 für Z stimmt mit der Musterlösung überein. Die gelbe Farbe von Z hast du mit der Absorption um 440 nm begründet.\n- **B, Mias Erklärung (3/3):** Du hast sauber getrennt. Beim Etikett ist es Reflexion. Bei der Lösung ist es Eigenleuchten nach UV-Absorption, denn die Lampe liefert kein Grün. Auch die beiden Folienpositionen hast du richtig begründet: Vor der Lösung bleibt sie dunkel, hinter der Lösung siehst du das Grün weiter.\n\nAls Zusatz hast du die Energie des UV-Lichts (3,40 eV) mit der des grünen Leuchtens (etwa 2,25 eV) verglichen und den Verlust als Wärme genannt. Das ist genau die physikalische Erklärung für den Unterschied.\n\nAls Nächstes steht die Prüfung „Übung: Farbigkeit durch delokalisierte Elektronen erklären“ an. Sie behandelt Donor/Akzeptor-Systeme und den Einfluss einer unterbrochenen Konjugation. Auch sie läuft wie eine Klausur und ist mit 6 Punkten bewertet. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Tomaten-Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6d6a998e-f6e2-5a25-9f63-a98999904f29"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d6a998e-f6e2-5a25-9f63-a98999904f29",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d6a998e-f6e2-5a25-9f63-a98999904f29",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e883c00-0980-5ca0-a958-19c843596ddf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e883c00-0980-5ca0-a958-19c843596ddf",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 36.8
+   }
+  }
+ ]
+}

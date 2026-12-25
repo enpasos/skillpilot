@@ -1,0 +1,701 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "410d8d86-895d-5d34-b174-c48b44c9d3ca",
+ "label": "aromatic-compounds-benefit-and-risk",
+ "title": "Aromaten: Nutzen und Risiko",
+ "taskId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+ "contentSha256": "sha256:ce6f28da81eb368ed730aa21890ab0c777d6e55d40f2a84f09e19f97331fe1b1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Aromaten: Nutzen und Risiko: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 5: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ad9c28755452001bd83e5c3107d5f7262bb1654365372ed6f03002b1a19268b8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  },
+  {
+   "fromConversation": 3,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:27ea952915763f44d653927185359b85a5360e724a8e75b69e789634bd88f792",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-2c824ed5",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "aromatic-compounds-benefit-and-risk"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-2c824ed5/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:1836b018eafcd5be68ce8b63da5adc1707c9a84a9329c6f4fb253d7a962c8486",
+   "sha256": "sha256:56b974048b4408338c5ea09603289bd058a97523c94c7589db4073e5f047acf7",
+   "bytes": 33267,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f1992446f31eeb641d0adb5a874eb4683957d3a7b1dd4f045e0324badf9cc87",
+    "rubricRevision": "sha256:aa0f569829466dee9808358da5925ac3b29b15ef6290762e1367d1bd0d4ea355",
+    "fingerprint": "sha256:4cc17c97e03fb45a915daf1e633c9ca0277c3d239a8ba1688ba8b2ef2a2b6864",
+    "passedAt": "2026-12-24T20:16:34.358551Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f1992446f31eeb641d0adb5a874eb4683957d3a7b1dd4f045e0324badf9cc87",
+    "rubricRevision": "sha256:aa0f569829466dee9808358da5925ac3b29b15ef6290762e1367d1bd0d4ea355",
+    "fingerprint": "sha256:4cc17c97e03fb45a915daf1e633c9ca0277c3d239a8ba1688ba8b2ef2a2b6864",
+    "passedAt": "2026-12-24T20:16:34.358551Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+   "toTitle": "Dirigierende Effekte analysieren (LK)",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:15:09.557Z",
+   "endedAt": "2026-12-24T20:15:42.968Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:15:44.224Z",
+   "endedAt": "2026-12-24T20:17:26.760Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e96771d3-fd72-59e6-8f4c-573ef8cbde0a": "Aromatische Verbindungen in Alltag, Industrie und Gesundheit bewerten",
+  "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98": "Neue Sitze für die Vereinsboote",
+  "d61ce84f-1d0d-555f-be05-aedb589225ce": "Dirigierende Effekte analysieren (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.5713,
+  "learnerUsd": 0.1199,
+  "totalUsd": 0.6912
+ },
+ "startedAt": "2026-12-24T20:15:09.557Z",
+ "finishedAt": "2026-12-24T20:17:26.760Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aromatische Verbindungen in Alltag, Industrie und Gesundheit bewerten\n\nBeim Flicken eines Fahrradschlauchs löst Benzol rohen Naturkautschuk sehr gut. Trotzdem darf Haushaltsklebstoff kaum Benzol enthalten. Der Grund: Benzol ist als Stoff gefährlich, weil es Leukämie auslösen kann. Wie groß das Risiko ist, hängt aber davon ab, wie viel davon jemand einatmet und wie lange. Nicht jeder Aromat ist so gefährlich, und auch unterhalb einer Grenze ist das Risiko nicht automatisch null. Für ein Urteil brauchst du deshalb Kriterien und eine begründete Gewichtung.\n\n**Aufgabe: Zimtduft im Waschraum**\n\nEine Schule sucht eine Flüssigseife. Im erfundenen Vergleich enthalten beide Seifen dieselben waschaktiven Stoffe und reinigen gleich gut. Eine ist ohne Duftstoffe. Die andere enthält zusätzlich Zimtaldehyd, C₆H₅–CH=CH–CHO. Der Hersteller setzt ihn für den Zimtduft ein. In einer Befragung gefällt dieser Duft 19 von 27 Jugendlichen. Die Seife ohne Duftstoffe ist etwas teurer.\n\nZimtaldehyd kann eine Kontaktallergie auslösen. Dann kann die Haut bei erneutem Kontakt schon auf kleine Mengen mit einer juckenden Entzündung reagieren.\n\n1. Woran erkennst du, dass der Duftstoff ein Aromat ist? Erkläre, warum die Befragung für seine Verwendung spricht, aber wenig über das Risiko im Waschraum sagt.\n2. Was würdest du der Schule für alle Waschräume empfehlen? Begründe, wie du die Angaben zu Reinigung, Duft, Kosten und Hautkontakt gewichtest.\n3. Jetzt bietet der Hersteller eine Seife mit einem anderen aromatischen Duftstoff zum gleichen Preis wie die Zimtseife an. Welche Angaben brauchst du, um zu beurteilen, ob sich das Risiko dadurch verringert?\n\nSchreib einfach deine eigenen Gedanken auf. Wenn du bei einem Punkt unsicher bist, sag es mir, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aromat und Befragung**\nZimtaldehyd enthält einen C₆H₅-Rest, also einen Benzolring mit delokalisiertem π-Elektronensystem. Daran erkenne ich den Aromaten. Die Seitenkette –CH=CH–CHO gehört nicht zum aromatischen System, sie hat eine C=C-Doppelbindung und eine Aldehydgruppe.\n\nDie Befragung zeigt, dass der Duft bei 19 von 27 Jugendlichen gut ankommt (ca. 70 %). Das spricht für die Verwendung, weil der Duft einen Nutzen hat. Über das Risiko sagt sie fast nichts. Sie fragt nur nach dem Gefallen, nicht nach Hautreaktionen. Außerdem ist die Gruppe klein, und eine Allergie zeigt sich erst nach wiederholtem Kontakt. Wer sensibilisiert ist, merkt das nicht beim Riechen.\n\n**2. Empfehlung**\nIch würde für alle Waschräume die Seife ohne Duftstoffe empfehlen.\n\nGewichtung:\n- Reinigung: Beide reinigen gleich gut, deshalb entscheidet dieses Kriterium nichts.\n- Duft: Er ist nur ein Zusatznutzen. Dass 8 von 27 ihn nicht mögen, relativiert ihn zusätzlich.\n- Hautkontakt: Das gewichte ich am höchsten. Die Seife wird oft täglich benutzt, vom ganzen Schulpersonal und allen Schülern. Eine Kontaktallergie ist nicht rückgängig zu machen: Wer einmal sensibilisiert ist, reagiert schon auf kleine Mengen. Ein Risiko unterhalb einer Grenze ist nicht automatisch null, und die Betroffenen können sich in der Schule nicht aussuchen, welche Seife sie nehmen.\n- Kosten: Die Seife ohne Duft ist etwas teurer. Das ist ein echter Nachteil, aber der Mehrpreis ist klein im Vergleich zu möglichen Gesundheitsfolgen.\n\nMein Urteil ist also: Der Duft ist nett, aber nicht nötig, und das Hautrisiko wiegt mehr als der Preisunterschied.\n\n**3. Anderer aromatischer Duftstoff**\nDass der neue Stoff auch aromatisch ist, sagt mir nichts über sein Risiko. Ich brauche diese Angaben:\n- Wie heißt der Stoff, und ist er als Allergen eingestuft? Wie oft löst er Kontaktallergien aus?\n- Wie hoch ist die Konzentration in der Seife, verglichen mit dem Zimtaldehyd?\n- Gibt es unabhängige Prüfungen, zum Beispiel Hauttests, oder Grenzwerte und Kennzeichnungspflichten?\n- Wie lange und wie oft kommt die Haut mit der Seife in Kontakt, und wird sie abgespült?\n- Gibt es weitere Wirkungen, etwa giftige Abbauprodukte, oder Wirkungen auf die Umwelt?\n\nErst wenn der neue Stoff nachweislich seltener Allergien auslöst oder deutlich niedriger dosiert ist, würde ich sagen, dass sich das Risiko verringert. Sonst bleibt die duftfreie Seife meine Empfehlung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Dieses Lernziel ist gemeistert und gespeichert. Das ist meine Einschätzung nach deiner Abgabe.\n\n**Was du gezeigt hast**\n- **Aromat erkennen und Befragung einordnen:** Du hast den C₆H₅-Rest mit seinem delokalisierten π-System als Ring erkannt und von der Seitenkette getrennt. Die Befragung hast du richtig auf den Gefallen am Duft begrenzt. Dabei hast du die kleine Gruppe und die Allergie erwähnt, die sich erst nach wiederholtem Kontakt zeigt.\n- **Begründete Empfehlung:** Du hast Nutzen, Kosten und Hautrisiko klar gewichtet. Besonders überzeugend fand ich, dass du die Unumkehrbarkeit der Sensibilisierung und die fehlende Wahlfreiheit der Betroffenen genannt hast.\n- **Anderer Duftstoff:** Du hast gesehen, dass „aromatisch“ nichts über das Risiko aussagt. Du hast die richtigen Angaben verlangt: Allergiepotenzial, Konzentration, unabhängige Prüfungen, tatsächlicher Hautkontakt und weitere Wirkungen.\n\nEs geht weiter mit dem nächsten Thema, einer Prüfung mit dem Titel „Neue Sitze für die Vereinsboote“. Dabei bewertest du den Einsatz von Styrol im Bootsbau. Du arbeitest sie allein durch und gibst sie einmal ab.\n\nIst das für dich in Ordnung, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Neue Sitze für die Vereinsboote\n\nDas ist eine Prüfungsaufgane wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher kommentiere ich keine Teilantworten und gebe keine Hinweise. Maximal erreichbar sind 12 Punkte. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen.\n\n---\n\n**Aufgabe**\n\nEin Ruderverein braucht leichte, feste Sitze. Eine Werft bietet an, sie aus Glasfasern und einem flüssigen Kunstharz herzustellen. Die Werft, die Messbefunde, die Punkte und das Zitat sind erfunden.\n\nIm Harz steckt Styrol, C₆H₅–CH=CH₂. Es macht das Harz dünnflüssig. So verteilt sich das Harz gut zwischen den Fasern. Beim Aushärten reagieren viele Styrolmoleküle an der Doppelbindung der Seitenkette. Dabei entstehen Brücken zwischen langen Molekülketten. Das feste Netz hält die Fasern zusammen.\n\nFlüssiges Styrol verdunstet. Wer viel Styroldampf einatmet, kann Kopfschmerzen bekommen und sich benommen fühlen. Bei länger anhaltender hoher Belastung kann das Nervensystem Schaden nehmen.\n\n**A · Die Wahl der Form.** Die Werft hat drei Verfahren erprobt. Alle Sitze bestehen denselben Belastungstest. Die Beschäftigten arbeiten bei jedem Verfahren gleich lange und gleich oft an der Form. Nimm an, dass sie dabei pro Minute etwa gleich viel Luft einatmen. Die Werft hat den mittleren Styrolgehalt der Luft in Gesichtshöhe über die gesamte Arbeitszeit an der Form gemessen, auch beim Öffnen abgedeckter Formen. Bei allen Verfahren saugt eine Anlage Dämpfe ab.\n\n| Verfahren | Styroldampf in der Atemluft im Vergleich | Punkte für Gesundheitsschutz | Punkte für niedrige Kosten |\n| --- | --- | --- | --- |\n| O, offene Form mit Absaugung | am meisten | 1 | 8 |\n| H, teilweise abgedeckte Form mit Absaugung | dazwischen | 3 | 5 |\n| G, geschlossene Form mit Absaugung | am wenigsten | 4 | 2 |\n\n1. Schreibe für den Verein einen kurzen Beitrag. Erkläre an der Formel, woran du den Aromaten erkennst. Warum ist ausgerechnet der Stoff, der beim Herstellen der Sitze hilft, auch ein Grund für die unterschiedlichen Schutzpunkte? Verknüpfe den Nutzen beim Verteilen und Aushärten des Harzes mit den Messbefunden, dem Aufnahmeweg und einer möglichen gesundheitlichen Folge.\n\n2. Bei der ersten Auswertung hat H allein die höchste Punktzahl. Die Kostenpunkte zählen einfach. Die Schutzpunkte zählen bei allen Verfahren entweder einfach, doppelt oder vierfach. Die Werft addiert die gewichteten Punkte. Welches Gewicht muss der Schutz gehabt haben? Belege es durch Vergleich aller Möglichkeiten. Erkläre auch, warum dieses Gewicht kein Messergebnis ist.\n\n3. Dann fällt auf, dass die Werft die tägliche Reinigung in einem Nebenraum übersehen hat. Dort arbeitet eine andere Person. Wenn sie die abgenommene Abdeckung von H reinigt, strömt Styroldampf an ihrem Gesicht vorbei. Für O und G hat die Werft die Reinigung inzwischen geprüft und lässt deren Punkte unverändert. Bei H kann die Prüfung die Schutzpunkte nur senken oder unverändert lassen. Die Messung steht noch aus.\n   Welchen Beschluss empfiehlst du dem Verein jetzt? Wäge Kosten und Gesundheitsschutz mit eigener, begründeter Gewichtung ab. Erkläre, welche Messung bei der Reinigung noch fehlt und wie sich diese Lücke auf deine Wahl auswirkt. Zeige zur Kontrolle, wie sich die Rangfolge beim ursprünglichen Gewicht ändern würde, wenn H nach der Prüfung nur noch einen Schutzpunkt bekäme.\n\n**B · Im Boot.** Im festen Sitz weist das Labor aromatische Ringe nach. Ob noch freies Styrol vorhanden ist, wurde dabei nicht untersucht. Prüfe beide Sätze eines Vereinsmitglieds anhand der Struktur und der Aussagekraft des Nachweises.\n\n„Beim Aushärten können die Ringe erhalten bleiben. Dann atmen wir beim Rudern genauso viel Styrol ein wie die Beschäftigten bei der Herstellung.\"\n\n4. Welchen Vergleich müsste man für die Behauptung über die eingeatmete Menge anstellen?\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**1. Beitrag für den Verein**\n\nDen Aromaten erkenne ich am C₆H₅–Teil der Formel. Das ist ein sechsgliedriger Ring mit einem delokalisierten π-Elektronensystem. Die Schreibweise mit drei Doppelbindungen ist nur eine Formel für dieses System. Die Seitenkette –CH=CH₂ gehört nicht zum Aromaten, sie ist eine normale C=C-Doppelbindung.\n\nDer Nutzen und das Problem hängen am selben Stoff. Styrol ist ein kleines, unpolares Molekül mit schwachen Kräften zwischen den Molekülen. Deshalb macht es das Harz dünnflüssig, und das Harz verteilt sich gut zwischen den Fasern. Beim Aushärten reagiert die C=C-Bindung der Seitenkette, und die Ketten werden zum festen Netz verbunden.\n\nAus demselben Grund verdunstet Styrol leicht, solange es noch flüssig ist. Je mehr Harzfläche offen liegt, desto mehr Dampf entsteht. Das passt zu den Messbefunden: O hat am meisten Styrol in der Atemluft, H dazwischen, G am wenigsten. Die Beschäftigten arbeiten gleich lange und atmen gleich viel, also atmen sie bei O auch am meisten Styrol ein. Der Aufnahmeweg ist die Lunge über die Atemluft. Mögliche Folgen sind Kopfschmerzen und Benommenheit, bei langer hoher Belastung auch Schäden am Nervensystem. Deshalb bekommt O nur 1 Schutzpunkt und G 4.\n\n**2. Gewicht des Schutzes**\n\nGesamtpunkte = Kosten + w · Schutz.\n\n| w | O | H | G |\n|---|---|---|---|\n| 1 | 8+1 = 9 | 5+3 = 8 | 2+4 = 6 |\n| 2 | 8+2 = 10 | 5+6 = 11 | 2+8 = 10 |\n| 4 | 8+4 = 12 | 5+12 = 17 | 2+16 = 18 |\n\nNur bei w = 2 hat H allein die höchste Punktzahl (11). Bei w = 1 gewinnt O, bei w = 4 gewinnt G. Der Schutz muss also doppelt gezählt haben.\n\nDas Gewicht ist kein Messergebnis, weil es eine Wertentscheidung ist: Wie wichtig sind Gesundheit und Kosten im Verhältnis? Messen kann man nur die Styrolkonzentration. Wie viel sie im Vergleich zu Geld zählt, legen Menschen fest.\n\n**3. Empfehlung nach der Reinigungslücke**\n\nIch empfehle G, die geschlossene Form. Ich gewichte den Schutz vierfach, weil bei Styrol das Nervensystem Schaden nehmen kann und nun noch eine zweite Person betroffen sein könnte. Bei w = 4 ergibt sich O = 12, G = 18, und H = 17 nur, wenn die Prüfung nichts ändert. H kann aber nur verlieren, G ist bereits geprüft. G ist also die robuste Wahl. Der Preis sind 3 Kostenpunkte weniger als bei H (2 statt 5).\n\nEs fehlt die Messung des mittleren Styrolgehalts in der Atemluft der Reinigungsperson im Nebenraum. Sie muss in Gesichtshöhe und über die ganze Reinigungszeit erfolgen, am besten auch für O und G zum Vergleich. Wenn diese Messung nur wenig Styrol zeigt, könnte H doch wieder konkurrieren. Die Lücke spricht also für die Wahl, die nicht von dieser Messung abhängt.\n\nKontrolle mit dem ursprünglichen Gewicht w = 2 und H mit nur 1 Schutzpunkt: O = 8+2 = 10, H = 5+2 = 7, G = 2+8 = 10. H fällt auf den letzten Platz, O und G liegen gleichauf. Dann würde ich wegen des besseren Gesundheitsschutzes G nehmen.\n\n**B. Im Boot**\n\nErster Satz: Er ist plausibel. Beim Aushärten reagiert die C=C-Bindung der Seitenkette, der Benzolring wird nicht verbraucht. Dass das Labor Ringe nachweist, passt dazu.\n\nZweiter Satz: Er ist durch den Nachweis nicht gestützt. Die Ringe stecken auch im fest eingebauten Styrol, der Nachweis sagt also nichts über freies Styrol. Außerdem verdunstet Styrol vor allem aus dem flüssigen Harz. Aus dem festen Netz kommt allenfalls Restmonomer, und wie viel das ist, wurde nicht untersucht. „Genauso viel\" ist daher nicht belegt.\n\n**4. Nötiger Vergleich**\n\nEingeatmete Menge = Konzentration × Atemvolumen pro Minute × Zeit. Man müsste also die mittlere Styrolkonzentration in Gesichtshöhe im Boot beim Rudern mit der bei den Beschäftigten an der Form vergleichen, mit derselben Messmethode. Dazu bräuchte man die Atemvolumina und Zeiten. Beim Rudern atmet man pro Minute mehr, das müsste man einrechnen. Erst dann kann man sagen, ob die Mengen gleich sind.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung hast du das Lernziel „Neue Sitze für die Vereinsboote“ gemeistert. Es ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Rolle von Styrol und Schutzpunkte (3/3):** Du hast den Aromaten am C₆H₅-Ring mit delokalisiertem π-System erkannt. Die Seitenkette hast du sauber davon getrennt. Den Nutzen hast du schlüssig mit der Gefahr verknüpft. Styrol ist klein und unpolar. Deshalb macht es das Harz dünnflüssig, und es verdunstet auch leicht. Dazu kamen die Messbefunde (O > H > G), die Atemluft als Aufnahmeweg und die möglichen Folgen. Die unterschiedlichen Schutzpunkte hast du damit begründet.\n- **A2, Gewicht des Schutzes (3/3):** Du hast alle drei Gewichtungen vollständig durchgerechnet. Nur bei w = 2 liegt H allein vorn (11 gegen 10 und 10). Das Gewicht hast du richtig als Wertentscheidung eingeordnet und nicht als Messergebnis.\n- **A3, Empfehlung und Messlücke (3/3):** Du empfiehlst G und gewichtest den Schutz vierfach. Dafür hast du ein klares Argument: G ist bereits geprüft, und H kann nur verlieren. Die fehlende Messung hast du genau beschrieben. Es fehlt der mittlere Styrolgehalt in der Atemluft der Reinigungsperson, in Gesichtshöhe und über die ganze Reinigungszeit. Auch deine Kontrollrechnung stimmt: Bei w = 2 und einem Schutzpunkt für H ergibt sich H = 7 und O = G = 10.\n- **B, Ringnachweis und Vergleich (3/3):** Du hast richtig erkannt, dass beim Aushärten die C=C-Bindung reagiert und der Ring erhalten bleibt. Der Ringnachweis sagt deshalb nichts über freies Styrol. Der Vergleich Konzentration × Atemvolumen × Zeit ist vollständig. Dass beim Rudern pro Minute mehr geatmet wird, hast du zu Recht ergänzt.\n\n**Zur Musterlösung:** Sie stimmt in allen Kernpunkten mit deiner Abgabe überein. Ein Unterschied liegt nur in der Gewichtung: Die Musterlösung begründet den vierfachen Schutz mit der täglichen Belastung der Beschäftigten. Du hast zusätzlich die mögliche zweite betroffene Person angeführt. Beide Begründungen sind gleichwertig.\n\nMöchtest du mit dem nächsten Thema weitermachen? Oder hast du noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cb4f2387-b565-5b4b-9d0e-6ae51a3c9d98",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 25.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die ausführliche Rückmeldung. Eine Frage habe ich noch: In A3 habe ich G gewählt, obwohl die Kosten dort nur 2 Punkte haben. Wäre es auch vertretbar gewesen, bei einem niedrigeren Gewicht wie w = 2 trotzdem G zu empfehlen, wenn man die Messlücke bei H mitdenkt, oder hätte ich dann eigentlich O und G als gleichauf offen lassen müssen?\n\nDanach würde ich heute gern mit dem nächsten Thema weitermachen, ich habe noch Zeit und möchte gern weiterlernen.",
+   "coach": [
+    "Zu deiner Frage: Ja, G bei w = 2 zu empfehlen wäre vertretbar gewesen. Du hättest es aber ehrlich als Abwägung kennzeichnen müssen und nicht als Rechenergebnis.\n\n- **Rechnerisch** wäre es bei w = 2 ein Gleichstand gewesen. Mit H = 7 liegen O und G bei je 10 Punkten. Die Zahlen allein entscheiden dann nichts.\n- **Begründet** hättest du G trotzdem durch ein Kriterium wählen können, das nicht in den Punkten steckt. Die Punkte für den Schutz sagen nur, wie viel Styrol in der Luft ist. G hat die geringste Belastung und ist als Einziges bei der Reinigung bereits geprüft. O hat dagegen den schlechtesten Schutz, und die Prüfung der Reinigung ist bei O zwar abgeschlossen, bringt aber keinen Vorteil. Bei Gleichstand würde ich G nehmen, weil ein Schaden am Nervensystem schwerer wiegt als 3 Kostenpunkte.\n- **Wichtig ist die Transparenz.** Du müsstest offen sagen, dass O und G bei w = 2 gleichauf liegen. Die Entscheidung für G fällt dann durch eine zusätzliche Wertung: Vorsicht bei Gesundheitsschäden. Das wäre keine Folge der Messlücke. Die Lücke betrifft nur H und kann den Gleichstand von O und G nicht auflösen. Sie sagt nur, dass H bei w = 2 nicht mehr als sicherer Sieger gelten kann.\n\nDein vierfaches Gewicht war deshalb die sauberere Wahl. Dort gewinnt G auch rechnerisch, und du musstest keine Zusatzbegründung nachschieben.\n\n**Zum Weiterlernen:** Mir liegt gerade kein Lernziel vor, das ich automatisch starten kann. Es ist kein Lernplan aktiv, und die Liste der startbaren Ziele ist leer. Du kannst aber einen Lernbereich als Schwerpunkt wählen. Diese Bereiche stehen zur Auswahl:\n\n1. Aromaten gezielt verändern\n2. Erweiterungen ohne festes Halbjahr\n3. Sekundarstufe II\n4. Chemie (gemeinsame Wurzel für Chemie am Gymnasium)\n\nNaheliegend wäre **Aromaten gezielt verändern**. Das schließt direkt an Styrol und die aromatischen Ringe an. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das ist jetzt klar: Bei w = 2 wäre es ein Gleichstand zwischen O und G gewesen, und G hätte ich nur mit einer zusätzlichen Wertung (Vorsicht bei Gesundheitsschäden) begründen können. Mit w = 4 ist die Wahl sauberer.\n\nIch möchte mit **Aromaten gezielt verändern** weitermachen, weil du das als nächsten Schritt empfiehlst und es direkt an Styrol und die aromatischen Ringe anschließt.",
+   "coach": [
+    "Dein aktives Lernziel: Dirigierende Effekte analysieren (LK)\n\n**Einstieg:** In manchen Lacken steckt Toluol als Lösemittel, ein Benzolring mit einer Methylgruppe, C₆H₅–CH₃. Wird es nitriert, landet die zweite Gruppe meist neben oder gegenüber der Methylgruppe. Warum ist das so?\n\n**Plätze am Ring:** Das C-Atom mit der Methylgruppe ist Platz 1. Im Kreis weitergezählt liegen 2 und 6 direkt daneben (ortho), 3 und 5 sind meta, und 4 liegt gegenüber (para).\n\n**Zahlen:** Wäre jeder freie Platz gleich wahrscheinlich, entfielen 40 % auf ortho, 40 % auf meta und 20 % auf para. Tatsächlich findet man etwa 60 % ortho, 4 % meta und 36 % para. Ein einzelner ortho-Platz kommt im Mittel auf 30 %, para liegt mit 36 % noch davor.\n\n**Die Idee dahinter:** Der Angriff erzeugt einen σ-Komplex. Wie bei der Bromierung von Benzol vergleicht man seine Grenzstrukturen. Das Plus steht je nach Angriffsort an anderen Plätzen:\n\n| Angriff an | Plus möglich an |\n| --- | --- |\n| 2 (ortho) | 1, 3, 5 |\n| 3 (meta) | 2, 4, 6 |\n| 4 (para) | 1, 3, 5 |\n\n- **Methylgruppe (+I):** Sie schiebt Elektronendichte zum Ring. Bei ortho- und para-Angriff steht das Plus in einer Grenzstruktur an Platz 1, also direkt an der Methylgruppe. Dort wird es besonders gut stabilisiert. Diese Zwischenstufen entstehen leichter und lenken die zweite Gruppe nach ortho und para.\n- **Gruppen mit freiem Elektronenpaar am Ringatom (+M):** Steht das Plus an Platz 1, kann das Paar eine zweite Bindung dorthin bilden. Das ergibt eine zusätzliche Grenzstruktur mit dem Plus außerhalb des Rings.\n- **Nitrogruppe (–I und –M):** Sie zieht Elektronendichte aus dem Ring ab. In –N⁺(=O)–O⁻ trägt der Stickstoff schon ein Plus. Ein Plus an Platz 1 direkt daneben wäre besonders ungünstig. Deshalb überwiegt meta. Die Nitrogruppe bremst dabei den ganzen Ring, und die meta-Plätze sind nur am wenigsten benachteiligt.\n\n**Deine erste Aufgabe (auf Papier):**\n\nBetrachte die erste elektrophile Substitution an Phenol, C₆H₅–OH, und an neutralem Anilin, C₆H₅–NH₂. Die Gruppe sitzt jeweils an Platz 1. Beide Stoffe reagieren am Ring leichter als Benzol.\n\n1. Vergleiche für beide Stoffe den Angriff an 2, 3 und 4. Wo lässt sich mit einem freien Elektronenpaar eine vierte Grenzstruktur des σ-Komplexes schreiben? Beschreibe die neue Bindung und den Ort der positiven Ladung. Was folgt daraus für die bevorzugten Plätze?\n2. Sauerstoff und Stickstoff ziehen über die Einfachbindung Elektronendichte an. Wie passt das zum beobachteten Tempo?\n3. In stark saurer Lösung liegt ein großer Teil des Anilins als Anilinium-Ion C₆H₅–NH₃⁺ vor. Welche Stellung erwartest du beim Angriff auf dieses Ion bevorzugt? Begründe außerdem, warum sich die Anteile der Produkte im Gemisch beider Formen damit allein nicht genau vorhersagen lassen.\n\nSchreib mir deine Überlegungen gern in eigenen Worten. Wenn du bei einem Teil nicht weiterkommst, sag es, dann erkläre ich dir die fehlende Verbindung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:e92f07f7-9e69-57da-8b51-6b36d9b9e13e"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 3.1
+   }
+  }
+ ]
+}

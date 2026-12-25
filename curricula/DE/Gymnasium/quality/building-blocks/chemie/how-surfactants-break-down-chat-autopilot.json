@@ -1,0 +1,1024 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "39175ecf-0e80-55c2-93be-474ad3bcfa71",
+ "label": "how-surfactants-break-down",
+ "title": "Wie Tenside abgebaut werden",
+ "taskId": "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2",
+ "contentSha256": "sha256:eb596984f11e2ba93a7d7f646d62da586d42482e656889fb04b24cda3918360b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order how-surfactants-break-down: goals outside the block became active before its closing task: 21066929-2b7f-5d31-924b-338677053238",
+  "connector: turn 6: the coach mistyped the name of confirm_skillpilot_completion_contract; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 6: working note in German before get_skillpilot_coach_context: \"Das Learner ist zurück von den Karten; Kontext neu laden.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f0eedeafba05695677e6a4b5acc768be5723471e3fdefce8ff2a53f14381914d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4d3a509e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-surfactants-break-down"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4d3a509e/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:c5dffb7fa9b7a6cc71f84e3cacee6eca0df18fc99403f1520142bd5845984ce8",
+   "sha256": "sha256:fc940174f98a5d234d9484718fe0c0f2e6681efe7d26eb8de3adda4dcaea8896",
+   "bytes": 48770,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e9ea1606-5018-5a36-9ac2-8359747a65d4",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e9ea1606-5018-5a36-9ac2-8359747a65d4",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "21066929-2b7f-5d31-924b-338677053238"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b7ff979464410b1af7bf4aff882ece166b9534bf9f2c847a614eda8da895309c",
+    "rubricRevision": "sha256:ad5f85f199e8e48675848dccd995bae847afe6de28fb6e3400bff9ad82fba362",
+    "fingerprint": "sha256:52d71ca018bd92ba5a2a20451c0ccb01b2d395feecbb1ca46486ea9e5efaee1a",
+    "passedAt": "2026-12-24T19:58:27.257480Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b7ff979464410b1af7bf4aff882ece166b9534bf9f2c847a614eda8da895309c",
+    "rubricRevision": "sha256:ad5f85f199e8e48675848dccd995bae847afe6de28fb6e3400bff9ad82fba362",
+    "fingerprint": "sha256:52d71ca018bd92ba5a2a20451c0ccb01b2d395feecbb1ca46486ea9e5efaee1a",
+    "passedAt": "2026-12-24T19:58:27.257480Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "toTitle": "Seifen herstellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e9ea1606-5018-5a36-9ac2-8359747a65d4",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "21066929-2b7f-5d31-924b-338677053238",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 10,
+   "goalId": "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 6,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Das Learner ist zurück von den Karten; Kontext neu laden."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:55:18.853Z",
+   "endedAt": "2026-12-24T19:55:51.855Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:55:53.145Z",
+   "endedAt": "2026-12-24T19:59:09.667Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known",
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e9ea1606-5018-5a36-9ac2-8359747a65d4": "Biologische Abbaubarkeit",
+  "cc5a626a-dc85-57e2-b422-259f92901545": "Biologische Abbauwege von Tensiden beschreiben",
+  "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2": "Welcher Zuckerester war in der Probe?",
+  "21066929-2b7f-5d31-924b-338677053238": "Primärabbau und Mineralisierung: Begriffe abrufen",
+  "6765f741-42a6-55c5-a218-81b883b1f5ae": "Seifen herstellen",
+  "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69": "Waschvorgänge beeinflussen"
+ },
+ "cost": {
+  "coachUsd": 0.9308,
+  "learnerUsd": 0.2236,
+  "totalUsd": 1.1544
+ },
+ "startedAt": "2026-12-24T19:55:18.853Z",
+ "finishedAt": "2026-12-24T19:59:09.667Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biologische Abbaubarkeit\n\nAusgangspunkt ist die Spülmittelflasche mit dem Aufdruck „biologisch abbaubar“. Der Schaum ist schnell weg. Heißt das, dass auch das Tensid weg ist? Nein. Beim Nachspülen wird es nur verdünnt, oder es haftet an Schmutz. Chemisch verändert ist es dann noch nicht.\n\n**Zwei Kriterien für den Abbau**\n- **Primärabbau:** Mikroorganismen wandeln das Tensid so um, dass es nicht mehr an Grenzflächen wirkt. Die Oberflächenspannung des Wassers sinkt dann nicht mehr. Organische Zwischenprodukte können dabei übrig bleiben.\n- **Mineralisierung:** Mit Sauerstoff setzen die Mikroorganismen den Kohlenstoff zu CO₂ um. Einen Teil bauen sie in neue Zellen ein. Beim vollständigen Abbau bleiben keine organischen Zwischenprodukte übrig.\n\n**Beispielrechnung mit Modelldaten**\nNach 28 Tagen misst man mit Tensid 46 mg CO₂ und ohne Tensid 11 mg. Aus dem Tensid stammen also 46 − 11 = 35 mg. Möglich wären 50 mg. Erreicht sind 35/50 · 100 % = 70 %.\n\nDie EU verlangt für Tenside in Wasch- und Reinigungsmitteln mindestens 60 % innerhalb von 28 Tagen. Das Tensid besteht also. Der Gaswert sagt aber nichts darüber, wie sich der übrige Kohlenstoff auf Zellen und Zwischenprodukte verteilt. Er sagt auch nichts über die Abbaugeschwindigkeit in einem kalten Bach oder über Schäden für Tiere dort.\n\n**Deine Aufgabe: „Mehr Gas im zweiten Gefäß“**\nZwei Shampoo-Tenside werden bei gleicher Temperatur mit Sauerstoff geprüft. Die Werte nach 28 Tagen sind Modelldaten. Das CO₂ aus dem Vergleichsansatz ohne Tensid ist schon abgezogen.\n\n| Tensid | Mögliches CO₂ | Gebildetes CO₂ |\n| --- | --- | --- |\n| D | 40 mg | 26 mg |\n| F | 80 mg | 44 mg |\n\n1. Welches Tensid erfüllt in diesem Test das EU-Kriterium? Erkläre, warum ein Vergleich der beiden bereits korrigierten Gasmassen allein zu einem anderen Urteil führen kann.\n2. Die Mikroorganismen haben F in Stoffe umgewandelt, die nicht mehr an Grenzflächen wirken. In neuen Zellen findet man 32 % des ursprünglichen Kohlenstoffs von F. Der Rest außerhalb von Zellen und CO₂ steckt in Zwischenprodukten. Ist der Primärabbau von F belegt? Begründe und berechne den Kohlenstoffanteil in den Zwischenprodukten. Bedenke, dass in jedem CO₂-Molekül genau ein Kohlenstoffatom steckt.\n3. Eine erfundene Werbung behauptet, D verschwinde auch in einem Bergsee innerhalb der Prüffrist vollständig. Reichen die Messungen dafür? Begründe mit dem Gaswert und einem möglichen Unterschied zwischen Labor und See.\n\nLöse die Aufgabe gern selbst. Wenn du bei einem Teil unsicher bist, sag mir, wo es hakt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9ea1606-5018-5a36-9ac2-8359747a65d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cc5a626a-dc85-57e2-b422-259f92901545"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9ea1606-5018-5a36-9ac2-8359747a65d4",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9ea1606-5018-5a36-9ac2-8359747a65d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nD: 26/40 · 100 % = 65 %. F: 44/80 · 100 % = 55 %.\nD erfüllt das EU-Kriterium (mindestens 60 %), F nicht.\nEin Vergleich der absoluten Gasmassen führt in die Irre, weil F mit 44 mg mehr CO₂ bildet als D mit 26 mg. F hatte aber auch mehr mögliches CO₂ (80 mg gegenüber 40 mg). Entscheidend ist der Anteil am Möglichen, nicht die absolute Masse.\n\n**Teil 2**\nDer Primärabbau von F ist belegt, denn die Mikroorganismen haben F in Stoffe umgewandelt, die nicht mehr an Grenzflächen wirken. Das ist genau die Definition des Primärabbaus. Dass F die 60 % bei der Mineralisierung nicht erreicht, ändert daran nichts.\nKohlenstoffanteil: 100 % − 55 % (CO₂) − 32 % (Zellen) = 13 %.\nDa in jedem CO₂-Molekül genau ein C-Atom steckt, entspricht der CO₂-Anteil von 55 % dem Kohlenstoffanteil, der mineralisiert wurde.\nDie 13 % des Kohlenstoffs stecken in Zwischenprodukten. Das heißt, F ist nicht vollständig abgebaut.\nKontrolle: 55 + 32 + 13 = 100.\n\n**Teil 3**\nNein, die Messungen reichen nicht aus. Für D wurden nur 65 % des möglichen CO₂ gebildet, also 26 von 40 mg. Die restlichen 35 % des Kohlenstoffs sind nicht zu CO₂ geworden. Sie stecken in Zellen oder in Zwischenprodukten. „Vollständig verschwunden“ stimmt also nicht.\nAußerdem wurde im Labor bei gleicher, vermutlich wärmerer Temperatur getestet. In einem kalten Bergsee arbeiten die Mikroorganismen meist langsamer, und es gibt dort evtl. weniger passende Mikroorganismen oder weniger Sauerstoff. Der Abbau könnte dort also langsamer sein und die 65 % in 28 Tagen nicht erreichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Biologische Abbaubarkeit“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Teil 1:** Du hast beide Gasmassen auf das jeweils mögliche CO₂ bezogen. D erreicht 65 % und besteht damit das EU-Kriterium. F kommt auf 55 % und besteht nicht. Du hast auch erklärt, warum der Vergleich der absoluten Massen in die Irre führt.\n- **Teil 2:** Du hast den Primärabbau von F über den Verlust der Grenzflächenwirkung begründet und ihn sauber von der Mineralisierung getrennt. Die Zwischenprodukte hast du richtig berechnet: 100 % − 55 % − 32 % = 13 %. Die Kontrollsumme hast du auch gleich angegeben.\n- **Teil 3:** Die Werbeaussage hast du mit dem Gaswert widerlegt: 35 % des Kohlenstoffs sind nicht zu CO₂ geworden. Dazu hast du Temperatur, Mikroorganismen und Sauerstoff als mögliche Unterschiede zwischen Labor und Bergsee genannt.\n\nAls Nächstes steht das Lernziel „Biologische Abbauwege von Tensiden beschreiben“ an. Dort geht es um Hydrolyse an Estergruppen, endständige Oxidation und die Kettenverkürzung. Passt es dir, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9ea1606-5018-5a36-9ac2-8359747a65d4",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9ea1606-5018-5a36-9ac2-8359747a65d4",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Mach es gut, und bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biologische Abbauwege von Tensiden beschreiben\n\nWillkommen zurück! Heute geht es darum, wie Mikroorganismen Tenside abbauen. Dein Vorwissen passt dazu: Du kennst Tensidstrukturen, die Oxidation von Alkanolen und die Esterhydrolyse.\n\n**Der Einstieg:** Ein Weichspüler soll an den Fasern haften, im Abwasser aber leicht zerfallen. Dafür baut man eine Estergruppe zwischen den wasserliebenden Kopf und die lange Kette ein. Mikroorganismen spalten sie mit Wasser (Hydrolyse). Dabei entsteht eine Carbonsäure. Sie kann danach vom Carboxy-Ende her um jeweils zwei C-Atome gekürzt werden. Bei Tensiden ohne Estergruppe beginnt der Abbau am freien Kettenende. Dort läuft eine endständige Oxidation ab: –CH₃ → –CH₂OH → –CHO → –COOH.\n\n**Deine Aufgabe: Eine Markierung am Kettenende**\n\nEin Tensid für eine Emulsion hat im Modell die Formel X–COO–CH₂–(CH₂)₂₂–CH₃. X ist ein wasserliebender Rest. Markiert ist das erste Kohlenstoffatom der langen Kette rechts von der Estergruppe. So kann man es in den Produkten wiederfinden.\n\n1. Mikroorganismen spalten zuerst die Estergruppe mit Wasser. Stelle die Gleichung auf. In welchem Produkt findest du die Markierung? Welche funktionelle Gruppe trägt das markierte C-Atom jetzt?\n2. Später findet man die Markierung erst in einer Aldehydgruppe, dann in einer Carboxygruppe. Beschreibe den Weg vom Alkohol bis zur Säure am markierten Ende. Welche Gruppen würden bei der Oxidation der Methylgruppe am anderen Ende nacheinander entstehen? Passt dieser Weg allein zur Lage der Markierung?\n3. Wie viele C-Atome hat die entstandene Säurekette? Wie viele Zweierstücke erhältst du und wie viele Durchgänge sind dafür nötig? Ist damit der ganze Kohlenstoff der Kette mineralisiert? Begründe.\n\nSchreib einfach deine Gedanken auf. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bearbeite die drei Teile der Reihe nach.\n\n**1. Hydrolyse**\nDie lange Kette hat 1 (markiert) + 22 + 1 = 24 C-Atome, also ist der Rest C₂₄H₄₉.\nX–COO–C₂₄H₄₉ + H₂O → X–COOH + HO–CH₂–(CH₂)₂₂–CH₃\nDie Markierung steckt im langkettigen Alkohol (Tetracosan-1-ol, 24 C). Das markierte C-Atom trägt jetzt eine Hydroxygruppe. Es ist ein primärer Alkohol, denn das C-Atom ist nur an ein weiteres C-Atom gebunden.\n\n**2. Oxidationsweg**\nAm markierten Ende läuft: –CH₂OH (Alkohol) → –CHO (Aldehyd) → –COOH (Carbonsäure). Die Markierung ist zuerst im Alkohol, dann im Aldehyd, dann in der Säure.\nAm anderen Ende würde die Methylgruppe nacheinander zu –CH₂OH, –CHO und –COOH oxidiert.\nDer Weg am markierten Ende passt zur Lage der Markierung. Er beweist aber nicht, dass nur dieses Ende oxidiert wird. Die Markierung zeigt nur, was am markierten C-Atom passiert. Ob das CH₃-Ende auch oxidiert wird, sieht man daran nicht. Dann entstünde eine Dicarbonsäure. Dafür bräuchte man eine zweite Markierung.\n\n**3. Abbau der Säure**\nDie Säurekette hat weiterhin 24 C-Atome (C₂₃H₄₇–COOH).\n24 : 2 = 12 Zweierstücke. Dafür sind 11 Durchgänge nötig, weil der letzte Durchgang ein C₄-Stück in zwei C₂-Stücke teilt.\nDer Kohlenstoff ist damit noch nicht mineralisiert. Die Zweierstücke sind Acetyl-Einheiten (Acetyl-CoA). Erst im Citratzyklus und in der Atmungskette werden sie zu CO₂ und H₂O umgesetzt. Außerdem ist der Rest X noch nicht abgebaut.\n\nFalls ich bei Teil 2 etwas übersehen habe, erkläre es mir bitte.",
+   "coach": [
+    "Das war eine sehr saubere Bearbeitung. Aus meiner Sicht hast du das Lernziel „Biologische Abbauwege von Tensiden beschreiben“ gemeistert, und es ist gespeichert.\n\n- **Teil 1:** Du hast die Kette richtig gezählt (1 + 22 + 1 = 24 C, also C₂₄H₄₉). Deine Gleichung ist ausgeglichen. Die Markierung sitzt im primären Alkohol Tetracosan-1-ol, und du hast das richtig begründet.\n- **Teil 2:** Du hast den Weg –CH₂OH → –CHO → –COOH am markierten Ende beschrieben und ihn von der Oxidation der Methylgruppe am anderen Ende unterschieden. Besonders gut finde ich deine Einsicht, dass die Markierung nur zeigt, was an diesem einen C-Atom passiert. Ob das andere Ende auch oxidiert wird, sagt sie nicht. Dafür bräuchte man eine zweite Markierung. Hier hast du nichts übersehen.\n- **Teil 3:** 24 C-Atome ergeben 12 Zweierstücke. Dafür sind 11 Durchgänge nötig, weil der letzte Durchgang ein C₄-Stück teilt. Du hast außerdem sauber zwischen Zwischenprodukten (Acetyl-Einheiten) und Mineralisierung zu CO₂ und H₂O getrennt. Dass der Rest X noch nicht abgebaut ist, hast du auch bemerkt.\n\nAls Nächstes warten 2 Lernkarten aus dieser Einheit auf dich. Sie wiederholen die Begriffe Primärabbau, Zwischenprodukte, Mineralisierung und Sorption. Danach käme der nächste Schritt im Curriculum. Passt das für dich, oder möchtest du noch bei Fragen zum Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc5a626a-dc85-57e2-b422-259f92901545",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "21066929-2b7f-5d31-924b-338677053238"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit sind 2 Lernkarten fällig. Du kannst sie jetzt im Karten-Fenster durchgehen. Sag mir Bescheid, wenn du fertig bist. Dann mache ich mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "21066929-2b7f-5d31-924b-338677053238",
+      "practiceScopeId": "39175ecf-0e80-55c2-93be-474ad3bcfa71",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Das Learner ist zurück von den Karten; Kontext neu laden.",
+    "Dein nächstes Lernziel ist „Primärabbau und Mineralisierung: Begriffe abrufen“. Du sollst dabei die Begriffe Primärabbau, Zwischenprodukte, Mineralisierung und Sorption sicher abrufen können.\n\nDafür gibt es zwei Wege:\n\n1. **Karteikarten lernen:** Du übst im Cockpit mit den Lernkarten und der Wiederholung.\n2. **Mit Lerncoach prüfen:** Ich frage dich die Begriffe hier ab, ohne Hilfestellung.\n\nWelchen Weg möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "21066929-2b7f-5d31-924b-338677053238",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "21066929-2b7f-5d31-924b-338677053238"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:57c3c4924f6974d2]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "21066929-2b7f-5d31-924b-338677053238",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "21066929-2b7f-5d31-924b-338677053238"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "21066929-2b7f-5d31-924b-338677053238",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "21066929-2b7f-5d31-924b-338677053238",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21066929-2b7f-5d31-924b-338677053238",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Abfrage ist abgeschlossen und gespeichert. Damit ist das Lernziel „Primärabbau und Mineralisierung: Begriffe abrufen“ geschafft.\n\nDein aktives Lernziel: Welcher Zuckerester war in der Probe?\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst es einmal vollständig ab. Vorher kommentiere oder bestätige ich keinen Teil und gebe keine Hinweise. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\nEin Labor untersucht ein Tensid, das Öltröpfchen in einer Creme verteilt hält. Es besteht aus einem wasserliebenden Zuckerteil und zwei langen, unverzweigten Ketten. Alle Angaben zum Versuch sind Modelldaten.\n\n**A · Die Spur der Ketten.** Der Zucker hat die Kurzform HO–Z–OH. In Z stecken weitere Hydroxygruppen, die hier unverändert bleiben. Das Tensid ist ein Ester dieses Zuckers:\n\nR–COO–Z–OOC–R′\n\nR und R′ sind Kohlenwasserstoffreste. Mikroorganismen spalten beide Estergruppen mit Wasser. Schreib die ausgeglichene Reaktionsgleichung mit den Kurzzeichen auf. An welchen Gruppen des freigesetzten Zuckers saßen vorher die beiden Ketten?\n\nNur zwei Ester kommen infrage. Für P hat man zwei Säuren mit je 18 Kohlenstoffatomen verwendet, für Q eine mit 16 und eine mit 20. Die Zahlen schließen jeweils das Kohlenstoffatom der Carboxygruppe ein.\n\nDas Labor verfolgt die beiden Säureketten getrennt. Bei der ersten Kette zählt es nach einem Durchgang der Kettenverkürzung noch 14 Kohlenstoffatome. Bei der zweiten zählt es nach drei Durchgängen ebenfalls 14. Welcher Ester war es? Schließe von beiden Resten auf die Ausgangsketten zurück. Könnte man die Ester auch allein an der Gesamtzahl der Zweierstücke unterscheiden, die am Ende aus beiden Säuren entstehen? Belege deine Antwort mit Zahlen.\n\nDas Labor prüft eine weitere Probe desselben Esters mit Sauerstoff. Als Vergleich dient das EU-Kriterium für Tenside in Wasch- und Reinigungsmitteln. Die Tabelle zeigt die Werte am Ende der Prüffrist.\n\n| Messgröße | Wert |\n| --- | --- |\n| Mögliches Kohlenstoffdioxid aus dem Ester | 75 mg |\n| Kohlenstoffdioxid im Ansatz mit Ester | 57 mg |\n| Kohlenstoffdioxid im Vergleich ohne Ester | 9 mg |\n| Anteil des Esterkohlenstoffs in neuen Zellen | höchstens 21 % |\n\nFür diese Rechnung nimmt das Labor an, dass der Esterkohlenstoff nur in Kohlenstoffdioxid, neuen Zellen und organischen Zwischenprodukten vorliegt. Welcher Anteil des ursprünglichen Kohlenstoffs steckt mindestens in Zwischenprodukten? Leite die Untergrenze aus dem mineralisierten Anteil und dem Anteil in den Zellen her. Prüfe, ob der Ester den Vergleichswert innerhalb der vorgesehenen Frist erreicht. Nenne die Frist.\n\n**B · Was verrät die Gasmenge?** Im erfundenen Laborbericht steht: „Die Gaswerte zeigen, dass Mikroorganismen Esterkohlenstoff umgesetzt haben. Damit ist der Primärabbau der ganzen Probe belegt.“\n\nEine weitere Untersuchung zeigt, dass die Mikroorganismen alle Estermoleküle chemisch verändert haben. Die Produkte senken die Oberflächenspannung des Wassers nicht mehr. Was belegen die Gaswerte allein? Erkläre, welchen Schluss erst die zusätzliche Untersuchung erlaubt.\n\n**C · Hinter dem Filter.** Ein anderes Tensid gelangt mit Wasser in einen Filter, in dem Mikroorganismen leben. Am Auslauf schäumt das Wasser nicht mehr. Von der zugeführten Tensidmenge findet das Labor 83 % chemisch unverändert am Filtermaterial wieder. Über den Rest gibt es keine Messung.\n\nIm erfundenen Prüfbericht steht: „Der Filter hält einen großen Teil des Tensids zurück. Weil der Schaum verschwunden ist, haben die Mikroorganismen den Rest vollständig abgebaut. Das Wasser ist damit für Wasserflöhe ungiftig.“ Prüfe diese Schlussfolgerung an den Befunden. Was lässt sich über den Verbleib des Tensids wirklich sagen? Nenne eine mögliche Erklärung für das fehlende Schäumen, die ohne Abbau auskommt. Erkläre, weshalb die letzte Aussage eine eigene Prüfung braucht.\n\n---\n\nDu kannst schriftlich antworten. Gib alle Teile zusammen ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "results": [
+       {
+        "cardId": "chem_split_tensid_primary_vs_mineralisation",
+        "passed": true
+       },
+       {
+        "cardId": "chem_split_tensid_sorption",
+        "passed": true
+       }
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n*Hydrolyse:*\nR–COO–Z–OOC–R′ + 2 H₂O → HO–Z–OH + R–COOH + R′–COOH\nDie Gleichung ist ausgeglichen: Links und rechts stehen je 2 Estergruppen-Sauerstoffpaare und 4 H aus dem Wasser. Die beiden Ketten saßen vorher an den zwei Hydroxygruppen, die im freigesetzten Zucker HO–Z–OH stehen. Die übrigen OH-Gruppen in Z waren nie verestert.\n\n*Welcher Ester?*\n- Erste Kette: Nach einem Durchgang bleiben 14 C. Pro Durchgang gehen 2 C verloren, also waren es 14 + 2 = 16 C.\n- Zweite Kette: Nach drei Durchgängen bleiben 14 C, also waren es 14 + 3·2 = 20 C.\n- Die Ausgangsketten haben also 16 und 20 C. Das ist **Ester Q**.\n\n*Unterscheidung über die Zweierstücke?*\n- P: 18 + 18 = 36 C, also 9 + 9 = 18 Zweierstücke.\n- Q: 16 + 20 = 36 C, also 8 + 10 = 18 Zweierstücke.\n- In beiden Fällen sind es 18 Zweierstücke. Die Gesamtzahl unterscheidet P und Q also nicht. Man muss die Ketten einzeln verfolgen.\n\n*Prüfung mit Sauerstoff:*\n- Netto gebildetes CO₂: 57 mg − 9 mg = 48 mg.\n- Mineralisierter Anteil: 48 mg / 75 mg = 0,64, also 64 %.\n- Anteil in Zellen: höchstens 21 %.\n- Zwischenprodukte: mindestens 100 % − 64 % − 21 % = **15 %**. Der Zellanteil ist höchstens 21 %, deshalb ist 15 % die Untergrenze.\n- Das EU-Kriterium (leichte, vollständige biologische Abbaubarkeit) verlangt mindestens 60 % mineralisierten Kohlenstoff innerhalb von **28 Tagen**. Mit 64 % ist das Kriterium erreicht, vorausgesetzt, die Werte gelten am Ende dieser 28 Tage.\n\n**Teil B**\n\nDie Gaswerte belegen nur, dass ein Teil des Esterkohlenstoffs zu CO₂ mineralisiert wurde. Rechnerisch sind das etwa 64 %. Sie sagen nichts darüber, ob jedes Molekül verändert wurde. Es könnten Moleküle unverändert geblieben sein, während andere vollständig abgebaut wurden. Der Satz „Primärabbau der ganzen Probe“ folgt daraus nicht.\n\nErst die zusätzliche Untersuchung erlaubt diesen Schluss. Alle Estermoleküle sind chemisch verändert, und die Produkte senken die Oberflächenspannung nicht mehr. Damit haben alle Moleküle ihre tensidische Wirkung verloren, und das ist der Primärabbau der ganzen Probe. Über die vollständige Mineralisierung sagt diese Untersuchung allein nichts aus. Dafür braucht man die Gaswerte.\n\n**Teil C**\n\n*Prüfung der Schlussfolgerung:*\n- Befund 1: 83 % des Tensids liegen chemisch unverändert am Filtermaterial. Sie sind sorbiert und nicht abgebaut.\n- Befund 2: Über die restlichen 17 % gibt es keine Messung. Sie könnten abgebaut, als Zwischenprodukte vorhanden oder im Wasser gelöst sein.\n- „Die Mikroorganismen haben den Rest vollständig abgebaut“ ist deshalb nicht belegt.\n- Sicher sagen lässt sich nur: Der Filter hält den Großteil (83 %) durch Sorption zurück. Das Tensid ist dann zwar aus dem Wasser entfernt, aber nicht abgebaut.\n\n*Erklärung für das fehlende Schäumen ohne Abbau:*\nDas Tensid sitzt am Filtermaterial. Im Auslaufwasser ist dann zu wenig Tensid gelöst, um Schaum zu bilden. Fehlender Schaum zeigt nur, dass im Wasser wenig Tensid ist, nicht, dass es abgebaut wurde.\n\n*Warum die Aussage zu den Wasserflöhen eine eigene Prüfung braucht:*\n- Giftigkeit hängt nicht vom Schäumen ab. Sie muss in einem eigenen ökotoxikologischen Test an Wasserflöhen gemessen werden.\n- Das Auslaufwasser kann noch Restmengen des Tensids oder toxische Zwischenprodukte enthalten.\n- Das sorbierte Tensid kann später wieder freigesetzt werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht und die Prüfung bestanden. Aus meiner Sicht ist das Lernziel „Welcher Zuckerester war in der Probe?“ gemeistert, und das ist gespeichert.\n\n**Teil A (12 von 12 Punkten)**\n- **Hydrolyse (4/4):** Deine Gleichung R–COO–Z–OOC–R′ + 2 H₂O → HO–Z–OH + R–COOH + R′–COOH ist ausgeglichen. Du hast richtig erkannt, dass die Ketten an den zwei Hydroxygruppen des freigesetzten Zuckers saßen.\n- **Rückwärtsfrage (4/4):** Aus den Restlängen hast du 14 + 2 = 16 und 14 + 6 = 20 abgeleitet, also Ester Q. Mit 18 Zweierstücken bei P und bei Q hast du gezeigt, dass die Gesamtzahl die beiden nicht unterscheidet.\n- **Messwerte (4/4):** Du hast 57 − 9 = 48 mg und damit 64 % mineralisiert berechnet. Dazu kommen mindestens 15 % in Zwischenprodukten und die Frist von 28 Tagen. Der Ester erreicht also den Vergleichswert, obwohl sein Abbau noch nicht abgeschlossen ist.\n\n**Teil B (4 von 4 Punkten)**\nDie Gaswerte belegen nur, dass ein Teil des Esterkohlenstoffs mineralisiert wurde. Den Primärabbau der ganzen Probe belegt erst die zusätzliche Untersuchung, denn alle Moleküle sind verändert und die Oberflächenwirkung ist weg. Du hast auch bemerkt, dass diese Untersuchung über die Mineralisierung nichts sagt.\n\n**Teil C (4 von 4 Punkten)**\n- Du hast die Schlussfolgerung zu Recht als unbelegt zurückgewiesen. 83 % sind sorbiert und nicht abgebaut, und über die übrigen 17 % gibt es keine Messung.\n- Dein Gedanke, dass fehlender Schaum nur wenig gelöstes Tensid zeigt, passt als Erklärung ohne Abbau.\n- Du hast klar getrennt, dass die Giftigkeit für Wasserflöhe einen eigenen Test braucht.\n\nMit diesem Ergebnis hast du alle vier Lernziele dieser Einheit „Wie Tenside abgebaut werden“ abgeschlossen. Im Moment ist kein weiteres Ziel direkt vorgeschlagen. Du kannst als Nächstes einen anderen Abschnitt wählen oder eine weitere Prüfung direkt versuchen. Möchtest du jetzt weitermachen, oder willst du erst noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2",
+      "expectedStateVersion": 14,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5a3fa6a-1f8b-5fe3-8f3f-779d7b3442c2",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 21.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Bei den Zwischenprodukten habe ich 15 % nur als Untergrenze angegeben, weil der Zellanteil höchstens 21 % beträgt. Wäre die Obergrenze dann 36 %, wenn der Zellanteil gar nicht vorhanden wäre?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Ja, genau. Unter den Annahmen der Aufgabe gilt:\n\n- **Mineralisiert:** 64 %.\n- **Rest:** 100 % − 64 % = 36 %. Er steckt entweder in neuen Zellen oder in Zwischenprodukten.\n- **Obergrenze der Zwischenprodukte:** Gäbe es keinen Zellanteil (0 %), stünden alle 36 % in Zwischenprodukten.\n- **Untergrenze der Zwischenprodukte:** Beim höchsten Zellanteil von 21 % bleiben 36 % − 21 % = 15 %.\n\nDie Zwischenprodukte liegen also zwischen **15 % und 36 %**. Die Aufgabe fragte nach der Untergrenze, und die hast du richtig bestimmt. Das Ergebnis bleibt dasselbe: Der Ester erreicht mit 64 % den Grenzwert von 60 %, ist aber noch nicht vollständig mineralisiert.\n\nJetzt schaue ich nach, wie es weitergehen kann.",
+    "Die Einheit „Wie Tenside abgebaut werden“ ist abgeschlossen, deshalb brauche ich deine Wahl für das nächste Thema. Zur Auswahl stehen:\n\n1. **Seifen und Waschmittel** ist der Lernbereich, in dem die gerade abgeschlossene Einheit liegt. Er enthält noch weitere Themen wie Tenside, CMC und Schaum, Seifenherstellung und Waschmittel. Das liegt inhaltlich am nächsten.\n2. **Erweiterungen ohne festes Halbjahr** sind zusätzliche Themen außerhalb des festen Halbjahresplans.\n3. **Sekundarstufe II** ist der gesamte Oberstufenbereich des Chemie-Leistungskurses.\n4. **Chemie** ist das ganze Fach.\n\nIch würde mit **Seifen und Waschmittel** weitermachen. Sag mir einfach, welche Nummer du möchtest. Dann lege ich den Fokus fest und wir starten mit dem nächsten Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "1. Seifen und Waschmittel\n\nDas ist der Lernbereich, den du empfiehlst, und er liegt inhaltlich am nächsten. Ich möchte damit weitermachen.",
+   "coach": [
+    "Aktiver Goal mit Visualisierung; Render zuerst.",
+    "Der Fokus liegt jetzt auf „Seifen und Waschmittel“.\n\nDein aktives Lernziel: Seifen herstellen\n\nAuf einem festen Seifenstück steht „aus Sonnenblumenöl“. Wie wird aus flüssigem Öl feste Seife? Kühlen allein reicht nicht, denn Öl bleibt Öl. Es muss eine chemische Reaktion ablaufen.\n\n**Die Grundidee:**\n- Ein Fettmolekül besteht aus einem Glycerinrest und drei Fettsäureresten. Sie hängen über drei Estergruppen daran.\n- Natronlauge liefert Hydroxid-Ionen, die diese Estergruppen spalten (alkalische Hydrolyse, Verseifung):\n\n  C₃H₅(O–CO–R)₃ + 3 OH⁻ → C₃H₅(OH)₃ + 3 R–COO⁻\n\n- Jede Spaltung verbraucht ein Hydroxid-Ion. Es entstehen Glycerin und drei Fettsäure-Ionen, keine freien Säuren. Mit Na⁺ aus der Lauge bilden die Fettsäure-Ionen ein Salz. Dieses Salz ist die Seife.\n- Danach gibt man reichlich Kochsalz zu (Aussalzen). Die Seife löst sich in konzentriertem Salzwasser schlecht und schwimmt beim Abkühlen als Flocken oben. Glycerin, Kochsalz und übrige Lauge bleiben im Wasser.\n- Mit Kalilauge entsteht meist weiche Schmierseife.\n- Im Fachraum geht das nur unter Aufsicht, mit Schutzbrille und Handschuhen. Heiße Lauge kann schwere Verätzungen verursachen.\n\n**Deine Aufgabe: Zwei Proben aus dem Kessel**\n\nEine Seifensiederei verarbeitet Rapsöl mit Kalilauge. Die Lauge enthält K⁺ und Hydroxid-Ionen. Im Modell verfolgst du acht Fettmoleküle. Alle ihre Fettsäurereste sind C₁₇H₃₃–COO⁻. Die Lauge liefert 28 Hydroxid-Ionen, und nur die Verseifung verbraucht sie.\n\n1. **Erste Probe:** Die Hälfte der Fettmoleküle hat genau einen Rest verloren, die andere Hälfte genau zwei. Wie viele Hydroxid-Ionen bleiben übrig? Wie viele freie Glycerinmoleküle gibt es jetzt? Begründe am Bau der Moleküle.\n2. **Zweite Probe:** Alle Estergruppen sind gespalten. Welche Teilchen sind aus den Fettmolekülen entstanden, und wie viele jeweils? Welches Salz ist die Seife? Wie viele Hydroxid-Ionen bleiben jetzt?\n3. **Zweiter Kessel:** Er lief bei niedrigerer Temperatur, sonst unter gleichen Bedingungen. Am Ende sind auch dort alle Estergruppen gespalten. Reichen die beiden Endproben aus, um zu entscheiden, ob Wärme die Reaktion beschleunigt hat? Wie könntest du das prüfen?\n\nSchreib deine Gedanken auf. Wenn du irgendwo nicht weiterkommst, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:74779a54-65b4-593b-b502-7c167aefede4"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 2
+   }
+  }
+ ]
+}

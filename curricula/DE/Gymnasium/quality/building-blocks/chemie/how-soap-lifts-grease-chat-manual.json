@@ -1,0 +1,1167 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e4bf0acd-aafc-59ec-93fa-f72d3b4c5b61",
+ "label": "how-soap-lifts-grease",
+ "title": "Wie Seife Fett löst",
+ "taskId": "e10058d5-4964-5cdb-b826-48e12c257b32",
+ "contentSha256": "sha256:f26e7b8f3e32251cc25596adc0dbdd694f9272f802c37ea15bb41849ffe8b5b8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order how-soap-lifts-grease: goals outside the block became active before its closing task: bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+  "connector: turn 5: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e0f39d08f4b65198298dba17969a83cb01ea9183c5a823a928ee5566e3efd558"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-bb7bc910",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-soap-lifts-grease"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 16,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-bb7bc910/manual/walk-manual-transcript-16.json",
+   "finalSha256": "sha256:19032893dbe2a08b1aa204c087cf59f75557d72379df7db95458ece668cc6271",
+   "sha256": "sha256:c9037cb3849b5f4ef47e63aaa198e98d21ffc6a50afc39a693823e8c7887f6f9",
+   "bytes": 62568,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "bf6c39f0-1e44-53b2-8ff6-025f2e36e125"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e10058d5-4964-5cdb-b826-48e12c257b32",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5e769b34612d5791ebbcd25aac2f019f16e83a6c992c8c3b4358393d58ebdce6",
+    "rubricRevision": "sha256:e2a984c3372563b9311ec8e00b87441b821610c9c1ed595d76e44bd7d1057703",
+    "fingerprint": "sha256:fd0e7b5aa417fa2f6f869529c09fa34236fbdf5a8eefe7060b2acf46adf4019d",
+    "passedAt": "2026-12-24T19:55:26.371149Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 1,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5e769b34612d5791ebbcd25aac2f019f16e83a6c992c8c3b4358393d58ebdce6",
+    "rubricRevision": "sha256:e2a984c3372563b9311ec8e00b87441b821610c9c1ed595d76e44bd7d1057703",
+    "fingerprint": "sha256:fd0e7b5aa417fa2f6f869529c09fa34236fbdf5a8eefe7060b2acf46adf4019d",
+    "passedAt": "2026-12-24T19:55:26.371149Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+   "toTitle": "Tensidstrukturen analysieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "e10058d5-4964-5cdb-b826-48e12c257b32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:51:44.841Z",
+   "endedAt": "2026-12-24T19:52:46.120Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:52:48.000Z",
+   "endedAt": "2026-12-24T19:56:26.482Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6966df95-f125-5ecc-af8e-0442545d9f17": "Micellenbildung deuten",
+  "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69": "Waschvorgänge beeinflussen",
+  "e10058d5-4964-5cdb-b826-48e12c257b32": "Luftblasen im Wasser der Druckwerkstatt",
+  "bf6c39f0-1e44-53b2-8ff6-025f2e36e125": "Campingseife in hartem Wasser",
+  "d465d82b-4bf2-5527-bb7c-dad5a92605fe": "Tensidstrukturen analysieren",
+  "6765f741-42a6-55c5-a218-81b883b1f5ae": "Seifen herstellen"
+ },
+ "cost": {
+  "coachUsd": 1.0773,
+  "learnerUsd": 0.3922,
+  "totalUsd": 1.4695
+ },
+ "startedAt": "2026-12-24T19:51:44.841Z",
+ "finishedAt": "2026-12-24T19:56:26.482Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Micellenbildung deuten\n\nWeiter geht es mit Chemie (Oberstufe, Leistungskurs). Du kennst die beiden Vorstufen bereits, nämlich die sauerstoffhaltigen Stoffklassen und die Struktur-Eigenschafts-Zusammenhänge.\n\n**Einstieg:** Auf einem Teller mit flüssigem Fett zieht sich Wasser zu Tropfen zusammen. Mit Seife breitet es sich aus, und beim Wischen wird das Spülwasser milchig. Wo steckt jetzt das Fett?\n\nSeifenanionen sehen so aus: R–COO⁻. Der Kopf –COO⁻ ist hydrophil. Die lange unpolare Kette R, meist 15 bis 17 C-Atome, ist hydrophob. Ein Teilchen mit beiden Eigenschaften heißt amphiphil.\n\nWas vermutest du: Wie ordnen sich solche Teilchen an der Wasseroberfläche an, und was passiert dabei mit der Oberflächenspannung? Schreib gern deine erste Idee auf, auch wenn sie noch unsicher ist. Wenn du lieber zuerst eine Erklärung mit Beispiel hättest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6966df95-f125-5ecc-af8e-0442545d9f17"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sich die Seifenanionen an der Oberfläche mit dem hydrophilen –COO⁻-Kopf ins Wasser tauchen und die unpolare Kette nach oben aus dem Wasser ragt. Dadurch sinkt wahrscheinlich die Oberflächenspannung, weil die Wasserteilchen sich nicht mehr so stark gegenseitig anziehen können.",
+   "coach": [
+    "Das ist ein guter Start. Deine Anordnung stimmt: Die Köpfe bleiben im Wasser, die Ketten ragen in die Luft. Auch dass die Oberflächenspannung sinkt, stimmt. Die Spannung kann bei 20 °C von rund 73 mN/m auf etwa 30 mN/m fallen.\n\nBeim Grund würde ich dir eine Kleinigkeit präzisieren. Die Wassermoleküle ziehen sich weiterhin an. Neu ist, dass die Oberfläche jetzt mit Seifenanionen besetzt ist. Die Ketten haben dort wenig Kontakt zu Wasser, und die Köpfe ziehen weiter Wassermoleküle an. Dadurch kostet jede zusätzliche Fläche weniger Arbeit, und das Wasser breitet sich leichter aus.\n\nJetzt bist du dran, mit einer Aufgabe, die du allein löst: **Ein Film im Drahtrahmen**\n\nIn einem Drahtrahmen hängt ein dünner Film aus Seifenwasser, auf beiden Seiten ist Luft. Im warmen Film findest du die Seifenanionen CH₃–(CH₂)₁₄–COO⁻. Die Klammer steht für 14 gleiche Gruppen hintereinander.\n\n1. Geh in Gedanken von vorn durch den Film bis zur Luft dahinter. In welcher Reihenfolge triffst du auf Ketten, Köpfe und Wasser? Begründe mit der Formel. Wie viele Kohlenstoffatome hat der unpolare Teil? Wie verändert die Seife die Oberflächenspannung auf jeder Seite des Films?\n2. Im Glas mit dem restlichen Seifenwasser bilden sich auch Micellen. Wie müsstest du die Teilchen aus dem Film neu anordnen, um eine kugelige Micelle im Wasser zu bauen? Was bleibt dabei am Kontakt der Köpfe und Ketten mit Wasser gleich?\n3. In einen Teil der Flüssigkeit gelangt Mandelöl. Beim Schütteln zerfällt es in kleine Tropfen. Im Modell stehen 900 Punkte für die Seifenanionen auf den großen Tropfen vor dem Schütteln. Die kleinen Tropfen haben zusammen doppelt so viel Oberfläche wie die großen. Wie viele Punkte brauchst du jetzt für eine gleich dichte Hülle? Warum fließen die kleinen Tropfen mit einer solchen Hülle weniger leicht zusammen?\n\nNimm dir Zeit und schreib deine Lösung auf. Ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg durch den Film**\n\nVon vorn aus: Luft → Ketten → Köpfe + Wasser (Kern des Films) → Köpfe → Ketten → Luft.\nBegründung mit der Formel: CH₃–(CH₂)₁₄–COO⁻ hat 1 + 14 = 15 C-Atome im unpolaren Teil (CH₃ und 14 mal CH₂). Dazu kommt das C-Atom in –COO⁻, das gehört zum hydrophilen Kopf. Insgesamt sind es also 16 C-Atome. Die unpolare Kette (15 C) ragt in die Luft, der geladene Kopf bleibt im Wasser.\nDie Oberflächenspannung sinkt auf beiden Seiten des Films, weil beide Grenzflächen mit Seifenanionen besetzt sind (von ca. 73 auf ca. 30 mN/m).\n\n**2. Micelle im Wasser**\n\nIch nehme die Teilchen aus der Oberfläche und ordne sie kugelförmig an: Die Köpfe zeigen alle nach außen zum Wasser, die Ketten alle nach innen zur Kugelmitte, wo sie sich berühren. Innen ist also ein unpolarer Kern aus Ketten, außen eine Hülle aus geladenen Köpfen.\nGleich bleibt: Die Köpfe haben weiter Kontakt zum Wasser, die Ketten haben weiterhin kaum Kontakt zum Wasser. Sie sind nur nicht mehr zur Luft, sondern zueinander gerichtet.\n\n**3. Mandelöl**\n\nRechnung: Doppelte Oberfläche bei gleicher Dichte der Hülle bedeutet doppelt so viele Teilchen: 900 · 2 = 1800 Punkte.\nKontrolle: 1800 / 900 = 2, passt zum Faktor der Oberfläche.\nWarum die kleinen Tropfen schlechter zusammenfließen: Die Ketten der Seifenanionen stecken im Öl, die geladenen Köpfe zeigen nach außen ins Wasser. Alle Tropfen tragen dadurch die gleiche negative Ladung an der Oberfläche und stoßen sich ab. Außerdem sind die Köpfe von Wasser umgeben, das eine Schutzschicht bildet. Dadurch kommen sich die Öltropfen nicht nah genug, um sich zu vereinigen. Es entsteht eine Emulsion, und das milchige Aussehen kommt von den vielen kleinen Tropfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe. Meiner Einschätzung nach hast du das Lernziel „Micellenbildung deuten“ gemeistert, und es ist gespeichert.\n\n- **Film im Drahtrahmen:** Deine Reihenfolge Luft → Ketten → Köpfe und Wasser → Köpfe → Ketten → Luft stimmt. Deine Zählung ist auch richtig: 15 C-Atome im unpolaren Teil und 16 insgesamt, weil das C-Atom der –COO⁻-Gruppe zum Kopf gehört. Du hast außerdem erkannt, dass die Oberflächenspannung auf beiden Seiten von etwa 73 auf etwa 30 mN/m sinkt.\n- **Micelle:** Du hast den Aufbau richtig beschrieben: Ketten innen, Köpfe außen. Der Vergleich mit dem Film stimmt auch. Die Köpfe haben weiter Kontakt zum Wasser, und die Ketten meiden es weiter. Nur die Richtung der Ketten ändert sich.\n- **Mandelöl:** Doppelte Oberfläche bei gleich dichter Hülle braucht 1800 Punkte. Dass die kleinen Tropfen sich abstoßen, weil ihre Hüllen gleich negativ geladen sind, hast du richtig erklärt. Die milchige Emulsion hast du ebenfalls richtig eingeordnet.\n\nAls Nächstes steht „Waschvorgänge beeinflussen“ an. Dabei geht es um den Einfluss von Temperatur, Wasserhärte und Tensidkonzentration auf die Waschwirkung, auch mit Kalkseifen. Möchtest du damit weitermachen, oder hast du zuerst noch Fragen zu Micellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6966df95-f125-5ecc-af8e-0442545d9f17",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Waschvorgänge beeinflussen\n\n**Einstieg:** Zwei Schürzen haben Flecken vom selben Bratfett. In der einen Küche geht das Fett mit warmem Seifenwasser gut ab. In der anderen bleiben graue Flocken im Becken und Fett in der Schürze. Wie kann das am Wasser liegen?\n\nDu kennst schon die Micellen. Jetzt geht es darum, was Temperatur, Wasserhärte und Seifenkonzentration beim Waschen bewirken. Was vermutest du? Überleg zum Beispiel, was Calcium- und Magnesium-Ionen (Ca²⁺, Mg²⁺) mit den Seifenanionen R–COO⁻ machen könnten. Schreib deine erste Idee auf, auch wenn sie noch unsicher ist. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute „Micellenbildung deuten“ gemeistert, und das ist gespeichert. Beim nächsten Mal machst du mit „Waschvorgänge beeinflussen“ weiter. Frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Waschvorgänge beeinflussen\n\nWillkommen zurück! Stell dir zwei Schürzen mit demselben Bratfett vor. In der einen Küche geht das Fett mit warmem Seifenwasser gut ab. In der anderen bleiben graue Flocken im Becken und Fett in der Schürze. Wie kann das am Wasser liegen?\n\nDu kannst direkt mit deiner ersten Idee antworten. Wenn du lieber zuerst eine kurze Erklärung möchtest, sag einfach Bescheid.\n\nFalls du an diesem Ziel schon einmal gearbeitet hast: Was hast du davon schon alleine gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass es am Wasser liegt, wie hart es ist. In der einen Küche ist das Wasser wahrscheinlich hartes Wasser mit viel Calcium und Magnesium. Die Seife reagiert damit zu unlöslicher Kalkseife, und das sind die grauen Flocken. Dann bleibt weniger Seife zum Fettlösen übrig.",
+   "coach": [
+    "Genau, das ist der Kern. Die Ca²⁺- und Mg²⁺-Ionen fällen die Seifenanionen als Kalkseife aus: 2 R–COO⁻ + Ca²⁺ → Ca(R–COO)₂. Diese Seifenanionen fehlen dann beim Waschen. Die Flocken können außerdem an den Fasern hängen bleiben.\n\nJetzt wende das an einer Aufgabe an.\n\n**Mehr Wasser für den Fahrradlappen**\n\nEin Lappen ist mit zähem Kettenfett und feinem Straßenstaub verschmiert. Du vergleichst zwei Pläne für die Wäsche. In beiden kommen 3,3 g Seife in warmes Wasser. Im ersten Plan nimmst du einen Liter, im zweiten drei Liter aus demselben Hahn. Alles andere bleibt gleich.\n\nFür diese Modellrechnung binden die Magnesium-Ionen in jedem Liter 0,75 g der Seife. Der Rest löst sich im warmen Wasser. Erst oberhalb von 0,55 g/L gelöster Seife bilden sich unter diesen Bedingungen Micellen.\n\n1. Wie viel Seife bleibt jeweils je Liter gelöst? Erkläre, warum mehr Wasser aus diesem Hahn auf zwei Wegen die Bildung von Micellen erschwert.\n2. Welchen Unterschied erwartest du beim Verteilen der fettigen Staubteilchen? Was könnte außer Staub noch auf dem Lappen zurückbleiben?\n3. Wie könnte sich kaltes Wasser bei sonst gleichen Bedingungen auf die Reinigung auswirken? Begründe deine Vorhersage mit je einer Eigenschaft des Fetts und der Seife."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nPlan 1 (1 L): 3,3 g Seife pro L, davon bindet Mg²⁺ 0,75 g. \n3,3 − 0,75 = **2,55 g/L gelöst**. Das liegt über 0,55 g/L, also bilden sich Micellen.\n\nPlan 2 (3 L): 3,3 g : 3 L = 1,1 g/L angeboten, davon werden 0,75 g/L gebunden. \n1,1 − 0,75 = **0,35 g/L gelöst**. Das liegt unter 0,55 g/L, also bilden sich keine Micellen.\n\nProbe: Insgesamt werden 3 · 0,75 g = 2,25 g gebunden. 3,3 − 2,25 = 1,05 g, und 1,05 g : 3 L = 0,35 g/L. Das stimmt.\n\nMehr Wasser erschwert die Micellbildung auf zwei Wegen:\n1. Die Seife wird verdünnt. Die Konzentration sinkt von 3,3 auf 1,1 g/L.\n2. Mit dem Wasser kommen auch mehr Mg²⁺-Ionen dazu. Es werden 2,25 g statt 0,75 g Seife als Kalkseife ausgefällt, also der größte Teil der Seife.\n\nBeides zusammen drückt die gelöste Seife unter die Schwelle.\n\n**Aufgabe 2**\n\nIn Plan 1 bilden sich Micellen. Die hydrophoben Reste der Seifenanionen lagern sich um Fett und Staub, die geladenen Köpfe zeigen ins Wasser. So werden die fettigen Staubteilchen emulgiert, verteilt und mit dem Wasser abgespült. In Plan 2 gibt es keine Micellen. Fett und Staub bleiben deshalb eher auf dem Lappen und werden schlecht abgelöst.\n\nAußer Staub kann auf dem Lappen auch die ausgefällte Kalkseife (graue Flocken) hängen bleiben. Dazu kommen Fettreste, die nicht emulgiert wurden.\n\n**Aufgabe 3**\n\nIch erwarte, dass kaltes Wasser schlechter reinigt.\n- Fett: Das zähe Kettenfett wird in der Kälte noch fester und zähflüssiger. Es lässt sich schlechter aufbrechen und in Micellen einschließen.\n- Seife: Ihre Löslichkeit nimmt bei Kälte ab. Dann liegt weniger Seife gelöst vor, vielleicht sogar weniger als die 0,55 g/L, und die Micellbildung wird schwieriger.",
+   "coach": [
+    "Das hast du sehr gut gelöst. „Waschvorgänge beeinflussen“ ist damit gemeistert und gespeichert.\n\n- **Rechnung:** Plan 1 ergibt 2,55 g/L gelöste Seife, also über der Schwelle von 0,55 g/L. Plan 2 ergibt 0,35 g/L, also darunter. Deine Probe über die Gesamtmenge (2,25 g gebunden, 1,05 g übrig) bestätigt das.\n- **Erklärung:** Du hast beide Wege genannt, auf denen mehr Wasser die Micellenbildung erschwert. Die Seife wird verdünnt, und mit dem Wasser kommen mehr Mg²⁺-Ionen dazu, die Seife als Kalkseife ausfällen.\n- **Dispergieren und Rückstände:** Du hast beide Pläne sauber verglichen. Als mögliche Rückstände hast du Kalkseife und nicht emulgiertes Fett genannt.\n- **Kaltes Wasser:** Du hast mit dem zäheren Fett und der geringeren Löslichkeit der Seife je eine passende Eigenschaft angeführt.\n\nAls Nächstes stehen zwei Prüfungen zur Auswahl:\n- „Campingseife in hartem Wasser“\n- „Luftblasen im Wasser der Druckwerkstatt“\n\nMöchtest du mit einer davon weitermachen? Oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1837690e-cfb1-5b1c-96c8-0fb40d6d5d69",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bf6c39f0-1e44-53b2-8ff6-025f2e36e125"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es stehen zwei Prüfungen zur Auswahl:\n\n1. **Campingseife in hartem Wasser**: eine materialgestützte Aufgabe zu Seifen, Micellenbildung, Wasserhärte und Waschleistung, die du selbstständig bearbeitest.\n2. **Luftblasen im Wasser der Druckwerkstatt**: Du erklärst die Wirkung von Seife an einer Luftblase und an Druckfarbe, erschließt die Herkunft des Waschwassers und prüfst, was Schaum über die Reinigung verrät.\n\nWelche möchtest du angehen? Die erste passt thematisch direkt an das, was du gerade geübt hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich möchte die erste Prüfung angehen: „Campingseife in hartem Wasser“. Sie passt direkt zu dem, was ich gerade geübt habe, und lässt sich hier im Chat bearbeiten.",
+   "coach": [
+    "Dein aktives Lernziel: Campingseife in hartem Wasser\n\nDas ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal ab. Vor der Abgabe prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Maximal sind **40 BE** erreichbar. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt.\n\n---\n\n**Kontext:**\nEin Trekking-Team testet eine biologisch abbaubare Seife für Touren in Regionen mit hartem Wasser.\n\n**Material 1 (Beobachtungen):**\n- in weichem Wasser: starke Schaumbildung\n- in hartem Wasser: kaum Schaum, sichtbare Rückstände\n\n**Material 2 (Reaktion mit Wasserhärte):**\n2 C₁₇H₃₅COO⁻ + Ca²⁺ → (C₁₇H₃₅COO)₂Ca\n\n**Material 3 (Mengenangaben):**\nIn einer Probe sind 0,020 mol Stearat-Ionen vorhanden. Das harte Wasser enthält 0,0060 mol Ca²⁺.\n\n**Material 4 (Praxisnotiz):**\nFür Geschirr auf Trekkingtouren ist gute Reinigungswirkung wichtig. Rückstände auf Oberflächen und hoher Seifenverbrauch sind unerwünscht.\n\n**Aufgaben:**\n1. Erklären Sie den Aufbau eines Seifenmoleküls und begründen Sie, wie Micellen Fette von Oberflächen lösen. (8 BE)\n2. Berechnen Sie mit Material 2 und 3, wie viel Stoffmenge an Calciumstearat maximal entstehen kann. (7 BE)\n3. Erklären Sie mithilfe von Material 1 und 2, warum hartes Wasser die Verfügbarkeit aktiver Seifenteilchen vermindert. Unterscheide Schaumbeobachtung von einem direkten Reinigungsnachweis. (7 BE)\n4. Beurteilen Sie mit Material 4, ob für Trekkingtouren in hartem Wasser klassische Seife oder eher ein anderes Tensidsystem sinnvoll ist. (8 BE)\n\n**Zusatzmaterial 5 – kontrollierte synthetische Modellreihe**\nDas Modell-Seifenanion ist C₁₇H₃₅–COO⁻: langer unpolarer Kohlenwasserstoffrest, negativ geladener polarer Carboxylatkopf; Na⁺ ist das Gegenion. Alle Ansätze verwenden gleich verschmutzte Modellflächen, gleiche Ölmenge, zehn Minuten gleiche Bewegung, dasselbe Seifengemisch und gleiche Flüssigkeitsmenge. Angegeben ist der unabhängig von Schaum bestimmte entfernte Ölanteil. Die Werte sind von den Autoren erfundene Papierdaten, keine Labor- oder Lernendenmessungen. Konzentration meint die vor dem Kontakt mit dem Schmutz eingesetzte Seifenmasse pro Volumen.\n\n| Ansatz | Temperatur/°C | Seife/(g/L) | Ca²⁺/(mmol/L) | entfernter Ölanteil/% |\n| --- | --- | --- | --- | --- |\n| A | 20 | 0,10 | 0 | 20 |\n| B | 20 | 1,00 | 0 | 65 |\n| C | 40 | 1,00 | 0 | 80 |\n| D | 40 | 1,00 | 0,50 | 45 |\n\n5. Beschreibe die Orientierung der Seifenanionen an einer Wasser-Luft-Grenzfläche und an der Wasser-Öl-Grenzfläche. Erkläre damit Grenzflächenaktivität, Verringerung der Oberflächenspannung und Stabilisierung dispergierter Fetttröpfchen; grenze die Grenzflächenanordnung von einer Micelle ab. (4 BE)\n6. Vergleiche B mit A, C mit B und D mit C. Erkläre jeweils den isolierten Einfluss von Tensidkonzentration, Temperatur beziehungsweise Wasserhärte auf Dispergiervermögen/Waschwirkung unter Einbezug von Micellen und Kalkseifen. Begründe, warum aus den Daten weder „mehr Seife hilft immer“ noch „mehr Schaum beweist bessere Reinigung“ folgt. (6 BE)\n\nDie Fragen prüfen theoretische Auswertung, keine selbst durchgeführte Seifenherstellung. Eine biologische Abbaubarkeit wird als Anwendungskriterium genannt, aber durch diese Daten nicht nachgewiesen.\n\n---\n\nGib bitte alle sechs Aufgaben gemeinsam ab, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e10058d5-4964-5cdb-b826-48e12c257b32"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Luftblasen im Wasser der Druckwerkstatt\n\nAuch das ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal ab. Vor der Abgabe prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Maximal sind **12 Punkte** erreichbar.\n\n---\n\nIn einer Druckwerkstatt reinigt eine Klasse Farbwalzen. Die rote Druckfarbe besteht aus einem unpolaren Öl und einem darin gelösten unpolaren Farbstoff. Alle Beobachtungen und Messwerte sind erfundene Beispieldaten.\n\n**A · Ein Blick ins Wasser.**\nEin Gerät bläst je eine Luftblase in reinem Wasser und in Seifenwasser auf. Beide Blasen sind anfangs gleich groß und gleich tief im Wasser. Bei gleicher Temperatur vergrößert das Gerät beide Oberflächen langsam um denselben Betrag. Für die zusätzliche Grenzfläche ist mit Seife weniger Arbeit nötig als in reinem Wasser.\n\n- Wie liegen die Seifenanionen auf der Blase?\n- Erkläre den Unterschied im Arbeitsaufwand aus dem Bau der Ionen und der Oberflächenspannung.\n- Welche Seite der Wassermoleküle zeigt bevorzugt zum geladenen Ende?\n\nSchon vor dem Waschen gibt es im Seifenwasser winzige Micellen. Nach dem Waschen sieht man unter dem Mikroskop viel größere rote Tröpfchen. Sie bleiben lange getrennt. Auch in den Micellen lässt sich jetzt etwas Farbstoff nachweisen.\n\n- Welche Kräfte erklären, dass derselbe Farbstoff in beiden vorkommen kann? Vergleiche dazu den Bau der Micellen und der Tröpfchen vom Wasser bis zur Mitte.\n- Erkläre, weshalb die Tröpfchen nur langsam zusammenfließen.\n- Welcher Befund spricht dagegen, dass die ganze Farbe als einzelne Moleküle im Wasser gelöst ist?\n\nFür einen weiteren Waschgang wurden 3,6 g Seife in 4 L Wasser eingerührt. Das Wasser kam aus genau einer der folgenden Leitungen. Die Tabelle gibt an, wie viel der zugegebenen Seife je Liter durch die Bildung von Kalkseife mit Calcium-Ionen verbraucht wird. Andere Ionen, die das Wasser hart machen, spielen hier keine Rolle.\n\n| Leitung | Verbrauchte Seife je Liter |\n| --- | --- |\n| P | 0 g |\n| Q | 0,3 g |\n| S | 0,7 g |\n\nDer Rest löst sich vollständig. Für dieses Modell gilt in allen drei Fällen dieselbe Grenze. Nur oberhalb von 0,4 g gelöster Seife je Liter bilden sich Micellen. Noch vor dem Kontakt mit der Walze weist die Klasse sowohl Kalkseife als auch Micellen nach.\n\n- Aus welcher Leitung kam das Wasser? Rechne für jede Leitung nach und erkläre, wie die Wasserhärte die Bildung von Micellen beeinflusst. Begründe deine Wahl mit beiden Befunden.\n- In welchem Zahlenverhältnis verbinden sich Seifenanionen und Calcium-Ionen? Begründe mit den Ladungen.\n\n**B · Schwarze Farbe.**\nEine schwarze Druckfarbe enthält ein Fett und feste schwarze Körnchen, an denen Fett haftet. Die Klasse wäscht zwei gleich verschmutzte Walzen gleich lang und mit gleicher Bewegung in weichem Wasser. Beide Bäder enthalten gleich viel Wasser und gleich viel Seife. Die Seife ist vollständig gelöst. In jedem Bad hängt ein gleich großes Stück desselben sauberen weißen Tuchs, ohne die Walze zu berühren.\n\n| Bad | Fett bei dieser Temperatur | Schaumhöhe | Nach dem Waschen |\n| --- | --- | --- | --- |\n| kühl | fest | 6 cm | Fett auf der Walze, viele schwarze Körnchen am Tuch |\n| warm | flüssig | 6 cm | kaum Fett auf der Walze, wenige Körnchen am Tuch, viele fein im Wasser verteilt |\n\n„In beiden Bädern ist Seife gelöst und der Schaum steht gleich hoch. Also reinigt die Seife gleich gut. Das warme Bad ist nur schwärzer.“ So steht es im erfundenen Bericht der Gruppe.\n\n- Prüfe das Urteil über die beiden Bäder anhand der Walzen und der Tücher.\n- Erkläre dabei, wie die Temperatur das Ablösen des Fetts beeinflusst und wie die Seifenanionen die fettigen Körnchen im Wasser verteilt halten.\n- Welche mögliche Wirkung von Wärme auf die Seife selbst scheidet hier als Erklärung aus?\n\n---\n\nGib bitte alle Teile gemeinsam ab, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e10058d5-4964-5cdb-b826-48e12c257b32",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e10058d5-4964-5cdb-b826-48e12c257b32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e10058d5-4964-5cdb-b826-48e12c257b32",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n*Seifenanionen auf der Blase:* Sie sind amphiphil. Der unpolare Kohlenwasserstoffrest zeigt in die Luft der Blase, der geladene Carboxylatkopf bleibt im Wasser.\n\n*Arbeitsaufwand:* Die Oberflächenspannung kommt von der starken Anziehung der Wassermoleküle untereinander (Wasserstoffbrücken). Die Moleküle an der Oberfläche werden nur nach innen gezogen. Die Seifenanionen schieben sich zwischen die Wassermoleküle an der Oberfläche und schwächen diese Anziehung. Die Oberflächenspannung σ sinkt. Die Arbeit für die Flächenvergrößerung ist W = σ · ΔA. Bei gleichem ΔA ist sie mit Seife also kleiner.\n\n*Wassermoleküle:* Das negative Carboxylatende zieht die positiv polarisierte Seite der Wassermoleküle an, also die Wasserstoffatome (δ+). Das ist eine Ion-Dipol-Wechselwirkung.\n\n*Farbstoff in Micellen und Tröpfchen:*\n- Der Farbstoff ist unpolar. Er wird im unpolaren Inneren über van-der-Waals-Kräfte (London-Kräfte) gehalten.\n- In der Micelle besteht der Kern aus den Kohlenwasserstoffresten der Seife. Darum liegt die Hülle aus Carboxylatköpfen, die über Ion-Dipol-Kräfte und Wasserstoffbrücken zum Wasser binden.\n- Im Tröpfchen besteht die Mitte aus dem Öl mit dem Farbstoff (ebenfalls London-Kräfte). Außen sitzt eine Schicht aus Seifenanionen, deren Reste ins Öl und deren Köpfe ins Wasser zeigen.\n- Der Weg vom Wasser zur Mitte ist also in beiden Fällen gleich: Wasser, geladene Köpfe, unpolare Reste, unpolarer Kern. Die Tröpfchen sind nur viel größer, ihr Kern ist Öl und kein reiner Seifenkern.\n\n*Langsames Zusammenfließen:* Die Tröpfchen tragen außen negative Ladungen und haben eine Hydrathülle. Sie stoßen sich gegenseitig ab und kommen sich nur schwer so nahe, dass das Öl verschmelzen kann.\n\n*Befund gegen einzelne gelöste Moleküle:* Unter dem Mikroskop sind rote Tröpfchen sichtbar. Das sind größere Teilchen, also eine Emulsion und keine Lösung. Außerdem löst sich ein unpolarer Farbstoff nicht als Einzelmolekül in Wasser.\n\n*Leitung:* 3,6 g : 4 L = 0,9 g/L Seife zugegeben.\n- P: 0,9 − 0 = 0,9 g/L gelöst. Das liegt über 0,4 g/L, also gibt es Micellen, aber keine Kalkseife.\n- Q: 0,9 − 0,3 = 0,6 g/L gelöst. Das liegt über 0,4 g/L, also gibt es Micellen und Kalkseife.\n- S: 0,9 − 0,7 = 0,2 g/L gelöst. Das liegt unter 0,4 g/L, also gibt es Kalkseife, aber keine Micellen.\n\nNachgewiesen wurden Kalkseife und Micellen. Das passt nur zu Q, denn P hat keine Kalkseife und S keine Micellen. Das Wasser kam aus **Leitung Q**.\n\n*Einfluss der Härte:* Ca²⁺ fällt Seifenanionen als Kalkseife aus. Je härter das Wasser ist, desto weniger Seife bleibt gelöst. Sinkt sie unter die Schwelle, bilden sich keine Micellen mehr.\n\n*Zahlenverhältnis:* Seifenanionen und Ca²⁺ verbinden sich im Verhältnis **2 : 1**. Ein Seifenanion trägt eine negative Ladung, Ca²⁺ trägt zwei positive. Zwei Anionen gleichen also ein Ca²⁺ aus: (R–COO)₂Ca.\n\n**Teil B**\n\n*Prüfung des Urteils:* Das Urteil ist falsch. Gleiche Schaumhöhe und gelöste Seife sagen nichts über die Reinigung aus, denn Schaum zeigt nur Seife an der Wasser-Luft-Grenzfläche.\n- Kühl: Auf der Walze bleibt Fett, am Tuch sind viele Körnchen. Die Körnchen sind also kaum im Wasser verteilt, sondern setzen sich ab und lagern sich am Tuch an.\n- Warm: Auf der Walze ist kaum Fett, am Tuch sind nur wenige Körnchen, und viele sind fein im Wasser verteilt. Das Wasser ist schwärzer, weil mehr Schmutz von der Walze abgelöst und dispergiert wurde. Das ist ein Zeichen für bessere Reinigung.\n\n*Temperatur und Verteilung:* Bei der höheren Temperatur ist das Fett flüssig. Flüssiges Fett lässt sich von der Walze lösen und in kleine Tröpfchen zerteilen. Festes Fett haftet an der Walze und den Körnchen. Die Seifenanionen lagern sich mit ihren unpolaren Resten an das Fett der Körnchen, ihre Köpfe zeigen ins Wasser. Durch die negative Ladung außen stoßen sich die umhüllten Körnchen ab und bleiben fein verteilt, statt sich abzusetzen.\n\n*Ausgeschlossene Wirkung von Wärme auf die Seife:* Dass sich die Seife in der Wärme besser löst, scheidet aus. In beiden Bädern ist die Seife vollständig gelöst, die Konzentration ist also gleich. Der Unterschied liegt am Fett.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Luftblasen im Wasser der Druckwerkstatt“ ist damit bestanden und gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1: Blase und Oberflächenspannung | 3/3 | Die Ketten zeigen in die Luft und die Köpfe ins Wasser. Die Seife senkt σ, deshalb gilt W = σ·ΔA mit weniger Arbeit. Außerdem hast du die H-Atome (δ+) den geladenen Köpfen zugeordnet. |\n| A2: Micellen und Tröpfchen | 3/3 | Du hast den Weg vom Wasser über die Köpfe und Ketten bis zum Kern verglichen. Das Öl im Tröpfchen und die abstoßenden Hüllen hast du erklärt. Dazu kommen die London-Kräfte für den Farbstoff und der mikroskopische Befund gegen gelöste Einzelmoleküle. |\n| A3: Leitung und Verhältnis | 3/3 | Du hast 0,9, 0,6 und 0,2 g/L richtig berechnet. Nur Q liefert gleichzeitig Kalkseife und Micellen. Das Verhältnis 2 : 1 hast du mit den Ladungen begründet. |\n| B: Schwarze Farbe | 3/3 | Du hast das Urteil der Gruppe anhand von Walze und Tuch widerlegt. Dazu kamen das flüssige Fett, die Abstoßung der umhüllten Körnchen und der Ausschluss einer besseren Seifenlöslichkeit. |\n\nDeine Antwort deckt sich in allen Punkten mit der Musterlösung. Besonders gut war der Abgleich der Befunde bei A3: Du hast jede Leitung einzeln ausgeschlossen. In Teil B hast du die Schaumhöhe als Beleg für die Reinigung zurückgewiesen, genau wie in der Aufgabe davor.\n\nDamit sind alle vier Ziele dieses Abschnitts gemeistert. Im aktuellen Kontext steht kein weiteres Ziel zur Auswahl an. Weitere Themen oder Ziele richtest du im Cockpit auf skillpilot.com ein. Dort kannst du auch deinen Lernplan einstellen. Möchtest du noch Fragen zu den Aufgaben oder zur Musterlösung besprechen, oder machen wir hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e10058d5-4964-5cdb-b826-48e12c257b32",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e10058d5-4964-5cdb-b826-48e12c257b32",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e10058d5-4964-5cdb-b826-48e12c257b32",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 22.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und würde gern weiterlernen. Eine Frage habe ich vorher noch: Bei A1 habe ich die Ion-Dipol-Wechselwirkung genannt. Hätte ich bei den Köpfen zusätzlich die Wasserstoffbrücken zwischen Carboxylat-Sauerstoff und Wasser erwähnen müssen, oder reicht Ion-Dipol aus? Danach möchte ich gern mit dem nächsten Thema weitermachen, auch wenn gerade kein weiteres Ziel im Kontext steht.",
+   "coach": [
+    "Zu deiner Frage: Ion-Dipol reicht für den Kern aus, und du hättest nichts abziehen müssen. Gefragt war, welche Seite der Wassermoleküle zum geladenen Ende zeigt. Mit „die H-Atome (δ+)“ und der Ion-Dipol-Wechselwirkung war das vollständig beantwortet.\n\nWasserstoffbrücken zwischen den Carboxylat-Sauerstoffen und dem Wasser sind trotzdem richtig. Das O⁻ ist ein guter Akzeptor, und die Köpfe sind dadurch gut hydratisiert. Das wäre eine schöne Ergänzung gewesen, sie wurde aber nicht verlangt. Ion-Dipol beschreibt die Anziehung der Ladung auf das Dipolmolekül. Die H-Brücke ist die gerichtete Wechselwirkung zwischen O⁻ und H–O. Beides wirkt hier zusammen.\n\nZum Weiterlernen: Im Moment ist kein Ziel startbereit. Alle vier Ziele in deinem aktuellen Fokus sind gemeistert. Es gibt keinen Lernplan, und das System bietet mir auch keinen automatischen Nachfolger an. Ich kann dir aber den Fokus auf einen dieser Lernbereiche setzen:\n\n- **Seifen und Waschmittel**\n- **Erweiterungen ohne festes Halbjahr**\n- **Sekundarstufe II**\n- **Chemie** (ganzer Bereich)\n\nWelchen Bereich möchtest du als Nächstes angehen? Ich setze dann den Fokus. Danach schaue ich, welche Ziele daraus startbereit sind, und du wählst eines aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar. Ion-Dipol reicht für die Frage, die H-Brücken zum Carboxylat-Sauerstoff sind eine gute Ergänzung.\n\nIch möchte gern weiterlernen. Du empfiehlst keinen Bereich besonders, deshalb nehme ich den zuerst genannten: **Seifen und Waschmittel**.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Seifen und Waschmittel**. Diese Ziele kannst du als Nächstes starten:\n\n1. **Seifen herstellen**: Seife durch alkalische Hydrolyse eines Fetts herstellen, durch Aussalzen abtrennen und an den Estergruppen erklären, warum Glycerin und Fettsäuresalze entstehen.\n2. **Tensidstrukturen analysieren**: anionische, kationische und nichtionische Tenside anhand ihres Aufbaus charakterisieren.\n3. **Halogenide, Sulfate, Nitrate und Carbonate einordnen**: Salze anhand ihrer Anionen Salzklassen zuordnen. Das ist eine Vorbereitung auf das Kursziel „Wasserhärte unterscheiden und Enthärtung erklären (LK)“.\n4. **Biologische Abbaubarkeit**: Kriterien für die Abbaubarkeit von Tensiden erläutern und auf Prüfergebnisse anwenden.\n5. **Tensid-Performance bewerten**: einen kontrollierten Vergleich von Tensidlösungen planen, die kritische Micellbildungskonzentration (CMC) aus Messwerten ermitteln und die Ergebnisse einordnen.\n6. **Green-Chemistry-Metriken**: Atomökonomie, E-Faktor und PMI für eine Waschmittelkomponente berechnen.\n7. **Seifen und moderne Tenside vergleichen**: Aufbau und Eigenschaften unterscheiden und Vor- und Nachteile bewerten.\n\nEine besondere Empfehlung gibt es nicht. Wenn du an das Thema anknüpfen möchtest, passt **Tensidstrukturen analysieren** gut. Dort geht es darum, was du bisher an Seifenanionen gemacht hast, nun auf weitere Tensidtypen zu übertragen. Nummer 3 wird als Vorbereitung für das Kursziel zur Wasserhärte angezeigt.\n\nWelches Ziel möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:74779a54-65b4-593b-b502-7c167aefede4"
+      ],
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6765f741-42a6-55c5-a218-81b883b1f5ae"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme das Ziel, das du empfiehlst: **Tensidstrukturen analysieren**. Dort möchte ich übertragen, was ich bei den Seifenanionen gelernt habe, und anionische, kationische und nichtionische Tenside anhand ihres Aufbaus unterscheiden.",
+   "coach": [
+    "Dein aktives Lernziel: Tensidstrukturen analysieren\n\nAuf der Waschmittelflasche steht „anionische und nichtionische Tenside“, auf dem Weichspüler „kationische Tenside“. Was haben die drei Arten gemeinsam, und worin unterscheiden sie sich? Du kennst schon die Grundidee von den Seifenanionen. Wie siehst du das, bevor wir weitermachen?\n\nBei einem Beispiel kommst du schnell weiter, wenn du wie bei der Seife vom Ende der Kette bis zum Kopf folgst. Bei dem Alkylethersulfat gilt:\n\nR–O–(CH₂–CH₂–O)₂–SO₃⁻  Na⁺\n\n- Das ganze lange Teilchen trägt am Ende die negative Sulfatgruppe. Es ist also ein **Anion**, und das Tensid heißt **anionisch**.\n- Na⁺ ist nur das **Gegenion**. Wer „kationisch“ sagt, hat das falsche Teilchen erwischt.\n- Bei R₂N⁺(CH₃)₂ sitzt die positive Ladung am Stickstoff des langen Teilchens. Das ist **kationisch**. Solche Köpfe werden von negativen Stellen an Fasern angezogen. So funktioniert der Weichspüler.\n- Beim Alkylpolyglucosid (Zucker plus Fettalkohol) trägt der Kopf keine Ionenladung. Seine vielen OH-Gruppen bilden Wasserstoffbrücken mit Wasser. Das Tensid ist **nichtionisch**.\n\nJetzt bist du dran:\n\n**Die verwischten Ladungszeichen**\nAuf einem Arbeitsblatt sind bei zwei Tensiden die Ladungszeichen am Kopf verwischt. Du kannst noch lesen, welche Teilchen sich beim Lösen voneinander trennen. Zu jedem langen Teilchen gehört genau ein Gegenion.\n\n- Bei **M** hängt am Ende einer langen Kohlenwasserstoffkette eine Gruppe aus einem Schwefelatom und drei Sauerstoffatomen. Das Gegenion ist K⁺.\n- Bei **N** ist eine Kette aus zehn Kohlenstoffatomen an ein Stickstoffatom gebunden. Daran sitzen auch drei Methylgruppen. Das Gegenion ist Br⁻.\n\n1. Welche Ladungen fehlen? Begründe und ordne beide Tenside ein.\n2. Bei einem dritten Tensid **T** steht auf dem Blatt C₁₁H₂₃–C(=O)–O–CH₂–CH(OH)–CH₂–OH. Die Schreibweise C(=O) zeigt ein doppelt gebundenes Sauerstoffatom. Das Molekül bleibt im Wasser ganz. Zu welcher Gruppe gehört T? Erkläre an der Formel, wie es sich um einen Öltropfen im Wasser legt.\n3. In einer Probe mit T findet man auch Kalium-Ionen. Die Probe enthält zugesetztes Kaliumchlorid. Ändert sich dadurch deine Einordnung von T? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6765f741-42a6-55c5-a218-81b883b1f5ae"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d465d82b-4bf2-5527-bb7c-dad5a92605fe",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2.9
+   }
+  }
+ ]
+}

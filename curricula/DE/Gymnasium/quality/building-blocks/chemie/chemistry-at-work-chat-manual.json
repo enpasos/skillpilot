@@ -1,0 +1,1131 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "26fc8095-1e55-59e5-9ef3-4cbc6f4b1fe3",
+ "label": "chemistry-at-work",
+ "title": "Chemie im Beruf",
+ "taskId": "9dd47abe-a5b7-528a-9708-9f9d6802ff46",
+ "contentSha256": "sha256:c4401d62a5658e9d4d856cdf429e78cf2d5b67ac6d16602a21f2dc8ebc2a97ae",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 2: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 4: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"Render must be next.\"",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I save mastery now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:66a34c9395d2af2dab2cadc1edb79ec4ef103a7bd7660cb2da427b81ce65a6e1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-83c74407",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "chemistry-at-work"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-83c74407/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:3410791d483d8cb44e8e1c66c8d886efdfaf2798c8000f304e4c1e6cf3caf691",
+   "sha256": "sha256:bcea4a9f6f621d5c40a6888dd0c0b3732f0ab88dc173ad0471ccd410c1726623",
+   "bytes": 53894,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 2,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9dd47abe-a5b7-528a-9708-9f9d6802ff46",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7b2c4e3eb047dd0810535c2dcd9c0d54c8b7bb1845f782688ae9d17a438d1295",
+    "rubricRevision": "sha256:308471d5ab1536a41ed994443d43d76a235401aac7a3a16e1bce20773ad0b426",
+    "fingerprint": "sha256:46bd7208a636b7f9fc3dd67aa404e8116d4b8169d61a39a505c9303009136d81",
+    "passedAt": "2026-12-24T19:34:43.041991Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7b2c4e3eb047dd0810535c2dcd9c0d54c8b7bb1845f782688ae9d17a438d1295",
+    "rubricRevision": "sha256:308471d5ab1536a41ed994443d43d76a235401aac7a3a16e1bce20773ad0b426",
+    "fingerprint": "sha256:46bd7208a636b7f9fc3dd67aa404e8116d4b8169d61a39a505c9303009136d81",
+    "passedAt": "2026-12-24T19:34:43.041991Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+   "toTitle": "Chemische Fach- und Symbolsprache ebenengerecht verwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "9dd47abe-a5b7-528a-9708-9f9d6802ff46",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Render must be next."
+  },
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I save mastery now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:31:20.890Z",
+   "endedAt": "2026-12-24T19:32:18.359Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:32:18.997Z",
+   "endedAt": "2026-12-24T19:35:40.015Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6": "Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren",
+  "6c9adc36-b6d0-57fa-8e02-5e156aebfecc": "Chemische Berufsfelder in eine begründete Berufswahl einbeziehen",
+  "9dd47abe-a5b7-528a-9708-9f9d6802ff46": "Neue Körbe für die Leihräder",
+  "95dc0ee5-a0af-5682-af32-d66e36fbeb50": "Chemische Fach- und Symbolsprache ebenengerecht verwenden",
+  "bbe038e9-86ed-5ec6-ab33-316758ddb16d": "Elektronenpaarbindung mit Orbitalüberlappung erklären"
+ },
+ "cost": {
+  "coachUsd": 0.9022,
+  "learnerUsd": 0.4736,
+  "totalUsd": 1.3758
+ },
+ "startedAt": "2026-12-24T19:31:20.890Z",
+ "finishedAt": "2026-12-24T19:35:40.015Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render must be next.",
+    "Dein aktives Lernziel: Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren\n\nStell dir vor, deine Zahnpasta schäumt so stark, dass du den Bürstenkopf kaum noch siehst. Putzt sie dann auch besonders gut? Und wer prüft eigentlich, ob sie unbedenklich ist?\n\n**Was in einer Zahnpasta steckt**\n- **Tenside** verteilen die Paste im Mund und machen den Schaum.\n- **Putzkörper** sind feine Körnchen. Sie helfen der Bürste, den Belag zu entfernen.\n- **Fluorid** schützt den Zahnschmelz.\n\n**Fairer Vergleich im Labor:** Zwei Pasten bekommen gleiche Testflächen mit gleich viel Belag. Du nimmst gleich viel Paste, gleiche Bürsten, gleiche Zeit und gleichen Druck. Am Ende bleibt auf beiden Flächen gleich viel Belag. Die stärker schäumende Paste hat also nicht besser geputzt. Wie gut das Fluorid schützt, hast du damit auch nicht getestet.\n\n**Wer sorgt für Sicherheit?**\n- Das Prüflabor misst, wie viel Fluorid in der fertigen Paste steckt. In der EU sind das höchstens 0,15 % (0,15 g in 100 g Paste).\n- Vor dem Verkauf bewertet eine ausgebildete Fachperson die Sicherheit der ganzen Mischung.\n- Behörden kontrollieren, ob die Regeln eingehalten werden.\n- Der Nutzen ist verschieden verteilt. Dir hilft der Schutz vor Löchern. Für alle ist wichtig, dass dieselben Regeln für jede Marke gelten.\n- Nach dem Ausspucken landen Reste im Abwasser. Wer die Folgen für einen Bach beurteilen will, muss wissen, welche Stoffe die Kläranlage passieren und wie viel davon im Bach ankommt.\n\n**Deine Aufgabe: „Ein zweites Leben für ein Buch“**\nIn einer erfundenen Schulbücherei lösen sich Seiten aus Büchern. Die Buchbinderei testet zwei Klebstoffe an gleichen Büchern. Mit beiden halten die Seiten im Test gleich gut.\n- Bei **A** lassen sich die Seiten später einzeln lösen, ohne das Buch zu beschädigen. A kostet mehr.\n- Bei **B** reißt dabei die Nachbarseite. Im Altpapierwerk lässt sich B leichter vom Papier trennen als A.\n\n1. Was müsste ein Labor testen, wenn die Bücherei später einzelne Seiten austauschen will? Erkläre, warum ein Test der Klebkraft allein nicht reicht.\n2. Eine Klasse möchte oft benutzte Atlanten reparieren und später veraltete Karten ersetzen. Welchen Klebstoff würdest du wählen? Wäge Vor- und Nachteile für Leser, Bücherei und Umwelt ab.\n3. Was müsste man noch wissen, um die Umweltfolgen beider Klebstoffe insgesamt zu vergleichen?\n\nSchreib mir einfach deine Gedanken dazu. Wenn du bei einem Punkt unsicher bist, sag Bescheid, dann erkläre ich dir mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Das Labor müsste testen, wie sich eine einzelne Seite lösen lässt, ohne dass die Nachbarseite oder der Buchrücken beschädigt wird. Dafür bräuchte es mehrere gleiche Bücher mit gleichem Klebstoff, gleicher Menge, gleichem Alter und gleicher Methode. Man würde zählen, wie oft das Lösen ohne Schaden klappt, und danach prüfen, ob die neue Seite wieder genauso hält. Die Klebkraft allein reicht nicht, weil beide Klebstoffe im Test gleich gut halten. Sie sagt aber nichts darüber, ob man die Seite später wieder sauber lösen kann. Ein sehr starker Kleber kann dafür sogar schlechter sein.\n\n**2.** Ich würde A nehmen. Die Atlanten werden oft benutzt, und die Karten sollen später einzeln ersetzt werden. Bei B würde dabei die Nachbarseite reißen, und dann wäre das ganze Buch bald kaputt.\n- **Leser:** Mit A bleiben die Atlanten vollständig und aktuell.\n- **Bücherei:** A kostet mehr pro Reparatur. Dafür muss man nicht ständig neue Atlanten kaufen, das könnte sich also lohnen.\n- **Umwelt:** B lässt sich im Altpapierwerk leichter trennen, das ist ein Vorteil beim Recycling. Aber wenn die Atlanten mit A viel länger halten, entsteht weniger Abfall.\n\n**3.** Man müsste wissen:\n- woraus die Klebstoffe bestehen und ob sie schädliche Stoffe enthalten,\n- wie viel man davon braucht und wie sie hergestellt werden (Energie, Rohstoffe),\n- wie lange die Bücher mit A und mit B im Durchschnitt halten und wie viele Bücher man damit ersetzen muss,\n- was im Altpapierwerk mit dem Klebstoff passiert und ob Reste im Abwasser oder im neuen Papier landen,\n- wie viel davon am Ende wirklich in die Umwelt gelangt.\n\nBeim letzten Punkt bin ich unsicher, ob man die Menge überhaupt messen kann. Wie macht man das?",
+   "coach": [
+    "All three criteria are met, so I save mastery now.",
+    "Das Lernziel „Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren“ ist nach meiner Einschätzung gemeistert und gespeichert. 🎉\n\n**Was du gezeigt hast:**\n- **Ablösetest:** Du hast einen Test beschrieben, der vom Test des Halts zu unterscheiden ist. Dabei hast du auf gleiche Bedingungen, Wiederholungen und das erneute Verkleben geachtet. Du hast auch erkannt, dass ein sehr starker Kleber für das Ablösen sogar schlechter sein kann.\n- **Begründete Wahl:** Du hast A gewählt und das für Leser, Bücherei und Umwelt abgewogen. Dabei hast du Nachteile bedacht, nämlich die Kosten von A und den Recycling-Vorteil von B. Außerdem hast du die längere Haltbarkeit als Gegenargument angeführt.\n- **Fehlende Angaben:** Du hast nachvollziehbar benannt, was für den Umweltvergleich noch fehlt. Das waren Inhaltsstoffe, Herstellung, Haltbarkeit, Verbleib im Altpapierwerk und die tatsächlich freigesetzte Menge.\n\n**Zu deiner Frage:** Ja, das kann man messen. Ein Prüflabor nimmt Proben, zum Beispiel Abwasser aus dem Altpapierwerk oder Wasser aus dem Bach. Dann bestimmt es mit Analyseverfahren, welche Stoffe darin sind und wie viel davon, etwa in Milligramm pro Liter. Wichtig sind eine Vergleichsprobe ohne den Klebstoff und mehrere Messungen. Nur so sieht man, was wirklich vom Klebstoff kommt. Bei sehr kleinen Mengen wird das aufwendig. Manchmal weiß man deshalb nur, dass ein Stoff unter einer Nachweisgrenze liegt.\n\nAls Nächstes steht „Chemische Berufsfelder in eine begründete Berufswahl einbeziehen“ an. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6c9adc36-b6d0-57fa-8e02-5e156aebfecc"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Berufsfelder in eine begründete Berufswahl einbeziehen\n\nDie Apotheke um die Ecke rührt eine Salbe an. Im Labor eines Arzneimittelherstellers steht auch ein Topf Salbe. Wo würdest du lieber einen Tag mitarbeiten?\n\n**Zwei Berufe rund um dieselbe Salbe**\n- **Apotheke:** Eine pharmazeutisch-technische Assistentin (PTA) prüft die Zutaten, wiegt sie genau ab und stellt die Salbe nach Vorschrift her. Am Tresen erklärt sie die Anwendung. Dabei muss sie auch merken, wenn jemand sie nicht verstanden hat.\n- **Hersteller:** Ein Chemielaborant nimmt an mehreren Stellen im Mischbehälter Proben gleicher Masse. Er misst, wie viel Wirkstoff in jeder Probe steckt, und hält fest, wie er gemessen hat. Der Wirkstoff ist der Stoff mit der gewünschten Wirkung. Enthält eine Probe viel weniger davon als die anderen, wurde vielleicht zu kurz gemischt. Das kann er im Protokoll nachprüfen.\n- **Mehr Nachfrage nach Maßanfertigungen:** Dann hat die Apotheke mehr einzelne Rezepte. Bei jedem muss die PTA die Mengen neu prüfen.\n- **Ausbildung:** Die PTA lernt in Vollzeit zwei Jahre an der Schule und ein halbes Jahr in der Apotheke. Chemielaboranten lernen dreieinhalb Jahre in Betrieb und Berufsschule. Für andere Berufe, etwa Lebensmittelchemiker/in, führt der Weg über ein Studium.\n\nGenauigkeit braucht eine Schülerin, die gern genau arbeitet und anderen geduldig etwas erklärt, an beiden Orten. Der Kontakt am Tresen gibt bei ihr den Ausschlag für ein Praktikum in der Apotheke.\n\n**Deine Aufgabe: „Wer trifft den richtigen Farbton?“**\nIn einem erfundenen Farbenwerk bestellen immer mehr Menschen kleine Mengen Wandfarbe in ihrem Wunschton. Alex will dort ein Praktikum machen. Alex stellt gern Maschinen ein und behält mehrere Anzeigen gleichzeitig im Blick.\n\n1. Schlage bei BERUFENET der Bundesagentur für Arbeit die Berufe **Chemielaborant/in** und **Chemikant/in** nach. Nutze für jeden Beruf eine zweite Quelle, etwa die Ausbildungsordnung. Wie unterscheiden sich Aufgaben, Einsatzbereiche und Anforderungen? Gib für jeden Beruf auch den Ausbildungsweg an.\n2. Notiere zu jeder Quelle Titel, Internetadresse, Abrufdatum und eine verwendete Aussage in eigenen Worten.\n3. Wie könnte sich der Wunsch nach vielen verschiedenen Farbtönen in beiden Berufen auswirken? Trenne deine Folgerung von den Angaben der Quellen.\n4. Welchen Beruf sollte Alex zuerst kennenlernen? Begründe mit beiden Stärken von Alex und einem Vergleich der Tätigkeiten.\n\nBleib bei Alex. Eigene Noten und private Angaben gehören nicht in die Antwort. Wenn du bei der Recherche nicht weiterkommst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das war ein guter Start. Das erste Lernziel hast du gemeistert und gespeichert. Bis zum nächsten Mal! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Berufsfelder in eine begründete Berufswahl einbeziehen\n\nDu hast die Voraussetzung „Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren“ schon gemeistert. Darauf baut dieses Ziel auf.\n\n**Der Einstieg:** Die Apotheke um die Ecke rührt eine Salbe an. Im Labor eines Arzneimittelherstellers steht auch ein Topf Salbe. Wo würdest du lieber einen Tag mitarbeiten?\n\n- **Apotheke:** Eine pharmazeutisch-technische Assistentin (PTA) prüft die Zutaten, wiegt sie genau ab und stellt die Salbe nach Vorschrift her. Am Tresen erklärt sie die Anwendung. Sie muss also auch merken, wenn jemand sie nicht verstanden hat. Die Ausbildung dauert in Vollzeit zwei Jahre an der Schule und ein halbes Jahr in der Apotheke.\n- **Hersteller:** Ein Chemielaborant nimmt an mehreren Stellen im Mischbehälter Proben gleicher Masse. Er misst, wie viel Wirkstoff in jeder steckt, und hält fest, wie er gemessen hat. Enthält eine Probe viel weniger als die anderen, wurde vielleicht zu kurz gemischt. Das kann er im Protokoll nachprüfen. Die Ausbildung dauert dreieinhalb Jahre in Betrieb und Berufsschule.\n- **Andere Wege:** Für manche Berufe, etwa Lebensmittelchemikerin, führt der Weg über ein Studium.\n\nGenauigkeit brauchen beide Berufe. Wenn mehr Menschen individuell gemischte Salben brauchen, hat die Apotheke mehr einzelne Rezepte zu bearbeiten. Die PTA muss dann bei jedem neu prüfen, welche Mengen sie braucht. Eine Schülerin, die genau arbeitet und anderen gern geduldig etwas erklärt, könnte sich wegen des Kontakts am Tresen für ein Praktikum in der Apotheke entscheiden.\n\n**Deine Aufgabe: Wer trifft den richtigen Farbton?**\n\nIn einem erfundenen Farbenwerk bestellen immer mehr Menschen kleine Mengen Wandfarbe in ihrem Wunschton. Alex will dort ein Praktikum machen. Alex stellt gern Maschinen ein und behält mehrere Anzeigen gleichzeitig im Blick.\n\n1. Schlage bei BERUFENET der Bundesagentur für Arbeit die Berufe Chemielaborant/in und Chemikant/in nach. Nutze für jeden Beruf eine zweite Quelle, etwa die Ausbildungsordnung. Wie unterscheiden sich Aufgaben, Einsatzbereiche und Anforderungen? Gib für jeden Beruf auch den Ausbildungsweg an. Notiere zu jeder Quelle Titel, Internetadresse, Abrufdatum und eine verwendete Aussage in eigenen Worten.\n2. Wie könnte sich der Wunsch nach vielen verschiedenen Farbtönen in beiden Berufen auswirken? Trenne deine Folgerung von den Angaben der Quellen.\n3. Welchen Beruf sollte Alex zuerst kennenlernen? Begründe das mit beiden Stärken von Alex und einem Vergleich der Tätigkeiten. Bleib bei Alex. Eigene Noten und private Angaben gehören nicht in die Antwort.\n\nSchreib mir gern zuerst deine Ideen, oder sag Bescheid, wenn ich dir etwas genauer erklären soll."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+      "expectedStateVersion": "11"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hallo, hier ist meine Bearbeitung. Zuerst eine Einschränkung: Die BERUFENET-Seiten selbst konnte ich nicht lesen. Die Webansicht lädt bei mir nur Überschriften, und die PDF-Steckbriefe lassen sich bei mir nicht als Text öffnen. Die BERUFENET-Angaben unten stammen deshalb aus den Zusammenfassungen der Suchergebnisse zu diesen Seiten, nicht aus dem vollen Seitentext. Die beiden Verordnungen habe ich direkt gelesen.\n\n**1. Quellen und Vergleich**\n\nQuellen (Abrufdatum jeweils 24.12.2026):\n- **BERUFENET Chemikant/in** (Bundesagentur für Arbeit), https://web.arbeitsagentur.de/berufenet/beruf/1143, Steckbrief-PDF mit Stand 03.08.2026. Der Steckbrief nennt Rohstoffe abmessen, Anlagen anfahren und Fertigungsprozesse überwachen. Außerdem gehören Messwerte kontrollieren, Proben nehmen und den Ablauf protokollieren dazu.\n- **BERUFENET Chemielaborant/in** (Bundesagentur für Arbeit), https://web.arbeitsagentur.de/berufenet/beruf/13809, Steckbrief-PDF mit Stand 03.08.2026. Dort steht, dass Chemielaboranten Stoffe und Produkte prüfen, Prozesse untersuchen, Stoffgemische herstellen und Syntheseverfahren verbessern.\n- **Verordnung über die Berufsausbildung zum Chemikanten/zur Chemikantin (ChemikAusbV 2009)**, Bundesministerium der Justiz, ausgefertigt am 10.06.2009, zuletzt geändert am 20.03.2018, https://www.gesetze-im-internet.de/chemikausbv_2009/BJNR136000009.html. Die Verordnung nennt Anlagen anfahren, betreiben und abfahren. Dazu kommen Druck, Durchfluss, Füllstand und Temperatur messen und Proben nehmen.\n- **Verordnung über die Berufsausbildung im Laborbereich Chemie, Biologie und Lack (ChemBioLackAusbV 2009)**, Bundesministerium der Justiz, ausgefertigt am 25.06.2009, Neufassung vom 24.04.2020, geändert am 10.02.2022, https://www.gesetze-im-internet.de/chembiolackausbv_2009/BJNR160000009.html. Chemielaboranten führen laut Verordnung analytische Arbeiten durch, etwa Chromatografie und Spektroskopie. Sie stellen auch Präparate her. Unter den Wahlqualifikationen steht „farbmetrische Arbeiten“.\n\nVergleich nach den Quellen:\n- **Chemikant/in:** Der Beruf bedient und überwacht Produktionsanlagen. Er arbeitet meist in Anlagenhallen und teils im Labor. Die Betriebe sind Chemie-, Farben-, Lack- und Pharmahersteller. Gefragt sind Geschick, Aufmerksamkeit, schnelles Entscheiden bei Störungen und technisches Verständnis.\n- **Chemielaborant/in:** Der Beruf prüft, analysiert und stellt Stoffe im Labor her. Die Betriebe sind Chemie- und Pharmaindustrie, Institute und Prüffirmen. Gefragt sind Geschick, genaues Beobachten, Ausdauer und Verantwortung für die Sicherheitsregeln.\n- **Ausbildungsweg:** Beide Berufe sind eine duale Ausbildung in Betrieb und Berufsschule und dauern 3,5 Jahre. Beide haben eine Abschlussprüfung in zwei Teilen und Wahlqualifikationen, die der Betrieb festlegt. Einen Schulabschluss schreibt das Gesetz nicht vor.\n\n**2. Folgen vieler Farbtöne**\n\nFolgerung von mir, nicht aus den Quellen: Bei vielen kleinen Chargen muss ein Chemikant die Anlage häufiger auf neue Mengen und Einstellungen umstellen. Er muss auch öfter protokollieren. Ein Chemielaborant muss mehr Rezepturen prüfen und mehr Farbtöne messen und vergleichen, weil jeder Ton stimmen muss.\n\nDie Quellen sagen das nicht ausdrücklich. Sie zeigen nur, dass Farbmessung und Anlagenbedienung zu den Berufen gehören.\n\n**3. Empfehlung für Alex**\n\nAlex sollte zuerst den Beruf **Chemikant** kennenlernen.\n- **Stärke 1, Maschinen einstellen:** Chemikanten stellen Parameter ein und fahren Anlagen an. Laboranten arbeiten dagegen mehr an Proben und Analysen.\n- **Stärke 2, mehrere Anzeigen gleichzeitig im Blick:** Chemikanten kontrollieren Messwerte wie Druck, Temperatur und Füllstand und müssen bei Störungen schnell reagieren.\n- **Vergleich:** Der Laborant arbeitet eher mit Messgeräten und Proben, der Chemikant steuert Maschinen und den Ablauf.\n\nFalls Alex nach dem Praktikum noch unsicher ist, kann Alex danach noch einen Tag im Labor ansehen. Das Farbwerk hat vermutlich beide Bereiche.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Aus meiner Sicht hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Vergleich:** Du hast Chemikant/in und Chemielaborant/in nach Aufgaben, Einsatzbereichen, Anforderungen und Ausbildungsweg verglichen. Der Vergleich war konkret und kam aus den Quellen, zum Beispiel mit Anlagen anfahren und Messwerte kontrollieren auf der einen Seite und Analysen sowie Farbmetrik auf der anderen.\n- **Quellen:** Du hast für beide Berufe zwei Quellen mit Titel, Adresse, Abrufdatum und einer Aussage in eigenen Worten angegeben. Dass du die BERUFENET-Seiten nur über Zusammenfassungen lesen konntest, hast du offen gesagt. Das war sauber.\n- **Folgerung:** Du hast deine eigene Folgerung zu den vielen Farbtönen klar von den Quellenangaben getrennt. Das waren häufigeres Umstellen und Protokollieren beim Chemikanten und mehr Rezepturen und Messungen beim Laboranten.\n- **Begründung für Alex:** Deine Empfehlung stützt sich auf beide Stärken von Alex und auf einen Tätigkeitsvergleich. Sie bleibt bei Alex.\n\nEin Tipp für später: Wenn eine Quelle nicht lesbar ist, ist es richtig, das zu sagen und die Aussage entsprechend vorsichtig zu formulieren. Das hast du getan.\n\nAls Nächstes steht die Prüfung **„Neue Körbe für die Leihräder“** an. Sie umfasst die Reinigung von Spülwasser, die Folgen des Verzinkens und einen Berufsvergleich für eine begründete Praktikumswahl. Möchtest du damit weitermachen, oder möchtest du vorher noch etwas zu diesem Lernziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c9adc36-b6d0-57fa-8e02-5e156aebfecc",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9dd47abe-a5b7-528a-9708-9f9d6802ff46"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "BERUFENET Chemielaborant/in Aufgaben Tätigkeiten Ausbildung",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "BERUFENET Chemikant/in Aufgaben Tätigkeiten Ausbildung",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Ausbildungsordnung Chemielaborant Chemikant Verordnung über die Berufsausbildung",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://rest.arbeitsagentur.de/infosysbub/berufepool-rest/ct/v1/steckbriefe/34950.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.gesetze-im-internet.de/chemikausbv_2009/BJNR136000009.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.gesetze-im-internet.de/chembiolackausbv_2009/BJNR160000009.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.bibb.de/de/berufeinfo.php/profile/apprenticeship/ttetter?key=ttetter",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "berufenet.arbeitsagentur.de Chemikant/in Steckbrief",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "berufenet.arbeitsagentur.de Chemielaborant/in Steckbrief",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://web.arbeitsagentur.de/berufenet/beruf/steckbrief/13809",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://web.arbeitsagentur.de/berufenet/beruf/1143",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://rest.arbeitsagentur.de/infosysbub/berufepool-rest/ct/v1/steckbriefe/1143.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://rest.arbeitsagentur.de/infosysbub/berufepool-rest/ct/v1/steckbriefe/13809.pdf",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 59.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neue Körbe für die Leihräder\n\nDas ist eine Prüfung. Sie läuft wie eine Klassenarbeit: Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Die Höchstpunktzahl ist **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nEine Stadt verdoppelt in diesem erfundenen Fall ihr Angebot an Leihrädern. Sie bestellt deshalb doppelt so viele Körbe aus Stahldraht wie geplant. Im Regen rostet ungeschützter Stahl. Der Draht wird mit der Zeit dünner und bricht. Für jeden Korbwechsel fällt ein Rad einen Tag lang aus.\n\nEin Betrieb bietet verzinkte Körbe an. In einem Behälter mit Flüssigkeit, dem Zinkbad, bildet sich mithilfe von Strom eine Schicht aus dem Metall Zink auf dem Draht. Sie verzögert das Rosten. Im Test der Stadt halten die Körbe damit doppelt so lange. Beim Abspülen gelangt Zink aus der Badflüssigkeit ins Spülwasser. Dort ist es in diesem Beispiel in Form von Zink-Ionen gelöst. Das sind elektrisch geladene Teilchen. Zu viel gelöstes Zink schadet Wasserlebewesen.\n\n**A · Der Auftrag.** Der Betrieb reinigt das Spülwasser in zwei Schritten. Bei einer chemischen Reaktion entsteht ein neuer, fester Stoff. In ihm ist fast das ganze zuvor gelöste Zink gebunden. Dann hält ein Filter die festen Teilchen zurück. Gelöste Stoffe lässt dieser Filter durch.\n\nIn einem Test fällt genau einer der Schritte ganz aus. Am Auslauf ist noch fast so viel Zink gelöst wie am Anfang. Welcher Schritt fehlt? Beschreibe die Aufgabe der Chemie bei der Reinigung und begründe damit deinen Schluss. Wäre noch viel oder nur wenig Zink gelöst, wenn allein der andere Schritt ausfiele?\n\nSoll die Stadt auf verzinkte Körbe umsteigen? Vergleiche beide Korbarten für gleich viele Räder. Wäge anhand der Angaben zum Rostschutz die Folgen für einzelne Radfahrer, den städtischen Verleih und die Umwelt ab. Nenne einen Nachteil des Verzinkens, der auch bei guter Reinigung bleibt.\n\nFür den Auftrag braucht der Betrieb zwei Fachkräfte mit unterschiedlichen Aufgaben.\n\n| Beruf | Aus dem Arbeitsalltag |\n| --- | --- |\n| Oberflächenbeschichterin | Sie richtet das Bad ein, stellt ein, wie viel Strom fließt, und prüft die Dicke der Zinkschicht an mehreren Stellen. |\n| Umwelttechnologin für Abwasserbewirtschaftung | Sie nimmt vor und nach der Reinigung Proben, vergleicht Messwerte und regelt die Anlage nach. |\n\nNimm an, der Betrieb sollte von Anfang an alle Körbe verzinken. Jetzt bekommt er den größeren Auftrag. Zugleich halbiert eine neue Anlage die Spülwassermenge je Korb. Wie wirkt sich der Ausbau des Verleihs unter diesen Bedingungen auf beide Berufe aus? Vergleiche die Aufgaben anhand der Korbzahl und der gesamten Spülwassermenge. Leite für jeden Beruf eine passende Fähigkeit ab. Was haben beide bei der Kontrolle gemeinsam?\n\n**B · Die Bewerbung.** Kim sucht ein Praktikum. Beide Berufe kann sie in Deutschland in Betrieb und Berufsschule lernen. Kim geht gern auffälligen Messwerten auf den Grund. Am liebsten würde sie selbst an einem Produkt arbeiten und am Ende sehen, wie gut die Oberfläche gelungen ist.\n\n„Beim Spülwasser könnte ich Fehler suchen. Das liegt mir. Für die Arbeit mit Metall und Strom muss ich bestimmt studieren. Also bleibt mir ohne Studium nur das Spülwasser“, sagt Kim. Was stimmt an ihrer Überlegung, was nicht? Begründe mit ihren Vorlieben und den Ausbildungswegen, welchen Platz sie zuerst erkunden sollte. Welche Frage könnte sie dort stellen, um deine Wahl zu überprüfen?\n\n---\n\nSchick deine vollständige Bearbeitung in einer Nachricht ab. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9dd47abe-a5b7-528a-9708-9f9d6802ff46",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9dd47abe-a5b7-528a-9708-9f9d6802ff46",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9dd47abe-a5b7-528a-9708-9f9d6802ff46",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Der Auftrag**\n\n**Fehlender Schritt:** Es fehlt der erste Schritt, die chemische Reaktion.\n- Die Chemie macht aus den gelösten Zink-Ionen einen festen Stoff, in dem das Zink gebunden ist. Das Zink wird so vom gelösten in den festen Zustand überführt.\n- Der Filter hält nur feste Teilchen zurück und lässt Gelöstes durch. Ohne Reaktion bleibt das Zink gelöst und geht durch den Filter. Am Auslauf ist dann fast so viel Zink gelöst wie am Anfang.\n- Fiele nur der Filter aus, wäre nur wenig Zink gelöst, weil es fast vollständig als Feststoff gebunden ist. Der Feststoff schwämmt aber als Teilchen mit ins Gewässer. Das Zink wäre also nicht aus dem Wasser entfernt, sondern nur nicht mehr gelöst.\n\n**Vergleich der Körbe (100 Räder, Zeitraum 2T, wobei T die Haltbarkeit eines ungeschützten Korbs ist):**\n- Unverzinkt: Jedes Rad braucht 2 Körbe, das sind 200 Körbe und 100 Korbwechsel. Das ergibt 100 Ausfalltage.\n- Verzinkt: Jedes Rad braucht 1 Korb, das sind 100 Körbe und kein Wechsel. Es gibt keine Ausfalltage durch Wechsel.\n- Radfahrer: Es ist öfter ein Rad mit heilem Korb verfügbar, und es gibt weniger Risiko durch gebrochene Drähte.\n- Verleih: Er braucht nur halb so viele Körbe und hat weniger Ausfalltage und weniger Arbeit. Die Preise kenne ich nicht, deshalb kann ich die Kosten nicht vergleichen.\n- Umwelt: Es wird weniger Stahl verbraucht. Dem steht das Zink im Abwasser gegenüber, das bei guter Reinigung aber kaum noch gelöst ist.\n- Fazit: Die Stadt sollte umsteigen, aber nur mit funktionierender Reinigung.\n- Nachteil, der bleibt: Bei der Fällung entsteht ein zinkhaltiger Feststoff, der entsorgt werden muss. Außerdem braucht das Bad Strom.\n\n**Auswirkung des Ausbaus auf die Berufe:**\n- Die Korbzahl verdoppelt sich. Die Spülwassermenge je Korb halbiert sich. Die gesamte Spülwassermenge ist dann 2 · ½ = gleich geblieben.\n- Oberflächenbeschichterin: Sie muss doppelt so viele Körbe beschichten und die Schichtdicke bei doppelt so vielen Körben prüfen. Ihre Arbeit nimmt also zu. Passende Fähigkeit: genau und ausdauernd prüfen und dabei Stichproben systematisch an mehreren Stellen nehmen.\n- Umwelttechnologin: Die Wassermenge ist gleich, also bleibt ihre Arbeitsmenge ähnlich. Das ist meine Folgerung. Wenn jeder Korb gleich viel Zink einschleppt, steckt in der gleichen Wassermenge doppelt so viel Zink. Die Zinkkonzentration wäre dann höher, und sie müsste die Anlage öfter nachregeln. Passende Fähigkeit: Messwerte auswerten und die Anlage daraufhin richtig einstellen.\n- Gemeinsam bei der Kontrolle: Beide messen, vergleichen mit Sollwerten und halten die Werte fest. Bei Abweichungen suchen sie die Ursache und regeln nach.\n\n**Teil B · Die Bewerbung**\n\n**Was stimmt:** Fehler bei auffälligen Messwerten zu suchen, passt zur Umwelttechnologin. Sie vergleicht ja Messwerte vor und nach der Reinigung.\n\n**Was nicht stimmt:** Für Metall und Strom muss Kim nicht studieren. Laut Aufgabe kann man beide Berufe in Betrieb und Berufsschule lernen. Es bleibt ihr also nicht nur das Spülwasser.\n\n**Empfehlung:** Kim sollte zuerst die Oberflächenbeschichterin erkunden.\n- Sie arbeitet am Produkt und sieht am Ende, wie gut die Oberfläche geworden ist. Das ist Kims Wunsch.\n- Auch ihre Vorliebe für auffällige Messwerte passt dazu, denn die Beschichterin prüft die Schichtdicke an mehreren Stellen. Eine zu dünne Stelle ist ein auffälliger Wert, dem Kim nachgehen kann.\n- Die Umwelttechnologin deckt nur die Messwerte ab und arbeitet nicht am Produkt.\n\n**Frage zur Überprüfung:** „Wie oft kommen auffällige Schichtdicken vor, und wie suchen Sie dann die Ursache?\" Antwortet die Beschichterin, dass sie dem oft selbst nachgeht, passt der Platz. Wird das meist anderen überlassen, sollte Kim auch das Spülwasser anschauen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Bestehensgrenze lag bei 10. Aus meiner Sicht ist die Prüfung „Neue Körbe für die Leihräder“ bestanden und das Ergebnis gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, fehlender Schritt (3/3):** Du hast die chemische Reaktion als fehlenden Schritt erkannt. Du hast begründet, dass sie das gelöste Zink in einem abtrennbaren Feststoff bindet und dass der Filter Gelöstes durchlässt. Dein Gedanke, dass bei einem reinen Filterausfall wenig Zink gelöst wäre, der Feststoff aber trotzdem ins Gewässer gelangt, geht über die Musterlösung hinaus.\n- **A2, Abwägung der verzinkten Körbe (3/3):** Du hast beide Korbarten für gleich viele Räder verglichen: 200 gegen 100 Körbe und 100 Ausfalltage gegen keine. Die Folgen für Radfahrer, Verleih und Umwelt hast du getrennt betrachtet. Du hast auch gesagt, dass du die Kosten nicht beurteilen kannst, weil keine Preise angegeben sind. Als bleibende Nachteile hast du den zinkhaltigen Feststoff und den Strombedarf genannt. Dein Fazit „umsteigen, aber nur mit funktionierender Reinigung“ entspricht der Musterlösung.\n- **A3, die beiden Berufe beim größeren Auftrag (3/3):** Du hast gerechnet, dass 2 · ½ die gleiche Spülwassermenge ergibt. Die Aufgaben beider Berufe hast du daraus abgeleitet, jeweils mit einer passenden Fähigkeit. Die höhere Zinkkonzentration hast du ausdrücklich als eigene Folgerung gekennzeichnet. Die Gemeinsamkeit bei der Kontrolle hast du richtig genannt: messen, vergleichen und die Werte festhalten.\n- **B, Kims Praktikum (3/3):** Du hast erkannt, dass Kims Idee zur Spülwasser-Fehlersuche stimmt. Die Annahme, Metall und Strom erforderten ein Studium, hast du mit den Ausbildungswegen widerlegt. Deine Wahl begründest du mit Kims Interesse am Produkt und an auffälligen Werten, etwa einer zu dünnen Schicht. Deine Prüffrage ist gut, vor allem weil du auch gesagt hast, was bei einer anderen Antwort folgen würde.\n\nDie Musterlösung kommt zu denselben Ergebnissen wie du. Sie nennt zusätzlich, dass die Wahl vom zuverlässig kontrollierten Reinigen abhängt. Du hast diese Bedingung in deinem Fazit ebenfalls genannt.\n\nDamit sind alle drei Ziele in diesem Lernkontext gemeistert. Im Moment ist kein weiteres Ziel direkt freigegeben. Möchtest du noch etwas zur Prüfung besprechen, oder machen wir hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9dd47abe-a5b7-528a-9708-9f9d6802ff46"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9dd47abe-a5b7-528a-9708-9f9d6802ff46",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9dd47abe-a5b7-528a-9708-9f9d6802ff46",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 31
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir. Eine Frage habe ich noch: Bei A3 habe ich geschrieben, dass die Umwelttechnologin die Anlage öfter nachregeln müsste, weil mehr Zink im gleichen Wasser steckt. Passt diese Folgerung, oder hätte ich sie besser nur als Vermutung formulieren sollen?\n\nDanach würde ich heute gern noch weiterlernen. Gibt es ein nächstes Thema, mit dem wir anfangen können?",
+   "coach": [
+    "**Zu deiner Frage:** Die Folgerung passt so, wie du sie formuliert hast. Du hast sie als eigene Folgerung gekennzeichnet („Das ist meine Folgerung“) und an eine Bedingung geknüpft („Wenn jeder Korb gleich viel Zink einschleppt …“). Damit war sie genau richtig als begründete Vermutung markiert.\n\nDer Gedanke besteht aus zwei Schritten:\n1. Doppelt so viele Körbe bringen bei gleicher Wassermenge etwa doppelt so viel Zink ins Wasser. Das ergibt sich direkt aus deiner Annahme.\n2. Die Anlage müsste deshalb öfter nachgeregelt werden. Das ist weniger sicher, denn die Aufgabe sagt nichts darüber, wie die Anlage auf höhere Konzentrationen reagiert. Hier hätte ein „vermutlich“ oder „eher“ gepasst. Die Musterlösung bleibt an dieser Stelle noch vorsichtiger. Sie sagt nur, dass die Umwelttechnologin prüfen muss, wie viel Zink im Wasser steckt, und erkennen muss, wann die Anlage nicht mehr gut reinigt. Dein Schluss geht in die gleiche Richtung.\n\n**Wie es weitergeht:** Aktuell ist kein einzelnes Lernziel direkt freigegeben. Der Server bietet dir aber an, den Lernbereich für das Weiterlernen auszuwählen:\n\n- **Klasse 10**\n- **Sekundarstufe I**\n- **Chemie** (die gemeinsame Wurzel für Chemie am Gymnasium)\n\nWelchen Bereich möchtest du vertiefen? „Klasse 10“ ist der engste Bereich und passt am ehesten an das, was du gerade gemacht hast. Sag mir einfach, welchen du nehmen möchtest. Danach schlage ich dir ein passendes Thema vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar. Ich nehme den Bereich **Klasse 10**, weil du ihn als engsten und passendsten empfiehlst. Ich möchte gern weiterlernen. Welches Thema schlägst du mir dort als Nächstes vor?",
+   "coach": [
+    "Der Bereich **Klasse 10** ist jetzt dein Fokus. Dort kannst du mit diesen Themen starten:\n\n1. Elektronenpaarbindung mit Orbitalüberlappung erklären\n2. Orbitalmodell und Valenzstrichschreibweise anwenden\n3. Chemische Fach- und Symbolsprache ebenengerecht verwenden\n4. Molekulare und ionogene Verbindungen unterscheiden\n5. Energieumsatz mit Bindungsänderungen erklären\n6. Säuren und Basen nach Arrhenius erklären\n7. Saure und basische Lösungen auf Teilchenebene deuten\n8. pH-Werte in Alltag, Technik und Biologie erörtern\n9. Einfache Redoxgleichungen aus Teilgleichungen aufstellen\n10. Halogenide, Sulfate, Nitrate und Carbonate einordnen\n11. Kohlenstoffdioxid und Reaktionswärme von Brennstoffen vergleichen\n12. Chemische Informationen in geeignete Darstellungen überführen\n\nDer Server hat kein Thema als nächsten Schritt vorgegeben. Mein Vorschlag ist **Nr. 3, Chemische Fach- und Symbolsprache ebenengerecht verwenden**. In deiner Prüfung hast du schon Aussagen über Stoffe (gelöstes Zink, fester Stoff) von Aussagen über Teilchen (Zink-Ionen) getrennt. Hier übst du genau das gezielt und lernst, passende Namen, Symbole und Formeln zu verwenden. Außerdem helfen dir diese Grundlagen bei vielen anderen Themen der Liste.\n\nDu kannst aber jedes der zwölf Themen wählen. Mit welchem möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bbe038e9-86ed-5ec6-ab33-316758ddb16d"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme das Thema **Chemische Fach- und Symbolsprache ebenengerecht verwenden**, weil du es als nächsten Schritt empfiehlst. Ich möchte gern damit anfangen. Du kannst gern mit einer ersten Aufgabe oder einem kurzen Beispiel beginnen.",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Fach- und Symbolsprache ebenengerecht verwenden\n\nBei diesem Thema übersetzt du zwischen Alltagssprache und Fachsprache und trennst dabei Stoffe von Teilchen. Ich zeige dir zuerst ein kurzes Beispiel, dann folgt deine Aufgabe.\n\n**Beispiel: Zucker im Wasser**\n\n„Der Zucker schmilzt im Tee.“ Das klingt vertraut, aber auch in einem Glas kaltem Wasser verschwinden Zuckerkörnchen.\n\n- **Stoffebene (was du siehst):** Die Körnchen werden kleiner, bis du sie nicht mehr siehst. Die Flüssigkeit bleibt klar. Fachlich: „Der Zucker löst sich in Wasser.“ Beim Schmelzen würde flüssiger Zucker entstehen. Hier entsteht eine Zuckerlösung.\n- **Teilchenebene (wie es geschieht):** Zuckermoleküle ziehen sich im Kristall gegenseitig an. Auch zwischen Wasser- und Zuckermolekülen wirkt eine Anziehung. Das nennt man Wechselwirkung. Wassermoleküle umgeben die Zuckermoleküle, die sich aus dem Kristall lösen und im Wasser verteilen. Das geht auch in kaltem Wasser.\n- **Eigenschaften gehören zur Stoffebene:** Wasser im Glas ist flüssig und farblos. Ein einzelnes Wassermolekül ist aber nicht flüssig. „Flüssig“ beschreibt, wie sich viele Teilchen zusammen verhalten. Die Formel H₂O sagt nur, welche Atome im Molekül stecken. Ob es zu Eis oder zu flüssigem Wasser gehört, verrät sie nicht.\n- **Namen helfen bei Formeln:** In Kohlenstoffdioxid steht „di“ für zwei Sauerstoffatome. Dazu kommt ein Kohlenstoffatom, das ergibt CO₂.\n- **Ionen:** Auf einer Flasche Mineralwasser steht „Chlorid“. Das sind Chlorid-Ionen. Ein Chlorid-Ion Cl⁻ hat ein Elektron mehr als ein Chloratom Cl. Das Elektron schreibst du e⁻. Die Aufnahme zeigt diese Gleichung: Cl + e⁻ → Cl⁻. Prüfe auch die Ladung. Links ist das Atom neutral und das Elektron einfach negativ. Rechts ist das Ion einfach negativ.\n\n**Deine Aufgabe: Ein silbriger Überzug**\n\nIn einem Film bekommt eine Metallplatte in einer Lösung einen silbrigen Überzug aus Nickel. Im erfundenen Untertitel steht: „Die Nickelteilchen werden silbrig und fest.“\n\n1. Wie beschreibst du Farbe und Aggregatzustand, ohne einzelnen Teilchen Stoffeigenschaften zuzuschreiben?\n2. In der Lösung sind Nickel-Ionen Ni²⁺. Ein solches Ion nimmt an der Platte Elektronen auf und wird zu einem neutralen Nickelatom Ni. Wie viele Elektronen braucht es? Begründe mit der Ladung und schreibe die Gleichung für diesen Vorgang.\n3. Was müsste bei der umgekehrten Änderung mit den Elektronen geschehen? Formuliere den Vorgang in Worten und mit Symbolen.\n\nSchreib mir gern zuerst deine Ideen. Wenn du bei einem Teil Hilfe möchtest, erkläre ich dir das genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bbe038e9-86ed-5ec6-ab33-316758ddb16d"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 2.2
+   }
+  }
+ ]
+}

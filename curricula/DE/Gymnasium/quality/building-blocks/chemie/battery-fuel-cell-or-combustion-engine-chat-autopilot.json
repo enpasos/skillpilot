@@ -1,0 +1,797 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "15bb4e1d-f088-5ef0-bd06-5178ce223a0f",
+ "label": "battery-fuel-cell-or-combustion-engine",
+ "title": "Akku, Brennstoffzelle oder Verbrenner?",
+ "taskId": "80929b49-42b7-582b-8770-61be45f480c7",
+ "contentSha256": "sha256:57d93176726384a580c543033a139fff03465b98a28c20abaf80999c29ec2b8b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:67a51feee9b94228ba45066a8040fe47798c8ce8fbe3dc7c80742342da8f8858"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-576117b2",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "battery-fuel-cell-or-combustion-engine"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-576117b2/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:20302083a0faef3b5a6b5c87a11cfb8cac37d981ddf8f5767a4d72f2b25559ab",
+   "sha256": "sha256:ab042d440db81672fc66b9ec2c4f4467abae438f78a1f40f1d264f353b9049cf",
+   "bytes": 40863,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 37,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "80929b49-42b7-582b-8770-61be45f480c7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c3ffda22d657deb2e5dbfd5887febb10c5f57a8626874d4e690eb2d26ba630a4",
+    "rubricRevision": "sha256:0808a5335346b0293ac17a672ca7e0958ce5030b14c897c42684a3774abec5af",
+    "fingerprint": "sha256:56ee6a1b0e1360eadc594ea634649dc1df58f8d6f0d23d762867e6a5cf75a1a1",
+    "passedAt": "2026-12-24T19:16:43.007267Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c3ffda22d657deb2e5dbfd5887febb10c5f57a8626874d4e690eb2d26ba630a4",
+    "rubricRevision": "sha256:0808a5335346b0293ac17a672ca7e0958ce5030b14c897c42684a3774abec5af",
+    "fingerprint": "sha256:56ee6a1b0e1360eadc594ea634649dc1df58f8d6f0d23d762867e6a5cf75a1a1",
+    "passedAt": "2026-12-24T19:16:43.007267Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+   "toTitle": "Nachtlicht aus Eisen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "80929b49-42b7-582b-8770-61be45f480c7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:14:45.269Z",
+   "endedAt": "2026-12-24T19:15:25.908Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:15:26.691Z",
+   "endedAt": "2026-12-24T19:17:22.321Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd": "Brennstoffzellen und Verbrennungskraftwerke multiperspektivisch bewerten",
+  "1873eb42-1c85-548e-918c-4f4f73ed784f": "Elektromobilität energetisch und quellenkritisch bewerten",
+  "80929b49-42b7-582b-8770-61be45f480c7": "Bücher für die Dörfer",
+  "4445e662-063c-5a77-a66c-58d8cd3e4f74": "Nachtlicht aus Eisen",
+  "27e4fe9b-4796-579b-8f7d-06c65fb600c0": "Blei-Akkumulator beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.6602,
+  "learnerUsd": 0.1902,
+  "totalUsd": 0.8504
+ },
+ "startedAt": "2026-12-24T19:14:45.269Z",
+ "finishedAt": "2026-12-24T19:17:22.321Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Brennstoffzellen und Verbrennungskraftwerke multiperspektivisch bewerten\n\nHeute geht es um eine Frage, die man beim Hallenbad, beim Nachtmarkt oder bei jeder anderen Energieversorgung stellen kann: Welche Anlage ist die bessere Wahl, und für wen?\n\n**Kurz zur Idee:** Wir ziehen zuerst eine Systemgrenze, vom Brennstoff an der Anlage bis zum Strom. Dann vergleichen wir, wie die beiden Anlagen Strom erzeugen und wie hoch ihr Wirkungsgrad ist. Zuletzt wägen wir Klima, Kosten und soziale Folgen gegeneinander ab.\n\n- **Brennstoffzelle:** Wasserstoff gibt Elektronen ab, Sauerstoff nimmt sie auf. Die Reaktion liefert direkt Strom.\n- **Kraftwerk:** Die Verbrennung erhitzt Wasser. Der Dampf dreht eine Turbine, und die Turbine treibt einen Generator an. Ein Teil der Wärme geht dabei immer als Abwärme verloren.\n- **Wirkungsgrad:** Nutzbare Energie geteilt durch zugeführte Energie. Rückwärts rechnest du mit zugeführte Energie = Nutzenergie : Wirkungsgrad.\n\nWenn du magst, sag mir zuerst kurz, was du von Brennstoffzellen und Kraftwerken schon weißt. Ich erkläre dir auch gern etwas genauer, was dir unklar ist. Du kannst aber auch gleich mit dieser Aufgabe starten:\n\n**Licht für den Nachtmarkt**\n\nAuf einem Nachtmarkt brauchen die Stände zusammen 96 kWh Strom. Verluste auf dem Weg zu den Ständen vernachlässigen wir. Wärme kann niemand nutzen.\n\n- Eine Wasserstoff-Brennstoffzelle liefert in diesem erfundenen Beispiel 50 % der zugeführten Energie als Strom.\n- Ein Kraftwerk verbrennt Erdgas, das Kohlenstoff enthält. Die heißen Gase drehen eine Turbine. Mit ihrer Wärme erzeugt das Kraftwerk auch Dampf für eine zweite Turbine. Zusammen erreicht es 60 % elektrischen Wirkungsgrad.\n\n**a)** Beschreibe für beide Anlagen, wie sie Strom liefern. Welche braucht ab dem Brennstoff an der Anlage weniger Energie? Rechne nach.\n\n**b)** Für den ganzen Abend kostet der Strom aus der Zelle 63 Euro, der aus dem Kraftwerk 51 Euro. Einschließlich der Brennstoffversorgung entstehen bei der Zelle 9 kg Kohlenstoffdioxid, beim Kraftwerk 36 kg. Den Aufpreis müssten die zwölf Stände zu gleichen Teilen tragen. Wie viel wäre das je Stand? Begründe eine Wahl mit Klima, Kosten und den Folgen für die Standbetreiber.\n\n**c)** Ein Standbetreiber vermutet einen Druckfehler. Er erwartet, dass die Anlage mit dem geringeren Energiebedarf auch weniger Kohlenstoffdioxid verursacht. Prüfe seine Annahme anhand der Brennstoffe und ihrer Bereitstellung.\n\nSchick mir gern deine Lösung zu allen Teilen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier meine Lösung zu allen Teilen:\n\n**a)** \n- Brennstoffzelle: Wasserstoff gibt Elektronen ab, Sauerstoff nimmt sie auf. Die Reaktion liefert direkt Strom, ohne Turbine.\n- Kraftwerk: Das Erdgas verbrennt, und die heißen Gase drehen eine Turbine. Mit der Restwärme entsteht Dampf für eine zweite Turbine. Die Turbinen treiben einen Generator an. Ein Teil der Wärme geht als Abwärme verloren.\n\nRechnung (zugeführte Energie = Nutzenergie : Wirkungsgrad):\n- Zelle: 96 kWh : 0,50 = 192 kWh\n- Kraftwerk: 96 kWh : 0,60 = 160 kWh\n\nProbe: 192 · 0,5 = 96 und 160 · 0,6 = 96. Das stimmt.\nDas Kraftwerk braucht ab dem Brennstoff weniger Energie, nämlich 32 kWh weniger.\n\n**b)** \nAufpreis: 63 € − 51 € = 12 €. Auf zwölf Stände verteilt sind das 12 € : 12 = 1 € je Stand.\nCO₂: 36 kg − 9 kg = 27 kg weniger bei der Zelle, das sind 75 % weniger (27 : 36 = 0,75).\n\nIch würde die Brennstoffzelle wählen:\n- Klima: Sie verursacht deutlich weniger CO₂.\n- Kosten: Mit 1 € je Stand ist der Aufpreis klein und für die Betreiber gut tragbar.\n- Soziale Folgen: Niemand wird stark belastet. Die Betreiber können sogar mit sauberem Strom werben. Nachteil wäre, wenn der Aufpreis bei knapp kalkulierenden Ständen schon stört. Bei 1 € glaube ich das aber nicht.\n\n**c)** \nDie Annahme stimmt nicht zwingend, es muss also kein Druckfehler sein. Der Energiebedarf sagt nur, wie viel Energie zugeführt wird. Das CO₂ hängt davon ab, welcher Brennstoff genutzt wird und wie er bereitgestellt wird.\n- Das Kraftwerk verbrennt Erdgas, das Kohlenstoff enthält. Dabei entsteht direkt CO₂. Dazu kommt noch CO₂ aus der Förderung und dem Transport.\n- In der Zelle reagiert Wasserstoff mit Sauerstoff zu Wasser, an der Anlage entsteht also kein CO₂. CO₂ kann nur bei der Wasserstoffherstellung entstehen, zum Beispiel wenn man Strom aus fossilen Quellen nutzt.\n\nDie Zelle braucht zwar mehr Energie (192 kWh gegenüber 160 kWh), verursacht aber trotzdem weniger CO₂ (9 kg gegenüber 36 kg). Die Zahlen können also stimmen. Es kommt darauf an, wie der Wasserstoff hergestellt wurde. Das müsste der Betreiber noch prüfen.",
+   "coach": [
+    "Sehr gut gelöst! Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Stromerzeugung vergleichen:** Du hast den direkten Weg der Brennstoffzelle sauber vom Weg über zwei Turbinen und Generatoren im Kraftwerk getrennt. Die Abwärme hast du dabei nicht vergessen.\n- **Rechnen:** Mit 192 kWh gegen 160 kWh und der Probe über die Rückrechnung hast du den Energiebedarf beider Anlagen richtig bestimmt.\n- **Abwägen:** Du hast 1 € je Stand und 27 kg weniger CO₂ (75 %) richtig ermittelt und die Wahl mit Klima, Kosten und den Folgen für die Betreiber begründet. Dabei hast du auch den möglichen Nachteil für knapp kalkulierende Stände genannt.\n- **Annahme prüfen:** Dein Argument zu Teil c) war stark. Weniger Energiebedarf bedeutet nicht automatisch weniger CO₂. Es kommt auf den Brennstoff und seine Bereitstellung an, also darauf, wie der Wasserstoff hergestellt wurde.\n\nAls Nächstes steht das Lernziel „Elektromobilität energetisch und quellenkritisch bewerten“ an. Dort vergleichst du Akku-, Wasserstoff- und Benzinauto von der Energiequelle bis zum Rad und prüfst, woher Zahlen stammen und was sie aussagen.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Ziel besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Lernzeit heute! Dein Fortschritt bei den Brennstoffzellen und Kraftwerken ist gespeichert. Wenn du wieder einsteigst, geht es mit „Elektromobilität energetisch und quellenkritisch bewerten“ weiter. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektromobilität energetisch und quellenkritisch bewerten\n\nDrei Autos fahren dieselbe Strecke. Eines lädt einen Akku, eines tankt Wasserstoff, eines Benzin. Welches kommt mit derselben Energie am weitesten? Dafür musst du die Bilanzgrenze festlegen und prüfen, woher die Zahlen stammen.\n\n**Die Kernideen kurz:**\n- **Wirkungsgrade multiplizieren sich.** Bei 50 kWh am Start kommen 80 % am Motor an, also 40 kWh. Davon gibt der Motor 80 % ans Rad weiter, also 32 kWh. Das sind 0,80 · 0,80 = 0,64 = 64 %. Addieren oder mitteln wäre falsch. Rückwärts teilst du durch den Anteil: 32 kWh / 0,80 = 40 kWh.\n- **Die Bilanzgrenze entscheidet.** Das Bundesumweltministerium nennt von der erneuerbaren Quelle bis zum Rad rund 64 % beim Akku und 27 % beim Wasserstoffauto. Beim Benziner sind es vom Bohrloch bis zum Rad rund 20 %. Das sind Modellwerte und keine Messungen an deinen drei Autos.\n- **„Ohne Auspuff\" heißt nicht „ohne Ausstoß\".** Das Umweltbundesamt schätzt für den deutschen Strommix 2025 im Mittel 344 g CO₂ je kWh. Für 10 kWh sind das 3440 g. Bei 0,30 €/kWh kosten sie 3 €. Für Strom aus einer bestimmten Windanlage passt dieser Landesmittelwert nicht.\n- **Frag bei jeder Zahl:** Wer hat sie ermittelt, wie, und für welchen Weg?\n\n**Aufgabe: Mit dem Mietwagen ans Meer**\n\nEin Autoverleih testet in Deutschland zwei Wagen auf derselben Strecke mit gleichem Gepäck. Danach lädt er den Akku und füllt den Tank jeweils bis zum ursprünglichen Stand. Sein erfundenes Messprotokoll nennt 25 kWh an der Steckdose für den Akkuwagen und 8 L für den Benziner. Beide brauchen 16,8 kWh am Rad. Wenn das entstehende Wasser als Dampf entweicht, werden beim Verbrennen von einem Liter Benzin rund 8,9 kWh frei. Der Verleih berechnet 0,45 €/kWh und 1,80 €/L.\n\n1. Vergleiche ab Steckdose beziehungsweise Tank die Wirkungsgrade und die Energiekosten der Fahrt. Runde die Prozentwerte auf eine Nachkommastelle. Welche Schritte fehlen für den Vergleich ab der Energiequelle?\n2. Ein erfundener Reiseblog behauptet, der Akkuwagen verursache auf dem Weg ans Meer kein Kohlenstoffdioxid. Der Autor hat am Straßenrand nur die Auspuffgase betrachtet. Schätze für den Ladestrom den Ausstoß mit dem deutschen Mittelwert von 344 g/kWh. Was belegen Blog und Mittelwert jeweils? Reicht das für ein Urteil über die Klimafolgen beider Fahrten?\n3. Welchen Wagen würdest du nach diesen Daten wählen? Nenne die Grenze deines Urteils.\n\nProbier es gern selbst. Schick mir deinen Ansatz, auch wenn du bei einem Teil unsicher bist. Wenn du magst, erkläre ich dir vorher einen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Ansatz:\n\n**1. Wirkungsgrade und Kosten**\n- Akkuwagen: 16,8 kWh / 25 kWh = 0,672, also 67,2 %. Kosten: 25 kWh · 0,45 €/kWh = 11,25 €.\n- Benziner: 8 L · 8,9 kWh/L = 71,2 kWh. 16,8 / 71,2 = 0,2359…, also 23,6 %. Kosten: 8 L · 1,80 €/L = 14,40 €.\n- Probe: 0,672 · 25 = 16,8 stimmt. 0,236 · 71,2 ≈ 16,8 stimmt.\n- Für den Vergleich ab der Energiequelle fehlen die Schritte davor. Beim Akkuwagen sind das die Stromerzeugung und die Verluste im Netz. Beim Benziner sind es Förderung, Transport und Raffinerie. Die Wirkungsgrade dieser Schritte müsste ich mit den Werten oben multiplizieren.\n\n**2. Blog und CO₂**\n- Ladestrom: 25 kWh · 344 g/kWh = 8600 g, also rund 8,6 kg CO₂.\n- Der Blog belegt nur, dass am Auspuff des Akkuwagens kein CO₂ entsteht. Die Erzeugung des Stroms hat er nicht betrachtet, deshalb stimmt „kein CO₂\" nicht für den ganzen Weg.\n- Der Mittelwert von 344 g/kWh belegt nur eine Schätzung für den deutschen Strommix im Durchschnitt. Für die konkrete Ladesäule oder Zeit kann der Wert anders sein.\n- Für ein Urteil über die Klimafolgen beider Fahrten reicht das nicht. Für den Benziner habe ich keinen CO₂-Wert, weder fürs Verbrennen noch für die Vorkette. Ohne diesen Wert kann ich die 8,6 kg nicht einordnen. Die Herstellung der Fahrzeuge fehlt auch.\n\n**3. Meine Wahl**\nNach diesen Daten würde ich den Akkuwagen nehmen. Er hat den höheren Wirkungsgrad (67,2 % gegenüber 23,6 %) und ist mit 11,25 € gegenüber 14,40 € billiger. Die Grenze meines Urteils: Es ist ein erfundenes Protokoll mit nur einer Fahrt. Die Vorketten fehlen, und beim Klima fehlt mir der Vergleichswert für den Benziner. Außerdem hängen die Kosten von den Preisen des Verleihs ab, die an der Ladesäule oder Tankstelle anders sein können.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist **dieses Lernziel** damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Wirkungsgrade und Kosten.** Beim Akkuwagen kommst du auf 67,2 % und 11,25 €. Beim Benziner rechnest du erst die 8 L in 71,2 kWh um und kommst dann auf 23,6 % und 14,40 €. Deine Probe war richtig.\n- **Fehlende Schritte.** Du hast die Vorketten bis zur Energiequelle für beide Wagen benannt: Stromerzeugung und Netz beim Akku, Förderung, Transport und Raffinerie beim Benziner. Außerdem hast du richtig gesagt, dass sich die Wirkungsgrade dieser Schritte multiplizieren.\n- **Quellenkritik.** Mit 25 kWh · 344 g/kWh = 8,6 kg CO₂ hast du den Ladestrom richtig abgeschätzt. Der Blog betrachtet nur den Auspuff. Der Mittelwert ist ein Durchschnitt und sagt nichts über die einzelne Ladesäule.\n- **Urteil mit Grenze.** Du wählst den Akkuwagen und belegst das mit Wirkungsgrad und Kosten. Beim Klima fehlt dir der Vergleichswert für den Benziner, das hast du klar benannt. Dazu kommen die Fahrzeugherstellung und die Preise des Verleihs.\n\nAls Nächstes steht eine **Prüfung** zum Thema „Bücher für die Dörfer\" an. Dort vergleichst du zwei Wasserstoffwege bis zum Rad und prüfst Quellen. Du bearbeitest sie allein und gibst sie einmal ab. Machen wir damit weiter, oder möchtest du vorher noch etwas zu diesem Lernziel klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1873eb42-1c85-548e-918c-4f4f73ed784f",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80929b49-42b7-582b-8770-61be45f480c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80929b49-42b7-582b-8770-61be45f480c7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bücher für die Dörfer\n\nDas ist eine Prüfung. Du arbeitest allein an allen Teilen und gibst einmal komplett ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Du kannst höchstens 12 Punkte erreichen. Antworten kannst du schriftlich oder gesprochen.\n\n---\n\nEine Bücherei bringt Bücher in die Dörfer. Ihr Hof hat einen Wasserstoffspeicher. Für dieselbe Tour brauchen beide Bücherwagen 56,7 kWh an den Rädern. Alle Daten, Quellen und Aussagen sind erfunden.\n\n**A · Vom Hof ins Dorf.**\nBei K verbrennt ein kleines Kraftwerk auf dem Hof Wasserstoff in einem Kolbenmotor. Mit dem Strom lädt die Bücherei einen Akkuwagen. F hat eine Wasserstoff-Brennstoffzelle an Bord. Beide Wagen fahren mit Elektromotor.\n\nVergleiche die Energieumwandlungen vom Wasserstoff bis zu den Rädern. Wie entsteht jeweils der Strom? Was geschieht mit der Abwärme, wenn es auf dem Hof und im Wagen keinen Heizbedarf gibt?\n\nIm Fahrtenbuch fehlt der elektrische Wirkungsgrad der Brennstoffzelle. Bei F gelangen aus dem Hofspeicher 125 kWh chemische Energie verlustfrei bis zur Zelle. Vom Strom der Zelle kommen 81 % als Bewegung an den Rädern an. Bei K liefert das Kraftwerk 42 % der Energie aus dem Speicher als Strom. Vom Kraftwerk bis zum Rad bleiben 75 % dieser elektrischen Energie übrig. Alle Verluste sind in diesen Angaben enthalten.\n\nWelcher Wagen bringt bei gleicher Wasserstoffmenge mehr Energie an die Räder? Erschließe dazu aus der Fahrt den elektrischen Wirkungsgrad der Zelle von F. Vergleiche anschließend beide Wege vom Hofspeicher bis zum Rad anhand ihrer Gesamtwirkungsgrade. Wie viel Energie entnimmt K für die Tour dem Speicher?\n\nWer den Wasserstoff herstellt und liefert, setzt je Kilowattstunde im Hofspeicher 180 g Kohlenstoffdioxid frei. K kostet mit allem zusammen 218 Euro je Tour, F kostet 246 Euro. Bei K kann der Motor auf dem Hof nur nachts laufen. Im Nachbarhaus ist er dann in den Schlafzimmern zu hören. Bei F bleibt es dort nachts ruhig.\n\nWelchen Wagen empfiehlst du? Berechne den Ausstoß für die Versorgung jedes Wagens je Tour in Gramm. Wäge Energiebedarf und Klimafolgen, Kosten und die Folgen für die Nachbarn ab. Begründe, was für dich am meisten zählt.\n\n**B · Fahrten zum Bahnhof.**\nEin Fahrdienst bringt Fahrgäste zum Bahnhof. Welcher Anteil der Energie aus der Steckdose kommt bei seinem Akkuwagen im Winter an den Rädern an?\n\n- In einem Prospekt wirbt der Motorhersteller mit 93 % vom Strom am Motor bis zum Rad. Er nennt den besten Wert bei gleichbleibender Geschwindigkeit im Labor.\n- Eine unabhängige Prüfstelle hat mit demselben Wagentyp im Winter 37 Fahrten zum Bahnhof gemacht. Jedes Mal waren Fahrgäste dabei. Sie hat für alle Fahrten zusammen die Energie an der Steckdose und an den Rädern gemessen. Von der Steckdose bis zum Rad kamen 73 % an.\n\nEine Fahrerin schlägt vor, den Bericht der Prüfstelle zu verwenden.\n\n„Wir nehmen den Wintertest. Damit ist auch bewiesen, dass der Hersteller für den Weg vom Motor bis zum Rad einen zu hohen Wert angibt.\"\n\nPrüfe beide Sätze. Begründe mit Urhebern, Messbedingungen und Systemgrenzen, wofür die beiden Angaben jeweils taugen. Welchen Wert würdest du für den Fahrdienst ansetzen? Nenne eine Grenze für die Übertragung des Ergebnisses auf andere Fahrten.\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Wenn du sie in mehreren Nachrichten schickst, sag mir bitte, wann alles drin ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80929b49-42b7-582b-8770-61be45f480c7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Vom Hof ins Dorf**\n\n**Energieumwandlungen**\n- K: chemische Energie des Wasserstoffs → durch Verbrennung thermische Energie → Kolbenmotor, mechanische Energie → Generator, elektrische Energie → Akku, chemische Energie → Elektromotor, Bewegung. Der Strom entsteht also über einen Generator.\n- F: chemische Energie → in der Brennstoffzelle direkt elektrische Energie (elektrochemisch, ohne Verbrennung) → Elektromotor, Bewegung. Hier gibt es keine Wärmekraftmaschine und keinen Generator.\n- Abwärme: Ohne Heizbedarf geht sie über Kühlwasser, Abgas oder Kühler an die Umgebung. Sie ist dann nicht nutzbar und zählt als Verlust. Bei K fällt auf dem Hof deutlich mehr davon an.\n\n**Wirkungsgrade**\n- F gesamt: 56,7 / 125 = 0,4536, also 45,4 %.\n- Zelle von F: 0,4536 / 0,81 = 0,56, also 56 %. Probe: 125 · 0,56 · 0,81 = 56,7 ✓.\n- K gesamt: 0,42 · 0,75 = 0,315, also 31,5 %. Die Wirkungsgrade werden multipliziert.\n- Bei gleicher Wasserstoffmenge bringt F mehr an die Räder: 45,4 % gegenüber 31,5 %. Bei 125 kWh wären es bei K nur 125 · 0,315 = 39,4 kWh.\n- K entnimmt dem Speicher 56,7 / 0,315 = 180 kWh. Probe: 180 · 0,315 = 56,7 ✓. F braucht 125 kWh, also 55 kWh weniger.\n\n**Ausstoß je Tour (180 g/kWh im Speicher)**\n- K: 180 kWh · 180 g/kWh = 32 400 g.\n- F: 125 kWh · 180 g/kWh = 22 500 g.\n- Differenz: 9 900 g, also rund 9,9 kg weniger bei F.\n\n**Kosten:** F kostet 246 € − 218 € = 28 € mehr. Das sind etwa 28 € / 9,9 kg ≈ 2,83 € je vermiedenem kg CO₂.\n\n**Empfehlung:** Ich empfehle F. Es braucht 30 % weniger Wasserstoff (125 statt 180 kWh), verursacht rund 9,9 kg weniger CO₂ je Tour und ist nachts leise für die Nachbarn. Das spricht für F, auch wenn es 28 € je Tour mehr kostet. Für mich zählen am meisten die Klimafolgen und der Energiebedarf, denn Lärm in Schlafzimmern kommt noch dazu. Die 28 € halte ich für tragbar. Grenzen: Die 180 g/kWh sind eine erfundene Angabe des Lieferanten und nicht unabhängig geprüft. Herstellung und Lebensdauer der Fahrzeuge fehlen. Wenn die Bücherei sehr knappe Mittel hat, könnte das Urteil anders ausfallen.\n\n**Teil B · Fahrten zum Bahnhof**\n\n**Prospekt des Herstellers**\n- Der Hersteller hat ein Eigeninteresse.\n- Er nennt den besten Wert im Labor bei gleichbleibender Geschwindigkeit.\n- Die Systemgrenze reicht nur vom Motor bis zum Rad.\n- Die Angabe taugt als Obergrenze für den Motor unter Idealbedingungen. Für den Alltagsbetrieb im Winter taugt sie nicht.\n\n**Prüfstelle**\n- Sie ist unabhängig und hat 37 reale Winterfahrten mit Fahrgästen gemessen.\n- Die Systemgrenze reicht von der Steckdose bis zum Rad. Sie enthält also auch Ladeverluste, Akku, Leistungselektronik und Ähnliches.\n- Die Angabe taugt für die Frage des Fahrdienstes. Sie sagt aber nichts über einzelne Bauteile.\n\n**Satz 1** („Wir nehmen den Wintertest\"): Das ist sinnvoll. Der Test passt zu Jahreszeit, Nutzung und Systemgrenze der Frage.\n\n**Satz 2** („bewiesen, dass der Hersteller zu hoch angibt\"): Das ist falsch. 93 % (Motor bis Rad) und 73 % (Steckdose bis Rad) haben verschiedene Systemgrenzen und Bedingungen, deshalb kann man sie nicht gegeneinander ausspielen. Der niedrigere Wert ist schon deshalb zu erwarten, weil mehr Verluste enthalten sind. Würde man die Verluste von Laden und Akku herausrechnen, könnte der Motorwert stimmen. Widerlegt ist der Hersteller nicht, aber bestätigt auch nicht, denn sein Wert ist hier nicht nachgemessen.\n\n**Wert für den Fahrdienst:** 73 % von der Steckdose bis zum Rad, im Winter.\n\n**Grenze der Übertragung:** Der Wert gilt für denselben Wagentyp im Winter bei diesen Fahrten. Im Sommer, bei anderen Strecken, anderer Geschwindigkeit oder anderer Beladung kann er abweichen. Er ist außerdem ein Mittelwert über alle 37 Fahrten, die Streuung der einzelnen Fahrten kennen wir nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (Bestehensgrenze: 10). Die Prüfung „Bücher für die Dörfer\" ist gespeichert.\n\n**Bewertung nach Kriterien**\n- **A · Energieumwandlungen (3/3).** Du hast beide Wege richtig verglichen. Bei K geht es über Verbrennung, Kolbenmotor, Generator und Akku. Bei F wandelt die Zelle direkt elektrochemisch um. Auch die ungenutzte Abwärme an die Umgebung hast du genannt.\n- **A · Rückwärtsfrage (3/3).** Die 56,7 kWh am Rad entsprechen 70 kWh Zellstrom, also 56 % Zellwirkungsgrad. Dein Vergleich der Gesamtwirkungsgrade stimmt: 45,4 % bei F und 31,5 % bei K. K entnimmt dem Speicher 180 kWh. Die Wirkungsgrade hast du multipliziert und nicht addiert, und deine Proben waren richtig.\n- **A · Wahl des Wagens (3/3).** Der Ausstoß stimmt mit 32 400 g bei K und 22 500 g bei F. Du hast Energie, Klima, Kosten und Nachtruhe gegeneinander abgewogen und deine Gewichtung begründet. Deine Rechnung mit etwa 2,83 € je vermiedenem kg CO₂ war eine gute Ergänzung. Die Musterlösung gewichtet die Nachtruhe am meisten, du die Klimafolgen. Beides ist zulässig, weil die Aufgabe nach deiner eigenen Gewichtung fragt.\n- **B · Quellenprüfung (3/3).** Du hast Urheber, Messbedingungen und Systemgrenzen sauber getrennt. Die 93 % gelten vom Motor bis zum Rad und die 73 % von der Steckdose bis zum Rad. Deshalb ist der Hersteller nicht widerlegt, und für den Fahrdienst setzt du 73 % an. Als Grenze nennst du Jahreszeit, Strecke und Mittelwert über 37 Fahrten.\n\nDie Musterlösung ist praktisch deckungsgleich mit deiner Abgabe.\n\nSoll es weitergehen, oder möchtest du an dieser Stelle pausieren oder noch etwas zur Prüfung besprechen? Im Moment ist kein nächstes Lernziel direkt vorgeschlagen. Sag mir einfach, was du möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "80929b49-42b7-582b-8770-61be45f480c7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80929b49-42b7-582b-8770-61be45f480c7",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80929b49-42b7-582b-8770-61be45f480c7",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 20.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Du schreibst, die Musterlösung gewichtet die Nachtruhe am meisten, ich habe die Klimafolgen am höchsten gewichtet. Heißt das, dass beide Gewichtungen volle Punkte bekommen, solange ich sie begründe und mit meinen Rechnungen belege?\n\nDanach möchte ich gern weiterlernen und mit dem nächsten Thema anfangen, auch wenn gerade kein Lernziel vorgeschlagen ist.",
+   "coach": [
+    "**Zu deiner Frage:** Ja, im Kern stimmt das. Bei der Wahl des Wagens zählt, dass du Energiebedarf, Ausstoß, Kosten und Nachtruhe gegeneinander abwägst, deine Gewichtung begründest und sie mit deinen Rechnungen belegst. Welcher Punkt für dich am meisten zählt, ist deine Entscheidung. Nicht erfüllt wäre das Kriterium nur bei fachlichen Fehlern, zum Beispiel wenn man aus dem Elektroantrieb auf eine Versorgung ohne Ausstoß schließt. Außerdem müssen die Zahlen stimmen, und der Ausstoß je Tour muss für beide Wagen berechnet sein. Das hast du alles erfüllt.\n\n**Weiterlernen:** Gerade ist kein Lernziel aktiv, und das System schlägt auch keines automatisch vor. Du kannst trotzdem einen Lernbereich wählen. Das System bietet dir diese an:\n\n1. **Strom speichern und nutzen**. Darin stehen als Prüfungen „Die Funkfeuer auf der Klippe\", „Frost im Botanischen Garten\", „Nachtlicht aus Eisen\" und „Wenn die Kulissen fahren\".\n2. **Halbjahr Q3**. Dazu gehören zum Beispiel „Zitronenbatterie und Metallvergleich\", „Korrosionsschutz an einer Schiffsschraube\" und „Im Ätzbad\".\n3. **Sekundarstufe II**, der gesamte Bereich.\n4. **Chemie**, die gemeinsame Wurzel des Fachs.\n\nDa dein bisheriger Lernweg im Bereich „Strom speichern und nutzen\" lag, würde ich dort weitermachen. Welchen Lernbereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hat meine Frage geklärt!\n\nIch möchte gern mit dem Lernbereich **Strom speichern und nutzen** weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Nachtlicht aus Eisen\n\nDas ist wieder eine Prüfung. Du arbeitest allein an allen Teilen und gibst einmal komplett ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Du kannst höchstens 20 Punkte erreichen. Wo eine Gleichung gefordert ist, schreib sie bitte hin. Alles andere kannst du schriftlich oder gesprochen beantworten.\n\n---\n\nEine Firma erprobt einen Stromspeicher für die Lampen eines Parkplatzes. Die Firma und die Messwerte sind erfunden. Wir betrachten ein vereinfachtes Modell. Am Anfang enthalten beide Kammern dieselbe blassgrüne Eisen(II)-sulfat-Lösung mit Eisen(II)-Ionen, Fe²⁺, und Sulfat-Ionen, SO₄²⁻. In jede Kammer taucht eine Elektrode aus Grafit, die selbst nicht reagiert. Zwischen den Kammern liegt eine Membran, eine dünne Wand, durch die im Modell nur Sulfat-Ionen wandern.\n\nTagsüber lädt eine Solaranlage den Speicher. Dabei wächst auf der linken Elektrode ein grauer Belag aus Metall. Die rechte Lösung wird gelbbraun. Diese Farbe haben hier die Eisen(III)-Ionen, Fe³⁺. Betrachte zunächst nur die Reaktionen der Eisenteilchen.\n\n**A · Tag und Nacht**\n\n1. Wie hängen die Reaktionen an den Elektroden und die Ionenwanderung beim Laden zusammen? Stell für jede Elektrode eine Reaktionsgleichung mit Elektronen auf. Gib auch an, welche Elektrode am Pluspol und welche am Minuspol der Solaranlage hängt und welche Anode und welche Kathode ist.\n   In welche Richtung wandern die Sulfat-Ionen dabei durch die Membran und wie viele sind es je abgeschiedenem Metallatom? Begründe mit den Ladungen in beiden Lösungen. Erkläre auch, wie sich der Speicher selbst entladen könnte, wenn Eisen(III)-Ionen durch die Membran kämen.\n\n2. Nachts hängen statt der Solaranlage die Lampen an den Elektroden. Erkläre, was jetzt an den Elektroden geschieht, und vergleiche mit dem Laden. Was läuft von selbst, was kehrt sich um, was bleibt gleich? Geh auf die beiden Reaktionen, auf Pole, Anode und Kathode und auf die Energie ein.\n\n3. Bei einem weiteren Ladevorgang entstehen links 19 mol Metall und rechts 40 mol Eisen(III)-Ionen. Diesmal bildet sich links zusätzlich ein Gas. Weitere Nebenreaktionen gibt es im Modell nicht. Die saure Lösung enthält auch Oxonium-Ionen, H₃O⁺. Sie bestehen aus je einem Wassermolekül mit einem zusätzlichen Proton. Dafür schreiben wir in der Reaktionsgleichung kurz H⁺ und lassen das Wasser weg. Als Gas kommt Wasserstoff, H₂, oder Sauerstoff, O₂, infrage. Sauerstoff könnte nur durch Elektronenabgabe von Wasser entstehen. Welches Gas ist es und wie viel Mol entstehen? Leite die Menge aus der Elektronenbilanz her und schließe das andere Gas begründet aus.\n\n**B · Frisch gefüllt**\n\nBetrachte wieder einen Tag und eine Nacht ganz ohne Nebenreaktionen. Am Morgen ist der Speicher vollständig entladen. Karim meint:\n\n„Die Lampen haben alle Elektronen verbraucht, die wir tagsüber hineingepumpt haben. Wir könnten die Elektroden reinigen und beide Kammern mit frischer Eisen(II)-sulfat-Lösung füllen wie am ersten Tag. Die Lösung leitet doch Strom. Also leuchten die Lampen sofort wieder.\"\n\nPrüfe Karims Erklärung und seinen Vorschlag. Wohin flossen die Elektronen beim Laden und Entladen? Begründe mit den Stoffen, die links und rechts für den Betrieb der Lampen nötig sind, ob das Füllen genügt.\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Wenn du sie in mehreren Nachrichten schickst, sag mir bitte, wann alles drin ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:6802db24-01e4-5d4b-8968-54f6e69e6d2c"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "27e4fe9b-4796-579b-8f7d-06c65fb600c0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 2
+   }
+  }
+ ]
+}

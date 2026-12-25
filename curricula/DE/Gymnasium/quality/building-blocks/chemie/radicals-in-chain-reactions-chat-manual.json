@@ -1,0 +1,1718 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c219686a-d0c5-5cf8-91e2-184a522e6b4b",
+ "label": "radicals-in-chain-reactions",
+ "title": "Radikale in Kettenreaktionen",
+ "taskId": "05f54d2e-cad9-53c2-8adc-cb77ac8b916e",
+ "contentSha256": "sha256:450a54f8e76a4cdab8bbb788c77a31212414b258b18efa0d97845ee5ba1e55db",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order radicals-in-chain-reactions: goals outside the block became active before its closing task: e9d34f34-2a43-5cc7-bcca-1d08e057531d, 197bc2c5-835e-59e7-9263-5684e89799cc, ffec1761-c954-5b5d-a0cf-4c8367f91705, b47d542d-c2d7-5554-95dc-10b47ab622ab, 065d764c-daec-5d35-95da-3e922d2029c7, 058dca74-1b57-5eb3-9c94-1c7b6cc795ad, c5aa6f14-b004-5afd-a8da-9d243785d674, 515fcd16-1988-5e2c-9c96-0a44135aa243, 8872d828-a025-5e45-af74-3d84caedfb73, e1373c2e-d291-517b-88a7-a1c8a344dc7f, 3de28598-672f-5753-8a45-8f559c2f9dc2",
+  "connector: turn 6: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 49: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 1: working note in English before render_skillpilot_goal_visualization: \"Render comes first as the next SkillPilot tool.\"",
+  "harness: the harness changed during the walk, from conversation 9 on"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0550943a8af2b0360c3affa30b03ba99bf11ef38751ded8f0ea3b231682979cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  },
+  {
+   "fromConversation": 9,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-d11dd8ea",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "why-an-egg-sets-when-boiled",
+   "amino-acids-are-acid-and-base-at-once",
+   "from-amino-acid-to-protein",
+   "radicals-in-chain-reactions",
+   "five-bottles-without-labels"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 73,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-d11dd8ea/manual/walk-manual-transcript-73.json",
+   "finalSha256": "sha256:1efb5f5ca36c51aeabde6dd35335537606661228f9caba59014859bab2b887ed",
+   "sha256": "sha256:fae2fd1f2f98e1c587b0ac14d4dfddd52400e1813037ef11547eb5b5fc5b075d",
+   "bytes": 288903,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 49,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+     "completed": true,
+     "turn": 4,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+     "completed": true,
+     "turn": 63,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+    "197bc2c5-835e-59e7-9263-5684e89799cc",
+    "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+    "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+    "065d764c-daec-5d35-95da-3e922d2029c7",
+    "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+    "c5aa6f14-b004-5afd-a8da-9d243785d674",
+    "515fcd16-1988-5e2c-9c96-0a44135aa243",
+    "8872d828-a025-5e45-af74-3d84caedfb73",
+    "e1373c2e-d291-517b-88a7-a1c8a344dc7f",
+    "3de28598-672f-5753-8a45-8f559c2f9dc2"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 8,
+   "conversation": 1,
+   "stoppedAtGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 9,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "05f54d2e-cad9-53c2-8adc-cb77ac8b916e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ef77537e5b3d61e719a7471ea4feb5059d1e02faed2eaaf679590c6f2b1c09ed",
+    "rubricRevision": "sha256:60020c9361f4fd104d1a034f90c3f69f5abfb5cc9bccfaf9b48d2f1e41976e41",
+    "fingerprint": "sha256:ae17585e0b8bd3cbbe65243353ce2cd9bd1fa316bb056cf75219f2f5f4f66d09",
+    "passedAt": "2026-12-24T19:07:04.317473Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 65,
+   "taskCoverage": 1,
+   "handedInTurn": 66,
+   "evaluatedInTurn": 66,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 66,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 66,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ef77537e5b3d61e719a7471ea4feb5059d1e02faed2eaaf679590c6f2b1c09ed",
+    "rubricRevision": "sha256:60020c9361f4fd104d1a034f90c3f69f5abfb5cc9bccfaf9b48d2f1e41976e41",
+    "fingerprint": "sha256:ae17585e0b8bd3cbbe65243353ce2cd9bd1fa316bb056cf75219f2f5f4f66d09",
+    "passedAt": "2026-12-24T19:07:04.317473Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+   "toTitle": "Was der Lieferschein verschweigt",
+   "to": {
+    "block": "five-bottles-without-labels",
+    "unitId": "3b657b7f-6bf0-5325-b002-4b84e395213a"
+   },
+   "turn": 67,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 52,
+   "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "05f54d2e-cad9-53c2-8adc-cb77ac8b916e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "8182507f-1901-528d-a8b5-267190c114db",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Render comes first as the next SkillPilot tool."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:44:02.500Z",
+   "endedAt": "2026-12-24T15:45:38.625Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:45:39.499Z",
+   "endedAt": "2026-12-24T15:48:20.938Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:56:30.779Z",
+   "endedAt": "2026-12-24T15:58:31.180Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 9,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T19:02:39.796Z",
+   "endedAt": "2026-12-24T19:07:31.863Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e5aefd51-2de4-590c-903f-286d043a8c30": "Radikalische Substitution mechanistisch darstellen",
+  "3be2d0b7-c22f-57d4-886a-10fc04a629f5": "Radikalische Substitution nachvollziehen",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+  "05f54d2e-cad9-53c2-8adc-cb77ac8b916e": "Eine Fuge für die neue Turnhalle",
+  "e9d34f34-2a43-5cc7-bcca-1d08e057531d": "Aminosäuren über Säure-Base-Verhalten erklären",
+  "3de28598-672f-5753-8a45-8f559c2f9dc2": "Funktionelle Gruppen qualitativ nachweisen",
+  "8182507f-1901-528d-a8b5-267190c114db": "Was der Lieferschein verschweigt",
+  "197bc2c5-835e-59e7-9263-5684e89799cc": "Peptidbindungen erklären",
+  "ffec1761-c954-5b5d-a0cf-4c8367f91705": "2-Aminocarbonsäuren systematisch benennen",
+  "b47d542d-c2d7-5554-95dc-10b47ab622ab": "Aminocarbonsäuren nach Restfunktionalität klassifizieren",
+  "065d764c-daec-5d35-95da-3e922d2029c7": "Proteinstruktur und Faltung",
+  "058dca74-1b57-5eb3-9c94-1c7b6cc795ad": "Proteinlöslichkeit und Denaturierung erklären",
+  "c5aa6f14-b004-5afd-a8da-9d243785d674": "Ein Enzym auf Reisen",
+  "515fcd16-1988-5e2c-9c96-0a44135aa243": "Fracht aus dem All",
+  "8872d828-a025-5e45-af74-3d84caedfb73": "Proteinshake und Denaturierung",
+  "e1373c2e-d291-517b-88a7-a1c8a344dc7f": "Ein Fass, das grün leuchtet",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 1.6278,
+  "learnerUsd": 0.7267,
+  "totalUsd": 2.3545
+ },
+ "startedAt": "2026-12-24T15:44:02.500Z",
+ "finishedAt": "2026-12-24T19:07:31.863Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Hi [name]! Du lernst gerade Chemie (Grundkurs, Oberstufe). Zurzeit ist kein Lernziel aktiv, und du kannst eines davon auswählen:\n\n1. **Radikalische Substitution mechanistisch darstellen**: Du stellst die Kettenreaktion mit Start, Kettenfortpflanzung und Kettenabbruch dar und kennzeichnest die Radikale.\n2. **Radikalische Substitution nachvollziehen**: Du erläuterst die Bromierung eines Alkans und stellst die Zwischenstufen mit geeigneten Modellen dar.\n3. **Halogenkohlenwasserstoffe quellenkritisch bewerten**: Du beurteilst mit eigenen Quellen, ob der Nutzen die Folgen für Mensch und Umwelt aufwiegt.\n4. **Funktionelle Gruppen qualitativ nachweisen**: Du wählst Nachweisreaktionen aus, führst sie durch und deutest sie, zum Beispiel für Alkene, Alkohole, Aldehyde, Ketone, Carbonsäuren und Ester.\n5. **Aminosäuren über Säure-Base-Verhalten erklären**: Du erklärst die pH-abhängigen Ladungszustände und das amphotere Verhalten anhand von Strukturformeln.\n\nWenn du mit der radikalischen Substitution einsteigen willst, passt Ziel 2 gut als Grundlage für Ziel 1. Welches Ziel möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5aefd51-2de4-590c-903f-286d043a8c30"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Render comes first as the next SkillPilot tool.",
+    "Dein aktives Lernziel: Radikalische Substitution nachvollziehen\n\nVorab: In dieser Einheit sind 1 Lernkarte zur Wiederholung fällig (Atombau und Bindung). Wenn du sie zuerst durchgehen möchtest, sag Bescheid. Sonst starten wir direkt mit dem Thema.\n\n**Der Einstieg:** Eine Lehrkraft gibt in zwei Gläser Hexan mit etwas Brom. Ein Glas wird in Alufolie gewickelt, das andere kommt unter eine Lampe. Nach ein paar Minuten ist das beleuchtete Glas farblos, das dunkle noch braun.\n\n**Warum reagiert Brom mit einem Alkan erst im Licht?** Was vermutest du? Was könnte das Licht im Brommolekül oder im Hexan bewirken?\n\nSchreib einfach deine Idee auf, auch wenn sie noch unsicher ist. Wenn dir das Thema neu ist, erkläre ich es dir gern direkt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e5aefd51-2de4-590c-903f-286d043a8c30"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das Licht die Energie liefert, um das Brommolekül in zwei einzelne Bromatome zu spalten, weil die Bindung zwischen den beiden Bromatomen ja eher schwach ist. Diese Atome sind dann ziemlich reaktiv und greifen das Hexan an. Stimmt das ungefähr?",
+   "coach": [
+    "Ja, das stimmt. Die Br–Br-Bindung ist mit etwa 193 kJ/mol deutlich schwächer als eine C–H-Bindung mit rund 413 kJ/mol. Sichtbares Licht liefert höchstens etwa 300 kJ/mol. Es spaltet also nur das Brommolekül und lässt das Hexan heil. Im Dunkeln entstehen so keine Bromatome, und die Reaktion beginnt nicht.\n\nDabei entstehen zwei Bromatome mit je einem einzelnen Elektron. Chemiker nennen solche Teilchen **Radikale**. Man schreibt:\n\nBr–Br → 2 Br· (Start, durch Licht)\n\nDein „greifen das Hexan an“ lässt sich noch genauer fassen. Dazu gehören zwei Schritte, die sich wiederholen (**Kettenfortpflanzung**):\n\n1. Br· + C₆H₁₄ → HBr + C₆H₁₃·\n2. C₆H₁₃· + Br₂ → C₆H₁₃Br + Br·\n\nIm ersten Schritt entreißt das Bromatom dem Hexan ein H-Atom. Es entstehen HBr und ein Hexylradikal. Das Hexylradikal holt sich im zweiten Schritt ein Bromatom aus Br₂. Dabei entsteht das Produkt Bromhexan und wieder ein Bromatom, und die Kette läuft weiter.\n\n**Eine Frage an dich:** Das Hexylradikal ist nur ein Zwischenteilchen. Es hat ein C-Atom mit einem einzelnen Elektron, zum Beispiel am zweiten C-Atom: CH₃–ĊH–CH₂–CH₂–CH₂–CH₃.\n- Wie viele Bindungen hat dieses C-Atom?\n- Trägt das Teilchen eine Ladung? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das C-Atom hat drei Bindungen: zwei zu C-Atomen und eine zu einem H-Atom, dazu die zwei C–C-Bindungen und die C–H-Bindung also insgesamt 3 Bindungen. Also fehlt eine Bindung, und stattdessen sitzt dort das einzelne Elektron. Es hat damit nur 7 statt 8 Valenzelektronen.\n\nDas Teilchen trägt keine Ladung. Das C-Atom hat 3 Bindungselektronen (je eins von sich pro Bindung) plus das einzelne Elektron, also 4 Valenzelektronen. Das entspricht der Zahl der Valenzelektronen eines neutralen C-Atoms, also ist es neutral. Ein Radikal ist deshalb nicht dasselbe wie ein Ion.",
+   "coach": [
+    "Beides stimmt.\n\n- **Bindungen:** Das C-Atom hat drei Bindungen (C–C, C–C und C–H) und das einzelne Elektron. Mit 6 Bindungselektronen und dem einzelnen Elektron kommt es auf 7 Elektronen in seiner Schale. Das ist ein Elektron weniger als das Oktett, und deshalb ist das Radikal so reaktiv.\n- **Ladung:** Dein Elektronenzählen ist genau richtig. Mit 4 zugeordneten Valenzelektronen ist das C-Atom neutral, und ein Radikal ist kein Ion. Das Radikal ist neutral, weil mit dem H-Atom ein Proton und ein Elektron wegging.\n\n**Jetzt kommt die Anwendung.** Du erklärst den Mechanismus selbst, an einem neuen Beispiel.\n\nIn einem Kolben sind Propan, CH₃–CH₂–CH₃, und Brom.\n- Im Dunkeln bleibt das Gemisch braun.\n- Im Licht wird es farblos, und feuchtes Indikatorpapier an der Öffnung wird rot.\n- Es entstehen zwei verschiedene Brompropane. Bei rund 97 % davon sitzt das Bromatom in der Mitte.\n- Außerdem findet man Spuren eines Alkans mit sechs C-Atomen.\n\n1. Erläutere in Teilgleichungen, wie das Hauptprodukt entsteht: Start und die zwei Schritte der Kettenfortpflanzung. Kennzeichne jedes Radikal mit einem Punkt.\n2. Beschreib das Alkylradikal auf diesem Weg: An welchem C-Atom sitzt das Elektron, wie viele Bindungen hat es, und trägt es eine Ladung?\n3. Welches zweite Alkylradikal muss es geben? Welches Alkan mit sechs C-Atomen erwartest du vor allem? Begründe und gib die Halbstrukturformel an.\n4. Jemand sagt: „Propan und Brom tauschen beim Zusammenstoß in einem einzigen Schritt zwei Atome aus, Radikale braucht man dafür nicht.“ Welche Beobachtungen passen auch dazu, welche nicht?\n\nDu kannst gern Schritt für Schritt antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mechanismus zum Hauptprodukt (2-Brompropan)**\n\nStart (Licht): Br–Br → 2 Br·\n\nKettenfortpflanzung:\n- Schritt 1: Br· + CH₃–CH₂–CH₃ → HBr + CH₃–ĊH–CH₃\n- Schritt 2: CH₃–ĊH–CH₃ + Br₂ → CH₃–CHBr–CH₃ + Br·\n\nDas HBr erklärt, warum das feuchte Indikatorpapier rot wird: HBr löst sich im Wasser und bildet eine saure Lösung. Das Brom wird verbraucht, deshalb wird das Gemisch farblos.\n\n**2. Das Alkylradikal**\n\nDas Elektron sitzt am mittleren C-Atom (C2). Dieses C-Atom hat drei Bindungen (zwei C–C und eine C–H) plus das einzelne Elektron. Es hat also 7 Elektronen in der Schale, nicht 8. Zählt man 3 Bindungselektronen plus das einzelne Elektron, kommt man auf 4 Valenzelektronen, das entspricht einem neutralen C-Atom. Das Radikal trägt also keine Ladung.\n\n**3. Zweites Radikal und Alkan mit sechs C-Atomen**\n\nDas zweite Radikal entsteht, wenn das Br· ein H-Atom von einem endständigen C-Atom entreißt: CH₃–CH₂–ĊH₂ (Propyl-1-Radikal). Daraus entsteht 1-Brompropan, das Nebenprodukt mit etwa 3 %.\n\nFür das Alkan mit sechs C-Atomen (Kettenabbruch) erwarte ich vor allem die Kombination zweier Isopropylradikale, weil dieses Radikal viel häufiger vorkommt:\n\nCH₃–ĊH–CH₃ + CH₃–ĊH–CH₃ → (CH₃)₂CH–CH(CH₃)₂\n\nDas ist 2,3-Dimethylbutan, Halbstrukturformel: CH₃–CH(CH₃)–CH(CH₃)–CH₃. Beide Radikale verlieren ihr einzelnes Elektron und bilden zusammen eine neue C–C-Bindung. Damit sind keine Radikale mehr da, und die Kette bricht ab. Nur Spuren entstehen, weil Radikale selten aufeinandertreffen, denn ihre Konzentration ist sehr klein.\n\n**4. Die Aussage „ein einziger Schritt, keine Radikale\"**\n\nPassend dazu wären:\n- Das Gemisch wird farblos und HBr entsteht (Indikatorpapier wird rot). Die Produkte würden auch bei einem Atomaustausch entstehen.\n- Es entstehen Brompropane. Auch das ließe sich über einen Austausch erklären.\n\nNicht dazu passen:\n- Im Dunkeln passiert nichts. Bei einem einfachen Zusammenstoß würde die Reaktion auch ohne Licht langsam ablaufen. Das Licht wird gebraucht, um Br₂ in Radikale zu spalten.\n- Das Alkan mit sechs C-Atomen. Bei einem reinen Atomaustausch könnten zwei Propylgruppen nicht verknüpft werden. Dieses Produkt zeigt, dass Radikale mit einem einzelnen Elektron existieren und sich bei Begegnung verbinden.\n- Das Verhältnis 97 % zu 3 % ist ebenfalls schwer mit einem einfachen Austausch zu erklären. Mit dem Radikalmechanismus lässt es sich erklären: Das sekundäre Radikal (Elektron am mittleren C-Atom) entsteht bevorzugt.\n\nIch bin mir bei der Begründung zum 97:3-Verhältnis nicht ganz sicher. Warum ist das Radikal am mittleren C-Atom eigentlich stabiler oder bevorzugt?",
+   "coach": [
+    "Das Lernziel **Radikalische Substitution nachvollziehen** ist gemeistert und gespeichert. Gut gemacht!\n\n**Was du gezeigt hast:**\n- Du hast Start, Kettenfortpflanzung und Kettenabbruch sauber in Teilgleichungen geschrieben und alle Radikale gekennzeichnet.\n- Du hast das mittlere Propylradikal richtig beschrieben: drei Bindungen, ein ungepaartes Elektron, keine Ladung. Daraus hast du 2,3-Dimethylbutan abgeleitet.\n- Du hast gut begründet, warum das Licht und das C₆-Alkan gegen einen Ein-Schritt-Austausch sprechen. Entfärbung und rotes Papier passen dagegen zu beiden Erklärungen.\n\n**Zu deiner Frage nach dem 97:3-Verhältnis:** Das ist eher eine Zusatzfrage und kein Teil des Ziels. Die Kurzantwort ist: Am mittleren (sekundären) C-Atom ist das Radikal stabiler, weil die beiden Alkylgruppen das Elektronendefizit etwas ausgleichen. Außerdem ist die C–H-Bindung dort schwächer. Das Verhältnis allein spricht daher nicht gegen den Ein-Schritt-Austausch, denn auch der könnte eine Vorliebe für das mittlere C-Atom haben. Der Lichtbedarf und das C₆-Alkan sind die überzeugenderen Belege.\n\n**Wie geht es weiter?** 1 Lernkarte aus der Einheit „Atombau und Bindung“ ist fällig. Wir können sie als Nächstes machen und danach ein neues Ziel auswählen. Passt das, oder möchtest du noch Fragen zur radikalischen Substitution klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e5aefd51-2de4-590c-903f-286d043a8c30"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit und liegt jetzt im Lernkarten-Bereich. Wenn du sie bearbeitet hast, schreib mir „fertig“. Danach suchen wir dein nächstes Lernziel aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-q1",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Die Lernkarten sind erledigt, es ist jetzt keine Karte mehr fällig.\n\nAls Nächstes stehen diese Lernziele zur Wahl:\n\n1. **Radikalische Substitution mechanistisch darstellen**: Du stellst die Kettenreaktion mit Start, Kettenfortpflanzung und Kettenabbruch dar und kennzeichnest die Radikale. Das passt direkt zu dem, was du gerade gemacht hast.\n2. **Halogenkohlenwasserstoffe quellenkritisch bewerten**: Du beurteilst mit eigenen Quellen Nutzen und Folgen von Halogenkohlenwasserstoffen.\n3. **Funktionelle Gruppen qualitativ nachweisen**: Du wählst Nachweisreaktionen aus, führst sie durch und deutest sie.\n4. **Aminosäuren über Säure-Base-Verhalten erklären**: Du erklärst Ladungszustände und amphoteres Verhalten.\n\nIch würde Ziel 1 empfehlen, weil es auf deinem frischen Wissen aufbaut. Welches möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e5aefd51-2de4-590c-903f-286d043a8c30"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Radikalische Substitution mechanistisch darstellen\n\nDu kennst die Bausteine schon vom Brom und Hexan. Jetzt stellst du die ganze Kettenreaktion selbst übersichtlich dar, diesmal mit **Ethan und Chlor**.\n\nEin Kolben enthält Ethan, C₂H₆, und Chlor. Fällt Licht darauf, entsteht Chlorethan, C₂H₅Cl.\n\n1. Stell die Kettenreaktion in Teilgleichungen dar. Gib die Startreaktion, die zwei Schritte der Kettenfortpflanzung und mindestens einen Kettenabbruch an. Kennzeichne jedes Radikal mit einem Punkt.\n2. Welches Alkan erwartest du in Spuren? Begründe kurz.\n3. Zähl die beiden Schritte der Kettenfortpflanzung zusammen. Was bleibt übrig?\n4. Auch Chlorethan enthält noch H-Atome. Ist genug Chlor da, reagiert es im Licht weiter zu C₂H₄Cl₂. Stell die zwei Schritte dafür auf. Welche beiden Isomere sind möglich?\n\nDu kannst Schritt für Schritt antworten. Wenn dir etwas unklar ist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! „Radikalische Substitution nachvollziehen“ ist gespeichert. Beim Weitermachen steht „Radikalische Substitution mechanistisch darstellen“ mit der Ethan-Aufgabe bereit. Starte dafür auf skillpilot.com über „Lernen starten“ eine neue Lernsitzung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Radikalische Substitution mechanistisch darstellen\n\nErdgasrohre halten jahrzehntelang, weil Methan, CH₄, kaum reagiert. Auch ein Gemisch aus Methan und Chlor bleibt im Dunkeln unverändert. Bei hellem Licht verschwindet die gelbgrüne Farbe des Chlors, und es entstehen Chlormethan und Chlorwasserstoff. Wie das abläuft, schauen wir uns heute an.\n\nDie Reaktion läuft als **Kettenreaktion** in drei Phasen ab. Ein Punkt (·) steht für ein ungepaartes Elektron. Teilchen mit so einem Elektron heißen Radikale.\n\n1. **Start:** Licht spaltet das Chlormolekül. Jedes Atom nimmt ein Elektron des Bindungspaars mit.\n Cl₂ → 2 Cl·\n2. **Kettenfortpflanzung:** Zwei Schritte wiederholen sich.\n Cl· + CH₄ → HCl + CH₃·\n CH₃· + Cl₂ → CH₃Cl + Cl·\n Am Ende ist wieder ein Cl· da. Deshalb läuft die Kette ohne neues Licht weiter.\n3. **Abbruch:** Zwei Radikale treffen sich und bilden ein Elektronenpaar.\n 2 Cl· → Cl₂\n CH₃· + Cl· → CH₃Cl\n 2 CH₃· → C₂H₆ (nur in Spuren)\n\nEin typischer Fehler ist, Cl⁻ statt Cl· zu schreiben. Cl⁻ ist ein geladenes Ion. Cl· ist ein neutrales Atom mit einem ungepaarten Elektron.\n\n**Deine Aufgabe: Ethan und Chlor im Licht**\n\nEin Kolben enthält Ethan, C₂H₆, und Chlor. Fällt Licht darauf, entsteht Chlorethan, C₂H₅Cl.\n\n1. Stelle die Kettenreaktion in Teilgleichungen dar. Kennzeichne jedes Radikal. Schreibe dazu, was zur Startreaktion, zur Kettenfortpflanzung und zum Kettenabbruch gehört.\n2. Welches Alkan erwartest du in Spuren? Begründe das kurz.\n3. Zähle die beiden Schritte der Kettenfortpflanzung zusammen. Was bleibt übrig?\n4. Chlorethan enthält noch Wasserstoffatome. Ist genug Chlor da, reagiert es im Licht weiter zu C₂H₄Cl₂. Stelle die zwei Schritte dafür auf. Welche beiden Isomere sind möglich?\n\nProbiere es gern zuerst allein. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich den Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kettenreaktion von Ethan und Chlor**\n\n- Start: Cl₂ → 2 Cl· (Licht spaltet die Bindung, jedes Atom nimmt ein Elektron mit)\n- Kettenfortpflanzung:\n Cl· + C₂H₆ → HCl + C₂H₅·\n C₂H₅· + Cl₂ → C₂H₅Cl + Cl·\n- Kettenabbruch (zwei Radikale bilden ein Elektronenpaar):\n 2 Cl· → Cl₂\n C₂H₅· + Cl· → C₂H₅Cl\n 2 C₂H₅· → C₄H₁₀\n\n**2. Alkan in Spuren**\n\nButan, C₄H₁₀. Es entsteht, wenn sich zwei Ethylradikale treffen (2 C₂H₅· → C₄H₁₀). Das ist selten, weil Radikale nur in sehr geringer Konzentration vorliegen und meist auf viele Cl₂- oder C₂H₆-Moleküle treffen.\n\n**3. Summe der Kettenfortpflanzung**\n\nCl· + C₂H₆ → HCl + C₂H₅·\nC₂H₅· + Cl₂ → C₂H₅Cl + Cl·\n\nSumme: C₂H₆ + Cl₂ → C₂H₅Cl + HCl\nCl· und C₂H₅· stehen links und rechts und kürzen sich weg. Übrig bleibt die Gesamtgleichung der Substitution.\n\n**4. Zweite Substitution zu C₂H₄Cl₂**\n\nCl· + C₂H₅Cl → HCl + C₂H₄Cl·\nC₂H₄Cl· + Cl₂ → C₂H₄Cl₂ + Cl·\n\nMögliche Isomere:\n- 1,1-Dichlorethan: CHCl₂–CH₃ (beide Cl am selben C-Atom)\n- 1,2-Dichlorethan: CH₂Cl–CH₂Cl (an jedem C-Atom ein Cl)\n\nPrüfung: Auf beiden Seiten stehen bei der Summe C₂H₅Cl + Cl₂ → C₂H₄Cl₂ + HCl je 2 C, 5 H und 3 Cl. Das passt.",
+   "coach": [
+    "Alle Kriterien sind erfüllt, also speichere ich den Abschluss.",
+    "Das hast du sauber gelöst, und ich habe das Lernziel „Radikalische Substitution mechanistisch darstellen“ als gemeistert gespeichert.\n\n- **Teilgleichungen:** Start, beide Schritte der Kettenfortpflanzung und mehrere Abbrüche stimmen und sind ausgeglichen. Jedes Radikal ist als Cl· oder C₂H₅· gekennzeichnet. Du hast auch nicht Cl⁻ statt Cl· geschrieben.\n- **Spurenprodukt:** Butan aus zwei Ethylradikalen ist richtig. Dass Radikale nur in geringer Konzentration vorliegen, ist die passende Begründung für die Spuren.\n- **Summe der Fortpflanzung:** Die Radikale kürzen sich weg, und es bleibt C₂H₆ + Cl₂ → C₂H₅Cl + HCl übrig.\n- **Zweite Substitution:** Beide Schritte zum Dichlorethan stimmen. Beide Isomere hast du richtig benannt, 1,1- und 1,2-Dichlorethan, und die Atombilanz hast du selbst geprüft.\n\nAls Nächstes könnten wir „Aminosäuren über Säure-Base-Verhalten erklären“ angehen. Zur Wahl stehen außerdem „Halogenkohlenwasserstoffe quellenkritisch bewerten“ und „Funktionelle Gruppen qualitativ nachweisen“.\n\nPasst es dir, weiterzumachen, oder möchtest du noch bei der radikalischen Substitution bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aminosäuren über Säure-Base-Verhalten erklären\n\n**Eine Frage zum Einstieg:** Glycin, H₂N–CH₂–COOH, und Propansäure, CH₃–CH₂–COOH, sind fast gleich groß. Propansäure schmilzt bei −21 °C. Glycin bleibt fest, bis es sich über 230 °C zersetzt. Hast du eine Idee, woher der Unterschied kommt?\n\nFalls nicht, hier die Erklärung:\n\n- Die **Carboxygruppe** –COOH gibt ein Proton ab. Sie ist der Donator.\n- Die **Aminogruppe** –NH₂ hat am Stickstoff ein freies Elektronenpaar und bindet ein Proton. Sie ist der Akzeptor.\n- Beide sitzen im selben Molekül, deshalb wechselt das Proton innerhalb des Moleküls:\n H₂N–CH₂–COOH → H₃N⁺–CH₂–COO⁻\n\nDas ist ein **Zwitterion**. Es trägt eine positive und eine negative Ladung, und die Summe ist null. Im Pulver ziehen sich die Zwitterionen wie in einem Salz an. Darum schmilzt Glycin so spät.\n\nDas Zwitterion ist nicht ungeladen. Beide Ladungen sind da. Im elektrischen Feld bleibt es nur liegen, weil beide Pole gleich stark an ihm ziehen.\n\nDer pH-Wert bestimmt, welche Form überwiegt:\n- **Sauer (kleiner pH):** –COO⁻ nimmt ein Proton auf, die Gesamtladung ist +1.\n H₃N⁺–CH₂–COO⁻ + H₃O⁺ → H₃N⁺–CH₂–COOH + H₂O\n- **Basisch (großer pH):** –NH₃⁺ gibt ein Proton ab, die Gesamtladung ist −1.\n H₃N⁺–CH₂–COO⁻ + OH⁻ → H₂N–CH₂–COO⁻ + H₂O\n\nDasselbe Teilchen ist also einmal Akzeptor und einmal Donator. Es ist ein Ampholyt und verhält sich amphoter. Beim **isoelektrischen Punkt** gleichen sich die Ladungen im Mittel aus. Für Glycin liegt er bei pH 6,0.\n\n**Aufgabe: Ein Fleck auf feuchtem Papier**\n\nValin ist eine Aminosäure aus Erbsen und Käse. Ohne Ladungen geschrieben hat ihr Molekül die Formel (CH₃)₂CH–CH(NH₂)–COOH. Bei pH 6,0 gleichen sich ihre Ladungen im Mittel aus.\n\nEin Labor tränkt einen Papierstreifen mit Lösung von pH 2, einen mit pH 6 und einen mit pH 11. Auf jeden kommt ein Tropfen Valinlösung. Dann legt das Labor an die Enden der Streifen eine Spannung an. Zum Schluss macht ein Sprühmittel das farblose Valin als Fleck sichtbar.\n\n1. Schreibe für jeden Streifen das überwiegende Teilchen und seine Gesamtladung auf. Wandert der Fleck zum Pluspol, zum Minuspol oder gar nicht?\n2. Das Teilchen vom Streifen mit pH 6 kann als Säure und als Base reagieren. Stelle dafür zwei Gleichungen auf, eine mit OH⁻ und eine mit H₃O⁺. Welche Gruppe des Valins ist dabei Donator, welche Akzeptor?\n3. Jemand löst Valin in viel Salzsäure und tropft dann Natronlauge dazu, bis die Lösung stark basisch ist. Wie viele OH⁻-Ionen verbraucht dabei ein einzelnes Valinteilchen? Kann noch mehr Natronlauge ihm ein weiteres Proton nehmen?\n\nVersuch es gern zuerst allein. Wenn du bei einem Schritt unsicher bist, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Halogenkohlenwasserstoffe quellenkritisch bewerten\n\nDu hast zweimal „weiter“ geschrieben, ohne eines der beiden Themen zu wählen. Ich habe deshalb mit dem ersten begonnen. „Funktionelle Gruppen qualitativ nachweisen“ kannst du jederzeit stattdessen wählen.\n\n**Der Einstieg:** Eine Haarspraydose aus den 1970ern wirbt mit „Ungiftig und nicht brennbar“. Der Satz stimmt. Das Treibgas war ein FCKW, zum Beispiel CCl₂F₂, und trotzdem ist es heute verboten. Warum?\n\nBei jedem Halogenkohlenwasserstoff stellst du drei Fragen:\n1. Wozu braucht man den Stoff?\n2. Was bewirkt er bei Menschen und in der Umwelt, wenn er freikommt?\n3. Womit ist das belegt?\n\n**Das Beispiel FCKW:**\n- Der Nutzen war echt. FCKW brennen nicht, sind nicht giftig und ersetzten giftige Kühlmittel.\n- Genau diese Reaktionsträgheit wurde zum Problem. Am Boden baut sie nichts ab, also steigen sie bis in die Ozonschicht.\n- Dort spaltet UV-Licht ein Chloratom ab. Es zerstört in einer Kettenreaktion sehr viele Ozonmoleküle:\n  Cl· + O₃ → ClO· + O₂\n  ClO· + O → Cl· + O₂\n- Das Chloratom wird dabei zurückgebildet. Am Boden kommt mehr UV-Licht an, und das Hautkrebsrisiko steigt.\n\n**Wem glaubst du?**\n- Der Hersteller will Spray verkaufen. Sein Satz ist nicht falsch, er beantwortet nur eine andere Frage: ob das Gas dem schadet, der sprüht.\n- Zur Ozonschicht ist die Fachveröffentlichung von Molina und Rowland (Nature, 1974) die bessere Quelle. Sie legt Messwerte und Rechnung offen, sodass andere sie nachprüfen können.\n\n**Wie du belegst:**\n- Wörtliches steht unverändert in Anführungszeichen, mit Quelle. Beispiel: „These compounds are chemically inert“ (M. J. Molina, F. S. Rowland: Stratospheric sink for chlorofluoromethanes: chlorine atom-catalysed destruction of ozone. Nature, 28. Juni 1974, S. 810).\n- Gibst du es mit eigenen Worten wieder, fallen die Anführungszeichen weg, die Quelle bleibt.\n\n**Abwägen:**\n- Haarspray geht auch mit einer Pumpflasche. Hier wiegt der Schaden, der Jahrzehnte bleibt, schwerer.\n- Für manche Asthmasprays fehlte lange ein Ersatz, deshalb blieben FCKW dort noch Jahre erlaubt. Die Tatsachen sind dieselben, nur wiegt der Nutzen schwerer.\n- Der typische Fehler ist der Schluss von „ungiftig“ auf „harmlos“.\n\n**Deine Aufgabe: Ein nützlicher Stoff mit Folgen**\n\nWähle einen dieser Stoffe:\n- Tetrachlorethen in der Textilreinigung\n- Tetrafluorethan (R 134a) in der Klimaanlage von Autos\n- DDT gegen Mücken, die Malaria übertragen\n\n1. Recherchiere selbst. Welche Eigenschaft macht den Stoff für diesen Zweck nützlich? Was bewirkt er bei Menschen und was in der Umwelt, wenn er freikommt?\n2. Stütze dich auf mindestens zwei echte Quellen, von denen keine nur die andere wiedergibt. Nenne zu jeder Verfasser oder herausgebende Stelle, Titel, Datum und Adresse. Fehlt das Datum, nenne den Tag, an dem du die Quelle gelesen hast. Schreib aus jeder Quelle einen Satz wörtlich ab, auf den du dich stützt, und kennzeichne ihn als Zitat. Die Antwort eines Chatbots zählt nicht als Quelle.\n3. Prüf die Quellen: Wer spricht, mit welcher Absicht, und womit ist die Aussage belegt? Welcher traust du bei welcher Frage mehr?\n4. Wäge zum Schluss ab: Soll man den Stoff für diesen Zweck weiter verwenden? Zeig, was Tatsache ist und wie viel sie für dich zählt.\n\nWenn du Fragen zum Einstieg hast oder erst über die Wahl des Stoffs sprechen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3de28598-672f-5753-8a45-8f559c2f9dc2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halogenkohlenwasserstoffe quellenkritisch bewerten\n\nWillkommen zurück. Falls du an diesem Ziel schon gearbeitet hast: Was hast du davon bereits allein gelöst?\n\n**Der Einstieg**\n\nEine Spraydose aus den 1970ern wirbt: „Ungiftig und nicht brennbar.“ Der Satz ist erfunden, solche Dosen gab es wirklich. Das Gas war ein FCKW, zum Beispiel CCl₂F₂. Das ist Methan, bei dem Chlor- und Fluoratome alle Wasserstoffatome ersetzen. Die Werbung hatte recht, und trotzdem ist das Gas heute verboten. Warum?\n\n- **Nutzen:** FCKW brennen nicht und vergiften den nicht, der sie einatmet. In Kühlschränken lösten sie giftige Gase ab.\n- **Folge:** Sie reagieren mit fast nichts. Unten baut sie nichts ab, also steigen sie bis in die Ozonschicht. Dort spaltet UV-Licht ein Chloratom ab, das Ozon abbaut:\n  Cl· + O₃ → ClO· + O₂\n  ClO· + O → Cl· + O₂\n  Am Ende ist das Chloratom wieder da. Ein einziges zerstört so sehr viele Ozonmoleküle. Am Boden kommt mehr UV-Licht an, und das Risiko für Hautkrebs steigt.\n- **Quellen:** Der Hersteller will verkaufen. Sein Satz ist nicht falsch, er beantwortet nur eine andere Frage, nämlich ob das Gas dem schadet, der sprüht. Zur Ozonschicht legten Molina und Rowland 1974 in *Nature* Messwerte und Rechnung offen, sodass andere sie nachprüfen konnten. Bei dieser Frage zählt ihre Arbeit mehr.\n- **Belegen:** Wörtliches steht unverändert in Anführungszeichen, zum Beispiel „These compounds are chemically inert“ (M. J. Molina, F. S. Rowland: *Stratospheric sink for chlorofluoromethanes…*, Nature, 28. Juni 1974, S. 810). Gibst du es mit eigenen Worten wieder, fallen die Anführungszeichen weg, die Quelle bleibt.\n- **Abwägen:** Haarspray geht auch mit einer Pumpe. Ein Schaden, der Jahrzehnte bleibt, wiegt für mich schwerer. Für manche Asthmasprays fehlte lange ein Ersatz, dort blieben FCKW noch Jahre erlaubt. Die Tatsachen sind dieselben, nur wiegt der Nutzen schwerer. Typischer Fehler: von „ungiftig“ auf „harmlos“ zu schließen.\n\n**Deine Aufgabe: Ein nützlicher Stoff mit Folgen**\n\nWähle einen Stoff:\n- Tetrachlorethen in der Textilreinigung,\n- Tetrafluorethan (R 134a) in der Auto-Klimaanlage oder\n- DDT gegen Malaria-Mücken.\n\n1. Recherchiere selbst. Welche Eigenschaft macht den Stoff für den Zweck nützlich? Was bewirkt er bei Menschen und was in der Umwelt, wenn er freikommt?\n2. Nutze mindestens zwei echte Quellen, von denen keine nur die andere wiedergibt. Nenne zu jeder Verfasser oder herausgebende Stelle, Titel, Datum und Adresse. Fehlt das Datum, nenne den Tag, an dem du sie gelesen hast. Die Antwort eines Chatbots zählt nicht als Quelle.\n3. Schreib aus jeder Quelle einen Satz wörtlich ab, auf den du dich stützt, und kennzeichne ihn als Zitat.\n4. Prüf die Quellen: Wer spricht, mit welcher Absicht, und womit ist die Aussage belegt? Welcher traust du bei welcher Frage mehr?\n5. Wäge zum Schluss ab: Soll man den Stoff für diesen Zweck weiter verwenden? Zeig, was Tatsache ist und wie viel sie für dich zählt.\n\nWenn du vorher Fragen hast oder die Erklärung noch einmal anders hören möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3de28598-672f-5753-8a45-8f559c2f9dc2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": "38"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe (vollständig, alle Teilaufgaben in dieser einen Nachricht)**\n\nIch wähle **DDT gegen Malaria-Mücken**.\n\n**1. Eigenschaften und Wirkung**\n- **Nutzen:** DDT ist ein chlorierter Kohlenwasserstoff, ein Kontaktgift für Insekten, das auf deren Nervensystem wirkt. Es ist sehr stabil, bleibt also lange auf Wänden wirksam, und es ist billig. Beim Innenraumsprühen reicht deshalb eine seltene Anwendung.\n- **Mensch:** Die akute Giftigkeit ist für Menschen eher gering. Bei Langzeitbelastung gibt es aber Hinweise auf Schäden, und DDT gilt als wahrscheinlich krebserregend.\n- **Umwelt:** DDT ist schlecht wasserlöslich, aber fettlöslich und kaum abbaubar. Es reichert sich im Fettgewebe an und steigt in der Nahrungskette auf. Bei Greifvögeln führte das zu dünneren Eierschalen und zu Bestandseinbrüchen. Das ist dasselbe Muster wie bei den FCKW: Weil der Stoff so stabil ist, bleibt er lange in der Umwelt.\n\n**2. und 3. Quellen und Zitate**\nHier muss ich ehrlich sein. Ich kann gerade nicht im Internet recherchieren und habe keine Quelle vor mir. Einen Satz „wörtlich\" abzuschreiben, wäre erfunden, und Adressen und Daten genauso. Das möchte ich nicht tun. Ich würde diese zwei unabhängigen Arten von Quellen nutzen:\n- (a) den Text der Stockholmer Konvention über persistente organische Schadstoffe, herausgegeben vom Sekretariat der Konvention. Er enthält das Verbot von DDT und die Ausnahme für die Malariabekämpfung.\n- (b) eine Veröffentlichung der Weltgesundheitsorganisation (WHO) zum Innenraumsprühen gegen Malaria.\n\nWörtliche Zitate, Titel, Datum und Adresse müsste ich nach dem Lesen nachtragen. Diese Teilaufgabe ist bei mir deshalb nicht erfüllt.\n\n**4. Quellenprüfung (aus dem, was ich über die Quellen weiß)**\n- **Stockholmer Konvention:** Hier sprechen Staaten, die sich nach Verhandlungen auf Regeln geeinigt haben. Die Absicht ist Umwelt- und Gesundheitsschutz. Die Aussagen stützen sich auf wissenschaftliche Gutachten. Bei der Frage nach den Umweltfolgen traue ich ihr mehr.\n- **WHO:** Sie will vor allem Malariatote verhindern. Ihre Aussagen stützen sich auf Studien zur Wirksamkeit. Bei der Frage, wie gut DDT Mücken bekämpft und wie viele Todesfälle es verhindert, traue ich ihr mehr.\n- Die beiden Quellen widersprechen sich nicht. Sie beantworten verschiedene Fragen, ähnlich wie bei „ungiftig\" und „ozonschädlich\".\n\n**5. Abwägung**\n- **Tatsachen:** DDT wirkt gegen Mücken und ist billig. Es ist persistent und reichert sich in der Nahrungskette an. Es schadet Tieren nachweislich, und für den Menschen besteht ein Verdacht auf Langzeitschäden. Mücken können außerdem resistent werden.\n- **Gewichtung:** Malaria tötet jedes Jahr sehr viele Menschen, vor allem Kinder. Das wiegt für mich schwer. Beim Innenraumsprühen gelangt weniger DDT in die Umwelt als bei großflächigem Versprühen auf Feldern.\n- **Ergebnis:** Ich bin für eine eng begrenzte Verwendung, nur im Innenraum, wo es keine gleich wirksamen und bezahlbaren Alternativen gibt. Landwirtschaftlich würde ich es nicht verwenden. Sobald Alternativen da sind, sollte man DDT ersetzen. Dieses Urteil ist eine Wertung und keine Tatsache.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Danke für die ehrliche Abgabe. Dass du keine Quellen erfunden hast, ist genau richtig. Wörtliche Zitate, Adressen und Daten zu erfinden, wäre bei diesem Ziel der schwerste Fehler.\n\n**Was gelungen ist**\n- **Nutzen, Mensch, Umwelt (Kriterium 1):** Das ist stark. Du nennst die nützliche Eigenschaft (stabil, billig, seltene Anwendung) und je eine Folge für Menschen und Umwelt. Die Anreicherung in der Nahrungskette und die dünnen Eierschalen verbindest du mit der Stabilität. Die Folgen nennst du allerdings noch ohne Beleg.\n- **Quellenprüfung (Teil von Kriterium 2):** Du fragst bei beiden Quellenarten, wer spricht und mit welcher Absicht. Du ordnest zu, welcher du bei welcher Frage mehr traust, und erkennst, dass beide verschiedene Fragen beantworten. Das ist der Kern der Aufgabe.\n- **Abwägung (Kriterium 3):** Du trennst Tatsachen sauber von deiner Gewichtung, und du benennst dein Urteil selbst als Wertung.\n\n**Was noch fehlt**\nZwei echte, geprüfte Quellen mit Verfasser oder herausgebender Stelle, Titel, Datum und Adresse, und aus jeder ein wörtliches, als Zitat gekennzeichnetes Satz. Auch deine Quellenprüfung beruht bisher auf dem, was du über die Quellen weißt, nicht auf dem, was du gelesen hast. Deshalb speichere ich das Ziel noch nicht.\n\n**Nächster Schritt**\nDas lässt sich ohne mein Zutun nachholen:\n1. Lies die beiden Quellen, die du nennst: den Text der Stockholmer Konvention und die WHO-Veröffentlichung zum Innenraumsprühen. Du kannst auch zwei andere unabhängige Quellen wählen, etwa eine Fachstelle für Umweltschutz.\n2. Gib zu jeder an: Verfasser oder herausgebende Stelle, Titel, Datum und Adresse. Fehlt das Datum, nenne den Tag, an dem du sie gelesen hast.\n3. Schreib aus jeder einen Satz wörtlich ab, auf den du dich stützt, und kennzeichne ihn mit Anführungszeichen und Quellenangabe. Wie bei Molina und Rowland steht dann die Quelle direkt am Zitat.\n4. Prüf anhand dessen, was du gelesen hast: Wird deine Aussage zur Giftigkeit für Menschen oder zur Anreicherung in der Umwelt dort belegt? Womit? Oder war das bisher nur dein Vorwissen? Stimmt etwas nicht mit dem überein, was du geschrieben hast, korrigiere es.\n\nDu brauchst nicht noch einmal alles zu schreiben. Schick mir nur Quellenangaben, Zitate und die kurze Prüfung. Dann reicht das für die Bewertung, weil Teil 1 und 5 schon überzeugen. Wenn du beim Finden oder Zitieren Fragen hast, helfe ich dir gern."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 19.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich kann das Ziel noch nicht speichern, denn die Quellenbelege fehlen noch. Du kannst nur dort weitermachen, wo die Lücke ist.\n\nDafür brauche ich von dir:\n1. **Zwei echte Quellen**, die du selbst gelesen hast und von denen keine nur die andere wiedergibt. Zu jeder gehören Verfasser oder herausgebende Stelle, Titel, Datum und Adresse. Fehlt das Datum, nenne den Tag, an dem du sie gelesen hast.\n2. **Ein wörtliches Zitat** aus jeder Quelle, in Anführungszeichen und mit Quellenangabe.\n3. **Eine kurze Prüfung:** Belegen die Quellen deine Aussagen zu Menschen und Umwelt, oder kam das bisher aus deinem Vorwissen? Wenn etwas nicht übereinstimmt, korrigiere es.\n\nTeil 1 und die Abwägung musst du nicht wiederholen.\n\nFalls du vorher Hilfe brauchst, zum Beispiel bei der Frage, wo du die Stockholmer Konvention und die WHO-Veröffentlichung findest oder wie du ein Zitat sauber angibst, sag es mir. Ich gebe dir dann Hinweise, ohne dir die Quellenarbeit abzunehmen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich kann hier keine Quellen aufrufen oder lesen, und ich möchte keine Titel, Adressen oder Zitate erfinden. Deshalb lasse ich dieses Lernziel offen, bis ich die Quellen wirklich gelesen habe. Ich möchte jetzt mit einem anderen Lernziel weitermachen.",
+   "coach": [
+    "Alles klar. Das Ziel zu den Halogenkohlenwasserstoffen bleibt offen. Wenn du die Quellen gelesen hast, kommst du damit zurück.\n\nDein aktives Lernziel: Funktionelle Gruppen qualitativ nachweisen\n\n**Die Aufgabe:** Im Schrank stehen fünf klare Flüssigkeiten ohne Etikett, A bis E. Auf der Liste stehen Propan-1-ol, Propanal, Propanon, Propansäure und Hex-1-en. Eine Probe zeigt dir nie einen ganzen Stoff, sondern nur eine Gruppe im Molekül.\n\n| Probe | Befund | spricht an auf |\n| --- | --- | --- |\n| Natron | Gasblasen | Carbonsäure, auch andere Säuren |\n| DNPH-Lösung | gelber Niederschlag | Aldehyd und Keton |\n| Fehling-Probe | rotbrauner Niederschlag | Aldehyd |\n| Bromwasser | braune Farbe verschwindet | C=C-Doppelbindung, auch Aldehyd |\n| Cer(IV)-Lösung | gelbe Lösung wird rot | Alkohol |\n\nBromwasser entfärbt auch einen Aldehyd, denn Brom oxidiert ihn. Deshalb kommt es auf die Reihenfolge an. Jede Probe soll etwas ausschließen.\n\nEin Beispiel für die Reihenfolge: Natron zuerst. Nur B schäumt, also ist B die Propansäure. DNPH gibt dann bei A und D einen Niederschlag, die Fehling-Probe trennt die beiden. Danach ist Bromwasser eindeutig, und der Alkohol in der letzten Flasche wird mit Cer(IV) bestätigt.\n\nEin Ester zeigt bei keiner der fünf Proben etwas. Du musst ihn zuerst mit warmer, stark alkalischer Natronlauge spalten und dann mit verdünnter Salpetersäure ansäuern. Danach zeigt die Cer(IV)-Probe den Alkohol.\n\n**Dein Einstieg:** Die meisten Proben bleiben im Fachraum. Das Ausschließen übst du daheim mit fünf Gläsern aus der Küche und zwei Proben: Natron und Povidon-Iod-Lösung aus der Apotheke. Iod färbt Wasser gelb, mit Stärke wird es blau, und Vitamin C entfärbt es.\n\nFünf Flüssigkeiten, je 200 mL Wasser mit:\n- Zuckerwasser: zwei Teelöffel Zucker\n- Stärkewasser: ein Esslöffel abgekühltes Nudelkochwasser\n- Essigwasser: vier Esslöffel klarer Tafelessig\n- Vitamin-C-Wasser: ein Teelöffel reine Ascorbinsäure\n- Wasser: ohne Zutat\n\nEine zweite Person füllt die fünf Gläser heimlich und nummeriert sie. Riechen und Schmecken gilt nicht.\n\nLege vorher fest, womit du anfängst und welche Gläser die zweite Probe brauchen. Für jede Probe nimmst du einen frischen Esslöffel in einer sauberen weißen Schale, dazu eine Messerspitze Natron oder einen Tropfen Povidon-Iod. Notiere sofort, was du siehst. Trink nichts davon. Bei Iodallergie oder einer Schilddrüsenerkrankung lässt du den Versuch weg, und sag vorher einem Erwachsenen Bescheid.\n\nWenn du den Versuch nicht machen darfst, nimm diese Beispieldaten: Mit Natron schäumen Glas 2 und Glas 3. Mit Iod wird Glas 2 farblos und Glas 4 blau, die anderen drei bleiben gelb.\n\n**Deine Fragen:**\n1. Welche Gläser kannst du zuordnen, welche nicht? Wie begründest du das?\n2. Denk dir für die übrigen Gläser eine dritte Probe aus, ohne Herd und ohne zu schmecken.\n3. Vitamin C schäumt mit Natron, sein Molekül hat aber keine Carboxygruppe. Was zeigt das Schäumen also, was nicht?\n4. Im Fachraum stehen drei weitere Flaschen ohne Etikett: Butan-1-ol, Ethansäurebutylester und Hexan. Wie findest du heraus, was wo ist? Sag zu jedem Schritt, was du erwartest.\n\nWenn du lieber erst die Erklärung noch einmal anders hören möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+      "expectedStateVersion": 38,
+      "redirect": true
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "ja",
+   "coach": [
+    "Dein aktives Lernziel: Halogenkohlenwasserstoffe quellenkritisch bewerten\n\nStell dir eine Haarspraydose aus den siebziger Jahren vor. Auf ihr steht: „Ungiftig und nicht brennbar.“ Das Gas darin war ein FCKW (Fluorchlorkohlenwasserstoff), zum Beispiel CCl₂F₂. Die Werbung hatte recht, und trotzdem ist das Gas heute verboten. Warum?\n\n**Die Idee dahinter:** Bei jedem Halogenkohlenwasserstoff suchst du Antworten auf drei Fragen:\n1. Wozu braucht man ihn?\n2. Was bewirkt er bei Menschen und in der Umwelt, wenn er freikommt?\n3. Womit ist das belegt?\n\n**Beim FCKW:**\n- **Nutzen:** FCKW brennen nicht und sind nicht giftig. In Kühlschränken lösten sie giftige Gase ab.\n- **Folge:** Sie reagieren mit fast nichts und gelangen deshalb bis in die Ozonschicht. UV-Licht spaltet dort Chloratome ab. Diese bauen in einer Kettenreaktion sehr viele Ozonmoleküle ab, denn das Chloratom entsteht jedes Mal neu:\n  Cl· + O₃ → ClO· + O₂\n  ClO· + O → Cl· + O₂\n  Am Boden kommt dann mehr UV-Licht an, und das Risiko für Hautkrebs steigt.\n- **Quellen:** Der Hersteller will Spray verkaufen. Sein Satz ist nicht falsch, er beantwortet nur eine andere Frage, nämlich ob das Gas dem schadet, der sprüht. Zur Ozonschicht legten 1974 zwei Chemiker Messwerte und Rechnung offen, sodass andere sie nachprüfen konnten. Bei dieser Frage zählt ihre Arbeit mehr.\n- **Zitieren:** Wörtliches steht unverändert in Anführungszeichen, mit Verfasser, Titel, Zeitschrift, Datum und Seite. Ein Beispiel ist „These compounds are chemically inert“ (Molina, Rowland: *Nature*, 28. Juni 1974, S. 810).\n- **Abwägen:** Die Tatsachen bleiben gleich, aber ihr Gewicht kann sich unterscheiden. Für manche Asthmasprays gab es lange keinen Ersatz, und dort blieben FCKW noch Jahre erlaubt.\n- **Typischer Fehler:** Man schließt von „ungiftig“ auf „harmlos“.\n\n**Deine Aufgabe: Ein nützlicher Stoff mit Folgen.** Wähle einen dieser Stoffe:\n- Tetrachlorethen in der Textilreinigung,\n- Tetrafluorethan (R 134a) in der Auto-Klimaanlage oder\n- DDT gegen Mücken, die Malaria übertragen.\n\nRecherchiere selbst:\n1. Welche Eigenschaft macht den Stoff für diesen Zweck nützlich? Was bewirkt er bei Menschen, und was in der Umwelt, wenn er freikommt?\n2. Stütze dich auf mindestens zwei echte Quellen, von denen keine nur die andere wiedergibt. Nenne zu jeder Verfasser oder herausgebende Stelle, Titel, Datum und Adresse. Fehlt das Datum, nenne den Tag, an dem du die Quelle gelesen hast. Schreib aus jeder Quelle einen Satz wörtlich ab und kennzeichne ihn als Zitat. Die Antwort eines Chatbots zählt nicht als Quelle, also auch meine nicht.\n3. Prüfe die Quellen: Wer spricht, mit welcher Absicht, und womit ist die Aussage belegt? Welcher traust du bei welcher Frage mehr?\n4. Wäge zum Schluss ab: Soll man den Stoff für diesen Zweck weiter verwenden? Zeig, was Tatsache ist und wie viel sie für dich zählt.\n\nSuch dir zuerst einen Stoff aus. Wenn du beim Recherchieren oder Zitieren nicht weiterkommst, frag mich einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8182507f-1901-528d-a8b5-267190c114db"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich wähle **Tetrafluorethan (R 134a) in der Auto-Klimaanlage**.\n\n**Was ich gelesen habe**\n\nQuelle 1: Umweltbundesamt (UBA), „Autoklimaanlagen mit fluorierten Kältemitteln“. Die Seite trägt den Stand „Zuletzt aktualisiert am 18.11.2026“. Adresse: https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/anwendungsbereiche-emissionsminderung/klimaanlagen-in-auto-bus-bahn/autoklimaanlagen-fluorierten-kaeltemitteln\nZitat: „etwa 1800 Tonnen des Kältemittels R134a aus Pkw-Klimaanlagen“ gelangten 2020 allein in Deutschland in die Atmosphäre.\nDie Seite nennt außerdem den Grenzwert „Treibhauspotential über 150“ aus der EU-Richtlinie 2006/40/EG, der „auch R134a“ betrifft. Als Ersatz nennt sie hauptsächlich das brennbare 1234yf.\nIn den Suchtreffern stand für das Treibhauspotenzial von R134a das 1.300- bis 1.430-Fache von CO₂. Das habe ich nur im Suchtreffer gelesen, nicht auf der Seite selbst. Ich verwende die Zahl deshalb nur als Größenordnung.\n\nQuelle 2: NOAA, Office of Response and Restoration, „1,1,1,2-Tetrafluoroethane“, CAMEO Chemicals (Chemisches Datenblatt). Die Seite nennt kein Veröffentlichungsdatum, nur die Version 3.1.0 rev 1 und Quellen von 2024. Ich habe sie am 24.12.2026 gelesen. Adresse: https://cameochemicals.noaa.gov/chemical/17615\nZitat: „Inhalation at high concentrations is harmful and may cause heart irregularities, unconsciousness or death without warning.“\n\nEin Sicherheitsdatenblatt von Linde wollte ich als dritte Quelle nehmen. Ich konnte es nicht lesen, weil die PDF nicht als Text auslesbar war. Deshalb zitiere ich es nicht.\n\n**1. Nutzen und Folgen**\n- **Nutzen:** R134a ist ein Kältemittel. Es verdampft leicht und kühlt dabei stark. Die Datenblätter beschreiben es als weitgehend reaktionsträge. Es brennt nicht und enthält kein Chlor, es ist also kein FCKW. Dadurch ist es für das Auto geeignet. Die Folgerung „chlorfrei, also schont es die Ozonschicht“ ziehe ich selbst. Belegt habe ich sie nicht.\n- **Menschen:** Bei sehr hohen Konzentrationen, etwa in engen Räumen, kann es Schwindel, Erstickung und Herzrhythmusstörungen auslösen. Die Flüssigkeit kann Erfrierungen verursachen. Im normalen Fahrbetrieb ist das kein Alltagsrisiko. Es betrifft vor allem Werkstatt und Unfall.\n- **Umwelt:** Es ist ein starkes Treibhausgas. Weil es so reaktionsträge ist, bleibt es lange in der Atmosphäre. Aus Pkw-Anlagen entweicht es auch im Normalbetrieb durch Dichtungen. Das UBA rechnet für 2020 allein in Deutschland mit etwa 1800 Tonnen, das entspricht rund 2,6 Mio. Tonnen CO₂. Diese 2,6 Mio. stammen aus dem Suchtreffer zu einer UBA-Seite. Die Seite selbst habe ich dazu nicht gelesen.\n\n**3. Prüfung der Quellen**\n- **UBA:** Es ist eine Bundesbehörde. Ihre Absicht ist Umweltschutz, sie könnte also zu Klimaschutz neigen. Die Aussagen sind aber mit Zahlen und einer EU-Richtlinie belegt. Bei der Frage nach Umwelt und Menge traue ich ihr mehr.\n- **NOAA/CAMEO:** Es ist ein Datenblatt einer US-Behörde für Einsatzkräfte. Es geht um akute Gefahren. Zur Klimawirkung sagt es wenig. Bei der Frage nach Gesundheit und Unfall traue ich ihm mehr.\n- Beide Quellen sind unabhängig voneinander. Sie beantworten verschiedene Fragen und ergänzen sich.\n\n**4. Abwägung**\n- **Tatsachen:** R134a ist für Menschen im Normalbetrieb kaum gefährlich. Es schädigt die Ozonschicht nicht, weil es kein Chlor enthält. Das ist meine Folgerung. Es ist aber ein starkes Treibhausgas, und es entweicht tatsächlich in großen Mengen. Der EU-Grenzwert verbietet es in neuen Pkw.\n- **Gewicht:** Für mich zählt die Klimawirkung am meisten, weil sie belegt ist und viele Autos betrifft. Der Ersatzstoff 1234yf ist brennbar und hat laut UBA Nachteile. Das UBA empfiehlt CO₂ als Kältemittel. Das habe ich aus dem Suchtreffer, nicht von der Seite selbst.\n- **Mein Schluss:** In neuen Autos soll man R134a nicht mehr verwenden. Das Verbot ist berechtigt. In bestehenden Anlagen soll man es weiter nutzen dürfen, wenn man es fachgerecht wartet, absaugt und nicht ablässt. Eine sofortige Stilllegung aller alten Autos wäre unverhältnismäßig. Den Nutzen der Kühlung gewichte ich geringer als die Klimafolgen, weil es Alternativen gibt.\n- **Typischer Fehler:** Ich schließe nicht von „ungiftig und nicht brennbar“ auf „harmlos“.\n\nDas ist meine Antwort auf die Aufgabe.",
+   "coach": [
+    "Das Lernziel „Halogenkohlenwasserstoffe quellenkritisch bewerten“ ist gemeistert und gespeichert. Das war eine sehr saubere Arbeit.\n\n**Was dabei überzeugt hat:**\n- **Zwei verschiedene Quellen:** Das UBA beantwortet die Frage nach Klima und Menge, das NOAA-Datenblatt die nach Gesundheit und Unfall. Beide hast du vollständig belegt, mit Verfasser, Titel, Datum bzw. Lesedatum, Adresse und wörtlichem Zitat.\n- **Ehrlich zur Belegbarkeit:** Zahlen, die du nur aus einem Suchtreffer kanntest, hast du als solche gekennzeichnet. Dasselbe gilt für die Ozon-Folgerung, die du selbst gezogen hast. Die Linde-PDF hast du weggelassen, weil du sie nicht lesen konntest. So geht Quellenkritik.\n- **Absicht der Quellen geprüft:** Du hast gefragt, wer spricht, mit welcher Absicht und womit die Aussage belegt ist.\n- **Fakten und Gewichtung getrennt:** Du hast klar gezeigt, was Tatsache ist und was deine eigene Gewichtung. Dein differenzierter Schluss (kein neues R134a, aber keine Stilllegung der Altanlagen) war nachvollziehbar begründet.\n\nAls Nächstes stehen zwei Prüfungen zur Auswahl:\n1. **Eine Fuge für die neue Turnhalle**: radikalische Kettenreaktion, Rolle des Lichts, Schluss von einem Nebenprodukt, Text mit zwei Quellen prüfen und Folgen von Chlorparaffinen abwägen.\n2. **Was der Lieferschein verschweigt**: Nachweisreaktionen für fünf Stoffe planen, Befunde vor und nach einer Spaltung deuten, einen fremden Schluss prüfen und einen selbst durchgeführten Blindversuch belegen.\n\nMöchtest du mit einer davon weitermachen, oder bleibst du noch bei einem Thema und hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "05f54d2e-cad9-53c2-8adc-cb77ac8b916e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Tetrafluorethan R134a Klimaanlage Treibhauspotenzial Umweltbundesamt",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "1,1,1,2-Tetrafluorethan HFKW-134a Eigenschaften Gesundheit Sicherheitsdatenblatt Verwendung Kältemittel",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/anwendungsbereiche-emissionsminderung/klimaanlagen-in-auto-bus-bahn/autoklimaanlagen-fluorierten-kaeltemitteln",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://produkte.linde-gas.at/sdb_konform/R134_10021750DE.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://cameochemicals.noaa.gov/chemical/17615",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 49.1
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Auch hier brauche ich eine klare Wahl von dir. Beides sind Prüfungen, und die sollst du nicht aus Versehen starten:\n\n1. **Eine Fuge für die neue Turnhalle** (radikalische Kettenreaktion, Rolle des Licht, Quellen, Chlorparaffine)\n2. **Was der Lieferschein verschweigt** (Nachweisreaktionen planen und deuten, Blindversuch belegen)\n\nMeine Empfehlung ist **2**. Du hast die Nachweisreaktionen gerade erst geübt.\n\nSchreib „1“ oder „2“. Wenn du lieber eine Pause machst, ist das auch in Ordnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: Eine Fuge für die neue Turnhalle\n\nDas ist eine Prüfung, die wie eine schriftliche Arbeit abläuft. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Bei einer Teilabgabe bestätige ich nur den Eingang und frage, ob noch mehr kommt. Du kannst jederzeit abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Du kannst **maximal 20 Punkte** erreichen. Bei Zeichnungen oder Skizzen schickst du lesbare Fotos.\n\n---\n\nZwischen den Betonplatten einer Halle sitzt in jeder Fuge eine weiche Masse. Manche dieser Massen enthalten Chlorparaffine. So heißen Alkane mit langen Ketten, in denen Chloratome einen Teil der Wasserstoffatome ersetzen. Sie halten die Masse weich und machen sie schwer entflammbar. Die Stoffe gibt es wirklich. Werke, Versuche, Quellen und Messwerte sind für diese Aufgabe erfunden. Mechanismen kannst du in Worten und Teilgleichungen angeben, den Bau von Molekülen mit Halbstrukturformeln.\n\n**A · Vom Alkan zum Chloralkan**\n\nZwei Werke lassen Octadecan, C₁₈H₃₈, mit Chlor reagieren. Werk 1 beleuchtet das Gemisch. Werk 2 lässt es dunkel, erwärmt es und gibt eine winzige Menge eines Starters X₂ dazu. Ohne Starter geschieht dort nichts. In der Wärme zerfällt jedes Molekül X₂ in zwei Radikale X·. So ein Radikal kann einem Alkanmolekül ein Wasserstoffatom entreißen.\n\nStell für Werk 2 in Teilgleichungen dar, wie C₁₈H₃₇Cl entsteht, vom Starter an. Gib auch einen möglichen Kettenabbruch an. Kennzeichne jedes Radikal und sag, welche Schritte sich ständig wiederholen. Warum genügt so wenig Starter für so viel Produkt? Was läuft in Werk 1 anders?\n\nWerk 1 füllt dasselbe Gemisch in drei Kolben und beleuchtet sie. Die gelbgrüne Farbe stammt vom Chlor.\n\n| Kolben | Licht | Energie je Mol Lichtportionen | Luft im Kolben | Beobachtung |\n| --- | --- | --- | --- | --- |\n| 1 | grün | 226 kJ | keine | Die Farbe bleibt. |\n| 2 | blau | 266 kJ | keine | Nach fünf Minuten ist die Farbe verschwunden. |\n| 3 | blau | 266 kJ | eine Spur | Fünf Minuten lang bleibt die Farbe. Dann verschwindet sie wie in Kolben 2. |\n\nSauerstoffmoleküle aus der Luft verbinden sich mit Alkylradikalen, und das neue Teilchen reagiert kaum noch weiter. Ein Mol Cl–Cl-Bindungen zu trennen kostet 242 kJ, ein Mol C–H-Bindungen rund 413 kJ. Welche dieser Bindungen kann das grüne Licht trennen, welche das blaue? Erkläre damit und mit dem Mechanismus, was in den drei Kolben geschieht. Warum kann schon eine Spur Luft fast die ganze Reaktion aufhalten, obwohl die Lampe weiter brennt? Was folgt aus den drei Kolben für die Aufgabe des Lichts?\n\nEin anderes Labor belichtet ein kleineres Alkan mit Brom. In seinem Kolben ist nur dieses eine Alkan. Das Hauptprodukt trägt ein Bromatom. Außerdem findet das Labor Spuren anderer Alkane. Fast alles davon ist dieser Stoff:\n\nCH₃–CH₂–C(CH₃)₂–C(CH₃)₂–CH₂–CH₃\n\nAus welchem Radikal ist er entstanden? Gib dessen Halbstrukturformel an und beschreib das Kohlenstoffatom mit dem ungepaarten Elektron. Geh dabei auf Bindungen, Orbital und Ladung ein. Welches Alkan war im Kolben, und welches Bromalkan ist das Hauptprodukt? Begründe jeden Schritt.\n\n**B · Ein Absatz für die Schülerzeitung**\n\nDie Schule sucht eine Fugenmasse für ihre neue Turnhalle. Emil hat zwei Quellen gelesen.\n\nQuelle 1: „Unsere Masse bleibt zwanzig Jahre weich und ist schwer entflammbar. Bei Raumtemperatur verdunsten die Chlorparaffine darin fast gar nicht. Für Mensch und Umwelt besteht keine Gefahr.“ (Fugenwerk Süd, Abteilung Verkauf: Produktblatt Weichfuge, 4. März 2026)\n\nQuelle 2: „Wir haben den Staub in 30 Turnhallen untersucht. In Hallen mit Chlorparaffinen in den Fugen enthielt er zwölfmal so viel davon wie in den übrigen. Bälle und Schuhe reiben Teilchen aus den Fugen. Mit dem Wischwasser gelangt ein Teil in den Fluss. Dort werden Chlorparaffine kaum abgebaut und reichern sich in Fischen an. Im Tierversuch schädigten große Mengen Leber und Nieren. Kinder nehmen beim Turnen, auf ihr Gewicht gerechnet, weniger als ein Tausendstel davon auf.“ (H. Muster und Team, Prüfstelle einer Hochschule: Chlorparaffine in Turnhallen, Messbericht, 17. Juni 2026)\n\nEmil schreibt: „Die neue Masse enthält Chlorparaffine. Verdunsten können die kaum. Also bleiben sie für immer in der Fuge. Für Mensch und Umwelt besteht keine Gefahr. Der Hersteller muss es ja wissen.“\n\nPrüf den Absatz mit beiden Quellen. Was kann stimmen, und welcher Schluss ist falsch? Auf welche Quelle stützt du dich bei der Frage, ob die Stoffe aus der Fuge herauskommen, und warum? Einen Satz hat Emil wörtlich übernommen, ohne es zu sagen. Schreib ihn als richtig belegtes Zitat auf.\n\n**C · Welche Masse nimmt die Schule?**\n\nEs gibt auch eine Masse ohne Chlorparaffine. Sie ist ebenfalls schwer entflammbar, wird aber nach acht Jahren hart und muss dann ersetzt werden. Nimm an, dass beide Massen erlaubt sind. Welche Folgen hat es für Menschen und welche für die Umwelt, wenn Chlorparaffine freikommen? Wäge sie gegen den Nutzen ab und gib der Schule eine Empfehlung. Nenne zu den Tatsachen die Quelle, und zeig, was deine eigene Gewichtung ist. Welche wichtige Angabe fehlt dir noch, und wo würdest du sie suchen?\n\n---\n\nDu kannst jetzt in Ruhe arbeiten. Gib mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "05f54d2e-cad9-53c2-8adc-cb77ac8b916e",
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05f54d2e-cad9-53c2-8adc-cb77ac8b916e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8182507f-1901-528d-a8b5-267190c114db"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05f54d2e-cad9-53c2-8adc-cb77ac8b916e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 4
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Alkan zum Chloralkan**\n\n**Werk 2 (Dunkelheit, Wärme, Starter X₂)**\n\nAbkürzung: R = C₁₈H₃₇. Jeder Punkt kennzeichnet ein Radikal.\n\n- Start: X₂ → 2 X· (Wärme)\n- Übertragung: X· + C₁₈H₃₈ → HX + R·\n- Kettenfortpflanzung, diese zwei Schritte wiederholen sich ständig:\n  1. R· + Cl₂ → R–Cl + Cl·\n  2. Cl· + C₁₈H₃₈ → HCl + R·\n- Mögliche Kettenabbrüche: Cl· + Cl· → Cl₂, oder R· + Cl· → R–Cl, oder R· + R· → C₃₆H₇₄.\n\nDer Starter reicht in kleiner Menge, weil in Schritt 1 und 2 immer wieder ein Radikal entsteht. Ein einziges Radikal setzt so tausende Zyklen in Gang, und jeder Zyklus liefert ein Molekül C₁₈H₃₇Cl. Die Kette endet erst, wenn zwei Radikale zufällig aufeinandertreffen.\n\n**Werk 1:** Das Licht spaltet Cl₂ → 2 Cl· und liefert so den Kettenstart. Danach läuft dieselbe Kette wie in Werk 2.\n\n**Die drei Kolben**\n\n- Grünes Licht hat 226 kJ/mol. Das ist weniger als 242 kJ (Cl–Cl) und weniger als 413 kJ (C–H). Es kann keine der beiden Bindungen trennen.\n- Blaues Licht hat 266 kJ/mol. Das reicht für Cl–Cl (242 kJ), aber nicht für C–H (413 kJ).\n- **Kolben 1:** Das grüne Licht erzeugt keine Cl·. Es gibt keinen Start und keine Kette, also bleibt die Farbe.\n- **Kolben 2:** Das blaue Licht spaltet Cl₂ zu Cl·. Die Kette läuft, das Chlor wird verbraucht, und die Farbe verschwindet.\n- **Kolben 3:** Das blaue Licht erzeugt auch hier Cl·. Die Alkylradikale R· verbinden sich aber mit O₂ zu R–O–O·, und das reagiert kaum weiter. Die Kette bricht daher ab, und die Farbe bleibt. Erst wenn der Sauerstoff aufgebraucht ist, läuft die Kette wie in Kolben 2.\n\nSchon eine Spur Luft hält fast alles auf, weil jedes O₂ ein Radikal und damit eine ganze Kette stoppt. Die Lampe liefert zwar weiter neue Radikale, die werden aber sofort abgefangen. Erst wenn alle O₂ verbraucht sind, kommt die Kette in Gang.\n\n**Aufgabe des Lichts:** Es ist nur der Starter. Es spaltet Cl–Cl und liefert die ersten Radikale. Dafür muss ein Lichtportion mindestens 242 kJ/mol haben. Die Reaktionsschritte selbst brauchen kein Licht mehr, ein Lichtportion löst viele Produktmoleküle aus.\n\n**Bromierung**\n\n- Der Stoff 3,3,4,4-Tetramethylhexan hat 10 C-Atome. Er ist durch Abbruch aus zwei gleichen Radikalen mit je 5 C-Atomen entstanden, die sich an der mittleren C3–C4-Bindung verbunden haben.\n- Das Radikal ist CH₃–CH₂–C·(CH₃)₂ (2-Methylbut-2-yl, ein tertiäres Radikal).\n- Das C-Atom mit dem ungepaarten Elektron hat drei σ-Bindungen (zu CH₃, CH₃ und CH₂). Es ist sp²-hybridisiert und trigonal-planar mit etwa 120°. Das ungepaarte Elektron sitzt in einem p-Orbital senkrecht zur Ebene. Das Atom ist ungeladen, hat aber nur 7 Außenelektronen.\n- Im Kolben war 2-Methylbutan, CH₃–CH₂–CH(CH₃)₂. Br· hat das H am tertiären C entrissen, weil das tertiäre Radikal am stabilsten und deshalb am häufigsten ist. Nur so kann der Stoff fast die ganzen Nebenprodukte ausmachen.\n- Das Hauptprodukt ist 2-Brom-2-methylbutan, CH₃–CH₂–CBr(CH₃)₂. Es entsteht aus demselben Radikal: R· + Br₂ → R–Br + Br·.\n\n**B · Emils Absatz**\n\n**Was stimmen kann:** „Verdunsten können die kaum.“ Das sagt Quelle 1, und Quelle 2 widerspricht dem nicht.\n\n**Falsche Schlüsse:**\n- „Also bleiben sie für immer in der Fuge.“ Aus „verdunsten kaum“ folgt nicht „bleiben drin“. Nach Quelle 2 reiben Bälle und Schuhe Teilchen ab. Sie landen im Staub und mit dem Wischwasser im Fluss.\n- „Für Mensch und Umwelt besteht keine Gefahr.“ Das passt nicht zu Quelle 2. Dort werden Chlorparaffine kaum abgebaut, sie reichern sich in Fischen an, und große Mengen schädigten im Tierversuch Leber und Nieren. Für Kinder ist die aufgenommene Menge nach Quelle 2 gering. Aber „gering“ ist nicht „keine Gefahr“. Die Umwelt-Aussage ist nicht gedeckt.\n- „Der Hersteller muss es ja wissen.“ Das ist ein Autoritätsargument. Der Verkauf will verkaufen, daher ist seine Aussage zur Gefahr nicht neutral.\n\n**Welche Quelle bei der Frage, ob die Stoffe aus der Fuge herauskommen:** Ich stütze mich auf Quelle 2. Sie hat gemessen (Staub in 30 Hallen, Vergleich mit und ohne Chlorparaffine) und ist eine Prüfstelle einer Hochschule ohne Verkaufsabsicht. Quelle 1 beantwortet nur die Frage nach dem Verdunsten bei Raumtemperatur, nicht die nach Abrieb. Quelle 2 zeigt nur einen Zusammenhang (zwölffach mehr im Staub). Dass der Abrieb die Ursache ist, sagen die Autoren, es ist hier nicht bewiesen.\n\n**Wörtlich übernommener Satz:** Emils Satz „Für Mensch und Umwelt besteht keine Gefahr.“ steht so in Quelle 1.\n\nZitat: „Für Mensch und Umwelt besteht keine Gefahr.“ (Fugenwerk Süd, Abteilung Verkauf: *Produktblatt Weichfuge*, 4. März 2026). Eine Internetadresse und Seitenzahl nennt die Aufgabe nicht.\n\n**C · Empfehlung für die Schule**\n\n**Folgen von freigesetzten Chlorparaffinen (Tatsachen nach Quelle 2):**\n- **Menschen:** Es gibt mehr davon im Hallenstaub (zwölffach). Große Mengen schädigten im Tierversuch Leber und Nieren. Kinder nehmen laut Quelle 2 beim Turnen wenig auf, weniger als ein Tausendstel davon. Die Angabe lässt offen, worauf sich „davon“ bezieht. Ich lese sie als Bezug auf die schädigenden Mengen.\n- **Umwelt:** Mit dem Wischwasser gelangen sie in den Fluss, werden kaum abgebaut und reichern sich in Fischen an.\n\n**Nutzen (Quelle 1, vom Hersteller):** Die Masse bleibt 20 Jahre weich und ist schwer entflammbar. Die andere Masse ist ebenfalls schwer entflammbar, muss aber nach 8 Jahren ersetzt werden. Das heißt Mehraufwand, Kosten und Abfall.\n\n**Meine Empfehlung:** Die Schule nimmt die Masse ohne Chlorparaffine. Für Menschen ist das Risiko nach Quelle 2 gering. Mein Hauptgrund ist die Umwelt, denn die Stoffe bleiben lange, und was im Fluss und in Fischen landet, holt man nicht zurück. Der Mehraufwand durch die kürzere Haltbarkeit ist dagegen ersetzbar und aufwiegbar. Der Brandschutz ist bei beiden gleich.\n\n**Was Tatsache und was Gewichtung ist:** Tatsachen sind Staubbefund, schwerer Abbau, Anreicherung und die Laufzeiten. Meine Gewichtung ist, dass ich eine Umweltfolge, die schwer umkehrbar ist, höher gewichte als Kosten und Aufwand.\n\n**Was mir fehlt:** Ich weiß nicht, woraus die chlorparaffinfreie Masse besteht und welche Folgen deren Stoffe haben. Vielleicht hat sie eigene Probleme. Ich würde das im Sicherheitsdatenblatt des Herstellers suchen und in den Stoffdaten der Chemikalienagentur ECHA, außerdem Umweltdaten beim Umweltbundesamt. Zusätzlich fehlt mir, wie hoch die Dosis im Tierversuch war, verglichen mit der Aufnahme von Kindern. Das steht im Messbericht der Hochschule.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Eine Fuge für die neue Turnhalle“ mit **20 von 20 Punkten** bestanden. Mit 17 Punkten wäre sie bestanden gewesen. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Was gezeigt wurde |\n| --- | --- | --- |\n| A1: Kettenreaktion | 4/4 | Der Starter reagiert nur am Anfang. Danach bilden C₁₈H₃₇· und Cl· einander immer wieder neu. Deshalb genügt wenig Starter. Du hast einen Kettenabbruch genannt und erklärt, dass in Werk 1 nur der Start anders ist. |\n| A2: Die drei Kolben | 4/4 | Du hast mit 226, 266, 242 und 413 kJ/mol begründet, warum das Licht die Kette nur startet. Du hast auch erklärt, wie Sauerstoff die Ketten abfängt und warum die Farbe in Kolben 3 später doch verschwindet. |\n| A3: Rückwärtsfrage | 4/4 | Du hast den Stoff in der Mitte in zwei gleiche Radikale zerlegt und daraus 2-Methylbutan im Kolben abgeleitet. Das Radikal hast du korrekt beschrieben: drei Bindungen, p-Orbital, ungeladen. Als Hauptprodukt hast du 2-Brom-2-methylbutan genannt. |\n| B: Emils Absatz | 4/4 | Du hast „bleibt für immer in der Fuge“ mit den Messungen aus Quelle 2 widerlegt. „Kaum verdunsten“ hast du gelten lassen. Das Zitat war mit Anführungszeichen und Quelle richtig belegt. |\n| C: Empfehlung | 4/4 | Du hast Folgen für Menschen und Umwelt gegen den Nutzen abgewogen. Tatsachen und deine eigene Gewichtung hast du getrennt, und du hast benannt, welche Angabe noch fehlt und wo du sie suchen würdest. |\n\n**Zur Musterlösung:** Dein Weg deckt sich mit ihr, besonders bei der Rolle des Lichts („nur der Starter“) und bei der Begründung für Quelle 2. Dein Hinweis, dass „weniger als ein Tausendstel davon“ in Quelle 2 mehrdeutig ist, war aufmerksam. Die Musterlösung liest es wie du, nämlich als Bezug auf die schädigenden Mengen. Auch die Empfehlung der Masse ohne Chlorparaffine passt zur Musterlösung, wobei die andere Wahl bei guter Begründung ebenso möglich gewesen wäre.\n\nAls Nächstes steht die Prüfung **„Was der Lieferschein verschweigt“** an, bei der du Nachweisreaktionen planst und deutest. Das passt zu dem, was du zu Beginn geübt hast.\n\nMöchtest du damit weitermachen, oder bleibst du noch bei dieser Prüfung und hast Fragen zu ihr?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "05f54d2e-cad9-53c2-8adc-cb77ac8b916e"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05f54d2e-cad9-53c2-8adc-cb77ac8b916e",
+      "expectedStateVersion": 44,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05f54d2e-cad9-53c2-8adc-cb77ac8b916e",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8182507f-1901-528d-a8b5-267190c114db"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.3,
+    "learner": 47.7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was der Lieferschein verschweigt\n\nDas ist eine Prüfung, die wie eine schriftliche Arbeit abläuft. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Bei einer Teilabgabe bestätige ich nur den Eingang und frage, ob noch mehr kommt. Du kannst jederzeit abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Du kannst **maximal 20 Punkte** erreichen. Bei Zeichnungen oder Fotos schickst du lesbare Bilder.\n\n---\n\nHinter einer leeren Lagerhalle stehen Kanister mit klaren Flüssigkeiten, alle ohne Aufschrift. Der Fall ist erfunden. In jedem Kanister ist nur ein organischer Stoff. Riechen ist verboten, denn manches ist giftig. Ein Labor nummeriert die Kanister. Für die Proben hat es Natron, DNPH-Lösung, Fehling-Lösung, Bromwasser und Cer(IV)-Lösung.\n\n**A · Planen, deuten, schließen**\n\nZu den Kanistern 1 bis 5 gibt es einen Lieferschein. Er nennt diese fünf Stoffe, sagt aber nicht, welcher wo ist:\n\n| Stoff | Halbstrukturformel |\n| --- | --- |\n| Oct-1-en | CH₂=CH–(CH₂)₅–CH₃ |\n| But-3-en-1-ol | CH₂=CH–CH₂–CH₂–OH |\n| Pentanal | CH₃–(CH₂)₃–CHO |\n| Pentan-3-on | CH₃–CH₂–CO–CH₂–CH₃ |\n| 2-Methylpropansäure | CH₃–CH(CH₃)–COOH |\n\nStell einen Plan auf, nach dem am Ende zu jedem Kanister ein Name gehört. Sag zu jeder Probe, welche Kanister du damit prüfst, was du bei welchem Stoff erwartest und was danach feststeht. Du brauchst nicht alle fünf Proben. Welche lässt du weg, und warum?\n\nKanister 6 steht nicht auf dem Lieferschein. Seine Flüssigkeit schwimmt auf Wasser, und keine der fünf Proben zeigt etwas an. Nun erwärmt das Labor etwas davon mit Natronlauge, bis die Schicht verschwunden ist. Nach dem Abkühlen kommt verdünnte Salpetersäure dazu. Wieder schwimmt eine ölige Schicht oben. Man trennt sie ab und wäscht sie gründlich mit Wasser. Sie schäumt mit Natron. Die Lösung darunter färbt Cer(IV)-Lösung rot. Eine Blindprobe ohne Flüssigkeit aus Kanister 6 bleibt gelb. Was durfte man nach den fünf Proben über den Stoff sagen, was noch nicht? Ist die zweite Schicht derselbe Stoff wie die erste? Zu welcher Stoffklasse gehört der Stoff aus Kanister 6? Begründe mit den Beobachtungen.\n\nIn Kanister 7 ist ein Stoff in Wasser gelöst. Seine Summenformel ist C₃H₆O₃. Er schäumt mit Natron und färbt Cer(IV)-Lösung rot. Bromwasser bleibt braun, DNPH-Lösung klar und Fehling-Lösung blau. Welche Halbstrukturformeln sind möglich? Begründe mit den Befunden. Keine der fünf Proben kann diese Möglichkeiten direkt trennen. Wie musst du den Stoff vorher verändern, damit eine Probe sie doch trennt? Sag, was du jeweils erwartest.\n\n**B · Ein Eintrag im Laborbuch**\n\nZu Kanister 8 steht dort: „DNPH-Lösung gibt einen gelben Niederschlag, also hat das Molekül eine Carbonylgruppe. Bromwasser wird entfärbt, also hat es auch eine C=C-Doppelbindung. Damit steht fest: Es ist ein Keton mit einer Doppelbindung.“\n\nWelche dieser Schlüsse sind sicher, welche nicht? Begründe mit einem Stoff, der dieselben Befunde liefert und nicht zum letzten Satz passt. Welche Probe fehlt noch? Sag für beide möglichen Ergebnisse, was du danach über den Stoff weißt.\n\n**C · Dein eigener Blindversuch**\n\nEine zweite Person füllt heimlich vier nummerierte Gläser mit Flüssigkeiten aus der Übung. Dieses Mal darf sie eine Flüssigkeit auch mehrmals nehmen und andere weglassen. Auch hier gilt: Trink nichts davon und sag vorher einem Erwachsenen Bescheid. Bei Iodallergie oder einer Erkrankung der Schilddrüse lässt du den Versuch weg und nimmst stattdessen ein eigenes Protokoll aus dem Fachraum.\n\nLeg dein Protokoll vor. Welche Proben hast du in welcher Reihenfolge gemacht? Was hast du gesehen, auch bei den beschrifteten Flüssigkeiten zum Vergleich? Wie hast du jedes Glas zugeordnet? Ein eigenes Protokoll aus dem Fachraum mit mindestens vier unbekannten Flüssigkeiten zählt genauso. Warum darfst du beim Versuch mit den vier Gläsern keines nur durch Ausschließen zuordnen?\n\n---\n\nTeil C verlangt einen echten Versuch oder ein eigenes Fachraum-Protokoll. Du kannst dir dafür die Zeit nehmen, die du brauchst. Gib mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8182507f-1901-528d-a8b5-267190c114db",
+      "expectedStateVersion": 45
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 2.1
+   }
+  }
+ ]
+}

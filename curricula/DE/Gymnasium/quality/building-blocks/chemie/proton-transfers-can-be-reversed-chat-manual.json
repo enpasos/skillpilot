@@ -1,0 +1,1058 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "7d5d3f1b-d8f1-5c52-85e6-8a660faaac80",
+ "label": "proton-transfers-can-be-reversed",
+ "title": "Protonenübergänge lassen sich umkehren",
+ "taskId": "9fe4453d-6767-5075-98f0-4f92bf35279c",
+ "contentSha256": "sha256:0a6dc3a1eb641ea1bd04d3d5c0bf10e988df2b17d308c8e2fa3c56c142494b64",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 2: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b4b8c167c736a6de72ea29ca70c54039bf993361c20bb3e5cc7e97e040e243d1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-2a30381d",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "proton-transfers-can-be-reversed"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-2a30381d/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:7be57431a066e17109330024ad4ad7ba368339d5e34f1396f187f76621adacbe",
+   "sha256": "sha256:ffb3866cf9870cef3780f7fbbdacf5571741130418b0e07f6f88453d11fafcc6",
+   "bytes": 43888,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 19,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d8bdf486-7295-5393-b6f7-54f6e485c848",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d8bdf486-7295-5393-b6f7-54f6e485c848",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9fe4453d-6767-5075-98f0-4f92bf35279c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b9296f88b7fccc4cf265d6a410a4b9d24640eb8468daef1b22a78433a9e99c4",
+    "rubricRevision": "sha256:69555a3d3aff970f13127b750dca4d8fcf6e3a3a3af9a88af0162baad7659866",
+    "fingerprint": "sha256:861f2f0560d573276b15684bd8e8da1010451258787562659980d6d5d7b6e5a5",
+    "passedAt": "2026-12-24T19:31:45.025780Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.976,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b9296f88b7fccc4cf265d6a410a4b9d24640eb8468daef1b22a78433a9e99c4",
+    "rubricRevision": "sha256:69555a3d3aff970f13127b750dca4d8fcf6e3a3a3af9a88af0162baad7659866",
+    "fingerprint": "sha256:861f2f0560d573276b15684bd8e8da1010451258787562659980d6d5d7b6e5a5",
+    "passedAt": "2026-12-24T19:31:45.025780Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "toTitle": "Säuren und Basen nach Arrhenius erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d8bdf486-7295-5393-b6f7-54f6e485c848",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "9fe4453d-6767-5075-98f0-4f92bf35279c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:29:28.819Z",
+   "endedAt": "2026-12-24T19:30:28.150Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:30:28.813Z",
+   "endedAt": "2026-12-24T19:32:42.699Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d8bdf486-7295-5393-b6f7-54f6e485c848": "Reversibilität von Protonenübergängen ableiten",
+  "9751b6d8-cde3-527b-b37c-babb6cee79d2": "Beeinflussung von Säure-Base-Reaktionen erklären",
+  "9fe4453d-6767-5075-98f0-4f92bf35279c": "Warum verschwinden die Kristalle wieder?",
+  "28bb9d15-f865-5843-a035-6066580fea64": "Säuren und Basen nach Arrhenius erklären",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "597ac03c-d25f-5c34-a87c-52c059c87295": "Säure-Base-Eignung von Teilchenstrukturen erkennen"
+ },
+ "cost": {
+  "coachUsd": 0.8452,
+  "learnerUsd": 0.241,
+  "totalUsd": 1.0862
+ },
+ "startedAt": "2026-12-24T19:29:28.819Z",
+ "finishedAt": "2026-12-24T19:32:42.699Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reversibilität von Protonenübergängen ableiten\n\nEin kurzer Einstieg: An einem kalten Fenster bilden sich aus unsichtbarem Wasserdampf Tröpfchen. Dabei ändert nur ein Stoff seinen Zustand, nämlich Wasser. In einem Schulfilm wird festes Ammoniumchlorid erhitzt und verschwindet. Am kühlen Glas weiter oben setzt sich ein weißer Belag ab. Ist das derselbe Vorgang wie am Fenster?\n\nDie Beobachtung allein sagt das nicht. Entscheidend sind die Stoffnachweise. Sie finden im heißen Teil zwei Gase, **Ammoniak** (NH₃) und **Chlorwasserstoff** (HCl). Der Belag oben ist wieder **Ammoniumchlorid**. Der Versuch läuft nur im Abzug im Fachraum, weil beide Gase gefährlich sind.\n\nVerfolge dazu das Proton:\n- **Erhitzen:** Ein NH₄⁺ gibt ein Proton an ein Cl⁻ ab. Es entstehen NH₃ und HCl.\n- **Abkühlen:** HCl gibt ein Proton an NH₃ ab. Aus den Ionen bildet sich wieder festes Salz.\n\nBeide Richtungen zusammen schreibt man mit einem Doppelpfeil:\n\nNH₄Cl ⇌ NH₃ + HCl\n\nNach rechts liest du, was beim Erhitzen passiert, nach links, was beim Abkühlen passiert. Der Doppelpfeil ist kein Gleichheitszeichen.\n\n**Deine Aufgabe, eine Übung zum Selbermachen: „Rot, violett und wieder rot?\"**\nRotkohlsaft dient als Modell. Nimmt der Farbstoff Protonen auf, wird er röter. Gibt er Protonen ab, wird er violett bis blau.\n\n1. Gib 50 mL stark verdünnten, noch deutlich violetten Rotkohlsaft in ein hohes, offenes Glas.\n2. Gib einen Teelöffel Zitronensaft (etwa 5 mL) dazu.\n3. Rühre Natron in kleinen Messerspitzen ein. Lass den Schaum jedes Mal abklingen. Hör auf, sobald die Farbe wieder violett bis blau ist. Oft reichen insgesamt etwa 0,3 bis 0,4 g.\n4. Gib einen Teelöffel der gut gerührten Mischung in ein zweites Glas. Rühre nur dort einen Teelöffel Zitronensaft ein.\n5. Vergleiche die Farben in beiden Gläsern. Koste nichts. Gieß die Reste mit viel Wasser in den Ausguss.\n\nSchreib gleich zu Beginn und nach jeder Zugabe auf, wie viel du genommen hast, welche Farbe du siehst und ob es schäumt. Zähle auch deine Messerspitzen und halte beide Endfarben fest.\n\nBeantworte dann:\n1. Welche Farbwechsel sprechen zusammen dafür, dass der Farbstoff Protonen abgeben und wieder aufnehmen kann?\n2. Beim Schäumen entweicht Kohlenstoffdioxid. Warum genügt das Schäumen allein nicht als Beleg?\n\nWenn du den Versuch nicht machen kannst, werte stattdessen diese Beispieldaten aus. Der Saft ist anfangs violett. Nach Zitronensaft ist er rot, ohne Schaum. Nach mehreren kleinen Portionen Natron ist er unter Schäumen blauviolett. Zum Schluss bleibt die Mischung im ersten Glas blauviolett. Im zweiten Glas wird sie wieder rot.\n\nSchick mir dein Rohprotokoll und deine Antworten. Wenn du lieber erst eine Erklärung oder eine Beispielrechnung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d8bdf486-7295-5393-b6f7-54f6e485c848"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d8bdf486-7295-5393-b6f7-54f6e485c848",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8bdf486-7295-5393-b6f7-54f6e485c848",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8bdf486-7295-5393-b6f7-54f6e485c848",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8bdf486-7295-5393-b6f7-54f6e485c848",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rohprotokoll (zu Hause gemacht)**\n\n- Start: 50 mL verdünnter Rotkohlsaft, violett, kein Schaum.\n- +5 mL Zitronensaft: deutlich rot, kein Schaum.\n- Natron, Messerspitze 1: schäumte stark, sogar über den Rand (ich hatte zu viel auf einmal genommen und etwas Saft verloren). Farbe rot bis rotviolett.\n- Messerspitze 2: schäumte, Farbe rotviolett.\n- Messerspitze 3: schäumte weniger, Farbe violett.\n- Messerspitze 4: kaum noch Schaum, Farbe blauviolett. Hier habe ich aufgehört. Das waren 4 Messerspitzen, ich schätze etwa 0,4 g.\n- Zweites Glas: 1 Teelöffel der Mischung plus 1 Teelöffel Zitronensaft. Es schäumte kurz auf, und die Farbe wurde wieder rot, etwas heller als beim ersten Mal.\n- Endfarben: Glas 1 blauviolett, Glas 2 rot.\n\nDer Saftverlust beim Überschäumen macht meine Mengen ungenau. Beim nächsten Mal nehme ich ein höheres Glas und gebe das Natron noch vorsichtiger zu.\n\n**Antworten**\n\n1. Die Farbe wechselt von violett zu rot, nachdem Säure zugegeben wurde. Danach wechselt sie von rot zu blauviolett, nachdem Natron zugegeben wurde. Mit neuer Säure wird sie wieder rot. Der Farbstoff nimmt also erst Protonen auf (rot), gibt sie wieder ab (blauviolett) und nimmt sie erneut auf (rot). Dass es mit derselben Probe hin und zurück geht, zeigt, dass der Vorgang umkehrbar ist. Ich schreibe das als Farbstoff + H⁺ ⇌ Farbstoff-H⁺.\n\n2. Das Schäumen zeigt nur, dass das Hydrogencarbonat aus dem Natron mit der Säure reagiert und CO₂ entsteht. Das passiert auch ohne Farbstoff, zum Beispiel in reinem Zitronensaft mit Natron. Über den Farbstoff sagt der Schaum also nichts. Als Beleg dient der Farbwechsel. Zur Kontrolle könnte man denselben Versuch ohne Rotkohlsaft machen und prüfen, ob der Schaum trotzdem auftritt.",
+   "coach": [
+    "Das Lernziel „Reversibilität von Protonenübergängen ableiten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Rohprotokoll:** Du hast Mengen, Farben und Schaumbildung bei jeder Zugabe festgehalten, dazu die Zahl der Messerspitzen und beide Endfarben. Dass beim Überschäumen Saft verloren ging, hast du selbst vermerkt und gesagt, wie du es beim nächsten Mal besser machst. So bleibt das Protokoll ehrlich und nachvollziehbar.\n- **Umkehrbarkeit:** Du hast die Farbfolge violett → rot → blauviolett → rot den Protonenübergängen zugeordnet. Sie läuft in beide Richtungen mit derselben Probe. Deine Schreibweise Farbstoff + H⁺ ⇌ Farbstoff-H⁺ passt dazu.\n- **Das Schäumen:** Du hast richtig erkannt, dass das CO₂ aus der Reaktion von Hydrogencarbonat mit Säure stammt. Das passiert auch ohne Farbstoff. Dein Vorschlag, den Versuch zur Kontrolle ohne Rotkohlsaft zu machen, ist genau der richtige Gedanke.\n\nAls Nächstes steht „Beeinflussung von Säure-Base-Reaktionen erklären“ an. Dabei geht es darum, welche Richtung begünstigt wird, wenn man einen Reaktionspartner zugibt oder entfernt. Das knüpft direkt an deinen Versuch an. Passt es dir, damit weiterzumachen, oder möchtest du zuerst noch etwas zum eben Gelernten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8bdf486-7295-5393-b6f7-54f6e485c848",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8bdf486-7295-5393-b6f7-54f6e485c848",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9751b6d8-cde3-527b-b37c-babb6cee79d2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beeinflussung von Säure-Base-Reaktionen erklären\n\n**Einstieg:** Warum riecht Fisch weniger fischig, wenn Zitronensaft darauf kommt? Ein Teil des Geruchs stammt von Aminen. Ihre Moleküle können wie Ammoniak ein Proton aufnehmen.\n\n**Ammoniak als Beispiel:**\n\nNH₃ + H₂O ⇌ NH₄⁺ + OH⁻\n\n- **Natronlauge zugeben:** Zu einer Ammoniumsalzlösung kommen viele OH⁻-Ionen dazu. Das sind mehr Partner, die NH₄⁺ ein Proton abnehmen. Die Gleichung läuft nach links: NH₄⁺ + OH⁻ → NH₃ + H₂O. Ammoniak kann als Gas entweichen. Es färbt feuchtes rotes Lackmuspapier über der Lösung blau. Das gehört in den Abzug, und du riechst nie selbst daran.\n- **Lösung wird sauer:** H₃O⁺-Ionen geben Protonen an gelöste NH₃-Moleküle ab: NH₃ + H₃O⁺ → NH₄⁺ + H₂O. Die Ammonium-Ionen bleiben im Wasser, und der Geruch lässt nach. Beim Fisch nehmen die Amine Protonen aus dem Zitronensaft auf und werden zu Ionen. Weniger Duftmoleküle erreichen die Nase. Die Zitrone überdeckt den Geruch also nicht bloß.\n\n**Merkregel:** Gibst du einen Reaktionspartner dazu, wird die Richtung gefördert, die ihn verbraucht. Entfernst du oder entweicht ein Partner, wird die Richtung gefördert, die ihn neu bildet.\n\n**Deine Aufgabe: „Was aus dem Essig entweicht\"**\n\nAus Speiseessig können ungeladene Essigsäuremoleküle in die Luft gelangen. Die zugehörigen Acetat-Ionen bleiben im Wasser.\n\nCH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺\n\n1. Stell dir vor, dass laufend Essigsäuremoleküle entweichen. Die Wassermenge bleibt praktisch gleich. Welche Richtung der Gleichung wird dadurch gefördert? Beschreibe, woher die nachgebildeten Moleküle ihr Proton bekommen.\n2. Bei einer zweiten Probe fängt eine Base laufend Oxonium-Ionen ab. Welche Richtung wird nun gefördert? Wie ändert sich dadurch die Zahl der Moleküle, die für den Geruch sorgen können?\n3. Kann die erste Probe beliebig viel Essigsäure nachliefern? Begründe mit den Teilchen in der Probe.\n\nSchreib mir deine Antworten. Wenn du vorher noch eine Erklärung oder Rückfragen brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Ziel „Reversibilität von Protonenübergängen ableiten“ ist gespeichert. Die Essig-Aufgabe zu „Beeinflussung von Säure-Base-Reaktionen erklären“ wartet dann auf dich. Du kannst sie wieder aufnehmen, wenn du über skillpilot.com mit „Lernen starten“ eine neue Lernsitzung öffnest. Schönen Tag und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beeinflussung von Säure-Base-Reaktionen erklären\n\nDu weißt schon, dass Protonenübergänge umkehrbar sind. Jetzt nutzen wir das. Wenn du einen Reaktionspartner zugibst oder entfernst, verschiebt sich, welche Richtung begünstigt wird.\n\n**Beispiel Ammoniak:**\n\n$$\\mathrm{NH_3+H_2O\\rightleftharpoons NH_4^++OH^-}$$\n\n- Gibst du Natronlauge zu einer Ammoniumsalzlösung, kommen viele Hydroxid-Ionen dazu. Sie nehmen den Ammonium-Ionen Protonen ab, und die Richtung nach links wird begünstigt. Es entsteht Ammoniak, der als Gas entweichen kann.\n- Wird die Lösung sauer, geben Oxonium-Ionen ihre Protonen an Ammoniak-Moleküle ab. Es entstehen Ammonium-Ionen, die im Wasser bleiben, und der Geruch lässt nach. So erklärt sich auch der Zitronensaft auf Fisch: Amine nehmen Protonen auf und werden zu Ionen.\n- Wird ein Partner verbraucht oder entfernt, begünstigt das die Richtung, die ihn neu bildet.\n\n**Deine Aufgabe: Was aus dem Essig entweicht**\n\nAus Speiseessig können ungeladene Essigsäure-Moleküle in die Luft gelangen. Die Acetat-Ionen bleiben im Wasser.\n\n$$\\mathrm{CH_3COOH+H_2O\\rightleftharpoons CH_3COO^-+H_3O^+}$$\n\n1. Stell dir vor, dass laufend Essigsäure-Moleküle entweichen. Die Wassermenge bleibt praktisch gleich. Welche Richtung der Gleichung wird dadurch begünstigt? Woher bekommen die nachgebildeten Moleküle ihr Proton?\n2. Bei einer zweiten Probe fängt eine Base laufend Oxonium-Ionen ab. Welche Richtung wird jetzt begünstigt? Wie ändert sich dadurch die Zahl der Moleküle, die für den Geruch sorgen können?\n3. Kann die erste Probe beliebig viel Essigsäure nachliefern? Begründe mit den Teilchen in der Probe.\n\nSchreib mir gern deine Überlegungen in eigenen Worten. Wenn du irgendwo unsicher bist, helfe ich dir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Überlegungen:\n\n1. Wenn laufend Essigsäure-Moleküle entweichen, fehlen sie links in der Gleichung. Begünstigt wird die Richtung, die sie neu bildet, also die Rückreaktion nach links. Die Acetat-Ionen nehmen dabei Protonen auf. Das Proton kommt von den Oxonium-Ionen: CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O.\n\n2. Wenn eine Base laufend H₃O⁺ abfängt, fehlt rechts ein Produkt. Dann wird die Hinreaktion nach rechts begünstigt. Es zerfallen mehr Essigsäure-Moleküle in Acetat und H₃O⁺. Es bleiben also weniger Moleküle übrig, die sich verflüchtigen können, und der Geruch wird schwächer.\n\n3. Nein, die Probe kann nicht beliebig viel nachliefern. Für jedes neu gebildete Essigsäure-Molekül wird ein Acetat-Ion und ein Oxonium-Ion verbraucht. Beide Ionensorten werden dabei immer weniger, und die Lösung wird weniger sauer. Wenn sie fast aufgebraucht sind, kann kaum noch Essigsäure nachgebildet werden. Der Vorrat an Teilchen in der Probe ist also begrenzt.\n\nStimmt das so? Bei Aufgabe 3 bin ich mir nicht ganz sicher, ob ich den Vorrat richtig beschrieben habe.",
+   "coach": [
+    "Ja, das stimmt so, und deine Beschreibung in Aufgabe 3 passt.\n\n- **Aufgabe 1:** Du hast richtig erkannt, dass die Rückreaktion nach links begünstigt wird. Dein Proton-Weg ist korrekt: Das Acetat-Ion nimmt das Proton vom Oxonium-Ion auf, und es entsteht CH₃COOH.\n- **Aufgabe 2:** Das Abfangen von H₃O⁺ begünstigt die Hinreaktion nach rechts. Weniger Essigsäure-Moleküle bleiben übrig, also wird der Geruch schwächer. Das hast du sauber verknüpft.\n- **Aufgabe 3:** Dein Vorrat ist richtig beschrieben. Jede nachgebildete Essigsäure verbraucht ein Acetat-Ion und ein Oxonium-Ion. Sind diese Ionen fast aufgebraucht, ist die Nachbildung zu Ende. Die Lösung wird dabei auch weniger sauer, wie du schreibst.\n\nNach meiner Einschätzung ist damit dieses Lernziel (Beeinflussung von Säure-Base-Reaktionen erklären) gemeistert, und es ist gespeichert.\n\nAls Nächstes steht eine Prüfung an: „Warum verschwinden die Kristalle wieder?“. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9751b6d8-cde3-527b-b37c-babb6cee79d2",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9fe4453d-6767-5075-98f0-4f92bf35279c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Warum verschwinden die Kristalle wieder?\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kommentiere oder prüfe ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A · Ein Konservierungsstoff und ein Amin**\n\nEin gelöstes Salz liefert Benzoat-Ionen C₇H₅O₂⁻. Diese Ionen bleiben unter den Versuchsbedingungen gelöst. Von Benzoesäure C₇H₆O₂ löst sich nur wenig. Der Rest bildet weiße Kristalle.\n\nZur Probe kommt erst X, dann Y. Eine Lösung ist sauer, die andere alkalisch. Keine enthält Benzoat oder Benzoesäure. Von den zugegebenen Ionen beteiligen sich hier nur Oxonium-Ionen und Hydroxid-Ionen an der Protonenübertragung. Die Tabelle zeigt Beispieldaten.\n\n| Zeitpunkt | Beobachtung | Befund der chemischen Untersuchung |\n| --- | --- | --- |\n| zu Beginn | klar | viel Benzoat, kaum Benzoesäure |\n| nach X | viele weiße Kristalle | Kristalle aus Benzoesäure, kaum noch Benzoat-Ionen in der Flüssigkeit |\n| nach Y | wieder klar | wieder fast so viele Benzoat-Ionen wie zu Beginn |\n\n1. Was belegt die ganze Folge über den Protonenübergang? Begründe mit den Formeln und den Befunden. Warum reicht es nicht, dass die Flüssigkeit am Anfang und am Ende klar ist?\n2. War X sauer oder alkalisch? Was folgt für Y? Begründe deine Zuordnung. Welches der beiden reagierenden Ionen liefert jeder Zusatz in großer Zahl? Wer überträgt jeweils ein Proton auf wen? Warum entstehen nach X Kristalle?\n3. In einem anderen Versuch enthält eine alkalische Lösung Trimethylammonium-Ionen und Trimethylamin. Es gilt:\n (CH₃)₃NH⁺ + OH⁻ ⇌ (CH₃)₃N + H₂O\n Durch eine von zwei gleichen Proben wird im Abzug Luft geblasen, die laufend Moleküle (CH₃)₃N mitnimmt. Die andere bleibt verschlossen.\n - Welche Richtung wird in der durchlüfteten Probe begünstigt, und warum?\n - Wer überträgt dabei auf wen ein Proton?\n - Vergleiche nach gleicher Zeit die Zahl der Trimethylammonium-Ionen in beiden Proben und begründe.\n\n**B · Die Pause**\n\nIn einem anderen Beispiel kann das Labor die Anteile der beiden Formen eines korrespondierenden Paares bestimmen. Eine Schülerin sieht den Doppelpfeil in der Gleichung und meint, sie könne sich einen Schritt sparen:\n\n„Die Reaktion kann auch von rechts nach links laufen. Also reicht es, nach einer Zugabe zu warten, bis die Anteile wieder genauso groß sind wie vorher.\"\n\n1. Prüfe beide Sätze. Was verrät der Pfeil über die Mengen?\n2. Wie prüfst du mit zwei gleichen Proben, ob Warten genauso wirkt wie ein Zusatz, der die Gegenrichtung fördert? Beschreibe, was du wann vergleichst.\n\n---\n\nSchick mir deine Antworten gern in einer Nachricht. Wenn du nur Teile schickst, bestätige ich den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9fe4453d-6767-5075-98f0-4f92bf35279c",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fe4453d-6767-5075-98f0-4f92bf35279c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fe4453d-6767-5075-98f0-4f92bf35279c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe**\n\n**A**\n\nGleichung: C₇H₅O₂⁻ + H₃O⁺ ⇌ C₇H₆O₂ + H₂O\n\n**1.** Zu Beginn liegt viel Benzoat vor, nach X fast nur Benzoesäure (Kristalle), nach Y wieder Benzoat. Das Benzoat-Ion nimmt ein Proton auf und wird zur Säure. Die Säure gibt es wieder ab und wird zum Benzoat. Der Protonenübergang läuft also in beide Richtungen, er ist umkehrbar. Dass die Flüssigkeit am Anfang und am Ende klar ist, reicht nicht. Das würde auch zu einer bloßen Verdünnung oder zu Temperaturänderungen passen. Erst der Zwischenbefund (Kristalle aus Benzoesäure, kaum Benzoat) und der Endbefund (wieder fast so viel Benzoat) zeigen, dass die Teilchenart wechselt.\n\n**2.** X war sauer, Y alkalisch. Nach X entstehen Benzoesäure-Kristalle, also muss das Benzoat Protonen aufgenommen haben. Das geht nur mit einem Zusatz, der viele H₃O⁺ liefert. Y muss die Gegenrichtung fördern, also viele OH⁻.\n- X liefert viele Oxonium-Ionen. Das Oxonium-Ion überträgt ein Proton auf das Benzoat-Ion: C₇H₅O₂⁻ + H₃O⁺ → C₇H₆O₂ + H₂O.\n- Y liefert viele Hydroxid-Ionen. Das Benzoesäure-Molekül überträgt ein Proton auf das Hydroxid-Ion: C₇H₆O₂ + OH⁻ → C₇H₅O₂⁻ + H₂O. Die Kristalle lösen sich wieder, weil die Ionen gelöst bleiben.\n- Nach X entstehen Kristalle, weil sich Benzoesäure nur wenig löst. Mehr Moleküle, als sich lösen können, fallen als Feststoff aus.\n\n**3.**\n- In der durchlüfteten Probe wird die Richtung nach rechts begünstigt. Das Trimethylamin (CH₃)₃N wird laufend entfernt, und die Reaktion bildet es neu.\n- Das Trimethylammonium-Ion (CH₃)₃NH⁺ überträgt ein Proton auf das Hydroxid-Ion. Dabei entstehen (CH₃)₃N und H₂O.\n- Nach gleicher Zeit sind in der durchlüfteten Probe weniger Trimethylammonium-Ionen, weil sie zum Nachbilden des Amins verbraucht wurden. In der verschlossenen Probe bleibt das Amin erhalten, und die Ionenzahl ändert sich kaum.\n\n**B**\n\n**1.** Der erste Satz stimmt: Die Reaktion kann auch von rechts nach links laufen. Der zweite Satz ist falsch. Der Doppelpfeil sagt nur, dass beide Richtungen ablaufen und beide Formen nebeneinander vorliegen. Er sagt nichts darüber, dass nach einer Zugabe von selbst wieder die alten Anteile entstehen. Nach der Zugabe stellt sich ein neues Verhältnis ein, und das bleibt beim Warten bestehen. Zurück geht es nur, wenn die Gegenrichtung gefördert wird, also durch Zugabe oder Entfernen eines Partners.\n\n**2.** Ich nehme zwei gleiche Proben bei gleicher Temperatur.\n- Zuerst bestimme ich bei beiden die Anteile der beiden Formen (Ausgangswert).\n- Dann gebe ich beiden denselben Zusatz in gleicher Menge zu und messe sofort wieder. Beide sollten jetzt denselben verschobenen Zustand zeigen.\n- Probe 1 lasse ich nur stehen. Probe 2 bekommt den Zusatz, der die Gegenrichtung fördert, z. B. eine Base, wenn vorher Säure zugegeben wurde.\n- Nach gleicher Zeit messe ich beide Proben erneut und vergleiche mit dem Ausgangswert.\n- Wenn die Schülerin recht hätte, müssten beide Proben wieder den Ausgangswert zeigen. Ich erwarte aber, dass Probe 1 nahe beim verschobenen Zustand bleibt und nur Probe 2 zurückkehrt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung ist bestanden und gespeichert.\n\n**Auswertung nach Kriterien**\n- **A1 (3/3):** Du hast die Umkehrbarkeit aus den Formeln und den Befunden abgeleitet. Das Benzoat nimmt nach X ein Proton auf, die Benzoesäure gibt es nach Y wieder ab. Du hast auch erklärt, warum eine klare Flüssigkeit am Anfang und am Ende nicht reicht. Die Musterlösung formuliert den Grund etwas anders: Klarheit zeigt nicht, welche Teilchen gelöst sind. Dein Gedanke, dass erst die Zwischen- und Endbefunde den Wechsel der Teilchenart belegen, zählt voll.\n- **A2 (3/3):** X war sauer und Y alkalisch. Du hast beide Zuordnungen mit der Protonenübertragung begründet: H₃O⁺ auf Benzoat, Benzoesäure auf OH⁻. Die Kristalle erklärst du mit der geringen Löslichkeit der Benzoesäure.\n- **A3 (3/3):** Das Entfernen des Amins begünstigt die Richtung nach rechts. Das Trimethylammonium-Ion gibt sein Proton an OH⁻ ab. Du hast begründet, warum die durchlüftete Probe weniger Trimethylammonium-Ionen enthält.\n- **B (3/3):** Du hast richtig erkannt, dass der Doppelpfeil nur beide Richtungen zulässt. Er sagt nichts über die Mengen und nichts über eine Rückkehr durch Warten. Dein Versuchsaufbau mit zwei gleichen Proben und dem Vergleich nach gleicher Wartezeit entspricht der Musterlösung.\n\nIn meiner Einschätzung ist dieses Lernziel gemeistert, und es ist gespeichert.\n\nAktuell ist kein nächstes Lernziel offen. Alle drei Ziele dieses Abschnitts sind geschafft. Möchtest du hier eine Pause machen, oder soll ich schauen, was als Nächstes im Curriculum ansteht? Bei Fragen zur Prüfung oder zur Musterlösung bleibe ich gern dabei."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9fe4453d-6767-5075-98f0-4f92bf35279c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9fe4453d-6767-5075-98f0-4f92bf35279c",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9fe4453d-6767-5075-98f0-4f92bf35279c",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 20.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Auswertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Soll ich vorher etwas zur Bewertung klären? Nein, die ist mir klar. Bitte schau, was als Nächstes im Curriculum ansteht, und dann machen wir mit dem nächsten Thema weiter.",
+   "coach": [
+    "Die drei Ziele aus dem Bereich, an dem du gerade gearbeitet hast, sind abgeschlossen. Im Moment ist kein nächstes Lernziel automatisch ausgewählt. Du musst zuerst einen Lernbereich wählen. Zur Auswahl stehen:\n\n1. **Säuren und Laugen**: der engere Bereich, in dem du gerade warst\n2. **Klasse 10**\n3. **Sekundarstufe I**\n4. **Chemie**: der gesamte Fachbereich (es gibt zwei Einträge mit diesem Namen)\n\nWenn du beim Thema bleiben möchtest, nimm **Säuren und Laugen**. Die anderen Bereiche sind weiter gefasst. Welchen möchtest du? Dann lege ich den Fokus darauf fest und wir starten mit dem nächsten Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Säuren und Laugen**, weil du das als Empfehlung genannt hast und ich beim Thema bleiben möchte. Bitte lege den Fokus darauf fest, dann starten wir mit dem nächsten Thema.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Säuren und Laugen**. In diesem Bereich hast du schon 5 von 13 Zielen gemeistert.\n\nZuerst: **1 Lernkarte** dieses Bereichs ist fällig. Möchtest du sie kurz durchgehen, bevor wir ein neues Thema beginnen?\n\nDanach stehen diese Themen zur Wahl:\n\n1. **Säuren und Basen nach Arrhenius erklären:** Du lernst, welche Ionen typische Säuren und Basen in Wasser liefern und warum die Lösung dadurch sauer oder alkalisch wird. Dazu gehören Name, Formel und Gleichung.\n2. **Säure-Base-Eignung von Teilchenstrukturen erkennen:** Du lernst, an der Valenzstrichformel zu begründen, wo ein Teilchen ein Proton abgeben oder aufnehmen kann.\n3. **Neutralisation auf Teilchenebene erklären:** Damit erklärst du Anwendungen wie Antazida oder die umweltgerechte Entsorgung von Säuren und Laugen.\n4. **pH-Werte in Alltag, Technik und Biologie erörtern:** Du schätzt die Folgen von pH-Wert-Änderungen fachlich ab.\n\nIch würde mit **Säuren und Basen nach Arrhenius erklären** beginnen. Das ist die Grundlage für die anderen Themen. Was möchtest du: erst die Karte, dann das Thema, oder gleich ein Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:90c900a5-272e-5b6d-8f37-8462b3cd3b58"
+      ],
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28bb9d15-f865-5843-a035-6066580fea64"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, die Karte gehe ich gern zuerst kurz durch. Danach möchte ich mit dem Thema **Säuren und Basen nach Arrhenius erklären** weitermachen, weil du es als Grundlage für die anderen Themen empfiehlst.",
+   "coach": [
+    "Die Lernkarte ist geöffnet. Du findest sie in der Karten-Ansicht. Geh sie dort durch und bewerte sie.\n\nSag mir danach einfach Bescheid, zum Beispiel mit „fertig“. Dann lade ich den Stand neu und wir starten mit **Säuren und Basen nach Arrhenius erklären**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "90c900a5-272e-5b6d-8f37-8462b3cd3b58",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Fertig, die Karte habe ich durchgesehen und bewertet. Dann können wir jetzt mit **Säuren und Basen nach Arrhenius erklären** starten.",
+   "coach": [
+    "Dein aktives Lernziel: Säuren und Basen nach Arrhenius erklären\n\nIst das Gas HCl schon Salzsäure? Nein. Chlorwasserstoff besteht aus Molekülen. Erst die Lösung in Wasser heißt Salzsäure.\n\n**Säuren nach Arrhenius:** Eine Säure gibt in Wasser H⁺ ab. Kein H⁺ bleibt frei. Jedes bindet sich sofort an ein Wassermolekül, und es entsteht ein Oxonium-Ion H₃O⁺.\n\n$$\\mathrm{HCl+H_2O\\rightarrow H_3O^++Cl^-}$$\n\nZähl die Wasserstoffatome nach: Zwei bringt das Wasser mit, eines kommt vom HCl. Die zusätzlichen H₃O⁺-Ionen machen die Lösung sauer.\n\n**Basen nach Arrhenius:** Eine Base erhöht die Zahl der Hydroxid-Ionen. Bei NaOH sitzen die OH⁻-Ionen schon im festen Gitter. Wasser trennt nur die Ionen voneinander.\n\n$$\\mathrm{NaOH\\rightarrow Na^++OH^-}$$\n\nDie Lösung heißt Natronlauge, bei KOH Kalilauge.\n\n**Namen und Formeln zum Merken:**\n- Salpetersäure HNO₃ hinterlässt das Nitrat-Ion NO₃⁻.\n- Schwefelsäure H₂SO₄, Phosphorsäure H₃PO₄ und Kohlensäure H₂CO₃ sind weitere Säuren.\n- Bariumhydroxid Ba(OH)₂ löst sich in Wasser. Die Lösung heißt Barytwasser.\n\nEin H in der Formel macht noch keine Säure. Bei NaOH bleibt das H Teil des Hydroxid-Ions, und NaOH ist eine Base.\n\n**Deine Aufgabe: Was bedeutet die kleine Zwei?**\n\n1. Schwefelsäure H₂SO₄ gibt im ersten Schritt ein H⁺ an Wasser ab. Das zurückbleibende Ion heißt Hydrogensulfat-Ion. Welche Formel hat es? Schreibe die Gleichung für diesen Schritt und erkläre, warum die Lösung sauer wird.\n2. Die klare Lösung von Calciumhydroxid Ca(OH)₂ heißt Kalkwasser. Wie viele Hydroxid-Ionen kommen auf ein Calcium-Ion? Leite daraus die Ladung des Calcium-Ions ab. Schreibe die Gleichung für den Teil, der sich löst. Warum ist Kalkwasser alkalisch?\n3. Vergleiche die Rolle des Wassers in beiden Gleichungen. Warum steht es nur bei einer auf der linken Seite?\n\nSchreib mir deine Überlegungen gern in eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28bb9d15-f865-5843-a035-6066580fea64"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "597ac03c-d25f-5c34-a87c-52c059c87295"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 2.1
+   }
+  }
+ ]
+}

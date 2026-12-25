@@ -1,0 +1,1109 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "4b7c0df2-ca60-5b12-b5ff-3f8111537dfb",
+ "label": "knowledge-and-responsibility",
+ "title": "Erkenntnis und Verantwortung",
+ "taskId": "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+ "contentSha256": "sha256:618d8d44573ad4f5b758f0cef6d539c3b9c37e5dc378d9f502440ffee945800e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order knowledge-and-responsibility: goals outside the block became active before its closing task: 86d34f1f-692d-5522-a9a4-a71c65b24de7, 1f354a60-be44-512b-8f8b-f67c8c456035, dd63beba-613b-5f9e-80f6-9b2552c2cc2a, b406eff8-3cd9-551b-a913-c6dda7223645",
+  "connector: turn 8: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 3: working note in English before set_skillpilot_mastery: \"Evidence is sufficient; save mastery.\"",
+  "harness: the harness changed during the walk, from conversation 4 on"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e0ac10ce537c200055db4c55ca5a615331b8c0737f3fcb3c3820e4715f7da79"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  },
+  {
+   "fromConversation": 4,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f46828ca",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "knowledge-and-responsibility",
+   "testing-models-and-evidence-in-discussion"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 36,
+  "conversations": 5,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f46828ca/manual/walk-manual-transcript-36.json",
+   "finalSha256": "sha256:0e8b6bc4e1957acfc3e80bec657243c718455b5722c1746685b2d5a22bf725a6",
+   "sha256": "sha256:026b0b20f48985626cd5f68eb336d1b159b250866a21d91be17a86b4a499402f",
+   "bytes": 178616,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 2
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+    "1f354a60-be44-512b-8f8b-f67c8c456035",
+    "dd63beba-613b-5f9e-80f6-9b2552c2cc2a",
+    "b406eff8-3cd9-551b-a913-c6dda7223645"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 7,
+   "conversation": 1,
+   "stoppedAtGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 8,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9ae8caff74d29211541fe483f022c3297756fe88169afaec6813ebd540ba3c34",
+    "rubricRevision": "sha256:4694d7ee769d3dd7b5dca3278a37aea6290fbd5e855588e2f3c3fa0e413e664d",
+    "fingerprint": "sha256:61681135876224e5c42ff1de8527a00593482ba2f0c01a4b3b7f2b38c1180527",
+    "passedAt": "2026-12-24T19:14:26.143278Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 30,
+   "taskCoverage": 0.988,
+   "handedInTurn": 31,
+   "evaluatedInTurn": 31,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 31,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 31,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9ae8caff74d29211541fe483f022c3297756fe88169afaec6813ebd540ba3c34",
+    "rubricRevision": "sha256:4694d7ee769d3dd7b5dca3278a37aea6290fbd5e855588e2f3c3fa0e413e664d",
+    "fingerprint": "sha256:61681135876224e5c42ff1de8527a00593482ba2f0c01a4b3b7f2b38c1180527",
+    "passedAt": "2026-12-24T19:14:26.143278Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+   "toTitle": "Wasser trifft Wasser",
+   "to": {
+    "block": "testing-models-and-evidence-in-discussion",
+    "unitId": "e248fa5e-ca31-53e5-9579-805302e1bda0"
+   },
+   "turn": 32,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 2,
+   "goalId": "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "Evidence is sufficient; save mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:53:12.935Z",
+   "endedAt": "2026-12-24T15:54:35.773Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:54:36.639Z",
+   "endedAt": "2026-12-24T15:56:35.121Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "continue",
+   "endReason": "block",
+   "startedAt": "2026-12-24T19:09:49.771Z",
+   "endedAt": "2026-12-24T19:14:51.837Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1": "Wissenschaftliche Gültigkeitskriterien anwenden",
+  "9f892457-c4e5-56da-830c-bf6cac0c98d7": "Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten",
+  "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0": "Blei in altem Eis",
+  "86d34f1f-692d-5522-a9a4-a71c65b24de7": "Chemische Modelle theoriegestützt nutzen und kritisch vergleichen",
+  "89107a0b-bc0a-535c-acff-476fea4de3aa": "Wasser trifft Wasser",
+  "1f354a60-be44-512b-8f8b-f67c8c456035": "Chemische Sachverhalte fachlich diskutieren",
+  "dd63beba-613b-5f9e-80f6-9b2552c2cc2a": "Katalyse und Leitfähigkeitsbelege im Dialog prüfen",
+  "b406eff8-3cd9-551b-a913-c6dda7223645": "Ammoniak: Erkenntnisse prüfen und Folgen abwägen",
+  "7bfe515c-e59f-521c-9781-b75e33caf0ec": "Chemische Modelle prüfen und eigene Modellarbeit präsentieren"
+ },
+ "cost": {
+  "coachUsd": 1.015,
+  "learnerUsd": 0.4844,
+  "totalUsd": 1.4994
+ },
+ "startedAt": "2026-12-24T15:53:12.935Z",
+ "finishedAt": "2026-12-24T19:14:51.837Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du hast aktuell kein aktives Lernziel. Dein Plan-Status: Kein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nIm Fach Chemie (Grundkurs, Sekundarstufe II) hast du schon 5 von 14 Zielen in diesem Abschnitt gemeistert. Diese vier Ziele kannst du als Nächstes angehen:\n\n1. **Wissenschaftliche Gültigkeitskriterien anwenden**: Du beurteilst chemische Erkenntnisse nach Reproduzierbarkeit, Falsifizierbarkeit, Intersubjektivität, logischer Konsistenz und Vorläufigkeit. Du unterscheidest auch belastbare Gegenbefunde von fehlgeschlagener Durchführung oder unzuverlässiger Messung.\n2. **Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten**: Du beschreibst und bewertest gesellschaftliche und ökologische Auswirkungen chemischer Produkte und Verfahren aus Nachhaltigkeitsperspektive.\n3. **Chemische Modelle theoriegestützt nutzen und kritisch vergleichen**: Du nutzt ein Modell oder eine Simulation, um eine Hypothese zu prüfen. Du begründest, was das Modell erklärt und wo seine Grenzen liegen.\n4. **Chemische Sachverhalte fachlich diskutieren**: Du erklärst Sachverhalte schlüssig, argumentierst begründet und korrigierst deinen Standpunkt bei Bedarf.\n\nWelches Ziel möchtest du angehen? Sag mir einfach die Nummer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: Wissenschaftliche Gültigkeitskriterien anwenden\n\nWorum es geht: Wann ist ein chemischer Befund belastbar, und wann ist ein Versuch nur schiefgelaufen? Dafür gibt es fünf Prüfkriterien:\n\n- **Reproduzierbarkeit:** Das Ergebnis lässt sich unter gleichen Bedingungen wiederholen.\n- **Intersubjektivität:** Andere können das Vorgehen nachvollziehen und selbst beurteilen.\n- **Falsifizierbarkeit:** Es muss einen möglichen Befund geben, der die Behauptung widerlegen würde.\n- **Logische Konsistenz:** Die Aussagen einer Erklärung dürfen einander nicht widersprechen.\n- **Vorläufigkeit:** Neue Belege können eine Aussage ändern oder ihren Geltungsbereich einschränken.\n\nEin Beispiel ist das „Polywasser“ aus den 1960er-Jahren. Mehrere Labore erhielten zähe Tropfen in dünnen Quarzröhrchen, und das Ergebnis war reproduzierbar. Trotzdem war es keine neue Form von Wasser. Später wies man Salze in den Proben nach, und die Eigenschaften gingen auf Verunreinigungen zurück. Ein Labor, dessen Röhrchen zu weit waren, hätte die Behauptung dagegen nicht widerlegt. Dort war nur ein Versuch misslungen.\n\n**Aufgabe: Die Probe mit Xenon**\n\nXenon ist ein Edelgas, genau wie Helium, Neon und Argon. Jahrzehntelang stand in Lehrbüchern der Satz: „Edelgase bilden keine Verbindungen.“ In einer solchen Verbindung wären Teilchen eines Edelgases chemisch an Teilchen eines anderen Elements gebunden.\n\n- 1895 versucht Henri Moissan, Argon mit dem sehr reaktionsfreudigen Gas Fluor zu verbinden. Er weist keine Verbindung nach.\n- 1933 schicken zwei Forscher elektrische Entladungen durch Xenon und Fluor. Eine neue Verbindung finden sie nicht.\n- 1962 arbeitet Neil Bartlett mit einem tiefroten Gas, das sogar Sauerstoffmolekülen ein Elektron entreißt. Elektronen sind kleine geladene Teilchen. Messwerte zeigen, dass man für das Entfernen eines Elektrons aus einem Xenonatom fast genauso viel Energie braucht wie bei einem Sauerstoffmolekül. Beim Kontakt des roten Gases mit Xenon entsteht sofort ein orangegelber Feststoff. Bartlett vermutet, dass darin Xenon chemisch gebunden ist, und veröffentlicht sein Vorgehen.\n- Noch 1962 erhitzt eine andere Gruppe Xenon mit Fluor auf 400 °C und bekommt farblose Kristalle. Auch andere Labore stellen Verbindungen aus Xenon und Fluor her.\n\n**Teil a)** Hatten die Versuche von 1895 und 1933 den Satz im Lehrbuch bewiesen? Warum kann dagegen schon eine einzige Verbindung ihn widerlegen?\n\n**Teil b)** Prüfe Bartletts Deutung des Feststoffs mit den fünf Kriterien Reproduzierbarkeit, Intersubjektivität, Falsifizierbarkeit, logische Konsistenz und Vorläufigkeit. Nutze dabei Angaben aus dem Text.\n\n**Teil c)** Nun zur Vermutung, Neon bilde bei Zimmertemperatur keine Verbindung mit Fluor. Ein Gas kann beim Abkühlen in einer geschlossenen starren Flasche an Druck verlieren. Ein erfundenes Labor füllt Neon und Fluor in eine solche Flasche. Über Nacht sinkt der Druck um 3 %, und das Labor meldet: „Neon reagiert!“ Warum ist das noch kein belastbarer Gegenbefund? Nenne eine andere Erklärung für den Druckabfall und beschreibe zwei Kontrollen, die das Labor nachliefern müsste.\n\nWenn du bei einem Teil unsicher bist, sag es einfach. Dann erkläre ich dir den fehlenden Baustein. Schreib gern deine Antwort zu allen drei Teilen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f892457-c4e5-56da-830c-bf6cac0c98d7"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil a)**\nDie Versuche von 1895 und 1933 haben den Satz nicht bewiesen. Sie haben nur gezeigt, dass unter genau diesen Bedingungen keine Verbindung nachgewiesen wurde. Vielleicht waren die Bedingungen ungeeignet, etwa Temperatur, Druck oder die Art der Anregung, oder die Nachweismethode war zu schwach. Ein \"Nein\" in einem Versuch gilt nicht für alle möglichen Bedingungen. Eine einzige gesicherte Verbindung widerlegt den Satz dagegen, weil er eine Aussage über alle Fälle ist (\"Edelgase bilden *keine* Verbindungen\"). Ein einziger Gegenfall reicht, damit die Aussage nicht mehr stimmt.\n\n**Teil b)**\n- **Reproduzierbarkeit:** Erfüllt. Noch 1962 erhitzte eine andere Gruppe Xenon mit Fluor und bekam farblose Kristalle, und weitere Labore stellten Xenon-Fluor-Verbindungen her. Das ist allerdings ein etwas anderer Versuch als Bartletts. Seine Deutung wird dadurch gestützt, dass Xenon überhaupt Verbindungen bildet. Ob sein orangegelber Feststoff genau so zusammengesetzt war, zeigt das noch nicht.\n- **Intersubjektivität:** Erfüllt. Er hat sein Vorgehen veröffentlicht, sodass andere es nachvollziehen und prüfen konnten.\n- **Falsifizierbarkeit:** Erfüllt. Seine Vermutung hätte sich widerlegen lassen, zum Beispiel wenn der Feststoff kein Xenon enthielte oder wenn sich zeigte, dass er aus Verunreinigungen besteht. Außerdem stützt er sich auf Messwerte: Die Energie, um ein Elektron aus Xenon zu entfernen, ist fast gleich der bei Sauerstoff. Daraus folgt eine prüfbare Vorhersage.\n- **Logische Konsistenz:** Erfüllt. Das rote Gas entreißt Sauerstoffmolekülen ein Elektron. Xenon braucht dafür fast gleich viel Energie, also ist es plausibel, dass es auch bei Xenon klappt. Die Deutung widerspricht sich nicht. Sie widerspricht nur dem alten Lehrbuchsatz, und der war ja nie bewiesen.\n- **Vorläufigkeit:** Der Lehrbuchsatz muss geändert werden: Edelgase sind nicht grundsätzlich reaktionsunfähig. Das gilt aber auch für Bartletts Deutung. Neue Messungen könnten sie genauer fassen oder ändern.\n\n**Teil c)**\nDer Druckabfall von 3 % ist noch kein belastbarer Gegenbefund, weil er auch eine andere Ursache haben kann. Die Flasche kühlt über Nacht ab, und ein Gas verliert beim Abkühlen in einer starren Flasche Druck, ohne dass eine Reaktion stattfindet. Eine weitere mögliche Erklärung wäre, dass die Flasche undicht ist oder dass Fluor mit dem Wandmaterial reagiert. Dann sinkt der Druck auch, ohne dass Neon beteiligt ist.\n\nZwei Kontrollen:\n1. Eine Flasche nur mit Neon (ohne Fluor) bei gleicher Temperaturänderung beobachten. Sinkt dort der Druck ebenso stark, liegt es an der Abkühlung. Zusätzlich die Temperatur messen und den erwarteten Druckabfall berechnen.\n2. Eine Flasche nur mit Fluor beobachten, um zu prüfen, ob Fluor mit der Wand reagiert. Außerdem den Versuch wiederholen und im Produkt Neon nachweisen, damit der Befund reproduzierbar ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Evidence is sufficient; save mastery.",
+    "Das ist stark gelöst. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Teil a:** Du hast klar begründet, dass erfolglose Versuche einen Allsatz nicht beweisen. Sie zeigen nur, dass unter diesen Bedingungen nichts nachgewiesen wurde. Ein einziger gesicherter Gegenfall widerlegt „Edelgase bilden *keine* Verbindungen“.\n- **Teil b:** Du hast alle fünf Kriterien an Bartletts Deutung geprüft und dabei Angaben aus dem Text genutzt: die Ionisierungsenergie, die Veröffentlichung seines Vorgehens und die Xenon-Fluor-Kristalle der anderen Gruppe. Besonders gut finde ich, dass du zwischen „Xenon bildet Verbindungen“ und „Bartletts Feststoff hat genau diese Zusammensetzung“ unterschieden hast.\n- **Teil c:** Du hast eine alternative Erklärung für den Druckabfall genannt, nämlich die Abkühlung in der starren Flasche. Dazu kamen zwei sinnvolle Kontrollen: Neon allein und Fluor allein. Außerdem hast du Wiederholung und Produktnachweis verlangt.\n\nWie geht es weiter? Als Nächstes steht zur Wahl, was als Ziel offen ist:\n\n- Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten\n- Chemische Modelle theoriegestützt nutzen und kritisch vergleichen\n- Chemische Sachverhalte fachlich diskutieren\n\nMöchtest du direkt mit einem dieser Ziele weitermachen? Dann nenn mir einfach eines. Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9f892457-c4e5-56da-830c-bf6cac0c98d7"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es gibt keinen Plan, der mir ein nächstes Ziel vorgibt, deshalb wähle bitte selbst eines:\n\n1. Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten\n2. Chemische Modelle theoriegestützt nutzen und kritisch vergleichen\n3. Chemische Sachverhalte fachlich diskutieren\n\nNenn mir die Nummer, dann geht es direkt los."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich brauche noch eine Wahl von dir, denn „weiter“ passt zu allen drei Zielen:\n\n1. Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten\n2. Chemische Modelle theoriegestützt nutzen und kritisch vergleichen\n3. Chemische Sachverhalte fachlich diskutieren\n\nSchreib einfach 1, 2 oder 3. Wenn dir egal ist, welches, sag „1“, dann starten wir mit dem ersten. Oder sag Bescheid, wenn du lieber Pause machen willst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten\n\nBei diesem Ziel geht es darum, die Folgen eines chemischen Verfahrens aus drei Sichtweisen zu sammeln: ökologisch, ökonomisch und sozial. Danach wägst du sie ab. Ein Beispiel ist die Ammoniaksynthese von Fritz Haber, die den Stickstoff für Dünger liefert. Laut einer Schätzung waren 2008 rund 48 % der Menschheit auf diesen Dünger für ihre Ernährung angewiesen. Im Ersten Weltkrieg diente Ammoniak aber auch zur Herstellung von Sprengstoff. Die Herstellung verbraucht Energie, setzt CO₂ frei, und zu viel Dünger kann Nitrat ins Grundwasser bringen. Ob die Synthese ein „Segen“ war, hängt davon ab, welchen Folgen du mehr Gewicht gibst. Dabei gilt: Dass ein Verfahren funktioniert, heißt noch nicht, dass seine Einführung gut war. Beide Fragen musst du getrennt beantworten.\n\n**Aufgabe: Klares Wasser, leere Netze**\n\nBis in die 1980er-Jahre enthielten viele Waschmittel Phosphate. Sie binden das Calcium, das Wasser hart macht. So wäscht das Mittel auch in hartem Wasser gut. Mit dem Abwasser gelangten Phosphate in den Bodensee. Der darin enthaltene Phosphor förderte das Algenwachstum. Am Ufer lagen Algenteppiche. Wenn abgestorbene Algen am Grund verrotten, verbraucht das Sauerstoff, den dort Fischeier brauchen. Der See liefert außerdem Trinkwasser für Millionen Menschen.\n\nDie Länder am See investierten mehrere Milliarden Euro in die Abwasserreinigung. Kläranlagen halten Phosphate zurück, und in Haushaltswaschmitteln ist heute viel weniger davon. Die Algenmassen gingen zurück, und am Grund blieb mehr Sauerstoff übrig. Allerdings fressen winzige Krebse Algen und dienen selbst den Felchen als Nahrung. Viele Berufsfischer verdienen mit diesen Fischen Geld. Die Tabelle zeigt gerundete Jahreswerte für den Obersee, den größeren Teil des Bodensees. Sie stammen von den internationalen Kommissionen für Gewässerschutz und Fischerei am Bodensee.\n\n| Jahr | Gesamtphosphor im Jahresmittel | Felchenfang der Berufsfischer |\n| --- | --- | --- |\n| 2021 | 6,0 µg/L | 107 t |\n| 2022 | 6,2 µg/L | 21 t |\n\nEin Mikrogramm, 1 µg, ist ein Millionstel Gramm. Seit einigen Jahren leben im See auch eingeschleppte Muscheln und viele Stichlinge, die den Felchen Nahrung wegnehmen. Manche Fischer wünschen sich, dass die Kläranlagen wieder mehr Phosphat durchlassen. Nach einer Berechnung der Gewässerschutzkommission am See könnte aber bei steigender Temperatur und einem Gesamtphosphorgehalt von 12 µg/L nach wenigen Jahren der Sauerstoff am Grund knapper werden.\n\n**Teil a)** Beschreibe die Folgen des Phosphats früher und die Folgen der Reinigung heute. Trenne dabei ökologische, ökonomische und soziale Folgen.\n\n**Teil b)** Vergleiche in der Tabelle 2021 mit 2022. Was bedeutet das für den Wunsch der Fischer? Bewerte den Wunsch dann selbst. Welche Fakten sind wichtig? Was wiegt für dich am schwersten? Wie urteilst du?\n\n**Teil c)** Auch aus deinem Haushalt fließt Phosphat ab, zum Beispiel mit Speiseresten, die in der Toilette landen, und aus dem Garten mit Dünger. Was kannst du selbst tun? Erkläre, was du damit erreichst und wo die Grenzen liegen.\n\nDu kannst alles auf einmal beantworten. Wenn du bei einem Teil nicht weiterweißt, sag es, dann erkläre ich dir den fehlenden Baustein."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "86d34f1f-692d-5522-a9a4-a71c65b24de7"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für deine Arbeit heute. Das Ziel „Gültigkeitskriterien anwenden“ hast du gemeistert und gespeichert. Die Aufgabe zum Bodensee bleibt offen, und du kannst sie beim nächsten Mal angehen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten\n\n**Worum es geht:** Eine Erkenntnis kann gelten und trotzdem schwierige Folgen haben. Beim Haber-Bosch-Verfahren (Ammoniak aus Luftstickstoff) sieht man das gut:\n- **Sozial:** Etwa 48 % der Menschheit waren 2008 auf synthetischen Stickstoffdünger angewiesen. Ammoniak diente aber auch zur Herstellung von Sprengstoff.\n- **Ökonomisch:** Dünger kann die Ernte steigern. Die Ammoniakproduktion braucht aber etwa 2 % des weltweiten Endenergieverbrauchs.\n- **Ökologisch:** Dünger spart Fläche. Die Produktion setzte 2020 rund 450 Mio. t CO₂ frei, und Nitrat kann ins Grundwasser gelangen. Der Grenzwert für Trinkwasser liegt bei 50 mg/L.\n\n„Es funktioniert, also war es gut“ vermischt zwei Fragen: ob etwas funktioniert und ob es gut war. Dein eigenes Handeln zählt auch. Wer ein Beet nur nach Bedarf düngt, senkt das Risiko für Nitrat im Grundwasser.\n\n**Deine Aufgabe: „Klares Wasser, leere Netze“**\n\nBis in die 1980er-Jahre enthielten viele Waschmittel Phosphate. Sie binden Calcium, das Wasser hart macht. Mit dem Abwasser gelangten sie in den Bodensee. Der Phosphor förderte das Algenwachstum, und am Ufer lagen Algenteppiche. Wenn abgestorbene Algen am Grund verrotten, verbraucht das Sauerstoff, den dort Fischeier brauchen. Der See liefert außerdem Trinkwasser für Millionen Menschen.\n\nDie Länder am See investierten mehrere Milliarden Euro in die Abwasserreinigung. Kläranlagen halten Phosphate zurück, und Haushaltswaschmittel enthalten heute viel weniger davon. Die Algenmassen gingen zurück, und am Grund blieb mehr Sauerstoff übrig. Winzige Krebse fressen Algen und dienen selbst den Felchen als Nahrung. Viele Berufsfischer verdienen mit diesen Fischen Geld. Die Tabelle zeigt gerundete Jahreswerte für den Obersee:\n\n| Jahr | Gesamtphosphor im Jahresmittel | Felchenfang der Berufsfischer |\n| --- | --- | --- |\n| 2021 | 6,0 µg/L | 107 t |\n| 2022 | 6,2 µg/L | 21 t |\n\n1 µg ist ein Millionstel Gramm. Seit einigen Jahren leben im See auch eingeschleppte Muscheln und viele Stichlinge, die den Felchen Nahrung wegnehmen. Manche Fischer wünschen sich, dass die Kläranlagen wieder mehr Phosphat durchlassen. Nach einer Berechnung der Gewässerschutzkommission könnte aber bei steigender Temperatur und 12 µg/L Gesamtphosphor nach wenigen Jahren der Sauerstoff am Grund knapper werden.\n\n1. Beschreibe die Folgen des Phosphats früher und die Folgen der Reinigung heute. Trenne dabei ökologische, ökonomische und soziale Folgen.\n2. Vergleiche in der Tabelle 2021 mit 2022. Was bedeutet das für den Wunsch der Fischer? Bewerte den Wunsch dann selbst. Welche Fakten sind wichtig? Was wiegt für dich am schwersten? Wie urteilst du?\n3. Auch aus deinem Haushalt fließt Phosphat ab, zum Beispiel mit Speiseresten in der Toilette und mit Dünger aus dem Garten. Was kannst du selbst tun? Erkläre, was du damit erreichst und wo die Grenzen liegen.\n\nSchreib deine Antworten einfach in den Chat. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir mehr dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "86d34f1f-692d-5522-a9a4-a71c65b24de7"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+      "expectedStateVersion": "12"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Folgen früher und heute**\n\nFrüher, mit viel Phosphat im Abwasser:\n- Ökologisch: Der Phosphor förderte das Algenwachstum. Beim Verrotten der Algen am Grund wurde Sauerstoff verbraucht, und den brauchen die Fischeier.\n- Ökonomisch: Die Trinkwassergewinnung aus dem See war gefährdet und wurde wohl teurer. Auch Tourismus und Fischerei konnten leiden.\n- Sozial: Algenteppiche am Ufer störten die Menschen. Außerdem hängt die Trinkwasserversorgung für Millionen Menschen am See.\n\nHeute, mit Reinigung:\n- Ökologisch: Es gibt weniger Algen und mehr Sauerstoff am Grund. Das Wasser ist klarer.\n- Ökonomisch: Die Länder mussten mehrere Milliarden Euro für die Kläranlagen ausgeben. Dafür sind die Trinkwasserversorgung und die Fischerei grundsätzlich besser abgesichert. Die Felchen brauchen aber Nahrung, und die wird knapp.\n- Sozial: Der See ist sauberer und sicherer als Trinkwasserquelle. Dafür gibt es einen Konflikt, weil manche Fischer weniger verdienen.\n\n**Zu 2: Tabelle und Bewertung**\n\nRechnung:\n- Phosphor: 6,2 − 6,0 = 0,2 µg/L mehr. 0,2 : 6,0 ≈ 0,033, also etwa 3 % mehr.\n- Fang: 107 t − 21 t = 86 t weniger. 86 : 107 ≈ 0,80, also etwa 80 % weniger.\n- Probe: 107 · 0,2 ≈ 21 t, passt.\n\nDer Phosphor ist fast gleich geblieben, der Fang ist aber stark eingebrochen. Weniger Phosphat ist deshalb in diesen zwei Jahren nicht die Erklärung für den Fangrückgang. Der Wunsch der Fischer, mehr Phosphat zuzulassen, wird durch die Tabelle also nicht gestützt. Allerdings sind zwei Jahre wenig, und die Tabelle zeigt nur eine Gleichzeitigkeit, keinen Beweis für eine Ursache. Als mögliche Ursachen kommen Muscheln und Stichlinge in Frage, die den Felchen die Nahrung wegnehmen.\n\nWichtige Fakten:\n- Phosphor 6,0 zu 6,2 µg/L und Fang 107 zu 21 t.\n- Die Berechnung der Kommission: Bei 12 µg/L (doppelt so viel wie jetzt) und steigender Temperatur wird der Sauerstoff am Grund knapp.\n- Der See liefert Trinkwasser für Millionen Menschen.\n- Die Investition von mehreren Milliarden Euro.\n\nAm schwersten wiegt für mich das Trinkwasser und der Sauerstoff am Grund, weil davon viel mehr Menschen betroffen sind als von der Fischerei. Mein Urteil: Ich lehne den Wunsch ab. Mehr Phosphat würde sehr wahrscheinlich nicht helfen und das Risiko deutlich erhöhen. Die Sorgen der Fischer nehme ich ernst. Besser wären Hilfen für die Fischer oder Forschung zu Muscheln und Stichlingen. Unsicher bleibt, wie sicher die Berechnung der Kommission ist, denn es ist eine Vorhersage.\n\n**Zu 3: Mein eigenes Handeln**\n\nWas ich tun kann:\n- Speisereste in den Biomüll statt in die Toilette.\n- Phosphatfreie oder phosphatarme Wasch- und Spülmittel nehmen und richtig dosieren. Bei weichem Wasser reicht weniger.\n- Im Garten nur nach Bedarf düngen, zum Beispiel erst nach einer Bodenprobe, und nicht vor starkem Regen.\n\nWas ich damit erreiche: Es gelangt weniger Phosphor ins Abwasser und in den Boden, und Kläranlagen und Gewässer werden entlastet. Es ist ein kleiner Beitrag, der aber zusammen mit vielen Haushalten zählt.\n\nGrenzen: Ein Teil des Phosphats kommt unvermeidbar aus Urin und Kot. Außerdem sind Landwirtschaft und Industrie große Quellen, und Kläranlagen halten nicht alles zurück. Mein einzelner Beitrag ist also klein, und ohne gute Kläranlagen und Regeln reicht er nicht aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das hast du sehr gut gelöst. Meiner Einschätzung nach ist dieses Lernziel damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Folgen getrennt nach Sichtweisen:** Du hast früher und heute sauber nach ökologisch, ökonomisch und sozial unterschieden. Dabei hast du auch den Zielkonflikt erkannt, dass die Fischer unter der Reinigung leiden.\n- **Tabelle und Urteil:** Du hast richtig gerechnet (Phosphor etwa +3 %, Fang etwa −80 %). Daraus hast du gefolgert, dass mehr Phosphat keinen größeren Fang garantiert. Du hast zwischen Gleichzeitigkeit und Ursache unterschieden und die Unsicherheit der Prognose benannt. Dein Urteil hast du klar gewichtet und begründet: Trinkwasser und Sauerstoff am Grund wiegen für dich am schwersten. Dazu hast du konstruktive Alternativen für die Fischer vorgeschlagen.\n- **Eigenes Handeln:** Du hast konkrete Maßnahmen genannt, ihre Wirkung erklärt und ihre Grenzen benannt. Dazu gehören unvermeidbare Quellen, Landwirtschaft und die Rolle der Kläranlagen.\n\nAls Nächstes kann ich dir das Lernziel „Chemische Modelle theoriegestützt nutzen und kritisch vergleichen“ anbieten. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b406eff8-3cd9-551b-a913-c6dda7223645"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 18
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Modelle theoriegestützt nutzen und kritisch vergleichen\n\n**Worum es geht:** Ein Modell zeigt, was aus seinen Annahmen folgt. Ob es in der Wirklichkeit stimmt, zeigt nur der Versuch.\n\nEin Beispiel ist Sprudel. Bei 25 °C kommen im Gleichgewicht auf 10 000 gelöste CO₂-Moleküle rund 17 Moleküle Kohlensäure (H₂CO₃). Jemand sagt: „Wenn das Verhältnis gleich bleibt, reagiert nichts mehr.“ Das lässt sich mit einer Simulation prüfen:\n- Du startest mit 10 000 CO₂-Molekülen.\n- In jedem Schritt bilden 0,04 % des noch vorhandenen CO₂ Kohlensäure.\n- Gleichzeitig zerfallen 20 % der Kohlensäure vom Schrittbeginn wieder.\n- Schritt 1 ergibt 4 H₂CO₃. In Schritt 2 kommen 0,0004 · 9996 = 3,9984 dazu und 0,2 · 4 = 0,8 zerfallen, es bleiben rund 7,2.\n- Die Zahl nähert sich etwa 20. Dann entstehen und zerfallen pro Schritt je rund 4 Moleküle. Gleich bleibende Mengen sind also mit einer laufenden Reaktion vereinbar.\n\nDas Verhältnis folgt aus den gewählten Prozentsätzen. Ein genauer Treffer wäre deshalb noch kein Beweis für den ständigen Austausch. Den liefern Markierungsversuche mit schwereren Sauerstoffatomen. Das Modell zählt außerdem Schritte statt Sekunden und lässt die Temperatur weg. Für kalten Sprudel bräuchte man Prozentsätze aus Messungen bei dieser Temperatur.\n\n**Deine Aufgabe: „Gas für den Winter“**\n\nButan und Methylpropan haben dieselbe Formel, C₄H₁₀. Im Butan bilden die vier Kohlenstoffatome eine Kette, im Methylpropan sitzen drei an einem vierten. Bei Normaldruck siedet Butan bei −0,5 °C, Methylpropan schon bei −12 °C. Für Gaskartuschen im Winter ist das gefragt. Butan lässt sich in Methylpropan umbauen und umgekehrt. Für die Übung gelten erfundene Beispieldaten: Bei fester Temperatur enthält das Gas im Gleichgewicht rund 70 % Methylpropan.\n\nJemand sagt: „Beginnt man mit reinem Methylpropan, bleibt am Ende mehr davon übrig, als wenn man mit reinem Butan beginnt.“\n\n1. Womit kannst du das prüfen, mit einem Modell aus Knetkugeln und Zahnstochern oder mit einer Simulation? Begründe deine Wahl.\n2. Prüfe die Behauptung mit einer Tabellenkalkulation oder auf Papier. In jedem Schritt werden 14 % des Butans zu Methylpropan und zugleich 6 % des Methylpropans zu Butan. Beginne einmal mit 100 Molekülen Butan und einmal mit 100 Molekülen Methylpropan. Rechne je fünf Schritte. Welchen Werten nähern sich die beiden Läufe? Finde das heraus, ohne alle weiteren Schritte zu rechnen, und beurteile die Behauptung.\n3. Prüfe deine Rechnung für ein einzelnes Molekül. Die Prozentsätze geben die Chancen für einen Wechsel an. Für zwei Schritte nacheinander multiplizierst du die Chancen entlang eines Weges. Führen mehrere Wege zum selben Ergebnis und schließen sie sich gegenseitig aus, addierst du ihre Chancen. Ein Molekül ist am Anfang Methylpropan. Auf welchen zwei Wegen kann es nach zwei Schritten Methylpropan sein? Berechne für jeden Weg die Chance und vergleiche die Summe mit deiner Tabelle.\n4. Eine Mitschülerin meint: „Die Simulation trifft die 70 %. Also erklärt sie, warum mehr Methylpropan als Butan entsteht.“ Was antwortest du?\n5. Bei einer höheren Temperatur sind es im Beispiel nur rund 58 %. Entwickle das Modell so weiter, dass es auch dafür passt. Woher bekommst du die neuen Zahlen?\n\nSchreib deine Antworten einfach in den Chat. Wenn du bei einem Teil Hilfe brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b406eff8-3cd9-551b-a913-c6dda7223645"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: **Blei in altem Eis**\n\nDas ist eine schriftliche Prüfung mit maximal **20 BE**. Du arbeitest allein und gibst alles einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise.\n\n---\n\n# Blei in altem Eis\n\nIn Grönland wird Schnee mit der Zeit zu Eis. Ein Bohrkern ist eine lange Eissäule mit Schichten aus verschiedenen Jahren. Im folgenden Beispiel sind die Jahre sicher bestimmt. Vor der Bohrung war das Blei innerhalb jeder untersuchten Jahresschicht gleichmäßig verteilt. Beim Bohren kann außen Bleistaub anhaften. Die Labore messen Nanogramm Blei je Kilogramm Eis, kurz ng/kg. Ein Nanogramm ist ein Milliardstel Gramm.\n\nAb 1923 verkaufte man Benzin mit einem Bleizusatz. Mit den Abgasen gelangte Blei in die Luft. Ein Hersteller behauptet, das Eis von 1960 enthalte pro Kilogramm höchstens so viel Blei wie das von 1750. Drei Labore prüfen das. Hersteller, Labore, Messwerte und Kommentar sind erfunden.\n\n**Labor 1** schmilzt ganze Stücke einschließlich Rand. Es misst 410 ng/kg für 1750 und 430 ng/kg für 1960. Unterschiede unter 30 ng/kg kann es nicht sicher erkennen.\n\n**Labor 2** untersucht mit gereinigtem Werkzeug von außen nach innen vier Ringe und das Mittelstück getrennt. Die Messwerte in ng/kg weichen höchstens um 2 ng/kg vom tatsächlichen Gehalt der jeweiligen Probe ab.\n\n| Probe | 1 (Rand) | 2 | 3 | 4 | 5 (Mitte) |\n|---|---|---|---|---|---|\n| Eis von 1750 | 1100 | 45 | 11 | 10 | 10 |\n| Eis von 1960 | 820 | 230 | 202 | 198 | 200 |\n\nZwei weitere Gruppen haben unabhängig nach der veröffentlichten Anleitung von Labor 2 eigene Bohrkerne von anderen Orten untersucht. Für die Mitte melden sie 8 und 12 ng/kg im Eis von 1750 und 180 und 220 ng/kg im Eis von 1960.\n\n**Labor 3:** Auf dem Transport fiel die Kühlung aus. Der Bohrkern schmolz in seiner Hülle und gefror später wieder. Das Labor misst in jeder Höhe rund 70 ng/kg und meldet keinen Anstieg.\n\n## A · Was verrät das Eis?\n\nDer Hersteller zählt zwei Labore ohne sicheren Anstieg als Bestätigung. Hat er recht? Beurteile die Aussagekraft jedes Labors anhand von Vorgehen und Werten. Was tragen die zwei weiteren Gruppen bei?\n\nLabor 2 vermutet, der Verkauf von Bleibenzin sei der Grund dafür, dass der Bleigehalt im Eis erstmals mindestens doppelt so hoch lag wie 1750. Zeige, dass diese Vermutung falsifizierbar ist. Nenne Jahr, Probenstelle und Messwert eines möglichen Gegenbefunds und erkläre den Widerspruch. Begründe auch an einem Beispiel, welcher Befund die Frage offenließe.\n\nÜber das Bleibenzin selbst ist Folgendes bekannt:\n- In manchen Motoren konnte sich ein Teil des Benzin-Luft-Gemischs unkontrolliert entzünden und den Motor schädigen. Schon wenig von dem billigen Bleizusatz half dagegen.\n- 1924 starben in den USA mehrere Arbeiter, die die Bleiverbindung herstellten, an einer Vergiftung.\n- Eine US-Kommission sah 1926 nach einer kurzen Untersuchung keinen ausreichenden Grund für ein Verbot. Sie empfahl weitere Forschung.\n- Blei kann seine chemische Form ändern, bleibt aber als Element erhalten. An stark befahrenen Straßen findet man es bis heute im Boden.\n- Seit den 1970er-Jahren verglichen unabhängige Gruppen in vielen Ländern die Entwicklung von Kindern mit unterschiedlich viel Blei im Blut. Sie veröffentlichten ihre Methoden und fanden wiederholt Hinweise auf Schäden an der Gehirnentwicklung schon bei geringer Belastung. Eine sichere Untergrenze ist nicht bekannt.\n- An deutschen Tankstellen gab es Bleibenzin bis 1996, weltweit an den letzten bis 2021.\n\nWar das Bleibenzin ein Fortschritt? Sammle seine Wirkungen zuerst getrennt nach ökologischer, ökonomischer und sozialer Sicht. Gewichte sie danach und fälle ein Urteil, in dem man Fakten und Gewicht unterscheiden kann. Was konnte man 1926 schon wissen, was erst später?\n\n## B · Ein Kommentar\n\n„Neue Messungen können unser Wissen über Blei ändern. Genau das beweisen Messungen doch. Also ist auf keine Messung Verlass und Wissenschaft bloß Meinung.“\n\nWo widerspricht sich der Kommentar? Zeige am Beispiel der Studien mit Kindern, wie Reproduzierbarkeit und Intersubjektivität die Aussage über Blei stützen. Erkläre dabei, was der Kommentar an der Vorläufigkeit von Wissen richtig erfasst und wo der Schluss zu weit geht.\n\n## C · Blei vor der Haustür\n\nIn eurer Garage steht eine alte Starterbatterie mit Blei. Ein Unbekannter bietet online Geld dafür. In Deutschland nimmt ein Händler für solche Batterien sie kostenlos zurück. Fachbetriebe können das Blei wiederverwenden. Laut UNICEF und Pure Earth (2020) gefährdet unsachgemäßes Recycling vielerorts Kinder durch Bleistaub.\n\nWas rätst du deiner Familie? Begründe deine Entscheidung mit möglichen Folgen für Menschen und Umwelt. Was erreichst du damit nicht?\n\n---\n\nDu kannst schriftlich oder mündlich antworten. Schick mir alles gesammelt als eine Abgabe. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es vorliegt. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "89107a0b-bc0a-535c-acff-476fea4de3aa"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Blei in altem Eis\n\n## A · Was verrät das Eis?\n\n**Labor 1**\n- Es misst ganze Stücke einschließlich Rand. Der Rand ist mit Bleistaub verschmutzt, das zeigt Labor 2 mit 1100 bzw. 820 ng/kg am Rand. Das Ergebnis ist also vermischt.\n- Die Differenz beträgt 430 − 410 = 20 ng/kg. Das liegt unter der Nachweisgrenze von 30 ng/kg. Es sieht deshalb \"kein Anstieg\" aus, aber das Labor kann einen Unterschied dieser Größe gar nicht erkennen.\n- Fazit: Das Labor ist wegen Randstaub und zu geringer Auflösung wenig aussagekräftig. Es bestätigt nichts.\n\n**Labor 3**\n- Der Kern ist geschmolzen und wieder gefroren, die Schichten haben sich vermischt. Die gleichmäßigen 70 ng/kg sind ein Mischwert und kein Jahreswert.\n- Der Fehler liegt im Vorgehen. Die Messung hat gar nicht die Eisschicht von 1750 oder 1960 erfasst, \"kein Anstieg\" ist also wertlos.\n\n**Labor 2**\n- Es entfernt die Außenschichten und misst innen getrennt. Die Mitte ist am wenigsten verschmutzt: 1750 sind es 10, 1960 sind es 200 ng/kg.\n- Die Messabweichung beträgt höchstens ±2. Die Differenz von 190 ng/kg ist also viel größer als der Fehler (Faktor 20).\n- Dass Ring 4 und Mitte fast gleich sind (10/10 bzw. 198/200), zeigt, dass innen kein Staub mehr stört.\n\n**Hersteller:** Er hat nicht recht. Zwei Labore ohne sicheren Anstieg sind keine Bestätigung, denn sie konnten den Anstieg nicht messen. Der belastbare Befund von Labor 2 widerlegt die Behauptung.\n\n**Zwei weitere Gruppen:** Sie arbeiten unabhängig, mit der veröffentlichten Methode und an anderen Orten. Ihre Mitte-Werte sind 8 und 12 (1750) sowie 180 und 220 (1960). Sie liegen nahe bei 10 bzw. 200, und die Unterschiede reichen von etwa 170 bis 210 ng/kg. Das ist eine Replikation, die die Aussage deutlich stützt. Die Grenze ist, dass es nur Grönland und diese zwei Jahre sind.\n\n**Vermutung von Labor 2 (Bleibenzin als Grund für das erste Verdoppeln)**\n\nDie Vermutung sagt voraus: Mitte-Eis aus der Zeit vor 1923 liegt unter dem Doppelten von 1750, also unter 20 ng/kg. Erst nach Beginn des Bleibenzins steigt es auf mindestens 20.\n\n- **Möglicher Gegenbefund:** Eis von 1880, Mitte, mit 60 ng/kg (gleiche Methode, ±2).\n- **Widerspruch:** Der Gehalt wäre schon vor 1923 mehr als doppelt so hoch gewesen, also müsste eine andere Quelle schuld sein, zum Beispiel Verhüttung oder Kohle. Das Bleibenzin kann dann nicht der Grund für das erstmalige Verdoppeln sein.\n- Die Vermutung ist also falsifizierbar.\n- **Befund, der die Frage offenlässt:** Eis von 1960 mit 200 ng/kg allein. Es zeigt nur, dass der Gehalt nach 1923 hoch ist. Es sagt nichts darüber, wann er zuerst verdoppelt war, und nichts über die Ursache. Auch 19 ng/kg bei 1923 (Mitte, ±2, also 17–21) lässt es offen, weil es um die Schwelle schwankt.\n- Selbst wenn der Anstieg erst nach 1923 liegt, ist das eine zeitliche Übereinstimmung und kein Beweis für die Ursache. Andere Quellen könnten gleichzeitig zugenommen haben.\n\n**War das Bleibenzin ein Fortschritt?**\n\n*Getrennt nach Sicht:*\n- **Ökologisch:** Das Blei bleibt als Element erhalten und reichert sich in Boden (Straßen) und Eis an. Es verteilt sich weltweit. Einen ökologischen Vorteil nennt das Material nicht.\n- **Ökonomisch:** Der Zusatz war billig und wirksam gegen unkontrollierte Zündung (Motorschäden). Das nützt Herstellern und Motorbesitzern. Dem stehen spätere Folgekosten gegenüber (Gesundheit, Umstellung, Sanierung). Wie hoch sie waren, steht nicht im Material.\n- **Sozial:** Es gab Tote unter den Arbeitern (1924) und wiederholte Hinweise auf Hirnschäden bei Kindern schon bei geringer Belastung, ohne bekannte sichere Untergrenze. Betroffen sind besonders Kinder und Menschen an stark befahrenen Straßen.\n\n*Gewichtung (Wertentscheidung):* Ich gewichte die Gesundheit von Kindern am höchsten, weil der Schaden an der Gehirnentwicklung kaum rückgängig zu machen ist und viele Menschen betrifft. Der ökonomische Vorteil wiegt weniger, weil er kurzfristig ist und die Folgekosten ihn schmälern.\n\n*Urteil:* Insgesamt war das Bleibenzin kein Fortschritt. Es löste ein technisches Problem, schuf aber ein größeres, das dauerhaft ist.\n- **Fakten:** Anstieg im Eis, Todesfälle 1924, wiederholte Studien, Blei bleibt erhalten.\n- **Gewicht:** Wie schwer Kindergesundheit gegen Kosten wiegt.\n\n*1926 schon wissen konnte man:* Die Bleiverbindung ist giftig (Tote 1924), und Blei verschwindet nicht. Das war ein Warnsignal. Die Kommission empfahl weitere Forschung, das ist eine vorsichtige Haltung, aber ohne Verbot.\n\n*Erst später wusste man:* Schäden bei geringer Dosis und bei Kindern (Studien ab den 1970ern). Man wusste auch nicht, wie weit sich das Blei global verteilt (Eisbohrkerne). Mein Urteil benutzt heutiges Wissen, und die Kommission hatte nur kurze Untersuchung und wenig Daten.\n\n## B · Ein Kommentar\n\n**Widerspruch:** Der Kommentar sagt, Messungen \"beweisen\", dass sich Wissen ändert. Dann zählt er Messungen als verlässlich. Gleichzeitig sagt er, auf keine Messung sei Verlass. Beides zugleich geht nicht. Neue Messungen können Wissen nur ändern, wenn sie etwas Belastbares zeigen.\n\n**Studien mit Kindern**\n- *Reproduzierbarkeit:* Unabhängige Gruppen in vielen Ländern fanden wiederholt Hinweise auf Schäden, also nicht nur einmal.\n- *Intersubjektivität:* Die Methoden wurden veröffentlicht, andere konnten sie prüfen und nachvollziehen. Das Ergebnis hängt nicht an einer Person.\n- Zusammen stützen sie die Aussage \"Blei schadet der Gehirnentwicklung\" auch bei geringer Belastung.\n\n**Was der Kommentar richtig erfasst (Vorläufigkeit):** Wissen kann sich ändern. Zum Beispiel ist die sichere Untergrenze unbekannt und könnte durch neue Studien bestimmt werden. Auch frühere Einschätzungen (1926) wurden korrigiert.\n\n**Wo der Schluss zu weit geht:** Dass Wissen revidierbar ist, heißt nicht, dass alle Messungen gleich wertlos sind. Man kann belastbare und schlechte unterscheiden (Labor 2 gegen 1 und 3). Revision geschieht durch bessere Daten und nicht beliebig. Die Kernaussage \"Blei schadet\" blieb über viele Studien stabil, nur Details wie die Untergrenze sind offen. Wissenschaft ist daher mehr als Meinung.\n\n## C · Blei vor der Haustür\n\n**Mein Rat:** Die Batterie kostenlos beim Händler abgeben und nicht an den Unbekannten verkaufen.\n\n**Begründung**\n- Beim Händler kommt sie zu einem Fachbetrieb, der das Blei wiederverwendet. Das ist ein Kreislauf: weniger neues Blei muss abgebaut werden, und es gelangt nicht in Boden und Luft.\n- Beim Unbekannten wissen wir nicht, wohin sie geht. Wenn sie unsachgemäß recycelt wird, entsteht Bleistaub, der wie UNICEF und Pure Earth (2020) Kinder gefährdet. Blei bleibt als Element erhalten und verschwindet nicht.\n- Dem steht gegenüber: Wir verzichten auf ein bisschen Geld.\n- Beim Transport vorsichtig sein: aufrecht tragen, Handschuhe, danach Hände waschen, weil Batterien Säure enthalten.\n\n**Was ich damit nicht erreiche**\n- Ich ändere nicht, wie Blei weltweit recycelt wird. Eine Batterie ist wenig.\n- Altes Blei im Boden an Straßen bleibt.\n- Ich weiß nicht sicher, dass der Unbekannte unseriös wäre. Wenn er einen Nachweis über ordnungsgemäße Verwertung hätte, könnte die Lage anders aussehen. Das könnte ich vorher fordern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 BE (Grenze: 17). „Blei in altem Eis“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n**A, Labore (4 von 4 BE)**\n- Du begründest sauber, warum nur Labor 2 die Behauptung belastbar widerlegt.\n  - Labor 1 hat den Randstaub mitgemessen, und 20 ng/kg liegen unter der Nachweisgrenze von 30.\n  - Bei Labor 3 sind die Schichten vermischt, der Mischwert lässt sich keinem Jahr zuordnen.\n  - Bei Labor 2 liegt der Unterschied in der Mitte (10 gegen 200 ng/kg) um das Zwanzigfache über der Messabweichung von ±2.\n- Die zwei weiteren Gruppen deutest du richtig als unabhängige Replikation.\n\n**A, Falsifizierbarkeit (4 von 4 BE)**\n- Dein Gegenbefund (Eis von 1880, Mitte, 60 ng/kg) widerspricht der Vermutung klar. Die Musterlösung wählt 1900, gleichwertig.\n- Dass 200 ng/kg allein die Frage offenlässt, und dass zeitliches Zusammentreffen keine Ursache beweist, ist ebenfalls richtig.\n\n**A, Bleibenzin (4 von 4 BE)**\n- Du trennst ökologische, ökonomische und soziale Wirkungen.\n- Deine Gewichtung (Kinder zuerst) legst du offen und unterscheidest sie von den Fakten.\n- Du trennst, was 1926 schon bekannt war und was erst später dazukam. Dein Urteil „technisches Problem gelöst, größeres geschaffen“ stimmt mit der Musterlösung überein.\n\n**B, Kommentar (4 von 4 BE)**\n- Du erkennst den Widerspruch: Der Kommentar nutzt Messungen als Beweis und misstraut ihnen zugleich.\n- Du stützt die Aussage mit Reproduzierbarkeit und Intersubjektivität der Kinderstudien. Du erkennst auch, was am Kommentar bei der Vorläufigkeit stimmt und wo der Schluss auf „bloße Meinung“ zu weit geht. Die Unterscheidung zwischen belastbaren und schlechten Messungen (Labor 2 gegen 1 und 3) ist ein starkes Argument.\n\n**C, Batterie (4 von 4 BE)**\n- Du rätst zur Rückgabe beim Händler, mit Folgen für Menschen und Umwelt begründet. Die Grenzen deines Handelns nennst du ehrlich: kein Einfluss auf das weltweite Recycling, und das alte Blei im Boden bleibt. Dein Hinweis, dass ein Nachweis über ordnungsgemäße Verwertung die Lage ändern könnte, ist differenziert.\n\nMit diesem Ziel hast du jetzt 11 von 14 Lernzielen in diesem Bereich gemeistert. Offen sind „Wasser trifft Wasser“, „Chemische Modelle prüfen und eigene Modellarbeit präsentieren“ und „Katalyse und Leitfähigkeitsbelege im Dialog prüfen“.\n\nPasst es für dich, jetzt mit dem nächsten Ziel weiterzumachen? Das wäre „Wasser trifft Wasser“, das du allein bearbeiten kannst. Oder möchtest du noch Fragen zur Bewertung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+      "expectedStateVersion": 21,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89107a0b-bc0a-535c-acff-476fea4de3aa"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 43
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Wasser trifft Wasser**\n\nDas ist eine schriftliche Prüfung mit maximal **20 BE**. Du arbeitest allein und gibst alles einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise.\n\n---\n\n# Wasser trifft Wasser\n\nManche Wasserstoffatome haben im Kern zusätzlich ein Neutron. Sie heißen Deuterium, D, und reagieren fast genauso wie gewöhnliche Wasserstoffatome. Gießt man H₂O und D₂O zusammen, gleich viele Moleküle von beiden, findet man kurz darauf auch HDO. Aus Messdaten für Raumtemperatur ergeben sich gerundet 25,2 % H₂O, 49,6 % HDO und 25,2 % D₂O. Diese Anteile bleiben konstant.\n\n## A · Drei Modelle\n\nEine Vermutung lautet: Die Moleküle tauschen ihre Wasserstoffatome aus, und allein der Zufall entscheidet, welche zwei am selben Sauerstoffatom landen. Drei Modelle stehen bereit:\n\n- **Modell 1:** Kugeln und Stäbe, aus denen du H₂O, HDO und D₂O bauen kannst.\n- **Modell 2:** Ein Topf mit sehr vielen Zetteln, je einer für jedes Wasserstoffatom der Mischung, beschriftet mit H oder D. Für ein Molekül zieht man zweimal blind und legt den Zettel nach jedem Zug zurück.\n- **Modell 3:** Eine Tabellenkalkulation. In jedem Schritt wird ein Prozentsatz der Moleküle H₂O und D₂O zu HDO, und ein anderer Prozentsatz der Moleküle HDO wird wieder zu H₂O und D₂O. Dabei entstehen gleich viele Moleküle der beiden Ausgangsstoffe. Beide Prozentsätze gibst du selbst ein.\n\nWelches Modell kann die Vermutung prüfen? Leite damit die drei Anteile her und vergleiche sie mit der Messung. Warum eignen sich die beiden anderen dafür nicht?\n\nIm Meerwasser ist ungefähr eines von 3200 Wassermolekülen ein HDO-Molekül. Deuterium ist dort selten. Schätze seinen Anteil an den Wasserstoffatomen. Wie häufig müsste dann nach deinem Modell D₂O sein? Prüfe damit, ob du diese Moleküle bei der ersten Schätzung vernachlässigen darfst.\n\nÜbertrage dein Modell auf zwei Gasgemische mit anfangs jeweils gleich vielen Molekülen beider Ausgangsstoffe. Die Tabelle gibt gerundete Vergleichswerte für das Gleichgewicht bei Raumtemperatur an.\n\n| Reaktion | Anteil der Moleküle aus zwei verschiedenen Atomsorten |\n|---|---|\n| H₂ + D₂ ⇌ 2 HD | etwa 47 % |\n| H₂ + Cl₂ ⇌ 2 HCl | nahezu alle Moleküle |\n\nWas sagt dein Modell für die Anteile von HD und HCl voraus? Begründe am Vergleich, welche Annahme du ändern würdest. Gib eine Regel an, die die Abweichungen in beiden Fällen in die richtige Richtung korrigiert.\n\n## B · Post von Kim\n\nIn eurer Gruppe hast du geschrieben: „Die Zusammensetzung beweist, dass die Moleküle im Wasser ständig Wasserstoffatome tauschen, auch jetzt, wo sich die Anteile nicht mehr ändern.“\n\nKim antwortet: „Gemessen ist doch nur, was am Ende da ist. Vielleicht haben die Moleküle ein einziges Mal getauscht, gleich beim Zusammengießen. Außerdem kommt in deinem Modell gar nicht vor, dass Wassermoleküle einander anziehen. Aus so einer Vereinfachung kann man überhaupt nichts schließen.“\n\nSchreib Kim eine Antwort. Geh auf beide Einwände ein: Was stimmt, was nicht, und warum?\n\n## C · Deine Aussage\n\nFormuliere deine Aussage für die Gruppe neu und begründe sie mit den Beobachtungen. Stell dir für ein Gedankenexperiment vor, du könntest einzelne Atome in der fertigen Mischung verfolgen. Woran würdest du erkennen, ob der Austausch weitergeht?\n\n---\n\nDu kannst schriftlich oder mündlich antworten. Schick mir alles gesammelt als eine Abgabe. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es vorliegt. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7bfe515c-e59f-521c-9781-b75e33caf0ec"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 2.2
+   }
+  }
+ ]
+}

@@ -1,21 +1,34 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   emptyCounts,
+  readGoalSemantics,
+  readGoalVisualizationAssets,
+  writeGoalVisualizationSemantics,
+  writeLandscapeSemantics,
   writeMappingSemantics,
   writeProfile,
   writeSourceSemantics,
   writeViewSemantics,
 } from './memFwuRoundtrip'
-import { readRdfModel, reconstructMappings, reconstructSourceGoalReferences, reconstructViews } from './semanticMemFwuRoundtrip'
+import {
+  readRdfModel,
+  reconstructMappings,
+  reconstructSemantic,
+  reconstructSourceGoalReferences,
+  reconstructViews,
+  validateSemanticReconstruction,
+} from './semanticMemFwuRoundtrip'
 
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url))
 const archiveRoot = 'semantic-record-regression'
-const directory = await mkdtemp(join(tmpdir(), 'skillpilot-semantic-records-'))
+// The semantic reconstruction only reads inputs inside the repository.
+await mkdir(join(repositoryRoot, 'tmp'), { recursive: true })
+const directory = await mkdtemp(join(repositoryRoot, 'tmp', 'semantic-records-'))
 const readJson = async (path: string) => JSON.parse(await readFile(resolve(repositoryRoot, path), 'utf8'))
 const entry = (path: string, data: unknown) => {
   const text = JSON.stringify(data)
@@ -26,7 +39,78 @@ const decisionSet = (records: Array<Record<string, unknown>>) => records
   .map((record): Record<string, unknown> => ({ ...record, canonicalGoalIds: [...record.canonicalGoalIds as string[]].sort() }))
   .sort((left, right) => String(left.sourceGoalId).localeCompare(String(right.sourceGoalId)))
 
+const testVisualizationLanguages = async () => {
+  const primary = (index: number) => ({
+    role: 'illustration', provider: 'SkillPilot', title: 'Kreis', description: 'Ein Kreis',
+    altText: 'Roter Kreis', lang: index === 2 ? 'de-1996' : 'de', license: 'CC BY', reviewStatus: 'reviewed',
+  })
+  const english = { titleEn: 'Circle', descriptionEn: 'A circle', altTextEn: 'Red circle' }
+  const goals = [english, {}, { altTextEn: 'Only alt text' }].map((translation, index) => {
+    const id = `goal-${index}`
+    const image = {
+      type: 'goal-visualization', resourceType: 'image', skillpilotId: id,
+      url: `/assets/${id}.png`, ...primary(index), ...translation,
+    }
+    return {
+      id, tags: [], examples: [], competencyRefs: [], contains: [], requires: [],
+      resourceLinks: [{ type: 'video', titleEn: 'Other link' }, image],
+    }
+  })
+  const assets = goals.map(({ id }, index) => ({
+    goalId: id, order: 1, skillpilotId: id, packagePath: `assets/${id}.png`, publicUrl: `/assets/${id}.png`,
+    mediaType: 'image/png', bytes: id.length, sha256: createHash('sha256').update(id).digest('hex'), ...primary(index),
+  }))
+  const entries = [
+    entry('data/canonical/test.landscape.json', { goals }),
+    entry('data/resources/goal-visualizations.json', { schemaVersion: 1, assets }),
+    entry('data/sources/source-goal-references.json', { schemaVersion: 1, sourceGoalReferenceCount: 0, sources: [] }),
+    entry('data/cards/card-index.json', { decks: [] }),
+    ...assets.map(({ packagePath, goalId }) => ({
+      path: `${archiveRoot}/${packagePath}`, text: goalId, content: null, uncompressedBytes: goalId.length, sha256: null,
+    })),
+  ]
+  for (const { path, text } of entries) {
+    await mkdir(dirname(join(directory, path)), { recursive: true })
+    await writeFile(join(directory, path), text)
+  }
+  const zipPath = join(directory, 'images.zip')
+  execFileSync('zip', ['-q', zipPath, ...entries.map(({ path }) => path)], { cwd: directory, stdio: 'ignore' })
+  const initialZipSha256 = createHash('sha256').update(await readFile(zipPath)).digest('hex')
+  const lines: string[] = []
+  const write = (line: string) => lines.push(line)
+  const semantics = readGoalSemantics(archiveRoot, entries)
+  writeLandscapeSemantics(write, archiveRoot, entries, emptyCounts(), semantics.goalClassifications)
+  writeGoalVisualizationSemantics(write, archiveRoot, readGoalVisualizationAssets(archiveRoot, entries), emptyCounts(), semantics)
+  const rdfPath = join(directory, archiveRoot, 'images.nt')
+  const checkImages = async (triples: string[], expected: boolean) => {
+    await writeFile(rdfPath, triples.join(''))
+    const { model, sha256 } = await readRdfModel(rdfPath)
+    const reconstruction = reconstructSemantic(model)
+    const { checks } = validateSemanticReconstruction({
+      zipPath, rdfPath, outDir: directory, model, reconstruction, initialRdfSha256: sha256, initialZipSha256,
+    })
+    for (const id of ['semantic-goal-fields-match', 'semantic-goal-visualization-metadata-match']) {
+      const check = checks.find((result) => result.id === id)
+      assert.equal(check?.passed, expected, `${id}: ${check?.details}`)
+    }
+    assert.ok(checks.find((result) => result.id === 'semantic-goal-visualization-resource-index-match')?.passed)
+    if (expected) {
+      assert.deepEqual(reconstruction.landscape.goals, goals)
+      const german = reconstruction.goalVisualizations.find((record) => record.goalId === 'goal-1')!
+      for (const field of Object.keys(english)) assert.ok(!Object.hasOwn(german, field))
+    }
+  }
+  await checkImages(lines, true)
+  await checkImages([...lines].reverse(), true)
+  await checkImages(lines.map((line) => line.replace('"@de .', '" .')), true)
+  await checkImages(lines.filter((line) => !line.includes('"Red circle"@en')), false)
+  await checkImages(lines.map((line) => line.replace(/"(Circle|A circle)"@en/u,
+    (_, value) => value === 'Circle' ? '"A circle"@en' : '"Circle"@en')), false)
+  await checkImages(lines.map((line) => line.replace('"A circle"@en', '"A square"@en')), false)
+}
+
 try {
+  await testVisualizationLanguages()
   const views = [entry('data/views/regression.view.json', {
     viewId: 'projection-role-regression', landscapeId: 'math', scope: { stage: 'SekII' },
     rootNodes: [{ kind: 'structure', id: 'root', label: 'Prerequisites and targets', children: [
@@ -257,7 +341,7 @@ try {
     assert.ok(profile.includes(`sp:${property} a owl:DatatypeProperty`),
       `the slim ontology declares the added semantic property ${property}`)
   }
-  console.log(`MEM/FWU semantic records regression passed: ${counts.compositionNodes} view nodes, ${counts.reviewDecisions} review decisions, strict v1 and version-bound v2 sources`)
+  console.log(`MEM/FWU semantic records regression passed: bilingual images, ${counts.compositionNodes} view nodes, ${counts.reviewDecisions} review decisions, strict v1 and version-bound v2 sources`)
 } finally {
   await rm(directory, { recursive: true, force: true })
 }

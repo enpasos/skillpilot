@@ -1,0 +1,1071 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cb10b51c-f0fc-5330-baf2-7184ec6695ed",
+ "label": "the-shapes-of-small-molecules",
+ "title": "Die Gestalt kleiner Moleküle",
+ "taskId": "07688c7a-d4e1-5811-9b70-609aaf57bbec",
+ "contentSha256": "sha256:7bfb71d48a762833f25dd5f85ef8919dafd813746672ed21ac092e3cdeb5b7f9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a217462690f0aaf83e6796dedefc6e1240488d3c7aa8f4f384fc59c2e490c12f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f7271d72",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "the-shapes-of-small-molecules"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f7271d72/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:94a73470d483452850456ee3aa654672c07128a86e032582715c5204a9484982",
+   "sha256": "sha256:9ff8bb085bae0927e9756f284ced08ffb9a65d6b8e07d084032ebc19eae641f6",
+   "bytes": 40316,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "07688c7a-d4e1-5811-9b70-609aaf57bbec",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c09b10490e2b5e10953551a830a2a8a0f37df63c8fd6fc11d6f174d9997f94c4",
+    "rubricRevision": "sha256:de5991647f76e00330b8fc4b49eb5370961911e78223cacab12b977570575165",
+    "fingerprint": "sha256:75f6db946655bbd58634604849c132097612d8e0ee1b045ca234dd6ac87ed8c8",
+    "passedAt": "2026-12-24T19:29:08.627687Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c09b10490e2b5e10953551a830a2a8a0f37df63c8fd6fc11d6f174d9997f94c4",
+    "rubricRevision": "sha256:de5991647f76e00330b8fc4b49eb5370961911e78223cacab12b977570575165",
+    "fingerprint": "sha256:75f6db946655bbd58634604849c132097612d8e0ee1b045ca234dd6ac87ed8c8",
+    "passedAt": "2026-12-24T19:29:08.627687Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+   "toTitle": "Bindungs- und Molekülpolarität ableiten",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "07688c7a-d4e1-5811-9b70-609aaf57bbec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:26:56.816Z",
+   "endedAt": "2026-12-24T19:28:01.811Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:28:02.493Z",
+   "endedAt": "2026-12-24T19:29:52.562Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "67cd332f-9db7-50e1-87f6-172ef3714300": "Molekülgeometrien mit dem EPA-Modell erklären",
+  "9b56d01e-c2d7-51d8-b78e-237592c1ed20": "Einfache Bindungswinkel mit dem EPA-Modell erklären",
+  "07688c7a-d4e1-5811-9b70-609aaf57bbec": "Der fehlende Buchstabe am Modell",
+  "747c5777-07d7-51a9-9be3-7d0d6f51d4e2": "Bindungs- und Molekülpolarität ableiten",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 0.8473,
+  "learnerUsd": 0.164,
+  "totalUsd": 1.0113
+ },
+ "startedAt": "2026-12-24T19:26:56.816Z",
+ "finishedAt": "2026-12-24T19:29:52.562Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein aktives Lernziel geladen und zeige dir jetzt das Bild dazu. Danach starten wir.",
+    "Dein aktives Lernziel: Molekülgeometrien mit dem EPA-Modell erklären\n\nIm Sprudel steigen CO₂-Blasen auf. Ein CO₂-Molekül hat drei Atome, genau wie ein Wassermolekül. Trotzdem ist CO₂ gestreckt und H₂O gewinkelt. Das EPA-Modell erklärt, warum.\n\n**Die Idee in Kürze:**\n- Zähle am mittleren Atom die **Elektronengruppen**. Jede Bindung zählt einmal, auch eine Doppel- oder Dreifachbindung. Jedes freie Elektronenpaar zählt ebenfalls einmal.\n- Die Gruppen stoßen sich ab und ordnen sich möglichst weit auseinander an.\n- **CO₂** (O=C=O): Der Kohlenstoff hat 2 Gruppen und kein freies Paar. Die Gruppen zeigen in entgegengesetzte Richtungen, also ist das Molekül gestreckt.\n- **H₂O**: Der Sauerstoff hat 2 Bindungen und 2 freie Paare, also 4 Gruppen. Diese zeigen zu den Ecken eines Tetraeders. Nur an 2 Ecken sitzen Atome, deshalb ist das Molekül gewinkelt.\n- Drei Gruppen liegen in einer Ebene und zeigen zu den Ecken eines Dreiecks.\n\n**Deine Aufgabe: „Vier Striche am Kohlenstoffatom“**\n\nIn H–C≡N hat Kohlenstoff eine Einfachbindung und eine Dreifachbindung. In Carbonyldifluorid, COF₂, ist er mit beiden Fluoratomen einfach und mit Sauerstoff doppelt verbunden.\n\n1. Stell dir für beide Moleküle die Valenzstrichformel vor. Zähle am Kohlenstoffatom die bindenden Paare, die freien Paare und die Elektronengruppen.\n2. Erkläre mit dem EPA-Modell, wie die Atome jeweils im Raum liegen.\n3. Bei welchem Modell könntest du alle Atome auf einer geraden Schiene befestigen, ohne die Gestalt zu ändern? Begründe, warum die Zahl der Bindungsstriche dafür nicht reicht.\n\nSchreib einfach, wie du an die Aufgabe herangehst. Wenn du an einer Stelle unsicher bist, erkläre ich sie dir gern noch genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "67cd332f-9db7-50e1-87f6-172ef3714300"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich gehe so vor: Erst zeichne ich die Valenzstrichformeln, dann zähle ich am Kohlenstoff die Gruppen.\n\n**1. Zählen am Kohlenstoff**\n- HCN (H–C≡N): C–H zählt 1 Paar, C≡N zählt 3 Paare, also 4 bindende Paare. Freie Paare am C: 0. Elektronengruppen: 2 (eine Einfachbindung, eine Dreifachbindung).\n- COF₂ (O=C(–F)₂): 2 Einfachbindungen zu F zählen 2 Paare, die Doppelbindung zu O zählt 2 Paare, also 4 bindende Paare. Freie Paare am C: 0. Elektronengruppen: 3 (zwei Einfachbindungen, eine Doppelbindung).\n\nKontrolle: In beiden Fällen hat C 4 Bindungsstriche, das passt zu 4 Valenzelektronen.\n\n**2. Raumform mit dem EPA-Modell**\n- HCN: 2 Gruppen stoßen sich ab und gehen in entgegengesetzte Richtungen. Das Molekül ist linear (gestreckt) mit 180° H–C–N.\n- COF₂: 3 Gruppen ordnen sich möglichst weit auseinander in einer Ebene an, zu den Ecken eines Dreiecks. Das Molekül ist trigonal-planar mit etwa 120° Winkeln. Die Doppelbindung stößt etwas stärker ab, deshalb ist der F–C–F-Winkel etwas kleiner als 120°. Alle vier Atome liegen in einer Ebene.\n\n**3. Gerade Schiene**\nAlle Atome auf einer geraden Schiene gehen nur beim HCN-Modell, weil es linear ist. COF₂ ist flach und dreieckig, die Atome liegen nicht auf einer Linie.\n\nDie Zahl der Bindungsstriche reicht als Begründung nicht, weil beide Moleküle am C vier Striche haben. Das EPA-Modell zählt aber Elektronengruppen, nicht Striche. Eine Doppel- oder Dreifachbindung ist nur eine Gruppe, weil sie in eine Richtung zeigt. Deshalb hat HCN 2 Gruppen und ist linear, COF₂ hat 3 Gruppen und ist eben.",
+   "coach": [
+    "Sehr gut, das Lernziel „Molekülgeometrien mit dem EPA-Modell erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- Du hast in beiden Molekülen am Kohlenstoff vier bindende Paare und kein freies Paar gefunden.\n- Du hast richtig gezählt, dass HCN 2 Elektronengruppen hat und COF₂ 3. Daraus hast du die lineare und die trigonal-ebene Anordnung erklärt.\n- Du hast die gerade Schiene dem HCN zugeordnet. Du hast auch begründet, dass das EPA-Modell Gruppen zählt und keine Striche. Eine Mehrfachbindung ist nur eine Richtung.\n- Dass die Doppelbindung etwas stärker abstößt und der F–C–F-Winkel deshalb etwas unter 120° liegt, war ein schöner Zusatz.\n\nAls Nächstes sind **1 Karteikarte** zu dieser Einheit fällig. Danach käme das Lernziel „Einfache Bindungswinkel mit dem EPA-Modell erklären“.\n\nMöchtest du mit der Karteikarte weitermachen, oder hast du erst noch Fragen zum EPA-Modell?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karteikarte ist bereit. Sie öffnet sich im Lernkarten-Bereich. Dort siehst du die Karte und bewertest dich selbst.\n\nSag mir danach einfach Bescheid, dass du fertig bist. Dann geht es mit „Einfache Bindungswinkel mit dem EPA-Modell erklären“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "cb10b51c-f0fc-5330-baf2-7184ec6695ed",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Karteikarte fertig. Weiter geht es mit „Einfache Bindungswinkel mit dem EPA-Modell erklären“.",
+   "coach": [
+    "Zuerst lade ich den aktuellen Stand, weil sich durch die Karte etwas geändert hat.",
+    "Dein aktives Lernziel: Einfache Bindungswinkel mit dem EPA-Modell erklären\n\nZeichnest du Methan, CH₄, als Kreuz wie auf dem Kompass, dann wären die Winkel 90°. Passt das zum Molekül? Nein, und den Grund erkläre ich dir jetzt.\n\n**Die Idee:**\n- Der **Bindungswinkel** ist der Winkel zwischen zwei Bindungen am selben Atom. Sein Scheitel liegt am gemeinsamen Atom.\n- Die Zahl der Elektronengruppen legt den **idealen Winkel** fest:\n  - 2 Gruppen: 180°\n  - 3 Gruppen in einer Ebene: 360° : 3 = 120°\n  - 4 Gruppen (Tetraeder): rund 109,5°, zum Beispiel bei CH₄. Im flachen Kreuz wären es nur 90°. Im Raum haben die Nachbarn aber mehr Abstand.\n- Ein **freies Elektronenpaar** braucht mehr Platz als ein bindendes Paar und drückt die Bindungen etwas zusammen. Bei Ammoniak, NH₃, gibt es 4 Gruppen mit einem freien Paar. Das Modell sagt also „weniger als 109,5°“.\n- **Wie viel weniger**, sagt dir das Modell nicht. Das zeigt erst die Messung: Bei NH₃ sind es rund 107°.\n\n**Deine Aufgabe: „Welche Winkelkarte fehlt?“**\n\n1. Ein Modell zeigt die drei Atome von O=C=S in einer geraden Reihe. Beim zweiten Modell, CCl₄, sitzen die Chloratome an den Ecken eines Tetraeders um das Kohlenstoffatom. Welche idealen Bindungswinkel schreibst du auf die Karten dazu? Begründe mit den Elektronengruppen.\n2. Im Modell von Phosphan, PH₃, hat das Phosphoratom drei Bindungen und ein freies Paar. Erkläre, wie das freie Paar im EPA-Modell den Bindungswinkel gegenüber dem Idealwinkel verändert.\n3. Gemessen sind rund 93,5°. Entscheide, ob die Angabe „fast ein rechter Winkel“ schon aus dem Modell folgt.\n\nSchreib einfach, wie du vorgehst. Wenn etwas unklar ist, erkläre ich es dir gern noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Das Lernziel „Einfache Bindungswinkel mit dem EPA-Modell erklären“ bleibt dein aktives Ziel, und wir machen dort weiter, wenn du wieder da bist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Bindungswinkel mit dem EPA-Modell erklären\n\nKurz zur Einstimmung: Der Bindungswinkel ist der Winkel zwischen zwei Bindungen am selben Atom. Das EPA-Modell sagt dir, welchen Winkel du ungefähr erwarten kannst. Dafür zählst du die Elektronengruppen am mittleren Atom.\n\n- **2 Gruppen** zeigen genau auseinander. Das ergibt 180°.\n- **3 Gruppen** liegen in einer Ebene, wie die Ecken eines Dreiecks. Das ergibt 360° : 3 = 120°.\n- **4 Gruppen** zeigen zu den Ecken eines Tetraeders. Das ergibt rund 109,5°. Das flache Kreuz mit 90° wäre falsch, denn im Raum haben die Bindungen mehr Abstand.\n- **Freie Elektronenpaare** brauchen mehr Platz als bindende Paare. Sie drücken die Bindungen zusammen. Bei NH₃ erwartest du deshalb weniger als 109,5°. Wie viel weniger, zeigt erst die Messung mit rund 107°.\n\nJetzt bist du dran. Die Aufgabe hat zwei Teile:\n\n1. Ein Modell zeigt die drei Atome von O=C=S in einer geraden Reihe. Beim zweiten Modell, CCl₄, sitzen die Chloratome an den Ecken eines Tetraeders um das Kohlenstoffatom. Welche idealen Bindungswinkel schreibst du auf die Karten dazu? Begründe mit den Elektronengruppen.\n2. Im Modell von Phosphan, PH₃, hat das Phosphoratom drei Bindungen und ein freies Paar. Erkläre, wie das freie Paar im EPA-Modell den Bindungswinkel gegenüber dem Idealwinkel verändert. Gemessen sind rund 93,5°. Entscheide, ob die Angabe „fast ein rechter Winkel“ schon aus dem Modell folgt.\n\nSchreib mir deine Überlegungen in eigenen Worten. Wenn du an einer Stelle unsicher bist, sag es einfach, dann erkläre ich dir die Stelle genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nOCS: Das Kohlenstoffatom hat zwei Doppelbindungen. Jede Doppelbindung zählt als eine Elektronengruppe, also sind es 2 Gruppen. Sie gehen möglichst weit auseinander, das ergibt 180°. Auf die Karte schreibe ich für O=C=S: 180°.\n\nCCl₄: Das Kohlenstoffatom hat 4 Bindungen und kein freies Paar, also 4 Elektronengruppen. Sie zeigen zu den Ecken eines Tetraeders. Auf die Karte schreibe ich für CCl₄: rund 109,5°.\n\n**Teil 2**\n\nPH₃: Das Phosphoratom hat 3 Bindungen und 1 freies Paar, also 4 Elektronengruppen. Der Idealwinkel wäre deshalb 109,5°. Das freie Paar braucht mehr Platz als ein bindendes Paar und drückt die drei P–H-Bindungen zusammen. Der Winkel wird also kleiner als 109,5°, so ähnlich wie bei NH₃ (rund 107°).\n\nGemessen sind rund 93,5°. Daraus, dass das freie Paar den Winkel verkleinert, folgt im Modell nur \"kleiner als 109,5°\". Wie viel kleiner, sagt das Modell nicht, das zeigt erst die Messung. Die Aussage \"fast ein rechter Winkel\" folgt also nicht aus dem EPA-Modell, sondern kommt aus dem Messwert. 93,5° liegt zwar nahe bei 90°, aber das sehe ich erst durch die Messung.\n\nIch bin mir nur unsicher, warum der Winkel bei PH₃ viel kleiner ist als bei NH₃. Kannst du mir das kurz erklären?",
+   "coach": [
+    "Sehr gut gemacht. Aus meiner Sicht hast du das Lernziel „Einfache Bindungswinkel mit dem EPA-Modell erklären“ gemeistert, und ich habe es gespeichert.\n\n- **O=C=S und CCl₄:** Du hast richtig gezählt. Eine Doppelbindung ist eine Elektronengruppe. Bei O=C=S sind es 2 Gruppen, also 180°. Bei CCl₄ sind es 4 Gruppen, also rund 109,5°.\n- **PH₃:** Du hast das freie Paar richtig eingeordnet. Es braucht mehr Platz und drückt die Bindungen zusammen, deshalb erwartest du weniger als 109,5°.\n- **Modell und Messung:** Du hast sauber getrennt, dass „kleiner als 109,5°“ aus dem Modell folgt. „Fast ein rechter Winkel“ kommt erst aus dem Messwert von 93,5°.\n\n**Deine Frage: Warum ist der Winkel bei PH₃ so viel kleiner als bei NH₃?**\n\nDas EPA-Modell sagt nur, dass das freie Paar den Winkel verkleinert. Wie stark, zeigt erst die Messung. Für den Unterschied gibt es aber eine übliche Erklärung, die über das Modell hinausgeht:\n\n- Das Phosphoratom ist größer als das Stickstoffatom, und seine Bindungen zu H sind länger.\n- Bei Stickstoff liegen die bindenden Paare dichter am Kern und dichter beieinander. Sie stoßen sich stärker ab und halten den Winkel größer, bei rund 107°.\n- Bei Phosphor sind die bindenden Paare weiter vom Zentrum entfernt. Sie stoßen sich weniger ab. Das freie Paar setzt sich dadurch stärker durch, und der Winkel schrumpft auf rund 93,5°.\n\nDas ist eine Deutung der Messwerte. Aus der reinen Gruppenzahl allein kannst du diesen Unterschied nicht vorhersagen.\n\nAls Nächstes steht im Kurs eine Prüfung an: „Der fehlende Buchstabe am Modell“. Möchtest du damit weitermachen, oder bleibst du noch für Fragen beim Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "07688c7a-d4e1-5811-9b70-609aaf57bbec"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der fehlende Buchstabe am Modell\n\nDas ist eine Prüfung, die wie eine schriftliche Arbeit abläuft. Du arbeitest allein und gibst alles einmal ab. Vorher prüfe ich keinen Teil und gebe keine Hinweise. Es sind maximal 12 Punkte möglich. Antworten kannst du schreiben oder sprechen. Wenn du etwas einzeichnest, beschreibe es bitte im Text.\n\n**A · Ein Modell für die Schulausstellung**\n\nAuf dem Schild steht H₃C–XH₂. Der Buchstabe X verdeckt das Zeichen eines Atoms. Alle Bindungen sind einfach. Jedes Atom ist in der Valenzstrichformel ungeladen und erfüllt die Edelgasregel.\n\n1. Der Stab vom Kohlenstoffatom zu X und einer zu Wasserstoff liegen in der Papierebene. Können die beiden übrigen Stäbe am Kohlenstoffatom auch in dieser Ebene liegen? Erkläre ihre räumliche Anordnung mit der Valenzstrichformel und dem EPA-Modell. Beschreibe, wie du die beiden Stäbe einzeichnest.\n2. Am verdeckten Atom bilden die drei Nachbaratome ein Dreieck. X liegt über der Dreiecksfläche. Erschließe aus dieser Form, wie viele freie Elektronenpaare am verdeckten Atom sitzen. Welcher Buchstabe fehlt? Zähle für X von jedem gemeinsamen Paar ein Elektron und von jedem freien Paar beide. Zur Wahl stehen Kohlenstoff mit vier, Stickstoff mit fünf und Sauerstoff mit sechs Außenelektronen.\n3. Vergleiche im einfachen EPA-Modell die Winkel zwischen den Bindungen zu den Wasserstoffatomen am Kohlenstoffatom und an X. Von welchem Idealwinkel gehst du jeweils aus? Wie wirken sich freie Elektronenpaare hier auf die Winkel aus? Begründe und benenne jeweils den Scheitel des Winkels.\n\n**B · Ein Eintrag für das Begleitheft**\n\nBei Schwefelwasserstoff, H₂S, misst man rund 92°. Bei Sauerstoffdifluorid, F–O–F, sind es rund 103°. Schwefel und Sauerstoff haben je sechs Außenelektronen. Im Begleitheft steht dieser erfundene Vorschlag:\n\n„Ein Verbindungsstück mit 92° passt für Schwefelwasserstoff. Es passt auch für jedes andere Molekül mit gleich vielen Bindungen und freien Paaren am mittleren Atom.\"\n\nPrüfe beide Sätze anhand der beiden Moleküle. Erkläre dabei, was über die Winkel aus dem EPA-Modell folgt und was erst aus den Messungen. Wie weit weicht der Winkel des passenden Verbindungsstücks für Schwefelwasserstoff vom Idealwinkel ab?\n\nGib deine Lösung gesammelt ab, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das bewerte ich dann so, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "07688c7a-d4e1-5811-9b70-609aaf57bbec",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07688c7a-d4e1-5811-9b70-609aaf57bbec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07688c7a-d4e1-5811-9b70-609aaf57bbec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1:** Das Kohlenstoffatom in H₃C–XH₂ hat vier Einfachbindungen und kein freies Paar, also 4 Elektronengruppen. Nach dem EPA-Modell zeigen sie zu den Ecken eines Tetraeders, die Winkel betragen rund 109,5°. Die beiden übrigen Stäbe können deshalb nicht auch in der Papierebene liegen, denn sonst wären es nur 90° oder 180° und die Gruppen hätten weniger Abstand. Beim Einzeichnen liegen C–X und C–H in der Ebene. Einen der beiden anderen Stäbe zeichne ich als Keil (zum Betrachter hin), den anderen als gestrichelte Linie (vom Betrachter weg). Beide liegen auf der Seite, die den beiden Ebenenbindungen gegenüberliegt.\n\n**A2:** Die drei Nachbaratome bilden ein Dreieck, und X liegt darüber. Das ist eine Pyramide. Läge X in der Dreiecksfläche, wäre die Form eben und es gäbe 3 Gruppen ohne freies Paar. Die Pyramide mit 4 Gruppen entsteht also mit 1 freien Paar.\nRechnung: 3 gemeinsame Paare ergeben 3 Elektronen, 1 freies Paar ergibt 2 Elektronen, zusammen 5 Außenelektronen. Das passt zu Stickstoff, X = N. Die Verbindung ist H₃C–NH₂.\nKontrolle: Kohlenstoff (4) bräuchte 4 Bindungen. Sauerstoff (6) hätte bei 3 Bindungen und 1 freiem Paar nur 5 Elektronen, die Rechnung stimmt also nur für N.\n\n**A3:**\n- **H–C–H:** Der Scheitel ist das Kohlenstoffatom. Es hat 4 Gruppen und kein freies Paar, der Idealwinkel ist 109,5°, und der Winkel bleibt etwa dort.\n- **H–N–H:** Der Scheitel ist das Stickstoffatom. Es hat ebenfalls 4 Gruppen, also gehe ich auch von 109,5° aus. Das freie Paar braucht mehr Platz und drückt die Bindungen zusammen. Der Winkel ist deshalb kleiner als 109,5°.\n- **Vergleich:** Beide Winkel haben denselben Idealwinkel. Der H–N–H-Winkel ist kleiner als der H–C–H-Winkel. Wie viel kleiner, sagt das Modell nicht, das zeigt erst eine Messung.\n\n**Teil B**\n\nH₂S und OF₂ haben jeweils 2 Bindungen und 2 freie Paare am mittleren Atom, also 4 Gruppen. Das EPA-Modell gibt für beide denselben Idealwinkel von 109,5° vor und sagt, dass die freien Paare den Winkel verkleinern. Die genauen Werte sind 92° bei H₂S und 103° bei OF₂, und die kommen erst aus den Messungen.\n\n- **Satz 1** („92° passt für Schwefelwasserstoff\"): stimmt, denn 92° ist der gemessene Winkel von H₂S.\n- **Satz 2** („passt für jedes Molekül mit gleich vielen Bindungen und freien Paaren\"): stimmt nicht. OF₂ hat gleich viele Bindungen und freie Paare, aber 103° statt 92°. Ein 92°-Stück passt dort nicht. Gleiche Gruppenzahl ergibt im Modell nur denselben Idealwinkel und die Richtung der Abweichung, nicht den genauen Winkel.\n\nAbweichung des Verbindungsstücks für H₂S vom Idealwinkel: 109,5° − 92° = 17,5°. Zum Vergleich weicht OF₂ nur um 109,5° − 103° = 6,5° ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Ergebnis: **12 von 12 Punkten**. Die Prüfung „Der fehlende Buchstabe am Modell“ ist bestanden, und ich habe sie gespeichert.\n\n**Bewertung der Teile**\n- **A1 (3/3):** Du hast die vier Einfachbindungen am Kohlenstoffatom ohne freies Paar richtig als Tetraeder erklärt. Auch dein Einzeichnen stimmt: zwei Striche in der Ebene, ein Keil nach vorn und ein gestrichelter Strich nach hinten.\n- **A2 (3/3):** Du hast aus der Pyramide mit drei Bindungen auf ein freies Paar geschlossen und es nicht als Atom gezählt. Die Rechnung 3 + 2 = 5 Außenelektronen führt auf Stickstoff, also H₃C–NH₂. Die Gegenprobe mit Sauerstoff war eine gute Kontrolle.\n- **A3 (3/3):** Du hast für H–C–H (Scheitel Kohlenstoff) und H–N–H (Scheitel Stickstoff) denselben Idealwinkel von 109,5° angesetzt. Den kleineren Winkel am Stickstoff hast du mit dem Platzbedarf des freien Paars begründet. Du hast dabei richtig getrennt, dass die Größe erst aus der Messung kommt.\n- **B (3/3):** Du hast gesehen, dass H₂S und OF₂ im Modell gleich aussehen, ihre Messwerte aber verschieden sind. Satz 1 stimmt, Satz 2 ist falsch. Die Abweichung für H₂S hast du mit 109,5° − 92° = 17,5° richtig angegeben.\n\nDeine Lösung stimmt mit der Musterlösung überein. Es gibt nichts zu korrigieren.\n\nDamit sind alle drei Ziele dieses Abschnitts „Die Gestalt kleiner Moleküle“ gemeistert. Möchtest du mit etwas Neuem weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "07688c7a-d4e1-5811-9b70-609aaf57bbec",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "07688c7a-d4e1-5811-9b70-609aaf57bbec",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "07688c7a-d4e1-5811-9b70-609aaf57bbec",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 16.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die Prüfung ist für mich klar und ich habe keine offene Frage dazu. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Die Gestalt kleiner Moleküle ist abgeschlossen. Für das nächste Thema muss ich erst einen Lernbereich festlegen, denn im Moment ist keiner aktiv. Der Kurs bietet dir diese Bereiche an:\n\n- **Wasser verstehen:** Das ist der Bereich, in dem du gerade gearbeitet hast. Er passt direkt zu den Bindungswinkeln, zum Beispiel bei H₂O und den Siedetemperaturen.\n- **Klasse 10**\n- **Sekundarstufe I**\n- **Chemie** (die gesamte Fachwurzel)\n\nIch empfehle **Wasser verstehen**, weil du dort auf dem aufbauen kannst, was du heute gelernt hast. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Wasser verstehen**, wie du es empfiehlst. Da kann ich direkt auf den Bindungswinkeln von heute aufbauen.",
+   "coach": [
+    "Dein aktives Lernziel: Bindungs- und Molekülpolarität ableiten\n\nDu hast schon die Gestalt von Molekülen gelernt. Hier kommt der nächste Schritt: Du entscheidest, ob ein Molekül ein Dipol ist.\n\n**Eine Frage zum Einstieg:** Ein an Wolle geriebener Ballon zieht einen dünnen Wasserstrahl an, obwohl Wassermoleküle neutral sind. Hast du eine Idee, warum? Schreib einfach, was dir dazu einfällt. Wenn du keine hast, ist das auch in Ordnung.\n\n**Die Bausteine dafür**\n- **Elektronegativität:** Sie zeigt, wie stark ein Atom Bindungselektronen zu sich zieht. Bei H–Cl zieht Chlor stärker. Es trägt dann eine negative Teilladung δ⁻ und Wasserstoff eine positive δ⁺. Es entstehen keine Ionen. Die Bindung heißt **polar**. Du zeichnest einen Pfeil zum negativen Ende. Ziehen beide Atome gleich stark, gibt es keinen Pfeil.\n- **Bilder lesen:** Auf einer Moleküloberfläche steht Rot oft für „elektronenreich“ und Blau für „elektronenarm“. Lies immer die Legende. Im Punktbild bedeuten eng stehende Punkte eine hohe Elektronendichte.\n- **Molekülgestalt:** Polare Bindungen machen nicht automatisch ein polares Molekül. Bei O=C=O zeigen zwei gleich lange Pfeile genau gegeneinander und heben sich auf, das Molekül ist unpolar. Bei gewinkeltem Wasser (χ(O) = 3,4; χ(H) = 2,2; Differenz 1,2) bleibt ein Gesamtpfeil nach oben. Ein Molekül mit einer dauerhaft positiven und einer dauerhaft negativen Seite heißt **Dipol**.\n- **Ballon-Versuch:** Der Ballon verschiebt Ionen im Wasser, deshalb überwiegt in seiner Nähe die Gegenladung. Der Versuch allein beweist keine Dipole.\n\n**Deine Aufgabe: Blick auf eine Pyramide**\n\nBei Ammoniak, NH₃, sitzt Stickstoff über der Mitte eines gleichseitigen Dreiecks aus drei Wasserstoffatomen. Die Elektronegativität beträgt für Stickstoff 3,0 und für Wasserstoff 2,2.\n\n1. Berechne die Differenz und erkläre, wohin die Pfeile zeigen.\n2. In einem Punktbild häufen sich die Punkte der Bindungspaare nahe der Spitze. Welche Farbe passt dort auf die Oberfläche, wenn Rot elektronenreich und Blau elektronenarm bedeutet? Begründe.\n3. Von oben gesehen scheinen sich die drei Pfeile auszugleichen. Ist Ammoniak ein Dipol? Erkläre, was du von der Seite erkennst und was sich ändern würde, wenn das Stickstoffatom genau in der Dreiecksmitte in derselben Ebene läge.\n\nAntworte in eigenen Worten. Wenn du an einer Stelle hängst, sag Bescheid, dann erkläre ich sie dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:dc1bb7df-77b2-57d3-89ea-28fdf909a0de"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "747c5777-07d7-51a9-9be3-7d0d6f51d4e2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.9,
+    "learner": 2.2
+   }
+  }
+ ]
+}
