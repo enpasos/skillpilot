@@ -871,6 +871,11 @@ abstract class ClaudeV1SectionWalkSupport {
                         "cardId", id, "reviewCapability", card.required("reviewCapability").asText(), "rating", "known"));
                 offer = context();
             }
+            // Nobody practises a full box within a minute. A new chat has its own limit of calls.
+            if (offer.at("/cardStep/practiceAction").isObject()) {
+                newChat();
+                offer = context();
+            }
         }
         return offer;
     }
