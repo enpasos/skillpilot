@@ -1,0 +1,809 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "23a1820e-1e4e-5b41-8df5-6e821ba6b171",
+ "label": "magnetic-fields-of-a-wire-and-a-coil",
+ "title": "Magnetfelder von Draht und Spule",
+ "taskId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+ "contentSha256": "sha256:2eb56c2de17727e30981d49342d5b242eb1d6d9f93f9fa5013aa4d68bd455f08",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment magnetic-fields-of-a-wire-and-a-coil: 2 learner message(s) before the hand-in",
+  "pause Magnetfelder von Draht und Spule: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/autopilot/walk-autopilot-transcript-107.json",
+   "finalSha256": "sha256:3ef4add5c31932646c6024f1717107ca555f4a4b0d734eda81532d0a3874e824",
+   "sha256": "sha256:c661410dec1ae8e83221815e0eec4a941443e97c8bf8190ec4a4df34d73c2481",
+   "bytes": 367672,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 67,
+   "firstGoalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+   "chosenBy": "backend",
+   "startedInTurn": 66
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+     "completed": true,
+     "turn": 68,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 71,
+   "conversation": 13,
+   "stoppedAtGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 72,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4f206dbaa54ebabf09d3cbce1bad9fd4179fc2c5e14d984276ca4dff8a74fede",
+    "rubricRevision": "sha256:9a0c05b982ba776f50c528b6ccfe76d7bb51322be163e6e4a84b1c6c08543957",
+    "fingerprint": "sha256:e648a7655ae7a2b98ecb4c95d2d2518a8f43fd44ab389a1dd1cf9239f0e7a223",
+    "passedAt": "2026-12-25T17:30:54.219112Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 70,
+   "taskCoverage": 0.965,
+   "handedInTurn": 73,
+   "evaluatedInTurn": 73,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 73,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 73,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4f206dbaa54ebabf09d3cbce1bad9fd4179fc2c5e14d984276ca4dff8a74fede",
+    "rubricRevision": "sha256:9a0c05b982ba776f50c528b6ccfe76d7bb51322be163e6e4a84b1c6c08543957",
+    "fingerprint": "sha256:e648a7655ae7a2b98ecb4c95d2d2518a8f43fd44ab389a1dd1cf9239f0e7a223",
+    "passedAt": "2026-12-25T17:30:54.219112Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+   "toTitle": "Feldbilder und Magnetfeldmodelle eigenständig anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 73,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 66,
+   "goalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 70,
+   "goalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 6
+  },
+  {
+   "turn": 73,
+   "goalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:29:02.852Z",
+   "endedAt": "2026-12-25T17:30:10.772Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:30:11.415Z",
+   "endedAt": "2026-12-25T17:31:01.718Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "106417ed-80db-5490-a1ee-bb4160d3f2b4": "Magnetfeldmodelle für geraden Leiter und lange Spule auswählen und anwenden",
+  "dd3bcd41-ee82-5a83-8642-15718244583a": "Zwei Feldquellen für einen Kompass",
+  "b4175564-4397-5c08-90ba-4f13231a75ec": "Feldbilder und Magnetfeldmodelle eigenständig anwenden",
+  "63d52b12-a2d1-5de0-8dec-80d590a15802": "Was stimmt in den alten Röhren nicht?",
+  "3b866aea-3e4d-5f23-91de-759148382710": "Kreisbahnen geladener Teilchen quantitativ bestimmen",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1"
+ },
+ "cost": {
+  "coachUsd": 0.5196,
+  "learnerUsd": 0.0978,
+  "totalUsd": 0.6174
+ },
+ "startedAt": "2026-12-25T17:29:02.852Z",
+ "finishedAt": "2026-12-25T17:31:01.718Z",
+ "transcript": [
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zwei Plattenpaare**\n\n- **Erstes Paar:** Waagerecht bewegt sich das Elektron gleichförmig, senkrecht wird es mit a nach oben beschleunigt. Nach der Zeit t ist es um ½·a·t² = 1,4 mm gestiegen und hat v_y = a·t.\n- **Zweites Paar:** Es ist gleich lang und v_x ist unverändert, also dauert der Durchflug wieder t. Die Beschleunigung ist jetzt −a. Am Ende gilt v_y = a·t − a·t = 0.\n- **Höhe darin:** v_y·t − ½·a·t² = a·t² − ½·a·t² = ½·a·t² = 1,4 mm. Der Strahl steigt also noch weiter.\n\n**Ergebnis:** Er verlässt das zweite Paar **2,8 mm über der Eintrittshöhe** und fliegt wieder **waagerecht nach rechts**.\n\n**Urteil zur Tafel:** Sie stimmt nur für die Richtung und die Geschwindigkeit, nicht für die Höhe. Das zweite Feld bremst die Aufwärtsbewegung nur ab, macht den schon gewonnenen Höhenunterschied aber nicht rückgängig.\n\n**B. Verschiebbarer Schirm**\n\nJe 100 mm mehr Abstand steigt der Punkt um 45 − 27 = 18 mm und 63 − 45 = 18 mm. Die Höhe wächst also linear, der Strahl ist hinter den Platten **gerade**. Die Behauptung ist falsch: Dort ist kein Feld, also wirkt keine ablenkende Kraft.\n\nSteigung: tan α = 18/100 = 0,18\n\nHöhe am Plattenende: 27 mm − 0,18·130 mm = 3,6 mm\n\nIn den Platten gilt: a = e·U_y/(m·d), t = ℓ/v und e·U_B = ½·m·v². Daraus folgt\ntan α = a·t/v = U_y·ℓ/(2·U_B·d)\n\nU_y = 0,18 · 2 · 1500 V · 16 mm / 40 mm = **216 V**\n\nKontrolle: y am Plattenende = U_y·ℓ²/(4·U_B·d) = 216·40²/(4·1500·16) mm = 3,6 mm. Das passt und ist kleiner als d/2 = 8 mm, der Strahl stößt also nicht an.\n\n**C. Höhere Beschleunigungsspannung**\n\nDie Höhe auf dem Schirm ist proportional zu tan α und damit zu U_y/U_B (ℓ, d und der Schirmabstand bleiben gleich).\n\nU_B wächst um 2,4/1,5 = 1,6, U_y nur um 1,26. Die Höhe ändert sich um 1,26/1,6 ≈ 0,79. Der Punkt liegt also **tiefer**.\n\nGrund: Die schnelleren Elektronen sind kürzer zwischen den Platten und bekommen weniger v_y. Außerdem ist v_x größer, sodass der Winkel doppelt von der höheren Geschwindigkeit betroffen ist (tan α ~ U_y/v²).\n\nDamit die Höhe bleibt, muss U_y **um den Faktor 1,6** größer werden (≈ 1,26²).\n\n**D. Oszilloskop aus dem Lager**\n\nBei 50 Hz dauert jede Periode 20 ms. Die Perioden werden aber immer schmaler, also wandert der Punkt in gleichen Zeiten immer weniger weit nach rechts: Er wird langsamer.\n\nFalsch ist deshalb die **Spannung der Zeitbasis** an den linken und rechten Platten. Sie soll linear wachsen, **wächst aber immer langsamer** (die Kurve flacht ab). Die Messspannung ist nicht das Problem, denn die drei Perioden sind gleich hoch.\n\n- 1. Periode: 20 ms / 4,0 = **5,0 ms je Kästchen**\n- 3. Periode: 20 ms / 2,6 ≈ **7,7 ms je Kästchen**\n\n**E. Unbekanntes Feld**\n\nBei einem elektrischen Feld hängt die Kraft nicht von der Flugrichtung ab. Zeigte es nach oben, würden **beide** Strahlen nach unten abgelenkt. Der zweite geht aber nach oben, also ist die Behauptung falsch.\n\nEs ist ein **Magnetfeld**, denn die magnetische Kraft kehrt sich um, wenn sich die Flugrichtung umkehrt.\n\nRichtung mit der linken Hand: Beim ersten Strahl zeigt der Daumen nach rechts und der Mittelfinger nach unten. Dann zeigt der Zeigefinger **von mir weg, in die Bildebene hinein**.\nKontrolle am zweiten Strahl: Daumen nach links und Zeigefinger von mir weg ergibt den Mittelfinger nach oben. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Die Prüfung **„Was stimmt in den alten Röhren nicht?“** ist gemeistert und gespeichert. Starke Arbeit! 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** Zwei Plattenpaare | 3/3 | v_y sinkt im zweiten Paar erst allmählich auf null, daher 2,8 mm, und der Strahl fliegt wieder waagerecht. |\n| **B** Verschiebbarer Schirm | 3/3 | Gleiche Zuwächse zeigen den geraden Flug. 216 V sind richtig, mit sinnvoller Kontrolle. |\n| **C** Höhere Beschleunigung | 3/3 | Der Punkt liegt tiefer, weil die Höhe von U_y/U_B abhängt. Faktor 1,6 stimmt. |\n| **D** Oszilloskop | 3/3 | Die Zeitbasisspannung wächst immer langsamer. 5,0 und 7,7 ms je Kästchen stimmen. |\n| **E** Unbekanntes Feld | 3/3 | Mit beiden Strahlen begründet: Es ist ein Magnetfeld, das von dir weg zeigt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Im Zeit-Geschwindigkeits-Diagramm sieht man zwei gleich große Dreiecke, je eines für 1,4 mm. Das ist eine schnelle Probe für dein Ergebnis.\n- **B:** Aus tan α = 2y/ℓ bekommt man die 3,6 mm am Plattenende direkt, ohne eine Messung zurückzurechnen.\n- **D:** Entscheidend ist, dass die gezeigte Spannung nur die Höhe des Punkts bestimmt. Die waagerechte Lage kommt allein von der Zeitbasis. Deine gleich hohen Perioden sind dafür nur ein Nebenindiz.\n\nAls Nächstes folgt **„Magnetfeldmodelle für geraden Leiter und lange Spule auswählen und anwenden“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+      "expectedStateVersion": 40,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 18.5
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Magnetfeldmodelle für geraden Leiter und lange Spule auswählen und anwenden\n\nIch sehe nicht, was du dazu in früheren Gesprächen schon gemacht hast. **Was hast du zu diesem Ziel bereits selbst gelöst?** Hier ist gleich eine Aufgabe, die Draht und Spule verbindet:\n\n**Zwei Anordnungen, ein Feldbetrag**\n\n**a) Draht:** Ein sehr langer, gerader, dünner Draht steht senkrecht in Luft. Der technische Strom von 12 A fließt nach oben. Die Enden und die Rückleitung sind weit entfernt. Bestimme Betrag und Richtung von B an einem Punkt 8,0 mm östlich der Drahtachse.\n\n**b) Spule:** Eine Spule liegt mit ihrer Achse in Ost-West-Richtung. Sie ist 40 cm lang, hat 3,0 cm Durchmesser, 500 gleichmäßig verteilte Windungen und einen homogenen linearen Kern mit μᵣ = 200. Vom östlichen Ende aus gesehen fließt der technische Strom gegen den Uhrzeigersinn. Welcher Strom erzeugt tief im Inneren denselben Feldbetrag wie in a), und wohin zeigt das Feld dort?\n\n**c) Modellwahl:** Begründe für beide Anordnungen, warum dein Modell hier passt. Nenne auch jeweils eine Situation oder Stelle, an der es versagt, und erkläre, warum.\n\nVerwende μ₀ = 4π · 10⁻⁷ T·m/A. Schreib deinen Rechenweg und deine Richtungsüberlegung mit auf. Wenn du lieber zuerst eine Erklärung oder ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b866aea-3e4d-5f23-91de-759148382710"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Selbst gelöst habe ich dazu hier noch nichts, ich probiere die Aufgabe direkt.\n\n**a) Draht**\n\nIch nehme das Modell „unendlich langer gerader Leiter“:\n\nB = μ₀ · I / (2π · r) = (4π·10⁻⁷ T·m/A · 12 A) / (2π · 0,0080 m) = **3,0·10⁻⁴ T**\n\nRichtung: Rechte-Faust-Regel, der Daumen zeigt nach oben in Stromrichtung. Die Feldlinien laufen dann von oben gesehen gegen den Uhrzeigersinn um den Draht. Östlich vom Draht zeigt B also **nach Norden**.\n\n**b) Spule**\n\nModell „lange Spule“ mit Kern: B = μ₀ · μᵣ · N · I / l, also\n\nI = B · l / (μ₀ · μᵣ · N) = (3,0·10⁻⁴ T · 0,40 m) / (4π·10⁻⁷ T·m/A · 200 · 500)\nI = 1,2·10⁻⁴ / 0,1257 A ≈ **9,5·10⁻⁴ A = 0,95 mA**\n\nProbe: 4π·10⁻⁷ · 200 · (500 / 0,40 m) · 0,000955 A ≈ 3,0·10⁻⁴ T. Passt.\n\nRichtung: Die Finger der rechten Hand folgen dem Strom, der Daumen zeigt die Feldrichtung im Inneren. Vom Ostende aus gesehen läuft der Strom gegen den Uhrzeigersinn, also zeigt der Daumen auf mich zu. Das Feld zeigt **nach Osten**.\n\n**c) Modellwahl**\n\n*Draht:* Das Modell passt, weil der Draht sehr lang und dünn ist, der Abstand von 8 mm dagegen klein, und die Enden und die Rückleitung weit weg sind. Es versagt zum Beispiel nahe an einem Drahtende. Dort fehlt auf einer Seite der Strom, der zum Feld beiträgt, und B ist kleiner als nach der Formel (direkt am Ende etwa nur halb so groß).\n\n*Spule:* Das Modell passt, weil die Länge (40 cm) viel größer als der Durchmesser (3 cm) ist, die Windungen gleichmäßig verteilt sind und wir tief im Inneren sind. Ich nehme dabei an, dass der Kern die Spule ganz ausfüllt und μᵣ konstant ist. Es versagt an den Spulenenden, weil die Feldlinien dort auseinanderlaufen. Das Feld ist dann nicht mehr homogen und deutlich schwächer.",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung hast du dieses Lernziel erreicht, und es ist so gespeichert.\n\n- **a)** Du hast das passende Modell gewählt und Betrag (0,30 mT) und Richtung (Norden) korrekt bestimmt.\n- **b)** Der Strom von etwa 0,95 mA und die Richtung nach Osten stimmen, und deine Probe bestätigt das Ergebnis.\n- **c)** Du hast für beide Modelle begründet, wann sie gelten und wo sie versagen. Stark ist, dass du deine Annahmen zum Kern (füllt die Spule aus, μᵣ konstant) offen genannt hast.\n\nEine kleine Ergänzung zum Kern: Bei Sättigung ist μᵣ nicht mehr konstant, dann wächst B nicht mehr proportional zu I. Bei deinem kleinen Strom ist das normalerweise kein Problem.\n\nIn dieser Einheit ist außerdem **1 Karteikarte fällig**. Die käme als Nächstes, danach wählen wir das nächste Lernziel.\n\n**Ist es okay, wenn wir so weitermachen, oder möchtest du noch bei Fragen zu dieser Aufgabe bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dd3bcd41-ee82-5a83-8642-15718244583a"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 10
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Karteikarte fällig**. Übe sie in der Kartenansicht. Wenn du damit fertig bist, schreib mir einfach „weiter“, dann machen wir mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "23a1820e-1e4e-5b41-8df5-6e821ba6b171",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, hier ist sie.\n\nDein aktives Lernziel: Zwei Feldquellen für einen Kompass\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einem Durchgang ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\nAn einem Kompassplatz misst eine Sonde an zwei Orten das Feld einer verdeckten Quelle, Fremdfelder sind kompensiert. Für beide Feldquellen gilt μ₀ = 4π · 10⁻⁷ T·m/A.\n\n**A.** Wo liegt die Achse der verdeckten Quelle relativ zu den Messorten? Infrage kommen ein langer gerader Draht in Luft mit vernachlässigbarem Durchmesser und der mittlere Innenraum einer langen gleichmäßig gewickelten Spule. Zwei Messorte liegen auf einer Geraden quer durch die Quellenachse, 42 mm auseinander und fern von den Enden. Am ersten misst die Sonde 36 µT, am zweiten 27 µT in der entgegengesetzten Richtung. Die Beträge sind auf 1 µT gerundet. Begründe Ort und Modellwahl und schätze den Feldbetrag in der Mitte zwischen den Messorten.\n\n**B.** Die lange, eng gewickelte Vergleichsspule hat einen homogenen linearen Kern mit μᵣ = 18 und 990 Windungen auf 0,825 m. Ihr Innenfeld weit von den Enden soll 4,7 mT betragen. Bestimme den nötigen Strom. Mit genau diesem Strom wird danach eine Ersatzspule betrieben. Auch sie ist lang und eng gewickelt und hat dasselbe Kernmaterial, aber ein Drittel mehr Windungen, und sie ist um die Hälfte länger. Jemand sagt: „Mehr Windungen, also ein stärkeres Feld.“ Beurteile das und prüfe, ob die Ersatzspule das für den Kompasstest zulässige Innenfeld von 4,3 bis 4,9 mT erreicht.\n\n**C.** Für einen Richtungsvergleich wird ein senkrechter Draht gut sichtbar aufgebaut. Beim Blick von oben zeigt die Nordspitze eines kleinen Kompasses nördlich des Drahts nach Osten. Die Spulenachse verläuft von West nach Ost. In welchem Sinn muss der Wicklungsstrom vom Ostende gesehen fließen, damit der Kompass im Spuleninneren genauso zeigt? Begründe den Wicklungssinn und gib zum Vergleich die Stromrichtung im Draht an.\n\n**D.** Der Kompass soll künftig nahe einem Ende der jeweiligen Quelle stehen. Für den Draht läge sein Achsabstand dann in der Größenordnung des Abstands zum Drahtende. Bei der Spule läge er in der letzten Windung auf der Achse. Beurteile für beide Orte, ob die bisherigen Modelle eine verlässliche Feldvorhersage liefern. Erkläre den Unterschied zum bisherigen Messbereich: Warum spielte dort der Achsabstand beim Draht eine Rolle, im Inneren der Spule aber kaum? Gälte ihr Modell in der Mitte auch bei Kernsättigung?\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd3bcd41-ee82-5a83-8642-15718244583a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd3bcd41-ee82-5a83-8642-15718244583a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b866aea-3e4d-5f23-91de-759148382710"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die Prüfung „Zwei Feldquellen für einen Kompass“ ist nicht bewertet, und du kannst sie ein anderes Mal bearbeiten. „Magnetfeldmodelle für geraden Leiter und lange Spule“ bleibt als erreicht gespeichert.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**.\n\nFrohe Weihnachten und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Feldquellen für einen Kompass\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab, als Text oder als gut lesbares Foto. Vorher bespreche oder prüfe ich keine Teile.\n\n---\n\nAn einem Kompassplatz misst eine Sonde an zwei Orten das Feld einer verdeckten Quelle, Fremdfelder sind kompensiert. Für beide Feldquellen gilt $\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}$.\n\n**A.** Wo liegt die Achse der verdeckten Quelle relativ zu den Messorten? Infrage kommen ein langer gerader Draht in Luft mit vernachlässigbarem Durchmesser und der mittlere Innenraum einer langen gleichmäßig gewickelten Spule. Zwei Messorte liegen auf einer Geraden quer durch die Quellenachse, $42\\,\\mathrm{mm}$ auseinander und fern von den Enden. Am ersten misst die Sonde $36\\,\\mu\\mathrm T$, am zweiten $27\\,\\mu\\mathrm T$ in der entgegengesetzten Richtung. Die Beträge sind auf $1\\,\\mu\\mathrm T$ gerundet. Begründe Ort und Modellwahl und schätze den Feldbetrag in der Mitte zwischen den Messorten.\n\n**B.** Die lange, eng gewickelte Vergleichsspule hat einen homogenen linearen Kern mit $\\mu_r=18$ und $990$ Windungen auf $0{,}825\\,\\mathrm m$. Ihr Innenfeld weit von den Enden soll $4{,}7\\,\\mathrm{mT}$ betragen. Bestimme den nötigen Strom. Mit genau diesem Strom wird danach eine Ersatzspule betrieben. Auch sie ist lang und eng gewickelt und hat dasselbe Kernmaterial, aber ein Drittel mehr Windungen, und sie ist um die Hälfte länger. Jemand sagt: „Mehr Windungen, also ein stärkeres Feld.“ Beurteile das und prüfe, ob die Ersatzspule das für den Kompasstest zulässige Innenfeld von $4{,}3$ bis $4{,}9\\,\\mathrm{mT}$ erreicht.\n\n**C.** Für einen Richtungsvergleich wird ein senkrechter Draht gut sichtbar aufgebaut. Beim Blick von oben zeigt die Nordspitze eines kleinen Kompasses nördlich des Drahts nach Osten. Die Spulenachse verläuft von West nach Ost. In welchem Sinn muss der Wicklungsstrom vom Ostende gesehen fließen, damit der Kompass im Spuleninneren genauso zeigt? Begründe den Wicklungssinn und gib zum Vergleich die Stromrichtung im Draht an.\n\n**D.** Der Kompass soll künftig nahe einem Ende der jeweiligen Quelle stehen. Für den Draht läge sein Achsabstand dann in der Größenordnung des Abstands zum Drahtende. Bei der Spule läge er in der letzten Windung auf der Achse. Beurteile für beide Orte, ob die bisherigen Modelle eine verlässliche Feldvorhersage liefern. Erkläre den Unterschied zum bisherigen Messbereich: Warum spielte dort der Achsabstand beim Draht eine Rolle, im Inneren der Spule aber kaum? Gälte ihr Modell in der Mitte auch bei Kernsättigung?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b866aea-3e4d-5f23-91de-759148382710"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe zu „Zwei Feldquellen für einen Kompass“**\n\n**A. Lage der Achse und Modell**\n\n*Modellwahl:* Im mittleren Innenraum einer langen Spule ist das Feld homogen, also an beiden Orten gleich gerichtet und gleich stark. Gemessen sind aber entgegengesetzte Richtungen und verschiedene Beträge. Es ist daher der **lange gerade Draht**. Sein Feld läuft kreisförmig um ihn herum und kehrt auf der anderen Seite die Richtung um. Die Drahtachse liegt also **zwischen** den Messorten.\n\n*Lage:* Aus B = μ₀I/(2πr) folgt B·r = konstant.\n\n36 · r₁ = 27 · r₂ und r₁ + r₂ = 42 mm\nr₂ = (4/3)·r₁, also **r₁ = 18 mm, r₂ = 24 mm**\n\nDer Draht liegt 18 mm vom ersten und 24 mm vom zweiten Messort entfernt.\n\n*Mitte:* Sie ist 21 mm von jedem Messort entfernt, also 3 mm vom Draht (auf der Seite des zweiten Orts).\n\nB = 36 µT · 18/3 = **216 µT ≈ 0,2 mT**\n\nDie Richtung ist wie am zweiten Messort.\n\n*Kontrolle und Genauigkeit:* 27 µT · 24 mm = 36 µT · 18 mm ✓. Allgemein ergibt sich B_Mitte = 2B₁B₂/(B₁ − B₂). Die Differenz im Nenner ist klein, deshalb wirkt die Rundung stark: Mit 35,5/27,5 µT erhält man 244 µT, mit 36,5/26,5 µT 193 µT. Mehr als „etwa 0,2 mT“ kann man also nicht sagen.\n\n**B. Spulen**\n\nn = 990 / 0,825 m = 1200 m⁻¹\n\nI = B/(μ₀·μr·n) = 4,7·10⁻³ T / (4π·10⁻⁷ · 18 · 1200 m⁻¹) = **0,173 A**\n\nErsatzspule: N' = (4/3)·990 = 1320 und l' = 1,5 · 0,825 m = 1,2375 m, also n' = 1067 m⁻¹ = (8/9)·n.\n\nB' = (8/9) · 4,7 mT = **4,18 mT**\n\nDie Aussage ist falsch. Bei gleichem Strom und Kern zählt die Windungszahl pro Länge, nicht die Windungszahl allein. Die Länge wächst stärker (Faktor 1,5) als die Windungszahl (Faktor 4/3), also wird das Feld schwächer. 4,18 mT liegt unter 4,3 mT, die Ersatzspule **erreicht den zulässigen Bereich nicht**.\n\n**C. Richtungen**\n\n*Draht:* Nördlich des Drahts soll das Feld nach Osten zeigen, von oben gesehen läuft es also im Uhrzeigersinn. Nach der Rechte-Hand-Regel (Daumen in technischer Stromrichtung) fließt der Strom im Draht **nach unten**.\n\n*Spule:* Das Innenfeld soll nach Osten zeigen. Der Daumen zeigt also nach Osten, und die gekrümmten Finger geben den Wicklungssinn an. Vom Ostende aus schaut mir das Feld entgegen, der Strom fließt daher **gegen den Uhrzeigersinn** (technische Stromrichtung).\n\n**D. Grenzen der Modelle**\n\n*Draht nahe dem Ende:* Keine verlässliche Vorhersage. Die Formel setzt voraus, dass der Draht in beide Richtungen sehr lang ist im Vergleich zum Achsabstand. Am Ende fehlt ein Teil der Stromanteile, das Feld wäre eher kleiner. Außerdem können die Zuleitungen mitwirken.\n\n*Spule in der letzten Windung:* Auch nicht verlässlich. Dort gibt es nur auf einer Seite Windungen, die Feldlinien laufen auseinander und das Feld ist nicht mehr homogen. Bei einer langen Luftspule wäre es etwa halb so groß wie in der Mitte. Mit Kern würde ich diesen Faktor nicht einfach übernehmen.\n\n*Unterschied im Messbereich:* Beim Draht verteilt sich das Feld auf Kreise, deren Umfang 2πr mit dem Abstand wächst, deshalb ist B ∼ 1/r. In der Spulenmitte addieren sich die Beiträge der Windungen zu einem fast parallelen, gleich starken Feld, sodass der Abstand zur Achse kaum eine Rolle spielt.\n\n*Kernsättigung:* Dann gilt das Modell B = μ₀μr·nI mit konstantem μr = 18 auch in der Mitte nicht mehr. Das Material ist nicht mehr linear, B wächst schwächer als proportional zu I, und man bräuchte die Magnetisierungskurve des Kerns. Die berechneten Werte aus B wären dann nicht mehr sicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\n„Zwei Feldquellen für einen Kompass“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Achse und Modell** | 3/3 | Du hast das Drahtmodell mit der Richtungsumkehr begründet und die Abstände 18 mm und 24 mm richtig bestimmt. Der Wert in der Mitte, 216 µT, stimmt. |\n| **B. Spulen** | 3/3 | Du hast 0,173 A und 4,18 mT berechnet, über die Windungsdichte argumentiert und richtig gefolgert, dass die Ersatzspule den Bereich verfehlt. |\n| **C. Richtungen** | 3/3 | Spule gegen den Uhrzeigersinn (vom Ostende gesehen) und Drahtstrom nach unten, beides mit der Rechte-Hand-Regel begründet. |\n| **D. Modellgrenzen** | 3/3 | Du hast erklärt, warum sich die beiden Felder mit dem Achsabstand unterschiedlich verhalten, warum beide Modelle am Ende versagen und was die Sättigung ändert. |\n\n**Besonders stark** war deine Abschätzung in A, wie empfindlich der Mittenwert auf die Rundung reagiert (etwa 193 bis 244 µT). Die Musterlösung weist nur auf diese Empfindlichkeit hin, du hast sie beziffert.\n\n**Zwei Feinheiten zum Vergleich mit der Musterlösung** (ohne Punktabzug):\n- **Zu B:** „Mehr Windungen, also stärkeres Feld“ ist nicht grundsätzlich falsch. Der Satz gilt, wenn mit der Windungszahl auch $N/\\ell$ wächst, etwa bei gleicher Länge und gleichem Strom. Hier sinkt $N/\\ell$ auf $\\tfrac{4/3}{3/2}=\\tfrac{8}{9}$ des ursprünglichen Werts.\n- **Zu D:** Die Gleichmäßigkeit des Spulenfelds entsteht, weil sich weit von den Enden die Beiträge der Windungen auf beiden Seiten ergänzen. Am Ende fehlt eine Seite, und das Feld fächert auf.\n\nAls Nächstes steht die Prüfung „Feldbilder und Magnetfeldmodelle eigenständig anwenden“ an. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu dieser Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+      "expectedStateVersion": 44,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd3bcd41-ee82-5a83-8642-15718244583a",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 21.8
+   }
+  }
+ ]
+}

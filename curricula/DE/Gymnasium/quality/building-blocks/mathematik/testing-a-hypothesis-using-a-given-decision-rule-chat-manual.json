@@ -1,0 +1,1011 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "e72dcb0e-1191-5822-9f75-5989dd2bd618",
+ "label": "testing-a-hypothesis-using-a-given-decision-rule",
+ "title": "Eine Annahme mit einer vorgegebenen Testregel prüfen",
+ "taskId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+ "contentSha256": "sha256:a908549ca3dbf2edd152327005482766b2ac6f26f70933457f374a64dc72865e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 155,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/manual/walk-manual-transcript-155.json",
+   "finalSha256": "sha256:c144a2af8b6c7ae758a0a57b0c5aedffa0abdb72486ce707ae2b2f90a39c2641",
+   "sha256": "sha256:7a71ce7bbdb3c76743993ad7e45042be6897ee34982de42ecfe23e3763ed6786",
+   "bytes": 533131,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 143,
+   "firstGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 142
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+     "completed": true,
+     "turn": 149,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 145,
+   "conversation": 23,
+   "stoppedAtGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 146,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:254aea2234c094d965659e5ebf0eb94c189f55ae8308228a2269ed059fb0d54c",
+    "rubricRevision": "sha256:3a8af234455940dcab246067a600a247806180a5f47957c51666ee4ba0005b5a",
+    "fingerprint": "sha256:d139828d07fff1f562de3a50cebfd9aa97754f094a1a282826cd083b044daf41",
+    "passedAt": "2026-12-25T20:49:57.130164Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 151,
+   "taskCoverage": 1,
+   "handedInTurn": 152,
+   "evaluatedInTurn": 152,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 152,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 152,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:254aea2234c094d965659e5ebf0eb94c189f55ae8308228a2269ed059fb0d54c",
+    "rubricRevision": "sha256:3a8af234455940dcab246067a600a247806180a5f47957c51666ee4ba0005b5a",
+    "fingerprint": "sha256:d139828d07fff1f562de3a50cebfd9aa97754f094a1a282826cd083b044daf41",
+    "passedAt": "2026-12-25T20:49:57.130164Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+   "toTitle": "Nähern sich die Boote gerade?",
+   "to": {
+    "outside": true
+   },
+   "turn": 154,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 142,
+   "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 151,
+   "goalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 154,
+   "goalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 20,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:47:52.214Z",
+   "endedAt": "2026-12-25T20:48:27.829Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T20:48:28.350Z",
+   "endedAt": "2026-12-25T20:50:24.868Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b": "Argumentationsmuster von Hypothesentests erläutern",
+  "dc630a1a-a44f-5db6-a1f7-09a24caa4d51": "Die Wahl unter verdeckten Bechern",
+  "a91ccbba-c106-540f-a403-68fcbebacdef": "Nähern sich die Boote gerade?",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe",
+  "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44": "Lokale Differenzierbarkeit am Graphen beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.5582,
+  "learnerUsd": 0.1015,
+  "totalUsd": 0.6597
+ },
+ "startedAt": "2026-12-25T20:47:52.214Z",
+ "finishedAt": "2026-12-25T20:50:24.868Z",
+ "transcript": [
+  {
+   "index": 142,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Argumentationsmuster von Hypothesentests erläutern\n\nDie Grundidee in Kurzform: Man nimmt zunächst eine Annahme an, die **Nullhypothese** $H_0$. Noch *vor* der Beobachtung legt man fest, bei welchen Ergebnissen man sie verwirft. Diese Ergebnisse bilden den **kritischen Bereich**. Probier das an diesem Fall aus:\n\n**Eine verdeckte Hörprobe**\n\nBei $16$ unabhängigen Hörproben soll Tia jeweils erkennen, welche von zwei Stimmen sie gerade gehört hat. Unter der Annahme reinen Ratens sind beide Antworten gleich wahrscheinlich. Vorher ist festgelegt: Ab zwölf richtigen Antworten verwerfen wir diese Annahme. Der Summenwert für höchstens elf richtige beträgt $0{,}9616$. Tia hat zwölf richtig.\n\n1. Begründe die Entscheidung.\n2. Erkläre die Irrtumswahrscheinlichkeit für diese Regel.\n3. Was würde ein Ergebnis von elf richtigen Antworten aussagen?\n\nErkläre es mit deinen eigenen Worten. Wenn du lieber zuerst ein erklärtes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Argumentationsmuster von Hypothesentests erläutern\n\nEs geht darum, wie man mit einer vorher festgelegten Regel eine Annahme prüft und was das Ergebnis dann aussagt, und was nicht.\n\n**Eine verdeckte Hörprobe**\n\nBei 16 unabhängigen Hörproben soll Tia jeweils erkennen, welche von zwei Stimmen sie gerade gehört hat. Unter der Annahme reinen Ratens sind beide Antworten gleich wahrscheinlich. Vorher ist festgelegt: Ab zwölf richtigen Antworten verwerfen wir diese Annahme. Der Summenwert für höchstens elf richtige beträgt 0,9616.\n\nTia hat zwölf richtig.\n\n1. Begründe die Entscheidung.\n2. Erkläre die Irrtumswahrscheinlichkeit für diese Regel.\n3. Was würde ein Ergebnis von elf richtigen Antworten aussagen?\n\nSchreib deine Gedanken ruhig so auf, wie sie dir kommen. Falls dir Hypothesentests noch neu sind oder du an diesem Ziel schon gearbeitet hast, sag es mir: Dann erkläre ich dir die Idee zuerst an einem Beispiel, oder wir knüpfen an das an, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** H₀ ist „Tia rät“, also X = Anzahl der richtigen Antworten, binomialverteilt mit n = 16 und p = 0,5. Verworfen wird ab 12. Tia hat 12, das liegt gerade noch im Verwerfungsbereich, also verwerfen wir die Annahme, dass sie nur rät. Die Regel stand vorher fest, deshalb zählt die 12 voll, auch wenn es knapp ist.\n\n**2.** P(X ≥ 12) = 1 − P(X ≤ 11) = 1 − 0,9616 = 0,0384, also etwa 3,8 %.\nDas heißt: *Wenn* Tia wirklich rät, passiert es trotzdem mit ca. 3,8 % Wahrscheinlichkeit, dass sie 12 oder mehr richtig hat und wir H₀ fälschlich verwerfen. Es heißt aber nicht, dass Tia mit 3,8 % Wahrscheinlichkeit geraten hat oder dass wir zu 96,2 % sicher sind, dass sie die Stimmen erkennt.\n\nKurz geprüft: (1820 + 560 + 120 + 16 + 1) / 2¹⁶ = 2517/65536 ≈ 0,0384. Passt.\n\n**3.** 11 liegt nicht im Verwerfungsbereich, also würden wir H₀ nicht verwerfen. Das beweist aber nicht, dass sie rät. Die Daten reichen nach unserer Regel nur nicht aus, um das Raten auszuschließen. Vielleicht erkennt sie die Stimmen ja z. B. in 70 % der Fälle und hatte nur etwas Pech.",
+   "coach": [
+    "**Alle drei Teile stimmen**, und du hast es allein begründet.\n\n- **Entscheidung:** 12 liegt im vorher festgelegten Verwerfungsbereich, auch wenn nur knapp.\n- **Irrtumswahrscheinlichkeit:** 3,84 %. Du hast sie richtig als Risiko *unter der Bedingung, dass H₀ stimmt* gedeutet, nicht als Wahrscheinlichkeit dafür, dass Tia rät. Auch deine Kontrollrechnung passt.\n- **11 Richtige:** H₀ nicht verwerfen heißt nicht, H₀ bewiesen zu haben. Dein Beispiel mit 70 % zeigt das gut.\n\nZum Abschluss des Ziels fehlen noch zwei Dinge: eine Regel selbst festzulegen und zu erklären, was der Zeitpunkt der Festlegung bewirkt.\n\n**Das Glücksrad**\n\nEin Glücksrad ist zur Hälfte rot und zur Hälfte blau. Mira vermutet, dass es zu oft auf Rot stehen bleibt. Sie will 20-mal unabhängig drehen. X zählt, wie oft Rot kommt, und H₀ lautet p = 0,5.\n\n| k | 12 | 13 | 14 | 15 |\n|---|---|---|---|---|\n| P(X ≤ k) | 0,8684 | 0,9423 | 0,9793 | 0,9941 |\n\n1. Die Irrtumswahrscheinlichkeit soll höchstens 5 % betragen, und die Regel soll trotzdem möglichst früh anschlagen. Ab wie vielen roten Ergebnissen sollte Mira H₀ verwerfen? Begründe.\n2. Ben schlägt vor: „Wir drehen erst einmal. Kommt auffällig oft Rot, nehmen wir deinen Bereich. Kommt auffällig selten Rot, nehmen wir den entsprechenden Bereich am unteren Ende. Jeder Bereich hält ja für sich die 5 % ein.“ Was hältst du davon? Begründe auch mit einer Zahl."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel ist noch nicht als beherrscht gespeichert. Deine drei Antworten waren aber richtig, und offen ist nur noch die Aufgabe mit dem Glücksrad.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“. In einem neuen Gespräch sehe ich deine heutigen Antworten nicht, sag mir dann also kurz, was du schon gelöst hast. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Argumentationsmuster von Hypothesentests erläutern\n\n**Die Grundidee:** Du nimmst zunächst etwas an, die Nullhypothese H₀. *Bevor* du das Ergebnis kennst, legst du fest, welche Ergebnisse unter dieser Annahme so selten wären, dass du sie dann verwirfst. Diese Ergebnisse bilden den kritischen Bereich.\n\n**Kurz am Beispiel:** Eine Münze wird 100-mal geworfen, H₀ lautet „die Münze ist fair“. Die Regel heißt: Ab 59-mal Kopf verwerfen wir H₀. Bei 60-mal Kopf verwerfen wir sie also. Bewiesen ist damit aber nicht, dass die Münze unfair ist, denn auch eine faire Münze kann so oft Kopf zeigen.\n\n**Jetzt du: Eine verdeckte Hörprobe**\n\nBei $16$ unabhängigen Hörproben soll Tia jeweils erkennen, welche von zwei Stimmen sie gerade gehört hat. Unter der Annahme reinen Ratens sind beide Antworten gleich wahrscheinlich. Vorher ist festgelegt: Ab zwölf richtigen Antworten verwerfen wir diese Annahme. Der Summenwert für höchstens elf richtige beträgt $0{,}9616$. Tia hat zwölf richtig.\n\n1. Begründe die Entscheidung.\n2. Erkläre die Irrtumswahrscheinlichkeit für diese Regel.\n3. Was würde ein Ergebnis von elf richtigen Antworten aussagen?\n\nSchreib einfach in deinen Worten, was du denkst, auch wenn du noch unsicher bist. Wenn du lieber erst eine Frage stellen oder das Beispiel genauer durchgehen möchtest, ist das auch gut. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Nullhypothese H₀ ist: Tia rät nur, also p = 0,5. Die Regel stand vorher fest: Ab 12 Richtigen wird verworfen, der kritische Bereich ist also {12, …, 16}. Tia hat 12 richtig, das liegt gerade noch drin. Deshalb verwerfen wir H₀. Bewiesen ist damit aber nicht, dass sie die Stimmen unterscheiden kann.\n\n2. X ist die Anzahl der richtigen Antworten, unter H₀ binomialverteilt mit n = 16 und p = 0,5.\nP(X ≥ 12) = 1 − P(X ≤ 11) = 1 − 0,9616 = 0,0384, also etwa 3,8 %.\nDas ist die Wahrscheinlichkeit, dass jemand, der nur rät, trotzdem 12 oder mehr Richtige hat und wir H₀ dann fälschlich verwerfen. Es heißt *nicht*, dass Tia mit 3,8 % Wahrscheinlichkeit geraten hat.\n\n3. 11 liegt nicht im kritischen Bereich, also verwerfen wir H₀ nicht. Das heißt aber nicht, dass Tia sicher nur rät. Das Ergebnis reicht nach unserer Regel nur nicht aus, um das Raten abzulehnen. Sie könnte trotzdem etwas besser als der Zufall sein.",
+   "coach": [
+    "**Sehr gut, alle drei Teile stimmen.**\n\n- **Entscheidung:** Du hast die vorher festgelegte Grenze richtig angewendet. 12 gehört zum kritischen Bereich, also wird H₀ verworfen, ohne dass damit Tias Können bewiesen wäre.\n- **Irrtumswahrscheinlichkeit:** $1-0{,}9616=0{,}0384$ ist korrekt. Besonders wichtig ist, dass du sie unter der Annahme reinen Ratens deutest und nicht als Wahrscheinlichkeit, dass Tia geraten hat.\n- **11 Richtige:** H₀ wird beibehalten, ist aber nicht bestätigt. Auch das hast du sauber getrennt.\n\nDiese Aufgabe ist damit erledigt. Für das ganze Lernziel fehlen noch zwei Punkte:\n\n1. eine Grenze selbst **bestimmen**, wenn nur die höchstens erlaubte Irrtumswahrscheinlichkeit vorgegeben ist,\n2. begründen, **warum** der kritische Bereich vor der Beobachtung feststehen muss.\n\nWollen wir mit einer Aufgabe dazu weitermachen, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Aufgabe zu den beiden offenen Punkten.\n\n**Die Münzvorhersage**\n\nJonas behauptet, er könne Münzwürfe überdurchschnittlich gut vorhersagen. Er sagt $20$ unabhängige Würfe voraus. H₀: Er rät nur ($p=0{,}5$). $X$ zählt seine Treffer. Unter H₀ gilt:\n\n| $k$ | 12 | 13 | 14 | 15 |\n|---|---|---|---|---|\n| $P(X\\le k)$ | $0{,}8684$ | $0{,}9423$ | $0{,}9793$ | $0{,}9941$ |\n\n**a)** Vor dem Versuch wird festgelegt: H₀ soll bei besonders vielen Treffern verworfen werden, und die Irrtumswahrscheinlichkeit darf höchstens $5\\,\\%$ betragen. Ab wie vielen Treffern wird verworfen, wenn die Regel möglichst früh anschlagen soll? Begründe deine Wahl.\n\n**b)** Angenommen, es wird vorher keine Regel festgelegt. Nach dem Versuch nimmt man je nach Ergebnis die passende Seite: Bei vielen Treffern gilt deine Grenze aus a), bei wenigen Treffern die gespiegelte Grenze am unteren Ende. Jemand behauptet: „Die Irrtumswahrscheinlichkeit ist trotzdem dieselbe wie in a).“ Stimmt das? Rechne nach und erkläre, warum der kritische Bereich vorher feststehen muss."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)** X ist unter H₀ binomialverteilt mit n = 20 und p = 0,5. Verworfen wird bei vielen Treffern, also brauche ich P(X ≥ k) = 1 − P(X ≤ k−1) ≤ 0,05.\n\n- k = 14: P(X ≥ 14) = 1 − 0,9423 = 0,0577, also 5,77 %. Das ist zu viel.\n- k = 15: P(X ≥ 15) = 1 − 0,9793 = 0,0207, also 2,07 %. Das passt.\n\nMan verwirft also **ab 15 Treffern**. Das ist die früheste erlaubte Grenze, weil 14 schon über 5 % liegt. Die tatsächliche Irrtumswahrscheinlichkeit ist nur 2,07 %, die 5 % werden nicht ausgeschöpft.\n\n**b)** Die Behauptung stimmt nicht. Die Spiegelung von 15 bis 20 ist 0 bis 5. Weil p = 0,5 ist, ist die Verteilung symmetrisch, also P(X ≤ 5) = P(X ≥ 15) = 0,0207.\n\nWenn man die Seite erst nachher wählt, verwirft man in Wirklichkeit bei X ≤ 5 **oder** X ≥ 15. Die Irrtumswahrscheinlichkeit ist dann 0,0207 + 0,0207 = 0,0414, also 4,14 %. Das ist doppelt so viel wie behauptet.\n\nDer kritische Bereich muss vorher feststehen, weil man ihn sonst an das Ergebnis anpassen kann. Dann hat ein reiner Rater mehr Möglichkeiten, „auffällig“ zu sein, und die angegebene Irrtumswahrscheinlichkeit passt nicht mehr zu dem, was man wirklich gemacht hat. Hier liegt man zwar zufällig noch unter 5 %, aber nicht mehr bei 2,07 %. Außerdem hat Jonas ja behauptet, er sei *besser* als der Zufall. Sehr wenige Treffer würden das gar nicht stützen.",
+   "coach": [
+    "**Beides ist richtig. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **a)** Du hast 14 und 15 verglichen und damit begründet, warum 15 die kleinste zulässige Grenze ist. Gut ist auch dein Hinweis, dass das tatsächliche Risiko mit 2,07 % unter den erlaubten 5 % liegt.\n- **b)** Du hast die Symmetrie genutzt und gezeigt, dass sich das Risiko bei nachträglicher Wahl der Seite auf 4,14 % verdoppelt. Dein Einwand passt ebenfalls: Sehr wenige Treffer würden Jonas' Behauptung, besser als der Zufall zu sein, gar nicht stützen.\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach folgt als nächster Schritt die Prüfungsaufgabe „Die Wahl unter verdeckten Bechern“.\n\nMöchtest du jetzt mit den Lernkarten weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dc630a1a-a44f-5db6-a1f7-09a24caa4d51"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung für Halbjahr Q3 ist gestartet, **2 Karten sind fällig**. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib mir einfach „weiter“, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "math-q3",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 91,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Wahl unter verdeckten Bechern\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie **zusammen in einer Antwort** ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Spielerin sucht in $27$ unabhängigen Runden ein Plättchen unter drei Bechern, wobei jedes Versteck gleich wahrscheinlich ist.\n\n**A.** Die Zufallsgröße $X$ zählt Treffer, hohe Werte sollen gegen die Nullhypothese „reines Raten“ sprechen. Unter dieser Annahme gelten die gerundeten Tabellenwerte.\n\n| $k$ | $11$ | $12$ | $13$ | $14$ |\n|---|---:|---:|---:|---:|\n| $P(X\\le k)$ | $0{,}8463$ | $0{,}9210$ | $0{,}9641$ | $0{,}9856$ |\n\nAb welcher kleinsten Trefferzahl darf die vor Spielbeginn festgelegte Regel anschlagen, wenn die Irrtumswahrscheinlichkeit höchstens $6\\,\\%$ betragen soll? Begründe, warum keine frühere Grenze genügt, und gib den gesamten kritischen Bereich an.\n\n**B.** Die Spielerin erzielt zwölf Treffer. Ein Zuschauer sagt: „Damit ist reines Raten bewiesen.“ Entscheide nach deiner Regel und beurteile den Beweisschluss. Nenne eine andere mögliche Erklärung für diese Trefferzahl.\n\n**C.** Bei einem weiteren Spiel mit derselben Regel landet das Ergebnis im kritischen Bereich. Eine Zuschauerin hält das in A berechnete Risiko für die Wahrscheinlichkeit, dass diese Person doch nur geraten hat. Erkläre an vielen gleichartigen Spielen, was die Zahl tatsächlich bedeutet und warum sie die Frage der Zuschauerin offenlässt. Welche Entscheidung gilt für dieses Spiel?\n\n**D.** Die Spielleitung will die Entscheidung vom beobachteten Ergebnis abhängig machen: Bei höchstens vier Treffern verschiebt sie den kritischen Bereich ans untere Ende und verwirft wegen zu weniger Treffer. Sonst wendet sie die Regel aus A an. Unter reinem Raten gilt $P(X\\le4)\\approx0{,}0275$. Darf sie weiterhin die ursprüngliche Irrtumswahrscheinlichkeit angeben? Begründe und bestimme das Risiko des gesamten Vorgehens."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dc630a1a-a44f-5db6-a1f7-09a24caa4d51"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 94
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** X zählt die Treffer. Unter H₀ (reines Raten) ist X binomialverteilt mit n = 27 und p = 1/3. Gesucht ist das kleinste k mit P(X ≥ k) = 1 − P(X ≤ k−1) ≤ 0,06.\n\n- k = 12: 1 − 0,8463 = 0,1537 > 0,06\n- k = 13: 1 − 0,9210 = 0,0790 > 0,06\n- k = 14: 1 − 0,9641 = 0,0359 ≤ 0,06\n\nDie Regel darf **ab 14 Treffern** anschlagen. Bei 13 läge das Risiko schon bei 7,9 %, und noch frühere Grenzen haben ein noch größeres Risiko, weil mehr Ergebnisse dazukommen.\nKritischer Bereich: **K = {14, 15, …, 27}**, Irrtumswahrscheinlichkeit etwa 3,59 %.\n\n**B.** 12 liegt nicht in K, also wird H₀ **nicht verworfen**. Der Satz „Damit ist reines Raten bewiesen“ ist falsch. Das Ergebnis reicht nur nicht aus, um das Raten abzulehnen, und das ist keine Bestätigung von H₀.\nEine andere mögliche Erklärung: Die Spielerin hat eine Trefferchance über 1/3, zum Beispiel p = 0,45, weil sie manchmal einen Hinweis bemerkt. Dann wären 12 Treffer auch gut möglich (Erwartungswert 27 · 0,45 ≈ 12).\n\n**C.** Entscheidung: Das Ergebnis liegt in K, also wird H₀ für dieses Spiel **verworfen**.\n\nDie 3,59 % bedeuten: Wenn sehr viele Spielerinnen und Spieler nur raten und jeweils 27 Runden spielen, landen auf lange Sicht etwa 3,6 % von ihnen trotzdem bei 14 oder mehr Treffern, also etwa 359 von 10 000. Bei ihnen wird H₀ fälschlich verworfen.\n\nDie Zahl geht also davon aus, dass geraten wird. Die Zuschauerin fragt umgekehrt, wie viele von denen mit 14 oder mehr Treffern nur geraten haben. Das hängt davon ab, wie viele überhaupt raten und wie gut die anderen sind. Das wissen wir nicht. Würden zum Beispiel alle nur raten, dann hätten 100 % der Verworfenen geraten und nicht 3,6 %.\n\n**D.** Nein, sie darf die ursprüngliche Irrtumswahrscheinlichkeit nicht mehr angeben. Insgesamt wird jetzt verworfen bei X ≤ 4 **oder** X ≥ 14. Beide Bereiche überschneiden sich nicht, deshalb kann ich addieren:\n\nP(X ≤ 4) + P(X ≥ 14) ≈ 0,0275 + 0,0359 = **0,0634**, also etwa 6,34 %.\n\nDas ist deutlich mehr als 3,59 % und liegt auch über den erlaubten 6 %. Wenn man die Seite erst nach dem Ergebnis wählt, hat eine reine Raterin zwei Möglichkeiten, „auffällig“ zu werden. Deshalb muss der kritische Bereich vorher feststehen. Außerdem sollten laut Aufgabe nur hohe Werte gegen das Raten sprechen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Grenze bestimmen | 3/3 | Du hast gezeigt, dass 13 mit 7,9 % noch zu riskant ist und 14 mit 3,59 % passt, und den ganzen Bereich {14, …, 27} angegeben. |\n| **B** Zwölf Treffer | 3/3 | H₀ wird nicht verworfen, ist damit aber nicht bewiesen. Deine Alternative mit p = 0,45 ist konkret und plausibel. |\n| **C** Bedeutung des Risikos | 3/3 | Du hast die beiden Bezugsgruppen klar getrennt (Ratende gegenüber Verworfenen) und die Entscheidung genannt. |\n| **D** Nachträgliche Wahl | 3/3 | Du hast beide Bereiche berücksichtigt, die Überschneidungsfreiheit geprüft und 6,34 % berechnet, also mehr als erlaubt. |\n\nDeine Lösung deckt sich inhaltlich mit der Musterlösung. Dein Beispiel in C, dass bei lauter Ratenden 100 % der Verworfenen geraten haben, erklärt den Unterschied besonders anschaulich.\n\nDamit ist im aktuellen Lernbereich kein Ziel mehr offen: **51 von 51** sind geschafft. Stark!\n\nMöchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+      "expectedStateVersion": 94,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat gut geklappt! Ich habe noch Zeit und möchte gern mit dem nächsten Lernbereich weitermachen. Nimm den, den du als nächsten Schritt empfiehlst, und wenn du keinen empfiehlst, den ersten in der Liste.",
+   "coach": [
+    "Ich habe den Lernbereich **Sekundarstufe II** eingestellt. Eine ausdrückliche Empfehlung gab es nicht, deshalb habe ich wie gewünscht den ersten in der Liste genommen.\n\nZum Start sind **20 Lernkarten fällig**. Danach wäre als nächster Schritt „Nähern sich die Boote gerade?“ vorgeschlagen, eine Prüfungsaufgabe.\n\nMöchtest du mit den Lernkarten beginnen oder direkt zur Aufgabe gehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-math-gk:structure:sek-ii"
+      ],
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 20,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a91ccbba-c106-540f-a403-68fcbebacdef"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte direkt zur Aufgabe **„Nähern sich die Boote gerade?“** gehen.",
+   "coach": [
+    "Dein aktives Lernziel: Nähern sich die Boote gerade?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite beide Teile selbstständig und gib sie **zusammen in einer Antwort** ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**A · Die Messfahrt.** Ein Gerät misst den Abstand zweier Boote. Der Abstand verändert sich glatt. Nach $7$ Sekunden beträgt er $39$ Meter. Von Sekunde $1$ bis Sekunde $7$ nimmt er im Mittel um $2$ Meter pro Sekunde zu. Der erste Messwert ist verloren. Wie weit waren die Boote nach einer Sekunde voneinander entfernt?\n\nEin Auszug aus dem Protokoll enthält weitere Messungen.\n\n| Zeit in Sekunden | $3{,}5$ | $3{,}9$ | $4$ | $4{,}2$ | $4{,}4$ |\n|---|---:|---:|---:|---:|---:|\n| Abstand in Metern | $32{,}25$ | $31{,}29$ | $31$ | $30{,}36$ | $29{,}64$ |\n\nDer Bootsführer möchte zweierlei wissen. Wie rasch ändert sich der Abstand im Mittel von Sekunde $4$ bis Sekunde $7$? Und wie rasch und in welche Richtung ändert er sich nach genau vier Sekunden? Vergleiche dafür die Messung bei Sekunde $4$ mit einer möglichst nahen Messung davor und mit einer möglichst nahen danach. Begründe, wie genau du antworten kannst. Beschreibe, was den beiden Antworten im Zeit-Abstands-Graphen entspricht.\n\n**B · Die Kühlplatte.** Bei einem anderen Versuch zeigt ein Ausdruck nur die Tangente an die Temperaturkurve nach zwei Minuten. Auf dieser Geraden liegen bei Minute $1$ der Wert $20$ und bei Minute $3$ der Wert $16$, jeweils in Grad Celsius. Im Protokoll steht: „Auf der Platte ist es zwischen diesen Zeitpunkten um vier Grad kälter geworden.“ Was lässt sich aus dem Ausdruck über die Änderung der Temperatur begründen? Prüfe den Eintrag."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 3.1
+   }
+  }
+ ]
+}

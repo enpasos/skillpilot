@@ -1,0 +1,729 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "6eb48b13-1995-58c5-814d-51cc821da771",
+ "label": "solving-systems-of-linear-equations-by-gaussian-elimination",
+ "title": "Lineare Gleichungssysteme mit dem Gaußverfahren lösen",
+ "taskId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+ "contentSha256": "sha256:a58522deb7d44f92185fefc415629723644b95116e06e688a2a9cd314620e594",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 106,
+   "firstGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+   "chosenBy": "backend",
+   "startedInTurn": 105
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+     "completed": true,
+     "turn": 111,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 108,
+   "conversation": 17,
+   "stoppedAtGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 109,
+   "newLearningSession": true,
+   "resumedAtGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:14451977a5af15a80390faf3c9e6f3716d5a67ecad560a7b8270d5a121aeb656",
+    "rubricRevision": "sha256:8d3ccf21c55eb88be06b651151c587761fa8548ee1f7138ba4c269ac08d11424",
+    "fingerprint": "sha256:38d2dde5153ac66ac88c4caef7e075267ec62b851262e34ef77d587f32c963fa",
+    "passedAt": "2026-12-25T17:18:58.697251Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 112,
+   "taskCoverage": 1,
+   "handedInTurn": 113,
+   "evaluatedInTurn": 113,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 113,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 113,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:14451977a5af15a80390faf3c9e6f3716d5a67ecad560a7b8270d5a121aeb656",
+    "rubricRevision": "sha256:8d3ccf21c55eb88be06b651151c587761fa8548ee1f7138ba4c269ac08d11424",
+    "fingerprint": "sha256:38d2dde5153ac66ac88c4caef7e075267ec62b851262e34ef77d587f32c963fa",
+    "passedAt": "2026-12-25T17:18:58.697251Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+   "toTitle": "Parameter einer Funktion aus Kontextbedingungen bestimmen",
+   "to": {
+    "block": "fitting-a-curve-to-a-given-peak-and-steepest-point",
+    "unitId": "0b1f04fd-488e-5f9b-a431-b0331eb4c5f4"
+   },
+   "turn": 113,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 105,
+   "goalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 111,
+   "goalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 113,
+   "goalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:17:09.160Z",
+   "endedAt": "2026-12-25T17:17:38.255Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:17:38.759Z",
+   "endedAt": "2026-12-25T17:19:04.224Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6": "Lineare Gleichungssysteme in der Analytischen Geometrie systematisch lösen",
+  "99cc88c3-757b-52d3-98a8-9d4c871a4e73": "Verschiebungen in einem Vermessungsplan",
+  "71683f37-24de-4e0f-badd-858b56fa4d64": "Parameter einer Funktion aus Kontextbedingungen bestimmen",
+  "386de529-5acb-58fb-9c71-b2e501b2a3e6": "Wann hält der Klebestreifen am stärksten?"
+ },
+ "cost": {
+  "coachUsd": 0.4204,
+  "learnerUsd": 0.111,
+  "totalUsd": 0.5314
+ },
+ "startedAt": "2026-12-25T17:17:09.160Z",
+ "finishedAt": "2026-12-25T17:19:04.224Z",
+ "transcript": [
+  {
+   "index": 105,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorab:** $F(t)=(7t+14)e^{-t/9}$ in N, $t$ in min.\n\n**A. Variante mit zweiter Schicht**\n\n$F(t)+Z(t)=(7t+14)\\cdot e^{-t/9}+11e^{1-t/7}+13$\n\nInsgesamt ist das eine Summe, also gilt die **Summenregel**.\n- $(7t+14)\\cdot e^{-t/9}$: **Produktregel**, für den e-Faktor zusätzlich die **Kettenregel** (innere Ableitung $-\\frac19$)\n- $11e^{1-t/7}$: **Faktorregel** (die 11 bleibt) und **Kettenregel** (innere Ableitung $-\\frac17$)\n- $13$: **Konstantenregel**, Ableitung 0\n\nDie Steigung ändert sich um $Z'(t)=-\\frac{11}{7}e^{1-t/7}$ (in N/min). Das ist immer negativ, die Steigung wird also **kleiner**: Ein Anstieg wird schwächer oder kehrt sich um, ein Abfall wird steiler.\n\n**B. Anfangskraft und Hochpunkt**\n\n$F(0)=14$ N\n\n$F'(t)=7e^{-t/9}-\\frac{7t+14}{9}e^{-t/9}=\\frac{7(7-t)}{9}e^{-t/9}$\n\n$F'(t)=0$ nur bei $t=7$, weil der e-Term immer positiv ist. $F(7)=63e^{-7/9}$, also Hochpunkt $(7\\,|\\,63e^{-7/9})$, etwa 28,9 N.\n\nFür $0\\le t<7$ ist $F'>0$, für alle $t>7$ ist $F'<0$. $F$ steigt also bis 7 und fällt danach für immer. Deshalb ist $F(7)$ die größte Kraft im ganzen Versuch.\n\n**C. Kontrolle bei 14 Minuten**\n\n$F'(14)=-\\frac{49}{9}e^{-14/9}\\approx -5{,}444\\cdot 0{,}2111\\approx -1{,}149$ N/min\n\nSekante: $\\frac{23{,}525-23{,}755}{14{,}1-13{,}9}=\\frac{-0{,}230}{0{,}2}=-1{,}15$ N/min\n\nDas passt. Durch das Runden kann der Sekantenwert nur um etwa 0,005 abweichen.\n\nSchließen kann man daraus nur, dass die Ableitung **bei $t=14$** plausibel ist. Es ist kein Beweis der Formel für jede Zeit, denn geprüft wurde nur eine Stelle, und das näherungsweise. Die negative Steigung bedeutet auch keine negative Kraft, sondern dass die Kraft gerade um etwa 1,15 N pro Minute abnimmt. Die Kraft selbst ist mit rund 23,6 N positiv.\n\n**D. Parameter**\n\n$G(t)=(7t+14)e^{-pt}$\n$G'(t)=7e^{-pt}-p(7t+14)e^{-pt}=7\\,(1-p(t+2))\\,e^{-pt}$\n\n$G'(11)=0 \\Rightarrow 1-13p=0 \\Rightarrow p=\\frac1{13}$, Einheit $\\frac{1}{\\text{min}}$ (damit $pt$ keine Einheit hat).\n\nNachweis: $G'(t)=\\frac{7(11-t)}{13}e^{-t/13}$ ist für $t<11$ positiv und für $t>11$ negativ. Also liegt bei 11 Minuten das Maximum, und zwar für den ganzen Bereich $t\\ge0$.\n\n**E. Stärkstes Nachlassen und lange Zeiten**\n\n$F''(t)=\\frac79e^{-t/9}\\left(-1-\\frac{7-t}{9}\\right)=\\frac{7}{81}(t-16)\\,e^{-t/9}$\n\n$F''=0$ bei $t=16$, Vorzeichenwechsel von $-$ nach $+$. Wendepunkt: $(16\\,|\\,126e^{-16/9})$, etwa $(16\\,|\\,21{,}3)$.\n\n$F'$ fällt bis 16 und steigt danach, also ist die Steigung dort am kleinsten: $F'(16)=-7e^{-16/9}\\approx -1{,}18$ N/min. **Nach 16 Minuten lässt die Haftkraft am schnellsten nach.** Danach nimmt sie weiter ab, aber immer langsamer.\n\nLange Zeiten: $7t+14$ wächst nur linear, $e^{-t/9}$ fällt exponentiell und setzt sich durch. Also geht $F(t)\\to0$. Beide Faktoren sind für $t\\ge0$ positiv, deshalb bleibt $F(t)>0$.\n\nEin Gerät mit fester Schwelle $c>0$ wird ab irgendeinem Zeitpunkt dauerhaft Werte unter $c$ haben. Es kann dann nur feststellen, dass die Kraft unter der Schwelle liegt, aber nicht, dass sie null ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**15 von 15 Punkten, bestanden.** Nach meiner Einschätzung hast du die Prüfung „Wann hält der Klebestreifen am stärksten?“ sicher gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Aufbau und Regeln | 3/3 | Jeder Teilterm hat seine Regel. $Z'(t)=-\\frac{11}{7}e^{1-t/7}$ enthält die innere Steigung, und du hast die Richtung benannt: Die Steigung wird kleiner. |\n| **B** Hochpunkt | 3/3 | Exakter Hochpunkt $(7\\mid 63e^{-7/9})$, globales Maximum über die Vorzeichen für alle $t$ begründet, Anfangskraft 14 N. |\n| **C** Kontrolle | 3/3 | Ableitung $\\approx-1{,}149$ und Sekante $-1{,}15$ N/min, Aussagekraft richtig eingeordnet. Die Abschätzung des Rundungsfehlers ging über das Verlangte hinaus. |\n| **D** Parameter | 3/3 | $p=\\frac1{13}\\,\\text{min}^{-1}$ hergeleitet und das Maximum per Vorzeichenwechsel abgesichert. |\n| **E** Wendepunkt und lange Zeiten | 3/3 | $(16\\mid126e^{-16/9})$ als Stelle der kleinsten Steigung belegt, nicht nur als Nullstelle von $F''$. Grenzverhalten und Messschwelle richtig gedeutet. |\n\nDein Lösungsweg stimmt in allen Teilen mit der Musterlösung überein, einen Abzug gibt es nirgends.\n\nAls Nächstes folgt **„Lineare Gleichungssysteme in der Analytischen Geometrie systematisch lösen“**.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du vorher noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "386de529-5acb-58fb-9c71-b2e501b2a3e6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "386de529-5acb-58fb-9c71-b2e501b2a3e6",
+      "expectedStateVersion": 47,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "386de529-5acb-58fb-9c71-b2e501b2a3e6",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 18.3
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Gleichungssysteme in der Analytischen Geometrie systematisch lösen\n\nDie Grundidee: Fragt eine Aufgabe, wie oft man bestimmte Verschiebungspfeile nehmen muss, um ein Ziel zu erreichen, dann liefert jede Raumachse eine Gleichung. Die unbekannten Faktoren bestimmst du schrittweise mit dem Gaußverfahren.\n\n**Aufgabe: Drei Pfeile und ein fehlender Eintrag**\n\nDrei Verschiebungspfeile haben, in der Reihenfolge der Raumachsen, die Komponenten $(1,2,1)$, $(2,1,1)$ und $(1,1,2)$.\n\n1. Mit welchen reellen Faktoren ergeben sie zusammen $(11,10,15)$? Stelle die Koordinatengleichungen auf und zeige eine nachvollziehbare Stufenrechnung.\n2. Streiche danach die Angabe der dritten Zielkoordinate. Welche Faktoren sind jetzt möglich?\n\nVersuch es erst einmal selbst. Auch ein Ansatz oder ein Zwischenstand reicht für den Anfang. Wenn du lieber zuerst ein vorgerechnetes Beispiel sehen möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "71683f37-24de-4e0f-badd-858b56fa4d64"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mit allen drei Zielkoordinaten**\n\nIch nenne die Faktoren a, b, c. Jede Achse gibt eine Gleichung:\n\n- I: a + 2b + c = 11\n- II: 2a + b + c = 10\n- III: a + b + 2c = 15\n\nStufenrechnung, zuerst a eliminieren:\n\n- II − 2·I: −3b − c = −12\n- III − I: −b + c = 4\n\nDann b eliminieren mit 3·(III − I) − (II − 2·I): −3b + 3c − (−3b − c) = 12 − (−12), also 4c = 24 und **c = 6**.\n\nRückwärts einsetzen: −b + 6 = 4, also **b = 2**. Aus I: a + 4 + 6 = 11, also **a = 1**.\n\nProbe: II: 2 + 2 + 6 = 10 ✓, III: 1 + 2 + 12 = 15 ✓\n\n**2. Ohne die dritte Zielkoordinate**\n\nEs bleiben nur I und II, also zwei Gleichungen für drei Unbekannte:\n\n- a + 2b + c = 11\n- −3b − c = −12\n\nIch setze c = t (frei wählbar). Dann ist b = 4 − t/3 und a = 11 − 2·(4 − t/3) − t = 3 − t/3.\n\nEs gibt also unendlich viele Lösungen: **(a, b, c) = (3 − t/3, 4 − t/3, t)** mit t ∈ ℝ.\n\nProbe in II: 6 − 2t/3 + 4 − t/3 + t = 10 ✓. Für t = 6 kommt wieder (1, 2, 6) aus Teil 1 heraus. Geometrisch liegen alle diese Lösungen auf einer Geraden im Raum der Faktoren.",
+   "coach": [
+    "Beide Teile sind richtig. Die Stufenrechnung ist sauber und nachvollziehbar, und bei Teil 2 hast du die Lösungsschar mit einem freien Parameter vollständig beschrieben.\n\nDamit hast du den eindeutigen und den unterbestimmten Fall gezeigt. Es fehlt noch der überbestimmte Fall, also mehr Gleichungen als Unbekannte.\n\n**Aufgabe: Die Drohne**\n\nEine Drohne startet im Punkt $A(1,2,0)$. Sie fliegt zuerst ein reelles Vielfaches $r$ des Vektors $(2,1,3)$ und danach ein reelles Vielfaches $s$ des Vektors $(1,-1,2)$. Sie soll im Punkt $P(8,4,k)$ ankommen.\n\n1. Für welche $k$ ist das möglich, und wie sind dann $r$ und $s$ zu wählen?\n2. Was ergibt sich für $k=10$? Erkläre auch, was das geometrisch für den Punkt $P$ bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Gleichungssysteme in der Analytischen Geometrie systematisch lösen\n\nEs geht darum, aus einer räumlichen Frage ein Gleichungssystem zu machen, es schrittweise zu lösen und das Ergebnis richtig zu deuten. Probier es an dieser Aufgabe:\n\n**Drei Pfeile und ein fehlender Eintrag**\n\nDrei Verschiebungspfeile haben in der Reihenfolge der Raumachsen die Komponenten $(1,2,1)$, $(2,1,1)$ und $(1,1,2)$.\n\n1. Mit welchen reellen Faktoren ergeben sie zusammen $(11,10,15)$? Stelle die Koordinatengleichungen auf und zeige eine nachvollziehbare Stufenrechnung.\n2. Streiche danach die Angabe der dritten Zielkoordinate. Welche Faktoren sind jetzt möglich?\n\nSchreib deinen Ansatz oder Rechenweg einfach hier auf, ein erster Schritt genügt für den Anfang. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid. Und falls du zu diesem Ziel schon etwas gerechnet hast: Was war das?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "71683f37-24de-4e0f-badd-858b56fa4d64"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Faktoren nenne ich a, b, c. Aus a·(1,2,1) + b·(2,1,1) + c·(1,1,2) = (11,10,15) wird:\n\n- I: a + 2b + c = 11\n- II: 2a + b + c = 10\n- III: a + b + 2c = 15\n\n**1. Stufenrechnung**\n\nII − 2·I: −3b − c = −12\nIII − I: −b + c = 4\n\nDann rechne ich 3 · (III − I) + (II − 2·I), damit b wegfällt:\n−3b + 3c − 3b − c wäre falsch herum, weil b dann nicht verschwindet. Also nehme ich 3 · (III − I) − (II − 2·I): 4c = 24, also c = 6.\n\nAus −b + 6 = 4 folgt b = 2. Aus I folgt a = 11 − 4 − 6 = 1.\n\nProbe: II: 2 + 2 + 6 = 10 ✓, III: 1 + 2 + 12 = 15 ✓\n\nAlso (a, b, c) = (1, 2, 6), das ist genau eine Lösung.\n\n**2. Ohne die dritte Zielkoordinate**\n\nJetzt gelten nur noch I und II, also zwei Gleichungen für drei Unbekannte. Ich setze c = t (beliebig reell).\n\nAus −3b − t = −12 folgt b = 4 − t/3.\nAus I folgt a = 11 − 2b − t = 3 − t/3.\n\nAlso (a, b, c) = (3, 4, 0) + s·(−1, −1, 3) mit s = t/3 und s ∈ ℝ. Es gibt unendlich viele Lösungen.\n\nProbe: II: 2(3 − s) + (4 − s) + 3s = 10 ✓. Für s = 2 kommt wieder (1, 2, 6) raus, das passt zu Teil 1.\n\nDie dritte Koordinate der Summe ist dann nicht mehr festgelegt: a + b + 2c = 7 + 4s. Sie kann jeden Wert annehmen.",
+   "coach": [
+    "**Beides ist vollständig richtig.** Du hast die Koordinaten sauber zugeordnet, nachvollziehbar eliminiert und bei nur zwei Gleichungen alle Lösungen mit einem freien Parameter beschrieben. Stark ist auch, dass du selbst gemerkt hast, dass beim Addieren b nicht wegfällt. Dein Schlusssatz stimmt ebenfalls: 7 + 4s kann jede reelle Zahl sein.\n\nDu hast jetzt einen eindeutig lösbaren und einen unterbestimmten Fall gezeigt. Offen ist noch ein **überbestimmtes** System:\n\n**Zwei Laserstrahlen**\n\nIn einer Lichtinstallation verlaufen zwei Strahlen entlang dieser Geraden:\n\n$$g:\\ \\vec x = \\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix} + s\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}, \\qquad h:\\ \\vec x = \\begin{pmatrix}9\\\\1\\\\k\\end{pmatrix} + t\\begin{pmatrix}-1\\\\2\\\\1\\end{pmatrix}$$\n\nDie Höhe k, auf der der Aufpunkt des zweiten Strahls liegt, ist noch einstellbar. Betrachte beide Strahlen als ganze Geraden.\n\nFür welche Werte von k kreuzen sich die Strahlen, und in welchem Punkt? Was bedeutet dein Gleichungssystem für alle anderen Werte von k? Begründe das an deiner Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Die Strahlen kreuzen sich, wenn es s und t gibt, für die beide Geraden denselben Punkt liefern. Gleichsetzen ergibt:\n\n- I: 1 + 2s = 9 − t, also 2s + t = 8\n- II: 2 + s = 1 + 2t, also s − 2t = −1\n- III: s = k + t, also s − t = k\n\nDas sind drei Gleichungen für zwei Unbekannte (s und t).\n\n**Stufenrechnung** (ich stelle II nach oben):\n\n- II: s − 2t = −1\n- I − 2·II: 5t = 10\n- III − II: t = k + 1\n\nAus der zweiten Zeile folgt t = 2. Dann ist s = 2·2 − 1 = 3.\nDie dritte Zeile verlangt 2 = k + 1, also **k = 1**.\n\n**Schnittpunkt:**\ng mit s = 3: (1, 2, 0) + 3·(2, 1, 1) = (7, 5, 3)\nProbe mit h, t = 2 und k = 1: (9, 1, 1) + 2·(−1, 2, 1) = (7, 5, 3) ✓\n\n**Andere Werte von k:** I und II legen t = 2 und s = 3 fest, unabhängig von k. In III steht dann 3 = k + 2. Für k ≠ 1 ist das ein Widerspruch, das System hat also keine Lösung und die Geraden haben keinen gemeinsamen Punkt.\n\nParallel sind sie auch nicht, weil (−1, 2, 1) kein Vielfaches von (2, 1, 1) ist: Aus der ersten Komponente wäre der Faktor −1/2, aus der zweiten aber 2. Für k ≠ 1 sind die Geraden deshalb **windschief**, die Strahlen laufen also aneinander vorbei.",
+   "coach": [
+    "**Alles richtig, und in meiner Einschätzung ist dieses Lernziel damit erreicht. Es ist gespeichert.**\n\nBei den Laserstrahlen hast du:\n- aus der räumlichen Frage drei Gleichungen für zwei Unbekannte aufgestellt,\n- sauber gestuft und mit t = 2, s = 3 und k = 1 den Schnittpunkt (7 | 5 | 3) bestimmt und geprüft,\n- den Widerspruch für k ≠ 1 erkannt und richtig gedeutet: kein gemeinsamer Punkt, nicht parallel, also windschief.\n\nZusammen mit dem eindeutigen und dem unterbestimmten Fall vorhin hast du alle drei Fälle selbstständig bearbeitet.\n\nAls Nächstes steht die Prüfungsaufgabe **„Verschiebungen in einem Vermessungsplan“** an. Du bearbeitest sie allein und gibst einmal vollständig ab, ohne Hinweise zwischendurch. Möchtest du damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verschiebungen in einem Vermessungsplan\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise.\n\n---\n\nIn einem räumlichen Vermessungsplan sind Verschiebungen als Summen von Vielfachen dreier Pfeile beschrieben. In der Reihenfolge der Raumachsen haben die Pfeile die Komponenten $(1,2,3)$, $(2,3,1)$ und $(-1,1,2)$ in Metern. Ihre Faktoren dürfen beliebige reelle Zahlen sein, ein negatives Vorzeichen kehrt den jeweiligen Pfeil um.\n\n**A.** Welche Faktoren ergeben die Verschiebung $(-9,6,23)$? Leite sie aus den Koordinaten systematisch her und mache sichtbar, ob das Ergebnis eindeutig ist. Begründe auch, warum bei deinen Umformungen keine Lösung verloren geht und keine dazukommt.\n\n**B.** Ein anderer Eintrag nennt nur Unterschiede der Zielkoordinaten: Die zweite ist um $15$ Meter größer als die erste, die dritte um $17$ Meter größer als die zweite. Bestimme alle möglichen Faktoren. Woran ist zu erkennen, dass deine Beschreibung keine Möglichkeit auslässt?\n\n**C.** Ein dritter Eintrag darf nur den zweiten und dritten Pfeil benutzen. Die erste Zielkoordinate beträgt $19$, die letzte $17$. Welcher Wert muss in der Mitte stehen, damit die ganze Verschiebung ausführbar ist? Gib die benötigten Faktoren an und begründe, was bei jedem anderen mittleren Eintrag gilt.\n\n**D.** Auf einem Ersatzplan ist der dritte Pfeil die Summe der ersten beiden. Für ein Ziel steht $(11,18,18)$. Im Protokoll steht: „Am Ende bleibt $0=5$. Also muss nur der dritte Faktor null sein.“ Gib den Ersatzpfeil an und prüfe die letzte Zeile aus den Pfeilen und dem Ziel. Erkläre ihre Bedeutung und was sich an der Lösungsmenge ändern würde, wenn dort stattdessen $0=0$ stünde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Verschiebung (−9, 6, 23)**\n\nAus a·(1,2,3) + b·(2,3,1) + c·(−1,1,2) = (−9,6,23) wird:\n\n- I: a + 2b − c = −9\n- II: 2a + 3b + c = 6\n- III: 3a + b + 2c = 23\n\nStufenrechnung:\n\n- II' = II − 2·I: −b + 3c = 24\n- III − 3·I: −5b + 5c = 50, durch 5 geteilt III': −b + c = 10\n- II' − III': 2c = 14, also c = 7\n\nRückwärts einsetzen: b = c − 10 = −3 und a = −9 − 2b + c = 4.\n\n**(a, b, c) = (4, −3, 7)**, also wird der zweite Pfeil umgekehrt.\n\nProbe: I: 4 − 6 − 7 = −9 ✓, II: 8 − 9 + 7 = 6 ✓, III: 12 − 3 + 14 = 23 ✓\n\nEindeutig ist das, weil die Stufenform c festlegt und damit nacheinander auch b und a. Es bleibt kein freier Parameter.\n\nEs geht keine Lösung verloren und es kommt keine dazu, weil ich nur ein Vielfaches einer Gleichung von einer anderen abgezogen (die abgezogene bleibt erhalten) und durch 5 ≠ 0 geteilt habe. Beides lässt sich rückgängig machen, die Systeme sind also äquivalent.\n\n**B. Nur die Unterschiede**\n\nDie Zielkoordinaten sind x = a + 2b − c, y = 2a + 3b + c und z = 3a + b + 2c.\n\n- y − x = 15: a + b + 2c = 15\n- z − y = 17: a − 2b + c = 17\n\nErste minus zweite Gleichung: 3b + c = −2. Mit b = t ist c = −2 − 3t und a = 15 − t − 2c = 19 + 5t.\n\n**(a, b, c) = (19, 0, −2) + t·(5, 1, −3), t ∈ ℝ**\n\nProbe: Das Ziel ist (21 + 10t, 36 + 10t, 53 + 10t). Die Unterschiede sind immer 15 und 17 ✓.\n\nEs fehlt keine Möglichkeit: b darf jeden Wert t haben, und dann sind c und a durch die Gleichungen zwingend bestimmt. Alle Umformungen sind umkehrbar. Jede Lösung hat also diese Form, und jedes t liefert eine Lösung.\n\n**C. Nur zweiter und dritter Pfeil (a = 0)**\n\nDie Verschiebung ist (19, m, 17):\n\n- 2b − c = 19\n- 3b + c = m\n- b + 2c = 17\n\nAus der ersten Gleichung folgt c = 2b − 19. In die dritte eingesetzt: 5b − 38 = 17, also b = 11 und c = 3.\n\nDie mittlere Gleichung verlangt dann m = 33 + 3 = **36**, mit den Faktoren b = 11 und c = 3.\n\nProbe: 11·(2,3,1) + 3·(−1,1,2) = (19, 36, 17) ✓\n\nBei jedem anderen m gibt es keine Lösung: Die erste und dritte Gleichung erzwingen b = 11 und c = 3, die mittlere würde dann 36 = m verlangen, was ein Widerspruch ist.\n\n**D. Ersatzplan**\n\nDer Ersatzpfeil ist (1,2,3) + (2,3,1) = **(3, 5, 4)**.\n\n- I: a + 2b + 3c = 11\n- II: 2a + 3b + 5c = 18\n- III: 3a + b + 4c = 18\n\nUmformen:\n\n- II' = II − 2·I: −b − c = −4\n- III' = III − 3·I: −5b − 5c = −15\n- III' − 5·II': 0 = 5\n\nDie Zeile 0 = 5 stimmt also, aber die Folgerung im Protokoll ist falsch. II' verlangt b + c = 4, III' verlangt b + c = 3. Das widerspricht sich, daher ist die Lösungsmenge **leer**. Die Zeile sagt nichts über c aus. Auch mit c = 0 ist das Ziel nicht erreichbar.\n\n**Bei 0 = 0** (bei sonst gleichen ersten beiden Gleichungen) wäre die dritte Gleichung überflüssig und es gäbe unendlich viele Lösungen. c wäre frei und nicht null:\n\nb = 4 − c und a = 11 − 2b − 3c = 3 − c, also (a, b, c) = (3, 4, 0) + c·(−1, −1, 1), c ∈ ℝ.\n\nDas wäre zum Beispiel beim Ziel (11, 18, 13) so: III − 3·I gibt dann −5b − 5c = −20, passend zu II'.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** In meiner Einschätzung ist die Prüfung damit gemeistert. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Gleichungen richtig aufgestellt und vollständig eliminiert: (4, −3, 7). Eindeutigkeit und Umkehrbarkeit der Schritte begründet. |\n| **B** | 3 / 3 | Aus den Unterschieden das unterbestimmte System gebildet: (19, 0, −2) + t·(5, 1, −3). Erklärt, warum keine Lösung fehlt. |\n| **C** | 3 / 3 | Verträglichkeitsbedingung m = 36 mit b = 11 und c = 3 hergeleitet und den Widerspruch für alle anderen m begründet. |\n| **D** | 3 / 3 | Ersatzpfeil (3, 5, 4) angegeben, 0 = 5 nachgeprüft, den Fehlschluss im Protokoll widerlegt und vom Fall 0 = 0 abgegrenzt. |\n\n**Vergleich mit der Musterlösung:** Alle Ergebnisse stimmen überein. In A eliminiert sie etwas anders und kommt auf die letzte Zeile −10c = −70. Du hast III vorher durch 5 geteilt und bist auf 2c = 14 gekommen, was genauso gut ist.\n\nBesonders gelungen ist in D dein Beispielziel (11, 18, 13). Es zeigt konkret, dass der Fall 0 = 0 wirklich eintreten kann, obwohl das nicht verlangt war.\n\nAls Nächstes folgt **„Parameter einer Funktion aus Kontextbedingungen bestimmen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 18
+   }
+  }
+ ]
+}

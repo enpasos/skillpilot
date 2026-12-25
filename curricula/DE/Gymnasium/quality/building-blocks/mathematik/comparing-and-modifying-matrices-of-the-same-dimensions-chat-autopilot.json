@@ -1,0 +1,907 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "59f270af-af62-542e-91ce-c52dcd119869",
+ "label": "comparing-and-modifying-matrices-of-the-same-dimensions",
+ "title": "Gleich aufgebaute Matrizen vergleichen und verändern",
+ "taskId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+ "contentSha256": "sha256:ae8007bdd4784b089d21c24b2899270e6ba76127a4367145824bc646719da81e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 154,
+   "firstGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+   "chosenBy": "backend",
+   "startedInTurn": 153
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+     "completed": true,
+     "turn": 155,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+     "completed": true,
+     "turn": 159,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+     "completed": true,
+     "turn": 162,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 156,
+   "conversation": 27,
+   "stoppedAtGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 157,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ecfc6cc4a6e1bdde57a9595cd809a1bb5fb90a473454a7e60b0000ee6a1a8483",
+    "rubricRevision": "sha256:d56caff1e53951aa626eeead65d2bc8d189a454a2838e5e694e7621b40bc9707",
+    "fingerprint": "sha256:2dfd5cb9391325682857e8f14764b64b589fa1137abbbc08ab42d505a620d870",
+    "passedAt": "2026-12-25T17:29:54.404427Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 163,
+   "taskCoverage": 1,
+   "handedInTurn": 164,
+   "evaluatedInTurn": 164,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 164,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 164,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ecfc6cc4a6e1bdde57a9595cd809a1bb5fb90a473454a7e60b0000ee6a1a8483",
+    "rubricRevision": "sha256:d56caff1e53951aa626eeead65d2bc8d189a454a2838e5e694e7621b40bc9707",
+    "fingerprint": "sha256:2dfd5cb9391325682857e8f14764b64b589fa1137abbbc08ab42d505a620d870",
+    "passedAt": "2026-12-25T17:29:54.404427Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+   "toTitle": "Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben",
+   "to": {
+    "block": "from-transition-proportions-to-a-new-distribution",
+    "unitId": "a5f78be8-1082-57ae-81dc-75b6b89032d4"
+   },
+   "turn": 164,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 153,
+   "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 155,
+   "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 159,
+   "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 162,
+   "goalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 164,
+   "goalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:28:01.559Z",
+   "endedAt": "2026-12-25T17:28:29.784Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:28:30.310Z",
+   "endedAt": "2026-12-25T17:29:58.670Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b5062446-332f-4a67-aaf7-3bfa3e5aded9": "Matrixeinträge über Zeilen und Spalten lesen und deuten",
+  "4fb40e58-58c1-5964-b58e-3347a8022b97": "Skalare Multiplikation von Matrizen durchführen",
+  "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8": "Matrizen addieren und subtrahieren",
+  "f2fd0dc1-7e7c-56ad-aadc-856a61c01756": "Wie viele Werkstattplätze stehen im Plan?",
+  "5e893892-393e-5df0-b705-fb3b3458122f": "Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben",
+  "24df6f5f-30fc-54d0-b89d-43dfafd293ee": "Zwei wandernde Punkte",
+  "71d1fd4d-8471-5f25-94a0-4c531a74783c": "Ereignisse als Mengen verknüpfen"
+ },
+ "cost": {
+  "coachUsd": 0.4609,
+  "learnerUsd": 0.0915,
+  "totalUsd": 0.5524
+ },
+ "startedAt": "2026-12-25T17:28:01.559Z",
+ "finishedAt": "2026-12-25T17:29:58.670Z",
+ "transcript": [
+  {
+   "index": 153,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kreuz in der Draufsicht**\n\nPro Sekunde ändert sich H um (H(3) − H(0)) : 3 = (−9, 15, 12) : 3 = (−3, 5, 4). Also ist H(s) = (66 − 3s | −8 + 5s | 13 + 4s). Für die zweite Bahn nehme ich einen eigenen Parameter s.\n\nIn der Draufsicht setze ich nur x und y gleich:\n- 23 + 4t = 66 − 3s, also 4t + 3s = 43\n- 31 − 2t = −8 + 5s, also 2t + 5s = 39\n\nDas Doppelte der zweiten Gleichung minus die erste ergibt 7s = 35, also s = 5 und t = 7.\n\n**Das Kreuz liegt bei (51 | 17).** Die Höhen dort sind G: 17 + 21 = 38 und H: 13 + 20 = 33. Sie sind verschieden, also **gibt es im Raum keinen gemeinsamen Punkt und der Entwurf ist falsch.**\n\nDie Richtungen (4, −2, 3) und (−3, 5, 4) sind keine Vielfachen voneinander. Die Geraden sind also **windschief**.\n\n**B. Neue Höhenänderung**\n\nx und y bleiben gleich, also kann der Schnitt nur bei t = 7 und s = 5 liegen. Mit der Höhenänderung a je Sekunde gilt 13 + 5a = 38, also **a = 5 Bildeinheiten je Sekunde**.\n\nDie neue Bahn ist H*(s) = (66 − 3s | −8 + 5s | 13 + 5s).\n\n**Schnittpunkt S(51 | 17 | 38)**\nProbe: G(7) = (51 | 17 | 38) und H*(5) = (51 | 17 | 38) ✓\n\n**C. Zusammenstoß**\n\nG ist 7 s nach dem Signal in S, H braucht ab seinem Start nur 5 s dorthin. **H muss also 2 s nach dem Signal starten.** Der **Zusammenstoß ist 7 s nach dem Signal**.\n\nEin gleichzeitiger Start hätte nicht denselben Effekt. Dann wäre nach 7 s die Marke H bei H*(7) = (45 | 27 | 48) und nicht in S. Es gibt auch keinen anderen Zeitpunkt für einen Zusammenstoß: Die Bahnen haben nur den Punkt S gemeinsam, und dort sind die Marken dann zu verschiedenen Zeiten (7 s und 5 s).\n\n**D. Kopie der ersten Bahn**\n\nDer Richtungsvektor von J ist (−8, 4, −6) = −2 · (4, −2, 3). J ist also für jedes n parallel zu G oder identisch mit G.\n\nPunktprobe mit J(0) = (7 | 39 | n) auf G:\n- 23 + 4t = 7 ergibt t = −4\n- y: 31 + 8 = 39 ✓\n- z: 17 − 12 = 5\n\nDamit gilt:\n- **n = 5: dieselbe Gerade**, weil die Richtungen parallel sind und ein Punkt gemeinsam ist.\n- **n ≠ 5: echt parallel**, weil J(0) dann nicht auf G liegt und parallele Geraden ohne diesen gemeinsamen Punkt gar keinen haben.\n\nParameter bei n = 5: Aus 23 + 4t = 7 − 8r folgt **t = −4 − 2r**, also r = −(t + 4)/2.\nProbe: y: 31 − 2(−4 − 2r) = 39 + 4r ✓, z: 17 + 3(−4 − 2r) = 5 − 6r ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Zwei wandernde Punkte“ ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | :---: | --- |\n| **A** | 3/3 | Kreuz bei $(51\\mid17)$ über das Gleichungssystem bestimmt, mit den Höhen $38\\neq33$ und den nicht kollinearen Richtungen „windschief“ begründet. |\n| **B** | 3/3 | $5$ Bildeinheiten je Sekunde und $S(51\\mid17\\mid38)$ bestimmt und mit $t=7$ und $s=5$ an beiden Bahnen geprüft. |\n| **C** | 3/3 | $H$ startet $2\\,$s nach dem Signal, der Zusammenstoß ist $7\\,$s nach dem Signal. Du hast auch begründet, warum ein gleichzeitiger Start nicht reicht. |\n| **D** | 3/3 | Für alle $n$ parallele Richtungen, bei $n=5$ identisch, sonst echt parallel, mit $t=-4-2r$. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Besonders sauber ist, dass du Bahnschnitt und Zusammenstoß getrennt hast: Ein gemeinsamer Punkt heißt noch nicht, dass beide Marken zur selben Zeit dort sind.\n\nAls Nächstes folgt **„Matrixeinträge über Zeilen und Spalten lesen und deuten“**. **Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+      "expectedStateVersion": 61,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Matrixeinträge über Zeilen und Spalten lesen und deuten\n\nDie Leitfrage lautet: **Wo steht die Zahl für eine bestimmte Ausleihe?** Ein Verleih zählt, was an einem Tag ausgegeben wurde:\n\n| Ort | Helme | Westen | Körbe |\n| --- | ---: | ---: | ---: |\n| Ufer | 16 | 27 | 43 |\n| Wiese | 19 | 33 | 41 |\n\nSchreibt man nur die Zahlen in derselben Anordnung in Klammern, erhält man eine Matrix:\n\n$$A=\\begin{pmatrix}16&27&43\\\\19&33&41\\end{pmatrix}$$\n\n- **Format:** $2\\times3$, also erst die Zeilen (waagerecht), dann die Spalten (senkrecht).\n- **Eintrag:** $a_{ij}$ steht in Zeile $i$ und Spalte $j$.\n- **Beispiel:** $a_{21}=19$ steht in der 2. Zeile und 1. Spalte. Auf der Wiese wurden also 19 Helme ausgegeben.\n- **Stolperfalle:** Anders als beim Zellbezug in einer Tabellenkalkulation kommt hier die Zeile zuerst. $a_{12}=27$ meint deshalb die Westen am Ufer.\n\n**Jetzt du: Ein Fund im Leihregister**\n\nEin Spieleverleih fasst seine ausleihbaren Spiele in der Matrix $S$ zusammen. Die Tabelle zeigt den Bestand.\n\n| Filiale | Kartenspiele | Brettspiele | Figurenspiele |\n| --- | ---: | ---: | ---: |\n| Markt | 47 | 29 | 13 |\n| Park | 31 | 23 | 37 |\n\nGib das Format an. Eine Notiz liest $s_{12}$ als Zahl der Kartenspiele im Park. Berichtige die Notiz: Beschreibe für beide gemeinten Felder Position, Zahl und Bedeutung.\n\nWenn dir vorher etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "71d1fd4d-8471-5f25-94a0-4c531a74783c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Format:** $S$ hat 2 Zeilen (Markt, Park) und 3 Spalten (Kartenspiele, Brettspiele, Figurenspiele), also $2\\times3$.\n\n**Berichtigung der Notiz** (erst Zeile, dann Spalte):\n\n- $s_{12}$ steht in Zeile 1 und Spalte 2. Die Zahl ist **29**, das heißt: In der Filiale Markt gibt es 29 Brettspiele.\n- Die Kartenspiele im Park stehen in Zeile 2 und Spalte 1, also bei $s_{21}$. Die Zahl ist **31**, das heißt: In der Filiale Park gibt es 31 Kartenspiele.\n\nIn der Notiz wurden also Zeile und Spalte vertauscht.\n\nKurze Probe an der Tabelle: Zeile Markt, 2. Spalte ergibt 29. Zeile Park, 1. Spalte ergibt 31. Das passt.",
+   "coach": [
+    "Richtig, alles passt: Du hast das Format $2\\times3$ angegeben, beide Positionen mit Zeile und Spalte benannt, die Werte 29 und 31 im Zusammenhang gedeutet und die Vertauschung in der Notiz erkannt.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist **gespeichert**.\n\nIst es für dich okay, zum nächsten Thema weiterzugehen, oder hast du noch Fragen zu diesem?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Lernziel zu den Matrixeinträgen ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Schöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Skalare Multiplikation von Matrizen durchführen\n\nEine Weberei schneidet je nach Muster und Garn verschieden lange Fäden zu. Die Matrix $A$ enthält die Längen in Zentimetern. Die Zeilen stehen für zwei Muster, die Spalten für weißes und blaues Garn:\n\n$$\nA=\\begin{pmatrix}40&60\\\\80&20\\end{pmatrix}\n$$\n\n**Jeder Faden soll um 5 % länger werden. Wie könntest du den ganzen Auftrag auf einmal beschreiben?**\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unfertig ist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Jeder Faden wird 5 % länger, also multipliziere ich jeden Eintrag der Matrix mit 1,05. Kurz schreiben könnte man das als 1,05 · A.\n\nProbe an einem Eintrag: 40 cm · 1,05 = 42 cm. Das passt, weil 5 % von 40 gleich 2 sind.\n\n$$1{,}05\\cdot A=\\begin{pmatrix}42&63\\\\84&21\\end{pmatrix}$$",
+   "coach": [
+    "Genau richtig, und du bist selbst darauf gekommen. Alle vier Einträge stimmen. Du hast den Zuwachs um 5 % in den **Faktor** 1,05 übersetzt und auf jeden Eintrag angewendet. Eine solche einzelne Zahl vor der Matrix heißt **Skalar**.\n\nProbier das noch in einer neuen Situation:\n\n**Das Rezept verkleinern**\n\nFür einen Ansatz Seife stehen die Massen zweier Zutaten in Gramm in den Spalten, die beiden Sorten in den Zeilen der Matrix $R$:\n\n$$\nR=\\begin{pmatrix}72&48\\\\96&56\\end{pmatrix}\n$$\n\nFür eine Probe brauchst du je Sorte drei Achtel des Ansatzes. Gib die Probenmatrix an. Erkläre an einer Zutat der zweiten Sorte, wie du deine Umrechnung rückwärts prüfen kannst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "3/8 von jedem Eintrag, also multipliziere ich die ganze Matrix mit dem Skalar 3/8 (erst durch 8 teilen, dann mal 3):\n\n- 72 : 8 = 9, 9 · 3 = 27\n- 48 : 8 = 6, 6 · 3 = 18\n- 96 : 8 = 12, 12 · 3 = 36\n- 56 : 8 = 7, 7 · 3 = 21\n\n$$\\tfrac{3}{8}\\cdot R=\\begin{pmatrix}27&18\\\\36&21\\end{pmatrix}$$\n\nDie Zeilen sind die Sorten, die Spalten die Zutaten, alle Werte in Gramm.\n\n**Rückwärtsprüfung** (zweite Sorte, erste Zutat): In der Probe sind es 36 g, und das sind 3 Achtel. Ein Achtel ist also 36 : 3 = 12 g, der ganze Ansatz 12 · 8 = 96 g. Das stimmt mit dem Eintrag in R überein. Anders gesagt: Rückwärts multipliziere ich mit dem Kehrwert 8/3.",
+   "coach": [
+    "Stimmt vollständig. Alle vier Einträge sind richtig, die Deutung von Zeilen, Spalten und Einheit passt, und deine Rückwärtsprüfung von 36 g auf 96 g ist sauber begründet. Auch der Kehrwert 8/3 ist korrekt: Damit bekommst du aus der Probenmatrix wieder ganz R.\n\n**Aus meiner Sicht beherrschst du „Skalare Multiplikation von Matrizen durchführen“, und das ist jetzt gespeichert.** Du hast einen Faktor größer und einen kleiner als 1 sicher auf alle Einträge angewendet.\n\nAls Nächstes kommt **Matrizen addieren und subtrahieren**. Wollen wir damit weitermachen, oder hast du noch Fragen zur skalaren Multiplikation?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Matrizen addieren und subtrahieren\n\n**Wo fahren morgens mehr Busse als bisher?** Die Spalten beider Matrizen stehen für morgens und mittags, die Einträge zählen die geplanten Fahrten.\n\nAlter Fahrplan (1. Zeile **West**, 2. Zeile **Ost**):\n\n$$A=\\begin{pmatrix}15&18\\\\11&16\\end{pmatrix}$$\n\nNeuer Fahrplan (1. Zeile **Ost**, 2. Zeile **West**):\n\n$$N=\\begin{pmatrix}9&20\\\\17&14\\end{pmatrix}$$\n\n**Wie würdest du mit Matrizen berechnen, wie sich die Zahl der Fahrten je Bezirk und Zeitfenster geändert hat?**\n\nProbier deine erste Idee aus. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee ist **neu minus alt**. Ich darf aber nicht einfach Eintrag für Eintrag N − A rechnen, weil in N die Zeilen vertauscht sind (erst Ost, dann West). Sonst würde ich West mit Ost vergleichen.\n\nAlso sortiere ich N zuerst wie A (1. Zeile West, 2. Zeile Ost):\n\n$$N'=\\begin{pmatrix}17&14\\\\9&20\\end{pmatrix}$$\n\nDann ziehe ich die Einträge an gleicher Stelle voneinander ab:\n\n$$N'-A=\\begin{pmatrix}17-15&14-18\\\\9-11&20-16\\end{pmatrix}=\\begin{pmatrix}2&-4\\\\-2&4\\end{pmatrix}$$\n\n**Bedeutung:**\n- West: morgens 2 Fahrten mehr, mittags 4 weniger\n- Ost: morgens 2 Fahrten weniger, mittags 4 mehr\n\nMorgens fahren also nur im **Westen** mehr Busse als bisher.\n\n**Probe:** A plus die Änderung muss N′ ergeben: 15+2=17, 18−4=14, 11−2=9, 16+4=20. Das passt.",
+   "coach": [
+    "Alles richtig. Besonders gut: Du hast **vor dem Rechnen** bemerkt, dass die Zeilen vertauscht sind, und sie erst zugeordnet. Deine Probe A + Änderung = N′ passt auch.\n\nOffen sind noch das Addieren und die Frage, wann man zwei Matrizen überhaupt verrechnen darf. Dafür diese Aufgabe:\n\n**Beim Zählen die Plätze getauscht**\n\nEin Chor zählt die anwesenden Stimmen. Am Montag stehen die Zahlen in $M$, am Freitag in $F$. Beide Matrizen haben die Spalten Sopran und Alt. Die Zeilen von $M$ stehen für Frühgruppe und Spätgruppe, bei $F$ ist es umgekehrt.\n\n$$\nM=\\begin{pmatrix}13&19\\\\17&21\\end{pmatrix},\\qquad F=\\begin{pmatrix}22&18\\\\15&16\\end{pmatrix}\n$$\n\n1. Gib für jede Gruppe und Stimme die Änderung seit Montag und die Summe der beiden Anwesenheitszahlen an. Was sagt ein negativer Eintrag der Änderung hier aus?\n2. In der nächsten Woche singt eine dritte Gruppe mit und bekommt eine eigene Zeile. Prüfe an Zeilenzahl und Spaltenzahl, ob du die Matrix der nächsten Woche zu $M$ addieren kannst.\n3. Bis zum Sommerkonzert sollen die Zahlen in drei gleichen Schritten von $M$ auf\n$$\nZ=\\begin{pmatrix}19&16\\\\17&27\\end{pmatrix}\n$$\nkommen. Stelle eine Matrixgleichung für die Änderung $X$ bei einem Schritt auf und löse sie."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Änderung und Summe**\n\nBei F sind die Zeilen vertauscht (erst Spät, dann Früh), deshalb sortiere ich zuerst wie bei M (1. Zeile Früh, 2. Zeile Spät):\n\n$$F'=\\begin{pmatrix}15&16\\\\22&18\\end{pmatrix}$$\n\nÄnderung seit Montag:\n$$F'-M=\\begin{pmatrix}15-13&16-19\\\\22-17&18-21\\end{pmatrix}=\\begin{pmatrix}2&-3\\\\5&-3\\end{pmatrix}$$\n\nSumme:\n$$M+F'=\\begin{pmatrix}28&35\\\\39&39\\end{pmatrix}$$\n\n- Frühgruppe: Sopran +2 (Summe 28), Alt −3 (Summe 35)\n- Spätgruppe: Sopran +5 (Summe 39), Alt −3 (Summe 39)\n\nEin negativer Eintrag heißt, dass am Freitag in dieser Gruppe und Stimme weniger Personen da waren als am Montag. Die Summe zählt Anwesenheiten an beiden Tagen, nicht verschiedene Personen.\n\n**2. Dritte Gruppe**\n\nM hat 2 Zeilen und 2 Spalten, die neue Matrix 3 Zeilen und 2 Spalten. Die Spaltenzahl passt, die Zeilenzahl nicht. Man kann sie also **nicht** addieren, weil es für die dritte Gruppe in M keinen Partner-Eintrag gibt.\n\n**3. Drei gleiche Schritte**\n\n$$M+3X=Z \\quad\\Rightarrow\\quad X=\\tfrac13\\,(Z-M)$$\n\n$$Z-M=\\begin{pmatrix}6&-3\\\\0&6\\end{pmatrix},\\qquad X=\\begin{pmatrix}2&-1\\\\0&2\\end{pmatrix}$$\n\nPro Schritt heißt das: Frühgruppe Sopran +2 und Alt −1, Spätgruppe Sopran gleich und Alt +2. Dabei nehme ich an, dass Z dieselbe Zeilen- und Spaltenordnung wie M hat.\n\nProbe: M + 3X = (13+6, 19−3; 17+0, 21+6) = (19, 16; 17, 27) = Z. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle drei Teile sind richtig.\n\n- **Änderung und Summe:** Du hast die vertauschten Zeilen wieder zuerst zugeordnet. Alle Werte stimmen, und den negativen Eintrag deutest du richtig von Montag zu Freitag. Auch dein Hinweis, dass die Summe Anwesenheiten und nicht verschiedene Personen zählt, ist treffend.\n- **Format:** Eine 3×2-Matrix lässt sich nicht zu einer 2×2-Matrix addieren, weil die Zeilenzahlen verschieden sind.\n- **Matrixgleichung:** $M+3X=Z$ ist korrekt aufgestellt und gelöst, mit Probe. Deine Annahme zur Anordnung von $Z$ passt.\n\n**Aus meiner Sicht beherrschst du „Matrizen addieren und subtrahieren“, und das ist jetzt gespeichert.**\n\nAls Nächstes kommt die Prüfungsaufgabe **„Wie viele Werkstattplätze stehen im Plan?“**. Dort arbeitest du ohne Hilfen und gibst alles auf einmal ab. Möchtest du damit weitermachen, oder hast du noch Fragen zum bisherigen Stoff?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viele Werkstattplätze stehen im Plan?\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab.\n\n---\n\nEine offene Werkstatt veröffentlicht die Zahl der buchbaren Plätze je Kurs und Zeitfenster für einen Tag nach altem Plan und für einen Tag nach endgültigem Plan.\n\n**A.** Im alten Plan heißen die Einträge $a_{ij}$, im endgültigen $b_{ij}$. Welches Angebot beschreibt $b_{21}$? Nenne in beiden Plänen Zeile, Spalte und Platzzahl für genau dieses Angebot.\n\n**Alter Plan**\n\n| Kurs | morgens | abends |\n| --- | ---: | ---: |\n| Holz | $26$ | $34$ |\n| Ton | $38$ | $22$ |\n| Metall | $28$ | $46$ |\n\n**Endgültiger Plan**\n\n| Kurs | abends | morgens |\n| --- | ---: | ---: |\n| Metall | $54$ | $24$ |\n| Holz | $38$ | $34$ |\n| Ton | $28$ | $32$ |\n\n**B.** Für den Aushang wird die Änderung seit dem alten Plan für jedes Feld gebraucht. Prüfe zuerst an Zeilenzahl und Spaltenzahl, ob sich die beiden Pläne als Matrizen subtrahieren lassen. Gib dann die vollständige Änderungsmatrix in der Anordnung des alten Plans an und begründe die Vorzeichen. Welcher Kurs gewinnt morgens Plätze?\n\n**C.** Vom alten zum endgültigen Plan gab es zwei Überarbeitungen. Für jeden Kurs und jedes Zeitfenster war die zweite Änderung genauso groß wie die erste und hatte dasselbe Vorzeichen. Stelle dafür eine Matrixgleichung mit der unbekannten Änderung $X$ für eine Überarbeitung auf. Löse sie und deute einen negativen Eintrag von $X$.\n\n**D.** Für einen Tag nach altem und einen Tag nach endgültigem Plan soll eine gemeinsame Platztabelle erscheinen. Erstelle die gemeinsame Matrix in der Reihenfolge des alten Plans. Ein Textentwurf behauptet: „Für Holz stehen an diesen beiden Tagen zusammen $20\\,\\%$ mehr Plätze bereit als an zwei Tagen nach altem Plan.“ Entscheide mit einer Rechnung, ob der Text so erscheinen kann, und nenne die tatsächliche prozentuale Änderung.\n\n---\n\nDu kannst alles als Text abgeben. Jeder Teil zählt 3 Punkte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Was beschreibt b₂₁?**\n\nb₂₁ steht im endgültigen Plan in Zeile 2, Spalte 1, also **Holz, abends**.\n\n- Endgültiger Plan: Zeile 2, Spalte 1, **38 Plätze**\n- Alter Plan: dasselbe Angebot ist a₁₂ (Zeile 1, Spalte 2), **34 Plätze**\n\n**B. Änderung seit dem alten Plan**\n\nBeide Pläne haben 3 Zeilen und 2 Spalten, man kann sie also subtrahieren. Vorher muss ich aber den neuen Plan wie den alten ordnen (Zeilen Holz, Ton, Metall; Spalten morgens, abends):\n\n$$B'=\\begin{pmatrix}34&38\\\\32&28\\\\24&54\\end{pmatrix},\\qquad B'-A=\\begin{pmatrix}34-26&38-34\\\\32-38&28-22\\\\24-28&54-46\\end{pmatrix}=\\begin{pmatrix}8&4\\\\-6&6\\\\-4&8\\end{pmatrix}$$\n\nIch rechne neu minus alt. Ein Plus heißt deshalb mehr Plätze als im alten Plan (Holz morgens und abends, Ton abends, Metall abends). Ein Minus heißt weniger Plätze (Ton morgens −6, Metall morgens −4).\n\nMorgens gewinnt nur **Holz** Plätze (+8).\n\n**C. Zwei gleiche Überarbeitungen**\n\n$$A+2X=B' \\quad\\Rightarrow\\quad X=\\tfrac12(B'-A)=\\begin{pmatrix}4&2\\\\-3&3\\\\-2&4\\end{pmatrix}$$\n\nDer Eintrag −3 (Ton, morgens) heißt: Bei jeder der beiden Überarbeitungen wurden dort 3 Plätze gestrichen.\n\nProbe: Ton morgens 38 − 3 − 3 = 32. Passt.\n\n**D. Gemeinsame Platztabelle**\n\nZeilen Holz, Ton, Metall; Spalten morgens, abends:\n\n$$A+B'=\\begin{pmatrix}60&72\\\\70&50\\\\52&100\\end{pmatrix}$$\n\nHolz an beiden Tagen zusammen: 60 + 72 = 132 Plätze.\nZwei Tage nach altem Plan: 2 · (26 + 34) = 120 Plätze.\n\n132 : 120 = 1,10, das sind **10 % mehr**, nicht 20 %. Der Text kann so **nicht** erscheinen.\n\nDie 20 % gelten nur, wenn man den neuen Tag allein mit einem alten Tag vergleicht (72 : 60 = 1,20). In der gemeinsamen Tabelle steckt aber auch ein Tag nach altem Plan, an dem sich nichts geändert hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht beherrschst du damit „Wie viele Werkstattplätze stehen im Plan?“, und das ist jetzt gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | ---: | --- |\n| **A** | 3/3 | $b_{21}$ als „Holz, abends“ gedeutet, dasselbe Angebot als $a_{12}$ gefunden und beide Platzzahlen (38 und 34) genannt. |\n| **B** | 3/3 | Format geprüft, Zeilen und Spalten zugeordnet, neu minus alt vollständig berechnet, Vorzeichen begründet und Holz als einzigen Gewinner am Morgen genannt. |\n| **C** | 3/3 | $A+2X=B'$ aufgestellt, für alle Einträge gelöst und den negativen Eintrag als Verlust **je Überarbeitung** gedeutet. |\n| **D** | 3/3 | Vollständige Summenmatrix gebildet, zwei Tage mit zwei Tagen verglichen und 10 % statt 20 % nachgewiesen. |\n\n**Zur Musterlösung:** Sie geht denselben Weg und kommt auf dieselben Matrizen. Du hast zusätzlich erklärt, woher die falschen 20 % stammen können: aus dem Vergleich nur eines neuen mit einem alten Tag.\n\nAls Nächstes kommt **„Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+      "expectedStateVersion": 65,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 9.1
+   }
+  }
+ ]
+}

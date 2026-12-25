@@ -1,0 +1,835 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "cdda295b-ecf3-5f18-99b6-0c43142c251b",
+ "label": "integrals-of-a-family-of-polynomials",
+ "title": "Integrale einer Polynomschar",
+ "taskId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+ "contentSha256": "sha256:4013730d2eb04ac9b40c2f6afd9241bbd72a3cd4aece6bc6d249930762da34f3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "relative-spread-as-sample-size-increases",
+   "justifying-the-fundamental-theorem-of-calculus",
+   "the-natural-logarithm-as-an-antiderivative",
+   "volume-of-a-solid-of-revolution",
+   "relative-positions-of-two-planes",
+   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+   "integrals-of-a-family-of-polynomials",
+   "choosing-a-family-of-functions-to-model-a-flash-of-light",
+   "net-change-with-exponentially-damped-rates"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:b924f9d0d05f74e0931f7e0c42bf389ce06b491d6b3ae17d2ee5616bfcee0640",
+   "sha256": "sha256:2c544ed66ab920c3017ae0032511d3380dc9660518fb9a7ee90e0b2a7bcc9491",
+   "bytes": 323119,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 180,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 72,
+   "firstGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 71
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+     "completed": true,
+     "turn": 77,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 74,
+   "conversation": 13,
+   "stoppedAtGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 75,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:701603727b1948d402065a45953070d2c920688e2959e15609ed34cc94a91ee1",
+    "rubricRevision": "sha256:48a035ba48f71cc994613b613b8147ba6622fdf0efcbbd6cf1a4b43163e2ae03",
+    "fingerprint": "sha256:1737d53b1307827748aecb9d3cc771a0cebcd76499f3dc0ca61c8446e7c4c727",
+    "passedAt": "2026-12-25T20:09:18.916003Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 78,
+   "taskCoverage": 1,
+   "handedInTurn": 79,
+   "evaluatedInTurn": 79,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 79,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 79,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:701603727b1948d402065a45953070d2c920688e2959e15609ed34cc94a91ee1",
+    "rubricRevision": "sha256:48a035ba48f71cc994613b613b8147ba6622fdf0efcbbd6cf1a4b43163e2ae03",
+    "fingerprint": "sha256:1737d53b1307827748aecb9d3cc771a0cebcd76499f3dc0ca61c8446e7c4c727",
+    "passedAt": "2026-12-25T20:09:18.916003Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+   "toTitle": "Sachsituationen mit einer erweiterten Funktionsklasse modellieren",
+   "to": {
+    "block": "choosing-a-family-of-functions-to-model-a-flash-of-light",
+    "unitId": "b44c7664-9027-5b90-ae46-e3ab22d21db4"
+   },
+   "turn": 80,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 71,
+   "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 80,
+   "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:07:33.190Z",
+   "endedAt": "2026-12-25T20:08:04.336Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:08:04.998Z",
+   "endedAt": "2026-12-25T20:09:36.916Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d144a855-9139-55c7-a801-e8b85dab5f01": "Integrale ganzrationaler Funktionenscharen berechnen",
+  "405091f2-7bc6-5ad6-8551-73c15252e7f7": "Zwei Flächenstücke an einer Kurve",
+  "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01": "Sachsituationen mit einer erweiterten Funktionsklasse modellieren",
+  "ccfd4e60-5728-568f-adb7-0b932d8e5aac": "Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.481,
+  "learnerUsd": 0.0816,
+  "totalUsd": 0.5626
+ },
+ "startedAt": "2026-12-25T20:07:33.190Z",
+ "finishedAt": "2026-12-25T20:09:36.916Z",
+ "transcript": [
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Integrale ganzrationaler Funktionenscharen berechnen\n\nDie Idee: Beim Integrieren nach $x$ bleibt der Parameter eine feste Zahl. Er kann aber auch in den **Grenzen** stecken, sodass sich mit ihm die ganze Fläche verändert. Bei $\\int_0^a x\\,\\mathrm dx=\\frac{a^2}{2}$ ist zum Beispiel die obere Grenze selbst der Parameter.\n\nProbier dich an dieser Aufgabe:\n\n> **Ein Bogen unter einer Geraden**\n> Die Gerade $y=c$ mit $c>0$ begrenzt zusammen mit dem Graphen von $f_c(x)=\\dfrac{x^2}{c}$ eine Fläche.\n>\n> 1. Berechne ihren Inhalt in Abhängigkeit von $c$.\n> 2. Für welchen Parameter hat sie den Inhalt $75$?\n> 3. Begründe, weshalb eine Verdopplung des Parameters den Inhalt hier nicht verachtfacht.\n\nSchreib mir deinen Weg auf. Wenn du lieber zuerst ein vorgerechnetes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Integrale ganzrationaler Funktionenscharen berechnen\n\n**Worum geht's?** Bei einer Funktionenschar rechnest du nicht nur *eine* Fläche aus, sondern eine Formel für alle auf einmal. Beim Integrieren nach $x$ behandelst du den Parameter wie eine feste Zahl.\n\n**Kurzes Beispiel:** $f_a(x)=ax-x^2$ mit $a>0$\n\n- Die Nullstellen sind $0$ und $a$, die Grenzen wandern also mit $a$.\n- $\\displaystyle\\int_0^a (ax-x^2)\\,\\mathrm dx=\\left[\\tfrac{a}{2}x^2-\\tfrac13x^3\\right]_0^a=\\tfrac{a^3}{6}$\n- Deutung: Verdoppelst du $a$, wird die Fläche achtmal so groß.\n\n**Jetzt du – Ein Bogen unter einer Geraden**\n\nDie Gerade $y=c$ mit $c>0$ begrenzt zusammen mit dem Graphen von $f_c(x)=\\dfrac{x^2}{c}$ eine Fläche.\n\n1. Berechne ihren Inhalt in Abhängigkeit von $c$. Leite dabei die Grenzen her und nutze eine Stammfunktion.\n2. Für welchen Parameter hat die Fläche den Inhalt $75$?\n3. Begründe, weshalb eine Verdopplung des Parameters den Inhalt hier **nicht** verachtfacht.\n\nSchick mir deinen Lösungsweg, auch gern nur einen ersten Ansatz. Wenn du lieber erst eine Erklärung zu Flächen zwischen zwei Kurven möchtest, sag Bescheid. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grenzen und Fläche**\n\nSchnittstellen: $\\frac{x^2}{c}=c \\Rightarrow x^2=c^2 \\Rightarrow x=\\pm c$ (wegen $c>0$).\n\nZwischen $-c$ und $c$ liegt die Gerade oben, denn dort ist $x^2\\le c^2$, also $\\frac{x^2}{c}\\le c$.\n\n$$A(c)=\\int_{-c}^{c}\\left(c-\\frac{x^2}{c}\\right)\\mathrm dx=\\left[cx-\\frac{x^3}{3c}\\right]_{-c}^{c}$$\n\nOben eingesetzt: $c^2-\\frac{c^2}{3}=\\frac23c^2$. Unten eingesetzt: $-\\frac23c^2$.\n\nAlso ist $A(c)=\\frac43c^2$.\n\n**2. Inhalt 75**\n\n$\\frac43c^2=75 \\Rightarrow c^2=\\frac{225}{4} \\Rightarrow c=7{,}5$ (die negative Lösung fällt wegen $c>0$ weg).\n\nProbe: $\\frac43\\cdot 56{,}25=75$ ✓\n\n**3. Verdopplung**\n\n$A(2c)=\\frac43(2c)^2=4\\cdot A(c)$, die Fläche wird also nur viermal so groß.\n\nAnschaulich: Die Breite $2c$ und die Höhe $c$ der Fläche verdoppeln sich beide, zusammen ergibt das den Faktor $2\\cdot2=4$. Im Beispiel war die Breite $a$, die maximale Höhe aber $\\frac{a^2}{4}$. Dort wächst die Höhe quadratisch, und deshalb ergibt sich $2\\cdot4=8$.",
+   "coach": [
+    "**Alles richtig.** Du hast die Grenzen hergeleitet, begründet, welche Kurve oben liegt, und sauber rückwärts gerechnet. Besonders gut ist der Vergleich bei 3.: Hier wachsen Breite und Höhe beide nur linear, im Beispiel wuchs die Höhe quadratisch.\n\nZum Abschluss des Lernziels fehlt noch der Umgang mit Vorzeichen: ein negativer Parameter und Flächenstücke unter der Achse.\n\n**Nächste Aufgabe**\n\nGegeben ist $f_a(x)=3x^2-3ax$ mit $a<0$.\n\n1. Bestimme die Stammfunktion $F_a$, für die $F_a(a)=0$ gilt.\n2. Berechne $\\displaystyle\\int_a^{-a} f_a(x)\\,\\mathrm dx$.\n3. Berechne den gesamten Flächeninhalt zwischen Graph und $x$-Achse über dem Intervall $[a;\\,-a]$. Erkläre, warum er sich vom Ergebnis aus 2. unterscheidet.\n4. Welchen Anteil an diesem Gesamtinhalt hat das Flächenstück unter der Achse? Was bedeutet das Ergebnis für die ganze Schar?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch offen, ich habe es nicht als gemeistert gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Sag dann am besten dazu, dass du die Aufgabe mit der Geraden und $f_c(x)=\\frac{x^2}{c}$ schon gelöst hast und noch negative Parameter und Flächen unter der Achse fehlen.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Integrale ganzrationaler Funktionenscharen berechnen\n\nDie Leitfrage dabei: **Wie verändert sich ein Flächeninhalt, wenn ein Parameter die ganze Kurve verändert?** Beim Integrieren nach $x$ behandelst du den Parameter wie eine feste Zahl. Er kann dann in der Funktion und auch in den Integrationsgrenzen stecken.\n\n**Ein Bogen unter einer Geraden**\n\nDie Gerade $y=c$ mit $c>0$ begrenzt zusammen mit dem Graphen von $f_c(x)=\\dfrac{x^2}{c}$ eine Fläche.\n\n1. Berechne ihren Inhalt in Abhängigkeit von $c$.\n2. Für welchen Parameter hat sie den Inhalt $75$?\n3. Begründe, weshalb eine Verdopplung des Parameters den Inhalt hier nicht verachtfacht.\n\nSchreib mir deinen Rechenweg, gern auch erst nur den Ansatz mit den Grenzen. Falls du schon an diesem Ziel gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Wenn du lieber zuerst ein erklärtes Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Inhalt**\nSchnittstellen: x²/c = c, also x² = c², d. h. x = −c und x = c.\nZwischen den Grenzen liegt die Gerade oben (bei x = 0 ist c > 0).\n\nA(c) = ∫ von −c bis c (c − x²/c) dx = [c·x − x³/(3c)] von −c bis c\nObere Grenze: c² − c²/3 = (2/3)c². Untere Grenze: −(2/3)c².\n**A(c) = (4/3)c²**\n\n**2. Inhalt 75**\n(4/3)c² = 75, also c² = 225/4. Wegen c > 0 ist **c = 7,5**.\nProbe: 4/3 · 56,25 = 75 ✓\n\n**3. Verdopplung**\nA(2c) = (4/3)·(2c)² = 4·A(c). Der Inhalt vervierfacht sich also nur.\nBegründung: Die Breite der Fläche ist 2c und die Höhe ist c. Beide verdoppeln sich, das ergibt den Faktor 2 · 2 = 4. Für den Faktor 8 müsste noch eine dritte Größe mitwachsen, aber eine Fläche hat nur zwei Richtungen. Obwohl die Parabel bei größerem c flacher wird, ist die neue Fläche einfach die alte, in x- und y-Richtung jeweils um den Faktor 2 gestreckt.",
+   "coach": [
+    "Alles richtig: Grenzen, obere Kurve, Stammfunktion, Parameter und Probe. Auch deine Begründung mit Breite und Höhe trägt, denn beide wachsen nur proportional zu $c$.\n\nFür das Lernziel fehlen noch ein paar Fälle, vor allem Vorzeichenwechsel und negative Parameter. Dazu eine zweite Aufgabe:\n\n**Eine Schar mit Vorzeichenwechsel**\n\nGegeben ist $f_a(x)=3x^2-3ax$ mit $a\\neq 0$.\n\n1. Bestimme die Stammfunktion $F_a$ mit $F_a(a)=0$.\n2. Sei $a>0$. Berechne $\\int_0^{2a} f_a(x)\\,\\mathrm dx$ und den Inhalt der Fläche zwischen Graph und $x$-Achse über $[0;2a]$. Erkläre, warum sich beide Werte unterscheiden.\n3. Sei $a<0$. Welchen Inhalt hat die Fläche, die der Graph mit der $x$-Achse einschließt?\n4. Zwei solche eingeschlossenen Flächen gehören zu den Parametern $a=k$ und $a=-2k$ mit $k>0$. Zusammen haben sie den Inhalt $36$. Bestimme $k$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stammfunktion**\nF_a(x) = x³ − (3/2)a·x² + C\nF_a(a) = a³ − (3/2)a³ + C = 0, also C = a³/2.\n**F_a(x) = x³ − (3/2)a·x² + a³/2**\n\n**2. a > 0, Intervall [0; 2a]**\nIntegral: F_a(2a) − F_a(0) = (8a³ − 6a³ + a³/2) − a³/2 = **2a³**\n\nFür die Fläche brauche ich die Nullstellen: 3x(x − a) = 0, also x = 0 und x = a. Die Stelle x = a liegt im Intervall.\n- ∫ von 0 bis a = F_a(a) − F_a(0) = −a³/2 (Graph unter der x-Achse)\n- ∫ von a bis 2a = F_a(2a) − F_a(a) = (5/2)a³ (Graph über der x-Achse)\n\nFläche: a³/2 + (5/2)a³ = **3a³**\n\nDer Unterschied kommt daher, dass das Integral orientiert ist: Das Stück unter der Achse zählt negativ und hebt einen Teil des positiven Stücks auf. Bei der Fläche zählen beide Beträge. Die Differenz ist 3a³ − 2a³ = a³, also genau zweimal a³/2.\n\n**3. a < 0**\nDie Nullstellen sind a und 0, mit a links von 0. Dazwischen liegt die nach oben geöffnete Parabel unter der x-Achse.\n∫ von a bis 0 = F_a(0) − F_a(a) = a³/2, das ist wegen a < 0 negativ.\nInhalt: **A = −a³/2 = |a|³/2**\n\n**4. a = k und a = −2k**\nFür a > 0 ist die eingeschlossene Fläche nach Teil 2 auch a³/2, also gilt allgemein A(a) = |a|³/2.\nk³/2 + (2k)³/2 = (9/2)k³ = 36, also k³ = 8 und **k = 2**.\nProbe: a = 2 gibt 4, a = −4 gibt 32, zusammen 36 ✓",
+   "coach": [
+    "Auch die zweite Aufgabe ist vollständig richtig:\n\n- **Stammfunktion:** Du hast die Konstante passend zu $F_a(a)=0$ bestimmt.\n- **Integral und Fläche:** Du hast an der Nullstelle $x=a$ geteilt und sauber zwischen $2a^3$ mit Vorzeichen und $3a^3$ als Flächeninhalt unterschieden.\n- **Negativer Parameter:** Die Grenzen stehen in der richtigen Reihenfolge, und $-\\tfrac{a^3}{2}$ ist tatsächlich positiv.\n- **Rückwärtsaufgabe:** Mit $A(a)=\\tfrac{|a|^3}{2}$ gilt die Formel für beide Vorzeichen, und $k=2$ stimmt.\n\n**„Integrale ganzrationaler Funktionenscharen berechnen“ hast du damit gemeistert, und das ist gespeichert.**\n\nAls Nächstes ist die Prüfungsaufgabe **„Zwei Flächenstücke an einer Kurve“** vorgeschlagen, die diese Einheit abschließt. Dabei arbeitest du allein und ohne Hilfen und gibst deine Lösung einmal komplett ab.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "405091f2-7bc6-5ad6-8551-73c15252e7f7"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Flächenstücke an einer Kurve\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib deine Lösung einmal vollständig ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nDer Graph von $f_a(x)=\\dfrac{x^3(a^2-x^2)}{a}$ mit $a\\ne0$ schließt mit der waagerechten Achse zwei endliche Flächenstücke ein. Alle Koordinaten sind einheitenlos. In den ersten drei Teilen gilt $a>0$.\n\n**A.** Ein Vorschlag lautet, die Funktion zwischen den beiden äußersten Nullstellen einmal zu integrieren. Ermittle diese Grenzen und beurteile, ob der Vorschlag den gesamten Flächeninhalt liefert.\n\n**B.** Für das rechte Stück soll eine Stammfunktion an seinem äußeren Rand den Wert null haben. Bestimme diese Stammfunktion in Abhängigkeit von $a$ und begründe die Wahl der Konstanten.\n\n**C.** Rechts vom Ursprung schließen die Graphen von $f_a$ und $g_a(x)=\\tfrac34ax^3$ ein Flächenstück ein. Welchen Bruchteil des rechten Stücks aus Teil B macht es aus? Leite den gekürzten Bruch so her, dass er für jedes $a>0$ gilt.\n\n**D.** Zwei Kurven haben negative Parameter. Die zweite ist zwischen den äußeren Nullstellen doppelt so breit wie die erste. Ihr gesamter Flächeninhalt ist um $496/3$ größer. Rekonstruiere den Parameter der ersten Kurve und ihre Breite. Begründe die Wahl des Vorzeichens in der Flächenrechnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nUmgeformt: f_a(x) = x³(a² − x²)/a = a·x³ − x⁵/a.\n\nNullstellen: x³ = 0 oder x² = a², also x = −a, 0, a. Die äußersten Grenzen sind −a und a.\n\nf_a ist punktsymmetrisch zum Ursprung (nur ungerade Potenzen). Rechts ist f_a auf (0; a) positiv, links auf (−a; 0) negativ, und beide Stücke sind gleich groß. Deshalb ist ∫ von −a bis a f_a(x) dx = 0.\n\n**Der Vorschlag liefert den Flächeninhalt nicht**, weil sich die orientierten Anteile aufheben. Man muss bei 0 teilen und die Beträge addieren.\n\n**Teil B**\n\nF_a(x) = a·x⁴/4 − x⁶/(6a) + C\n\nDer äußere Rand des rechten Stücks ist x = a:\nF_a(a) = a⁵/4 − a⁵/6 + C = 0, also C = −a⁵/12.\n\n**F_a(x) = a·x⁴/4 − x⁶/(6a) − a⁵/12**\n\nBegründung: Nur diese Konstante erfüllt F_a(a) = 0. Damit ist ∫ von 0 bis a f_a(x) dx = F_a(a) − F_a(0) = −F_a(0) = a⁵/12. Das ist der Inhalt des rechten Stücks.\n\n**Teil C**\n\nSchnittstellen: a·x³ − x⁵/a = (3/4)·a·x³\nx³·(a/4 − x²/a) = 0, also x = 0 oder x² = a²/4. Rechts vom Ursprung ist das x = a/2.\n\nWelche Kurve liegt oben? Für 0 < x < a/2 ist x² < a²/4, also a/4 − x²/a > 0. Damit liegt f_a über g_a.\n\nA = ∫ von 0 bis a/2 (a·x³/4 − x⁵/a) dx = [a·x⁴/16 − x⁶/(6a)] von 0 bis a/2\n= a⁵/256 − a⁵/384 = a⁵/768\n\nAnteil: (a⁵/768) : (a⁵/12) = 12/768 = **1/64**\n\na⁵ kürzt sich heraus, deshalb gilt das für jedes a > 0.\n\n**Teil D**\n\nFür a < 0 sind die Nullstellen −|a|, 0, |a|, die Breite ist also 2|a|.\n\nVorzeichen: Für 0 < x < |a| ist x³ > 0, a² − x² > 0 und a < 0, also f_a(x) < 0. Der Graph liegt rechts unter der Achse, deshalb braucht das Integral ein Minus:\n\n∫ von 0 bis |a| f_a(x) dx = a⁵/4 − a⁵/6 = a⁵/12 < 0 (in a·x⁴ und x⁶/a stehen bei x = |a| nur gerade Potenzen von |a|)\n\nRechtes Stück: −a⁵/12 = |a|⁵/12. Wegen der Symmetrie ist der Gesamtinhalt |a|⁵/6.\n\nDoppelte Breite heißt doppelter Betrag, bei negativen Parametern also a₂ = 2a₁:\n(2|a₁|)⁵/6 − |a₁|⁵/6 = 31·|a₁|⁵/6 = 496/3\n31·|a₁|⁵ = 992, also |a₁|⁵ = 32 und |a₁| = 2.\n\n**a₁ = −2, Breite der ersten Kurve: 4** (die zweite hat a₂ = −4 und die Breite 8).\n\nProbe: 1024/6 − 32/6 = 992/6 = 496/3 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Zwei Flächenstücke an einer Kurve“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du hast die Grenzen $\\pm a$ bestimmt und erkannt, dass das Integral wegen der Punktsymmetrie null ist. Es ist also nicht der Flächeninhalt. |\n| **B** | 3/3 | Deine Stammfunktion ist richtig, und die Konstante folgt sauber aus $F_a(a)=0$. |\n| **C** | 3/3 | Du hast die mitwandernde Schnittstelle $a/2$ gefunden, die obere Kurve begründet und den Anteil $1/64$ allgemein hergeleitet. |\n| **D** | 3/3 | Du hast das Vorzeichen begründet, die Parameter $a_1=-2$ und $a_2=-4$ richtig zugeordnet und die Breite 4 angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In Teil D nutzt sie $f_{-b}(x)=-f_b(x)$ mit $b=|a|$: Beim Vorzeichenwechsel des Parameters tauschen die beiden Stücke nur oben und unten. Der gesamte Inhalt bleibt $S(b)=\\tfrac{b^5}{6}$. So rechnest du von Anfang an mit einer positiven Größe und vermeidest Vorzeichenfehler.\n\nAls Nächstes ist **„Sachsituationen mit einer erweiterten Funktionsklasse modellieren“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sachsituationen mit einer erweiterten Funktionsklasse modellieren\n\nBisher war die Funktion meist vorgegeben. Jetzt **wählst du sie selbst**. Entscheidend ist der ganze Verlauf: Wo startet die Größe, hat sie einen Gipfel, und was passiert auf lange Sicht? Ein paar passende Punkte allein reichen als Begründung nicht.\n\n**Das Blitzgerät löst verzögert aus**\n\nEin Blitzgerät bleibt nach dem Auslösesignal zunächst dunkel. Das Licht setzt bei $t=19$ Millisekunden ein, soll bei $t=32$ seinen einzigen Gipfel mit Helligkeit $65$ haben und danach gegen null abklingen.\n\nZur Wahl stehen:\n- eine Parabel,\n- ein Wachstum mit Obergrenze,\n- das Produkt aus verstrichener Zeit und fallender Exponentialfunktion mit positivem Vorfaktor und positiver Dämpfung.\n\n1. Wähle eine passende Modellklasse und begründe deine Wahl.\n2. Bestimme die Helligkeit $H(t)$ für die gesamte Zeit $t\\ge0$.\n3. Begründe, warum ein Wachstum mit Obergrenze für diese Vorhersage ausscheidet.\n4. Wie ändert sich die Wartezeit vom Aufleuchten bis zum Gipfel bei doppelter Dämpfung?\n\nLeg gern direkt los. Wenn du lieber erst ein erklärtes Beispiel möchtest oder schon an diesem Ziel gearbeitet hast, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ccfd4e60-5728-568f-adb7-0b932d8e5aac"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.9
+   }
+  }
+ ]
+}

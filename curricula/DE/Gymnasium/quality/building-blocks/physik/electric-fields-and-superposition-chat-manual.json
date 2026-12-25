@@ -1,0 +1,1252 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "12781377-efe3-5680-8040-01d87124cc17",
+ "label": "electric-fields-and-superposition",
+ "title": "Elektrische Felder und ihre Überlagerung",
+ "taskId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+ "contentSha256": "sha256:5d80f5bf688a286e2fca50e5547ab9097cb88ddd17950deb6bee86a64bee3e6b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0acb60be05cc3255227294d246099ebead18df1f0659d2265d461daa325d477b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 7,
+  "sequence": [
+   "electric-fields-and-superposition",
+   "work-and-potential-difference-between-parallel-plates",
+   "storing-energy-in-a-parallel-plate-capacitor",
+   "particles-in-longitudinal-and-transverse-electric-fields",
+   "finding-charge-from-a-capacitor-s-current-time-graph",
+   "measuring-the-magnetic-field-of-a-coil",
+   "particle-paths-in-a-magnetic-field"
+  ],
+  "leftOpen": [
+   "Lernkarten zur Ladung aus Strommessungen"
+  ],
+  "status": "complete",
+  "turns": 93,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-gk/manual/walk-manual-transcript-93.json",
+   "finalSha256": "sha256:7c3f0c27e355f70664550b5821a4025d041f24f8b07121bb2ab4392a60406b3a",
+   "sha256": "sha256:fc7d60970a2ef7fe75d2eca3d3e523c9f5789dcdd9e97d5ab20cfb55ddda8d34",
+   "bytes": 303561,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+     "completed": true,
+     "turn": 13,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:5dbaaea2df9d1e032359a659b18bcd0a24b76be7a1eef6c753bba3ef39b08699",
+    "rubricRevision": "sha256:055e4c072c9518cb1a738c86efbc737218e4335c03b48f15ec3044a096afa32b",
+    "fingerprint": "sha256:7c630a729df086b2207a08e70dbd0e8bc6f4dee8e4015b9dec12316ea7b8e39a",
+    "passedAt": "2026-12-25T16:56:37.696681Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 14,
+   "taskCoverage": 1,
+   "handedInTurn": 15,
+   "evaluatedInTurn": 15,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 15,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 15,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:5dbaaea2df9d1e032359a659b18bcd0a24b76be7a1eef6c753bba3ef39b08699",
+    "rubricRevision": "sha256:055e4c072c9518cb1a738c86efbc737218e4335c03b48f15ec3044a096afa32b",
+    "fingerprint": "sha256:7c630a729df086b2207a08e70dbd0e8bc6f4dee8e4015b9dec12316ea7b8e39a",
+    "passedAt": "2026-12-25T16:56:37.696681Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+   "toTitle": "Arbeit, Spannung und Potenzial im E-Feld",
+   "to": {
+    "block": "work-and-potential-difference-between-parallel-plates",
+    "unitId": "26ac87c3-2aee-5144-b969-176dfef45ece"
+   },
+   "turn": 16,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:53:14.887Z",
+   "endedAt": "2026-12-25T16:54:29.864Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:54:30.511Z",
+   "endedAt": "2026-12-25T16:56:55.470Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "98e42cda-9e5d-5910-b2c0-3e631fd20c78": "Radialsymmetrische elektrische Felder beschreiben",
+  "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe": "Superposition elektrischer Felder",
+  "f3de5922-dd45-4fb6-87c1-525d1952dd89": "Feldlinienbilder von Ladungs- und Leiteranordnungen deuten",
+  "e7e55310-0f96-5da5-812d-ecbc1025b756": "Welche Kraft meldet die Feldsonde?",
+  "1730c01d-8c85-57df-b031-c11e2a0511b1": "Arbeit, Spannung und Potenzial im E-Feld",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "baa2bf3c-798a-5ec3-a667-031bf062d96c": "Elektrische Leitfähigkeit von Stoffen untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.7519,
+  "learnerUsd": 0.1359,
+  "totalUsd": 0.8878
+ },
+ "startedAt": "2026-12-25T16:53:14.887Z",
+ "finishedAt": "2026-12-25T16:56:55.470Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel gewählt, und wir können direkt starten.\n\n**Dein aktives Lernziel: Radialsymmetrische elektrische Felder beschreiben**\n\nStell dir eine kleine, gleichmäßig **positiv** geladene Kugel vor, die ganz allein im Raum ist. Rechts von ihr setzt du eine winzige positive Probeladung ab.\n\nWas vermutest du:\n\n1. In welche Richtung wird die Probeladung gedrückt? Wie sieht das Feld dann rund um die ganze Kugel aus?\n2. Was passiert mit der Feldstärke, wenn du doppelt so weit vom Kugelmittelpunkt weggehst, und warum?\n\nEine erste Idee reicht, auch eine unsichere. Wenn dir das Thema noch neu ist, sag „Erklär mal“, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "98e42cda-9e5d-5910-b2c0-3e631fd20c78"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1730c01d-8c85-57df-b031-c11e2a0511b1"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich vermute, die Probeladung wird nach rechts, also von der Kugel weg, gedrückt, weil sich gleiche Ladungen abstoßen. Rund um die Kugel zeigt das Feld dann überall radial nach außen, wie Strahlen.\n\n2. Bei doppeltem Abstand ist die Feldstärke nur noch ein Viertel so groß, denke ich, weil sich die Feldlinien auf eine Kugeloberfläche verteilen, die dann viermal so groß ist (A = 4πr²).",
+   "coach": [
+    "Beides stimmt, und gut begründet. 👍 Entscheidend ist dein Gedanke zur Fläche: **Dieselben Feldlinien** verteilen sich auf die vierfache Kugelfläche. Die Linien pro Fläche, und damit die Feldstärke, sinken also auf ein Viertel.\n\nJetzt wende das auf eine neue Situation an:\n\n**Die Lücke im Bild**\n\nEine einzelne **negativ** geladene Kugel ist gleichmäßig geladen. Außerhalb der Kugel, 11 cm vom Mittelpunkt entfernt, beträgt die Feldstärke 54 N/C. Ein zweiter Punkt liegt dreimal so weit vom Mittelpunkt entfernt, in einer Lücke zwischen den gezeichneten Feldlinien.\n\n1. Welche Richtung und welche Stärke hat das Feld am zweiten Punkt? Begründe beides.\n2. Ein Teilchen wird dort seitlich gestartet. Folgt es einer Feldlinie? Warum oder warum nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Richtung und Stärke**\n\nDie Kugel ist negativ geladen, deshalb zeigt das Feld auch am zweiten Punkt radial nach innen, also zum Kugelmittelpunkt hin. Dass dort keine Linie gezeichnet ist, heißt nicht, dass da kein Feld ist. Die Feldlinien sind nur eine Auswahl, das Feld gibt es überall um die Kugel.\n\nAußerhalb der Kugel gilt E ~ 1/r². Der Abstand ist dreimal so groß (33 cm statt 11 cm), also:\n\nE₂ = 54 N/C : 3² = 54 N/C : 9 = **6 N/C**\n\nKurze Probe: 6 N/C · 9 = 54 N/C, passt. Der Grund ist wieder, dass sich dieselben Linien auf eine neunmal so große Kugelfläche verteilen.\n\n**2. Das seitlich gestartete Teilchen**\n\nNein, es folgt keiner Feldlinie. Die Feldlinie gibt nur die Richtung der Kraft an, nicht die der Geschwindigkeit. Das Teilchen hat am Start eine seitliche Geschwindigkeit, die Kraft wirkt aber radial, also quer dazu. Deshalb wird seine Bahn gekrümmt: Ein positives Teilchen wird zur Kugel hin abgelenkt, ein negatives von ihr weg. Bei genau passender Geschwindigkeit könnte ein positives Teilchen sogar auf einem Kreis um die Kugel laufen, also immer senkrecht zu den Feldlinien. Ein neutrales Teilchen würde einfach geradeaus weiterfliegen.",
+   "coach": [
+    "Das sitzt, beides vollständig richtig. Du hast Feldrichtung und Bewegungsrichtung sauber getrennt, und dein Beispiel mit der Kreisbahn ist ein starker Zusatz.\n\nEines fehlt noch: Bisher ging es um **Kugeln**, jetzt kommt die **Punktladung**.\n\nEine positive Punktladung Q erzeugt im Abstand 5 cm eine Feldstärke von 80 N/C.\n\n1. Beschreibe ihr Feldlinienbild in Worten: Wie verlaufen die Linien, und woran erkennt man darin, wo das Feld stark oder schwach ist?\n2. In welchem Abstand beträgt die Feldstärke nur noch 5 N/C?\n3. Nun ersetzt du die Punktladung durch eine gleichmäßig geladene Kugel mit 2 cm Radius und derselben Ladung Q, mit demselben Mittelpunkt. Was ändert sich am Feld in 5 cm Abstand, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Feldlinienbild**\n\nDie Linien sind gerade Strahlen, die von der positiven Punktladung radial nach außen laufen, gleichmäßig in alle Richtungen (im Raum, nicht nur in der Zeichenebene). Sie kreuzen sich nicht. Nahe an der Ladung liegen sie dicht beieinander, dort ist das Feld stark. Weiter außen laufen sie auseinander, dort ist es schwächer.\n\n**2. Abstand für 5 N/C**\n\nDie Feldstärke sinkt von 80 auf 5 N/C, also auf 1/16. Wegen E ~ 1/r² muss der Abstand √16 = 4-mal so groß sein:\n\nr = 4 · 5 cm = **20 cm**\n\nProbe: 80 N/C : 4² = 5 N/C, passt.\n\n**3. Kugel statt Punktladung**\n\nIn 5 cm Abstand ändert sich nichts: Das Feld zeigt weiter radial nach außen und hat 80 N/C. Die 5 cm liegen außerhalb der Kugel (Radius 2 cm), und außerhalb wirkt eine gleichmäßig geladene Kugel so, als säße die ganze Ladung im Mittelpunkt. Von der Kugel gehen wegen derselben Ladung Q gleich viele Linien aus, und sie verteilen sich bei 5 cm auf dieselbe Kugelfläche.\n\nAnders ist es nur innerhalb von 2 cm. Ich glaube, bei einer Metallkugel wäre das Feld dort null, weil die Ladung außen auf der Oberfläche sitzt.",
+   "coach": [
+    "Alles richtig. **„Radialsymmetrische elektrische Felder beschreiben“ hast du aus meiner Sicht gemeistert, und das ist gespeichert.** ✅\n\nDu hast gezeigt, dass du:\n- die radiale Feldrichtung bei positiver und negativer Quelle bestimmen kannst,\n- aus der Liniendichte auf die Feldstärke schließt und E ~ 1/r² über die wachsende Kugelfläche begründest,\n- in beide Richtungen rechnen kannst (vom Abstand zur Feldstärke und zurück),\n- weißt, dass eine gleichmäßig geladene Kugel außen wie eine Punktladung wirkt.\n\nDeine Vermutung zum Inneren stimmt auch: In einer Metallkugel ist das Feld im elektrostatischen Gleichgewicht null. Bei einer Kugel, deren Ladung gleichmäßig im ganzen Volumen verteilt ist, wäre das anders: Dort wächst das Feld vom Mittelpunkt zum Rand hin an.\n\nIn dieser Einheit ist **1 Karteikarte** fällig. Danach wäre **Superposition elektrischer Felder** dran, also wie sich die Felder mehrerer Ladungen addieren.\n\nMöchtest du mit der Karteikarte weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karteikarte steht in der Lernkartenansicht bereit. Beantworte und bewerte sie dort.\n\nWenn du fertig bist, schreib hier **„weiter“**, dann geht es mit **Superposition elektrischer Felder** weiter. Falls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Superposition elektrischer Felder**\n\nBisher hatte das Feld nur eine Quelle. Jetzt wirken zwei Ladungen **gleichzeitig auf denselben Punkt P**. Jede liefert dort ihren eigenen Feldbeitrag, den du als Pfeil zeichnen kannst.\n\nProbier es gleich aus, am besten auf Karopapier. Dabei gilt: **1 Kästchen ≙ 5 N/C**.\n\n- Beitrag 1 in P: 4 Kästchen nach rechts\n- Beitrag 2 in P: 1 Kästchen nach links und 3 Kästchen nach oben\n\n1. Wie bekommst du zeichnerisch das Gesamtfeld in P? Beschreibe, wo jeder Pfeil beginnt und wo er endet, oder schick ein Foto deiner Skizze.\n2. Wie stark ist das Gesamtfeld, und was bedeutet dieser Pfeil für den Punkt P?\n\nEin erster Versuch reicht. Wenn du lieber erst ein vorgemachtes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1730c01d-8c85-57df-b031-c11e2a0511b1"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Ziel zu den radialsymmetrischen Feldern bleibt als gemeistert gespeichert, bei der Superposition steigst du einfach wieder ein.\n\nStarte beim nächsten Mal auf [skillpilot.com](https://skillpilot.com/) wieder mit **„Lernen starten“**. Schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Superposition elektrischer Felder\n\nDie Leitfrage dazu: **Wohin wirkt die Kraft auf eine Probeladung, wenn zwei geladene Kugeln gleichzeitig auf sie wirken?** Dafür bestimmst du zuerst das Gesamtfeld an genau dem Punkt, an dem die Probeladung sitzen soll.\n\nProbier es mit einer ersten Idee. Am Punkt P gibt es zwei Feldbeiträge:\n\n- Kugel 1 liefert **6 N/C nach rechts**.\n- Kugel 2 liefert **8 N/C nach oben**.\n\n**Wie stark ist das Gesamtfeld in P ungefähr, und in welche Richtung zeigt es?** Beschreib auch, wie du die Pfeile zeichnen würdest (Maßstab, Anfangspunkt, Konstruktion). Du kannst auch ein Foto deiner Skizze schicken.\n\nEine Vermutung reicht völlig. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du schon einmal daran gearbeitet hast, sag mir kurz, was du dabei gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1730c01d-8c85-57df-b031-c11e2a0511b1"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das Gesamtfeld ist 10 N/C stark und zeigt schräg nach rechts oben, weil die Felder senkrecht zueinander stehen: √(6² + 8²) = √100 = 10. Der Winkel zur Waagerechten ist arctan(8/6) ≈ 53°.\n\nZeichnen würde ich mit dem Maßstab 1 cm ≙ 2 N/C: von P aus einen 3 cm langen Pfeil nach rechts, an dessen Spitze einen 4 cm langen Pfeil nach oben, und das Gesamtfeld geht dann von P bis zur Spitze des zweiten Pfeils (5 cm ≙ 10 N/C).",
+   "coach": [
+    "**Das stimmt:** Betrag, Winkel und Maßstab passen, und die Pfeillängen 3 cm, 4 cm und 5 cm sind richtig.\n\nEine Feinheit zur Zeichnung: Pfeile aneinanderzuhängen ist zum Addieren völlig in Ordnung. Der nach oben verschobene Pfeil ist dabei aber nur eine **Hilfskopie**. Beide Feldbeiträge gehören physikalisch zum Punkt P, und seine Spitze markiert keinen zweiten Ort mit eigenem Feld.\n\n**Jetzt ein Fall ohne rechten Winkel.** Ein Kästchen steht für 5 N/C. In P wirken zwei Beiträge:\n\n- Der erste Pfeil reicht **4 Kästchen nach rechts**.\n- Die Spitze des zweiten liegt von P aus **1 Kästchen links und 3 Kästchen oben**.\n\n1. Konstruiere das Gesamtfeld so, dass **beide Beitragspfeile in P beginnen**. Beschreib die Konstruktion mit den Kästchen oder schick ein Foto.\n2. Wie stark ist das Gesamtfeld in P, und wohin zeigt es?\n3. Nun sitzt in P eine Probeladung von **−2 nC**. Wie groß ist die Kraft auf sie, und wohin wirkt sie?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Konstruktion (Parallelogramm)**\nP ist der Anfangspunkt beider Pfeile.\n- Pfeil E₁ geht von P zum Punkt (4 rechts | 0 hoch).\n- Pfeil E₂ geht von P zum Punkt (1 links | 3 hoch).\n- Dann zeichne ich gestrichelte Parallelen: an die Spitze von E₁ eine Kopie von E₂ und an die Spitze von E₂ eine Kopie von E₁. Beide treffen sich bei (3 rechts | 3 hoch).\n- Das Gesamtfeld ist die Diagonale von P zu diesem Punkt.\n\n**2. Gesamtfeld**\n- Waagerecht: 4 − 1 = 3 Kästchen, also 15 N/C nach rechts.\n- Senkrecht: 0 + 3 = 3 Kästchen, also 15 N/C nach oben.\n- Betrag: E = √(15² + 15²) N/C ≈ 21,2 N/C.\n- Richtung: schräg nach rechts oben, 45° zur Waagerechten.\n\nKurze Kontrolle: E₁ ist 20 N/C lang und E₂ ist √(5² + 15²) ≈ 15,8 N/C. Die Summe 21,2 N/C ist kleiner als 35,8 N/C, das passt.\n\n**3. Kraft auf die Probeladung**\n- |F| = |q| · E = 2·10⁻⁹ C · 21,2 N/C ≈ 4,24·10⁻⁸ N.\n- Weil die Ladung negativ ist, wirkt die Kraft entgegen dem Feld, also schräg nach **links unten** (45° unter der Waagerechten).",
+   "coach": [
+    "**Alles richtig.** Beide Pfeile beginnen in P, das Parallelogramm stimmt, und das Gesamtfeld ist 15·√2 ≈ 21,2 N/C unter 45° nach rechts oben. Auch die Kraft passt: etwa 42 nN nach links unten, wegen der negativen Ladung entgegen dem Feld. Gut ist außerdem deine Kontrolle: Die Beträge darf man nicht einfach addieren, weil die Pfeile verschiedene Richtungen haben.\n\nDamit ist **„Superposition elektrischer Felder“** aus meiner Sicht geschafft und als gemeistert gespeichert.\n\nAls Nächstes käme **„Feldlinienbilder von Ladungs- und Leiteranordnungen deuten“**, also Dipol, Leiter, Faraday-Käfig und Spitzen. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Superposition?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f3de5922-dd45-4fb6-87c1-525d1952dd89"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Feldlinienbilder von Ladungs- und Leiteranordnungen deuten\n\nGerade hast du das Feld an **einem** Punkt konstruiert. Ein Feldlinienbild zeigt dieselbe Information für den ganzen Raum:\n\n- **Richtung:** Die Tangente an die Linie gibt die Feldrichtung an, von Plus nach Minus.\n- **Stärke:** Wo die Linien dichter liegen, ist das Feld stärker.\n\nStarte mit dem **Dipol**. Eine positive Ladung sitzt links, eine gleich große negative rechts.\n\n1. Betrachte den Punkt **senkrecht über der Mitte** zwischen beiden. Wohin zeigt dort das Feld? Begründe es mit den beiden Feldbeiträgen, wie eben bei der Superposition.\n2. Wo liegen die Feldlinien dichter: mitten zwischen den Ladungen oder weit oberhalb davon? Was bedeutet das für die Kraft auf eine Probeladung?\n3. Können sich zwei Feldlinien kreuzen? Was vermutest du, und warum?\n\nVermutungen sind willkommen. Wenn du lieber erst eine ausführlichere Erklärung möchtest, sag einfach Bescheid. Danach schauen wir uns an, was Metall im Feld anstellt, bis hin zum Faraday-Käfig."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1730c01d-8c85-57df-b031-c11e2a0511b1"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Punkt senkrecht über der Mitte**\nDie positive Ladung links stößt eine positive Probeladung ab, ihr Feldpfeil E₊ zeigt also nach rechts oben. Die negative Ladung rechts zieht sie an, E₋ zeigt nach rechts unten. Beide Ladungen sind gleich groß und gleich weit entfernt, also sind die Pfeile gleich lang.\n\n- Senkrecht: Der Anteil nach oben und der nach unten sind gleich groß und heben sich auf.\n- Waagerecht: Beide Anteile zeigen nach rechts und addieren sich.\n\nDas Gesamtfeld zeigt also **waagerecht nach rechts**, parallel zur Verbindungslinie von Plus nach Minus.\n\n**2. Dichte der Linien**\nMitten zwischen den Ladungen liegen die Linien dichter als weit darüber. Dort ist man näher an beiden Ladungen, und beide Feldbeiträge zeigen genau nach rechts. Das Feld ist also stärker, und wegen F = q·E ist auch die Kraft auf dieselbe Probeladung dort größer.\n\n**3. Kreuzen**\nIch vermute nein. Am Kreuzungspunkt gäbe es zwei Tangenten und damit zwei Feldrichtungen. Die Probeladung kann aber nur eine resultierende Kraft in eine Richtung spüren, weil sich alle Beiträge vorher zu einem Gesamtfeld addieren.",
+   "coach": [
+    "**Alle drei Antworten stimmen**, und sauber begründet. Eine kleine Ergänzung: Das Kreuzungsverbot gilt für Punkte, an denen das Feld nicht null ist. Wo es null ist, gibt es gar keine Feldrichtung.\n\n**Jetzt kommt Metall ins Spiel.** Im Metall gibt es Elektronen, die sich frei bewegen können. „Elektrostatisches Gleichgewicht“ heißt: Alle Ladungen sind zur Ruhe gekommen.\n\nStell dir links eine positive Ladung vor und rechts daneben eine **ungeladene, massive Metallkugel**.\n\n1. Was passiert mit den Elektronen in der Kugel? Wie groß ist danach das Feld **im Metall**, und warum muss das so sein?\n2. Unter welchem Winkel treffen die Feldlinien auf die Oberfläche? Begründe auch das.\n3. Nun höhlst du die Kugel aus, sodass eine geschlossene Metallhülle ohne Ladung im Inneren entsteht. Was misst eine Feldsonde im Hohlraum, und wozu kann man das nutzen?\n\nProbier es ruhig aus deiner Vorstellung heraus. Wenn du irgendwo hängst, erkläre ich dir den Schritt. Die Spitzen schauen wir uns danach an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Elektronen und Feld im Metall**\nDie positive Ladung links zieht die frei beweglichen Elektronen an. Sie wandern auf die linke Seite der Kugel, die dadurch negativ wird. Rechts fehlen Elektronen, dort ist sie positiv. Insgesamt bleibt die Kugel ungeladen.\n\nIm Metall ist das Feld danach **null**. Wäre dort noch ein Feld, würde es eine Kraft F = q·E auf die freien Elektronen ausüben und sie würden weiterwandern. Dann wäre noch kein Gleichgewicht erreicht. Die verschobenen Ladungen erzeugen also ein Gegenfeld, das das äußere Feld im Inneren genau aufhebt.\n\n**2. Winkel an der Oberfläche**\nDie Feldlinien treffen **senkrecht (90°)** auf. Hätte das Feld eine Komponente entlang der Oberfläche, würde sie die Elektronen dort verschieben, und sie wären nicht in Ruhe. Links enden die Linien auf den negativen Ladungen, rechts starten sie wieder auf den positiven.\n\n**3. Hohlraum**\nIch vermute, die Sonde misst **null**. Die Ladungen sitzen außen auf der Hülle, und das Material, das ich herausnehme, war vorher sowieso feldfrei und ungeladen. Also ändert sich an der Ladungsverteilung nichts. Nutzen kann man das als **Faraday-Käfig**, um empfindliche Messgeräte oder Leitungen abzuschirmen. Auch im Auto ist man deshalb bei einem Blitzschlag recht gut geschützt.\n\nEine kurze Frage dazu: Ein Käfig aus Gitter hat ja Löcher. Warum schirmt er trotzdem ab?",
+   "coach": [
+    "**Alle drei Punkte sind richtig.** Vor allem dein Argument zum Hohlraum trägt: Du nimmst nur feldfreies, ungeladenes Material heraus, also ändert sich nichts. Das gilt im Idealfall für eine geschlossene Hülle ohne Ladung darin.\n\n**Zu deiner Frage mit dem Gitter:** Die Ladungen auf den Stäben verschieben sich auch hier so, dass sie dem äußeren Feld entgegenwirken. Die meisten Feldlinien enden auf den Stäben. Durch die Maschen „quillt“ das Feld nur ein Stück weit hinein, ungefähr in der Größenordnung der Maschenweite, und wird nach innen sehr schnell schwächer. Ein paar Maschenweiten hinter dem Gitter ist fast nichts mehr übrig. Die Abschirmung ist also nicht perfekt, aber bei engen Maschen sehr gut. Bei elektromagnetischen Wellen muss die Masche deutlich kleiner als die Wellenlänge sein. Deshalb hält das Lochgitter in der Mikrowellentür die Mikrowellen zurück, während Licht hindurchkommt.\n\n**Es fehlt noch die Spitze.** Ein positiv geladener Metallkörper hat die Form eines Tropfens: links dick und rund, rechts spitz zulaufend. Er steht allein, weit weg von anderen Dingen.\n\n1. Beschreibe oder skizziere das Feldlinienbild außen. Wie verlaufen die Linien an der Oberfläche, und wo liegen sie am dichtesten?\n2. Eine kleine Probeladung sitzt einmal dicht an der Spitze und einmal im gleichen Abstand vor dem runden Ende. Wo ist die Kraft größer?\n3. **Warum** ist das so? Erkläre es damit, wie sich die Ladungen auf dem Metall gegenseitig abstoßen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Feldlinienbild**\nDie Linien starten auf der Oberfläche, weil der Körper positiv ist, und laufen nach außen weg. Sie stehen überall **senkrecht** auf der Oberfläche, auch an der Spitze, sonst würden sich die Ladungen noch entlang der Oberfläche verschieben. Im Metall sind keine Linien.\n\nAm **dichtesten** liegen sie an der Spitze rechts, vor dem runden Ende links sind die Abstände größer. Weit weg sieht das Ganze fast wie das radiale Feld einer Punktladung aus.\n\n**2. Kraft auf die Probeladung**\nDicht an der **Spitze** ist die Kraft größer. Dort liegen die Linien dichter, also ist E größer und damit auch F = q·E.\n\n**3. Warum?**\nDie Ladungen stoßen sich ab und verschieben sich, bis **entlang der Oberfläche** keine resultierende Kraft mehr wirkt. Nur dieser Anteil kann sie bewegen, der Anteil senkrecht nach außen nicht, weil sie das Metall nicht verlassen.\n\n- Auf einer flachen oder schwach gekrümmten Stelle wirkt die Abstoßung der Nachbarn fast ganz entlang der Oberfläche. Sie drücken sich also stark auseinander.\n- An der Spitze biegt sich die Oberfläche stark weg. Die Kraft eines Nachbarn zeigt dort zu einem großen Teil senkrecht aus der Oberfläche heraus, und nur ein kleinerer Teil schiebt entlang der Oberfläche.\n\nDeshalb können die Ladungen an der Spitze enger zusammensitzen. Die Ladung pro Fläche ist dort größer, und damit ist auch das Feld direkt davor stärker.",
+   "coach": [
+    "**Richtig, und gut erklärt.** Die Linien stehen überall senkrecht auf der Oberfläche, an der Spitze liegen sie am dichtesten, und dort ist auch die Kraft auf die Probeladung größer. Der Kern deiner Begründung ist genau der richtige: Nur der Kraftanteil **längs** der Oberfläche kann Ladungen verschieben. Deshalb dürfen sie an der Spitze enger sitzen.\n\nDamit ist **„Feldlinienbilder von Ladungs- und Leiteranordnungen deuten“** aus meiner Sicht geschafft und als gemeistert gespeichert. Gezeigt hast du das am Dipol, an der Metallkugel, am Hohlraum und an der Spitze.\n\nAls Nächstes käme die **Prüfungsaufgabe „Welche Kraft meldet die Feldsonde?“**. Darin geht es um einen Messort, ein Gesamtfeld, Feldlinienbilder und Abschirmung. Sie läuft wie eine kleine Klausur: Du bearbeitest alles allein, gibst einmal vollständig ab und bekommst erst danach Rückmeldung. Halte am besten Stift und Papier bereit.\n\n**Wollen wir mit der Prüfungsaufgabe weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e7e55310-0f96-5da5-812d-ecbc1025b756"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Kraft meldet die Feldsonde?\n\n**Prüfungsaufgabe, maximal 15 Punkte.** Bearbeite alle Teile allein und gib sie zusammen **einmal** ab. Vorher bewerte und bespreche ich nichts. Skizzen kannst du als Foto schicken.\n\n---\n\nVerwende an der Messstation winzige Probeladungen, die das statische Feld praktisch unverändert lassen, und beschreibe deine Konstruktionen mit Kästchen oder einer Skizze.\n\n**A.** Eine einzelne gleichmäßig geladene Kugel übt im Mittelpunktabstand 28 mm auf −7,5 nC eine Kraft von 1080 nN radial nach außen aus. An welchem Mittelpunktabstand beträgt das Feld 64 N/C? Beide Punkte liegen außen. Erkläre den Abstand mit der Verteilung der Feldlinien im Raum und erschließe das Vorzeichen der Kugel.\n\n**B.** Zwei andere kleine Kugeln wirken wie feste Punktladungen. Vom Feldpunkt P aus liegt die positive vier Ortskästchen links und drei unten, die negative vier rechts und drei unten. Ihre einzelnen Feldbeträge in dieser Reihenfolge sind 65 N/C und 130 N/C. Konstruiere beide Feldbeiträge und das Gesamtfeld in P mit 13 N/C je Pfeilkästchen. Gib dabei an, wo jeder Pfeil beginnt. Wohin wirkt dort die Kraft auf eine positive und auf eine negative Probe?\n\n**C.** In einem Dipolbild wird die Liniendichte überall nach derselben Regel dargestellt. Bei H läuft eine Linie steil nach links oben zum Minuspol. Bei K läuft sie fast waagerecht nach links, die benachbarten Linien liegen dort weiter auseinander. Ein Elektron (negativ geladen) fliegt bei H gerade nach rechts. Prüfe die Vorhersage, es werde nun auf der eingezeichneten Linie bis K laufen. Vergleiche dazu die elektrische Kraft auf dieselbe Ladung an den beiden Orten.\n\n**D.** Eine geschlossene, ungeladene Metallhülle steht in einem Feld, das vorher überall gleich stark war und nach rechts zeigte. In ihrem leeren Hohlraum liegt ein empfindlicher Messpunkt. Im Entwurf laufen die Feldlinien durch die Wand und streifen schräg an der Außenseite entlang. Zeichne ein berichtigtes Feldlinienbild für außen, die Oberfläche und innen oder beschreibe es genau. Trage die Vorzeichen der Ladungen auf der Hülle ein. Begründe mit diesen Ladungen, ob die Hülle den Messpunkt schützt, und nenne zwei Zeichenregeln, die dein Bild einhält.\n\n**E.** Eine andere Hülle ist positiv geladen und trägt außen eine Spitze. Im räumlichen Modell durchsetzen sieben Feldlinien ein kleines Flächenstück von 0,30 mm² an der Spitze. An einer breiten Wölbung durchsetzen vierzehn Linien 1,20 mm². Beide Flächen stehen dicht über dem Metall quer zum Feld. Innerhalb jedes Stücks gilt das Feld als gleichförmig. Jemand empfiehlt für eine möglichst geringe Kraft die Spitze, weil dort weniger Linien gezählt wurden. Prüfe die Wahl anhand der Zahlen und gib die Kraftrichtung auf eine positive Probe an der positiv geladenen Spitze an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1730c01d-8c85-57df-b031-c11e2a0511b1"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Abstand für 64 N/C**\n\n- Feld bei 28 mm: E = F/|q| = 1080 nN / 7,5 nC = 144 N/C.\n- Bei einer gleichmäßig geladenen Kugel gehen die Feldlinien außen radial und gleichmäßig in alle Richtungen. Dieselbe Anzahl Linien verteilt sich auf eine Kugelfläche 4πr², also nimmt die Liniendichte und damit E mit 1/r² ab.\n- 144 · (28 mm)² = 64 · r², also r = 28 mm · √(144/64) = 28 mm · 1,5 = **42 mm**.\n- Kontrolle: 144 / 1,5² = 64.\n- Vorzeichen: Die negative Probe wird nach außen gedrückt, also abgestoßen. Die Kugel ist deshalb **negativ** (das Feld zeigt radial nach innen).\n\n**B. Gesamtfeld in P** (1 Pfeilkästchen ≙ 13 N/C)\n\nAlle Koordinaten zähle ich von P aus, nach rechts und oben positiv.\n\n- Die positive Kugel sitzt bei (−4 | −3). Ihr Feld in P zeigt von ihr weg, in Richtung (4 | 3). Die Länge ist 65/13 = 5 Kästchen, E₊ geht also **von P** nach (4 | 3).\n- Die negative Kugel sitzt bei (4 | −3). Ihr Feld zeigt zu ihr hin, in Richtung (4 | −3). Die Länge ist 130/13 = 10 Kästchen, E₋ geht also **von P** nach (8 | −6).\n- Parallelogramm: An die Spitze von E₊ zeichne ich gestrichelt eine Kopie von E₋, an die Spitze von E₋ eine Kopie von E₊. Beide treffen sich bei (12 | −3).\n- Das Gesamtfeld geht **von P** nach (12 | −3).\n- E = 13 N/C · √(12² + 3²) = 13 · √153 N/C ≈ **161 N/C**, etwa 14° unter der Waagerechten nach rechts (tan α = 3/12).\n- Kraft auf eine positive Probe: in Feldrichtung, **nach rechts, leicht unten** (14°).\n- Kraft auf eine negative Probe: entgegengesetzt, **nach links, leicht oben** (14°).\n\n**C. Elektron im Dipolfeld**\n\n- Bei H zeigt das Feld (Tangente) steil nach links oben. Die Kraft auf das Elektron ist entgegengesetzt, also **steil nach rechts unten**.\n- Bei K zeigt das Feld fast waagerecht nach links, die Kraft also fast waagerecht **nach rechts**.\n- Die Linien liegen bei K weiter auseinander, also ist E_K < E_H. Bei gleicher Ladung ist damit F_K < F_H.\n- Die Vorhersage ist **falsch**. Das Elektron fliegt bei H nach rechts und wird nach rechts unten beschleunigt, seine Bahn krümmt sich also nach unten. Es läuft nicht entlang der Linie nach links oben zum Minuspol. Eine Feldlinie gibt die Richtung der Kraft an (bei negativer Ladung umgekehrt), sie ist nicht die Flugbahn.\n\n**D. Metallhülle im Feld**\n\nBerichtigtes Bild:\n- Weit weg von der Hülle verlaufen die Linien parallel, in gleichen Abständen, nach rechts.\n- In der Nähe biegen sie zur Hülle hin. Links **enden** sie senkrecht auf der Oberfläche, dort sitzen **negative** Ladungen (− − −).\n- Rechts **starten** sie wieder senkrecht, dort sitzen **positive** Ladungen (+ + +).\n- Oben und unten laufen weiter entfernte Linien leicht gebogen an der Hülle vorbei, ohne sie schräg zu streifen.\n- In der Metallwand und im Hohlraum sind **keine** Linien.\n\nBegründung: Das äußere Feld verschiebt die Elektronen nach links, rechts bleibt positive Ladung zurück. Die Hülle bleibt insgesamt ungeladen. Die Verschiebung läuft so lange, bis das Feld dieser Ladungen das äußere Feld im Metall genau aufhebt. Auch im leeren Hohlraum ist das Gesamtfeld null, denn bei einer massiven Kugel wäre innen alles feldfrei und ungeladen, und dieses Material zu entfernen ändert nichts. Der Messpunkt ist also **geschützt** (vor diesem statischen Feld, bei geschlossener Hülle ohne Ladung innen).\n\nZwei Zeichenregeln:\n1. Feldlinien stehen senkrecht auf der Leiteroberfläche.\n2. Sie beginnen an positiven und enden an negativen Ladungen (oder kommen aus dem Unendlichen bzw. gehen dorthin). Außerdem kreuzen sie sich nicht.\n\n**E. Spitze oder Wölbung**\n\n- Spitze: 7 / 0,30 mm² ≈ 23,3 Linien je mm².\n- Wölbung: 14 / 1,20 mm² ≈ 11,7 Linien je mm².\n- Die Feldstärke ist proportional zur Liniendichte, nicht zur bloßen Anzahl. An der Spitze ist E also doppelt so groß, und bei gleicher Probe auch die Kraft.\n- Die Empfehlung ist **falsch**. Für eine möglichst kleine Kraft nimmt man die **breite Wölbung**.\n- Kraftrichtung auf eine positive Probe an der Spitze: **von der Spitze weg nach außen**, senkrecht zur Oberfläche.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 15 von 15 Punkten: bestanden 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Abstand | 3/3 | 144 N/C, 1/r² aus der Verteilung der Linien auf Kugelflächen begründet, r = 42 mm, Kugel negativ |\n| **B** Gesamtfeld | 3/3 | Beide Pfeile ab P, richtige Längen (5 und 10 Kästchen), Diagonale nach (12 \\| −3), entgegengesetzte Kräfte |\n| **C** Elektron | 3/3 | Kräfte nach Richtung und Stärke verglichen, Feldlinie klar von der Flugbahn unterschieden |\n| **D** Metallhülle | 3/3 | Linien senkrecht, innen feldfrei, Ladungsvorzeichen richtig, Schutz begründet, zwei Regeln genannt |\n| **E** Spitze | 3/3 | Liniendichte statt Anzahl verglichen (Faktor 2), Kraftrichtung angegeben |\n\nDeine Lösung stimmt in allen Ergebnissen mit der Musterlösung überein. Besonders stark ist der Satz in C: Die Linie zeigt die Kraftrichtung (beim Elektron umgekehrt), **nicht die Bahn**. Die Geschwindigkeit, die das Elektron schon mitbringt, bestimmt den Weg mit.\n\nDie Prüfung ist damit aus meiner Sicht gemeistert und gespeichert. Es ist deine erste bestandene Pflichtprüfung.\n\nAls Nächstes käme **„Arbeit, Spannung und Potenzial im E-Feld“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+      "expectedStateVersion": 17,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1730c01d-8c85-57df-b031-c11e2a0511b1"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 19.7
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arbeit, Spannung und Potenzial im E-Feld\n\nBisher ging es um **Kräfte** an einem Ort. Jetzt fragen wir, was mit der **Energie** passiert, wenn sich eine Ladung von einem Ort zu einem anderen bewegt.\n\n**Die Grundidee** ist ähnlich wie bei der Höhe im Schwerefeld:\n\n- Das **Potenzial φ** ist die potenzielle Energie pro Ladung, gemessen ab einem frei gewählten Nullpunkt. Einheit: 1 V = 1 J/C.\n- Die **Spannung** von A nach B ist die Differenz, immer **Ende minus Anfang**: U = φ_B − φ_A.\n\n**Deine erste Überlegung:** Zwischen zwei großen Platten zeigt ein homogenes Feld **nach rechts**. Punkt B liegt 3 cm rechts von A, die Feldstärke ist 400 V/m. Eine Ladung von +2 nC bewegt sich von A nach B.\n\n1. Verrichtet das Feld dabei positive oder negative Arbeit? Wird die potenzielle Energie größer oder kleiner?\n2. Welcher Punkt hat das höhere Potenzial, und wie groß ist die Spannung mit Vorzeichen?\n3. Wie groß ist die Arbeit des Feldes?\n\nRate ruhig, wo du unsicher bist. Wenn du erst eine ausführlichere Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "baa2bf3c-798a-5ec3-a667-031bf062d96c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2
+   }
+  }
+ ]
+}

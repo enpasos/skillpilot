@@ -1,0 +1,1001 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "69fc1b90-dbab-5787-9eb9-c40f3d9bf94d",
+ "label": "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+ "title": "Den Verlauf einer Polynomschar vollständig untersuchen",
+ "taskId": "312f559e-09c3-5b7f-be76-4968a70277fb",
+ "contentSha256": "sha256:27f25df747e7cfa2c2b4f114bbd43f7c216765d5071ca31b97679da97766ac7b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "relative-spread-as-sample-size-increases",
+   "justifying-the-fundamental-theorem-of-calculus",
+   "the-natural-logarithm-as-an-antiderivative",
+   "volume-of-a-solid-of-revolution",
+   "relative-positions-of-two-planes",
+   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+   "integrals-of-a-family-of-polynomials",
+   "choosing-a-family-of-functions-to-model-a-flash-of-light",
+   "net-change-with-exponentially-damped-rates"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:b924f9d0d05f74e0931f7e0c42bf389ce06b491d6b3ae17d2ee5616bfcee0640",
+   "sha256": "sha256:2c544ed66ab920c3017ae0032511d3380dc9660518fb9a7ee90e0b2a7bcc9491",
+   "bytes": 323119,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 180,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 61,
+   "firstGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 60
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+     "completed": true,
+     "turn": 63,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+     "completed": true,
+     "turn": 68,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 65,
+   "conversation": 11,
+   "stoppedAtGoalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 66,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "312f559e-09c3-5b7f-be76-4968a70277fb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:3282f7cc52bdce59fc3257fd4c3e29f73d7dce1f0696c682cbaff2d580e6353f",
+    "rubricRevision": "sha256:c6a7665af5269f825e2b2bc1a1309dfcd9ddf7008e2fe78a388f01c4f6f1da6c",
+    "fingerprint": "sha256:0dc4cb1cd36181bc505a41fa859bae9c6435570b887a6e0416d8939da838fedd",
+    "passedAt": "2026-12-25T20:07:15.439446Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 69,
+   "taskCoverage": 1,
+   "handedInTurn": 70,
+   "evaluatedInTurn": 70,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 70,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 70,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:3282f7cc52bdce59fc3257fd4c3e29f73d7dce1f0696c682cbaff2d580e6353f",
+    "rubricRevision": "sha256:c6a7665af5269f825e2b2bc1a1309dfcd9ddf7008e2fe78a388f01c4f6f1da6c",
+    "fingerprint": "sha256:0dc4cb1cd36181bc505a41fa859bae9c6435570b887a6e0416d8939da838fedd",
+    "passedAt": "2026-12-25T20:07:15.439446Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+   "toTitle": "Integrale ganzrationaler Funktionenscharen berechnen",
+   "to": {
+    "block": "integrals-of-a-family-of-polynomials",
+    "unitId": "cdda295b-ecf3-5f18-99b6-0c43142c251b"
+   },
+   "turn": 71,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 60,
+   "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 69,
+   "goalId": "312f559e-09c3-5b7f-be76-4968a70277fb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 71,
+   "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:04:54.288Z",
+   "endedAt": "2026-12-25T20:05:58.457Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:05:59.141Z",
+   "endedAt": "2026-12-25T20:07:32.513Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fcf9af67-7abd-5f69-a22a-b436297d44c5": "Ganzrationale Funktionenscharen untersuchen",
+  "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99": "Parameterbereiche für Lösungsexistenz analysieren (LK)",
+  "312f559e-09c3-5b7f-be76-4968a70277fb": "Wann entstehen zwei Mulden?",
+  "d144a855-9139-55c7-a801-e8b85dab5f01": "Integrale ganzrationaler Funktionenscharen berechnen",
+  "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01": "Sachsituationen mit einer erweiterten Funktionsklasse modellieren"
+ },
+ "cost": {
+  "coachUsd": 0.5962,
+  "learnerUsd": 0.1125,
+  "totalUsd": 0.7087
+ },
+ "startedAt": "2026-12-25T20:04:54.288Z",
+ "finishedAt": "2026-12-25T20:07:32.513Z",
+ "transcript": [
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ganzrationale Funktionenscharen untersuchen\n\nDie Leitfrage ist: **Was ändert sich am Graphen, wenn du den Parameter verstellst, und was bleibt immer gleich?**\n\n**Was geschieht an der flachen Stelle?**\n\nFür reelle $a$ und $x$ gilt $f_a(x)=x^3(x-a)$.\n\n1. Beschreibe den Graphen von links nach rechts für $a>0$, für $a<0$ und für $a=0$.\n2. Bestimme die Nullstellen, Extrem- und Wendepunkte mit ihren Höhen.\n3. Die Tangente im Ursprung ist waagerecht. Zeigt das ein Extremum an? Begründe.\n4. Welche Eigenschaften hängen von $a$ ab, und welche bleiben für alle $a$ erhalten?\n\nDu kannst auch erst eine Idee oder einen Teil schreiben. Wenn du zuerst eine Erklärung an einem anderen Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ganzrationale Funktionenscharen untersuchen\n\nEine Funktionenschar ist eine ganze Familie von Graphen, gesteuert durch einen Parameter. Die spannende Frage ist: **Was ändert sich mit dem Parameter, und was bleibt immer gleich?**\n\n**Aufgabe: Was geschieht an der flachen Stelle?**\n\nFür reelle $a$ und $x$ gilt\n\n$$f_a(x)=x^3(x-a)$$\n\nBeschreibe den Graphen von links nach rechts für $a>0$, $a<0$ und $a=0$. Bestimme dabei:\n\n- die Nullstellen,\n- die Extrem- und Wendepunkte,\n- und begründe, ob die waagerechte Tangente im Ursprung ein Extremum anzeigt.\n\nDu kannst auch schrittweise vorgehen, zum Beispiel zuerst mit den Nullstellen und $f_a'(x)$. Wenn du an diesem Ziel schon gearbeitet hast, schreib kurz dazu, was du bereits gelöst hast. Und wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe mit f_a(x) = x⁴ − ax³ gerechnet.\n\n**Nullstellen:** x³(x − a) = 0 ergibt x = 0 (dreifach) und x = a (einfach). Für a = 0 ist x = 0 eine vierfache Nullstelle.\n\n**Ableitungen:**\nf'(x) = 4x³ − 3ax² = x²(4x − 3a)\nf''(x) = 12x² − 6ax = 6x(2x − a)\n\n**Extrema:** f'(x) = 0 bei x = 0 und x = 3a/4.\nFür a ≠ 0 gilt:\n- Bei x = 0 ist die Tangente waagerecht, aber es ist **kein Extremum**. x² ist nie negativ und (4x − 3a) ist nahe 0 ungefähr −3a, also wechselt f' dort das Vorzeichen nicht.\n- Bei x = 3a/4 wechselt f' von − nach +, also liegt dort ein Tiefpunkt T(3a/4 | −27a⁴/256).\n\n**Wendepunkte:** f''(x) = 0 bei x = 0 und x = a/2. Beides sind einfache Nullstellen von f'', also wechselt das Vorzeichen.\n- W₁(0 | 0) ist wegen der waagerechten Tangente ein Sattelpunkt.\n- W₂(a/2 | −a⁴/16)\n\n**Verlauf** (für x → ±∞ geht f immer gegen +∞):\n- **a > 0:** Der Graph fällt linksgekrümmt bis zum Sattelpunkt im Ursprung, fällt dann rechtsgekrümmt weiter bis x = a/2, ist ab da wieder linksgekrümmt, erreicht bei 3a/4 den Tiefpunkt und steigt durch die Nullstelle a.\n- **a < 0:** Der Graph fällt durch die Nullstelle a bis zum Tiefpunkt bei 3a/4, steigt linksgekrümmt bis a/2, dann rechtsgekrümmt bis zum Sattelpunkt im Ursprung und danach linksgekrümmt weiter. Er ist das Spiegelbild zum Fall a > 0 an der y-Achse.\n- **a = 0:** f(x) = x⁴. Hier ist (0 | 0) ein **Tiefpunkt**, weil f' = 4x³ von − nach + wechselt. Wendepunkte gibt es keine, denn f'' = 12x² wechselt das Vorzeichen nicht.\n\n**Kurze Probe** mit a = 4: T(3 | −27), und f(3) = 27 · (−1) = −27 passt.\n\nDie waagerechte Tangente im Ursprung allein sagt also nichts: Für a ≠ 0 ist es ein Sattelpunkt, für a = 0 ein Tiefpunkt.",
+   "coach": [
+    "**Diese Aufgabe hast du vollständig und richtig gelöst.** Nullstellen, Extrem- und Wendepunkte stimmen samt Höhen, und der Verlauf passt für alle drei Fälle. Besonders gut ist, dass du mit dem Vorzeichenwechsel begründest, warum die waagerechte Tangente allein nichts entscheidet, und dass du den Grenzfall a = 0 getrennt behandelst.\n\nFür das ganze Lernziel fehlt mir noch eines: an einer Schar die **Symmetrie** jedes einzelnen Graphen nachzuweisen und klar zu trennen, **was vom Parameter abhängt und was erhalten bleibt**.\n\n**Neue Aufgabe:** Für reelle $a$ und $x$ gilt\n\n$$g_a(x)=x^4-2ax^2$$\n\n1. Welche Symmetrie haben die Graphen? Weise sie nach.\n2. Wie verhält sich $g_a$ für $x\\to\\pm\\infty$? Begründe, warum der Parameter daran etwas ändert oder nicht.\n3. Wie viele Extremstellen gibt es, und welcher Art sind sie, je nach $a$?\n4. Fasse in ein bis zwei Sätzen zusammen, welche dieser Eigenschaften für alle $a$ gleich bleiben und welche nicht.\n\nWendepunkte und eine komplette Verlaufsbeschreibung brauchst du diesmal nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Symmetrie**\ng_a(−x) = (−x)⁴ − 2a(−x)² = x⁴ − 2ax² = g_a(x)\n\nDas gilt für alle x und alle a, also ist jeder Graph achsensymmetrisch zur y-Achse.\n\n**2. Verhalten für x → ±∞**\ng_a(x) = x⁴ · (1 − 2a/x²)\n\nDie Klammer geht gegen 1 und x⁴ gegen +∞, also gilt g_a(x) → +∞ auf beiden Seiten. Der Parameter ändert daran nichts, weil er nur beim x²-Term steht und x⁴ schneller wächst.\n\n**3. Extremstellen**\ng'(x) = 4x³ − 4ax = 4x(x² − a)\ng''(x) = 12x² − 4a\n\n- **a > 0:** g'(x) = 0 bei x = 0 und x = ±√a, also drei Extremstellen.\n  - g''(0) = −4a < 0, also Hochpunkt H(0 | 0).\n  - g''(±√a) = 8a > 0, also Tiefpunkte T(±√a | −a²).\n- **a < 0:** x² − a > 0, also nur x = 0. Wegen g''(0) = −4a > 0 ist (0 | 0) ein Tiefpunkt.\n- **a = 0:** g(x) = x⁴, g''(0) = 0 hilft hier nicht. g' = 4x³ wechselt aber von − nach +, also ist (0 | 0) ein Tiefpunkt.\n\nProbe mit a = 1: g(1) = 1 − 2 = −1 = −a² passt.\n\n**4. Zusammenfassung**\nFür alle a gleich sind die Achsensymmetrie, das Verhalten g → +∞, der Punkt (0 | 0) auf dem Graphen und die waagerechte Tangente dort. Vom Parameter hängen die Anzahl der Extremstellen (eine für a ≤ 0, drei für a > 0), die Art der Stelle x = 0 (Tief- oder Hochpunkt) sowie Lage und Tiefe der seitlichen Tiefpunkte ab.",
+   "coach": [
+    "**Alles richtig, und damit ist dieses Lernziel aus meiner Sicht gemeistert und gespeichert.** 🎉\n\n- **Symmetrie:** Du hast g_a(−x) = g_a(x) allgemein für alle a nachgewiesen.\n- **Unendlichkeit:** Durch das Ausklammern von x⁴ ist klar begründet, warum a am Verhalten nichts ändert.\n- **Extrema:** Die Fallunterscheidung ist vollständig. Du hast auch erkannt, dass g''(0) = 0 bei a = 0 nichts entscheidet, und dann den Vorzeichenwechsel genutzt.\n- **Zusammenfassung:** Du trennst sauber zwischen dem, was bleibt, und dem, was vom Parameter abhängt.\n\nAls Nächstes schlage ich **„Parameterbereiche für Lösungsexistenz analysieren (LK)“** vor. Dabei begründest du, für welche Parameterwerte es eine geforderte Lösung überhaupt gibt. Sollen wir damit weitermachen, oder hast du noch Fragen zu den Scharen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 7
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Parameterbereiche für Lösungsexistenz analysieren (LK)\n\nBisher hast du untersucht, wie die Graphen zu einem gegebenen Parameter aussehen. Jetzt drehst du die Frage um: **Für welche Parameterwerte gibt es eine gewünschte Lösung, und wie viele?** Die Lösungen auszurechnen ist dabei nur der halbe Weg. Du musst begründen, für welchen ganzen Bereich sie existieren.\n\n**Aufgabe: Eine Höhe auf einer Halbgeraden**\n\nFür reelles $a$ wird\n\n$$f_a(x)=(x-a)^2+13$$\n\nnur auf der Halbgeraden $x\\ge0$ betrachtet. Bestimme alle Parameter, für die die Höhe $38$ an **genau einer** Stelle erreicht wird. Begründe beide Grenzen deines Bereichs.\n\nProbier es mit deinem ersten Ansatz. Wenn du lieber zuerst ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d144a855-9139-55c7-a801-e8b85dab5f01"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein vorheriges Lernziel zu den ganzrationalen Funktionenscharen ist gespeichert. Die neue Aufgabe zur Lösungsexistenz ist noch offen, du kannst sie beim nächsten Mal angehen.\n\nWenn du weitermachst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Frohe Weihnachten und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameterbereiche für Lösungsexistenz analysieren (LK)\n\nHier geht es nicht darum, *eine* Gleichung zu lösen. Du fragst: **Für welche Werte des Parameters gibt es überhaupt eine Lösung, und wie viele?** Ein kleines Beispiel ist $x^2 = a$: Für $a>0$ gibt es zwei Lösungen, für $a=0$ eine und für $a<0$ keine.\n\nProbier dich an dieser Aufgabe:\n\n> **Eine Höhe auf einer Halbgeraden**\n> Für reelles $a$ wird $f_a(x)=(x-a)^2+13$ nur auf der Halbgeraden $x\\ge0$ betrachtet. Bestimme alle Parameter, für die die Höhe $38$ an **genau einer** Stelle erreicht wird. Begründe beide Grenzen deines Bereichs.\n\nSchreib mir deinen Ansatz, auch wenn er noch unfertig ist. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d144a855-9139-55c7-a801-e8b85dab5f01"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Mein Ansatz:**\n\n(x − a)² + 13 = 38 ⇔ (x − a)² = 25 ⇔ x₁ = a − 5 oder x₂ = a + 5\n\nDie beiden Kandidaten sind immer verschieden. Zählen dürfen aber nur die mit x ≥ 0. Weil a − 5 < a + 5 ist, gibt es genau eine Lösung, wenn die größere zulässig ist und die kleinere nicht:\n\na + 5 ≥ 0 und a − 5 < 0, also **−5 ≤ a < 5**\n\n**Begründung der Grenzen:**\n- a = −5: Die Kandidaten sind x = −10 und x = 0. Nur x = 0 zählt, also genau eine Lösung. **−5 gehört dazu.**\n- a = 5: Die Kandidaten sind x = 0 und x = 10. Beide zählen, also zwei Lösungen. **5 gehört nicht dazu.**\n\n**Kontrolle:** Für a < −5 sind beide Kandidaten negativ (keine Lösung), für a > 5 sind beide positiv (zwei Lösungen). Bei a = 0 gibt es nur x = 5, das passt.",
+   "coach": [
+    "**Deine Lösung ist vollständig richtig.** Du hast erst beide Kandidaten bestimmt, dann die Bedingung $x\\ge0$ geprüft und beide Randfälle einzeln untersucht. Genau deshalb ist klar, warum $-5$ dazugehört und $5$ nicht: Am Rand liegt jeweils eine Stelle bei $x=0$, und die zählt mit.\n\nBisher ließ sich die Gleichung direkt auflösen. Jetzt kommt ein Fall, in dem das nicht so leicht geht und du mit dem **Verlauf des Graphen** argumentieren musst.\n\n> Gegeben ist die Schar $f_a(x)=x^3-3ax$ mit $x\\in\\mathbb{R}$ und reellem Parameter $a$.\n>\n> **a)** Wie oft erreicht der Graph die Höhe $16$, abhängig von $a$? Untersuche alle reellen $a$ und begründe die Anzahl.\n>\n> **b)** Für welche $a$ hat der Graph an mindestens einer Stelle zwischen $0$ und $1{,}5$ (beide Grenzen ausgeschlossen) eine waagerechte Tangente? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wie oft wird die Höhe 16 erreicht?**\n\nf_a′(x) = 3x² − 3a\n\n- **a < 0:** f_a′(x) > 0 überall, der Graph steigt streng monoton. Er läuft von −∞ bis +∞, also wird 16 **genau einmal** erreicht.\n- **a = 0:** f₀(x) = x³ ist auch streng monoton (nur ein Sattelpunkt bei 0), also **genau einmal**.\n- **a > 0:** f_a′(x) = 0 bei x = ±√a. Mit dem Vorzeichenwechsel von f_a′ folgt:\n  - Hochpunkt bei x = −√a mit f_a(−√a) = −a√a + 3a√a = 2a√a\n  - Tiefpunkt bei x = √a mit f_a(√a) = −2a√a\n\n  Der Tiefpunkt liegt unter 0, also sicher unter 16. Es kommt deshalb nur darauf an, wo der Hochpunkt liegt: 2a√a = 16 ⇔ a^(3/2) = 8 ⇔ a = 4.\n  - 0 < a < 4: Der Hochpunkt liegt unter 16. Nur der letzte steigende Ast erreicht 16, also **eine** Stelle.\n  - a = 4: Der Hochpunkt berührt 16, dazu kommt eine Stelle rechts, also **zwei** Stellen.\n  - a > 4: Der Hochpunkt liegt über 16. Jeder der drei monotonen Äste trifft 16 einmal, also **drei** Stellen.\n\n**Zusammen:** a < 4: eine Stelle; a = 4: zwei; a > 4: drei.\n\n**Kontrolle für a = 4:** x³ − 12x − 16 = (x + 2)²(x − 4), also x = −2 und x = 4. Das passt.\n\n**b) Waagerechte Tangente in 0 < x < 1,5**\n\nf_a′(x) = 0 ⇔ x² = a. Für x > 0 heißt das x = √a (nur möglich, wenn a > 0).\n\n0 < √a < 1,5 ⇔ **0 < a < 2,25**\n\n**Grenzen:** Bei a = 0 liegt die waagerechte Tangente bei x = 0, bei a = 2,25 liegt sie bei x = 1,5. Beide Stellen sind ausgeschlossen, also gehören beide Werte nicht dazu. Für a < 0 gibt es gar keine waagerechte Tangente.",
+   "coach": [
+    "**Beides ist vollständig richtig. Das Lernziel „Parameterbereiche für Lösungsexistenz analysieren“ ist damit gemeistert und gespeichert.**\n\n- **a)** Du hast $a\\le0$ und $a>0$ sauber getrennt, die Extremwerte berechnet und über die monotonen Äste begründet, warum es eine, zwei oder drei Stellen sind. Die Faktorisierung $(x+2)^2(x-4)$ ist eine schöne Kontrolle für den Grenzfall.\n- **b)** $0<a<2{,}25$ stimmt, und du hast beide Ränder und den Fall $a<0$ begründet.\n\nAls Nächstes passt die Prüfungsaufgabe **„Wann entstehen zwei Mulden?“**, die diese Einheit abschließt. Du bearbeitest sie allein, die Rückmeldung gibt es erst nach deiner vollständigen Abgabe.\n\nSollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "312f559e-09c3-5b7f-be76-4968a70277fb"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wann entstehen zwei Mulden?\n\nDas ist eine Prüfungsaufgabe mit **maximal 15 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gibt es keine Hinweise oder Zwischenkontrollen.\n\n---\n\nDie ganzrationale Schar $f_p(x)=x^6+3px^2$ ist für alle reellen Stellen $x$ und Parameter $p$ definiert.\n\n**A.** Der Ursprung gehört zu jeder Kurve. Wie verändert sich die Zahl ihrer gemeinsamen Punkte mit der waagerechten Achse? Leite die Stellen her und beschreibe Symmetrie und Verlauf beider Enden.\n\n**B.** Beschreibe, wie die Kurve von links nach rechts durch ihre Extrempunkte läuft. Bestimme deren Lage und Höhe für alle Parameter und begründe den Formwechsel auch für den Übergangswert selbst.\n\n**C.** Ein Vorschlag lautet, jede Nullstelle der zweiten Ableitung als Wendestelle einzutragen. Prüfe den Vorschlag an der ganzen Schar und gib die tatsächlichen Wendepunkte an.\n\n**D.** Eine waagerechte Linie liegt auf der Höhe $-54$. Für welche Parameter trifft sie die Kurve an genau vier verschiedenen Stellen? Begründe den ganzen Bereich und kläre, was an seiner Grenze passiert.\n\n**E.** Rechts vom Ursprung soll die Kurve eine Stelle mit waagerechter Tangente haben. Im offenen Abschnitt $2<x<3$ kann die Kurve jedoch nicht beobachtet werden. Für welche Parameter liegt mindestens eine solche Stelle im sichtbaren Bereich? Begründe, welche Randwerte dazugehören."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "312f559e-09c3-5b7f-be76-4968a70277fb",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "312f559e-09c3-5b7f-be76-4968a70277fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d144a855-9139-55c7-a801-e8b85dab5f01"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "312f559e-09c3-5b7f-be76-4968a70277fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\nf_p(x) = x⁶ + 3px²\n\n**A. Nullstellen, Symmetrie, Enden**\n\nf_p(x) = x²(x⁴ + 3p) = 0 ⇔ x = 0 oder x⁴ = −3p\n\n- **p > 0:** x⁴ = −3p ist unlösbar. Es gibt **einen** gemeinsamen Punkt, x = 0 (doppelte Nullstelle).\n- **p = 0:** f₀(x) = x⁶. Es gibt **einen** Punkt, x = 0 (sechsfache Nullstelle).\n- **p < 0:** Es gibt **drei** Punkte: x = 0 und x = ±⁴√(−3p).\n\n**Symmetrie:** f_p(−x) = f_p(x), also achsensymmetrisch zur y-Achse.\n**Enden:** x⁶ dominiert, also f_p(x) → +∞ für x → −∞ und für x → +∞.\n\n**B. Extrempunkte**\n\nf_p′(x) = 6x⁵ + 6px = 6x(x⁴ + p)\n\n- **p > 0:** Nur x = 0, denn x⁴ + p > 0. f′ wechselt von − nach +. Die Kurve fällt und steigt dann, mit **Tiefpunkt (0 | 0)**.\n- **p = 0:** f′ = 6x⁵ wechselt ebenfalls von − nach +. Es bleibt **Tiefpunkt (0 | 0)**, nur besonders flach. f″(0) = 0 entscheidet hier nichts, deshalb argumentiere ich mit dem Vorzeichenwechsel.\n- **p < 0:** Sei q = ⁴√(−p). Die kritischen Stellen sind −q, 0 und q.\n\n| Bereich | x < −q | −q < x < 0 | 0 < x < q | x > q |\n|---|---|---|---|---|\n| f′ | − | + | − | + |\n\nAlso Tiefpunkt, Hochpunkt, Tiefpunkt (zwei Mulden).\nMit p = −q⁴ ist f(±q) = q⁶ − 3q⁶ = −2q⁶.\n\n**Tiefpunkte (±⁴√(−p) | −2(−p)^(3/2))**, **Hochpunkt (0 | 0)**\n\n**Formwechsel:** Für p ≥ 0 gibt es eine Mulde. Bei p = 0 ist q = 0, die drei Stellen fallen zusammen. Für p < 0 wird aus dem Ursprung ein Hochpunkt, und es entstehen zwei Mulden.\n\n**C. Wendepunkte**\n\nf_p″(x) = 30x⁴ + 6p = 6(5x⁴ + p)\n\nDer Vorschlag ist **falsch**, denn eine Nullstelle von f″ reicht nicht, f″ muss dort das Vorzeichen wechseln.\n\n- **p > 0:** f″ > 0, keine Wendepunkte.\n- **p = 0:** f″(0) = 0, aber f″ = 30x⁴ ≥ 0 wechselt das Vorzeichen nicht. **Kein Wendepunkt** (Gegenbeispiel zum Vorschlag).\n- **p < 0:** Sei w = ⁴√(−p/5). f″ wechselt bei −w von + nach − und bei w von − nach +. Beides sind Wendestellen.\n\nHöhe: f(±w) = w²(w⁴ + 3p) = w² · (14p/5)\n\n**Wendepunkte (±⁴√(−p/5) | (14p/5) · √(−p/5))**\n\n**D. Vier Schnittpunkte mit y = −54**\n\nFür p ≥ 0 ist f_p ≥ 0, also gibt es keinen Schnittpunkt. Für p < 0 sind die Tiefpunkte entscheidend:\n\n−2(−p)^(3/2) < −54 ⇔ (−p)^(3/2) > 27 ⇔ **p < −9**\n\nBegründung: Dann liegt −54 zwischen der Tiefpunkthöhe und dem Hochpunkt (0), und die Enden gehen nach +∞. Jeder der vier monotonen Äste trifft die Höhe also genau einmal.\n\n- **p = −9:** Die Linie berührt nur die beiden Tiefpunkte bei x = ±√3, also **zwei** Stellen. −9 gehört nicht dazu. Probe: 27 − 27 · 3 = −54 ✓\n- **−9 < p < 0:** Die Tiefpunkte liegen über −54, also kein Schnittpunkt.\n\n**E. Waagerechte Tangente rechts vom Ursprung, sichtbar**\n\nRechts vom Ursprung gibt es eine solche Stelle nur für p < 0, nämlich x = ⁴√(−p). Unsichtbar ist sie genau für 2 < x < 3. Sichtbar heißt also:\n\n0 < ⁴√(−p) ≤ 2 oder ⁴√(−p) ≥ 3\n\n**p ∈ (−∞; −81] ∪ [−16; 0)**\n\n- p = −16 gehört dazu: x = 2 liegt nicht im offenen Abschnitt.\n- p = −81 gehört dazu: x = 3 liegt ebenfalls nicht darin.\n- p = 0 gehört nicht dazu: Die einzige waagerechte Tangente liegt bei x = 0, also nicht rechts vom Ursprung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Die Prüfung „Wann entstehen zwei Mulden?“ ist damit gemeistert und gespeichert. Stark gearbeitet!\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Achsenpunkte | 3/3 | Faktorisiert, alle Parameterfälle unterschieden, Symmetrie und beide Enden beschrieben. |\n| **B** Extrempunkte | 3/3 | Vorzeichenfolge von $f_p'$ richtig, auch bei $p=0$, und Höhen korrekt berechnet. |\n| **C** Wendepunkte | 3/3 | Den Vorschlag mit $p=0$ widerlegt und die Höhen der Wendepunkte bestimmt. |\n| **D** Höhe $-54$ | 3/3 | $p<-9$ über die vier monotonen Äste begründet, Grenzfall mit zwei Stellen geklärt. |\n| **E** Sichtbare Tangente | 3/3 | $(-\\infty;-81]\\cup[-16;0)$ mit allen Randwerten richtig begründet. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein, auch wenn sie teils anders geschrieben sind. Deine Tiefpunkthöhe $-2(-p)^{3/2}$ ist für $p<0$ dasselbe wie $2p\\sqrt{-p}$.\n\nBesonders gut war, dass du bei $p=0$ nicht allein mit $f''(0)=0$ argumentiert hast, sondern mit dem Vorzeichenwechsel. Dieser Test entscheidet in B (Tiefpunkt) und in C (kein Wendepunkt).\n\nAls Nächstes wäre **„Integrale ganzrationaler Funktionenscharen berechnen“** dran. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "312f559e-09c3-5b7f-be76-4968a70277fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "312f559e-09c3-5b7f-be76-4968a70277fb",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "312f559e-09c3-5b7f-be76-4968a70277fb",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d144a855-9139-55c7-a801-e8b85dab5f01"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 16.6
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Integrale ganzrationaler Funktionenscharen berechnen\n\nDie Idee: Beim Integrieren nach $x$ bleibt der Parameter eine feste Zahl. Er kann aber auch in den **Grenzen** stecken, sodass sich mit ihm die ganze Fläche verändert. Bei $\\int_0^a x\\,\\mathrm dx=\\frac{a^2}{2}$ ist zum Beispiel die obere Grenze selbst der Parameter.\n\nProbier dich an dieser Aufgabe:\n\n> **Ein Bogen unter einer Geraden**\n> Die Gerade $y=c$ mit $c>0$ begrenzt zusammen mit dem Graphen von $f_c(x)=\\dfrac{x^2}{c}$ eine Fläche.\n>\n> 1. Berechne ihren Inhalt in Abhängigkeit von $c$.\n> 2. Für welchen Parameter hat sie den Inhalt $75$?\n> 3. Begründe, weshalb eine Verdopplung des Parameters den Inhalt hier nicht verachtfacht.\n\nSchreib mir deinen Weg auf. Wenn du lieber zuerst ein vorgerechnetes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  }
+ ]
+}

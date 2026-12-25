@@ -1,0 +1,811 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "02d73c26-9dc0-5e9d-9023-9d5dfa7effef",
+ "label": "the-velocity-of-an-oscillating-object",
+ "title": "Die Geschwindigkeit einer Schwingung",
+ "taskId": "8eb159d7-7e21-594f-8227-4eba19dfceea",
+ "contentSha256": "sha256:1fff1c5b4b6bfb30dbb024332a27b5f403e6407a2d4ff9903f1c91898bc9fbe9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+   "chosenBy": "backend",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+     "completed": true,
+     "turn": 54,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+     "completed": true,
+     "turn": 59,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 55,
+   "conversation": 9,
+   "stoppedAtGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 56,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8eb159d7-7e21-594f-8227-4eba19dfceea",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:65bd8ae6c25a1bc24f761bcc9ae166ef27dff9d23103c642d42ffc3bfc30999d",
+    "rubricRevision": "sha256:4f9075b5f403bafd4b43a98201794d41e55feb9f80bccb685c3150dc470bb432",
+    "fingerprint": "sha256:9f60b653527c065d7f0e63a024e09a96bfbc6cf1ae23bdca905c8332fc2776ca",
+    "passedAt": "2026-12-25T17:07:03.908454Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:65bd8ae6c25a1bc24f761bcc9ae166ef27dff9d23103c642d42ffc3bfc30999d",
+    "rubricRevision": "sha256:4f9075b5f403bafd4b43a98201794d41e55feb9f80bccb685c3150dc470bb432",
+    "fingerprint": "sha256:9f60b653527c065d7f0e63a024e09a96bfbc6cf1ae23bdca905c8332fc2776ca",
+    "passedAt": "2026-12-25T17:07:03.908454Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+   "toTitle": "Trigonometrische und ganzrationale Funktionen vergleichen",
+   "to": {
+    "block": "choosing-between-a-sine-curve-and-a-polynomial-model",
+    "unitId": "b0caf04f-0593-5895-aef3-476f27f048aa"
+   },
+   "turn": 61,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "8eb159d7-7e21-594f-8227-4eba19dfceea",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:05:08.978Z",
+   "endedAt": "2026-12-25T17:05:47.092Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:05:47.675Z",
+   "endedAt": "2026-12-25T17:07:08.987Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "58d2f963-4fb9-550d-a832-f5ac60808900": "Transformierte Sinus- und Kosinusfunktionen mit der Kettenregel ableiten",
+  "6acd79f5-9447-5ea1-8127-6dbb72bd057d": "Ableitungswerte trigonometrischer Modelle im Kontext interpretieren",
+  "8eb159d7-7e21-594f-8227-4eba19dfceea": "Drei Einstellungen einer Tuftingnadel",
+  "2919b3f3-aca2-5add-beeb-de1b9e0eafd8": "Trigonometrische und ganzrationale Funktionen vergleichen",
+  "45c54f53-d8c0-5983-a03c-068aea111cdc": "Wann trifft der Strahl den rechten Beetstreifen?"
+ },
+ "cost": {
+  "coachUsd": 0.4424,
+  "learnerUsd": 0.1171,
+  "totalUsd": 0.5595
+ },
+ "startedAt": "2026-12-25T17:05:08.978Z",
+ "finishedAt": "2026-12-25T17:07:08.987Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Modell**\n\n- d = (83 + 29) / 2 = 56 (cm)\n- a = (83 − 29) / 2 = 27 (cm)\n- Periode: 53 − 17 = 36 s, also b = 2π/36 = π/18\n- c = 17 (rechter Umkehrpunkt, also Maximum)\n\n**x(t) = 56 + 27 · cos(π/18 · (t − 17))**\n\nKurve von t = 17 bis 53 (Zeit | Position in cm):\n17 | 83, 20 | 79,4, 23 | 69,5, 26 | 56, 29 | 42,5, 32 | 32,6, 35 | 29, 38 | 32,6, 41 | 42,5, 44 | 56, 47 | 69,5, 50 | 79,4, 53 | 83\n\nDie Kurve startet oben bei (17 | 83) mit waagerechter Tangente, weil der Strahl dort rechts umkehrt. Deshalb passt der Kosinus mit c = 17. Sie fällt bis (35 | 29) und steigt dann wieder bis (53 | 83).\n\n**B. Kontrollwerte**\n\nVerlangt ist eine Abweichung von höchstens 1 cm.\n\n- t = 26: x(26) = 56. Der wahre Wert liegt in [55,8; 56,8], die Abweichung ist also höchstens 0,8 cm. **Erfüllt.**\n- t = 44: x(44) = 56. Der wahre Wert liegt in [57,3; 58,3], die Abweichung ist also mindestens 1,3 cm. **Nicht erfüllt.**\n\nDas Modell taugt also nicht für beide Stellen. Nach dem Modell müssten die Positionen bei 26 und 44 gleich sein (symmetrisch zu t = 35). Die beiden Messbereiche überlappen aber nicht.\n\nFür die Zeiten dazwischen bleibt offen, wie groß die Abweichung ist. Zwei Kontrollpunkte sagen darüber nichts Sicheres, auch die Übereinstimmung bei t = 26 garantiert nichts für die Nachbarzeiten.\n\n**C. Zeitfenster (Nennmodell)**\n\n56 + 27 cos(θ) ≥ 74, also cos(θ) ≥ 2/3, mit θ = π/18 · (t − 17).\n\nAm Einheitskreis sind die Randpunkte die beiden Punkte mit x-Koordinate 2/3, bei den Winkeln ±α mit α = arccos(2/3) ≈ 0,8411. Es zählt der rechte Bogen zwischen ihnen (durch den Winkel 0), denn dort ist der Kosinus mindestens 2/3.\n\nt − 17 liegt zwischen ∓ 18α/π ≈ ∓4,819, dazu kommen Vielfache von 36:\n\n**17 − 18α/π + 36k ≤ t ≤ 17 + 18α/π + 36k, k ∈ ℤ**\n\nGerundet: **[12,2 + 36k; 21,8 + 36k]**, z. B. für k = −1: [−23,8; −14,2].\n\nEin Fenster dauert etwa 9,64 s. Die Zugabe von 5 s muss spätestens bei 21,819 − 5 = 16,819 beginnen, also **spätestens bei t ≈ 16,8 + 36k** (abgerundet). Sie darf auch nicht vor Fensterbeginn (≈ 12,19 + 36k) starten.\n\n**D. Besuche in 17 ≤ t < 53**\n\n- 83 cm: einmal (t = 17; t = 53 gehört nicht mehr dazu)\n- 29 cm: einmal (t = 35)\n- jede Position zwischen 29 und 83 cm: zweimal (einmal auf dem Weg nach links, einmal zurück)\n- Positionen unter 29 oder über 83 cm: nie, weil der Kosinus nur Werte von −1 bis 1 annimmt\n\nDer Fehler: arccos liefert nur **einen** Winkel aus [0; π]. cos(θ) = 0 gilt in einer Periode aber auch bei θ = 3π/2. Die Mitte 56 cm wird also bei t = 26 und zusätzlich bei **t = 44** besucht.\n\n**E. Neues Modell**\n\nDas Fenster soll 18 s dauern, also 9 s auf jeder Seite von t = 17. Am Rand gilt weiter θ = α, also b · 9 = α und damit b = arccos(2/3)/9 ≈ 0,0935.\n\n**x_neu(t) = 56 + 27 · cos(arccos(2/3)/9 · (t − 17))**\n\nGeändert wird nur b. d und a bleiben, weil die Umkehrpositionen gleich sind, c = 17 bleibt, weil dort weiter der rechte Umkehrpunkt liegt. Mit kleinerem b schwenkt der Strahl langsamer und bleibt länger auf dem Streifen.\n\nEin ganzer Schwenk dauert T = 2π/b = 18π/arccos(2/3) ≈ **67,2 s**.\n\nProbe: x_neu(8) = x_neu(26) = 56 + 27 · 2/3 = 74, und 26 − 8 = 18 s.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Nach meiner Einschätzung beherrschst du diese Prüfungsaufgabe, und sie ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was gelungen ist |\n|---|---|---|\n| **A** Modell und Graph | 3 / 3 | Term richtig, Kurve mit Zeitmarken vollständig beschrieben, Start am Maximum mit dem Kosinus begründet. |\n| **B** Modellprüfung | 3 / 3 | Ablesefehler bei beiden Messungen berücksichtigt, klar geurteilt und die Grenze für ungemessene Zeiten benannt. |\n| **C** Zeitfenster | 3 / 3 | Beide Randwinkel und der richtige Bogen, alle Wiederholungen, spätester Beginn bei etwa 16,8 + 36k. |\n| **D** Besuche zählen | 3 / 3 | Null, ein und zwei Treffer unterschieden, den arccos-Fehler erklärt und t = 44 ergänzt. |\n| **E** Neues Modell | 3 / 3 | b aus der Verweildauer hergeleitet, nur diese Einstellung geändert, neue Periode etwa 67,2 s. |\n\n**Kleine Anmerkung ohne Abzug:** In C ist der Fensterbeginn auf zwei Stellen 12,18 und nicht 12,19. Auf Zehntel gerundet stimmt dein Wert 12,2.\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In E erwähnt sie noch eine Alternative: Man kann alle Zeitabstände zum Gipfel bei t = 17 im Verhältnis von neuer zu alter Fensterdauer strecken, also mit 18 / 9,64 ≈ 1,87. Daraus folgt auch die neue Periode: 36 s · 1,87 ≈ 67,2 s.\n\nAls Nächstes käme **„Transformierte Sinus- und Kosinusfunktionen mit der Kettenregel ableiten“**. Passt es, wenn wir damit weitermachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+      "expectedStateVersion": 27,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 19.6
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Transformierte Sinus- und Kosinusfunktionen mit der Kettenregel ableiten\n\nDu weißt schon, dass die Ableitung von $\\sin(x)$ (im Bogenmaß) $\\cos(x)$ ist. Jetzt geht es darum, was passiert, wenn man die Welle staucht, streckt oder verschiebt.\n\nVergleiche zum Einstieg diese beiden Funktionen:\n\n$$g(x)=\\sin(x) \\qquad \\text{und} \\qquad f(x)=\\sin(3x)$$\n\n$f$ durchläuft dieselben Höhen wie $g$, nur dreimal so schnell.\n\n**Was vermutest du:** Wie steil ist $f$ bei $x=0$ im Vergleich zu $g$, und wie lautet dann $f'(x)$? Begründe kurz mit deinen Worten.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2919b3f3-aca2-5add-beeb-de1b9e0eafd8"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Bei x = 0 ist f dreimal so steil wie g, weil die Welle in x-Richtung auf ein Drittel gestaucht ist und dieselbe Höhenänderung in einem Drittel der Strecke passiert. Dann wäre f'(x) = 3·cos(3x), denn bei x = 0 ergibt das 3 statt 1.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** Dieselbe Höhenänderung passiert auf einem Drittel der Strecke, also ist die Steigung dreimal so groß. Das gilt nicht nur bei $x=0$, sondern an jeder Stelle: Die innere Ableitung 3 kommt als Faktor vor die äußere Ableitung, $f'(x)=3\\cos(3x)$. Das ist die Kettenregel.\n\nJetzt kommen Kosinus, Vorfaktoren, Verschiebungen und eine andere Art von innerem Faktor dazu:\n\n**Zwei Winkel laufen verschieden schnell** (Bogenmaß)\n\n$$F(x)=12\\cos\\left(\\frac{x+8}{6}\\right)-7 \\qquad G(x)=5\\sin\\big(-2(x+8)\\big)+13$$\n\n1. Leite $F$ und $G$ ab.\n2. Erkläre an beiden Beispielen, wie der innere Winkel die Steigung verändert, also was der **Betrag** und das **Vorzeichen** des inneren Faktors bewirken.\n3. Bestimme für beide Ableitungen den exakten Wert bei $x=-8$.\n\nVersuch es selbst und schick mir deinen Rechenweg mit kurzer Erklärung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ableitungen** (äußere Ableitung mal innere Ableitung)\n\nF: Der innere Term ist (x+8)/6 = x/6 + 8/6, die innere Ableitung also 1/6. Die äußere Ableitung von cos ist −sin, und die −7 fällt weg.\nF'(x) = 12 · (−sin((x+8)/6)) · 1/6 = **−2 sin((x+8)/6)**\n\nG: Der innere Term ist −2x − 16, die innere Ableitung also −2. Die +13 fällt weg.\nG'(x) = 5 · cos(−2(x+8)) · (−2) = **−10 cos(−2(x+8))**\nWeil cos(−u) = cos(u) ist, kann man auch −10 cos(2(x+8)) schreiben.\n\n**2. Was der innere Faktor bewirkt**\n\n- **Betrag:** Er sagt, wie schnell der Winkel läuft. Bei F ist er 1/6: Die Welle ist in x-Richtung auf das 6-Fache gestreckt, die Steigungen sind nur ein Sechstel so groß (maximal 12 · 1/6 = 2). Bei G ist er 2: Die Welle ist auf die Hälfte gestaucht, die Steigungen sind doppelt so groß (maximal 5 · 2 = 10).\n- **Vorzeichen:** Bei F ist es positiv, der Winkel läuft also mit x vorwärts. Bei G ist es negativ, der Winkel läuft rückwärts. Die Welle ist an der Stelle x = −8 gespiegelt, deshalb fällt G dort, obwohl der Sinus bei 0 normalerweise steigt.\n\nDie +8 verschiebt nur um 8 nach links, und die Zahlen −7 und +13 verschieben nur nach unten bzw. oben. Die Zahlen außen ändern an der Steigung nichts.\n\n**3. Werte bei x = −8** (dort ist der innere Winkel 0)\n\nF'(−8) = −2 · sin(0) = **0**\nG'(−8) = −10 · cos(0) = **−10**\n\nKurze Probe: Der Kosinus hat bei Winkel 0 einen Hochpunkt, also passt die Steigung 0. Bei G passt −10, weil es die größte Steigung ist, nur nach unten.",
+   "coach": [
+    "**Alles richtig: Ich werte das Lernziel als erreicht, und es ist als gemeistert gespeichert.**\n\n- **Ableitungen:** $F'(x)=-2\\sin\\left(\\frac{x+8}{6}\\right)$ und $G'(x)=-10\\cos(-2(x+8))$ stimmen, mit beiden inneren Faktoren und dem Minus vom Kosinus. Deine Umformung zu $-10\\cos(2(x+8))$ ist auch korrekt.\n- **Innerer Faktor:** Betrag und Vorzeichen hast du treffend erklärt, mit den maximalen Steigungen 2 und 10 als gutem Beleg.\n- **Werte:** $F'(-8)=0$ und $G'(-8)=-10$ passen, und deine Probe ist klug.\n\n**Eine Formulierung würde ich schärfen:** „Die Zahlen außen ändern an der Steigung nichts“ gilt nur für die **addierten** Zahlen $-7$ und $+13$. Die **Vorfaktoren** 12 und 5 stehen auch außen, verändern die Steigung aber sehr wohl. Du hast sie beim Rechnen richtig verwendet.\n\nAls Nächstes geht es darum, solche Ableitungswerte in Sachsituationen zu deuten. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Kettenregel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Kettenregel bei Sinus und Kosinus ist gespeichert, das hast du heute gut gemacht.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungswerte trigonometrischer Modelle im Kontext interpretieren\n\nDie Leitfrage dazu: **Wann bist du auf der Schaukel am schnellsten?**\n\nStell dir vor, deine Auslenkung von der Mittellage (vorwärts positiv) ist\n\n$$s(t)=30\\sin\\left(\\tfrac{\\pi}{2}t\\right)$$\n\nmit $s$ in Zentimetern und $t$ in Sekunden. Der Ort $s(t)$ sagt dir, **wo** du gerade bist. Die Ableitung $s'(t)$ sagt dir, **wie schnell und in welche Richtung** sich dieser Ort in genau diesem Moment ändert.\n\n**Deine erste Idee ist gefragt**, ganz ohne Rechnen: Wo auf der Schaukel ist $s'(t)=0$, und wo ist dein Tempo am größten? Warum?\n\nWenn das Thema noch neu für dich ist, sag einfach „Erklär es mir“, dann gehen wir es zuerst gemeinsam an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2919b3f3-aca2-5add-beeb-de1b9e0eafd8"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: An den beiden Umkehrpunkten, also ganz vorne und ganz hinten, ist $s'(t)=0$, weil man dort kurz stillsteht und die Richtung wechselt. Am schnellsten ist man beim Durchgang durch die Mittellage (ganz unten), weil dort die Sinuskurve am steilsten ist.",
+   "coach": [
+    "Genau richtig, und beide Begründungen passen. An den Umkehrpunkten wechselt die Richtung, deshalb ist dort $s'(t)=0$. In der Mittellage verläuft $s$ am steilsten, deshalb ist dort der Betrag von $s'(t)$ am größten. „Betrag“ ist wichtig: Beim Zurückschwingen ist $s'$ dort negativ, das Tempo aber genauso groß.\n\nJetzt rechnest du selbst, in einem neuen Zusammenhang:\n\n**Ein Schwimmer im Wellenbecken**\n\nEin Schwimmkörper hat im Modell die Höhe\n\n$$H(t)=47+8\\cos\\left(\\tfrac{\\pi}{4}t\\right)$$\n\nin Zentimetern über dem Beckenboden, $t$ in Sekunden.\n\n1. Bestimme bei $t=1$ die Höhe und die lokale Änderungsrate und deute beide.\n2. Welche Höhe schätzt die Tangente eine Viertelsekunde später?\n\nGib die Ergebnisse exakt an. Du darfst $\\cos(\\pi/4)=\\sin(\\pi/4)=\\sqrt2/2$ verwenden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Höhe und Änderungsrate bei t = 1**\n\nHöhe:\n$$H(1)=47+8\\cos\\left(\\tfrac{\\pi}{4}\\right)=47+8\\cdot\\tfrac{\\sqrt2}{2}=47+4\\sqrt2\\approx 52{,}66\\text{ cm}$$\n\nAbleitung (Kettenregel, innere Ableitung $\\tfrac{\\pi}{4}$):\n$$H'(t)=-8\\cdot\\tfrac{\\pi}{4}\\sin\\left(\\tfrac{\\pi}{4}t\\right)=-2\\pi\\sin\\left(\\tfrac{\\pi}{4}t\\right)$$\n$$H'(1)=-2\\pi\\cdot\\tfrac{\\sqrt2}{2}=-\\pi\\sqrt2\\approx -4{,}44\\ \\tfrac{\\text{cm}}{\\text{s}}$$\n\nDeutung: Nach 1 s ist der Schwimmkörper etwa 52,66 cm über dem Beckenboden. In diesem Moment sinkt er (Minuszeichen) mit etwa 4,44 cm pro Sekunde.\n\n**2. Tangentenschätzung bei t = 1,25**\n\n$$H(1{,}25)\\approx H(1)+H'(1)\\cdot 0{,}25=47+4\\sqrt2-\\tfrac{\\pi\\sqrt2}{4}\\approx 51{,}55\\text{ cm}$$\n\nKurze Probe: Direkt eingesetzt ist $H(1{,}25)=47+8\\cos\\left(\\tfrac{5\\pi}{16}\\right)\\approx 51{,}44$ cm. Das passt gut. Die Schätzung liegt etwas darüber, ich denke, weil die Kurve dort nach unten gekrümmt ist und die Tangente deshalb oberhalb verläuft.",
+   "coach": [
+    "Alles richtig: Werte, Ableitung, Einheiten und Schätzung. Stark ist auch deine Probe mit der Begründung. Bei $t=1$ ist der Graph nach unten gekrümmt, deshalb liegt die Tangente oberhalb der Kurve. Und du hast sauber getrennt: Die Höhe ist positiv, die Änderungsrate negativ.\n\nEin Aspekt fehlt noch, nämlich das **größte Tempo** einer Schwingung. Diesmal gehst du auch rückwärts.\n\n**Ein Gewicht an einer Feder**\n\nEin Gewicht schwingt sinusförmig auf und ab. Seine Auslenkung von der Mittellage schwankt zwischen $-12$ cm und $+12$ cm. Gemessen wird ein größtes Tempo von $8\\pi$ cm/s.\n\n1. Wie lange dauert eine volle Schwingung? Stelle dazu selbst einen passenden Term $s(t)$ auf und begründe deinen Weg mit der Ableitung.\n2. Ein zweites Gewicht schwingt mit derselben Amplitude, braucht aber nur halb so lange für eine Schwingung. Wie groß ist sein größtes Tempo, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Dauer einer vollen Schwingung**\n\nDie Amplitude ist 12 cm. Ich setze an:\n$$s(t)=12\\sin(\\omega t)$$\n(Start in der Mittellage, Bewegung nach oben positiv.)\n\nMit der Kettenregel:\n$$s'(t)=12\\,\\omega\\cos(\\omega t)$$\n\nDer Kosinus liegt zwischen $-1$ und $1$. Deshalb ist das größte Tempo, also der größte Betrag von $s'$, gleich $12\\omega$. Es wird erreicht, wenn $\\cos(\\omega t)=\\pm1$ ist, also $\\sin(\\omega t)=0$, in der Mittellage.\n\n$$12\\omega=8\\pi \\;\\Rightarrow\\; \\omega=\\frac{2\\pi}{3}$$\n\nEine volle Schwingung ist vorbei, wenn $\\omega T=2\\pi$ ist:\n$$T=\\frac{2\\pi}{\\omega}=3\\text{ s}$$\n\nAlso $s(t)=12\\sin\\left(\\frac{2\\pi}{3}t\\right)$.\n\nProbe: $12\\cdot\\frac{2\\pi}{3}=8\\pi$ cm/s ✓\n\n**2. Zweites Gewicht**\n\nHalbe Dauer heißt $T=1{,}5$ s, also $\\omega=\\frac{2\\pi}{1{,}5}=\\frac{4\\pi}{3}$.\n$$s_2'(t)=12\\cdot\\frac{4\\pi}{3}\\cos\\left(\\tfrac{4\\pi}{3}t\\right)=16\\pi\\cos\\left(\\tfrac{4\\pi}{3}t\\right)$$\n\nDas größte Tempo ist $16\\pi\\approx 50{,}3$ cm/s, also doppelt so groß. Es muss denselben Weg in der halben Zeit schaffen. In der Ableitung sieht man das daran, dass die innere Ableitung $\\omega$ als Faktor vorne steht und sich verdoppelt, während die Amplitude gleich bleibt.",
+   "coach": [
+    "Beides ist richtig. **Das Lernziel „Ableitungswerte trigonometrischer Modelle im Kontext interpretieren“ hast du damit erreicht, und das ist gespeichert.**\n\n- **Rückwärts gerechnet:** Du hast selbst einen Term aufgestellt und aus dem größten Betrag der Ableitung $12\\omega=8\\pi$ gewonnen. Daraus folgt $T=3$ s.\n- **Halbe Dauer:** $16\\pi$ cm/s stimmt. Deine Begründung trifft den Kern: $\\omega$ verdoppelt sich, die Amplitude bleibt gleich.\n\nAls Nächstes steht die Prüfungsaufgabe **„Drei Einstellungen einer Tuftingnadel“** an. Du bearbeitest sie allein und gibst einmal alles zusammen ab; Rückmeldung bekommst du danach.\n\nWollen wir damit weitermachen, oder möchtest du vorher noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6acd79f5-9447-5ea1-8127-6dbb72bd057d",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8eb159d7-7e21-594f-8227-4eba19dfceea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8eb159d7-7e21-594f-8227-4eba19dfceea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Einstellungen einer Tuftingnadel\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nDie Spitze einer Tuftingnadel bewegt sich beim Einziehen von Garnschlaufen im Modell sinusförmig auf und ab. Dabei ist $t$ die Zeit in Millisekunden. Die Höhe misst man in Millimetern über der Grundplatte.\n\n**A.** Bei der ersten Einstellung liegen die Umkehrpunkte $38\\,\\mathrm{mm}$ auseinander und das größte Tempo beträgt $19\\pi/11\\,\\mathrm{mm/ms}$. Wie lange dauert eine Schwingung genau? Begründe aus dem Verlauf der Geschwindigkeit, an welchen Stellen der Bahn die Nadel dieses Tempo erreicht und wie schnell sie am oberen Umkehrpunkt ist.\n\n**B.** Bei der zweiten Einstellung erreicht die Nadel bei $t=7$ ihre größte Höhe von $80\\,\\mathrm{mm}$. Ihre kleinste Höhe ist $50\\,\\mathrm{mm}$, eine Schwingung dauert $24\\,\\mathrm{ms}$. Ein Techniker zeichnet für die Geschwindigkeit einen negativen Sinus mit demselben Ausschlag wie die Höhenkurve und mit Winkel null an diesem Hochpunkt. Prüfe den Ansatz: Entwickle aus der Höhe eine exakte Gleichung der Geschwindigkeitskurve und erkläre, wie der Winkelzuwachs je Millisekunde deren Ausschlag beeinflusst. In welche Richtung bewegt sich die Nadel unmittelbar nach dem Hochpunkt?\n\n**C.** Bei der dritten Einstellung gilt $h(t)=71+17\\sin\\big((\\pi/15)(t-9)\\big)$. Eine Aufnahme trägt die Zeitmarke $t_0=21{,}5$. Wo liegt die Spitze dann im Verhältnis zur Mittellage, und wie bewegt sie sich in diesem Augenblick? Belege deine Deutung mit der exakten Höhe und der exakten momentanen Änderungsrate. Du darfst $\\sin(\\pi/6)=1/2$ und $\\cos(\\pi/6)=\\sqrt3/2$ verwenden.\n\n**D.** Ein Auslöser soll beim nächsten Durchgang durch die Mitte ein Foto machen. Er rechnet ab der Aufnahme aus C mit der Tangente weiter. Bestimme seine Tangentengleichung und die so geplante Auslösezeit exakt. Vergleiche sie mit dem Durchgang im Sinusmodell: Kommt das Foto rechtzeitig? Für den Vergleich darfst du $\\sqrt3\\approx1{,}73$ und $\\pi\\approx3{,}14$ verwenden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8eb159d7-7e21-594f-8227-4eba19dfceea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## Abgabe: Drei Einstellungen einer Tuftingnadel\n\n### A. Erste Einstellung\n\nDie Umkehrpunkte liegen 38 mm auseinander, also ist die Amplitude 19 mm. Mit der Mittellage $m$:\n\n$$h(t)=m+19\\sin(\\omega t),\\qquad h'(t)=19\\,\\omega\\cos(\\omega t)$$\n\nDer größte Betrag von $h'$ ist $19\\omega$:\n\n$$19\\omega=\\frac{19\\pi}{11}\\;\\Rightarrow\\;\\omega=\\frac{\\pi}{11},\\qquad T=\\frac{2\\pi}{\\omega}=22\\text{ ms}$$\n\n**Wo ist das Tempo am größten?** Dort, wo $\\cos(\\omega t)=\\pm1$ ist. Dann ist $\\sin(\\omega t)=0$, also $h=m$. Die Nadel erreicht das größte Tempo beim Durchgang durch die Mittellage, aufwärts und abwärts.\n\n**Oberer Umkehrpunkt:** Dort ist $\\sin(\\omega t)=1$, also $\\cos(\\omega t)=0$ und $h'=0$. Die Geschwindigkeit ist 0 mm/ms, weil sie dort von positiv zu negativ wechselt.\n\n### B. Zweite Einstellung\n\nAmplitude: $\\frac{80-50}{2}=15$ mm, Mittellage: 65 mm, $\\omega=\\frac{2\\pi}{24}=\\frac{\\pi}{12}$. Der Hochpunkt liegt bei $t=7$, deshalb passt ein Kosinus:\n\n$$h(t)=65+15\\cos\\left(\\tfrac{\\pi}{12}(t-7)\\right)$$\n\nMit der Kettenregel:\n\n$$h'(t)=-15\\cdot\\tfrac{\\pi}{12}\\sin\\left(\\tfrac{\\pi}{12}(t-7)\\right)=-\\tfrac{5\\pi}{4}\\sin\\left(\\tfrac{\\pi}{12}(t-7)\\right)$$\n\n**Prüfung des Ansatzes:** Der negative Sinus und der Winkel null bei $t=7$ sind richtig. Der Ausschlag ist falsch. Er ist nicht 15, sondern $\\frac{5\\pi}{4}\\approx3{,}93$ mm/ms. Der Winkelzuwachs je Millisekunde, $\\frac{\\pi}{12}$, ist die innere Ableitung und steht als Faktor vor dem Sinus. Je schneller der Winkel wächst, desto größer ist der Ausschlag der Geschwindigkeit. Außerdem haben Höhe (mm) und Geschwindigkeit (mm/ms) verschiedene Einheiten.\n\n**Richtung:** Kurz nach $t=7$ ist der Sinus positiv, also $h'<0$. Die Nadel bewegt sich nach unten.\n\n### C. Dritte Einstellung\n\nWinkel bei $t_0=21{,}5$: $\\frac{\\pi}{15}\\cdot12{,}5=\\frac{5\\pi}{6}$\n\n$$h(21{,}5)=71+17\\sin\\left(\\tfrac{5\\pi}{6}\\right)=71+17\\cdot\\tfrac12=79{,}5\\text{ mm}$$\n\n$$h'(t)=\\tfrac{17\\pi}{15}\\cos\\left(\\tfrac{\\pi}{15}(t-9)\\right)$$\n\n$$h'(21{,}5)=\\tfrac{17\\pi}{15}\\cdot\\left(-\\tfrac{\\sqrt3}{2}\\right)=-\\tfrac{17\\sqrt3\\,\\pi}{30}\\approx-3{,}08\\ \\tfrac{\\text{mm}}{\\text{ms}}$$\n\n**Deutung:** Die Spitze ist 8,5 mm über der Mittellage (71 mm) und bewegt sich in diesem Moment mit etwa 3,08 mm/ms nach unten, also auf die Mitte zu.\n\n### D. Auslöser\n\nTangente bei $t_0$:\n\n$$y(t)=79{,}5-\\tfrac{17\\sqrt3\\,\\pi}{30}(t-21{,}5)$$\n\nMit $y(t)=71$:\n\n$$t-21{,}5=\\frac{8{,}5\\cdot30}{17\\sqrt3\\,\\pi}=\\frac{15}{\\sqrt3\\,\\pi}=\\frac{5\\sqrt3}{\\pi}$$\n\n$$t=21{,}5+\\frac{5\\sqrt3}{\\pi}\\approx21{,}5+2{,}75\\approx24{,}25\\text{ ms}$$\n\n**Sinusmodell:** Der nächste Durchgang durch die Mitte ist beim Winkel $\\pi$: $\\frac{\\pi}{15}(t-9)=\\pi$, also $t=24$ ms.\n\n**Vergleich:** Das Foto kommt nicht rechtzeitig, sondern etwa 0,25 ms zu spät. Die Nadel wird auf dem Weg zur Mitte noch schneller, die Tangente rechnet aber mit dem kleineren Tempo von $t_0$ weiter. Anders gesagt: Oberhalb der Mittellage ist der Graph nach unten gekrümmt, die Tangente liegt also über der Kurve und erreicht 71 mm später.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Drei Einstellungen einer Tuftingnadel“ ist damit als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | $T=22$ ms aus Amplitude und Höchsttempo hergeleitet. Höchsttempo in der Mittellage und Tempo null am oberen Umkehrpunkt begründet. |\n| **B** | 3/3 | Geschwindigkeit aus der am Hochpunkt verankerten Höhenkurve abgeleitet und den Faktor $\\frac{\\pi}{12}$ erklärt. Den falschen Ausschlag erkannt ($\\frac{5\\pi}{4}$ statt 15) und die Richtung nach unten genannt. |\n| **C** | 3/3 | Höhe 79,5 mm und Rate $-\\frac{17\\sqrt3\\,\\pi}{30}$ mm/ms exakt bestimmt und richtig gedeutet: über der Mitte, in Bewegung nach unten. |\n| **D** | 3/3 | Tangente aufgestellt, Auslösezeit $21{,}5+\\frac{5\\sqrt3}{\\pi}$ exakt bestimmt, mit $t=24$ verglichen und die Verspätung erkannt. |\n\n**Zur Musterlösung:** Dein Weg stimmt mit ihr im Wesentlichen überein. In D begründest du zusätzlich, *warum* das Foto zu spät kommt: Die Nadel wird zur Mitte hin schneller, und die Tangente liegt oberhalb der Kurve. Das war nicht verlangt und ist richtig.\n\nAls nächstes Thema steht **„Trigonometrische und ganzrationale Funktionen vergleichen“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8eb159d7-7e21-594f-8227-4eba19dfceea",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8eb159d7-7e21-594f-8227-4eba19dfceea",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8eb159d7-7e21-594f-8227-4eba19dfceea",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 16.1
+   }
+  }
+ ]
+}

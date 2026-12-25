@@ -1,0 +1,837 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "92f66265-dc56-5e95-af5f-cf4b89e0ce44",
+ "label": "the-pauli-exclusion-principle-in-electron-shells",
+ "title": "Das Pauli-Prinzip in der Atomhülle",
+ "taskId": "bca50eb1-07bd-5631-8b9c-a9a89b187368",
+ "contentSha256": "sha256:c6c2b235c89e43f44c486b73c973e2f178fae8c92896abb8e6fe24e6a65ca249",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:e7b0f6050e6a595e49c69add1d4bb83891c62d4dc61e073faf8808e58822e1ae",
+   "sha256": "sha256:53bf29a1bd404ee44ae2ad308551587140621b68df205b08db5500bdd86e29d2",
+   "bytes": 385822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 98,
+   "firstGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 97
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+     "completed": true,
+     "turn": 103,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 100,
+   "conversation": 19,
+   "stoppedAtGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 101,
+   "newLearningSession": true,
+   "resumedAtGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bca50eb1-07bd-5631-8b9c-a9a89b187368",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e3eb2fe38deb5e1f5e9d2cdb31d6c1bb1e72dd5796688a797d259f717fd63105",
+    "rubricRevision": "sha256:5db6b500c4cf27a400b6e1a83efd2ddbd2450e64765163499b4c69fdd228d6cb",
+    "fingerprint": "sha256:9f49a85b37f8c06f8247e9e9acb2a27f184f7badbdb710ba48a1f1e12b72c05c",
+    "passedAt": "2026-12-25T19:28:01.446686Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 104,
+   "taskCoverage": 1,
+   "handedInTurn": 105,
+   "evaluatedInTurn": 105,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 105,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 105,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e3eb2fe38deb5e1f5e9d2cdb31d6c1bb1e72dd5796688a797d259f717fd63105",
+    "rubricRevision": "sha256:5db6b500c4cf27a400b6e1a83efd2ddbd2450e64765163499b4c69fdd228d6cb",
+    "fingerprint": "sha256:9f49a85b37f8c06f8247e9e9acb2a27f184f7badbdb710ba48a1f1e12b72c05c",
+    "passedAt": "2026-12-25T19:28:01.446686Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+   "toTitle": "Charakteristisches Röntgenspektrum mit Energieniveaus der Atomhülle erklären",
+   "to": {
+    "block": "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum",
+    "unitId": "f188f607-8e5a-597a-b352-86b20448d19a"
+   },
+   "turn": 106,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 97,
+   "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 104,
+   "goalId": "bca50eb1-07bd-5631-8b9c-a9a89b187368",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 106,
+   "goalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:26:23.758Z",
+   "endedAt": "2026-12-25T19:26:49.732Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:26:50.481Z",
+   "endedAt": "2026-12-25T19:28:19.292Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "badb0ef3-233d-560e-bc2a-9df99f09fe7d": "Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten",
+  "bca50eb1-07bd-5631-8b9c-a9a89b187368": "Das Pauli-Prinzip in der Atomhülle",
+  "7e9e814c-fe12-42a9-8d80-e09e7fb52964": "Charakteristisches Röntgenspektrum mit Energieniveaus der Atomhülle erklären",
+  "48e77690-17f7-5ebe-a8f7-87b2ee9820da": "Röntgenspektren deuten"
+ },
+ "cost": {
+  "coachUsd": 0.4823,
+  "learnerUsd": 0.0609,
+  "totalUsd": 0.5432
+ },
+ "startedAt": "2026-12-25T19:26:23.758Z",
+ "finishedAt": "2026-12-25T19:28:19.292Z",
+ "transcript": [
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten\n\nIn Teil D hast du schon gesehen, dass sich Elektronen in einer Hülle gegenseitig beeinflussen. Jetzt geht es darum, **welche Plätze sie überhaupt besetzen können**.\n\n**Das Werkzeug dafür**\n- Ein **Orbital** ist ein räumlicher Zustand eines Elektrons, zum Beispiel 1s, 2s oder 2p. Im Energieniveauschema zeichnet man es als Kästchen; höher heißt mehr Energie.\n- Zum vollständigen Zustand gehört außerdem der **Spin** (↑ oder ↓).\n- **Pauli-Prinzip:** Kein vollständiger Zustand, also keine Kombination aus Orbital und Spin, ist doppelt besetzt.\n- In Atomen mit mehreren Elektronen liegt 2s tiefer als 2p, anders als beim Wasserstoff, wo beide dieselbe Energie haben.\n\n**Deine erste Idee: Lithium hat drei Elektronen.** Wie verteilst du sie im Grundzustand auf die Orbitale, und warum sitzen nicht alle drei im tiefsten Orbital 1s?\n\nDu kannst die Besetzung einfach so schreiben: „Orbitalname: Pfeile“. Wenn du lieber erst ein durchgerechnetes Beispiel an einem anderen Atom sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7e9e814c-fe12-42a9-8d80-e09e7fb52964"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten\n\nFalls du daran schon gearbeitet hast: Frühere Gespräche sehe ich nicht. Schreib mir dann kurz, was du schon gelöst hast, und wir machen dort weiter.\n\nSonst geht es um diese Frage: **Warum sitzen in einem Atom nicht einfach alle Elektronen auf dem tiefsten Energieniveau?**\n\nDas brauchst du dafür:\n- **Orbital:** ein räumlicher Zustand eines Elektrons, im Schema ein Kästchen.\n- **Reihenfolge der Energien** in Mehrelektronenatomen: 1s < 2s < 2p. Zu 2p gehören drei Orbitale mit gleicher Energie.\n- **Spin:** eine innere Eigenschaft des Elektrons mit zwei möglichen Messwerten, ↑ und ↓.\n- **Pauli-Prinzip:** Kein vollständiger Zustand, also Orbital *und* Spin zusammen, darf doppelt besetzt sein.\n\n**Deine erste Idee:** Ein Lithiumatom hat drei Elektronen. Wie verteilst du sie im Grundzustand, also bei kleinster Gesamtenergie, auf die Orbitale und Spins? Begründe auch, warum nicht alle drei ins 1s-Orbital passen.\n\nEine unfertige Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7e9e814c-fe12-42a9-8d80-e09e7fb52964"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Zwei Elektronen kommen ins 1s-Orbital, eins mit Spin ↑ und eins mit ↓. Das dritte muss ins 2s-Orbital (Spin ↑ oder ↓), also 1s² 2s¹. Alle drei passen nicht in 1s, weil es für den Spin nur zwei Werte gibt. Das dritte Elektron hätte dort denselben Zustand aus Orbital und Spin wie eines der anderen beiden, und das verbietet das Pauli-Prinzip.",
+   "coach": [
+    "**Das stimmt, und deine Begründung trifft den Kern.** 1s² 2s¹ ist der Grundzustand von Lithium. Du hast richtig argumentiert: In einem Orbital gibt es nur zwei verschiedene Zustände (↑ und ↓), ein drittes Elektron müsste also einen davon wiederholen. Beim dritten Elektron sind im 2s-Orbital beide Spinrichtungen gleich günstig, solange nichts Äußeres wie ein Magnetfeld sie unterscheidet.\n\nJetzt ein Schritt weiter, denn ein Energieniveau kann auch **mehrere** Orbitale enthalten.\n\n**Reicht dieselbe Energie für einen Widerspruch?**\n\nZwei Elektronen in einer Atomhülle haben dieselbe Energie und dieselbe Spinrichtung.\n\n1. Kannst du allein damit entscheiden, ob die Angabe dem Pauli-Prinzip widerspricht?\n2. Erkläre, welche Information ein genaueres Energieniveauschema liefern müsste.\n3. Könnte die erlaubte Besetzung die kleinste Energiesumme haben, wenn es noch ein leeres Orbital auf einem tieferen Niveau gäbe? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten\n\nEs geht darum, wie sich die Elektronen eines Atoms auf die Energieniveaus verteilen und warum nicht alle ganz unten sitzen können. Falls du daran schon gearbeitet hast: Was hast du dabei bereits gelöst? Aus früheren Gesprächen sehe ich das nicht.\n\nHier ist eine Aufgabe zum Einstieg:\n\n**Reicht dieselbe Energie für einen Widerspruch?**\n\nZwei Elektronen in einer Atomhülle haben dieselbe Energie und dieselbe Spinrichtung.\n\n1. Kannst du allein damit entscheiden, ob die Angabe dem Pauli-Prinzip widerspricht?\n2. Welche Information müsste ein genaueres Energieniveauschema dafür liefern?\n3. Angenommen, auf einem tieferen Niveau gäbe es noch ein leeres Orbital. Könnte die Besetzung dann die kleinste Energiesumme haben, selbst wenn sie erlaubt ist?\n\nBegründe in deinen eigenen Worten, eine erste Idee reicht. Wenn dir Orbital, Spin oder Pauli-Prinzip noch nicht vertraut sind, erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7e9e814c-fe12-42a9-8d80-e09e7fb52964"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das reicht nicht: Verboten ist nur, dass zwei Elektronen im selben Orbital (gleiches n, l, m) auch noch denselben Spin haben, also müsste das Schema zeigen, ob sie im selben Kästchen sitzen oder in verschiedenen mit gleicher Energie, wie z. B. bei den drei p-Orbitalen. Ist darunter noch ein Orbital frei, wäre die Besetzung zwar erlaubt, hätte aber vermutlich nicht die kleinste Energiesumme, weil ein Elektron nach unten wechseln könnte und das Atom so wohl nur angeregt ist.",
+   "coach": [
+    "Das stimmt, und du hast es sauber begründet. Entscheidend ist bei gleichem Spin, ob beide Elektronen dasselbe Orbital besetzen. Gleiche Energie allein verrät das nicht.\n\nBeim letzten Punkt darfst du das „vermutlich“ und „wohl“ streichen, zumindest im einfachen Modell, in dem man die Orbitalenergien addiert. Wechselt ein Elektron auf den freien tieferen Platz, sinkt genau ein Summand. Die ursprüngliche Besetzung war also sicher nicht die energieärmste, sondern ein angeregter Zustand.\n\nJetzt besetzt du selbst ein Schema. **Natrium hat 11 Elektronen.** Die Orbitale liegen energetisch in der Reihenfolge 1s < 2s < 2p < 3s, wobei es auf 2p drei Orbitale gleicher Energie gibt.\n\n1. Wie sieht die Besetzung mit der kleinsten Energiesumme aus? Gib für jedes Orbital die Spins an, zum Beispiel als ↑↓.\n2. Warum kann das elfte Elektron nicht auf 2p sitzen?\n3. Nenne eine andere Besetzung, die nach Pauli erlaubt, aber angeregt ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grundzustand** (von unten auffüllen, höchstens zwei pro Orbital mit entgegengesetztem Spin):\n\n- 1s: ↑↓\n- 2s: ↑↓\n- 2p: ↑↓ ↑↓ ↑↓\n- 3s: ↑\n\nProbe: 2 + 2 + 6 + 1 = 11 Elektronen.\n\n**2.** Auf 2p gibt es nur drei Orbitale mit je höchstens zwei Elektronen, also sechs Plätze, und die sind schon voll. Ein weiteres Elektron hätte in jedem dieser Orbitale dasselbe n, l, m und denselben Spin wie eines, das schon dort ist. Deshalb muss das elfte nach 3s.\n\n**3. Angeregt, aber erlaubt:** Ein Elektron geht von 2p nach 3s.\n\n- 1s: ↑↓\n- 2s: ↑↓\n- 2p: ↑↓ ↑↓ ↑\n- 3s: ↑↓\n\nDas sind immer noch 11 Elektronen, und in 3s sind die Spins entgegengesetzt, also passt es zu Pauli. Weil ein Elektron jetzt höher sitzt und unten in 2p ein Platz frei ist, ist die Energiesumme größer als im Grundzustand.",
+   "coach": [
+    "Alle drei Teile sind richtig:\n\n- **Grundzustand:** Deine Besetzung von unten nach oben mit 2 + 2 + 6 + 1 Elektronen stimmt.\n- **Elftes Elektron:** Auf 2p sind alle sechs Plätze belegt, jedes weitere Elektron würde dort einen Zustand wiederholen.\n- **Angeregter Zustand:** Dein Beispiel ist nach Pauli erlaubt. Es hat eine größere Energiesumme, weil ein Elektron von 2p nach 3s angehoben ist.\n\nDamit ist **„Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten“** aus meiner Sicht sicher beherrscht und gespeichert.\n\nAls Nächstes passt die Prüfungsaufgabe **„Das Pauli-Prinzip in der Atomhülle“**, die diese Einheit abschließt. Du bearbeitest sie allein und gibst sie vollständig ab, die Rückmeldung bekommst du danach.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zum Pauli-Prinzip?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bca50eb1-07bd-5631-8b9c-a9a89b187368"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Pauli-Prinzip in der Atomhülle\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer vollständigen Abgabe ab. Rückmeldung und Bewertung bekommst du erst danach.\n\n---\n\nEin Museum testet eine Animation der Atomhülle. Prüfe drei voneinander unabhängige Testfälle. Im vereinfachten Modell hängt die Energie eines Elektrons nur vom räumlichen Orbital ab. Die Gesamtenergie ist die Summe der Elektronenenergien. Die Pfeile $\\uparrow$ und $\\downarrow$ stehen für die beiden möglichen Spinrichtungen entlang derselben Achse. Betrachte in jedem Testfall nur die angegebenen Elektronen und Energieniveaus.\n\n### A1 · Startbild\n\nFür fünf Elektronen gibt es drei Energieniveaus mit je einem Orbital. U liegt am tiefsten, V darüber und W am höchsten. Entwirf ein Besetzungsschema mit möglichst niedriger Gesamtenergie. Zeige die Spinrichtungen. Wie viele Elektronen passen höchstens in ein Orbital und warum? Begründe auch, warum sich die Energie nicht weiter senken lässt.\n\n### A2 · Beschädigtes Bild\n\nAuf einem einzigen Energieniveau sind drei Pfeile $\\uparrow$ und zwei Pfeile $\\downarrow$ zu erkennen. Die ursprüngliche Reihenfolge der Pfeile und die Grenzen zwischen den Orbitalen dieses Niveaus sind nicht mehr erkennbar. Wie viele verschiedene Orbitale müssen hier mindestens besetzt sein? Begründe die Untergrenze und zeige, dass sie erreichbar ist. Lässt sich die tatsächliche Zahl der besetzten Orbitale eindeutig rekonstruieren? Begründe mit Besetzungen, die zu den erkennbaren Pfeilen passen.\n\n### B · Zwei Änderungen\n\nDas folgende Energieniveauschema zeigt das Ausgangsbild. Jedes Kästchen steht für ein Orbital.\n\n| Energie | Orbital | Besetzung |\n|---|---|---|\n| hoch | Z | $[\\uparrow]$ |\n| mittel | Y | $[\\downarrow]$ |\n| niedrig | X | $[\\uparrow]$ |\n\nIm ersten Entwurf wechselt das Elektron aus Z nach X, im zweiten das aus X nach Y. Beide Entwürfe gehen vom Ausgangsbild aus. Alle Spinrichtungen bleiben erhalten.\n\nBeurteile das Ausgangsbild und beide vorgeschlagenen Endbilder nach dem Pauli-Prinzip. Erkläre für jede Änderung außerdem, wie sich die Summe der Elektronenenergien im Entwurf gegenüber dem Ausgangsbild ändert. Ob ein Übergang tatsächlich stattfindet, ist hier unerheblich."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bca50eb1-07bd-5631-8b9c-a9a89b187368",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bca50eb1-07bd-5631-8b9c-a9a89b187368",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7e9e814c-fe12-42a9-8d80-e09e7fb52964"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bca50eb1-07bd-5631-8b9c-a9a89b187368",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1 · Startbild**\n\n| Energie | Orbital | Besetzung |\n|---|---|---|\n| hoch | W | [↑] |\n| mittel | V | [↑↓] |\n| niedrig | U | [↑↓] |\n\n- **Höchstens zwei Elektronen pro Orbital:** Im selben Orbital bleibt zur Unterscheidung nur der Spin, und dafür gibt es zwei Richtungen. Ein drittes Elektron hätte denselben Spin wie eines der beiden, was das Pauli-Prinzip verbietet.\n- **Nicht weiter zu senken:** U und V sind voll. Das fünfte Elektron muss deshalb nach W, und jedes Verschieben nach U oder V wäre verboten. Ein Verschieben nach oben würde die Summe erhöhen. Die kleinste Summe ist also 2·E_U + 2·E_V + E_W.\n- Der Spin in W könnte auch ↓ sein, an der Energie ändert das in diesem Modell nichts.\n\n**A2 · Beschädigtes Bild**\n\n- **Untergrenze 3:** Jedes Orbital kann höchstens ein ↑-Elektron enthalten. Für drei ↑ braucht man also mindestens drei verschiedene Orbitale.\n- **Erreichbar:** [↑↓] [↑↓] [↑], das sind 3 ↑ und 2 ↓.\n- **Nicht eindeutig:** Zu den Pfeilen passen auch\n  - 4 Orbitale: [↑↓] [↑] [↑] [↓]\n  - 5 Orbitale: [↑] [↑] [↑] [↓] [↓]\n\nAlle drei Besetzungen sind nach Pauli erlaubt und zeigen dieselben Pfeile (vorausgesetzt, das Niveau hat so viele Orbitale). Ohne die Grenzen lässt sich nur sagen, dass es 3, 4 oder 5 besetzte Orbitale sind. Weil die Energie nur vom Orbital abhängt und alle auf demselben Niveau liegen, haben die drei Fälle auch dieselbe Energiesumme.\n\n**B · Zwei Änderungen**\n\n**Ausgangsbild:** X [↑], Y [↓], Z [↑]. Es ist erlaubt, weil in jedem Orbital nur ein Elektron sitzt. Dass X und Z beide ↑ haben, stört nicht, da es verschiedene Orbitale sind. Summe: E_X + E_Y + E_Z.\n\n**Entwurf 1 (Z → X):** X [↑↑], Y [↓], Z [ ]\n- Verboten, weil zwei Elektronen mit gleichem Spin im selben Orbital sitzen.\n- Summe im Entwurf: 2·E_X + E_Y. Die Änderung ist E_X − E_Z < 0, die Summe sinkt also. Das macht die Besetzung aber nicht erlaubt.\n\n**Entwurf 2 (X → Y):** X [ ], Y [↓↑], Z [↑]\n- Erlaubt, weil die beiden Elektronen in Y entgegengesetzten Spin haben.\n- Summe: 2·E_Y + E_Z. Die Änderung ist E_Y − E_X > 0, die Summe steigt also. In X ist dann alles frei, deshalb ist das sicher nicht die energieärmste Besetzung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfung **„Das Pauli-Prinzip in der Atomhülle“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 · Startbild | 4 / 4 | Richtiges Schema mit Spins, die Zweiergrenze aus dem Pauli-Prinzip begründet und das Energieminimum erklärt |\n| A2 · Beschädigtes Bild | 4 / 4 | Untergrenze 3 begründet, mit einer Besetzung als erreichbar gezeigt und die fehlende Eindeutigkeit durch Gegenbeispiele belegt |\n| B · Zwei Änderungen | 4 / 4 | Ausgangsbild und beide Entwürfe richtig beurteilt, mit der richtigen Richtung der Energieänderung |\n\n**Im Vergleich mit der Musterlösung** stimmt dein Weg in allen Punkten überein. Zwei Dinge hast du besonders gut gemacht:\n\n- **A2:** Du hast dazugeschrieben, dass das Niveau genügend Orbitale haben muss. Außerdem hast du alle möglichen Anzahlen (3, 4 und 5) angegeben, obwohl ein Gegenbeispiel gereicht hätte.\n- **B, Entwurf 1:** Du hast klar getrennt: Die Summe würde rechnerisch sinken, die Besetzung ist trotzdem verboten. Eine kleinere Energie hebt das Pauli-Prinzip nicht auf.\n\nAls Nächstes würde **„Charakteristisches Röntgenspektrum mit Energieniveaus der Atomhülle erklären“** passen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bca50eb1-07bd-5631-8b9c-a9a89b187368",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bca50eb1-07bd-5631-8b9c-a9a89b187368",
+      "expectedStateVersion": 65,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bca50eb1-07bd-5631-8b9c-a9a89b187368",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7e9e814c-fe12-42a9-8d80-e09e7fb52964"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Charakteristisches Röntgenspektrum mit Energieniveaus der Atomhülle erklären\n\nJetzt kommt dir zugute, was du über die Besetzung der Niveaus weißt.\n\nIm Röntgenlabor eines Museums treffen schnelle Elektronen auf die Metallanode einer Röntgenröhre. Im Spektrum der Röntgenstrahlung erscheinen neben einem breiten Untergrund einige schmale, scharfe Linien. Ihre Energien sind für das Anodenmaterial typisch.\n\n**Wie kann ein Metall durch solche Stöße immer wieder Photonen mit genau denselben Energien erzeugen?**\n\nBeschreibe als erste Idee, was dabei in einem Atom der Anode nacheinander passieren könnte. Denk an die innerste Schale und an das Pauli-Prinzip. Es muss noch nicht perfekt sein. Wenn dir das neu ist, erkläre ich es dir zuerst an einem Zahlenbeispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "48e77690-17f7-5ebe-a8f7-87b2ee9820da"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.5
+   }
+  }
+ ]
+}

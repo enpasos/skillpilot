@@ -1,0 +1,1269 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "717d5e64-f9c5-5288-944d-e41628d4efc6",
+ "label": "voltage-and-current-in-an-rc-circuit",
+ "title": "Spannung und Strom im RC-Kreis",
+ "taskId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+ "contentSha256": "sha256:933cea48203869cab5644ef79b3fcdc49eb4ec0c315820ff0fbaeea4bffd16ce",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/manual/walk-manual-transcript-128.json",
+   "finalSha256": "sha256:114bd144d5772314d52d5efb351d973a7d86e1940b407b56f59bb7cf3356b4b5",
+   "sha256": "sha256:55961c3f1ea00e5c0c212a0ed0911f724a35a81a005efff81157c80af517a32b",
+   "bytes": 439849,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+     "completed": true,
+     "turn": 55,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+     "completed": true,
+     "turn": 61,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "330808f6-789a-583d-86df-e271a7683d8b",
+     "completed": true,
+     "turn": 64,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 58,
+   "conversation": 9,
+   "stoppedAtGoalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 59,
+   "newLearningSession": true,
+   "resumedAtGoalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:92f91046339a6f808e7ef16cf0d2eeebd01f68f6aec81caeeeb760df2ef73ff9",
+    "rubricRevision": "sha256:7f5d88a44a98c3fdb74eafef36b0dde6a54e7ba04cf8658eba3c4069e7a8a248",
+    "fingerprint": "sha256:94b89326b64d2157aa3431e2a737201cd1907ae78830cc511d57f3b9970edd25",
+    "passedAt": "2026-12-25T17:28:46.625064Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 65,
+   "taskCoverage": 1,
+   "handedInTurn": 66,
+   "evaluatedInTurn": 66,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 66,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 66,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:92f91046339a6f808e7ef16cf0d2eeebd01f68f6aec81caeeeb760df2ef73ff9",
+    "rubricRevision": "sha256:7f5d88a44a98c3fdb74eafef36b0dde6a54e7ba04cf8658eba3c4069e7a8a248",
+    "fingerprint": "sha256:94b89326b64d2157aa3431e2a737201cd1907ae78830cc511d57f3b9970edd25",
+    "passedAt": "2026-12-25T17:28:46.625064Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+   "toTitle": "Die Ablenkung eines Elektronenstrahls im Querfeld berechnen",
+   "to": {
+    "block": "deflecting-an-electron-beam",
+    "unitId": "89751933-8d20-53f8-8aec-5f22d2afbbf3"
+   },
+   "turn": 67,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "330808f6-789a-583d-86df-e271a7683d8b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 67,
+   "goalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:25:33.146Z",
+   "endedAt": "2026-12-25T17:26:51.860Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:26:52.584Z",
+   "endedAt": "2026-12-25T17:29:07.080Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "73d52175-f28e-5046-8193-9212da8d0ce9": "Laden und Entladen eines Kondensators mit Exponentialfunktionen beschreiben",
+  "09f2cdbd-64e0-55d2-ada7-1190f4fd50df": "Methode: Lösungsansatz für DGL (Exponentialfunktion)",
+  "330808f6-789a-583d-86df-e271a7683d8b": "Differenzialgleichung des RC-Kreises lösen",
+  "d027ce60-830b-526a-b7ab-0e2a556fd0d0": "Wann lief das Tier vor die Fotofalle?",
+  "f76f047b-afb1-579e-8701-4a58a498ca65": "Die Ablenkung eines Elektronenstrahls im Querfeld berechnen",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "5fda8623-69e0-5503-9c6d-86d054a8cf91": "Braunsche Röhre (Oszilloskop)"
+ },
+ "cost": {
+  "coachUsd": 0.8705,
+  "learnerUsd": 0.141,
+  "totalUsd": 1.0115
+ },
+ "startedAt": "2026-12-25T17:25:33.146Z",
+ "finishedAt": "2026-12-25T17:29:07.080Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Laden und Entladen eines Kondensators mit Exponentialfunktionen beschreiben\n\nJetzt kommt die Zeit ins Spiel: Ein Kondensator lädt sich über einen Widerstand nicht sofort auf, sondern nach und nach. Ein Beispiel ist der Blitz einer alten Kamera, der nach dem Auslösen erst wieder „bereit“ werden muss.\n\nStell dir vor, ein leerer Kondensator wird über einen Widerstand R an eine Quelle mit der Spannung U₀ angeschlossen.\n\n**Wie verändert sich deiner Meinung nach die Stromstärke während des Ladens, und warum?** Überlege dafür, welche Spannung zu einem Zeitpunkt am Widerstand liegt.\n\nEine kurze Vermutung reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09f2cdbd-64e0-55d2-ada7-1190f4fd50df"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Laden und Entladen eines Kondensators mit Exponentialfunktionen beschreiben\n\nStell dir den Kondensator hinter einem Klingelknopf vor. Er ist zuerst leer und wird dann über einen Widerstand $R$ von einer Quelle mit $U_0 = 8{,}4\\,\\mathrm V$ geladen. Nach $2{,}1\\,\\mathrm s$ liegen an ihm $4{,}2\\,\\mathrm V$ an, also die Hälfte.\n\n**Was vermutest du: Welche Spannung hat er nach weiteren $2{,}1\\,\\mathrm s$, und warum?** Denk dabei daran, was mit der Spannung am Widerstand und damit mit dem Ladestrom passiert.\n\nEine erste Idee reicht, sie muss nicht stimmen. Wenn dir das Thema noch neu ist oder du schon einiges davon bearbeitet hast, sag es einfach. Dann erkläre ich es dir zuerst oder wir knüpfen dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09f2cdbd-64e0-55d2-ada7-1190f4fd50df"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nach weiteren 2,1 s liegen etwa 6,3 V an, nicht 8,4 V. Am Widerstand liegt dann nur noch die Differenz 8,4 V − 4,2 V = 4,2 V, also wird der Ladestrom kleiner, und in der gleichen Zeit wird wohl wieder nur die Hälfte des Restes aufgefüllt.",
+   "coach": [
+    "Deine Vermutung stimmt: Es sind etwa $6{,}3\\,\\mathrm V$. Und du hast richtig begründet, warum das Laden langsamer wird: Am Widerstand liegt nur noch die Differenz, also fließt weniger Strom.\n\nDein „wohl wieder die Hälfte“ lässt sich so absichern: Der Ladestrom ist\n\n$$I = \\frac{U_0 - U_C}{R}$$\n\nEr ist also immer proportional zu dem, was noch fehlt. Fehlt nur noch halb so viel, fließt auch nur halb so viel Strom. Der Rest schrumpft deshalb in gleich langen Zeiten stets um denselben Faktor. Genau das leistet eine Exponentialfunktion:\n\n$$U_C(t) = U_0\\cdot\\left(1-e^{-\\frac{t}{RC}}\\right)$$\n\n**Jetzt du:** Zeige mit dieser Formel, nach welcher Zeit sich der Abstand zu $U_0$ halbiert hat. Drücke die Zeit durch $R$ und $C$ aus. Begründe auch, warum dieselbe Zeit für die *nächste* Halbierung gilt, egal bei welchem Zeitpunkt du startest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Abstand zu U₀ ist\n\nU₀ − U_C(t) = U₀ · e^(−t/RC)\n\nAm Anfang (t = 0) ist er U₀. Halbiert hat er sich, wenn gilt:\n\nU₀ · e^(−T/RC) = U₀/2\ne^(−T/RC) = 1/2\n−T/RC = ln(1/2) = −ln 2\n**T = RC · ln 2**\n\nFür die nächste Halbierung starte ich bei einem beliebigen Zeitpunkt t₀ und warte wieder T:\n\nU₀ · e^(−(t₀+T)/RC) = U₀ · e^(−t₀/RC) · e^(−T/RC) = (Abstand bei t₀) · 1/2\n\nDas geht, weil man die Exponentialfunktion in zwei Faktoren zerlegen kann. Der zweite Faktor hängt nur von der Wartezeit T ab und nicht von t₀. Deshalb halbiert sich der Rest immer in der gleichen Zeit.\n\nProbe mit der Klingel: T = 2,1 s, also RC = 2,1 s / ln 2 ≈ 3,03 s. Nach 4,2 s ist der Abstand 8,4 V · 1/4 = 2,1 V, also U_C = 6,3 V. Das passt zu vorhin.",
+   "coach": [
+    "Das ist vollständig und sauber begründet. Der entscheidende Schritt ist die Zerlegung $e^{-(t_0+T)/RC} = e^{-t_0/RC}\\cdot e^{-T/RC}$: Damit hast du gezeigt, dass die Halbierungszeit nicht vom Startzeitpunkt abhängt. Auch deine Probe passt.\n\nJetzt fehlen noch das Entladen, der Strom und die Auswertung einer Messung. Dafür eine neue Aufgabe:\n\n### Wie weit ist der Blitz geladen?\n\nIm Theaterfundus lädt eine Quelle mit $U_0=24{,}0\\,\\mathrm V$ den leeren Kondensator eines alten Kamerablitzes über $R=4{,}0\\,\\mathrm{k\\Omega}$ auf. Das Messgerät am Kondensator zeigt auf $0{,}1\\,\\mathrm V$ gerundete Werte.\n\n| Zeit in $\\mathrm s$ | $0$ | $4$ | $8$ | $12$ | $16$ |\n|---|---:|---:|---:|---:|---:|\n| Spannung in $\\mathrm V$ | $0{,}0$ | $8{,}8$ | $14{,}3$ | $17{,}9$ | $20{,}1$ |\n\n1. Bestimme aus der Messkurve die Zeitkonstante und die Kapazität.\n2. Beschreibe die Kondensatorspannung beim Laden durch eine Funktion und bestimme den Ladestrom nach $8\\,\\mathrm s$.\n3. Später wird der volle Kondensator über denselben Widerstand entladen. Beschreibe auch diese Spannung durch eine Funktion.\n4. Wann liegen beim Laden und wann beim Entladen $12{,}0\\,\\mathrm V$ an? Erkläre, was dir dabei auffällt.\n5. Zusatz: Wie groß ist der Strom $8\\,\\mathrm s$ nach Beginn des Entladens, und in welche Richtung fließt er im Vergleich zum Laden?\n\nRechne selbstständig und schick mir deinen Lösungsweg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zeitkonstante und Kapazität**\n\nIch stelle den Abstand zu U₀ um: U₀ − U_C = U₀ · e^(−t/τ), also τ = −t / ln((U₀ − U_C)/U₀).\n\n| t in s | 4 | 8 | 12 | 16 |\n|---|---|---|---|---|\n| 24 V − U_C in V | 15,2 | 9,7 | 6,1 | 3,9 |\n| τ in s | 8,76 | 8,83 | 8,76 | 8,81 |\n\nDie Werte sind fast gleich, also passt das exponentielle Modell. Im Mittel ist **τ ≈ 8,8 s**.\n\nC = τ/R = 8,8 s / 4000 Ω = **2,2 · 10⁻³ F = 2,2 mF**\n\n**2. Laden**\n\n**U_C(t) = 24,0 V · (1 − e^(−t/8,8 s))**\n\nBei t = 8 s liegt am Widerstand 24,0 V − 14,3 V = 9,7 V.\nI = 9,7 V / 4000 Ω ≈ **2,4 mA**\n\n**3. Entladen** (t ab Beginn des Entladens)\n\nDie Quelle ist weg, am Widerstand liegt die Kondensatorspannung. Am Anfang sind es 24 V, und der Wert geht gegen 0:\n\n**U_C(t) = 24,0 V · e^(−t/8,8 s)**\n\n**4. Wann sind es 12,0 V?**\n\nLaden: 24 · (1 − e^(−t/τ)) = 12, also e^(−t/τ) = 1/2\nEntladen: 24 · e^(−t/τ) = 12, also e^(−t/τ) = 1/2\n\nBeide Male ist t = τ · ln 2 = 8,8 s · 0,693 ≈ **6,1 s**.\n\nDas fällt auf: Die Zeiten sind gleich. 12 V ist genau die Hälfte, und R und C sind dieselben, also auch τ. Beim Laden halbiert sich der Abstand zu 24 V, beim Entladen der Abstand zu 0 V. Zu jedem Zeitpunkt ergeben Lade- und Entladespannung zusammen 24 V, die Kurven sind also an der 12-V-Linie gespiegelt.\n\n**5. Strom 8 s nach Beginn des Entladens**\n\nU_C = 24 V · e^(−8/8,8) ≈ 9,7 V\nI = 9,7 V / 4000 Ω ≈ **2,4 mA**\n\nEr fließt **entgegengesetzt** zur Laderichtung, weil die Ladung jetzt wieder von den Platten abfließt. Der Betrag ist so groß wie beim Laden nach 8 s, denn die Spannung am Widerstand ist in beiden Fällen U₀ · e^(−t/τ).\n\nKurze Probe: Der Strom startet in beiden Fällen bei 24 V / 4 kΩ = 6 mA und ist nach 8 s kleiner, das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Richtig gelöst, alle Ergebnisse stimmen. **Das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- **Zeitkonstante:** Du hast alle vier Messpunkte über den Abstand zu $U_0$ ausgewertet. Damit hast du $\\tau \\approx 8{,}8\\,\\mathrm s$ bestimmt und zugleich geprüft, dass das exponentielle Modell passt.\n- **Funktionen und Strom:** Laden und Entladen sind korrekt beschrieben, die Ströme stimmen samt Richtung.\n- **Halbierungszeit:** $6{,}1\\,\\mathrm s$ in beiden Fällen, richtig mit dem Abstand zur jeweiligen Endspannung begründet. Die Beobachtung, dass sich beide Spannungen stets zu $24\\,\\mathrm V$ ergänzen, ging über die Frage hinaus.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Danach wäre als nächstes Thema **„Methode: Lösungsansatz für DGL (Exponentialfunktion)“** dran. Es knüpft direkt daran an, dass der Strom proportional zum fehlenden Rest ist.\n\n**Möchtest du mit der Karteikarte weitermachen, oder hast du noch Fragen zum Kondensator?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "09f2cdbd-64e0-55d2-ada7-1190f4fd50df"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karteikarte ist bereit. Bearbeite und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib „weiter“. Dann geht es mit der Methode für den DGL-Lösungsansatz weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "717d5e64-f9c5-5288-944d-e41628d4efc6",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Methode: Lösungsansatz für DGL (Exponentialfunktion)\n\nBeim Kondensator hast du die Exponentialfunktion benutzt. Jetzt geht es darum, **woher sie kommt**.\n\nDer Klingelknopf leuchtet nach, während sich sein Kondensator entlädt. Als Modell nehmen wir an, dass die Änderungsrate der Spannung stets proportional zur Spannung selbst ist ($t$ in Sekunden, $U_C$ in Volt):\n\n$$U_C'(t) = -0{,}25\\cdot U_C(t), \\qquad U_C(0)=9{,}0$$\n\nSo eine Gleichung zwischen einer Funktion und ihrer Ableitung heißt **Differenzialgleichung**. Gesucht ist keine Zahl, sondern eine ganze Funktion.\n\n**Deine erste Idee:** Welche Art von Funktion würdest du als Ansatz wählen, und warum? Wie würdest du anschließend prüfen, ob sie wirklich passt?\n\nWenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "09f2cdbd-64e0-55d2-ada7-1190f4fd50df"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f76f047b-afb1-579e-8701-4a58a498ca65"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel zum Laden und Entladen des Kondensators ist als gemeistert gespeichert. Den Lösungsansatz für Differenzialgleichungen haben wir erst begonnen.\n\nWenn du weitermachen möchtest und die aktuelle Lernsitzung abgelaufen ist (sie gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ eine neue.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Methode: Lösungsansatz für DGL (Exponentialfunktion)\n\nDer Aufhänger: Ein Klingelknopf leuchtet nach, weil sich sein Kondensator entlädt. Zu Beginn (t = 0) liegen 9,0 V an. An der Messkurve liest du ab:\n\n| Spannung U | momentane Änderungsrate U′ |\n|---|---|\n| 8,0 V | −2,0 V pro Sekunde |\n| 4,0 V | −1,0 V pro Sekunde |\n\nTeilst du U′ durch U, kommt beide Male −0,25 pro Sekunde heraus. Als **Modell** nehmen wir an, dass das immer gilt (t in Sekunden, U in Volt):\n\n$$U'(t) = -0{,}25 \\cdot U(t)$$\n\nDas ist eine **Differenzialgleichung**: Sie verknüpft eine Funktion mit ihrer Ableitung. Gesucht ist also keine einzelne Zahl, sondern eine ganze Funktion U(t).\n\n**Deine erste Idee:** Welche Art von Funktion könnte das sein, und warum? Denk daran, was beim Ableiten herauskommen muss. Wenn du magst, schreib gleich einen Ansatz mit noch unbekannten Konstanten hin.\n\nFalls dir das neu ist, sag einfach „erklär es mir“, dann gehen wir es an einem Beispiel Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f76f047b-afb1-579e-8701-4a58a498ca65"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute eine Exponentialfunktion, weil beim Ableiten wieder dieselbe Funktion herauskommen muss, nur mit dem Faktor −0,25. Mein Ansatz wäre U(t) = A·e^(k·t), dann ist U′(t) = k·U(t), also k = −0,25 pro Sekunde, und wegen U(0) = 9,0 V ist A = 9,0 V.",
+   "coach": [
+    "**Das stimmt alles.** Du hast die Exponentialfunktion richtig begründet, durch Ableiten und Vergleichen k = −0,25 pro Sekunde bestimmt und A über den Startwert festgelegt. Die Lösung ist also\n\n$$U(t) = 9{,}0\\,\\mathrm{V}\\cdot e^{-0{,}25\\,t/\\mathrm s}$$\n\nEines ist wichtig: Die Differenzialgleichung allein wäre für **jedes** A erfüllt. Erst der bekannte Messwert legt A fest.\n\n**Jetzt in einer neuen Situation:** Ein heißes Getränk kühlt ab. Für den Temperaturunterschied D zur Raumluft gilt im Modell (t in Minuten)\n\n$$D'(t) = -0{,}10 \\cdot D(t)$$\n\nGemessen wird erst **5 Minuten** nach dem Einschenken: D(5) = 30 K.\n\nJemand schlägt als Lösung vor: D(t) = 30 K · e^(−0,10·t/min)\n\n1. Prüfe den Vorschlag: Erfüllt er die Differenzialgleichung? Passt er zum Messwert? Zeig beide Prüfungen mit Rechnung.\n2. Falls etwas nicht passt, bestimme die richtige Lösung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Prüfung des Vorschlags** D(t) = 30 K · e^(−0,10·t/min)\n\n*Differenzialgleichung:* Mit der Kettenregel ist\nD′(t) = 30 K · (−0,10 /min) · e^(−0,10·t/min) = −0,10 /min · D(t).\nDie DGL ist also erfüllt.\n\n*Messwert:* D(5) = 30 K · e^(−0,5) = 30 K · 0,6065 ≈ 18,2 K.\nGemessen wurden aber 30 K, der Vorschlag passt also nicht. Er hat die 30 K als Startwert bei t = 0 eingesetzt, obwohl erst nach 5 Minuten gemessen wurde.\n\n**2. Richtige Lösung**\n\nAnsatz: D(t) = A · e^(−0,10·t/min)\nBedingung: A · e^(−0,5) = 30 K, also A = 30 K · e^(0,5) = 30 K · 1,6487 ≈ 49,5 K.\n\n**D(t) ≈ 49,5 K · e^(−0,10·t/min)**\n\nProbe: 49,46 K · 0,6065 ≈ 30,0 K ✓. Es passt auch dazu, dass der Temperaturunterschied am Anfang größer gewesen sein muss als nach 5 Minuten.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Methode: Lösungsansatz für DGL (Exponentialfunktion)“ hast du damit erreicht, und es ist gespeichert.**\n\n- **Beide Prüfungen getrennt:** Du hast gezeigt, dass der Vorschlag die Differenzialgleichung erfüllt und trotzdem am Messwert scheitert (18,2 K statt 30 K).\n- **Fehler erkannt:** Die 30 K gehören zu t = 5 min, nicht zu t = 0.\n- **Richtige Lösung:** A ≈ 49,5 K stimmt, samt Probe und plausibler Einordnung.\n\nAls Nächstes käme **„Differenzialgleichung des RC-Kreises lösen“**. Dort stellst du die Gleichung selbst aus den Größen des Stromkreises auf, statt sie vorgegeben zu bekommen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "330808f6-789a-583d-86df-e271a7683d8b"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Differenzialgleichung des RC-Kreises lösen\n\nEben war die Gleichung vorgegeben. Jetzt leitest du sie selbst aus dem Stromkreis her: **Warum fällt die Spannung an einem Kondensator beim Entladen exponentiell?**\n\n**Die Situation:** Vor der Reparatur einer Türklingel wird ihr Kondensator (Kapazität C) allein über einen Widerstand R entladen. Zu Beginn (t = 0) liegt die Spannung U₀ an.\n\n**Festlegung der Richtungen:**\n- Q ist die Ladung der positiven Platte a.\n- U_C ist die Spannung von a gegen die andere Platte.\n- Der Strom I zählt positiv, wenn er von a durch den Widerstand wegfließt.\n\n**Deine erste Idee:** Wie kommst du von diesen Festlegungen zu einer Differenzialgleichung für U_C(t)? Du brauchst drei Dinge:\n\n1. den Zusammenhang am Kondensator,\n2. den Zusammenhang am Widerstand (und wie die beiden Spannungen zusammenhängen),\n3. den Zusammenhang zwischen Q′ und I. Achte hier auf das Vorzeichen und begründe es.\n\nSchreib auf, so weit du kommst. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "330808f6-789a-583d-86df-e271a7683d8b",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "330808f6-789a-583d-86df-e271a7683d8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f76f047b-afb1-579e-8701-4a58a498ca65"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "330808f6-789a-583d-86df-e271a7683d8b",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "330808f6-789a-583d-86df-e271a7683d8b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kondensator:** Q = C · U_C, also U_C = Q/C.\n\n**2. Widerstand:** U_R = R · I. Am Kondensator hängt nur der Widerstand, beide liegen zwischen denselben zwei Punkten. In Richtung von a nach b gemessen ist deshalb U_R = U_C, also I = U_C/R.\n\n**3. Ladung und Strom:** **Q′ = −I**. I zählt positiv, wenn er von der Platte a wegfließt. Dann verliert a positive Ladung, Q nimmt also ab und Q′ ist negativ.\n\n**Zusammensetzen:** Weil C konstant ist, folgt aus Q = C · U_C durch Ableiten Q′ = C · U_C′. Also:\n\nC · U_C′ = −I = −U_C/R\n\n**U_C′(t) = −1/(R·C) · U_C(t)**\n\n**Lösen:** Das hat dieselbe Form wie vorhin, mit k = −1/(RC). Mit U_C(0) = U₀ ergibt sich:\n\n**U_C(t) = U₀ · e^(−t/(R·C))**\n\n**Probe:** Ableiten ergibt U_C′ = −1/(RC) · U₀ · e^(−t/(RC)) = −U_C/(RC) ✓, und U_C(0) = U₀ ✓. Die Einheit passt auch: Ω · F = (V/A) · (As/V) = s, der Exponent hat also keine Einheit.\n\nDie Spannung fällt exponentiell, weil der Strom proportional zur noch vorhandenen Spannung ist. Je weniger Ladung übrig ist, desto langsamer fließt sie ab.",
+   "coach": [
+    "**Die Herleitung ist vollständig und richtig**, auch das Vorzeichen Q′ = −I hast du sauber begründet.\n\nOffen ist noch, was die Lösung **physikalisch** bedeutet, vor allem die Zeitkonstante RC.\n\n**Neue Aufgabe:** Ein Nachlauflicht hängt an einem Kondensator mit C = 470 µF, der sich über R = 47 kΩ entlädt. Zu Beginn liegen 9,0 V an.\n\n1. Berechne RC. Was sagt dieser Wert konkret über den Verlauf der Spannung aus, nach einmal und nach zweimal dieser Zeit?\n2. Das Licht soll **doppelt so lange** nachleuchten, bis die Spannung auf denselben Wert gefallen ist. Nenne eine passende Änderung am Bauteil. Erkläre **mit Ladung und Strom**, nicht nur mit der Formel, warum R und C die Entladung jeweils so beeinflussen.\n3. Jemand sagt: „Nach der Zeit 2·RC ist der Kondensator leer.“ Was meinst du dazu?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "330808f6-789a-583d-86df-e271a7683d8b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zeitkonstante**\n\nRC = 47 000 Ω · 0,000470 F ≈ 22,1 s\n\nNach dieser Zeit ist die Spannung auf den e-ten Teil gefallen, also auf etwa 37 %:\n- U(RC) = 9,0 V · e^(−1) ≈ 3,31 V (nach ca. 22 s)\n- U(2RC) = 9,0 V · e^(−2) ≈ 1,22 V (nach ca. 44 s)\n\nIn jedem Zeitabschnitt RC wird die Spannung mit demselben Faktor 0,37 multipliziert. Es geht also nicht jedes Mal gleich viel Volt herunter.\n\n**2. Doppelt so lange nachleuchten**\n\nIch würde R verdoppeln, also 94 kΩ statt 47 kΩ. Dann ist RC ≈ 44,2 s, und jeder Spannungswert wird erst zur doppelten Zeit erreicht.\n\n- **Größeres R:** Bei gleicher Spannung ist die Ladung auf dem Kondensator dieselbe, aber der Strom I = U/R ist nur halb so groß. Die Ladung fließt also halb so schnell ab und braucht doppelt so lange.\n- **Größeres C** (940 µF ginge auch): Bei gleicher Spannung ist wegen Q = C · U doppelt so viel Ladung gespeichert. Der Strom U/R ist aber derselbe wie vorher. Es muss also doppelt so viel Ladung mit gleichem Strom abfließen, was doppelt so lange dauert.\n\n**3. „Nach 2·RC ist der Kondensator leer“**\n\nDas stimmt nicht. Es sind noch e^(−2) ≈ 13,5 % der Spannung und damit auch der Ladung da, hier etwa 1,22 V. Im Modell wird die Spannung nie genau null, weil mit der Spannung auch der Strom immer kleiner wird. Praktisch kann man ihn oft nach etwa 5·RC als entladen ansehen: e^(−5) ≈ 0,7 %, hier rund 0,06 V nach etwa 110 s.",
+   "coach": [
+    "**Stark, auch dieses Lernziel hast du erreicht: „Differenzialgleichung des RC-Kreises lösen“ ist gespeichert.**\n\n- **Herleitung:** Du hast die Gleichung aus Kondensator, Widerstand und Ladungsbilanz selbst aufgestellt, das Vorzeichen begründet und die Lösung geprüft.\n- **Zeitkonstante:** RC ≈ 22 s, mit 3,31 V und 1,22 V. Wichtig ist deine Beobachtung, dass in gleichen Zeiten derselbe Faktor wirkt, nicht derselbe Voltbetrag.\n- **R und C:** Ein größeres R bedeutet weniger Strom bei gleicher Ladung, ein größeres C mehr Ladung bei gleichem Strom. Genau das ist die physikalische Begründung.\n- **„Leer“:** Richtig widerlegt, und 5·RC ist eine gute praktische Faustregel.\n\n**Als Erstes ist 1 Lernkarte aus dieser Einheit fällig.** Danach käme die Prüfungsaufgabe **„Wann lief das Tier vor die Fotofalle?“**, in der du Lade- und Entladevorgänge eigenständig anwendest.\n\nMöchtest du jetzt die Lernkarte üben? Wenn du lieber direkt zur Prüfung willst oder noch Fragen zum RC-Kreis hast, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "330808f6-789a-583d-86df-e271a7683d8b",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "330808f6-789a-583d-86df-e271a7683d8b",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d027ce60-830b-526a-b7ab-0e2a556fd0d0"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wann lief das Tier vor die Fotofalle?\n\nDas ist eine Prüfungsaufgabe mit **maximal 15 Punkten**. Du bearbeitest sie allein und gibst alle Teile **A bis E zusammen einmal** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts. Die Lernkarte kannst du später üben.\n\n---\n\n**A.** Ein Tier löst den Blitz einer Fotofalle aus, danach ist der Blitzkondensator praktisch leer. Sofort lädt ihn eine Quelle mit $U_0=18{,}0\\,\\mathrm V$ über einen festen Widerstand wieder auf. Die Uhrzeit des Bildes ging verloren, gespeichert sind nur vier Spannungen am Kondensator:\n\n| Zeit seit der ersten Messung in $\\mathrm s$ | $0$ | $2$ | $4$ | $8$ |\n|---|---:|---:|---:|---:|\n| Spannung in $\\mathrm V$ | $12{,}0$ | $13{,}8$ | $15{,}0$ | $16{,}5$ |\n\nWie lange vor der ersten Messung entstand das Bild? Ein exakter Term genügt. Zeige an den Messwerten, dass dein Modell zum Verlauf passt.\n\n**B.** Der leere Kondensator einer zweiten Fotofalle wird über einen Widerstand geladen. Nach $9{,}0\\,\\mathrm s$ ist der Ladestrom auf ein Achtel seines Anfangswerts gefallen. Welcher Anteil der Quellenspannung liegt dann am Kondensator? Später entlädt sich der volle Kondensator über denselben Widerstand. Eine Försterin meint, ohne neue Messung lasse sich nicht sagen, wann dabei nur noch die halbe Spannung anliegt. Prüfe das und begründe. Gib die Zeit an, falls sie sich bestimmen lässt.\n\n**C.** Eine dritte Fotofalle ist abgeschaltet, und ihr Kondensator mit der Kapazität $C$ entlädt sich über den Widerstand $R$. In einer nassen Nacht fließt zusätzlich Ladung über die feuchte Platine ab, die wie ein zweiter fester Widerstand $R_2$ wirkt. An beiden Widerständen liegt die Kondensatorspannung $U_C$, und beide Ströme zählen von der positiven Platte a weg positiv. Leite eine Differenzialgleichung für $U_C(t)$ her. Fällt die Spannung schneller oder langsamer als bei trockener Platine? Begründe mit deiner Gleichung.\n\n**D.** Das Laden einer vierten Fotofalle folgt der Differenzialgleichung $U_C'(t)=3{,}0-0{,}20\\cdot U_C(t)$, mit $t$ in Sekunden und $U_C$ in Volt. Bei $t=0$ liegen am Kondensator noch $4{,}0\\,\\mathrm V$ von der letzten Aufnahme an. Im Datenblatt steht $U_C(t)=15{,}0\\cdot\\left(1-e^{-0{,}20t}\\right)$. Prüfe, was daran für diesen Ladevorgang stimmt und was nicht. Gib eine Funktion an, die ihn richtig beschreibt, und weise das nach.\n\n**E.** Das Gehäuse einer fünften Fotofalle darf erst geöffnet werden, wenn am Kondensator höchstens $2{,}0\\,\\mathrm V$ anliegen. Im Handbuch steht: „Bei $18\\,\\mathrm V$ trägt der Kondensator mit $4{,}0\\,\\mathrm{mF}$ die Ladung $72\\,\\mathrm{mC}$, und über $3{,}0\\,\\mathrm{k\\Omega}$ fließen anfangs $6{,}0\\,\\mathrm{mA}$ ab. Er ist also nach $72\\,\\mathrm{mC}/(6{,}0\\,\\mathrm{mA})=12\\,\\mathrm s$ leer.“ Prüfe diese Rechnung Schritt für Schritt und entscheide, ob man nach $12\\,\\mathrm s$ öffnen darf. Welcher Widerstand darf höchstens eingebaut sein, damit $12\\,\\mathrm s$ reichen? Ein exakter Term genügt.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f76f047b-afb1-579e-8701-4a58a498ca65"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wann entstand das Bild?**\n\nBeim Laden nähert sich die Spannung exponentiell U₀ = 18,0 V. Also muss der Abstand D = 18,0 V − U_C exponentiell abnehmen.\n\n| t in s | 0 | 2 | 4 | 8 |\n|---|---:|---:|---:|---:|\n| D in V | 6,0 | 4,2 | 3,0 | 1,5 |\n\nD halbiert sich alle 4 s (6,0 → 3,0 → 1,5). Für t = 2 s erwartet man 6,0 V/√2 ≈ 4,24 V, also U_C ≈ 13,76 V. Das passt zu den gemessenen 13,8 V. Das Modell ist also:\n\nU_C(t) = 18,0 V − 6,0 V · 2^(−t/4 s)\n\nBeim Bild war der Kondensator leer, also D = 18,0 V. Mit t = −T gilt:\n6,0 V · 2^(T/4 s) = 18,0 V, also 2^(T/4 s) = 3.\n\n**T = 4 s · ln 3 / ln 2 ≈ 6,34 s** vor der ersten Messung.\n\n**B. Zweite Fotofalle**\n\nBeim Laden ist I(t) = I₀ · e^(−t/RC). Aus e^(−9 s/RC) = 1/8 folgt RC = 9 s / ln 8 = 3 s / ln 2 ≈ 4,33 s.\n\nDie Spannung am Widerstand ist R · I, also auch nur noch U₀/8. Am Kondensator liegen daher U₀ − U₀/8 = **7/8 · U₀**.\n\nDie Försterin hat nicht recht. R und C sind beim Entladen dieselben, also auch RC. Aus e^(−t/RC) = 1/2 folgt:\n\n**t = RC · ln 2 = 3,0 s**\n\nDas gilt, wenn nur über diesen Widerstand entladen wird. U₀ muss man dafür nicht kennen.\n\n**C. Feuchte Platine**\n\n- Kondensator: Q = C · U_C\n- Widerstände: I₁ = U_C/R und I₂ = U_C/R₂\n- Ladungsbilanz: Von der Platte a fließt Ladung über beide Wege ab, also Q′ = −(I₁ + I₂).\n\nDaraus folgt C · U_C′ = −U_C/R − U_C/R₂, also\n\n**U_C′(t) = −(1/C) · (1/R + 1/R₂) · U_C(t)**\n\nDie Spannung fällt **schneller**. Bei gleicher Spannung ist der Betrag von U_C′ größer, weil zu 1/R noch der positive Summand 1/R₂ dazukommt. Physikalisch fließt zusätzlich Ladung ab. Die Zeitkonstante C · R·R₂/(R + R₂) ist kleiner als RC.\n\n**D. Datenblatt**\n\n*DGL:* Für die Datenblattfunktion ist U_C′ = 3,0 · e^(−0,20t).\nRechte Seite: 3,0 − 0,20 · 15,0 · (1 − e^(−0,20t)) = 3,0 · e^(−0,20t).\nDie DGL ist also erfüllt. ✓ Auch der Endwert 15,0 V stimmt, denn dort ist 3,0 − 0,20 · 15,0 = 0.\n\n*Anfangswert:* Die Funktion liefert U_C(0) = 0 V statt 4,0 V. Sie beschreibt diesen Ladevorgang also nicht.\n\n*Richtige Funktion:* Ansatz U_C(t) = 15,0 + B · e^(−0,20t). Aus 15,0 + B = 4,0 folgt B = −11,0.\n\n**U_C(t) = 15,0 − 11,0 · e^(−0,20t)**\n\n*Nachweis:* U_C′ = 2,2 · e^(−0,20t), und 3,0 − 0,20 · U_C = 3,0 − 3,0 + 2,2 · e^(−0,20t) = 2,2 · e^(−0,20t) ✓. Außerdem ist U_C(0) = 4,0 ✓.\n\n**E. Handbuch**\n\n- Q = C · U = 4,0 mF · 18 V = 72 mC. Das ist richtig.\n- I₀ = U/R = 18 V / 3,0 kΩ = 6,0 mA. Das ist auch richtig.\n- 72 mC / 6,0 mA = 12 s ist richtig gerechnet, aber falsch gedeutet. So lange würde es nur dauern, wenn der Strom konstant 6,0 mA bliebe. Er nimmt aber mit der Spannung ab. 12 s ist gerade die Zeitkonstante RC.\n\nNach 12 s liegen noch 18 V · e^(−1) ≈ 6,6 V an. Das ist mehr als 2,0 V, man darf also **nicht öffnen**.\n\n*Größter Widerstand:* Es muss 18 V · e^(−12 s/(RC)) ≤ 2,0 V gelten. Daraus folgt 12 s/(RC) ≥ ln 9, also\n\n**R ≤ 12 s / (4,0 mF · ln 9) = 3,0 kΩ / ln 9 ≈ 1,365 kΩ**\n\nAufrunden darf man hier nicht, also höchstens etwa 1,36 kΩ. Zur Probe: RC ≈ 5,46 s und 18 V · e^(−12/5,46) ≈ 2,0 V ✓.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Die Prüfung „Wann lief das Tier vor die Fotofalle?“ ist damit erledigt und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Fotozeitpunkt | 3/3 | Du hast den Abstand zu 18 V betrachtet, die Halbierungszeit von 4 s an zwei Abschnitten belegt und auf rund 6,3 s zurückgerechnet. |\n| **B** Laden und Entladen | 3/3 | 7/8 · U₀ am Kondensator. Du hast die Försterin mit demselben RC widerlegt und 3,0 s bestimmt. |\n| **C** Feuchte Platine | 3/3 | Du hast beide Ströme mit richtigem Vorzeichen bilanziert und das schnellere Fallen begründet. |\n| **D** Datenblatt | 3/3 | DGL erfüllt, Anfangsbedingung verletzt. Deine Funktion 15,0 − 11,0 · e^(−0,20t) hast du vollständig nachgewiesen. |\n| **E** Handbuch | 3/3 | Du hast den Denkfehler vom konstanten Strom erkannt (noch 6,6 V nach 12 s) und R ≤ 1,365 kΩ bestimmt. |\n\n**Zur Musterlösung:** Sie geht im Kern denselben Weg wie du. In B argumentiert sie mit Halbierungszeiten: Ein Achtel sind drei Halbierungen in 9 s, also eine Halbierung alle 3 s. So kommt man ganz ohne Logarithmus ans Ziel. Besonders gut war in E, dass du beim Höchstwert des Widerstands nicht aufgerundet hast.\n\n**Jetzt ist 1 Lernkarte aus dieser Einheit fällig.** Danach ginge es mit **„Die Ablenkung eines Elektronenstrahls im Querfeld berechnen“** weiter.\n\nMöchtest du mit der Karte oder dem neuen Thema weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f76f047b-afb1-579e-8701-4a58a498ca65"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 18
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Ablenkung eines Elektronenstrahls im Querfeld berechnen\n\nVom Kondensator, der lädt und entlädt, geht es jetzt zu dem, was sein Feld **zwischen den Platten** mit fliegenden Elektronen macht.\n\n**Die Situation:** Ein altes Röhrenradio zeigt mit einer kleinen Elektronenstrahlröhre an, wie stark ein Sender ist. Je stärker der Sender, desto größer ist die Ablenkspannung U_y.\n\n- Die Elektronen wurden aus der Ruhe mit U_B = 600 V beschleunigt.\n- Sie fliegen waagerecht und in der Mitte zwischen zwei waagerechte Platten, die obere ist positiv.\n- Die Platten sind ℓ = 30 mm lang und haben den Abstand d = 10 mm.\n- Der Leuchtschirm steht s = 135 mm hinter dem Plattenende.\n\n**Deine erste Idee:** Stell dir die Bahn zwischen den Platten vor. An welche Bewegung aus der Mechanik erinnert sie dich? Und in welche zwei Anteile würdest du sie zerlegen, jeweils mit Begründung über die wirkende Kraft? Was passiert hinter den Platten?\n\nWenn du magst, rechne gleich weiter für U_y = 32 V:\n1. Wie groß ist die Ablenkung am Plattenende, und in welche Richtung fliegt das Elektron dort?\n2. Wie hoch über der Mitte liegt der Leuchtpunkt?\n\nFalls dir das neu ist, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5fda8623-69e0-5503-9c6d-86d054a8cf91"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

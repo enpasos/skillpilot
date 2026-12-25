@@ -1,0 +1,1718 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "09213fc8-8e82-5af0-b6c8-a3281ff13953",
+ "label": "teams-roles-and-the-binomial-coefficient",
+ "title": "Teams, Ämter und der Binomialkoeffizient",
+ "taskId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+ "contentSha256": "sha256:d551083f912e93e0c72ff2ecbac86bd87e110ab041b9aa38d7bb510911b46837",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 261,
+   "firstGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 260
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+     "completed": true,
+     "turn": 263,
+     "conversation": 39,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+     "completed": true,
+     "turn": 266,
+     "conversation": 39,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "70efdec0-110c-5564-849b-bc05cfff0f6a",
+     "completed": true,
+     "turn": 268,
+     "conversation": 39,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+     "completed": true,
+     "turn": 273,
+     "conversation": 40,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+     "completed": true,
+     "turn": 276,
+     "conversation": 40,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+     "completed": true,
+     "turn": 279,
+     "conversation": 40,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 270,
+   "conversation": 39,
+   "stoppedAtGoalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 40,
+   "turn": 271,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:63d4b003338a2c35ba0e731a22e1bdcb26bc274fbe32fca4a4976442050c465a",
+    "rubricRevision": "sha256:57046630a1fc5360c4b1ba034b1eb2edb39784e8a9b34ec37ba5b0b66c66c3d1",
+    "fingerprint": "sha256:54acc3afca297207361fe47622192eaac67117fe0ee74bf66549e52f56a11933",
+    "passedAt": "2026-12-25T17:56:19.680233Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 280,
+   "taskCoverage": 1,
+   "handedInTurn": 281,
+   "evaluatedInTurn": 281,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 281,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 281,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:63d4b003338a2c35ba0e731a22e1bdcb26bc274fbe32fca4a4976442050c465a",
+    "rubricRevision": "sha256:57046630a1fc5360c4b1ba034b1eb2edb39784e8a9b34ec37ba5b0b66c66c3d1",
+    "fingerprint": "sha256:54acc3afca297207361fe47622192eaac67117fe0ee74bf66549e52f56a11933",
+    "passedAt": "2026-12-25T17:56:19.680233Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+   "toTitle": "Stochastische Simulationen und Monte-Carlo-Verfahren deuten",
+   "to": {
+    "block": "estimating-a-probability-by-simulation",
+    "unitId": "1825b759-cb0b-5d78-995f-56fb5137c8eb"
+   },
+   "turn": 282,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 260,
+   "goalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 264,
+   "goalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 267,
+   "goalId": "70efdec0-110c-5564-849b-bc05cfff0f6a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 269,
+   "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 274,
+   "goalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 277,
+   "goalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 280,
+   "goalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 282,
+   "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 39,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:52:09.853Z",
+   "endedAt": "2026-12-25T17:54:00.388Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 40,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:54:00.979Z",
+   "endedAt": "2026-12-25T17:56:39.300Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "122ab909-04ed-572b-a499-754f3bcc8ef0": "Grundlegende Zählprinzipien anwenden",
+  "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e": "Fakultäten in kombinatorischen Zählproblemen verwenden",
+  "70efdec0-110c-5564-849b-bc05cfff0f6a": "Kombinationen ohne Zurücklegen mit Fakultäten berechnen",
+  "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a": "Binomialkoeffizienten kombinatorisch deuten und in einfachen Fällen berechnen",
+  "e8d810de-95ed-52d6-ab1f-0560398e35c0": "Binomialkoeffizienten als Abkürzung verwenden",
+  "1b67aeb4-2a55-531f-94da-283b4e3df5f1": "Kombinationen mit Binomialkoeffizienten in Anwendungen berechnen",
+  "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a": "Welche Griffe zählen?",
+  "e55edcb9-2184-4a24-890e-70cc91028990": "Stochastische Simulationen und Monte-Carlo-Verfahren deuten",
+  "62a1c6f2-1775-5a19-98e0-ed3dd722039f": "Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen"
+ },
+ "cost": {
+  "coachUsd": 1.0237,
+  "learnerUsd": 0.1642,
+  "totalUsd": 1.1879
+ },
+ "startedAt": "2026-12-25T17:52:09.853Z",
+ "finishedAt": "2026-12-25T17:56:39.300Z",
+ "transcript": [
+  {
+   "index": 260,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grundlegende Zählprinzipien anwenden\n\n**Die Leitfrage:** Wie zählt man alle Möglichkeiten, ohne sie einzeln aufzulisten?\n\n**Zum Einstieg:**\nDu stellst ein Frühstück aus **einem von 4 Broten** und **einem von 7 Aufstrichen** zusammen.\n\nDanach werden aus **5 Namenslosen** nacheinander zwei gezogen: das erste für den Frühdienst, das zweite für den Spätdienst.\n\n1. Wie viele verschiedene Frühstücke gibt es, und warum?\n2. Wie viele Dienstpläne gibt es, wenn das erste Los vor dem zweiten Zug **zurückgelegt** wird?\n3. Wie viele sind es **ohne Zurücklegen**?\n4. Ist „Ada früh, Ben spät“ derselbe Plan wie „Ben früh, Ada spät“?\n\nProbier es mit kurzen Begründungen, etwa über ein gedachtes Baumdiagramm. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+      "expectedStateVersion": 164,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 165
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 165,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e55edcb9-2184-4a24-890e-70cc91028990"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+      "expectedStateVersion": 165,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 261,
+   "conversation": 39,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundlegende Zählprinzipien anwenden\n\n**Die Idee in Kürze**\n\n- **Produktregel:** Triffst du nacheinander zwei Wahlen und gibt es nach jeder ersten Wahl gleich viele Fortsetzungen, dann multiplizierst du. Bei 4 Broten und 7 Aufstrichen sind das 4 · 7 = 28 Frühstücke.\n- **Mit Zurücklegen:** Was du zuerst gewählt hast, steht beim zweiten Mal wieder zur Verfügung. Aus 5 Losen für Früh- und Spätdienst entstehen 5 · 5 = 25 Dienstpläne.\n- **Ohne Zurücklegen:** Das erste Los fällt weg, also sind es 5 · 4 = 20 Pläne.\n- **Geordnet:** Die Plätze sind verschieden. „Ada früh, Ben spät“ ist ein anderer Plan als „Ben früh, Ada spät“.\n\n**Jetzt du: Zwei Signale**\n\nEine Vogelstimmen-App spielt erst einen Anfangsruf und dann einen Schlussruf. Für beide stehen dieselben acht verschiedenen Rufe bereit.\n\n1. Wie viele Folgen sind möglich, wenn Wiederholung erlaubt ist?\n2. Wie viele bleiben, wenn der Schlussruf anders sein muss?\n3. Ergeben zwei verschiedene Rufe beim Vertauschen dieselbe Folge?\n\nBegründe kurz, wie du auf deine Zahlen kommst. Wenn dir etwas unklar ist, frag einfach. Und falls du an diesem Lernziel schon etwas gelöst hast, was war das?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 165,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e55edcb9-2184-4a24-890e-70cc91028990"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+      "expectedStateVersion": 165,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 262,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mit Wiederholung:** Für den Anfangsruf habe ich 8 Möglichkeiten. Danach stehen für den Schlussruf wieder alle 8 zur Verfügung, egal welcher Ruf zuerst kam. Nach der Produktregel sind das 8 · 8 = **64 Folgen**.\n\n**2. Schlussruf muss anders sein:** Zuerst habe ich wieder 8 Möglichkeiten, danach nur noch 7, weil der erste Ruf wegfällt. Das sind 8 · 7 = **56 Folgen**.\nProbe: Von den 64 Folgen haben 8 zweimal denselben Ruf, und 64 − 8 = 56. Passt.\n\n**3. Vertauschen:** Nein, das ergibt nicht dieselbe Folge. Anfangs- und Schlussruf sind verschiedene Plätze. „Amsel, dann Meise“ ist also eine andere Folge als „Meise, dann Amsel“. Deshalb teile ich die 56 auch nicht durch 2.\n\nAn diesem Lernziel habe ich vorher noch nichts gelöst, soweit ich weiß.",
+   "coach": [
+    "**Alles richtig, und gut begründet.** Du hast die 64 und die 56 aus den Fortsetzungen hergeleitet, die 56 mit 64 − 8 gegengeprüft und erklärt, warum die Reihenfolge zählt.\n\nDie Aufgabe lief allerdings sehr ähnlich wie mein Losbeispiel. Deshalb möchte ich noch sehen, ob du das auch in einer anders gebauten Situation anwendest.\n\n**Noch eine Aufgabe: Schulfest-Plakat**\n\nFür ein Plakat werden nacheinander festgelegt:\n\n- eine von **3 Papierfarben**,\n- dann eine **Farbe für die Überschrift** aus 6 Stiftfarben,\n- dann eine **Farbe für den Text** aus denselben 6 Stiftfarben. Sie muss sich von der Überschriftfarbe unterscheiden.\n\nPapier- und Stiftfarben sind unabhängig voneinander wählbar.\n\n1. Wie viele verschiedene Plakatgestaltungen gibt es? Begründe deinen Ansatz.\n2. Nun ist eine der 6 Stiftfarben Gelb. Gelb darf für die Überschrift verwendet werden, aber nicht für den Text. Wie viele Gestaltungen gibt es dann? Achte darauf, ob nach jeder Überschriftfarbe gleich viele Möglichkeiten für den Text bleiben."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 263,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ohne Einschränkung bei Gelb:** Ich wähle nacheinander und multipliziere. Es gibt 3 Papierfarben, dann 6 Überschriftfarben und dann noch 5 Textfarben, weil die Überschriftfarbe wegfällt. Nach jeder Wahl bleiben gleich viele Fortsetzungen, also sind es 3 · 6 · 5 = **90 Gestaltungen**.\n\n**2. Gelb nicht für den Text:** Hier bleiben nicht nach jeder Überschriftfarbe gleich viele Textfarben übrig, deshalb teile ich in zwei Fälle.\n\n- **Überschrift gelb** (1 Möglichkeit): Für den Text bleiben die 5 anderen Farben, das gibt 1 · 5 = 5.\n- **Überschrift nicht gelb** (5 Möglichkeiten): Für den Text fallen die Überschriftfarbe und Gelb weg, es bleiben 4. Das gibt 5 · 4 = 20.\n\nDie Fälle überschneiden sich nicht, also addiere ich sie: 5 + 20 = 25 Farbkombinationen für die Schrift. Mit dem Papier sind es 3 · 25 = **75 Gestaltungen**.\n\nProbe: Von den 90 ziehe ich die mit gelbem Text ab. Das sind 3 Papierfarben · 5 Überschriftfarben (alle außer Gelb) = 15, und 90 − 15 = 75. Passt.",
+   "coach": [
+    "**Beides ist richtig. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.**\n\n- **90 Gestaltungen:** Du hast die Produktregel auf drei Stufen angewendet, mit unabhängiger Papierwahl und zwei Stiftfarben ohne Wiederholung.\n- **75 Gestaltungen:** Du hast erkannt, dass die Zahl der Textfarben von der Überschrift abhängt, sauber in zwei Fälle geteilt und die Ergebnisse addiert. Deine Gegenprobe 90 − 15 bestätigt das.\n\nAls Nächstes wäre **„Fakultäten in kombinatorischen Zählproblemen verwenden“** dran. Dabei geht es darum, Anordnungen ohne Wiederholung kurz zu schreiben, und das baut direkt auf deinem 8 · 7 auf.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Zählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+      "expectedStateVersion": 165,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+      "savedMastery": 1,
+      "stateVersion": 166,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 264,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fakultäten in kombinatorischen Zählproblemen verwenden\n\n**Die Fakultät**\n\nFünf verschiedene Bücher sollen nebeneinander ins Regal. Für den ersten Platz hast du 5 Möglichkeiten, dann 4, 3, 2 und zuletzt 1. Dafür schreibt man kurz:\n\n$$5! = 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120$$\n\nSo eine Anordnung **aller** Elemente heißt **Permutation**. Für n verschiedene Dinge gibt es n! Reihenfolgen. Außerdem legt man 0! = 1 fest.\n\n**Nur ein Teil der Plätze**\n\nWillst du nur 2 der 5 Bücher nacheinander hinstellen, sind es 5 · 4 = 20 Möglichkeiten. Mit Fakultäten geschrieben:\n\n$$\\frac{5!}{3!} = 20$$\n\nDie 3! kürzt genau die Faktoren 3 · 2 · 1 weg, die du nicht brauchst.\n\n**Jetzt du: Die Zugabe steht fest**\n\nEin Chor singt sieben verschiedene Stücke je einmal.\n\n1. Ein bestimmtes Stück muss als Zugabe zuletzt kommen. Bestimme die Zahl der möglichen Folgen mit Fakultäten.\n2. Um welchen Faktor wächst diese Zahl, wenn die Zugabe frei gewählt wird? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+      "expectedStateVersion": 166,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 167
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 167,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e55edcb9-2184-4a24-890e-70cc91028990"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+      "expectedStateVersion": 167,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 265,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zugabe steht fest:** Der letzte Platz ist schon durch das bestimmte Stück belegt, dafür gibt es nur 1 Möglichkeit. Die übrigen 6 Stücke kann ich auf den ersten 6 Plätzen beliebig anordnen:\n\n6! · 1 = 6 · 5 · 4 · 3 · 2 · 1 = **720 Folgen**\n\n**2. Zugabe frei:** Dann werden alle 7 Stücke angeordnet:\n\n7! = 7 · 6! = 5040 Folgen\n\nDie Zahl wächst also um den **Faktor 7**, denn 7!/6! = 7.\n\nBegründung: Für die Zugabe kommt jetzt jedes der 7 Stücke infrage, und zu jeder dieser Wahlen gibt es wieder 6! = 720 Reihenfolgen für die anderen sechs. Keine Folge wird doppelt gezählt, weil jede genau ein letztes Stück hat.\n\nProbe: 7 · 720 = 5040. Passt.",
+   "coach": [
+    "**Beides stimmt.** Du hast bei fester Zugabe nur die 6 freien Stücke angeordnet und den Faktor 7 über sieben gleich große Gruppen zu je 720 Folgen begründet. Damit sind Permutationen mit Fakultäten gezeigt.\n\nOffen ist noch der Fall, dass nur **ein Teil** der Elemente angeordnet wird. Dazu eine letzte Aufgabe:\n\n**Das Kurzfilmfestival**\n\nZehn verschiedene Filme sind im Wettbewerb. Vergeben werden ein 1., ein 2. und ein 3. Preis, und kein Film kann mehr als einen Preis bekommen.\n\n1. Wie viele Preisverteilungen sind möglich? Schreibe die Anzahl mit Fakultäten und erkläre, was der Nenner bewirkt.\n2. Einer der zehn Filme heißt „Nordlicht“. Bei wie vielen Preisverteilungen gewinnt „Nordlicht“ irgendeinen der drei Preise? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 266,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Preisverteilungen:** Die Preise sind verschieden, also zählt die Reihenfolge, und kein Film kann doppelt gewinnen. Für den 1. Preis gibt es 10 Möglichkeiten, für den 2. noch 9 und für den 3. noch 8:\n\n10! / 7! = 10 · 9 · 8 = **720 Preisverteilungen**\n\nDer Nenner ist (10 − 3)! = 7!. Er kürzt die Faktoren 7 · 6 · … · 1 weg. Diese gehören zu den sieben Filmen ohne Preis, deren Reihenfolge keine Rolle spielt.\n\n**2. „Nordlicht“ gewinnt einen Preis:** Zuerst wähle ich, welchen der 3 Preise „Nordlicht“ bekommt. Die anderen beiden Preise verteile ich auf die übrigen 9 Filme, also 9!/7! = 9 · 8 = 72 Möglichkeiten.\n\n3 · 72 = **216 Preisverteilungen**\n\nDie drei Fälle (1., 2. oder 3. Preis) überschneiden sich nicht, weil „Nordlicht“ nur einen Preis bekommen kann.\n\nProbe: Ohne „Nordlicht“ gibt es 9 · 8 · 7 = 504 Verteilungen, und 720 − 504 = 216. Passt.",
+   "coach": [
+    "**Alles richtig. Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist als gemeistert gespeichert.**\n\n- **720 Preisverteilungen:** Du hast die Auswahl von 3 aus 10 mit Reihenfolge als 10!/7! geschrieben und erklärt, dass der Nenner die Anordnung der sieben Filme ohne Preis herauskürzt.\n- **216 mit „Nordlicht“:** Du hast nach dem Preis in drei getrennte Fälle geteilt und mit 720 − 504 sauber gegengeprüft.\n\nAls Nächstes wäre **„Kombinationen ohne Zurücklegen mit Fakultäten berechnen“** dran. Dort geht es um Auswahlen, bei denen die Reihenfolge nicht zählt, zum Beispiel drei gleichwertige Preise.\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+      "expectedStateVersion": 167,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+      "savedMastery": 1,
+      "stateVersion": 168,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "70efdec0-110c-5564-849b-bc05cfff0f6a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 267,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kombinationen ohne Zurücklegen mit Fakultäten berechnen\n\n**Die Idee: erst geordnet zählen, dann Doppelte herausteilen**\n\nAus 5 Personen sollen 3 ein Team bilden, ohne Ämter.\n\n1. **Mit Reihenfolge** wären es 5!/2! = 5 · 4 · 3 = 60 Listen.\n2. **Dasselbe Team** aus Ana, Ben und Cem steht darin 3! = 6-mal: ABC, ACB, BAC, BCA, CAB, CBA.\n3. Jedes Team wird gleich oft gezählt, also teilst du:\n\n$$\\frac{5!}{2! \\cdot 3!} = \\frac{60}{6} = 10 \\text{ Teams}$$\n\nAllgemein sind das bei k ausgewählten aus n verschiedenen Dingen:\n\n$$\\frac{n!}{(n-k)! \\cdot k!}$$\n\n**Jetzt du: Welche Tees kommen in die Packung?**\n\nAus den vier Teesorten Assam, Ceylon, Darjeeling und Keemun werden drei verschiedene für eine Probierpackung gewählt. Auf der Packung stehen nur die Namen.\n\n1. Berechne die Anzahl der möglichen Packungen mit Fakultäten.\n2. Begründe, warum du durch diesen Teiler teilst.\n3. Kontrolliere dein Ergebnis, indem du alle Packungen aufzählst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "70efdec0-110c-5564-849b-bc05cfff0f6a",
+      "expectedStateVersion": 168,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 169
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 169,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70efdec0-110c-5564-849b-bc05cfff0f6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e55edcb9-2184-4a24-890e-70cc91028990"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70efdec0-110c-5564-849b-bc05cfff0f6a",
+      "expectedStateVersion": 169,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70efdec0-110c-5564-849b-bc05cfff0f6a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 268,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anzahl mit Fakultäten:** Ich wähle 3 aus 4, und die Reihenfolge zählt nicht, weil auf der Packung nur die Namen stehen.\n\n4! / ((4 − 3)! · 3!) = 24 / (1 · 6) = **4 Packungen**\n\n**2. Warum dieser Teiler:** Mit Reihenfolge wären es 4!/1! = 4 · 3 · 2 = 24 Listen. Jede Packung mit drei Sorten kommt darin 3! = 6-mal vor, weil man ihre drei Namen auf 6 Arten anordnen kann. Alle diese Listen meinen dieselbe Packung. Da jede Packung gleich oft gezählt wird, teile ich durch 6. Die 1! = 1 im Nenner kommt von der einen Sorte, die übrig bleibt, und ändert den Wert nicht.\n\n**3. Aufzählung** (A = Assam, C = Ceylon, D = Darjeeling, K = Keemun):\n\n- A, C, D (ohne Keemun)\n- A, C, K (ohne Darjeeling)\n- A, D, K (ohne Ceylon)\n- C, D, K (ohne Assam)\n\nDas sind genau **4 Packungen**, passend zur Rechnung. Mehr kann es nicht geben, denn bei jeder Packung bleibt genau eine der vier Sorten weg.",
+   "coach": [
+    "**Alles richtig. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.**\n\n- **Rechnung:** 4!/(1! · 3!) = 4 stimmt.\n- **Begründung:** Du hast erklärt, dass jede Packung in den 24 geordneten Listen genau 6-mal vorkommt und du deshalb durch 6 teilst.\n- **Kontrolle:** Deine Liste ist vollständig und ohne Doppelte. Dass bei jeder Packung genau eine Sorte wegbleibt, ist ein schönes zweites Argument.\n\nAls Nächstes wäre **„Binomialkoeffizienten kombinatorisch deuten und in einfachen Fällen berechnen“** dran. Dort bekommt der Bruch, mit dem du gerade gerechnet hast, einen eigenen Namen und eine kurze Schreibweise.\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "70efdec0-110c-5564-849b-bc05cfff0f6a",
+      "expectedStateVersion": 169,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "70efdec0-110c-5564-849b-bc05cfff0f6a",
+      "savedMastery": 1,
+      "stateVersion": 170,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 269,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Binomialkoeffizienten kombinatorisch deuten und in einfachen Fällen berechnen\n\n**Ein neuer Name für Bekanntes**\n\n$$\\binom{n}{k} \\quad \\text{(sprich „n über k“)}$$\n\nEr zählt, auf wie viele Arten man k Dinge aus n verschiedenen Dingen auswählen kann, wenn die Reihenfolge keine Rolle spielt. Berechnet wird er mit deinem Bruch:\n\n$$\\binom{n}{k} = \\frac{n!}{(n-k)! \\cdot k!}$$\n\nDeine Teepackungen sind also $\\binom{4}{3} = 4$.\n\n**Im Kopf rechnen** kannst du, indem du kürzt. Bei 3 aus 7 bleibt:\n\n$$\\binom{7}{3} = \\frac{7 \\cdot 6 \\cdot 5}{3 \\cdot 2 \\cdot 1} = 35$$\n\nAchtung: Das ist **kein** Bruch „7 durch 3“, sondern eine Anzahl.\n\n**Jetzt du: Welche Zimmer bleiben frei?**\n\nEine Jugendherberge legt fest, welche zwei von vierzehn Zimmern bei einer Probe frei bleiben.\n\n1. Gib die Anzahl der möglichen Zusammenstellungen mit **zwei gleichwertigen Binomialkoeffizienten** an und berechne sie im Kopf.\n2. Erkläre, warum beide dasselbe zählen.\n3. Was ändert sich an der Anzahl, wenn nur ein Zimmer frei bleibt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+      "expectedStateVersion": 170,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 171
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 171,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e8d810de-95ed-52d6-ab1f-0560398e35c0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+      "expectedStateVersion": 171,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 270,
+   "conversation": 39,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hast heute richtig gut gearbeitet, und die gemeisterten Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 271,
+   "conversation": 40,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Binomialkoeffizienten kombinatorisch deuten und in einfachen Fällen berechnen\n\nKurz zum Einstieg: \\(\\binom{n}{k}\\), gesprochen „n über k“, zählt, auf wie viele Arten man \\(k\\) Dinge aus \\(n\\) verschiedenen auswählen kann, wenn die Reihenfolge keine Rolle spielt.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst? Ich sehe frühere Gespräche nicht.\n\nUnd hier ist eine Aufgabe für dich, ohne Taschenrechner:\n\n**Welche Zimmer bleiben frei?**\nEine Jugendherberge legt fest, welche zwei von vierzehn Zimmern bei einer Probe frei bleiben.\n\n1. Gib die Anzahl möglicher Zusammenstellungen mit zwei gleichwertigen Binomialkoeffizienten an und berechne sie im Kopf.\n2. Erkläre, warum beide dasselbe zählen.\n3. Was ändert sich an der Anzahl, wenn nur ein Zimmer frei bleibt?\n\nSchreib deinen Rechenweg und deine Begründung in eigenen Worten dazu. Wenn du lieber erst eine Erklärung mit einem Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 171,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e8d810de-95ed-52d6-ab1f-0560398e35c0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+      "expectedStateVersion": 171,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 272,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Anzahl ist \\(\\binom{14}{2} = \\binom{14}{12}\\).\nRechnung: Für das erste Zimmer gibt es 14 Möglichkeiten, für das zweite noch 13. Jedes Paar wird dabei doppelt gezählt, weil die Reihenfolge egal ist. Also \\(\\frac{14\\cdot 13}{2} = 7\\cdot 13 = 91\\).\n\n2. Wenn ich die 2 Zimmer auswähle, die frei bleiben, sind damit automatisch die 12 Zimmer festgelegt, die nicht frei bleiben, und umgekehrt. Zu jeder Zweierauswahl gehört also genau eine Zwölferauswahl. Deshalb sind es gleich viele.\n\n3. Bei nur einem freien Zimmer ist es \\(\\binom{14}{1} = \\binom{14}{13} = 14\\), weil jedes der 14 Zimmer einmal das freie sein kann. Das sind 77 Möglichkeiten weniger als vorher.\n\nKurze Probe: Bei 4 Zimmern und 2 freien wäre es \\(\\frac{4\\cdot 3}{2}=6\\), nämlich 12, 13, 14, 23, 24, 34. Das passt.",
+   "coach": [
+    "Alles richtig. Deine Begründung in Teil 2 trifft den Kern: Jede Zweierauswahl legt genau eine Zwölferauswahl fest und umgekehrt. Gut ist auch deine Probe mit 4 Zimmern, bei der du alle sechs Paare aufgezählt hast.\n\nZwei Sonderfälle fehlen noch. Bleib bei den 14 Zimmern:\n\n- Wie viele Zusammenstellungen gibt es, wenn **gar kein** Zimmer frei bleibt, und wie viele, wenn **alle 14** frei bleiben? Schreib beides als Binomialkoeffizienten und erkläre das Ergebnis mit der Bedeutung „Auswählen“.\n- Prüfe einen der beiden Werte zusätzlich mit der Fakultätsformel \\(\\binom{n}{k}=\\frac{n!}{(n-k)!\\,k!}\\)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 273,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Kein Zimmer bleibt frei:** \\(\\binom{14}{0} = 1\\)\nEs gibt genau eine Möglichkeit, nämlich nichts auszuwählen. Alle 14 Zimmer sind dann belegt. Die Anzahl ist nicht 0, weil „keins ist frei“ auch eine Zusammenstellung ist.\n\n**Alle 14 Zimmer bleiben frei:** \\(\\binom{14}{14} = 1\\)\nAuch hier gibt es nur eine Möglichkeit, weil ich alle Zimmer nehmen muss und die Reihenfolge egal ist. Das passt zu Teil 2: Wenn ich 14 freie Zimmer auswähle, lege ich damit 0 nicht freie fest. Also ist \\(\\binom{14}{14} = \\binom{14}{0}\\).\n\n**Probe mit der Fakultätsformel für \\(k=0\\):**\n\\[\\binom{14}{0}=\\frac{14!}{(14-0)!\\cdot 0!}=\\frac{14!}{14!\\cdot 1}=1\\]\nDabei benutze ich, dass \\(0! = 1\\) festgelegt ist. Das Ergebnis passt zur Überlegung mit dem Auswählen.",
+   "coach": [
+    "Stark, das stimmt alles. Du hast beide Randfälle mit dem Auswählen begründet: Auch „nichts auswählen“ ist genau eine Möglichkeit. Die Fakultätsformel mit \\(0! = 1\\) bestätigt das.\n\n**Du beherrschst das Lernziel „Binomialkoeffizienten kombinatorisch deuten und in einfachen Fällen berechnen“, und es ist gespeichert.** Du hast die Bedeutung erklärt, ohne Taschenrechner gerechnet, die Symmetrie begründet und die Sonderfälle richtig behandelt.\n\nAls Nächstes ist **„Binomialkoeffizienten als Abkürzung verwenden“** vorgeschlagen. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+      "expectedStateVersion": 171,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+      "savedMastery": 1,
+      "stateVersion": 172,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e8d810de-95ed-52d6-ab1f-0560398e35c0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 274,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Binomialkoeffizienten als Abkürzung verwenden\n\nGerechnet hast du mit \\(\\binom{n}{k}\\) schon. Jetzt geht es darum, zu entscheiden, **wann diese Abkürzung zu einer Situation passt**.\n\n**Welche Bestellung meint der Zettel?**\nEine Bäckerei hat dreizehn Sorten Brötchen. Für einen Korb sollen fünf verschiedene Sorten festgelegt werden.\n\n1. Schreibe die Anzahl als Binomialkoeffizienten und erkläre, was die beiden Zahlen in diesem Zusammenhang bedeuten.\n2. Passt derselbe Ausdruck, wenn auf dem Zettel die erste Sorte für das Schaufenster besonders gekennzeichnet wird? Begründe.\n\nAusrechnen musst du hier nichts. Wenn du vorher eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+      "expectedStateVersion": 172,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 173
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 173,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e55edcb9-2184-4a24-890e-70cc91028990"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+      "expectedStateVersion": 173,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 275,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Anzahl ist \\(\\binom{13}{5}\\). Die 13 ist die Zahl der Brötchensorten, aus denen ausgewählt werden kann, und die 5 die Zahl der verschiedenen Sorten, die in den Korb kommen. Der Ausdruck passt, weil jede Sorte höchstens einmal gewählt wird und die Reihenfolge egal ist.\n\n2. Nein, der Ausdruck allein passt dann nicht mehr. Jetzt hat eine der fünf Sorten eine besondere Rolle. Dieselben fünf Sorten ergeben fünf verschiedene Zettel, je nachdem, welche davon ins Schaufenster kommt. Die Anzahl ist also \\(\\binom{13}{5}\\cdot 5\\).\n\nProbe auf anderem Weg: Ich wähle zuerst die Schaufenstersorte (13 Möglichkeiten) und dann aus den übrigen 12 Sorten die anderen vier, also \\(13\\cdot\\binom{12}{4}\\). Ohne alles groß auszurechnen: \\(\\binom{13}{5}=\\frac{13}{5}\\cdot\\binom{12}{4}\\), also ist \\(5\\cdot\\binom{13}{5}=13\\cdot\\binom{12}{4}\\). Beide Wege passen zusammen.",
+   "coach": [
+    "Beides stimmt. Du hast die 13 und die 5 richtig gedeutet und erkannt, dass die Schaufenstermarkierung aus einer Auswahl fünf verschiedene Zettel macht. Deine zwei Wege zu \\(5\\cdot\\binom{13}{5}=13\\cdot\\binom{12}{4}\\) sind eine schöne Kontrolle.\n\nJetzt noch zwei andere Stolperstellen. Entscheide jeweils, ob \\(\\binom{8}{3}\\) die gesuchte Anzahl angibt, und begründe:\n\n- **A:** Eine Eisdiele hat acht Sorten. In einen Becher kommen drei Kugeln, die Anordnung ist egal, und eine Sorte darf auch mehrfach vorkommen. Gesucht ist die Anzahl möglicher Becher.\n- **B:** In einer Kiste liegen acht völlig gleiche, nicht unterscheidbare Brötchen. Drei davon kommen in eine Tüte. Gesucht ist die Anzahl möglicher Tüteninhalte.\n\nFalls der Ausdruck nicht passt: Sag, welche Voraussetzung verletzt ist, und nenne ein konkretes Beispiel oder die richtige Anzahl, wenn du sie direkt sehen kannst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 276,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Nein, \\(\\binom{8}{3}\\) passt nicht.** Verletzt ist die Voraussetzung, dass jedes Ding höchstens einmal gewählt wird. Hier darf eine Sorte mehrfach vorkommen, z. B. dreimal Vanille, und diesen Becher zählt \\(\\binom{8}{3}\\) nicht mit.\n\nDie richtige Anzahl kann ich durch Fälle zählen:\n- alle drei Kugeln gleich: 8\n- zwei gleiche und eine andere: \\(8\\cdot 7=56\\)\n- drei verschiedene: \\(\\binom{8}{3}=\\frac{8\\cdot7\\cdot6}{6}=56\\)\n\nZusammen sind das \\(8+56+56=120\\) Becher.\n\n**B: Nein, auch hier passt \\(\\binom{8}{3}\\) nicht.** Verletzt ist die Voraussetzung, dass die acht Dinge unterscheidbar sind. Weil die Brötchen völlig gleich sind, sieht jede Tüte gleich aus: drei gleiche Brötchen. Es gibt also genau **1** möglichen Tüteninhalt.\n\nZum Vergleich: Wären die Brötchen von 1 bis 8 nummeriert, dann wären {1, 2, 3} und {1, 2, 4} verschiedene Inhalte, und \\(\\binom{8}{3}=56\\) wäre richtig.",
+   "coach": [
+    "Auch das stimmt beides. Bei A hast du die verletzte Voraussetzung erkannt und mit deiner Fallunterscheidung richtig auf 120 Becher gezählt. Bei B ist es genau **ein** möglicher Inhalt, und dein Vergleich mit nummerierten Brötchen zeigt, woran das liegt.\n\n**Du beherrschst das Lernziel „Binomialkoeffizienten als Abkürzung verwenden“, und es ist gespeichert.**\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach ginge es mit **„Kombinationen mit Binomialkoeffizienten in Anwendungen berechnen“** weiter.\n\nMagst du zuerst die Karte machen und dann weitergehen? Du kannst auch direkt zum nächsten Thema wechseln oder noch Fragen zu diesem stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+      "expectedStateVersion": 173,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+      "savedMastery": 1,
+      "stateVersion": 174,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1b67aeb4-2a55-531f-94da-283b4e3df5f1"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 277,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kombinationen mit Binomialkoeffizienten in Anwendungen berechnen\n\nJetzt nutzt du die Abkürzung, um in Anwendungen Anzahlen und Wahrscheinlichkeiten zu berechnen.\n\n**Gleichmäßig verteilt?**\nEin Lesekreis hat sieben Gedichtbände und fünf Romane, alle verschieden. Er lost vier Bücher aus. Jede Viererauswahl ist gleich wahrscheinlich.\n\nWie wahrscheinlich ist es, dass beide Arten gleich oft vorkommen? Begründe Zähler und Nenner und deute den Bruch.\n\nProbier es gern direkt. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+      "expectedStateVersion": 174,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 175
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 175,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e55edcb9-2184-4a24-890e-70cc91028990"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+      "expectedStateVersion": 175,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 278,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Nenner:** Aus den 7 + 5 = 12 verschiedenen Büchern werden 4 ausgelost. Die Reihenfolge ist egal und kein Buch kommt doppelt vor:\n\\[\\binom{12}{4}=\\frac{12\\cdot11\\cdot10\\cdot9}{4\\cdot3\\cdot2\\cdot1}=495\\]\nDas sind alle möglichen Viererauswahlen, und alle sind gleich wahrscheinlich.\n\n**Zähler:** „Beide Arten gleich oft“ heißt bei 4 Büchern 2 Gedichtbände und 2 Romane.\n- 2 von 7 Gedichtbänden: \\(\\binom{7}{2}=21\\)\n- 2 von 5 Romanen: \\(\\binom{5}{2}=10\\)\n\nZu jeder Wahl der Gedichtbände passt jede Wahl der Romane, deshalb multipliziere ich: \\(21\\cdot10=210\\).\n\n**Ergebnis:**\n\\[P=\\frac{210}{495}=\\frac{14}{33}\\approx 0{,}424\\]\n\n**Deutung:** Von je 33 gleich wahrscheinlichen Auswahlen haben im Schnitt 14 gleich viele Gedichtbände und Romane, also etwa 42 %. Obwohl „2 und 2“ ausgeglichen klingt, passiert es in weniger als der Hälfte der Fälle.\n\n**Kontrolle:** Ich zähle alle Fälle nach der Zahl der Gedichtbände (0 bis 4):\n\\(1\\cdot5+7\\cdot10+21\\cdot10+35\\cdot5+35\\cdot1=5+70+210+175+35=495\\). Das passt zum Nenner.",
+   "coach": [
+    "Alles richtig. Nenner und Zähler sind sauber begründet, und deine Kontrolle über alle fünf Fälle geht genau auf 495 auf. Die Deutung stimmt auch. Genauer gesagt: „Im Schnitt 14 von 33“ gilt auf lange Sicht, also bei sehr vielen Auslosungen.\n\nZwei Dinge fehlen noch, hier in einer Aufgabe:\n\n1. **Gleicher Lesekreis** (7 Gedichtbände, 5 Romane, 4 Bücher werden ausgelost): Wie wahrscheinlich ist es, dass **mindestens drei Gedichtbände** dabei sind? Begründe, wie du die Fälle zusammensetzt, und deute das Ergebnis.\n2. **Rückwärts gedacht:** In einem anderen Lesekreis wird aus einem Stapel verschiedener Bücher ein Paar ausgelost. Es gibt genau **105** mögliche Paare. Wie viele Bücher liegen im Stapel? Zeig, wie du darauf kommst, und erkläre, warum es nur diese eine Anzahl sein kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 279,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mindestens drei Gedichtbände**\n\nAlle Auswahlen sind wie vorher \\(\\binom{12}{4}=495\\) und gleich wahrscheinlich.\n\n„Mindestens drei“ heißt genau 3 **oder** genau 4 Gedichtbände:\n- 3 Gedichtbände und 1 Roman: \\(\\binom{7}{3}\\cdot\\binom{5}{1}=35\\cdot5=175\\)\n- 4 Gedichtbände und 0 Romane: \\(\\binom{7}{4}\\cdot\\binom{5}{0}=35\\cdot1=35\\)\n\nInnerhalb eines Falls multipliziere ich, weil jede Wahl der Gedichtbände mit jeder Wahl der Romane kombiniert werden kann. Die beiden Fälle addiere ich, weil sie sich ausschließen: Eine Auswahl kann nicht genau 3 und zugleich genau 4 Gedichtbände haben.\n\n\\[P=\\frac{175+35}{495}=\\frac{210}{495}=\\frac{14}{33}\\approx0{,}424\\]\n\nDeutung: Bei sehr vielen Auslosungen sind in etwa 42 % der Fälle mindestens drei Gedichtbände dabei.\n\nEs kommt dieselbe Zahl heraus wie bei „2 und 2“. Ich habe deshalb nachgeprüft: höchstens zwei Gedichtbände sind \\(5+70+210=285\\), und \\(495-285=210\\). Das stimmt.\n\n**2. Rückwärts**\n\nBei \\(n\\) Büchern gilt:\n\\[\\binom{n}{2}=\\frac{n(n-1)}{2}=105 \\;\\Rightarrow\\; n(n-1)=210\\]\n\n\\(15\\cdot14=210\\), also sind es **15 Bücher**.\n\nNur diese Anzahl ist möglich: Für \\(n\\ge2\\) wird \\(\\binom{n}{2}\\) mit jedem weiteren Buch größer, weil das neue Buch mit allen bisherigen neue Paare bildet. Deshalb kann der Wert 105 nur einmal vorkommen. Die Gleichung \\(n^2-n-210=0\\) hat zwar auch die Lösung \\(n=-14\\), aber eine negative Anzahl Bücher gibt es nicht.",
+   "coach": [
+    "Auch beide Teile sind richtig. Bei „mindestens drei“ hast du die Fälle sauber getrennt und begründet, warum du innerhalb eines Falls multiplizierst und zwischen den Fällen addierst. Dass wieder \\(\\tfrac{14}{33}\\) herauskommt, ist hier Zufall der Zahlen, und deine Gegenprobe bestätigt es. Beim Rückwärtsrechnen hast du auch gezeigt, warum 15 die einzige Lösung ist.\n\n**Du beherrschst das Lernziel „Kombinationen mit Binomialkoeffizienten in Anwendungen berechnen“, und es ist gespeichert.**\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach käme die Prüfungsaufgabe **„Welche Griffe zählen?“**. Sie läuft wie eine Klassenarbeit: Du bearbeitest sie allein und gibst einmal ab.\n\nMöchtest du zuerst die Karte machen, direkt zur Prüfungsaufgabe gehen oder noch Fragen zum letzten Thema stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+      "expectedStateVersion": 175,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+      "savedMastery": 1,
+      "stateVersion": 176,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 280,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Griffe zählen?\n\nDas ist eine Prüfungsaufgabe mit höchstens **15 Punkten**. Bearbeite alle Teile allein und gib sie **einmal zusammen** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Wenn du feststeckst, kannst du abgeben, was du hast, oder ohne Bewertung aussteigen.\n\n---\n\nIn einer Kletterhalle trägt jeder Griff eine eigene Kennung. Für die neuen Routen hält das Team fest, was ausgewählt wird und wann die Reihenfolge zählt.\n\n**A.** Reicht ein ungeordnetes Paar, um Start und Ziel einer Route festzuhalten? Für die Übungswand gibt es \\(18\\) mögliche Startgriffe. Dieselben Griffe sind auch als Ziel zugelassen. Beim freien Klettern darf das Ziel auch der Start sein, beim Wettkampf muss es ein anderer Griff sein. Begründe deine Antwort. Bestimme für beide Regeln die Anzahl und ihre Differenz.\n\n**B.** Neun verschiedene Griffe sollen zur Kontrolle in eine Reihe gelegt werden. Zwei verschiedene Griffe sind markiert. Der Griff mit dem Riss muss irgendwo vor dem mit dem Farbfleck liegen. Wie viele Reihen bleiben? Begründe, welchen Anteil aller Anordnungen die Vorgabe zulässt, und gib den Zahlenwert an.\n\n**C.** Für einen Versuch wählt das Team drei Griffe aus den fünf Kennungen \\(H,J,K,L,M\\). Der Griff \\(H\\) muss dabei sein. Eine Liste führt jede zulässige Reihenfolge der drei gewählten Griffe einzeln. Wie viele verschiedene Griffsätze stecken darin? Begründe die Zahl anhand der Liste und kontrolliere sie, indem du alle verschiedenen Sätze angibst.\n\n**D.** Auf einer anderen Kiste ist die Zahl \\(n\\) der Griffe unlesbar. Genau zwei Griffe sollen in der Kiste bleiben, alle übrigen kommen an die Wand. Dafür gibt es \\(253\\) Möglichkeiten. Schreibe diese Anzahl zweimal in der Form „n über k“, einmal für die Auswahl an der Wand und einmal für die Auswahl in der Kiste. Erkläre, weshalb beide Ausdrücke dieselbe Anzahl meinen, und erschließe daraus \\(n\\). Wie viele Möglichkeiten gäbe es, falls nur ein Griff in der Kiste bliebe?\n\n**E.** Zum Schluss werden aus sieben gerippten und neun glatten Griffen vier verschiedene Griffe für einen Wandsatz ausgelost. Alle Viererauswahlen sind gleich wahrscheinlich. Ein Wandsatz wird nur montiert, wenn er beide Oberflächen enthält. Wie wahrscheinlich ist eine Montage? Begründe, weshalb deine Zählung jeden zulässigen Satz genau einmal erfasst, und gib die Zahl der nicht montierten Sätze an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+      "expectedStateVersion": 176,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 177
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 177,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e55edcb9-2184-4a24-890e-70cc91028990"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 281,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Start und Ziel**\n\nEin ungeordnetes Paar reicht nicht, weil Start und Ziel verschiedene Rollen haben. „Start a, Ziel b“ und „Start b, Ziel a“ sind zwei verschiedene Routen, als Paar {a, b} sähen sie aber gleich aus. Man braucht also ein geordnetes Paar (Start, Ziel).\n\n- Freies Klettern (Ziel darf der Start sein): \\(18\\cdot18=324\\)\n- Wettkampf (Ziel muss ein anderer Griff sein): \\(18\\cdot17=306\\)\n- Differenz: \\(324-306=18\\). Das sind genau die 18 Routen, bei denen Start und Ziel derselbe Griff sind.\n\n**B. Reihe mit Vorgabe**\n\nAlle Anordnungen von 9 verschiedenen Griffen: \\(9!=362880\\).\n\nIn jeder Reihe liegt entweder der Riss-Griff vor dem Farbfleck-Griff oder umgekehrt. Vertauscht man nur diese beiden, wird aus jeder zulässigen Reihe genau eine unzulässige und umgekehrt. Beide Gruppen sind also gleich groß, und der zulässige Anteil ist \\(\\frac12\\).\n\nAnzahl: \\(\\frac{9!}{2}=181440\\)\n\n**C. Griffsätze mit H**\n\nWeil H dabei sein muss, wähle ich noch 2 aus J, K, L, M: \\(\\binom{4}{2}=6\\) Griffsätze.\n\nBegründung über die Liste: Jeder Satz aus drei Griffen steht dort in \\(3!=6\\) Reihenfolgen. Für die Listeneinträge wähle ich zuerst den Platz von H (3 Möglichkeiten) und besetze dann die anderen zwei Plätze (\\(4\\cdot3=12\\)), das sind 36 Einträge. Also \\(36:6=6\\) Sätze.\n\nKontrolle: {H,J,K}, {H,J,L}, {H,J,M}, {H,K,L}, {H,K,M}, {H,L,M}. Das sind 6.\n\n**D. Unlesbare Anzahl**\n\n- Auswahl an der Wand: \\(\\binom{n}{n-2}=253\\)\n- Auswahl in der Kiste: \\(\\binom{n}{2}=253\\)\n\nBeide meinen dieselbe Anzahl, weil mit den 2 Griffen in der Kiste automatisch die \\(n-2\\) Griffe an der Wand festliegen und umgekehrt.\n\n\\(\\frac{n(n-1)}{2}=253\\), also \\(n(n-1)=506=23\\cdot22\\), also \\(n=23\\). Das ist die einzige Lösung, weil \\(n(n-1)\\) für \\(n\\ge2\\) immer größer wird und negative Anzahlen nicht möglich sind.\n\nBei nur einem Griff in der Kiste: \\(\\binom{23}{1}=23\\) Möglichkeiten.\n\n**E. Wandsatz**\n\nInsgesamt sind es \\(7+9=16\\) Griffe: \\(\\binom{16}{4}=\\frac{16\\cdot15\\cdot14\\cdot13}{24}=1820\\) gleich wahrscheinliche Auswahlen.\n\nZulässige Sätze nach der Zahl der gerippten Griffe:\n- 1 gerippt, 3 glatt: \\(\\binom71\\binom93=7\\cdot84=588\\)\n- 2 gerippt, 2 glatt: \\(\\binom72\\binom92=21\\cdot36=756\\)\n- 3 gerippt, 1 glatt: \\(\\binom73\\binom91=35\\cdot9=315\\)\n\nZusammen sind es 1659. Jeder zulässige Satz wird genau einmal erfasst: Er hat eine eindeutige Zahl gerippter Griffe (1, 2 oder 3), gehört also zu genau einem Fall. Innerhalb des Falls ist er durch die Auswahl seiner gerippten und seiner glatten Griffe eindeutig bestimmt.\n\n\\[P=\\frac{1659}{1820}=\\frac{237}{260}\\approx0{,}912\\]\n\nEine Montage ist also in etwa 91 % der Fälle zu erwarten.\n\nNicht montierte Sätze: nur gerippt \\(\\binom74=35\\), nur glatt \\(\\binom94=126\\), zusammen **161**. Kontrolle: \\(1820-161=1659\\).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten** (nötig waren 12,5). Die Prüfungsaufgabe „Welche Griffe zählen?“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Start und Ziel | 3 / 3 | Die verschiedenen Rollen begründet, 324 und 306 berechnet, die Differenz 18 gedeutet |\n| **B** Reihe mit Vorgabe | 3 / 3 | Mit dem Tausch der beiden Griffe den Anteil \\(\\tfrac12\\) begründet, 181440 berechnet |\n| **C** Sätze mit H | 3 / 3 | 36 Listeneinträge durch \\(3!\\) geteilt und alle 6 Sätze angegeben |\n| **D** Unlesbare Anzahl | 3 / 3 | Beide Schreibweisen erklärt, \\(n=23\\) als einzige Lösung erschlossen, 23 Möglichkeiten bei einem Griff |\n| **E** Wandsatz | 3 / 3 | \\(\\tfrac{237}{260}\\) begründet, jeder Satz genau einmal gezählt, 161 nicht montierte Sätze |\n\n**Zur Musterlösung:** Bei E rechnet sie direkt über das Gegenereignis: \\(1-\\tfrac{161}{1820}=\\tfrac{237}{260}\\). Du hast die drei Mischfälle addiert und das Gegenereignis als Kontrolle genutzt. Beides ist gleichwertig, der Weg über das Gegenereignis ist nur kürzer.\n\nIn der Einheit ist jetzt **1 Lernkarte fällig**. Danach wäre **„Stochastische Simulationen und Monte-Carlo-Verfahren deuten“** dran.\n\nMöchtest du mit der Karte oder dem neuen Thema weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+      "expectedStateVersion": 177,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+      "savedMastery": 1,
+      "stateVersion": 178,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e55edcb9-2184-4a24-890e-70cc91028990"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 282,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stochastische Simulationen und Monte-Carlo-Verfahren deuten\n\nBisher hast du Wahrscheinlichkeiten exakt berechnet. Jetzt geht es darum, sie durch **Zufallsversuche zu schätzen**.\n\n**Wo landet der zweite Stein?**\nEin Spielbogen hat von links nach rechts vier gleich breite Streifen. Bei jedem Wurf landet ein Stein gleichwahrscheinlich in einem der Streifen, unabhängig von früheren Würfen. Zwei Würfe bilden einen Durchgang. Gesucht ist die Chance, dass der zweite Stein in einem weiter rechts gelegenen Streifen landet als der erste.\n\nNutze der Reihe nach diese unabhängigen Zufallszahlen von 1 bis 4:\n\n**2, 4, 3, 3, 4, 1, 1, 3, 2, 1, 3, 4, 4, 2**\n\n1. Gib für jeden Durchgang Treffer oder Fehlschlag an und schätze die Wahrscheinlichkeit.\n2. Beschreibe, wie man die Simulation mit einer Tabellenkalkulation oder auf Papier wiederholen kann.\n3. Weshalb liefert eine viel längere Liste keinen garantiert exakten Wert?\n\nWenn du zuerst eine Erklärung zur Methode möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+      "expectedStateVersion": 178,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 179
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 179,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "62a1c6f2-1775-5a19-98e0-ed3dd722039f"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+      "expectedStateVersion": 179,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,1164 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "f188f607-8e5a-597a-b352-86b20448d19a",
+ "label": "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum",
+ "title": "Linien und Grenze des Röntgenspektrums",
+ "taskId": "a42412f1-995d-539d-aa47-933bfc2130ab",
+ "contentSha256": "sha256:91330de52a3f19a17b62b30f5b8702e8116ef9091578d8c74380463633d5962e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:e7b0f6050e6a595e49c69add1d4bb83891c62d4dc61e073faf8808e58822e1ae",
+   "sha256": "sha256:53bf29a1bd404ee44ae2ad308551587140621b68df205b08db5500bdd86e29d2",
+   "bytes": 385822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 107,
+   "firstGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 106
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+     "completed": true,
+     "turn": 109,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+     "completed": true,
+     "turn": 115,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 111,
+   "conversation": 21,
+   "stoppedAtGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 112,
+   "newLearningSession": true,
+   "resumedAtGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a42412f1-995d-539d-aa47-933bfc2130ab",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d48166757e89b7bc7214fd59a7352c815442f28dfdaaec4784ba990002ebac65",
+    "rubricRevision": "sha256:e3de7594ef40fbc65422899056d6efde3157fb24fd9f0244a5b20dd0b5e7a982",
+    "fingerprint": "sha256:f7ad44a73b5361925646c43c186db3c5e0b4319012430c2f9db39bf7fab8678e",
+    "passedAt": "2026-12-25T19:30:39.143413Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 117,
+   "taskCoverage": 1,
+   "handedInTurn": 118,
+   "evaluatedInTurn": 118,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 118,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 118,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d48166757e89b7bc7214fd59a7352c815442f28dfdaaec4784ba990002ebac65",
+    "rubricRevision": "sha256:e3de7594ef40fbc65422899056d6efde3157fb24fd9f0244a5b20dd0b5e7a982",
+    "fingerprint": "sha256:f7ad44a73b5361925646c43c186db3c5e0b4319012430c2f9db39bf7fab8678e",
+    "passedAt": "2026-12-25T19:30:39.143413Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+   "toTitle": "Absorptionsspektren und Fluoreszenz deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 120,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 106,
+   "goalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 110,
+   "goalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 117,
+   "goalId": "a42412f1-995d-539d-aa47-933bfc2130ab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 120,
+   "goalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:28:20.024Z",
+   "endedAt": "2026-12-25T19:29:03.035Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T19:29:03.700Z",
+   "endedAt": "2026-12-25T19:31:12.996Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7e9e814c-fe12-42a9-8d80-e09e7fb52964": "Charakteristisches Röntgenspektrum mit Energieniveaus der Atomhülle erklären",
+  "48e77690-17f7-5ebe-a8f7-87b2ee9820da": "Röntgenspektren deuten",
+  "a42412f1-995d-539d-aa47-933bfc2130ab": "Welche Anode steckt in der Museumsröhre?",
+  "d0eb16e9-9a52-5237-baca-ad5a14a4c59b": "Absorptionsspektren und Fluoreszenz deuten",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "f7f3ca11-a605-584b-bee5-2a9943643b8f": "Wo treffen die Farben der Lichtschau zusammen?"
+ },
+ "cost": {
+  "coachUsd": 0.7003,
+  "learnerUsd": 0.1121,
+  "totalUsd": 0.8124
+ },
+ "startedAt": "2026-12-25T19:28:20.024Z",
+ "finishedAt": "2026-12-25T19:31:12.996Z",
+ "transcript": [
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Charakteristisches Röntgenspektrum mit Energieniveaus der Atomhülle erklären\n\nJetzt kommt dir zugute, was du über die Besetzung der Niveaus weißt.\n\nIm Röntgenlabor eines Museums treffen schnelle Elektronen auf die Metallanode einer Röntgenröhre. Im Spektrum der Röntgenstrahlung erscheinen neben einem breiten Untergrund einige schmale, scharfe Linien. Ihre Energien sind für das Anodenmaterial typisch.\n\n**Wie kann ein Metall durch solche Stöße immer wieder Photonen mit genau denselben Energien erzeugen?**\n\nBeschreibe als erste Idee, was dabei in einem Atom der Anode nacheinander passieren könnte. Denk an die innerste Schale und an das Pauli-Prinzip. Es muss noch nicht perfekt sein. Wenn dir das neu ist, erkläre ich es dir zuerst an einem Zahlenbeispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "48e77690-17f7-5ebe-a8f7-87b2ee9820da"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Charakteristisches Röntgenspektrum mit Energieniveaus der Atomhülle erklären\n\nStell dir ein Röntgenlabor in einem Museum vor: Schnelle Elektronen treffen auf die Metallanode einer Röntgenröhre. Im Spektrum der Strahlung siehst du einen breiten Untergrund und darauf einige **schmale, scharfe Linien**. Ihre Lage hängt vom Anodenmaterial ab.\n\n**Was meinst du: Wie entsteht so eine Linie, und warum hat sie immer genau dieselbe Photonenenergie?**\n\nBeschreib einfach in eigenen Worten, was dabei in einem Atom der Anode passieren könnte. Eine erste Vermutung reicht völlig. Wenn dir das Thema neu ist oder du gerade hängst, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "48e77690-17f7-5ebe-a8f7-87b2ee9820da"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ein schnelles Elektron schlägt aus einem Anodenatom ein Elektron aus einer inneren Schale heraus, und ein Elektron aus einer höheren Schale rutscht in die Lücke nach und gibt die Energiedifferenz als Photon ab. Weil die Energieniveaus für jedes Element fest sind, ist diese Differenz und damit die Photonenenergie immer gleich.",
+   "coach": [
+    "Deine Vermutung stimmt, und die Begründung ist vollständig: erst die Lücke in einer inneren Schale, dann das Nachrücken von außen. Die Photonenenergie ist der Abstand zweier Niveaus, die für jedes Element festliegen. Deshalb verrät die Linie das Anodenmaterial.\n\nJetzt wende das auf einen neuen Fall an:\n\n**Zwei Linien schließen dieselbe Lücke**\n\nBei der Materialprüfung ordnest du zwei Linien mit $6{,}18\\,\\mathrm{keV}$ und $6{,}79\\,\\mathrm{keV}$ Übergängen aus der L- und der M-Schale in dieselbe K-Lücke zu. Die M-Schale liegt höher.\n\n1. Welche Linie gehört zur M-Schale?\n2. Welchen Abstand der beiden äußeren Niveaus kannst du ohne Kenntnis der K-Bindungsenergie ermitteln?\n\nBegründe beides."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Die 6,79-keV-Linie gehört zur M-Schale.** Beide Übergänge enden in derselben K-Lücke. Die Photonenenergie ist der Abstand zwischen Start- und Endniveau. Weil die M-Schale höher liegt als die L-Schale, fällt das Elektron von dort tiefer, also ist die Energie größer.\n\n2. **Ermitteln kann ich den Abstand zwischen L- und M-Niveau:**\nE(M→K) = E_M − E_K = 6,79 keV\nE(L→K) = E_L − E_K = 6,18 keV\nSubtrahiert man beide, fällt E_K heraus:\nE_M − E_L = 6,79 keV − 6,18 keV = **0,61 keV**\n\nKurze Probe: 6,18 keV + 0,61 keV = 6,79 keV. Das passt.",
+   "coach": [
+    "Beides ist richtig und sauber begründet. Du hast die größere Energie dem größeren Niveauabstand zugeordnet. Beim Abziehen hast du genutzt, dass beide Übergänge auf demselben Niveau enden und $E_K$ deshalb herausfällt:\n\n$$E_M - E_L = 0{,}61\\,\\mathrm{keV}$$\n\nZusammen mit deiner Erklärung vorhin reicht mir das: **„Charakteristisches Röntgenspektrum mit Energieniveaus der Atomhülle erklären“ hast du gemeistert, und das ist gespeichert.**\n\nAls Nächstes kommt **„Röntgenspektren deuten“**: Wie entstehen der breite Untergrund (das Bremsspektrum) und die Linien, und wie verrät das Moseley-Gesetz, welches Element dahintersteckt?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "48e77690-17f7-5ebe-a8f7-87b2ee9820da"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Röntgenspektren deuten\n\nWie die scharfen Linien entstehen, hast du schon erklärt. Neu sind jetzt der breite Untergrund und die Frage, wie man aus einer Linie auf das Element schließt. Wir beginnen mit dem Untergrund.\n\nIn der Röntgenröhre beschleunigt eine Spannung $U$ die Elektronen zur Anode. Jedes kommt dort mit der Energie $eU$ an. Im Spektrum siehst du dann neben den Linien ein **kontinuierliches Band**, das bei einer bestimmten **kleinsten Wellenlänge** abrupt endet.\n\n**Was meinst du:**\n1. Warum entstehen hier Photonen mit ganz verschiedenen Energien?\n2. Warum gibt es trotzdem eine scharfe Grenze?\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du wieder einsteigen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Röntgenspektren deuten\n\nEs geht darum, was ein Röntgenspektrum über die Röhre und ihr Anodenmaterial verrät.\n\nStell dir eine Röntgenröhre vor: Elektronen werden mit der Spannung $U$ beschleunigt und prallen auf eine Metallanode. Im Spektrum (Intensität über der Wellenlänge) siehst du dann:\n\n- einen **breiten, kontinuierlichen Untergrund**, der bei einer kleinsten Wellenlänge $\\lambda_{\\min}$ abrupt beginnt,\n- darauf einige **schmale, hohe Linien**.\n\n**Was ist deine erste Idee: Wie entstehen diese beiden Anteile, und warum gibt es keine Wellenlänge unterhalb von $\\lambda_{\\min}$?**\n\nEine Vermutung reicht völlig. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an einem Beispiel. Falls du schon einmal daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der kontinuierliche Untergrund ist Bremsstrahlung, weil die Elektronen in der Anode abgebremst werden. Die Linien kommen davon, dass Elektronen aus inneren Schalen herausgeschlagen werden und andere nachrücken, und unter $\\lambda_{\\min}$ geht nichts, weil ein Photon höchstens die ganze Energie $e\\cdot U$ eines Elektrons bekommen kann.",
+   "coach": [
+    "Deine Vermutung trifft: Bremsstrahlung, nachrückende Elektronen nach dem Herausschlagen aus inneren Schalen und die Grenze durch die höchstens verfügbare Energie $eU$ sind die richtigen Ideen.\n\nJetzt wende das auf ein neues Spektrum an. Eine Röhre mit unbekannter Anode liefert:\n\n- kurzwellige Grenze: $\\lambda_{\\min} = 0{,}0355\\,\\mathrm{nm}$\n- $K_\\alpha$-Linie: $\\lambda = 0{,}0711\\,\\mathrm{nm}$\n\nDu kannst verwenden: $h = 4{,}14\\cdot10^{-15}\\,\\mathrm{eV\\,s}$, $c = 3{,}00\\cdot10^{8}\\,\\mathrm{m/s}$ und das Moseley-Gesetz\n$$f \\approx \\tfrac{3}{4}\\cdot\\frac{13{,}6\\,\\mathrm{eV}}{h}\\,(Z-1)^2$$\n\n1. Mit welcher Spannung wird die Röhre betrieben?\n2. Welche Ordnungszahl hat das Anodenmaterial? (Den Elementnamen kannst du im Periodensystem nachschlagen.)\n3. Die Spannung wird auf $25\\,\\mathrm{kV}$ gesenkt, was für $K$-Lücken noch ausreicht. Was passiert mit $\\lambda_{\\min}$ und mit der $K_\\alpha$-Linie? Begründe beides.\n4. Warum ist der Bremsanteil kontinuierlich, obwohl alle Elektronen mit derselben Energie an der Anode ankommen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Spannung**\nAn der Grenze gibt ein Elektron seine ganze Energie an ein einziges Photon ab: $eU = hc/\\lambda_{\\min}$.\n\n$U = \\dfrac{4{,}14\\cdot10^{-15}\\,\\mathrm{eVs}\\cdot 3{,}00\\cdot10^8\\,\\mathrm{m/s}}{e\\cdot 3{,}55\\cdot10^{-11}\\,\\mathrm{m}} \\approx 35{,}0\\,\\mathrm{kV}$\n\n**2. Ordnungszahl**\n$f = c/\\lambda = 3{,}00\\cdot10^8 / 7{,}11\\cdot10^{-11} \\approx 4{,}22\\cdot10^{18}\\,\\mathrm{Hz}$\n\nVorfaktor: $\\tfrac34\\cdot 13{,}6\\,\\mathrm{eV}/h \\approx 2{,}46\\cdot10^{15}\\,\\mathrm{Hz}$\n\n$(Z-1)^2 \\approx 1713$, also $Z-1 \\approx 41{,}4$ und $Z \\approx 42{,}4$. Das ist $Z = 42$, **Molybdän**.\n\nProbe: Mit $Z=42$ ergibt sich $\\lambda \\approx 0{,}072\\,\\mathrm{nm}$, das liegt nah an $0{,}0711\\,\\mathrm{nm}$. Die kleine Abweichung kommt wohl daher, dass Moseley nur eine Näherung ist.\n\n**3. Spannung auf 25 kV**\n$\\lambda_{\\min}$ wird größer, weil jedes Elektron weniger Energie hat und $\\lambda_{\\min}\\sim 1/U$ ist: $\\lambda_{\\min} = 0{,}0355\\,\\mathrm{nm}\\cdot\\tfrac{35}{25} \\approx 0{,}050\\,\\mathrm{nm}$.\n\nDie $K_\\alpha$-Linie bleibt bei $0{,}0711\\,\\mathrm{nm}$. Ihre Wellenlänge hängt nur vom Energieunterschied zwischen L- und K-Schale im Anodenatom ab, nicht von $U$. Weil K-Lücken noch entstehen können, ist sie weiterhin da. Ich vermute, dass sie schwächer wird, weil weniger Elektronen bzw. seltener K-Elektronen herausgeschlagen werden.\n\n**4. Warum kontinuierlich?**\nDie Elektronen kommen zwar mit gleicher Energie an, werden aber im elektrischen Feld der Atomkerne unterschiedlich stark abgelenkt und gebremst, je nachdem, wie nah sie vorbeifliegen. Dabei kann ein Photon jeden beliebigen Anteil der Energie zwischen null und $eU$ bekommen. Manche Elektronen geben ihre Energie auch in mehreren Schritten ab oder haben vorher schon durch Stöße etwas verloren (das wird zu Wärme). Deshalb kommen alle Wellenlängen ab $\\lambda_{\\min}$ vor.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist alles richtig, und deine Begründungen tragen.\n\n- **Spannung und Ordnungszahl:** $35{,}0\\,\\mathrm{kV}$ und $Z=42$ stimmen. Deine Probe ist gut, und die Abweichung liegt wie vermutet an der Näherung.\n- **Spannungsänderung:** Du trennst sauber zwischen der Grenze, die von $U$ abhängt, und der Linienlage, die vom Atom abhängt. Auch deine Vermutung stimmt: Die Linie wird bei $25\\,\\mathrm{kV}$ schwächer.\n- **Kontinuum:** Der entscheidende Punkt ist, dass ein Photon jeden Anteil zwischen null und $eU$ erhalten kann.\n\nEin Fall aus diesem Lernziel fehlt noch, nämlich eine Messung ohne Wellenlängenangabe für die Linie:\n\n**Eine andere Röhre läuft mit $40{,}0\\,\\mathrm{kV}$. Von ihrer $K_\\alpha$-Linie ist nur bekannt, dass ihre Photonenenergie das $0{,}201$-Fache der größten Photonenenergie im Spektrum beträgt. Aus welchem Element besteht die Anode?**\n\nGib deinen Rechenweg kurz an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Größte Photonenenergie:** $E_{\\max} = eU = 40{,}0\\,\\mathrm{keV}$\n\n**$K_\\alpha$-Energie:** $E = 0{,}201\\cdot 40{,}0\\,\\mathrm{keV} = 8{,}04\\,\\mathrm{keV}$\n\n**Moseley** (mit $E = hf$ kürzt sich $h$ heraus):\n$E = \\tfrac34\\cdot 13{,}6\\,\\mathrm{eV}\\cdot(Z-1)^2 = 10{,}2\\,\\mathrm{eV}\\cdot(Z-1)^2$\n\n$(Z-1)^2 = \\dfrac{8040}{10{,}2} \\approx 788$, also $Z-1 \\approx 28{,}1$ und $Z = 29$. Die Anode besteht aus **Kupfer**.\n\n**Probe:** $10{,}2\\,\\mathrm{eV}\\cdot 28^2 \\approx 8{,}00\\,\\mathrm{keV}$, das passt gut zu $8{,}04\\,\\mathrm{keV}$.",
+   "coach": [
+    "Richtig, die Anode ist aus **Kupfer** ($Z=29$). Du hast die $K_\\alpha$-Energie aus dem Anteil an der Grenzenergie bestimmt, das Moseley-Gesetz nach $Z$ aufgelöst und dein Ergebnis geprüft.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Röntgenspektren deuten“, und das ist gespeichert.** Du hast beide Anteile des Spektrums erklärt, die Grenze mit $eU$ begründet, die Wirkung einer Spannungsänderung richtig beschrieben und das Anodenmaterial auf zwei Wegen bestimmt.\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach käme als Nächstes die Prüfung „Welche Anode steckt in der Museumsröhre?“.\n\n**Möchtest du mit den Lernkarten weitermachen, oder hast du noch Fragen zu den Röntgenspektren?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a42412f1-995d-539d-aa47-933bfc2130ab"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet: **2 Karten** zu „Linien und Grenze des Röntgenspektrums“ sind fällig. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder „weiter“. Danach geht es zur Prüfung „Welche Anode steckt in der Museumsröhre?“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "f188f607-8e5a-597a-b352-86b20448d19a",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 70,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Anode steckt in der Museumsröhre?\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**A.** Im Röntgenlabor eines Museums endet das kontinuierliche Spektrum einer Röhre auf der kurzwelligen Seite bei $(51{,}7\\pm0{,}2)\\,\\mathrm{pm}$. Die Elektronen starten nahezu aus der Ruhe. Erschließe aus dieser Grenze die Röhrenspannung und gib sie in Kilovolt an. Verwende $1\\,\\mathrm{pm}=10^{-12}\\,\\mathrm m$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$, $h=4{,}14\\cdot10^{-15}\\,\\mathrm{eV\\,s}$ und $e=1{,}60\\cdot10^{-19}\\,\\mathrm C$.\n\n**B.** Im selben Spektrum beträgt die Photonenenergie der $K_\\alpha$-Linie das $(0{,}2885\\pm0{,}0005)$-Fache der Grenzenergie. Das Museum führt jede reine Metallanode unter ihrer Kernladungszahl. Ermittle so das Material und erkläre, welche Abschirmung du dabei annimmst. Für diese Metalle weicht die nach dem Moseley-Gesetz berechnete Linienfrequenz um höchstens ein Prozent vom tatsächlichen Wert ab. Die Grundzustandsbindung von Wasserstoff beträgt $13{,}6\\,\\mathrm{eV}$.\n\n**C.** Bei einer zweiten Aufnahme derselben Röhre beträgt die Grenzwellenlänge nur noch drei Viertel des ersten Werts. Der Eintrag dazu lautet: „Allein der Wechsel des Anodenmaterials hat die Grenze verschoben.“ Prüfe den Eintrag und bestimme, um welchen Faktor sich die Spannung geändert haben muss. Begründe aus der Entstehung des kontinuierlichen Spektrums und sage, was bei unverändertem Material mit der Lage der bereits sichtbaren Linien geschähe.\n\n**D.** Die ursprüngliche Anode hat eine K-Bindungsenergie von $7{,}71\\,\\mathrm{keV}$. Nun sinkt die Röhrenspannung auf $7{,}35\\,\\mathrm{kV}$. Am Ort der früheren $K_\\alpha$-Linie sucht man nach Strahlung. Sage voraus, ob dort noch eine Linie und ob dort noch kontinuierliche Strahlung möglich ist. Begründe beides. Erkläre dabei, welcher Vorgang in der Hülle ein Photon mit genau dieser Linienenergie liefern müsste."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a42412f1-995d-539d-aa47-933bfc2130ab"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a42412f1-995d-539d-aa47-933bfc2130ab",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a42412f1-995d-539d-aa47-933bfc2130ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a42412f1-995d-539d-aa47-933bfc2130ab",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Röhrenspannung**\n\nAn der Grenze gibt ein Elektron, das aus der Ruhe startet, seine ganze Energie $eU$ an ein einziges Photon ab: $eU = hc/\\lambda_{\\min}$.\n\n$U = \\dfrac{4{,}14\\cdot10^{-15}\\,\\mathrm{eVs}\\cdot3{,}00\\cdot10^8\\,\\mathrm{m/s}}{e\\cdot 51{,}7\\cdot10^{-12}\\,\\mathrm m} \\approx 24{,}02\\,\\mathrm{kV}$\n\nDie relative Unsicherheit ist $0{,}2/51{,}7\\approx0{,}39\\,\\%$, also **$U \\approx (24{,}0\\pm0{,}1)\\,\\mathrm{kV}$**.\n\n**B. Anodenmaterial**\n\n$E_{K\\alpha} = 0{,}2885\\cdot 24{,}02\\,\\mathrm{keV} \\approx 6{,}93\\,\\mathrm{keV}$\n\nDie Unsicherheit ist etwa $0{,}39\\,\\% + 0{,}17\\,\\% \\approx 0{,}56\\,\\%$, also $\\pm0{,}04\\,\\mathrm{keV}$.\n\nAbschirmung: In der K-Schale fehlt ein Elektron, das andere ist noch da. Das nachrückende L-Elektron „sieht“ deshalb ungefähr die Kernladung $Z-1$. Den Einfluss der übrigen Elektronen vernachlässige ich.\n\n$E = 13{,}6\\,\\mathrm{eV}\\cdot(Z-1)^2\\left(\\tfrac1{1^2}-\\tfrac1{2^2}\\right) = 10{,}2\\,\\mathrm{eV}\\cdot(Z-1)^2$\n\n$(Z-1)^2 = \\dfrac{6931}{10{,}2}\\approx 679{,}5$, also $Z-1\\approx26{,}07$ und **$Z=27$, Cobalt**.\n\nProbe:\n- $Z=27$: $6{,}90\\,\\mathrm{keV}$, Abweichung ca. $0{,}5\\,\\%$, passt zur Messung und zur Modellgrenze von $1\\,\\%$.\n- $Z=26$: $6{,}38\\,\\mathrm{keV}$, passt nicht.\n- $Z=28$: $7{,}44\\,\\mathrm{keV}$, passt nicht.\n\n**C. Zweite Aufnahme**\n\nDer Eintrag ist falsch. Beim Bremsen im Feld eines Kerns kann ein Elektron höchstens seine gesamte kinetische Energie $eU$ an ein Photon abgeben. Daher gilt $\\lambda_{\\min}=hc/(eU)$, und darin kommt das Anodenmaterial nicht vor. Ein Materialwechsel allein verschiebt die Grenze also nicht.\n\nWegen $U\\sim 1/\\lambda_{\\min}$ folgt aus $\\lambda' = \\tfrac34\\lambda$: $U' = \\tfrac43 U$. Die Spannung ist um den **Faktor $4/3$** gestiegen, auf etwa $32{,}0\\,\\mathrm{kV}$.\n\nBei gleichem Material bleiben die Linien an derselben Stelle, weil ihre Energie nur vom Abstand der Schalen im Atom abhängt. Ihre Intensität kann sich aber ändern.\n\n**D. Spannung 7,35 kV**\n\n**Linie: nein.** Die Linie entsteht, wenn zuerst ein K-Elektron herausgeschlagen wird und dann ein L-Elektron in die Lücke nachrückt und dabei ein Photon mit $6{,}93\\,\\mathrm{keV}$ abgibt. Für die Lücke braucht man mindestens $7{,}71\\,\\mathrm{keV}$. Ein Elektron hat aber nur $7{,}35\\,\\mathrm{keV}$. Dass die Linienenergie selbst kleiner als $7{,}35\\,\\mathrm{keV}$ ist, reicht also nicht.\n\n**Kontinuierliche Strahlung: ja.** Die neue Grenze liegt bei $\\lambda_{\\min} = 1242\\,\\mathrm{eV\\,nm}/7350\\,\\mathrm{eV}\\approx169\\,\\mathrm{pm}$. Die frühere Linie liegt bei $1242/6931\\,\\mathrm{nm}\\approx179\\,\\mathrm{pm}$, also auf der langwelligen Seite der Grenze. Ein Elektron kann beim Abbremsen einen beliebigen Teil seiner Energie abgeben, also auch $6{,}93\\,\\mathrm{keV}$. Dort ist deshalb noch Bremsstrahlung möglich, aber keine herausragende Linie.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten** (Bestehensgrenze 10). Nach meiner Einschätzung ist „Welche Anode steckt in der Museumsröhre?“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Spannung | 3/3 | Du hast aus $eU = hc/\\lambda_{\\min}$ richtig $24{,}0\\,\\mathrm{kV}$ bestimmt, weil ein Photon höchstens die ganze Elektronenenergie erhält. |\n| **B** Material | 3/3 | Du hast Moseley richtig umgekehrt ($Z=27$, Cobalt) und die Abschirmung durch das verbliebene K-Elektron erklärt. |\n| **C** Zweite Aufnahme | 3/3 | Du hast den Eintrag widerlegt, den Faktor $4/3$ bestimmt und die unveränderte Linienlage angegeben. |\n| **D** 7,35 kV | 3/3 | Du hast Schwelle ($7{,}71\\,\\mathrm{keV}$) und Linienenergie ($6{,}93\\,\\mathrm{keV}$) sauber getrennt und die mögliche Bremsstrahlung begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt mit ihr überein. Deine Unsicherheitsrechnung und die Gegenprobe mit $Z=26$ und $Z=28$ sichern das Ergebnis in B zusätzlich ab. Zu C noch eine Feinheit: Die Aufnahme schließt nicht aus, dass außerdem das Material gewechselt wurde. Sie zeigt nur, dass ein Wechsel allein die Grenze nicht verschieben kann.\n\nIm aktuellen Lernbereich sind damit alle 26 Lernziele geschafft. **Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a42412f1-995d-539d-aa47-933bfc2130ab",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a42412f1-995d-539d-aa47-933bfc2130ab",
+      "expectedStateVersion": 73,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a42412f1-995d-539d-aa47-933bfc2130ab",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung! Die Feinheit zu C habe ich verstanden: Die kürzere Grenzwellenlänge zeigt, dass die Spannung höher war. Ob zusätzlich die Anode gewechselt wurde, kann man allein an der Grenze nicht erkennen, sondern höchstens an der Lage der Linien.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Lass uns den nächsten Lernbereich auswählen. Welchen empfiehlst du mir?",
+   "coach": [
+    "Genau so ist es: Die Grenze verrät die Spannung, das Material erkennst du erst an der Lage der charakteristischen Linien.\n\nIch empfehle dir das **Halbjahr Q3**. Du bleibst damit nah an dem, was du gerade bearbeitet hast, und kannst das Halbjahr abrunden: Von den 21 Pflichtprüfungen dort hast du 11 bestanden. Offen ist zum Beispiel noch „Absorptionsspektren und Fluoreszenz deuten“, was gut an die Röntgenlinien anschließt.\n\nDie Alternativen sind:\n\n- **Eine Fahrt aus Messdaten vorhersagen:** ein Themenwechsel in Richtung Bewegungen\n- **Sekundarstufe II** oder **Physik** insgesamt: ein breiterer Bereich, wenn du dich nicht auf ein Halbjahr festlegen willst\n\n**Soll ich Q3 als Lernbereich einstellen, oder möchtest du lieber einen der anderen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, stell bitte Q3 als Lernbereich ein. Dann mache ich mit dem weiter, was du dort als Nächstes vorschlägst, gern mit „Absorptionsspektren und Fluoreszenz deuten“, weil das gut an die Röntgenlinien anschließt.",
+   "coach": [
+    "Q3 ist als Lernbereich eingestellt, und wir nehmen deinen Wunsch.\n\nDein aktives Lernziel: Absorptionsspektren und Fluoreszenz deuten\n\nDas ist eine Prüfung mit **maximal 30 BE**. Bearbeite alle vier Aufgaben selbstständig und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**Kontext:**\nEin Lecksuchsystem nutzt einen fluoreszierenden Marker. Aus Absorptions- und Emissionsdaten soll beurteilt werden, ob der Stoff mit einer violetten LED zuverlässig nachweisbar ist.\n\n**Material 1 (Absorptionslinien):**\n- starke Absorption bei $\\lambda_A = 407\\,\\mathrm{nm}$\n- schwächere Absorption bei $\\lambda_B = 620\\,\\mathrm{nm}$\n\n**Material 2 (vereinfachtes Energieniveauschema):**\n- Grundzustand $E_0 = -5{,}40\\,\\mathrm{eV}$\n- erster angeregter Zustand $E_1 = -3{,}40\\,\\mathrm{eV}$\n- zweiter angeregter Zustand $E_2 = -2{,}35\\,\\mathrm{eV}$\n\n**Material 3 (Fluoreszenz):**\n- nach Anregung mit der violetten LED wird eine Emission bei $620\\,\\mathrm{nm}$ beobachtet\n- die LED arbeitet bei $405\\,\\mathrm{nm}$\n- für die Sichtprüfung gilt ein klarer Abstand zwischen Anregungs- und Emissionswellenlänge als günstig\n\n**Aufgaben:**\n1. Berechnen Sie die Photonenenergien der Wellenlängen aus Material 1 in $\\mathrm{eV}$ und ordnen Sie sie passenden Übergängen aus Material 2 zu. **(8 BE)**\n2. Erläutern Sie mithilfe von Material 2 den Begriff **Energiestufenmodell** für Absorption und Emission. **(7 BE)**\n3. Nach der Anregung in den Zustand $E_2$ erfolgt zunächst ein strahlungsloser Übergang nach $E_1$. Berechnen Sie die zugehörige Fluoreszenzwellenlänge für den Übergang $E_1 \\to E_0$ und vergleichen Sie mit Material 3. **(9 BE)**\n4. Beurteilen Sie mit Material 3, ob der Marker für die Sichtprüfung mit der violetten LED geeignet ist. **(6 BE)**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:physics-q3"
+      ],
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f7f3ca11-a605-584b-bee5-2a9943643b8f"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f7f3ca11-a605-584b-bee5-2a9943643b8f"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 2
+   }
+  }
+ ]
+}

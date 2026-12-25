@@ -1,0 +1,966 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "cedaee29-943c-58ae-9bc7-6a3e36446fc5",
+ "label": "gravitational-potential",
+ "title": "Potenzial im Gravitationsfeld",
+ "taskId": "751dee96-03c0-5295-923a-536912d373e1",
+ "contentSha256": "sha256:d874d9cc2dd8e85520a41ce07dc27b3bfa06d93630fd969dbd2d96ee7156e879",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/autopilot/walk-autopilot-transcript-107.json",
+   "finalSha256": "sha256:3ef4add5c31932646c6024f1717107ca555f4a4b0d734eda81532d0a3874e824",
+   "sha256": "sha256:c661410dec1ae8e83221815e0eec4a941443e97c8bf8190ec4a4df34d73c2481",
+   "bytes": 367672,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "751dee96-03c0-5295-923a-536912d373e1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8cfb54409da8b55c1fff0c3208131bc4fa6525bc2f594eb39625b8d7410336ae",
+    "rubricRevision": "sha256:512b1dc37981a210568059f9a9a2b7cc1a539a09f9017ff722915181365105b6",
+    "fingerprint": "sha256:e8302b741a91de7e68386f6b88845b8427562027cf1b8d3b25a3ad00c605289a",
+    "passedAt": "2026-12-25T17:16:38.470731Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8cfb54409da8b55c1fff0c3208131bc4fa6525bc2f594eb39625b8d7410336ae",
+    "rubricRevision": "sha256:512b1dc37981a210568059f9a9a2b7cc1a539a09f9017ff722915181365105b6",
+    "fingerprint": "sha256:e8302b741a91de7e68386f6b88845b8427562027cf1b8d3b25a3ad00c605289a",
+    "passedAt": "2026-12-25T17:16:38.470731Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+   "toTitle": "Coulomb'sches Gesetz",
+   "to": {
+    "block": "the-resultant-force-due-to-several-point-charges",
+    "unitId": "4c0f0676-9bf0-51e6-a6dc-b5f75993ddbf"
+   },
+   "turn": 11,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "751dee96-03c0-5295-923a-536912d373e1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 15
+  },
+  {
+   "turn": 11,
+   "goalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:14:14.416Z",
+   "endedAt": "2026-12-25T17:15:04.303Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:15:04.915Z",
+   "endedAt": "2026-12-25T17:16:43.954Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a42f91a4-0d21-5aa9-ae11-f48be6f2e431": "Gravitationskraft und Gravitationspotential",
+  "594f7f21-6b8a-531c-8424-5f1dcbaf0f23": "Potenzielle Energie und Potential",
+  "751dee96-03c0-5295-923a-536912d373e1": "Wie hoch steigt die Gesteinsprobe?",
+  "8da5c981-8216-5fcd-a393-19f392ae2006": "Coulomb'sches Gesetz",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.6216,
+  "learnerUsd": 0.086,
+  "totalUsd": 0.7076
+ },
+ "startedAt": "2026-12-25T17:14:14.416Z",
+ "finishedAt": "2026-12-25T17:16:43.954Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gravitationskraft und Gravitationspotential\n\nEs geht darum, warum bei der Gravitation für die Arbeit nur Start und Ziel zählen und wie man die Kraft aus dem Potenzial ablesen kann.\n\nZum Einstieg eine Überlegung, ganz ohne Rechnung: Eine Sonde soll von einem Punkt nahe an einem Planeten zu einem weiter entfernten Punkt gelangen. Einmal fliegt sie radial, also direkt nach außen, einmal auf einem großen Umweg.\n\n**Was vermutest du: Verrichtet die Gravitation dabei positive oder negative Arbeit, und ist sie auf beiden Wegen gleich groß? Warum?**\n\nEine erste Idee reicht völlig. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du schon daran gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8da5c981-8216-5fcd-a393-19f392ae2006"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Gravitation verrichtet negative Arbeit, weil sie zum Planeten hin zieht, die Sonde sich aber von ihm entfernt. Auf beiden Wegen sollte sie gleich groß sein, weil es nur auf den Abstand am Start und am Ziel ankommt. Bei seitlichen Stücken steht die Kraft senkrecht zum Weg, also wird dort keine Arbeit verrichtet.",
+   "coach": [
+    "Das stimmt, beides. Die Kraft zeigt nach innen, die Bewegung führt insgesamt nach außen, also ist die Arbeit der Gravitation negativ. Auch dein Argument für die seitlichen Stücke trifft.\n\nJetzt rechnest du das selbst durch:\n\n**Ein Bogen über dem Kleinplaneten**\n\nIm kugelsymmetrischen Außenfeld mit $GM = 7{,}2\\cdot10^7\\,\\mathrm{m^3/s^2}$ wird ein Körper von $11\\,\\mathrm{kg}$ langsam vom Mittelpunktabstand $60\\,\\mathrm{km}$ auf $90\\,\\mathrm{km}$ gehoben. Dann bewegt er sich auf einem Halbkreis um den Mittelpunkt bis zur gegenüberliegenden Seite.\n\n1. Berechne die gesamte Arbeit der Gravitation.\n2. Ändert sie sich, wenn der Körper bei gleichen Endpunkten einen Umweg über einen größeren Radius nimmt? Begründe.\n\nSchreib deinen Rechenweg mit Vorzeichen auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gesamte Arbeit der Gravitation**\n\nDie Kraft zeigt nach innen. Mit r nach außen positiv ist F_r = −GMm/r².\n\nHeben von r₁ = 60 000 m auf r₂ = 90 000 m:\nW = ∫ (−GMm/r²) dr = GMm · (1/r₂ − 1/r₁)\n\nGMm = 7,2·10⁷ · 11 = 7,92·10⁸ Nm²\n1/90 000 m − 1/60 000 m = (2 − 3)/180 000 m = −1/180 000 m\n\nW_heben = −7,92·10⁸ / 180 000 J = **−4400 J**\n\nHalbkreis: Der Abstand bleibt 90 km, die Kraft steht immer senkrecht zum Weg, also W = 0.\n\nGesamt: **W = −4400 J**\n\nKurze Prüfung: Die Kraft ist bei 60 km 0,22 N und bei 90 km etwa 0,098 N. Mal 30 000 m liegt die Arbeit zwischen 2900 J und 6600 J, das passt.\n\n**2. Umweg über einen größeren Radius**\n\nNein, es bleibt bei −4400 J. Geht der Körper zum Beispiel erst weiter nach außen und später wieder auf 90 km zurück, verrichtet die Gravitation auf dem Hinausweg zusätzliche negative Arbeit. Beim Zurückkommen verrichtet sie genau so viel positive Arbeit, weil dieselben Abstände rückwärts durchlaufen werden. Die Bogenstücke liefern nichts. Es zählen also nur Anfangs- und Endabstand.",
+   "coach": [
+    "Alles richtig: Ergebnis, Vorzeichen und die Begründung zum Umweg. Die Abschätzung zwischen 2900 J und 6600 J ist eine gute Kontrolle.\n\nJetzt fehlt noch die andere Richtung, nämlich vom Potenzial zur Kraft.\n\n**Sonde mit verschobenem Nullpunkt**\n\nIm kugelsymmetrischen Außenfeld eines anderen Himmelskörpers wurde das Nullniveau des Potenzials auf den Abstand $50{,}0\\,\\mathrm{km}$ vom Mittelpunkt gelegt. Bei $50{,}5\\,\\mathrm{km}$ beträgt das Potenzial dann $+12\\,\\mathrm{J/kg}$.\n\n1. Bestimme Betrag und Richtung der Gravitationskraft auf eine $6{,}0\\,\\mathrm{kg}$ schwere Sonde in diesem Bereich.\n2. Jemand behauptet: „Bei $50{,}0\\,\\mathrm{km}$ ist das Potenzial null, also wirkt dort keine Kraft.“ Was sagst du dazu?\n3. Zeige allgemein, wie aus $\\varphi(r) = -\\dfrac{GM}{r}$ die Gravitationskraft auf eine Masse $m$ folgt, mit Betrag und Richtung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kraft auf die Sonde**\n\nDie Kraft ist die negative Ableitung der potenziellen Energie, also F_r = −m · dφ/dr. Weil das Intervall klein ist, nehme ich den Differenzenquotienten:\n\ndφ/dr ≈ (12 J/kg − 0) / 500 m = 0,024 m/s²\n\nF_r ≈ −6,0 kg · 0,024 m/s² = **−0,14 N**\n\nDer Betrag ist also etwa 0,14 N, und das Minus heißt, dass die Kraft **zum Mittelpunkt hin** zeigt. Das passt, weil das Potenzial nach außen zunimmt.\n\nKontrolle mit dem 1/r-Feld: Aus GM·(1/50 000 m − 1/50 500 m) = 12 J/kg folgt GM ≈ 6,06·10⁷ m³/s². Die Kraft ist dann bei 50,0 km 0,145 N und bei 50,5 km 0,143 N. Die Näherung ist also gut.\n\n**2. „Potenzial null, also keine Kraft“**\n\nDas ist falsch. Den Nullpunkt darf man frei wählen. Die Kraft hängt nicht vom Wert von φ ab, sondern davon, wie stark sich φ mit r ändert, also von der Steigung. Bei 50,0 km ist die Steigung etwa 0,024 m/s², und auf die Sonde wirken dort rund 0,15 N nach innen. Würde man zu φ eine Konstante addieren, bliebe die Ableitung gleich.\n\n**3. Allgemein**\n\nφ(r) = −GM/r = −GM · r⁻¹\n\ndφ/dr = +GM · r⁻² = GM/r²\n\nF_r = −m · dφ/dr = **−GMm/r²**\n\nDer Betrag ist GMm/r². Das Vorzeichen ist negativ, wenn r nach außen positiv zählt, die Kraft zeigt also radial nach innen zum Mittelpunkt. Das ist genau das Newtonsche Gravitationsgesetz.",
+   "coach": [
+    "**Gravitationskraft und Gravitationspotential ist nach meiner Einschätzung geschafft und gespeichert.**\n\n- **Arbeit:** Du hast sie mit dem richtigen Vorzeichen berechnet und erklärt, warum weder der Halbkreis noch ein radialer Umweg etwas ändert.\n- **Vom Potenzial zur Kraft:** Betrag und Richtung stimmen, sowohl aus dem Differenzenquotienten als auch allgemein über die Ableitung.\n- **Nullniveau:** Du hast klar getrennt, dass es auf die Steigung von φ ankommt und nicht auf seinen Wert.\n\nStark war auch deine Kontrolle, wie gut die Näherung über die 500 m ist.\n\nAls Nächstes ist in dieser Einheit 1 Lernkarte fällig. Danach folgt das Thema **Potenzielle Energie und Potential**.\n\n**Ist es für dich in Ordnung, so weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt von eben ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenkomponente und schreib mir danach kurz „weiter“, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8da5c981-8216-5fcd-a393-19f392ae2006"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "cedaee29-943c-58ae-9bc7-6a3e36446fc5",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Potenzielle Energie und Potential\n\nWie viel Energie „steckt“ in einem Körper, nur weil er sich an einem bestimmten Ort befindet? Und warum dürfen zwei Leute dafür verschiedene Zahlen angeben und trotzdem beide recht haben?\n\n**Deine erste Idee ist gefragt:** Ein Buch mit der Masse 1 kg liegt auf einem Regal, 2 m über dem Boden. Der Tisch darunter ist 1 m hoch. Rechne mit g ≈ 10 m/s².\n\n1. Welche potenzielle Energie hat das Buch, wenn du den Boden als Nullniveau wählst, und welche, wenn du die Tischplatte wählst?\n2. Was ändert sich durch die andere Wahl, wenn das Buch vom Regal auf den Boden fällt, und was nicht?\n\nSchreib einfach, wie du es dir denkst, auch wenn du unsicher bist. Wenn du lieber zuerst eine Erklärung möchtest, auch zum Potential und zur Gravitation in großen Abständen, sag einfach „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8da5c981-8216-5fcd-a393-19f392ae2006"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Boden als Nullniveau: E_pot = m·g·h = 1 kg · 10 m/s² · 2 m = **20 J**. Tischplatte als Nullniveau: Das Buch ist nur 1 m darüber, also E_pot = **10 J**.\n\n2. Beim Fall auf den Boden geht es im ersten Fall von 20 J auf 0 J. Im zweiten geht es von 10 J auf −10 J, weil der Boden 1 m unter dem Tisch liegt. Die einzelnen Werte sind also verschieden, aber die Änderung ist beide Male ΔE_pot = −20 J. Darum kommt das Buch auch gleich schnell unten an (ohne Luftwiderstand): ½mv² = 20 J, also v = √40 m/s ≈ 6,3 m/s.",
+   "coach": [
+    "Das ist alles richtig, auch die −10 J. Du hast sauber getrennt: Der **Wert** hängt vom Nullniveau ab, die **Änderung** nicht. Mit der Geschwindigkeit hast du gleich noch gezeigt, warum am Ende nur die Änderung zählt.\n\nBisher war g überall gleich. Jetzt gehen wir so weit hinaus, dass das nicht mehr gilt, und nehmen das **Potential** φ dazu.\n\n**Neue Aufgabe:** Ein kugelsymmetrischer Planet hat den Radius R = 1200 km, und es gilt GM = 1,44 · 10¹² m³/s². Ein Register führt für eine Masse von 16 kg die potenzielle Energie mit **null am Boden**. Für einen bestimmten Ort steht dort **+4,8 MJ**.\n\n1. Wie groß ist das Potential φ am Boden, wenn null im Unendlichen liegt? Erkläre in einem Satz, was φ im Unterschied zu E_pot angibt.\n2. In welcher Höhe über dem Boden liegt der Ort?\n3. Welche potenzielle Energie und welches Potential hat er bei null im Unendlichen?\n4. Begründe allgemein, warum sich beim Wechsel des Nullniveaus die Werte ändern, die Differenzen aber nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Potential am Boden (null im Unendlichen)**\nφ(R) = −GM/R = −1,44 · 10¹² / 1,2 · 10⁶ J/kg = **−1,2 · 10⁶ J/kg = −1,2 MJ/kg**\nφ ist die potenzielle Energie pro Kilogramm (φ = E_pot/m). Es hängt also nur vom Ort und vom Planeten ab, während E_pot auch von der Masse abhängt, die man dorthin bringt.\n\n**2. Höhe**\nGegenüber dem Boden gilt Δφ = ΔE_pot/m = 4,8 MJ / 16 kg = 0,30 MJ/kg.\nAlso φ(r) = −1,2 + 0,3 = −0,90 MJ/kg.\nr = GM/|φ| = 1,44 · 10¹² / 0,90 · 10⁶ m = 1,6 · 10⁶ m\nh = r − R = **400 km**\n\nMit m·g·h darf man hier nicht rechnen: Mit g = GM/R² = 1,0 m/s² käme man auf 300 km, weil g nach oben abnimmt.\n\n**3. Null im Unendlichen**\nφ = **−0,90 MJ/kg**\nE_pot = m·φ = 16 kg · (−0,90 MJ/kg) = **−14,4 MJ**\nProbe: Am Boden sind es 16 · (−1,2) = −19,2 MJ, und −14,4 − (−19,2) = +4,8 MJ. Das passt zum Register.\n\n**4. Begründung**\nEin anderes Nullniveau addiert an jedem Ort dieselbe Konstante C: E' = E + C.\nFür zwei Orte gilt dann E'₂ − E'₁ = (E₂ + C) − (E₁ + C) = E₂ − E₁.\nDie Werte verschieben sich also, die Konstante fällt bei der Differenz aber heraus. Das liegt daran, dass nur die Differenz physikalisch festgelegt ist, nämlich durch die Arbeit, die man zwischen den beiden Orten verrichten muss. Hier ist C = +19,2 MJ beim Wechsel von „null im Unendlichen“ zu „null am Boden“. Für φ gilt dasselbe, mit C/m = 1,2 MJ/kg.",
+   "coach": [
+    "Alle vier Teile sind richtig. Nach meiner Einschätzung beherrschst du das Lernziel **Potenzielle Energie und Potential**, und das ist jetzt gespeichert.\n\nBesonders gut war:\n- **φ und E_pot getrennt:** Das Potential gehört zum Ort, die Energie zusätzlich zur Masse.\n- **Grenze von m·g·h erkannt:** Du hast ungefragt gezeigt, dass du damit auf 300 km statt 400 km kämst.\n- **Allgemein begründet:** Die Konstante C fällt bei jeder Differenz heraus.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du zum Beispiel die Prüfungsaufgabe **„Wie hoch steigt die Gesteinsprobe?“** angehen, die zum Gravitationspotential passt, oder mit einem anderen Thema wie dem Coulombschen Gesetz weitermachen.\n\nWollen wir mit der Karte weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "751dee96-03c0-5295-923a-536912d373e1"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In der Kartenkomponente ist jetzt **1 Lernkarte** dieser Einheit fällig. Schreib mir „weiter“, wenn du sie bearbeitet hast, dann wählen wir dein nächstes Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "cedaee29-943c-58ae-9bc7-6a3e36446fc5",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, und ich habe deine nächste Aufgabe geöffnet. Hier ist sie.\n\nDein aktives Lernziel: Wie hoch steigt die Gesteinsprobe?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Gesteinsprobe der Masse 13 kg stammt von einem ruhenden, kugelsymmetrischen Asteroiden ohne Atmosphäre mit Radius 18 km und GM = 1,944 · 10⁶ m³/s².\n\n**A.** Ein Greifer hebt die Probe langsam vom Boden auf den Mittelpunktabstand 32 km und führt sie auf einem Kreisbogen um den Mittelpunkt des Asteroiden weiter. Danach setzt er sie auf schrägem Weg an einem anderen Ort am Boden ab. Welche Arbeit verrichtet die Gravitation allein auf dem schrägen Rückweg? Begründe, ob seine Länge dafür bekannt sein muss.\n\n**B.** Ein Planer rechnet beim Heben für gleich lange radiale Strecken mit derselben Kraft. Die Potenziale bei 54 km, 81 km und 108 km Mittelpunktabstand sind der Reihe nach −36 J/kg, −24 J/kg und −18 J/kg. Erschließe aus diesen Einträgen Betrag und Richtung der mittleren radialen Gravitationskraft auf die Probe für beide Abschnitte. Vergleiche damit die Hubarbeiten quantitativ und beurteile seinen Ansatz.\n\n**C.** Bei einem eigenen Versuch startet die Probe vom Boden senkrecht nach außen mit 351 J Bewegungsenergie. Danach wirkt nur die Gravitation. Bis zu welcher Höhe über dem Boden gelangt sie? In welchem Bewegungszustand ist sie dort, und warum legt er diese Höhe fest?\n\n**D.** Für ein neues Protokoll wird der Mittelpunktabstand 27 km als Nullniveau gewählt. Jemand streicht daraufhin negative Energieeinträge als unmöglich und setzt die Kraft am neuen Nullniveau gleich null. Prüfe beide Behauptungen anhand der Probe am Boden und am neuen Nullniveau. Welche Energie braucht der Hub zwischen beiden Orten bei diesem Bezug?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "751dee96-03c0-5295-923a-536912d373e1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "751dee96-03c0-5295-923a-536912d373e1"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "751dee96-03c0-5295-923a-536912d373e1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "751dee96-03c0-5295-923a-536912d373e1"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "751dee96-03c0-5295-923a-536912d373e1",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "751dee96-03c0-5295-923a-536912d373e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8da5c981-8216-5fcd-a393-19f392ae2006"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "751dee96-03c0-5295-923a-536912d373e1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Arbeit der Gravitation auf dem schrägen Rückweg**\n\nφ(r) = −GM/r (null im Unendlichen)\n- Boden: φ(18 km) = −1,944·10⁶ / 18 000 = −108 J/kg\n- Kreisbahn: φ(32 km) = −1,944·10⁶ / 32 000 = −60,75 J/kg\n\nW_grav = −m·(φ_Ende − φ_Start) = −13 kg · (−108 − (−60,75)) J/kg = **+614 J**\n\nDie Länge des Wegs muss man nicht kennen. Die Gravitation zeigt immer radial zum Mittelpunkt, also leistet nur die radiale Verschiebung Arbeit. Das Feld ist konservativ, und die Arbeit hängt nur von Anfangs- und Endabstand ab. Dass der Zielort ein anderer ist, spielt keine Rolle, weil er auch bei r = 18 km liegt.\n\n**B. Ansatz des Planers**\n\nBeide Abschnitte sind 27 km lang. Es gilt ΔE_pot = m·Δφ.\n- 54 → 81 km: ΔE = 13 · (−24 − (−36)) J = 156 J\n- 81 → 108 km: ΔE = 13 · (−18 − (−24)) J = 78 J\n\nMittlere Kraft: |F| = ΔE/Δr\n- Abschnitt 1: 156 J / 27 000 m = **5,8·10⁻³ N**\n- Abschnitt 2: 78 J / 27 000 m = **2,9·10⁻³ N**\n\nBeide Kräfte zeigen **radial nach innen**, zum Mittelpunkt, denn das Potential steigt nach außen an.\n\nDie Hubarbeiten (bei langsamem Heben) sind 156 J und 78 J. Der zweite Abschnitt braucht also nur halb so viel. Der Ansatz mit gleicher Kraft ist falsch, weil die Kraft mit 1/r² abnimmt. Rechnet er mit der Kraft des ersten Abschnitts weiter, schätzt er den zweiten um 100 % zu hoch.\n\n**C. Steighöhe**\n\nOhne Atmosphäre bleibt die Energie erhalten:\nE_kin / m = 351 J / 13 kg = 27 J/kg\nφ_max = −108 + 27 = −81 J/kg\nr = 1,944·10⁶ / 81 m = 24 000 m\n**h = 24 km − 18 km = 6 km**\n\nProbe: 13 · (−81 − (−108)) = 351 J ✓\n\nDort ist die Probe **momentan in Ruhe** (v = 0). Weil sie senkrecht startet, hat sie auch keine seitliche Geschwindigkeit. Das legt die Höhe fest: Die ganze Bewegungsenergie ist in potenzielle Energie umgewandelt, und weiter außen müsste E_kin negativ sein, was nicht geht. Die Gravitation wirkt dort weiter nach innen, deshalb fällt die Probe zurück.\n\n**D. Nullniveau bei 27 km**\n\nφ(27 km) = −1,944·10⁶ / 27 000 = −72 J/kg\nNeuer Bezug: E' = m·(φ − (−72 J/kg))\n- Boden: E' = 13 · (−108 + 72) J = **−468 J**\n- 27 km: E' = **0 J**\n\n*Behauptung 1 (negative Energien sind unmöglich):* Falsch. Der Wert am Boden ist −468 J. Das heißt nur, dass die potenzielle Energie dort 468 J kleiner ist als am gewählten Bezugsort. E_kin kann nicht negativ sein, E_pot dagegen schon.\n\n*Behauptung 2 (Kraft am Nullniveau ist null):* Falsch. Die Kraft hängt davon ab, wie sich E_pot mit r ändert, und nicht vom Wert selbst.\nF(27 km) = GM·m/r² = 1,944·10⁶ · 13 / 27 000² N = **0,035 N**, nach innen\nZum Vergleich am Boden: F(18 km) = 0,078 N, nach innen\n\n*Energie für den Hub* (von Ruhe zu Ruhe):\nΔE = 0 J − (−468 J) = **468 J**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (Bestehensgrenze: 10). Nach meiner Einschätzung ist die Prüfung **„Wie hoch steigt die Gesteinsprobe?“** damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Rückweg | 3 / 3 | 614 J aus den beiden Abständen bestimmt und mit dem konservativen Radialfeld begründet, warum die Weglänge egal ist |\n| **B** Planer | 3 / 3 | Beide mittleren Kräfte mit Richtung, Hubarbeiten 156 J und 78 J verglichen und den Ansatz zurückgewiesen |\n| **C** Steighöhe | 3 / 3 | 6 km über dem Boden (nicht den Mittelpunktabstand 24 km angegeben), momentane Ruhe erklärt |\n| **D** Nullniveau | 3 / 3 | Beide Behauptungen widerlegt, 468 J für den Hub |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. In D hast du zusätzlich die Kraft bei 27 km ausgerechnet (etwa 0,035 N). Die Musterlösung argumentiert qualitativ: Ein neues Nullniveau verschiebt alle Potenziale um 72 J/kg und lässt das Gefälle und damit die Kraft unverändert.\n\nIn B lohnt sich ein Gedanke zum Mitnehmen: Deine 5,8 · 10⁻³ N und 2,9 · 10⁻³ N sind **Mittelwerte** über einen ganzen Abschnitt. Innerhalb eines Abschnitts ändert sich die Kraft weiter.\n\nAls Nächstes sind **8 Lernkarten** dieser Einheit fällig, danach folgt das **Coulombsche Gesetz**. Wollen wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "751dee96-03c0-5295-923a-536912d373e1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "751dee96-03c0-5295-923a-536912d373e1",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "751dee96-03c0-5295-923a-536912d373e1",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 8,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 14.3
+   }
+  }
+ ]
+}

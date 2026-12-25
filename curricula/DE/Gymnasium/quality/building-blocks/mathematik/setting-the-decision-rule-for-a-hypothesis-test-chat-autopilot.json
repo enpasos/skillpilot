@@ -1,0 +1,1084 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3260f6dc-3e80-529e-8826-4331d0de1212",
+ "label": "setting-the-decision-rule-for-a-hypothesis-test",
+ "title": "Die Entscheidungsregel für einen Test festlegen",
+ "taskId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+ "contentSha256": "sha256:89ab420dba85c92260733284ff98d3f6e947f8da8c7139508f2d44d82b2abdbe",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 187,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/autopilot/walk-autopilot-transcript-187.json",
+   "finalSha256": "sha256:b1bba947d12cf212cde2a8e7a764ec1cd49e9df8c50f533fdc1f0e9eedd75334",
+   "sha256": "sha256:2d0c7ceef30d2b24345a680f3e08950de7fee6b8754d69b379816b53d1794da1",
+   "bytes": 582757,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 129,
+   "firstGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+   "chosenBy": "backend",
+   "startedInTurn": 128
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+     "completed": true,
+     "turn": 131,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+     "completed": true,
+     "turn": 136,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+     "completed": true,
+     "turn": 139,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 132,
+   "conversation": 23,
+   "stoppedAtGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 133,
+   "newLearningSession": true,
+   "resumedAtGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9e20348349f0d1efc459ddbcdbf4350f386769f357f185be34189e340e4cf2c5",
+    "rubricRevision": "sha256:c950a2850be141d7d6621ade642741d202443d293a80cd5b47bb77f2075cc04d",
+    "fingerprint": "sha256:08e08645cb053017762d1a312dcec11128d5bed795ec17e98115def18fd3c382",
+    "passedAt": "2026-12-25T21:22:35.458650Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 141,
+   "taskCoverage": 1,
+   "handedInTurn": 142,
+   "evaluatedInTurn": 142,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 142,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 142,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9e20348349f0d1efc459ddbcdbf4350f386769f357f185be34189e340e4cf2c5",
+    "rubricRevision": "sha256:c950a2850be141d7d6621ade642741d202443d293a80cd5b47bb77f2075cc04d",
+    "fingerprint": "sha256:08e08645cb053017762d1a312dcec11128d5bed795ec17e98115def18fd3c382",
+    "passedAt": "2026-12-25T21:22:35.458650Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "78bfbde4-8e16-529e-bd53-4e29d960b2b2",
+   "toTitle": "Fehlerwahrscheinlichkeiten berechnen",
+   "to": {
+    "block": "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+    "unitId": "c3c70c64-7e93-5161-a5e5-2c3dd6f22436"
+   },
+   "turn": 142,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 128,
+   "goalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 131,
+   "goalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 136,
+   "goalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 141,
+   "goalId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 142,
+   "goalId": "78bfbde4-8e16-529e-bd53-4e29d960b2b2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:19:59.188Z",
+   "endedAt": "2026-12-25T21:20:32.289Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:20:32.931Z",
+   "endedAt": "2026-12-25T21:22:40.561Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f14e1643-ad8d-5235-a832-97987fa18489": "Null- und Alternativhypothesen formulieren",
+  "eb2cecd6-5dca-5a2e-988b-a29b24c20345": "Testkennzahlen und Testvariablen bestimmen",
+  "677be619-5f0a-59bf-9730-0071c7d3f150": "Entscheidungsregeln und Verwerfungsbereiche bestimmen",
+  "b73a8e84-c82b-5a5c-9f56-d7556d9dc234": "Die Keimprobe am Stichtag",
+  "78bfbde4-8e16-529e-bd53-4e29d960b2b2": "Fehlerwahrscheinlichkeiten berechnen",
+  "2dd5d11c-7b14-55b7-867d-8418bf42de4b": "Zwei Serien Schrauben für dieselbe Lehre",
+  "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f": "Prognoseintervalle für relative Häufigkeiten bestimmen",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.6712,
+  "learnerUsd": 0.132,
+  "totalUsd": 0.8032
+ },
+ "startedAt": "2026-12-25T21:19:59.188Z",
+ "finishedAt": "2026-12-25T21:22:40.561Z",
+ "transcript": [
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Modell aus dem ersten Protokoll**\n\n$\\bar d = \\dfrac{12}{400} = 0{,}03\\,\\text{mm}$, also $\\mu = 37 + 0{,}03 = 37{,}03\\,\\text{mm}$.\n\nDie Quadratsumme bezieht sich auf die Bezugslänge, deshalb ziehe ich $\\bar d^2$ ab:\n\n$\\sigma^2 = \\dfrac{2{,}92}{400} - 0{,}03^2 = 0{,}0073 - 0{,}0009 = 0{,}0064\\,\\text{mm}^2$, also $\\sigma = 0{,}08\\,\\text{mm}$.\n\n**Modell:** $X \\sim N(37{,}03;\\,0{,}08^2)$\n\nDas Histogramm hat einen Gipfel und fällt nach beiden Seiten ähnlich ab, das passt zur Form der Glockenkurve. Außerdem ist der Messschritt von $0{,}001$ mm sehr klein gegenüber $\\sigma$, ein stetiges Modell ist also sinnvoll. Das erlaubt einen Versuch, beweist aber nicht, dass das Modell vor allem an den Rändern passt.\n\n**B. Ausschussplätze**\n\n$z_1 = \\dfrac{36{,}93-37{,}03}{0{,}08} = -1{,}25$ und $z_2 = \\dfrac{37{,}17-37{,}03}{0{,}08} = 1{,}75$\n\n$P(\\text{Ausschuss}) = \\Phi(-1{,}25) + (1-\\Phi(1{,}75)) = 0{,}1056 + 0{,}0401 = 0{,}1457 \\approx 14{,}6\\,\\%$\n\nDas liegt unter $15\\,\\%$, für den **erwarteten** Anteil reichen die Plätze also. Bei $400$ Schrauben sind das etwa $58$ erwartete Ausschussteile bei $60$ Plätzen.\n\nEine Zusage für jede Serie ist das nicht. Die Anzahl schwankt, bei unabhängigen Schrauben mit $\\sqrt{400\\cdot 0{,}1457\\cdot 0{,}8543}\\approx 7$. Mehr als $60$ Ausschussteile sind daher gut möglich.\n\n**C. Größte Einstellung**\n\nVerlangt ist $P(X>\\mu+0{,}108) \\le \\tfrac{1}{25} = 0{,}04$, also $\\Phi\\!\\left(\\dfrac{0{,}108}{\\sigma}\\right) \\ge 0{,}96$.\n\nAus der Tabelle: $\\Phi(1{,}75)=0{,}9599$ und $\\Phi(1{,}76)=0{,}9608$. Durch Interpolieren ergibt sich $z \\approx 1{,}751$.\n\n$\\sigma \\le \\dfrac{0{,}108}{1{,}751} \\approx 0{,}0617\\,\\text{mm}$\n\nDer größte Einstellwert in Tausendsteln ist damit $\\sigma = 0{,}061\\,\\text{mm}$.\n\n- $\\sigma=0{,}061$: $z\\approx 1{,}770$, $\\Phi \\approx 0{,}9617$, Anteil darüber $\\approx 3{,}8\\,\\%$, zulässig.\n- $\\sigma=0{,}062$: $z\\approx 1{,}742$, $\\Phi \\approx 0{,}9592$, Anteil darüber $\\approx 4{,}1\\,\\%$, nicht zulässig.\n\n**D. Nord und Süd (nur zu lange Schrauben)**\n\nModellanteil über $37{,}17$ mm: $1-\\Phi(1{,}75) = 4{,}01\\,\\%$, bei $1600$ Schrauben also etwa $64$.\n\n| | Anteil im $1\\sigma$-Band | Anteil über der Grenze |\n|---|---|---|\n| Modell | ca. $68{,}3\\,\\%$ | $4{,}0\\,\\%$ |\n| Nord | $1090/1600 = 68{,}1\\,\\%$ | $65/1600 = 4{,}1\\,\\%$ |\n| Süd | $68{,}1\\,\\%$ | $158/1600 = 9{,}9\\,\\%$ |\n\nDie Behauptung der Werkstatt stimmt nicht. Bei Nord passt die Prognose sehr gut. Bei Süd liegen fast $2{,}5$-mal so viele Schrauben über der Grenze wie vorhergesagt, und die geplanten Plätze würden bei Weitem nicht reichen. Die Abweichung von $94$ Stück ist mit Zufall kaum erklärbar, denn die übliche Schwankung wäre $\\sqrt{1600\\cdot0{,}0401\\cdot0{,}9599}\\approx 7{,}8$, das sind rund $12$ Standardabweichungen.\n\nDie gleiche Belegung des $1\\sigma$-Bands zeigt also nicht, dass auch der rechte Rand passt.\n\n**Für kommende Serien:** Das Urteil gilt zunächst nur für diese beiden Serien. Die Übereinstimmung bei Nord garantiert nichts für spätere Serien. Vor einer weiteren Planung sollte man die Ursache bei Süd klären (z. B. ein schiefer rechter Rand oder eine Änderung in der Fertigung) und den Anteil über der Grenze in neuen Serien nachprüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung ist damit geschafft und gespeichert (nötig waren 10 Punkte).\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Modell | 3 / 3 | $\\mu = 37{,}03$ mm und $\\sigma = 0{,}08$ mm, richtig um $\\bar d^2$ korrigiert. Den Modellversuch hast du mit der Histogrammform begründet. |\n| **B** Ausschussplätze | 3 / 3 | Beide Ränder erfasst, zusammen $14{,}57\\,\\% < 15\\,\\%$. Erwarteten Anteil und Zusage für jede Serie hast du klar getrennt. |\n| **C** Einstellung | 3 / 3 | Größter Wert $0{,}061$ mm hergeleitet und abgerundet; $0{,}062$ mm als unzulässig nachgewiesen. |\n| **D** Nord und Süd | 3 / 3 | Die Randanteile ($4{,}1\\,\\%$ und $9{,}9\\,\\%$) mit den $4{,}0\\,\\%$ des Modells verglichen und die Aussage über künftige Serien angemessen begrenzt. |\n\n**Zur Musterlösung:** Du kommst überall auf dieselben Ergebnisse. Bei C genügt dort die Einschachtelung $1{,}75 < z < 1{,}76$, deine Interpolation ist also nicht nötig, aber richtig. Bei D erwähnt die Musterlösung zusätzlich, dass die Messauflösung den Unterschied nicht erklärt, weil kein Wert direkt an der Grenze liegt. Das wäre ein gutes Zusatzargument gewesen, kostet aber keinen Punkt. Deine Abschätzung mit den Standardabweichungen geht über das Verlangte hinaus.\n\nAls Nächstes käme **„Null- und Alternativhypothesen formulieren“**, der Einstieg in die Signifikanztests. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Null- und Alternativhypothesen formulieren\n\nEs geht darum, vor einem Test festzulegen, welche Aussage auf dem Prüfstand steht und wofür du einen Beleg suchst.\n\n**Zum Einstieg:** Ein Versanddienst sagt zu, dass höchstens 13 % der Briefe verspätet ankommen. Du vermutest, dass es in Wahrheit mehr sind, und willst das mit einer Stichprobe belegen.\n\nWie würdest du die beiden Hypothesen aufschreiben, und wofür steht dabei $p$?\n\nEine erste Idee reicht. Wenn das neu für dich ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann knüpfe ich daran an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: p ist der wahre Anteil aller Briefe des Versanddienstes, die verspätet ankommen. Dann wäre H₀: p ≤ 0,13 (die Zusage stimmt) und H₁: p > 0,13 (meine Vermutung, die ich belegen will, deshalb steht sie in der Alternativhypothese).",
+   "coach": [
+    "Das passt: $p$ ist der unbekannte Anteil unter **allen** Briefen, und was du belegen willst, steht in $H_1$. Weil nur auffällig viele verspätete Briefe gegen $H_0$ sprechen, ist das ein **rechtsseitiger** Test.\n\n**Jetzt eine neue Situation:** In einer Gemeinde war der Anteil der Personen mit dokumentierter Impfung bisher $0{,}71$.\n\n- **Team A** sucht Belege für einen Rückgang.\n- **Team B** will auch auf einen Anstieg reagieren, also auf jede Veränderung.\n\n1. Formuliere für beide Teams die Hypothesen und nenne jeweils die Testrichtung.\n2. Erkläre, worauf sich $p$ hier bezieht und warum in den Hypothesen nicht die relative Häufigkeit aus der Stichprobe stehen darf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Hypothesen**\n\n**Team A** (sucht Belege für einen Rückgang):\nH₀: p ≥ 0,71 und H₁: p < 0,71\nDas ist ein **linksseitiger** Test, weil nur auffällig wenige Geimpfte in der Stichprobe gegen H₀ sprechen.\n\n**Team B** (will auf jede Veränderung reagieren):\nH₀: p = 0,71 und H₁: p ≠ 0,71\nDas ist ein **zweiseitiger** Test, weil sowohl auffällig wenige als auch auffällig viele Geimpfte gegen H₀ sprechen.\n\n**2. Bedeutung von p**\n\np ist der wahre, unbekannte Anteil **aller** Personen in der Gemeinde, die *jetzt* eine dokumentierte Impfung haben. Die 0,71 ist der bisherige Wert, mit dem verglichen wird.\n\nDie relative Häufigkeit h aus der Stichprobe darf nicht in den Hypothesen stehen, weil sie nur etwas über die befragten Personen sagt und von Stichprobe zu Stichprobe zufällig schwankt. Nach der Erhebung kennt man h genau, da gäbe es nichts mehr zu testen. Die Hypothesen sollen etwas über die Grundgesamtheit aussagen und vor der Erhebung feststehen. h benutzt man erst danach, um über H₀ zu entscheiden.\n\nKurz geprüft: In beiden Fällen decken H₀ und H₁ zusammen alle möglichen p ab, ohne sich zu überschneiden, und das „=“ steht jeweils in H₀.",
+   "coach": [
+    "Sehr gut, alles richtig. Du hast rechts-, links- und zweiseitige Tests sicher zugeordnet, das „=“ korrekt in $H_0$ gesetzt und den unbekannten Anteil $p$ klar von der relativen Häufigkeit der Stichprobe unterschieden.\n\n**„Null- und Alternativhypothesen formulieren“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes folgt **„Testkennzahlen und Testvariablen bestimmen“**: Was genau zählt man in der Stichprobe, und welche Verteilung hat diese Zahl, wenn man von $H_0$ ausgeht?\n\nIst es okay, wenn wir damit weitermachen, oder hast du noch Fragen zu den Hypothesen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Dein Erfolg bei den Hypothesen ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Testkennzahlen und Testvariablen bestimmen\n\nBei einem Hypothesentest brauchst du zuerst eine Zahl, die am Ende über „verwerfen oder nicht“ entscheidet. Das ist die **Testgröße** (auch Testvariable).\n\n**Ein Beispiel aus der Warenprüfung:** 48 Reißverschlüsse werden unabhängig voneinander geprüft, jeder ist mit derselben Wahrscheinlichkeit $p$ fehlerhaft. Fehlerhaft heißt: Er lässt sich beim ersten Versuch nicht schließen. Der Vertrag erlaubt höchstens $p = 0{,}16$. Im Prüfbericht steht: **39 ließen sich sofort schließen.**\n\n**Was würdest du hier zählen, um die Vertragszusage zu prüfen, und welchen Wert hat diese Zahl in der Stichprobe?**\n\nEine erste Vermutung reicht. Wenn dir der Begriff noch neu ist, sag einfach Bescheid, dann erkläre ich ihn dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die fehlerhaften Reißverschlüsse zählen, weil der Vertrag eine Grenze für den Fehleranteil setzt. In der Stichprobe sind das 48 − 39 = 9 Stück.",
+   "coach": [
+    "Genau richtig, und gut begründet. Deine Testgröße ist also\n\n$$X = \\text{Anzahl der fehlerhaften Reißverschlüsse unter den 48 geprüften,}$$\n\nund ihr beobachteter Wert ist $x = 9$.\n\nUm die 9 einzuordnen, musst du wissen, was bei eingehaltenem Vertrag zu erwarten wäre. Die Nullhypothese $H_0: p \\le 0{,}16$ lässt viele Werte für $p$ zu. Gerechnet wird an ihrem Rand, also mit $p = 0{,}16$.\n\n**Wie ist $X$ dann verteilt, und warum passt diese Verteilung? Bestimme auch Erwartungswert und Standardabweichung.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "X ist binomialverteilt mit n = 48 und p = 0,16, kurz X ~ B(48; 0,16).\n\n**Warum das passt:**\n- Jeder Reißverschluss hat nur zwei Ausgänge: fehlerhaft oder nicht.\n- Die Fehlerwahrscheinlichkeit ist bei allen gleich (hier am Rand 0,16).\n- Die Prüfungen sind unabhängig.\n- Die Anzahl ist mit n = 48 fest, und X zählt die „Treffer“, also die fehlerhaften.\n\n**Kennzahlen:**\n- μ = n·p = 48 · 0,16 = 7,68\n- σ = √(n·p·(1−p)) = √(7,68 · 0,84) = √6,4512 ≈ 2,54\n\n**Kurzer Check:** 2,54² ≈ 6,45, das passt. Die beobachteten 9 liegen nur 1,32 über dem Erwartungswert, also etwa 0,52 Standardabweichungen. Das sieht für mich noch nicht auffällig aus.",
+   "coach": [
+    "Alles richtig: Verteilung, Begründung, $\\mu = 7{,}68$ und $\\sigma \\approx 2{,}54$. Auch deine Einordnung stimmt: 9 liegt nur etwa 0,52 Standardabweichungen über dem Erwartungswert. Die verbindliche Entscheidung trifft allerdings erst eine Entscheidungsregel mit festgelegtem Signifikanzniveau.\n\nBisher habe ich dich Schritt für Schritt geführt. Probier jetzt eine neue Situation in einem Zug:\n\n**Bei 52 voneinander unabhängigen Lieferungen gilt dieselbe Wahrscheinlichkeit $p$ für eine Verspätung. Geprüft wird die Zusage $p \\le 0{,}26$. Die Liste verzeichnet 37 pünktliche Lieferungen. Außerdem wurden bei 6 der verspäteten Lieferungen die Kunden benachrichtigt.**\n\nDefiniere die Testgröße und bestimme ihren beobachteten Wert. Gib am Rand der Zusage Verteilung, Erwartungswert und Standardabweichung an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Testgröße:** Y = Anzahl der verspäteten Lieferungen unter den 52, denn die Zusage begrenzt die Verspätungswahrscheinlichkeit.\n\n**Beobachteter Wert:** y = 52 − 37 = 15. Die 6 benachrichtigten Kunden sind eine Teilmenge der 15 Verspätungen und spielen für die Testgröße keine Rolle.\n\n**Verteilung am Rand (p = 0,26):** Y ~ B(52; 0,26). Das passt, weil es eine feste Anzahl von 52 unabhängigen Lieferungen gibt, jede nur „verspätet“ oder „pünktlich“ ist und p bei allen gleich ist.\n\n**Kennzahlen:**\n- μ = 52 · 0,26 = 13,52\n- σ = √(13,52 · 0,74) = √10,0048 ≈ 3,16\n\n**Check:** 3,16² ≈ 9,99, das passt. Die 15 liegen 1,48 über μ, also etwa 0,47 Standardabweichungen. Das wirkt unauffällig, eine verbindliche Entscheidung bräuchte aber eine Entscheidungsregel mit Signifikanzniveau.",
+   "coach": [
+    "Sehr gut gelöst, alles stimmt:\n\n- **Testgröße:** Du hast die Verspätungen gezählt und $y = 15$ richtig aus den 37 pünktlichen Lieferungen bestimmt.\n- **Zusatzangabe:** Die 6 benachrichtigten Kunden hast du richtig als Teilmenge erkannt und nicht doppelt gezählt.\n- **Verteilung:** $Y \\sim B(52;\\, 0{,}26)$ mit $\\mu = 13{,}52$ und $\\sigma \\approx 3{,}16$, sauber begründet.\n\nDas Lernziel **„Testkennzahlen und Testvariablen bestimmen“** ist damit aus meiner Sicht erreicht und gespeichert. 🎉\n\nAls Nächstes kommt **„Entscheidungsregeln und Verwerfungsbereiche bestimmen“**. Dort klärst du die Frage, die eben offen blieb: Ab welchem Wert ist ein Ergebnis so auffällig, dass man die Zusage verwirft?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entscheidungsregeln und Verwerfungsbereiche bestimmen\n\nJetzt legst du fest, **ab wann** ein Ergebnis gegen die Nullhypothese spricht.\n\n**Die Situation:** 64 Teile werden unabhängig voneinander geprüft, $X$ ist die Anzahl der fehlerhaften. Zulässig ist eine Fehlerquote bis 0,18. Du testest also $H_0: p \\le 0{,}18$ gegen $H_1: p > 0{,}18$.\n\n- Die Prüfstelle schlägt Alarm, wenn $X$ **mindestens** einen bestimmten Wert $k$ erreicht. Diese Werte $k, k+1, \\dots, 64$ bilden den **Verwerfungsbereich**.\n- Ein Fehlalarm heißt: Du beanstandest, obwohl die Quote zulässig ist. Sein Risiko darf höchstens $\\alpha = 0{,}055$ betragen (**Signifikanzniveau**).\n\nAm Rand $p = 0{,}18$ liefert die Binomialtabelle:\n\n| $k$ | $P(X \\le k)$ |\n|---|---|\n| 16 | 0,9424 |\n| 17 | 0,9693 |\n\n**Ab wie vielen fehlerhaften Teilen würdest du beanstanden, und warum?**\n\nProbier es gern mit einer ersten Idee. Ich kann dir das Vorgehen auch zuerst erklären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde **ab 18 fehlerhaften Teilen** beanstanden, der Verwerfungsbereich ist also {18, 19, …, 64}.\n\n**Rechenweg:** Gesucht ist das kleinste k mit P(X ≥ k) ≤ 0,055, wobei P(X ≥ k) = 1 − P(X ≤ k − 1) gilt.\n\n- k = 17: P(X ≥ 17) = 1 − P(X ≤ 16) = 1 − 0,9424 = 0,0576 > 0,055. Das ist knapp zu groß.\n- k = 18: P(X ≥ 18) = 1 − P(X ≤ 17) = 1 − 0,9693 = 0,0307 ≤ 0,055. Das passt.\n\n**Check:** Erwartet sind 64 · 0,18 = 11,52 fehlerhafte Teile, die Grenze 18 liegt also deutlich darüber. Bei k = 17 wäre das Risiko für einen Fehlalarm schon höher als erlaubt, auch wenn es nur wenig ist.",
+   "coach": [
+    "Richtig: Du beanstandest ab 18 fehlerhaften Teilen. Du hast die Grenze auf beiden Seiten belegt, denn bei $k = 17$ ist das Risiko mit 0,0576 zu groß und bei $k = 18$ mit 0,0307 zulässig. Dass 0,0576 nur knapp über 0,055 liegt, ändert nichts, weil $\\alpha$ eine feste Obergrenze ist.\n\nNun ein Test, der **in beide Richtungen** auffallen soll:\n\n**Ein Versandhaus will erkennen, ob der Anteil zurückgesandter Waren von 0,22 abweicht. Es prüft 54 unabhängige Bestellungen mit gleicher Rücksendewahrscheinlichkeit. Für beide Richtungen zusammen sind höchstens 0,06 Fehlalarmrisiko vorgesehen, gleich aufgeteilt.**\n\nGerundete Werte für $p = 0{,}22$:\n\n| $k$ | $P(X \\le k)$ |\n|---|---|\n| 4 | 0,0040 |\n| 5 | 0,0124 |\n| 6 | 0,0318 |\n| 7 | 0,0693 |\n| 16 | 0,9314 |\n| 17 | 0,9631 |\n| 18 | 0,9816 |\n| 19 | 0,9914 |\n\n1. Schätze zuerst mit einer Sigma-Regel, wo die Grenzen ungefähr liegen könnten.\n2. Lege dann die genaue Entscheidungsregel fest und belege beide Grenzen mit der Tabelle.\n3. Sag kurz, welche Rolle deine Schätzung aus Schritt 1 für die Entscheidung spielt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schätzung mit der Sigma-Regel**\n\n- μ = 54 · 0,22 = 11,88\n- σ = √(11,88 · 0,78) = √9,2664 ≈ 3,04\n- 0,06 Risiko bedeutet etwa 94 % in der Mitte, dazu gehört ungefähr 1,88σ ≈ 5,72.\n- μ − 1,88σ ≈ 6,2 und μ + 1,88σ ≈ 17,6\n\nIch vermute also: verwerfen etwa bei höchstens 6 oder mindestens 18.\n\n**2. Genaue Regel** (H₀: p = 0,22 gegen H₁: p ≠ 0,22, je Seite höchstens 0,03)\n\nUntere Grenze:\n- P(X ≤ 5) = 0,0124 ≤ 0,03, das passt.\n- P(X ≤ 6) = 0,0318 > 0,03, das ist zu groß.\n\nObere Grenze:\n- P(X ≥ 18) = 1 − P(X ≤ 17) = 1 − 0,9631 = 0,0369 > 0,03, das ist zu groß.\n- P(X ≥ 19) = 1 − P(X ≤ 18) = 1 − 0,9816 = 0,0184 ≤ 0,03, das passt.\n\n**Entscheidungsregel:** H₀ verwerfen, wenn höchstens 5 oder mindestens 19 Bestellungen zurückgeschickt werden. Der Verwerfungsbereich ist {0, …, 5} ∪ {19, …, 54}. Bei 6 bis 18 wird H₀ nicht verworfen.\n\nCheck: Das gesamte Fehlalarmrisiko ist 0,0124 + 0,0184 = 0,0308 ≤ 0,06.\n\n**3. Rolle der Schätzung**\n\nSie zeigt nur, wo ich in der Tabelle suchen muss. Entscheiden tun die genauen Binomialwerte. Hier lag die Schätzung auf beiden Seiten um eins daneben (6 statt 5 und 18 statt 19). Hätte ich sie einfach übernommen, wäre auf jeder Seite die Grenze von 0,03 überschritten worden.",
+   "coach": [
+    "Das ist vollständig richtig:\n\n- **Einseitiger Test:** Die Grenze 18 hast du mit beiden Nachbarwerten belegt.\n- **Zweiseitiger Test:** Verworfen wird bei $X \\le 5$ oder $X \\ge 19$. Du hast das Niveau richtig auf 0,03 je Seite geteilt und beide Grenzen belegt.\n- **Sigma-Regel:** Du hast sie als Näherung eingeordnet. Deine Beobachtung trifft es: Hätte man 6 und 18 übernommen, wären beide Seiten über 0,03 gelegen.\n\nDas Lernziel **„Entscheidungsregeln und Verwerfungsbereiche bestimmen“** ist damit aus meiner Sicht erreicht und gespeichert. 🎉\n\nZu dieser Lerneinheit ist jetzt **1 Karteikarte fällig**. Die wäre der nächste Schritt, danach geht es mit dem nächsten Thema weiter.\n\nWollen wir so weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b73a8e84-c82b-5a5c-9f56-d7556d9dc234"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zu dieser Lerneinheit ist **1 Karteikarte fällig**. Übe sie direkt in der Kartenansicht. Wenn du fertig bist, schreib einfach „weiter“, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "3260f6dc-3e80-529e-8826-4331d0de1212",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 55,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe das nächste Ziel gestartet. Es ist eine Prüfung, hier ist die vollständige Aufgabe.\n\nDein aktives Lernziel: Die Keimprobe am Stichtag\n\n**Maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Antwort ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEin Saatgutbetrieb prüft Körner einer Sorte unabhängig voneinander, jedes mit derselben Wahrscheinlichkeit, bis zu einem vereinbarten Stichtag zu keimen.\n\n**A.** Die Vergleichsquote für früh gekeimte Körner beträgt $0{,}32$, im Protokoll stehen jedoch die am Stichtag noch ungekeimten Körner. Drei Kunden des Betriebs achten auf Verschiedenes: Der erste reagiert nur auf auffällig viele ungekeimte Körner, der zweite nur auf auffällig wenige, der dritte auf beides. Welche Hypothesen über die frühe Keimung passen jeweils dazu? Erkläre deinen Parameter und begründe die drei Testrichtungen aus dem Protokoll.\n\n**B.** Eine Probe umfasst $84$ Körner. Am Stichtag sind $51$ noch nicht gekeimt, von diesen keimen $9$ später. Wie viele Standardabweichungen liegt das Ergebnis der Keimprobe über oder unter dem Erwartungswert bei der Vergleichsquote? Definiere die passende Testgröße und leite deine Angabe aus ihrer Verteilung und dem Protokoll her.\n\n**C.** Für Proben dieses Umfangs steht im alten Handbuch: „Beanstandung, sobald mehr als $34$ Körner früh keimen.“ Man hatte die kleinste Grenze gewählt, die das vorgegebene Fehlalarmrisiko einhält, solange die Keimquote den Vergleichswert nicht übersteigt. Welche Signifikanzniveaus in ganzen Prozent passen zu diesem Eintrag? Begründe, warum deine Liste vollständig ist und welche Quote für den Fehlalarm maßgeblich ist. Die gemeinsame Tabelle für diese und die nächste Frage steht am Ende.\n\n**D.** Für eine Keimquote von genau $0{,}32$ soll eine neue Regel auffällig kleine und große Zahlen erfassen. Das Niveau $0{,}047$ wird gleich aufgeteilt. Eine Kollegin will alle Zahlen außerhalb von $\\mu\\pm2\\sigma$ beanstanden: „Insgesamt bleiben wir unter dem Niveau. Das genügt.“ Prüfe ihre Begründung und bestimme für jede Seite den größtmöglichen zulässigen Verwerfungsbereich. Begründe die Grenzen mit den gerundeten Tabellenwerten für die Probe.\n\n| $k$ | $P(X\\le k)$ ($p=0{,}32$) |\n| --- | --- |\n| $15$ | $0{,}0027$ |\n| $16$ | $0{,}0059$ |\n| $17$ | $0{,}0118$ |\n| $18$ | $0{,}0222$ |\n| $19$ | $0{,}0392$ |\n| $20$ | $0{,}0651$ |\n| $31$ | $0{,}8597$ |\n| $32$ | $0{,}9042$ |\n| $33$ | $0{,}9373$ |\n| $34$ | $0{,}9606$ |\n| $35$ | $0{,}9762$ |\n| $36$ | $0{,}9863$ |\n| $37$ | $0{,}9924$ |"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b73a8e84-c82b-5a5c-9f56-d7556d9dc234"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b73a8e84-c82b-5a5c-9f56-d7556d9dc234"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78bfbde4-8e16-529e-bd53-4e29d960b2b2"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe: Die Keimprobe am Stichtag**\n\n**A. Parameter und Hypothesen**\n\np ist die Wahrscheinlichkeit, dass ein Korn dieser Sorte bis zum Stichtag keimt. Bei n Körnern ist X die Anzahl der früh gekeimten und U = n − X die Anzahl der im Protokoll stehenden ungekeimten. Viele Ungekeimte bedeuten also wenige Gekeimte, und umgekehrt.\n\n| Kunde | reagiert auf | bedeutet für X | Hypothesen |\n|---|---|---|---|\n| 1 | auffällig viele ungekeimte | auffällig wenige gekeimte | H₀: p ≥ 0,32 gegen H₁: p < 0,32 (linksseitig) |\n| 2 | auffällig wenige ungekeimte | auffällig viele gekeimte | H₀: p ≤ 0,32 gegen H₁: p > 0,32 (rechtsseitig) |\n| 3 | beides | Abweichung in beide Richtungen | H₀: p = 0,32 gegen H₁: p ≠ 0,32 (zweiseitig) |\n\n**B. Lage des Ergebnisses**\n\nTestgröße: X = Anzahl der bis zum Stichtag gekeimten Körner unter den 84.\n\nX ~ B(84; 0,32), denn die Anzahl der Körner ist fest, jedes keimt bis zum Stichtag oder nicht, die Körner sind unabhängig und p ist bei allen gleich.\n\nBeobachtet: x = 84 − 51 = 33. Die 9 später gekeimten zählen nicht, weil sie am Stichtag noch nicht gekeimt waren.\n\n- μ = 84 · 0,32 = 26,88\n- σ = √(26,88 · 0,68) = √18,2784 ≈ 4,275\n- (33 − 26,88) / 4,275 ≈ 1,43\n\nDas Ergebnis liegt etwa **1,43 Standardabweichungen über** dem Erwartungswert, bezogen auf die früh gekeimten Körner.\n\n**C. Passende Signifikanzniveaus**\n\n„Mehr als 34“ heißt: beanstandet wird bei X ≥ 35, getestet wird H₀: p ≤ 0,32.\n\nDamit 35 die kleinste zulässige Grenze ist, muss gelten: P(X ≥ 35) ≤ α < P(X ≥ 34).\n\n- P(X ≥ 35) = 1 − P(X ≤ 34) = 1 − 0,9606 = 0,0394\n- P(X ≥ 34) = 1 − P(X ≤ 33) = 1 − 0,9373 = 0,0627\n\nAlso 0,0394 ≤ α < 0,0627. In ganzen Prozent passen **4 %, 5 % und 6 %**.\n\nDie Liste ist vollständig: Bei 3 % oder weniger hält die Grenze 35 das Risiko nicht ein (0,0394 > 0,03). Bei 7 % oder mehr wäre schon die kleinere Grenze 34 zulässig (0,0627 ≤ 0,07).\n\nMaßgeblich ist p = 0,32. Die Wahrscheinlichkeit P(X ≥ k) wächst mit p, unter allen p ≤ 0,32 ist das Fehlalarmrisiko also am Rand am größten. Hält man es dort ein, gilt es auch für alle kleineren p.\n\n**D. Neue zweiseitige Regel** (H₀: p = 0,32 gegen H₁: p ≠ 0,32)\n\nGleich aufgeteilt darf jede Seite höchstens 0,047 / 2 = 0,0235 haben.\n\nRegel der Kollegin: μ ± 2σ = 26,88 ± 8,55, also von 18,33 bis 35,43. Sie beanstandet bei X ≤ 18 oder X ≥ 36.\n\n- links: P(X ≤ 18) = 0,0222 ≤ 0,0235, zulässig\n- rechts: P(X ≥ 36) = 1 − 0,9762 = 0,0238 > 0,0235, **nicht zulässig**\n- zusammen: 0,0460 ≤ 0,047\n\nDie Summe stimmt zwar, die Begründung reicht aber nicht. Verlangt ist die gleiche Aufteilung, also muss jede Seite für sich höchstens 0,0235 haben. Rechts wird das verletzt, die linke Seite darf den Überschuss nicht ausgleichen.\n\nGrößtmögliche zulässige Bereiche:\n- links: P(X ≤ 18) = 0,0222 ≤ 0,0235, aber P(X ≤ 19) = 0,0392 > 0,0235. Bereich **{0, …, 18}**\n- rechts: P(X ≥ 36) = 0,0238 > 0,0235, aber P(X ≥ 37) = 1 − 0,9863 = 0,0137 ≤ 0,0235. Bereich **{37, …, 84}**\n\nH₀ wird also bei X ≤ 18 oder X ≥ 37 verworfen. Das gesamte Risiko ist 0,0222 + 0,0137 = 0,0359 ≤ 0,047.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\nDie Prüfung **„Die Keimprobe am Stichtag“** ist aus meiner Sicht bestanden und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Hypothesen | 3 / 3 | Parameter klar erklärt, die Umkehrung von „ungekeimt“ zu „gekeimt“ begründet, alle drei Hypothesenpaare richtig |\n| **B** Lage des Ergebnisses | 3 / 3 | $x = 33$ richtig bestimmt, Verteilung begründet, rund 1,43 Standardabweichungen **über** dem Erwartungswert |\n| **C** Signifikanzniveaus | 3 / 3 | 4 %, 5 % und 6 %, die Vollständigkeit auf beiden Seiten belegt, $p = 0{,}32$ über die Monotonie begründet |\n| **D** Zweiseitige Regel | 3 / 3 | Fehler der Kollegin erkannt, Verwerfen bei $X \\le 18$ oder $X \\ge 37$, beide Grenzen mit der nächsten Erweiterung geprüft |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen in allen vier Teilen mit ihr überein. Besonders stark ist in D, dass du das Gesamtrisiko der vorgeschlagenen Regel (0,0460) anerkannt und trotzdem gezeigt hast, warum es nicht genügt: Rechts liegt 0,0238 knapp über 0,0235.\n\nAls Nächstes käme **„Fehlerwahrscheinlichkeiten berechnen“**: Wie oft führt eine Entscheidungsregel in die Irre, in die eine oder die andere Richtung?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+      "expectedStateVersion": 57,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78bfbde4-8e16-529e-bd53-4e29d960b2b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78bfbde4-8e16-529e-bd53-4e29d960b2b2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 15.9
+   }
+  }
+ ]
+}

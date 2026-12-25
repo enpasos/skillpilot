@@ -1,0 +1,891 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7e91568f-783a-5ca4-8324-4a56066e2e9b",
+ "label": "what-a-quantum-state-predicts",
+ "title": "Was ein Quantenzustand vorhersagt",
+ "taskId": "d50926a9-9bbd-52ae-a496-559e4927b716",
+ "contentSha256": "sha256:47a5db40d98237484f9fd83d41202e69df126d11a35ebe80f21e410c8501d66b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04ba19e1adadd3218d9fd2ed29deb95a1ea26e05adb51dd8ae8b32b5c83b835e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 9,
+  "sequence": [
+   "colours-in-a-double-slit-pattern",
+   "energy-and-momentum-of-a-photon",
+   "the-wavelength-of-an-electron",
+   "individual-detections-and-interference",
+   "what-a-quantum-state-predicts",
+   "detecting-light-using-the-photoelectric-effect",
+   "entangled-pairs-and-local-models",
+   "spectral-lines-of-hydrogen",
+   "the-orbital-model-of-the-hydrogen-atom"
+  ],
+  "leftOpen": [
+   "Momentane Änderungsrate qualitativ verstehen"
+  ],
+  "status": "complete",
+  "turns": 106,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-gk/autopilot/walk-autopilot-transcript-106.json",
+   "finalSha256": "sha256:cd3518a103904e3014166d67b6757fe930199f3364c5ad2733eb0db7cf89bbf6",
+   "sha256": "sha256:8b8241d22ec4b45fd890c09a99d8f9f0645200eaa9ba60af5929d75f776e2bf8",
+   "bytes": 350976,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 103,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 49,
+   "firstGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+   "chosenBy": "backend",
+   "startedInTurn": 48
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+     "completed": true,
+     "turn": 51,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+     "completed": true,
+     "turn": 55,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "727d0946-7019-50ed-8fc6-85db12508733",
+     "completed": true,
+     "turn": 58,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 52,
+   "conversation": 9,
+   "stoppedAtGoalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 53,
+   "newLearningSession": true,
+   "resumedAtGoalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d50926a9-9bbd-52ae-a496-559e4927b716",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9221a9b7b6a69cc6a337b385ea156b35e2eba2aa6210fb7da5e893d04343037e",
+    "rubricRevision": "sha256:41e7ed74dbcd12a8b9e399d3a9106d0d661b771b630ce84c5e587d528a604554",
+    "fingerprint": "sha256:ba7c64ecd979c4690d36b32308549f320b311eb448f11a2a56dcbffad7d17a0a",
+    "passedAt": "2026-12-25T18:51:32.181944Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 59,
+   "taskCoverage": 1,
+   "handedInTurn": 60,
+   "evaluatedInTurn": 60,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 60,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 60,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9221a9b7b6a69cc6a337b385ea156b35e2eba2aa6210fb7da5e893d04343037e",
+    "rubricRevision": "sha256:41e7ed74dbcd12a8b9e399d3a9106d0d661b771b630ce84c5e587d528a604554",
+    "fingerprint": "sha256:ba7c64ecd979c4690d36b32308549f320b311eb448f11a2a56dcbffad7d17a0a",
+    "passedAt": "2026-12-25T18:51:32.181944Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+   "toTitle": "Fotoeffekt und Einstein-Deutung",
+   "to": {
+    "block": "detecting-light-using-the-photoelectric-effect",
+    "unitId": "83fd32ac-0985-51ac-aec0-028d0d65df31"
+   },
+   "turn": 60,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 48,
+   "goalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 51,
+   "goalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 55,
+   "goalId": "727d0946-7019-50ed-8fc6-85db12508733",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "d50926a9-9bbd-52ae-a496-559e4927b716",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 60,
+   "goalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:49:15.095Z",
+   "endedAt": "2026-12-25T18:49:51.413Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:49:52.147Z",
+   "endedAt": "2026-12-25T18:51:37.255Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d5bff282-741f-4cc5-9622-b77584fdcc5a": "Zeitentwicklung von Quantenzuständen einordnen",
+  "defe44d2-c3d3-456b-a786-fad2cef13fe8": "Die Bedeutung von Modellen an Photon und Elektron reflektieren",
+  "727d0946-7019-50ed-8fc6-85db12508733": "Realitätsbegriff in der Quantenphysik diskutieren",
+  "d50926a9-9bbd-52ae-a496-559e4927b716": "Was trägt der Befund im Laborheft?",
+  "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f": "Fotoeffekt und Einstein-Deutung",
+  "2db42db2-d255-5e60-8b32-92a370c2c843": "Welcher Aufbau hat diese Spuren hinterlassen?"
+ },
+ "cost": {
+  "coachUsd": 0.5193,
+  "learnerUsd": 0.1192,
+  "totalUsd": 0.6385
+ },
+ "startedAt": "2026-12-25T18:49:15.095Z",
+ "finishedAt": "2026-12-25T18:51:37.255Z",
+ "transcript": [
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welche Beschreibung passt?**\n\nEs passen die **einzeln gesendeten Quantenobjekte**.\n- **Einzelne örtliche Treffer mit Pausen:** Eine klassische Lichtwelle würde ihre Energie kontinuierlich über den Schirm verteilen und keine einzelnen Punkte liefern. Kügelchen und Quantenobjekte könnten das.\n- **11 Treffer bei beiden Spalten, 32 nur links:** Bei unabhängigen Kügelchen kann der zweite Spalt nur Treffer hinzufügen, mit beiden offen müssten es also mindestens 32 sein. Gemessen sind 21 weniger, weit mehr als die Unsicherheit. Eine Welle könnte diese Auslöschung zeigen, aber nicht die einzelnen Treffer.\n\n**Zusammenstöße:** Wenn nie zwei Objekte zugleich unterwegs sind, können sie nicht zusammenstoßen. Die Streifen bleiben trotzdem, also erzeugen Zusammenstöße sie nicht. Die Interferenz steckt in der Wahrscheinlichkeitsverteilung jedes einzelnen Objekts.\n\n**B. Vorhersage für den Streifen**\n\n- Kurze Reihe: 21/72 ≈ 29 %\n- Lange Reihe: 351/936 = 37,5 %\n- Zusammen (gleicher Aufbau, also darf ich alles nutzen): 372/1008 ≈ **37 %**\n\n**Nächstes Photon:** Es landet mit etwa 37 % Wahrscheinlichkeit in diesem Streifen. Ob es das wirklich tut, lässt sich nicht vorhersagen.\n\n**10 000 weitere Photonen:** etwa **3700** im Streifen. Die übliche Schwankung ist √(10 000 · 0,37 · 0,63) ≈ 48, also grob 3600 bis 3800.\n\n**Kurze Reihe:** Der kleinere Anteil heißt nicht, dass die Interferenz erst später einsetzt. Bei 72 Photonen erwartet man etwa 27 Treffer mit einer Schwankung von rund 4, die 21 sind damit noch gut als Zufall erklärbar. Die Wahrscheinlichkeitsverteilung mit Interferenz gilt schon für das erste Photon, man erkennt sie nur an wenigen Treffern schlecht.\n\n**C. Der fehlende Eintrag**\n\nBei unveränderten Bahnen gilt: beide = links + rechts.\nAlso rechts = 26 − 47 = **−21 pro Minute** (mit Unsicherheiten zwischen −23 und −19).\n\nEine negative Trefferrate gibt es nicht. Der Kommentar kann die Messung also nicht erklären, und bloße Unkenntnis des Weges rettet ihn nicht.\n\nDas Quantenmodell gibt statt einer Bahn eine **Wahrscheinlichkeit für den Nachweis an einem Ort** an. Sie wird bei zwei offenen, nicht unterscheidbaren Spalten von beiden Möglichkeiten gemeinsam bestimmt und zeigt sich bei vielen Objekten als relative Häufigkeit.\n\n**D. Die drei Felder (x, y, z)**\n\nGesamt: x + y + z = 51 + 65 + 74 = 190\n- z = 190 − 130 = **60**\n- x = 190 − 107 = **83**\n- y = 130 − 83 = **47**\n\nProbe: 47 + 60 = 107 ✓\n\n| Feld | Summe der Einzelspalte | beide offen | Änderung |\n|---|---|---|---|\n| 1 | 51 | 83 | +32 |\n| 2 | 65 | 47 | −18 |\n| 3 | 74 | 60 | −14 |\n\nFür ein einzelnes Elektron **steigt** die Chance also im ersten Feld und **sinkt** im zweiten und dritten.\n\nEine gemeinsame Zählung würde das übersehen, weil sich die Änderungen aufheben (+32 − 18 − 14 = 0). Man sähe 190, genau wie beim Addieren.\n\n**E. Welche Aufnahme hat gespeichert?**\n\nAbweichungen von den Summen 42, 68, 90:\n- U (63, 36, 101): **+21, −32, +11**, deutlich mehr als 2, also Interferenz.\n- V (43, 67, 90): **+1, −1, 0**, nicht von den Summen unterscheidbar, also keine Interferenz.\n\n**In Aufnahme V hat das Gerät gespeichert.** Dort sind die Wege unterscheidbar. Kontrolle: Alle drei Zeilen ergeben zusammen 200.\n\n**Filmtext:** Der Satz ist falsch. In V sind die Streifen verschwunden, obwohl niemand den Speicher gelesen hat. Es kommt darauf an, ob die Weginformation durch die Spur vorhanden ist, nicht darauf, ob jemand sie liest.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Aus meiner Sicht ist die Prüfung **„Welcher Aufbau hat diese Spuren hinterlassen?“** gemeistert, das ist gespeichert. Die Bestehensgrenze lag bei 12,5 Punkten.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Beschreibungen vergleichen | 3/3 | Die einzelnen Treffer sprechen gegen die klassische Welle, der Abfall von 32 auf 11 gegen unabhängige Kügelchen. Stöße hast du über den zeitlichen Abstand ausgeschlossen. |\n| **B** Vorhersage | 3/3 | Gute Schätzung mit Schwankung, das nächste Photon bleibt offen, und die kurze Reihe hast du als Zufallsabweichung eingeordnet. |\n| **C** Fehlender Eintrag | 3/3 | Rechts müsste es −21 pro Minute sein, was unmöglich ist. An die Stelle der Bahn tritt die Nachweischance. |\n| **D** Umverteilung | 3/3 | 83, 47 und 60 richtig rekonstruiert. Gewinne und Verluste heben sich in der Gesamtzählung auf. |\n| **E** Wegspuren | 3/3 | V hat gespeichert, U zeigt Interferenz, und das Lesen ist nicht nötig. |\n\n**Zum Vergleich mit der Musterlösung:** Bei B rechnet sie vor allem mit der langen Reihe (37,5 %, rund 3750 Treffer). Deine Zusammenfassung beider Reihen (rund 3700) ist ausdrücklich genauso zulässig. In den übrigen Teilen stimmt dein Weg in der Sache mit ihr überein.\n\nAls Nächstes käme **„Zeitentwicklung von Quantenzuständen einordnen“**: was im Quantenmodell festgelegt ist und was zufällig bleibt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+      "expectedStateVersion": 30,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 18
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zeitentwicklung von Quantenzuständen einordnen\n\nDie Frage dahinter: **Wie kann in der Quantenphysik etwas nach einer festen Regel ablaufen und trotzdem zufällig sein?**\n\nStell dir ein Praktikum vor:\n\n- In jedem Durchlauf wird ein neues Quantenobjekt auf genau dieselbe Weise vorbereitet (**Präparation**).\n- Das System ist von äußeren Einflüssen abgeschirmt.\n- Dann wartest du und misst einmal, ob das Objekt in einem bestimmten Gebiet nachgewiesen wird.\n- Nach **kurzer** Wartezeit liefert das Modell dafür eine Chance von **30 %**, nach **längerer** Wartezeit von **60 %**.\n\n**Was meinst du: Was liegt schon vor der Messung fest, und was bleibt offen?**\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "defe44d2-c3d3-456b-a786-fad2cef13fe8"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Vor der Messung liegt schon die Wahrscheinlichkeit fest, also 30 % oder 60 % je nach Wartezeit, weil sich der Zustand nach einer festen Regel entwickelt. Offen bleibt, ob das einzelne Objekt dann tatsächlich in dem Gebiet nachgewiesen wird.",
+   "coach": [
+    "Das trifft den Kern: Die Chance steht je nach Wartezeit vorher fest, der einzelne Nachweis nicht. Genauer gesagt entwickelt sich der **Quantenzustand ψ** nach der festen Regel, und aus ihm folgt für die jeweilige Messung die Chance.\n\nProbier das jetzt selbst an neuen Zahlen aus.\n\n**Zwei Wartezeiten**\n\nIm Praktikum wird in jeder Runde dasselbe abgeschlossene System neu präpariert. Nach kurzer Wartezeit liegen 81 von 450 Treffern im Gebiet, nach langer 324 von 450, jeweils an frischen Objekten.\n\n1. Schätze beide Chancen.\n2. Ein Schüler will für den nächsten späten Durchlauf einen sicheren Treffer im Gebiet ankündigen. Was sagst du dazu?\n3. Was kann sich nach der festen Regel von Durchlauf zu Durchlauf wiederholen, und was bleibt offen? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Chancen schätzen** (relative Häufigkeit = Treffer / Durchläufe)\n- kurz: 81/450 = 0,18, also etwa 18 %\n- lang: 324/450 = 0,72, also etwa 72 %\n\nKontrolle: 0,18 · 450 = 81 und 0,72 · 450 = 324. Das sind aber nur Schätzwerte, weil die Häufigkeiten etwas schwanken.\n\n**2. Sicherer Treffer?**\nDas kann der Schüler nicht ankündigen. Auch nach langer Wartezeit liegt die Chance nur bei etwa 72 %, in ungefähr 28 % der Durchläufe gibt es also keinen Nachweis im Gebiet. Er kann nur sagen, dass ein Treffer wahrscheinlicher ist als kein Treffer.\n\n**3. Was wiederholt sich, was bleibt offen?**\nBei gleicher Präparation, Abschirmung und Wartezeit entwickelt sich ψ jedes Mal gleich. Deshalb ist auch die Chance für einen Nachweis im Gebiet jedes Mal dieselbe. Offen bleibt, ob das einzelne Objekt dort nachgewiesen wird. Auch die genaue Trefferzahl in 450 Durchläufen steht nicht fest, sie sollte nur in der Nähe von 18 % bzw. 72 % liegen.",
+   "coach": [
+    "**Sehr gut, alles richtig.**\n\n- **Schätzen:** Aus 81/450 und 324/450 hast du 18 % und 72 % bestimmt und sie richtig als Schätzwerte eingeordnet.\n- **Sicherer Treffer:** Du hast klar begründet, dass selbst 72 % keinen Nachweis im nächsten Durchlauf garantieren.\n- **Regel und Zufall:** ψ entwickelt sich unter gleichen Bedingungen jedes Mal gleich, also ist auch die Chance jedes Mal dieselbe. Der einzelne Nachweis bleibt offen. Stark ist dein Zusatz, dass auch die Trefferzahl einer ganzen Messreihe nicht exakt feststeht.\n\nDamit ist **„Zeitentwicklung von Quantenzuständen einordnen“ aus meiner Sicht geschafft und gespeichert.**\n\nAls Nächstes käme **„Die Bedeutung von Modellen an Photon und Elektron reflektieren“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg ist gespeichert.\n\nWenn du später weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Die jetzige Sitzung gilt höchstens 24 Stunden.\n\nMach's gut und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Bedeutung von Modellen an Photon und Elektron reflektieren\n\nAm Doppelspalt geht es jetzt darum, was ein physikalisches Modell leisten kann und wo seine Reichweite endet.\n\n**Welches Modell braucht der Film?**\n\nEin Museumsfilm soll zwei Beobachtungen erklären:\n\n- bei **Photonen** die Lage der dunklen Streifen,\n- bei **Elektronen**, dass je Nachweis genau ein Feld anspricht.\n\n1. Welches klassische Bild hilft bei welcher Beobachtung, und warum?\n2. Der Film will anschließend die Verteilung einzelner Elektronentreffer erklären. Welchen zusätzlichen Zusammenhang muss er dafür darstellen?\n\nAntworte ruhig in eigenen Worten, auch eine erste Idee reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "727d0946-7019-50ed-8fc6-85db12508733"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Für die dunklen Streifen bei den Photonen hilft das Wellenbild: Die Wellen von beiden Spalten überlagern sich, und bei einem Gangunterschied von λ/2, 3λ/2 usw. löschen sie sich aus. Dass bei den Elektronen immer nur ein Feld anspricht, passt zum Teilchenbild, weil jedes Elektron als Ganzes an einer Stelle nachgewiesen wird.\n\n2. Der Film muss zeigen, dass die Welle angibt, wie *wahrscheinlich* ein Treffer an einer Stelle ist (Quadrat der Amplitude). Die Wellenlänge hängt dabei über λ = h/p vom Impuls ab, und erst nach vielen einzelnen Treffern sieht man das Streifenmuster.",
+   "coach": [
+    "Beides stimmt und ist gut begründet. Du hast jedem klassischen Bild die passende Beobachtung zugeordnet. Du hast auch den entscheidenden Zusammenhang genannt: Das Betragsquadrat der Amplitude gibt die Wahrscheinlichkeit der Trefferorte an, die Wellenlänge folgt aus λ = h/p, und das Muster entsteht erst aus vielen Einzeltreffern.\n\nOffen ist noch, **wo die Modelle an ihre Grenzen stoßen** und was sie über das Objekt selbst aussagen. Dazu ein neuer Fall:\n\nEin Wissenschaftsblog schreibt:\n\n> „Licht ist in Wahrheit eine Welle und das Elektron in Wahrheit ein Teilchen. Ein gutes Modell zeigt, wie das Objekt wirklich aussieht.“\n\nBeurteile diese Aussage:\n\n- Nenne für Licht und für das Elektron je eine Beobachtung, bei der das angeblich „wahre“ Bild versagt, und erkläre, warum es dort versagt.\n- Was leistet ein Modell dann, wenn es kein Abbild des Objekts ist? Und wonach würdest du entscheiden, welches du verwendest?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Wo die „wahren“ Bilder versagen**\n\n- **Licht als Welle:** Beim Photoeffekt hängt die maximale Energie der ausgelösten Elektronen nur von der Frequenz ab (E_kin,max = h·f − W_A), nicht von der Intensität. Unterhalb der Grenzfrequenz passiert auch bei sehr hellem Licht nichts. Bei einer klassischen Welle wäre die Energie gleichmäßig verteilt, und mehr Intensität oder längeres Warten müsste irgendwann reichen. Erklären lässt sich das damit, dass die Energie in Portionen h·f abgegeben wird.\n- **Elektron als Teilchen:** Am Doppelspalt (oder bei der Elektronenbeugung am Graphit) entstehen Interferenzmuster, auch wenn die Elektronen einzeln kommen. Ein klassisches Teilchen ginge durch genau einen Spalt, dann wäre das Ergebnis bei zwei offenen Spalten nur die Summe der beiden Einzelverteilungen. Es gäbe also keine dunklen Stellen, an denen bei nur einem offenen Spalt noch Treffer ankommen.\n\nDamit ist die Aussage aus dem Blog falsch: Beide Objekte zeigen je nach Experiment beide Seiten.\n\n**Was ein Modell leistet**\n\nEin Modell ist kein Foto des Objekts, sondern ein Werkzeug, mit dem man Beobachtungen erklären und vorhersagen kann. Ich würde das nehmen, das für die konkrete Frage richtige Vorhersagen liefert und dabei möglichst einfach ist: für die Lage der Streifen das Wellenmodell, für den einzelnen Nachweis oder den Energieübertrag das Teilchenmodell. Wenn man beides zusammen braucht, wie bei der Trefferverteilung einzelner Elektronen, nimmt man das quantenphysikalische Modell mit der Wahrscheinlichkeitswelle. Auch das sagt aber nicht, wo ein einzelnes Elektron landet oder wie es „wirklich aussieht“.",
+   "coach": [
+    "Sehr stark. **Das Lernziel „Die Bedeutung von Modellen an Photon und Elektron reflektieren“ ist damit erreicht und gespeichert.**\n\n- **Grenzen der klassischen Bilder:** Am Photoeffekt und am Doppelspalt hast du nicht nur die Beobachtung genannt, sondern auch erklärt, warum das jeweilige Bild dort versagt. Besonders gut ist der Vergleich mit der Summe der beiden Einzelverteilungen.\n- **Modelle als Werkzeuge:** Du wählst das Modell nach der Frage, die es beantworten soll, und sagst auch, was selbst das Quantenmodell offenlässt: den Ort des einzelnen Treffers.\n\nEine kleine Schärfung: „Beide Objekte zeigen beide Seiten“ heißt nicht, dass sie zwischen Welle und Teilchen hin- und herwechseln. Es ist dasselbe Quantenobjekt, und unsere klassischen Bilder erfassen jeweils nur einen Teil davon.\n\nAls Nächstes käme **„Realitätsbegriff in der Quantenphysik diskutieren“**. Das knüpft gut an deinen letzten Satz an. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "727d0946-7019-50ed-8fc6-85db12508733",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "727d0946-7019-50ed-8fc6-85db12508733",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Realitätsbegriff in der Quantenphysik diskutieren\n\nDie Frage dahinter: Was verrät ein Messergebnis darüber, was schon **vor** der Messung der Fall war?\n\n**Was ist am Satz prüfbar?**\n\nEine Autorin schreibt über gleich präparierte Photonen:\n\n> „In vielen Durchläufen fällt etwa ein Drittel der Treffer nach links. Deshalb liegt für jedes Photon links oder rechts schon vor der Messung fest.“\n\n1. Wie würdest du den **ersten Satz** prüfen?\n2. Nenne einen Grund **für** und einen Grund **gegen** die Deutung im zweiten Satz.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "727d0946-7019-50ed-8fc6-85db12508733",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "727d0946-7019-50ed-8fc6-85db12508733",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich würde sehr viele gleich präparierte Photonen messen, die Treffer links und rechts zählen und die relative Häufigkeit links = N_links / N_gesamt bilden. Sie sollte sich mit wachsendem N bei etwa 1/3 einpendeln. Kleine Abweichungen sind normal, die statistische Schwankung wird ungefähr mit 1/√N kleiner (bei 900 Photonen also grob 300 ± 14 links). Man könnte die Messreihe auch wiederholen und schauen, ob wieder etwa dasselbe herauskommt.\n\n2. **Dafür:** Jede einzelne Messung liefert ein eindeutiges Ergebnis, links oder rechts. Im Alltag ist es so, dass das schon vorher feststand, wie bei gemischten Kugeln in einer Kiste, von denen ein Drittel rot ist. Die Häufigkeit würde dazu passen.\n\n**Dagegen:** Aus der Häufigkeit folgt das nicht. Sie kann genauso entstehen, wenn vorher nur die Wahrscheinlichkeit 1/3 festliegt und das Ergebnis erst bei der Messung entsteht. Außerdem sind alle Photonen gleich präpariert, und die Quantenphysik gibt für keines an, welches links landet. Beim Doppelspalt hat die Annahme „der Weg steht vorher fest“ ja auch nicht zum Interferenzmuster gepasst.",
+   "coach": [
+    "Das ist eine gute Diskussion. Deine Prüfung passt, auch die Abschätzung 300 ± 14 stimmt. Du hast außerdem klar getrennt: Die Häufigkeit ist der Befund, „vorher festgelegt“ ist eine Deutung, die daraus allein nicht folgt. Dein Kugelvergleich zeigt gut, warum die Deutung trotzdem naheliegt. Zu deinem Doppelspalt-Argument ergänze ich nach der nächsten Frage noch etwas.\n\nUnter dem Artikel der Autorin steht jetzt ein Kommentar:\n\n> „Völlig falsch! Die Messreihe zeigt: Vor der Messung gibt es überhaupt keine Wirklichkeit.“\n\nZwei Physikerinnen lesen das. Ada nimmt an, dass das Ergebnis für jedes Photon schon vorher feststeht. Bea meint, dass es erst bei der Messung entsteht. **Beide sagen für links den Anteil 1/3 voraus.**\n\nWas kann die Messreihe zwischen Ada und Bea entscheiden? Und was hältst du von dem Kommentar: Was darf man über die Zeit vor der Messung sagen, und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "727d0946-7019-50ed-8fc6-85db12508733",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zwischen Ada und Bea kann die Messreihe **gar nichts** entscheiden. Beide sagen denselben Anteil 1/3 voraus und auch dieselbe statistische Schwankung. Egal ob ich 298 oder 310 von 900 links zähle, das passt zu beiden gleich gut. Um zu entscheiden, bräuchte man ein Experiment, bei dem die beiden Annahmen Verschiedenes vorhersagen.\n\n**Zum Kommentar:** Er geht zu weit. Aus der Messreihe folgt nicht, dass es vor der Messung „überhaupt keine Wirklichkeit“ gibt. Sie passt ja auch zu Ada.\n\n- **Sagen darf man:** Die Photonen wurden auf eine bestimmte Weise präpariert, und daraus folgt für jedes die Wahrscheinlichkeit 1/3 für links. Die Photonenquelle und der Aufbau sind also durchaus wirklich und beschreibbar.\n- **Nicht sagen darf man allein aufgrund dieser Daten:** dass links oder rechts für jedes Photon schon feststand, aber auch nicht, dass es sicher nicht feststand.\n\nIch habe mal von den Bell-Experimenten mit verschränkten Photonen gehört. Soweit ich weiß, sagen dort „steht vorher lokal fest“ und die Quantenphysik Verschiedenes voraus, und die Messungen geben der Quantenphysik recht. Wie das genau funktioniert, weiß ich aber nicht, und mit unserer einfachen Links-rechts-Messung hat man das nicht geprüft.",
+   "coach": [
+    "Sehr gut. **Auch „Realitätsbegriff in der Quantenphysik diskutieren“ ist damit erreicht und gespeichert.**\n\n- Du hast erkannt, dass gleiche Vorhersagen keine Entscheidung zwischen Ada und Bea erlauben, egal wie die Zählung im Rahmen der Schwankung ausfällt.\n- Den Kommentar hast du richtig begrenzt: Die Daten belegen weder „keine Wirklichkeit“ noch „schon festgelegt“.\n- Präparation und Wahrscheinlichkeit hast du sauber als das benannt, worüber man etwas sagen kann.\n\n**Noch zum Doppelspalt:** Das Interferenzmuster widerspricht der Vorstellung, jedes Objekt laufe wie ein klassisches Teilchen unbeeinflusst durch einen Spalt. Es widerlegt aber nicht jede Annahme vorab festgelegter Werte. Die Bohmsche Deutung etwa kennt bestimmte Bahnen und sagt trotzdem dasselbe Muster voraus, allerdings mit nichtlokalen Einflüssen.\n\nDeine Bemerkung zu Bell passt dazu: Die Experimente sprechen gegen **lokal** vorab festgelegte Werte, nicht gegen jede Art der Vorabfestlegung.\n\nAls Nächstes käme die **Prüfungsaufgabe „Was trägt der Befund im Laborheft?“** (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab, Rückmeldung gibt es erst danach. Möchtest du sie jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "727d0946-7019-50ed-8fc6-85db12508733",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "727d0946-7019-50ed-8fc6-85db12508733",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d50926a9-9bbd-52ae-a496-559e4927b716",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d50926a9-9bbd-52ae-a496-559e4927b716",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was trägt der Befund im Laborheft?\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite A bis D allein und schicke alles zusammen in einer Abgabe. Rückmeldung gibt es erst danach.\n\n---\n\nEin Wissenschaftsblog lässt vier Aussagen zu Versuchen aus dem Laborpraktikum prüfen.\n\n**A.** Zwei Reihen mit abgeschirmten Elektronen haben dieselbe Wartezeit und dieselbe Ortsmessung. Höchstens die Präparation kann sich unterschieden haben, alles andere ist gleich. In einem Gebiet liegen 216 von 480 und 378 von 600 Treffern. Beide Anteile schätzen die jeweilige Chance auf fünf Prozentpunkte genau. Kann in beiden Reihen dieselbe Präparation verwendet worden sein? Begründe dein Urteil anhand des Spielraums der beiden Schätzungen. Könntest du genauso urteilen, wenn die Wartezeit in der zweiten Reihe länger gewesen wäre? Begründe kurz.\n\n**B.** In einer anderen Reihe werden alle Objekte gleich präpariert und bleiben bis zur Ortsmessung abgeschlossen. Eine Rechnung gibt nach kurzer Wartezeit für innen und außen die Chancen 23 % und 77 %, nach längerer 71 % und 29 %. Das nächste Objekt wird wieder nach der längeren Wartezeit gemessen. Weil das vorige Objekt außen gelandet ist, will der Blog auslosen, welches Zahlenpaar nun gilt. Prüfe das und gib eine begründete Vorhersage. Wäre ein weiterer Außentreffer damit vereinbar?\n\n**C.** Zwei Aufzeichnungen vom Doppelspalt haben ihre Beschriftungen „Photon“ und „Elektron“ verloren. Beide zeigen örtliche Einzelklicks. In einer Aufzeichnung sind Streifen bereits gut zu sehen, in der kürzeren erst schwach. Der Blog will die deutlichen Streifen dem Photon zuordnen und die schwachen Streifen der anderen Aufzeichnung mit unabhängigen klassischen Teilchen erklären. Lässt sich die Beschriftung mit dieser Modellwahl wiederherstellen? Begründe anhand der Reichweite der Modelle für beide Objekte. Welche Angabe zur Quelle müsste die Redaktion im Laborheft finden, um die Beschriftung zu sichern?\n\n**D.** Gleich präparierte Elektronen durchlaufen kurz nacheinander zwei Ortsmessungen. Die erste findet ein Elektron mal links, mal rechts. Die zweite findet es jedes Mal auf derselben Seite wie die erste. Eine Autorin schreibt: „Die zweite Messung bestätigt die erste. Die Seite lag also schon vor der ersten Messung fest.“ Ihr Kollege meint, erst die erste Messung habe die Seite bestimmt. Klärt die zweite Messung den Streit? Entscheide mit einer Begründung und trenne dabei Befund und Deutung. Gib für jede der beiden Deutungen einen Grund an, der sie verständlich macht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d50926a9-9bbd-52ae-a496-559e4927b716",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\nReihe 1: 216/480 = 0,45 = 45 %\nReihe 2: 378/600 = 0,63 = 63 %\n\nMit ±5 Prozentpunkten liegt die erste Chance zwischen 40 % und 50 %, die zweite zwischen 58 % und 68 %. Die Bereiche überlappen nicht, zwischen ihnen liegen 8 Prozentpunkte. Deshalb kann nicht dieselbe Präparation verwendet worden sein: Wartezeit und Messung waren gleich, also bleibt nur die Präparation als Unterschied.\n\nBei längerer Wartezeit in der zweiten Reihe könnte ich nicht so urteilen. Die Ortswahrscheinlichkeiten können sich mit der Wartezeit ändern, auch bei gleicher Präparation. Der Unterschied könnte dann allein daher kommen.\n\n**B**\nEs wird nichts ausgelost. Präparation, Abschirmung und Wartezeit legen das Zahlenpaar fest, hier also **innen 71 %, außen 29 %**. Das vorige Objekt ist ein anderes, und sein Ergebnis ändert an der Präparation des nächsten nichts. Die 23 % / 77 % gehören zur kurzen Wartezeit und spielen hier keine Rolle.\n\nVorhersage: Das nächste Objekt wird eher innen gefunden, sicher ist das aber nicht. Ein weiterer Außentreffer ist gut vereinbar, denn er hat 29 % Chance. Erst bei vielen Wiederholungen sollte sich der Anteil innen bei etwa 71 % einpendeln.\n\n**C**\nNein, so lässt sich die Beschriftung nicht wiederherstellen. Photonen und Elektronen zeigen beide einzelne örtliche Klicks, und bei beiden baut sich aus vielen Klicks ein Interferenzmuster auf. Für beide braucht man also das Quantenmodell: Das Betragsquadrat der Wellenfunktion gibt die Trefferwahrscheinlichkeit, der Nachweis erfolgt einzeln.\n\nDass die Streifen in einer Aufzeichnung erst schwach sind, passt dazu, dass sie kürzer ist: Mit wenigen Treffern ist das Muster noch verrauscht. Das sagt nichts über die Art des Objekts. Unabhängige klassische Teilchen können die schwachen Streifen auch nicht erklären, denn sie ergäben nur die Summe der beiden Einzelspaltverteilungen, ohne Interferenzstreifen.\n\nIm Laborheft müsste stehen, **was für eine Quelle zu welcher Aufzeichnung gehört**, z. B. eine abgeschwächte Lichtquelle (Laser) für Photonen oder eine Elektronenkanone mit Glühkathode und Beschleunigungsspannung für Elektronen.\n\n**D**\nNein, die zweite Messung klärt den Streit nicht.\n\n*Befund:* Die erste Messung ergibt mal links, mal rechts. Die kurz darauf folgende zweite ergibt immer dieselbe Seite wie die erste.\n\n*Deutung:* „Die Seite lag schon vorher fest“ und „erst die erste Messung hat sie bestimmt“ sagen beide genau diesen Befund voraus. Die zweite Messung prüft nur, was **nach** der ersten gilt, nicht, was davor der Fall war.\n\n- Verständlich ist die Deutung der Autorin, weil man es aus dem Alltag so kennt: Schaut man zweimal nach einer Kugel in einer Schachtel und findet sie beide Male links, nimmt man an, dass sie auch vorher schon dort lag.\n- Verständlich ist die Deutung des Kollegen, weil alle Elektronen gleich präpariert sind und trotzdem verschiedene Ergebnisse liefern. Die Quantenphysik gibt vor der ersten Messung nur Wahrscheinlichkeiten an. Nach der Messung beschreibt sie das Elektron durch einen neuen Zustand zur gefundenen Seite, deshalb kommt beim zweiten Mal dasselbe heraus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** „Was trägt der Befund im Laborheft?“ ist damit erreicht und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Zwei Elektronenreihen | 3 / 3 | Die Bereiche 40–50 % und 58–68 % überlappen nicht, also war es nicht dieselbe Präparation. Du hast auch begründet, warum das bei anderer Wartezeit nicht folgt. |\n| **B** Auslosen der Chancen | 3 / 3 | Gleiche Präparation und Wartezeit ergeben wieder 71 % und 29 %. Das vorige Objekt ändert daran nichts, und ein Außentreffer bleibt möglich. |\n| **C** Verlorene Beschriftungen | 3 / 3 | Einzelklicks und Interferenz gibt es bei beiden Objekten, die Musterstärke verrät also nicht die Art. Den nötigen Quellenvermerk hast du genannt. |\n| **D** Zwei Ortsmessungen | 3 / 3 | Befund und Deutung sind sauber getrennt, die zweite Messung sagt nur etwas über die Zeit nach der ersten, und du hast für beide Seiten einen Grund genannt. |\n\nDeine Lösung stimmt inhaltlich mit der Musterlösung überein. Bei B und D gehst du sogar etwas weiter, etwa mit dem neuen Zustand nach der ersten Messung.\n\nAls Nächstes käme **„Fotoeffekt und Einstein-Deutung“**. Einiges davon hast du vorhin schon beim Modellvergleich gezeigt. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d50926a9-9bbd-52ae-a496-559e4927b716",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d50926a9-9bbd-52ae-a496-559e4927b716",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d50926a9-9bbd-52ae-a496-559e4927b716",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 13.2
+   }
+  }
+ ]
+}

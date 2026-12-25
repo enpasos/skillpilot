@@ -1,0 +1,930 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "6cb918dd-983b-5cac-b02b-e96581a19be0",
+ "label": "the-empirical-rule-for-approximately-normal-data",
+ "title": "Sigma-Regeln für annähernd normalverteilte Werte",
+ "taskId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+ "contentSha256": "sha256:0f72329dc10becd5e9a6102c52a72b38bf09b00b9882c4904dab9019aeb816dd",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:c71f12c832126a189c09965f66ab163e8dd96818731217bdc8a48d0ed19e7cc3",
+   "sha256": "sha256:c5e7c1b727682772a8fdeeaf33f88e1f9601884def2f7bc4151670922f890a91",
+   "bytes": 716802,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 125,
+   "firstGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 124
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+     "completed": true,
+     "turn": 130,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 127,
+   "conversation": 17,
+   "stoppedAtGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 128,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c5daed1e8848b8da12b064a9349e4c670fb2e447b7166bc68b1c25b7bf417bff",
+    "rubricRevision": "sha256:b0e610bd80c3d088d124d09fcdf430dc9e77a4f231312771bc4d53717a8b1bd2",
+    "fingerprint": "sha256:73608ed8f49c12d4e041c0545b05559fcd22afd709608a367b5d55964e65e0ba",
+    "passedAt": "2026-12-25T21:20:48.737558Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 132,
+   "taskCoverage": 0.912,
+   "handedInTurn": 133,
+   "evaluatedInTurn": 133,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 133,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 133,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c5daed1e8848b8da12b064a9349e4c670fb2e447b7166bc68b1c25b7bf417bff",
+    "rubricRevision": "sha256:b0e610bd80c3d088d124d09fcdf430dc9e77a4f231312771bc4d53717a8b1bd2",
+    "fingerprint": "sha256:73608ed8f49c12d4e041c0545b05559fcd22afd709608a367b5d55964e65e0ba",
+    "passedAt": "2026-12-25T21:20:48.737558Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+   "toTitle": "Normalverteilung als Approximation binomialer Modelle (LK)",
+   "to": {
+    "block": "normal-approximation-for-the-number-of-successes",
+    "unitId": "b8eec949-a14b-5a23-9691-8079f0d94a95"
+   },
+   "turn": 134,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 124,
+   "goalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 132,
+   "goalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 134,
+   "goalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:18:47.637Z",
+   "endedAt": "2026-12-25T21:19:15.908Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:19:16.537Z",
+   "endedAt": "2026-12-25T21:21:13.088Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d": "Sigma-Regeln für Verteilungen anwenden",
+  "0a47917c-dc8f-5a46-874f-cbae75fdee66": "Pegelmarken für zwei Flussabschnitte",
+  "44dba16e-2e86-56be-974b-a62093ef9211": "Normalverteilung als Approximation binomialer Modelle (LK)",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe",
+  "5dbf149c-d335-552c-a918-768a12e09201": "Normalverteilung zur Modellierung von Messdaten verwenden (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.6097,
+  "learnerUsd": 0.0762,
+  "totalUsd": 0.6859
+ },
+ "startedAt": "2026-12-25T21:18:47.637Z",
+ "finishedAt": "2026-12-25T21:21:13.088Z",
+ "transcript": [
+  {
+   "index": 124,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sigma-Regeln für Verteilungen anwenden\n\nIst eine Größe annähernd normalverteilt, kannst du Anteile rund um den Mittelwert ohne Integral oder Rechner abschätzen. Die Sigma-Regeln nennen den Anteil im **gesamten, symmetrischen Band** $\\mu\\pm k\\sigma$:\n\n| $k$ | $1$ | $1{,}64$ | $1{,}96$ | $2$ | $2{,}58$ | $3$ |\n|---|---:|---:|---:|---:|---:|---:|\n| Anteil | $68{,}3\\,\\%$ | $90\\,\\%$ | $95\\,\\%$ | $95{,}4\\,\\%$ | $99\\,\\%$ | $99{,}7\\,\\%$ |\n\n**Ein Streifen am oberen Rand**\n\nEine annähernd glockenförmige, symmetrische Verteilung von Schraubenlängen hat ihre Mitte bei $64$ Millimetern und eine Standardabweichung von $0{,}2$ Millimetern.\n\nSchätze den Anteil zwischen $64{,}328$ und $64{,}516$ Millimetern. Erkläre, warum der Unterschied der beiden zentralen Anteile allein zu groß wäre.\n\nProbier es gern direkt, oder frag nach, falls dir an den Regeln noch etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "44dba16e-2e86-56be-974b-a62093ef9211"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sigma-Regeln für Verteilungen anwenden\n\nIst eine Verteilung **annähernd glockenförmig und symmetrisch**, kannst du allein mit dem Mittelwert μ und der Standardabweichung σ abschätzen, welcher Anteil der Werte in einem bestimmten Bereich liegt. Diese gerundeten Anteile darfst du benutzen:\n\n| Band um die Mitte | Anteil der Werte |\n|---|---|\n| μ ± 1σ | 68,3 % |\n| μ ± 1,64σ | 90 % |\n| μ ± 1,96σ | 95 % |\n| μ ± 2σ | 95,4 % |\n| μ ± 2,58σ | 99 % |\n| μ ± 3σ | 99,7 % |\n\n**Probier es gleich aus:** Eine Maschine füllt Müslipackungen ab. Die Füllmengen sind annähernd normalverteilt mit μ = 500 g und σ = 4 g.\n\n1. Schätze, welcher Anteil der Packungen **zwischen 496 g und 508 g** enthält.\n2. Erkläre deinen Weg. Wie liegt die Fläche unter der Glockenkurve, und wo nutzt du die Symmetrie?\n\nEine erste Idee reicht völlig. Wenn dir die Sigma-Regeln noch neu sind oder du an dem Ziel schon gearbeitet hast, sag es mir. Dann erkläre ich sie zuerst an einem Beispiel oder knüpfe an das an, was du schon kannst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "44dba16e-2e86-56be-974b-a62093ef9211"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "496 g ist μ − 1σ (500 − 4) und 508 g ist μ + 2σ (500 + 2·4). Das Band liegt also nicht symmetrisch um die Mitte, deshalb teile ich es bei μ = 500 g in zwei Stücke.\n\nWeil die Glockenkurve symmetrisch zu μ ist, liegt von jedem Band genau die Hälfte links und die Hälfte rechts der Mitte:\n\n- von 496 g bis 500 g: 68,3 % : 2 = 34,15 %\n- von 500 g bis 508 g: 95,4 % : 2 = 47,7 %\n\nZusammen sind das 34,15 % + 47,7 % = **81,85 %**, also ungefähr 82 % der Packungen.\n\nKurzer Check: Der Wert muss zwischen 68,3 % (μ ± 1σ) und 95,4 % (μ ± 2σ) liegen, und das tut er.",
+   "coach": [
+    "**Richtig: 81,85 %.** Du hast beide Grenzen in σ-Abständen ausgedrückt, das unsymmetrische Band an der Mitte geteilt und jede Hälfte mit der Symmetrie begründet. Auch dein Plausibilitätscheck passt.\n\nJetzt geht es darum, Anteile selbst aus einem Diagramm abzulesen und die Regeln zu deuten.\n\n**Reaktionszeiten von 200 Personen** (μ = 250 ms, σ = 20 ms), als Histogramm in Tabellenform. Jede Zeile ist ein Balken:\n\n| Klasse in ms | Anzahl |\n|---|---:|\n| 190 bis unter 210 | 4 |\n| 210 bis unter 230 | 28 |\n| 230 bis unter 250 | 68 |\n| 250 bis unter 270 | 69 |\n| 270 bis unter 290 | 27 |\n| 290 bis unter 310 | 4 |\n\n1. Lies ab, welcher Anteil im 1σ-Band und im 2σ-Band liegt. Passt ein Normalmodell dazu?\n2. Kannst du aus diesen Daten auch den genauen Anteil im 1,64σ-Band bestimmen? Begründe.\n3. Stell dir die Dichtekurve dazu vor. Was bedeutet „μ ± 1,96σ enthält 95 %“ als Fläche, und wie viel liegt dann oberhalb der oberen Grenze?\n4. Von 1σ auf 2σ kommen etwa 27 Prozentpunkte dazu, von 2σ auf 3σ nur etwa 4, obwohl das Band beide Male gleich viel breiter wird. Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Rechnung zu den Müslipackungen war richtig.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert, weil das Ablesen aus Diagrammen und das Deuten der Regeln noch fehlen. Wenn du weitermachst, starte wieder über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/) und sag kurz, was du schon gelöst hast. Dann knüpfen wir dort an.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sigma-Regeln für Verteilungen anwenden\n\n**Worum geht es?** Stell dir die Rundenzeiten einer Trainingsgruppe vor. Sie sind annähernd normalverteilt, also glockenförmig und symmetrisch, mit Mittelwert μ = 90 s und Standardabweichung σ = 5 s. Die Sigma-Regeln sagen dir ohne Einzelwerte, welcher Anteil der Zeiten in einem Band um die Mitte liegt:\n\n| Band μ ± … | 1σ | 1,64σ | 1,96σ | 2σ | 2,58σ | 3σ |\n|---|---:|---:|---:|---:|---:|---:|\n| Anteil ungefähr | 68,3 % | 90 % | 95 % | 95,4 % | 99 % | 99,7 % |\n\nIm Dichtegraphen ist dieser Anteil die Fläche unter der Kurve zwischen den beiden Grenzen, im Histogramm der Anteil der Balkenfläche.\n\n**Beispiel:** Zwischen 85 s und 95 s (μ ± 1σ) liegen rund 68,3 % der Zeiten. Außerhalb bleiben 31,7 %. Wegen der Symmetrie liegen davon etwa 15,85 % unter 85 s und 15,85 % über 95 s.\n\n**Deine erste Idee:** Bleib bei μ = 90 s und σ = 5 s.\n\n1. Welcher Anteil der Zeiten liegt ungefähr **über 100 s**? Beschreibe auch, welche Fläche unter der Glockenkurve du damit meinst.\n2. Geht man vom 1σ-Band zum 2σ-Band und dann zum 3σ-Band, wird das Band jedes Mal gleich viel breiter. Kommt auch jedes Mal gleich viel Anteil dazu? Warum?\n\nSchreib einfach, wie du denkst, auch wenn du noch unsicher bist. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "44dba16e-2e86-56be-974b-a62093ef9211"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Über 100 s heißt mehr als μ + 2σ, denn 100 = 90 + 2·5. Im 2σ-Band (80 s bis 100 s) liegen etwa 95,4 %, außerhalb also 4,6 %. Wegen der Symmetrie liegt davon die Hälfte oben, also **etwa 2,3 %**. Gemeint ist die Fläche unter der Glockenkurve rechts von x = 100, also der rechte \"Schwanz\".\n\n2. Nein, es kommt nicht gleich viel dazu:\n- von 1σ zu 2σ: 95,4 % − 68,3 % = 27,1 Prozentpunkte\n- von 2σ zu 3σ: 99,7 % − 95,4 % = 4,3 Prozentpunkte\n\nDas Band wird zwar jedes Mal um 5 s auf jeder Seite breiter, aber die Kurve ist weiter weg von der Mitte viel niedriger. Die zusätzlichen Streifen haben die gleiche Breite, aber eine kleinere Höhe und damit weniger Fläche. Weiter außen liegen eben seltener Rundenzeiten.",
+   "coach": [
+    "Beides stimmt, und du hast es selbst sauber begründet. Bei 1. hast du die Marke in σ-Abstände übersetzt und die Symmetrie genutzt. Bei 2. triffst du den Kern: Die äußeren Streifen sind gleich breit, aber viel niedriger und haben deshalb weniger Fläche.\n\nJetzt kommen noch Histogramme und die übrigen Faktoren dran.\n\n**Abfüllanlage:** Zweimal wurden je 400 Packungen gewogen. Beide Male ist μ = 500 g und σ ≈ 10 g.\n\n| Gewicht in g | unter 480 | 480 bis 490 | 490 bis 510 | 510 bis 520 | über 520 |\n|---|---:|---:|---:|---:|---:|\n| Serie A (Anzahl) | 9 | 54 | 274 | 54 | 9 |\n| Serie B (Anzahl) | 0 | 180 | 40 | 180 | 0 |\n\n3. Lies für **beide Serien** ab, welcher Anteil im 1σ-Band und welcher im 2σ-Band liegt. Passen die Sigma-Regeln jeweils? Begründe das mit der Form des Histogramms.\n\n4. Nimm jetzt an, die Gewichte sind annähernd normalverteilt, mit μ = 500 g und σ = 10 g:\n   - a) In welchem Band um 500 g liegen etwa 99 % der Packungen?\n   - b) Oberhalb welchen Gewichts liegen nur etwa 5 % der Packungen?\n\n5. Jemand sagt: „1,96σ bedeutet, dass 95 % der Packungen unter μ + 1,96σ liegen.“ Stimmt das? Erkläre."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**3. Serien auswerten** (1σ-Band: 490 bis 510 g, 2σ-Band: 480 bis 520 g)\n\n**Serie A:**\n- 1σ: 274/400 = 68,5 %\n- 2σ: (54 + 274 + 54)/400 = 382/400 = 95,5 %\n\nDas passt sehr gut zu 68,3 % und 95,4 %. Das Histogramm ist symmetrisch, hat einen Gipfel in der Mitte und fällt nach außen ab, also ungefähr glockenförmig.\n\n**Serie B:**\n- 1σ: 40/400 = 10 %\n- 2σ: (180 + 40 + 180)/400 = 400/400 = 100 %\n\nDas passt nicht. Das Histogramm ist zwar symmetrisch, hat aber zwei Gipfel und in der Mitte eine Lücke. Es ist also nicht glockenförmig. Gleiches μ und σ reichen für die Sigma-Regeln nicht, die Verteilung muss annähernd normal sein.\n\n**4.**\n- a) Zu 99 % gehört 2,58σ = 25,8 g. Das Band geht also von **474,2 g bis 525,8 g**.\n- b) Wenn oben 5 % liegen sollen, liegen wegen der Symmetrie auch unten 5 %, in der Mitte also 90 %. Dazu gehört 1,64σ = 16,4 g. Oberhalb von **516,4 g** liegen etwa 5 %.\n\n**5.** Das stimmt nicht. Die 95 % gehören zum ganzen Band von μ − 1,96σ bis μ + 1,96σ. Außerhalb bleiben 5 %, je 2,5 % auf jeder Seite. Unter μ + 1,96σ liegt auch der untere Schwanz, also 95 % + 2,5 % = **97,5 %**.",
+   "coach": [
+    "Alles richtig:\n\n- **Serien:** Du hast die Anteile korrekt abgelesen und erkannt, dass Serie B trotz gleichem μ und σ nicht glockenförmig ist. Deshalb versagen dort die Sigma-Regeln.\n- **Bänder:** Du hast den zweiseitigen 99-%-Bereich und die einseitige 5-%-Grenze sauber unterschieden.\n- **1,96σ:** Deine Korrektur auf 97,5 % trifft genau den häufigen Denkfehler.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel. **Es ist als erreicht gespeichert.**\n\nAls Nächstes ist in dieser Einheit **1 Karteikarte** fällig. Danach ist die Prüfung **„Pegelmarken für zwei Flussabschnitte“** vorgeschlagen.\n\nWollen wir so weitermachen und mit der Karteikarte beginnen, oder hast du noch Fragen zu den Sigma-Regeln?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0a47917c-dc8f-5a46-874f-cbae75fdee66"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karteikarte ist bereit. Bearbeite und bewerte sie direkt in der eingeblendeten Kartenansicht.\n\nSag danach einfach **„weiter“**, dann geht es zum nächsten Schritt, der Prüfung „Pegelmarken für zwei Flussabschnitte“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "6cb918dd-983b-5cac-b02b-e96581a19be0",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 81,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pegelmarken für zwei Flussabschnitte\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal gemeinsam** ab, getippt oder als gut lesbares Foto. Bis dahin gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nFür einen Flussabschnitt beschreibt ein annähernd normales Modell den Pegelstand an vergleichbaren Tagen. Waagerecht steht der Stand in Zentimetern.\n\n**A.** Unter 52,36 Zentimetern liegen im Modell rund 2,5 % der Stände, über 61,24 Zentimetern rund 15,85 %. Ermittle aus den zwei ungleich weit außen liegenden Marken die Mitte und die Standardabweichung. Prüfe an den Abständen, warum der Mittelwert der beiden Marken als Mitte nicht passt.\n\n**B.** Die Pegelwache meldet „unauffällig“ von μ − 1,64σ bis μ + 2,58σ. Jemand gibt dafür den zentralen Anteil aus der Regel zur oberen Marke an. Beurteile den Ansatz und ermittle den Anteil unauffälliger Tage. Welcher Rand löst häufiger eine Meldung außerhalb des Bandes aus?\n\n**C.** Ein Histogramm von 240 weiteren Messungen ist nur noch als Tabelle erhalten. Die Klassen sind nach dem Abstand von der Modellmitte eingeteilt. Lässt sich aus der Tabelle entscheiden, ob mindestens 95 % der Messungen innerhalb von 1,96σ liegen? Begründe dein Urteil mit den möglichen Anteilen und der nötigen Anzahl im Band. Kein Messwert liegt genau auf einer Klassengrenze.\n\n| Abstand von der Mitte | unter 1,64σ | 1,64σ bis 2σ | über 2σ |\n|---|---:|---:|---:|\n| Anzahl | 216 | 17 | 7 |\n\n**D.** Am zweiten Flussabschnitt hält eine Regelung den Stand an gleich vielen Tagen bei 126 oder 142 Zentimetern. Für dieses vereinfachte Modell sind Zwischenwerte ausgeschlossen. Prüfe anhand der tatsächlichen Anteile im einfachen, doppelten und dreifachen Sigma-Band, ob die Pegelwache dort die Sigma-Regel für ihre Meldungen nutzen sollte. Die Bandgrenzen zählen mit. Welche Eigenschaft der Verteilung erklärt dein Ergebnis?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0a47917c-dc8f-5a46-874f-cbae75fdee66"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "44dba16e-2e86-56be-974b-a62093ef9211"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Mitte und Standardabweichung**\n\n- Unter 52,36 cm liegen 2,5 %. Im zentralen Band liegen dann 95 %, also ist 52,36 = μ − 1,96σ.\n- Über 61,24 cm liegen 15,85 %. Im zentralen Band liegen dann 68,3 %, also ist 61,24 = μ + 1σ.\n\nDie Differenz ist 61,24 − 52,36 = 8,88 = 2,96σ, also **σ = 3 cm**. Daraus folgt μ = 61,24 − 3 = **58,24 cm**.\n\nProbe: 58,24 − 1,96·3 = 52,36 ✓\n\nDer Mittelwert der Marken wäre (52,36 + 61,24)/2 = 56,80 cm. Dann wären beide Marken gleich weit (4,44 cm) von der Mitte entfernt, und wegen der Symmetrie müssten außen gleich große Anteile liegen. Es sind aber 2,5 % und 15,85 %. Die wirklichen Abstände sind 5,88 cm (1,96σ) nach unten und 3 cm (1σ) nach oben.\n\n**B. Meldung „unauffällig“**\n\nDas Band geht von 58,24 − 4,92 = 53,32 cm bis 58,24 + 7,74 = 65,98 cm.\n\nDer Ansatz (99 %) ist falsch, denn die 99 % gelten nur für das symmetrische Band μ ± 2,58σ. Hier liegt die untere Grenze näher an der Mitte. Man nimmt von jeder Regel die passende Hälfte:\n\n- von μ − 1,64σ bis μ: 90 %/2 = 45 %\n- von μ bis μ + 2,58σ: 99 %/2 = 49,5 %\n\n**Unauffällig sind also etwa 94,5 % der Tage.**\n\nAußerhalb liegen unten 5 % und oben 0,5 %, zusammen 5,5 % (passt zu 100 % − 94,5 %). **Der untere Rand löst häufiger eine Meldung aus**, etwa zehnmal so oft.\n\n**C. Histogrammtabelle**\n\nFür mindestens 95 % braucht man 0,95 · 240 = **228 Messungen** im Band μ ± 1,96σ.\n\n- Sicher im Band sind die 216 unter 1,64σ, das sind 90 %.\n- Von den 17 in der Klasse 1,64σ bis 2σ weiß man nicht, wie viele unter 1,96σ liegen, weil 1,96σ mitten in der Klasse liegt. Es können 0 bis 17 sein.\n- Die 7 über 2σ liegen sicher außerhalb.\n\nIm Band liegen also zwischen 216 und 233 Messungen, das sind **90 % bis etwa 97,1 %**. **Man kann es nicht entscheiden.** Dafür müssten mindestens 12 der 17 Werte höchstens 1,96σ von der Mitte entfernt sein, und das zeigt die Tabelle nicht.\n\n**D. Zweiter Flussabschnitt**\n\nEs gibt 126 und 142 cm mit je 50 %.\n\n- μ = 0,5·126 + 0,5·142 = 134 cm\n- σ = √(0,5·8² + 0,5·8²) = 8 cm\n\n| Band | Grenzen | tatsächlicher Anteil | Sigma-Regel |\n|---|---|---|---|\n| 1σ | 126 bis 142 cm | 100 % | 68,3 % |\n| 2σ | 118 bis 150 cm | 100 % | 95,4 % |\n| 3σ | 110 bis 158 cm | 100 % | 99,7 % |\n\n**Die Pegelwache sollte die Sigma-Regel dort nicht nutzen.** Beim 1σ-Band würde sie zum Beispiel 31,7 % Meldungen außerhalb erwarten, tatsächlich gibt es keine. Dass es beim 3σ-Band fast passt, macht die Regel nicht brauchbar.\n\nDer Grund ist, dass die Verteilung nicht glockenförmig ist. Sie hat nur zwei Werte, also zwei getrennte Gipfel und nichts in der Mitte. Beide Werte liegen genau 1σ von μ entfernt, deshalb ist schon im 1σ-Band alles enthalten (die Grenzen zählen mit).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Einschätzung ist dieses Lernziel erreicht und **als erreicht gespeichert**.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** Mitte und Streuung | 3/3 | Du hast den Marken die unterschiedlichen Abstände 1,96σ und 1σ richtig zugeordnet (σ = 3 cm, μ = 58,24 cm) und den Mittelpunkt mit 5,88 cm gegen 3 cm widerlegt. |\n| **B** Unauffällige Tage | 3/3 | 94,5 % aus den beiden Hälften, mit Begründung, warum 99 % nicht gilt. Der untere Rand (5 % gegen 0,5 %) ist richtig benannt. |\n| **C** Histogramm | 3/3 | Du hast den Anteil zwischen 90 % und 97,1 % eingegrenzt, die nötigen 228 Messungen beziffert und daraus „nicht entscheidbar“ gefolgert. |\n| **D** Zwei Pegelstände | 3/3 | 100 % in allen drei Bändern, verglichen mit der Sigma-Regel und mit den zwei Häufungen ohne Werte in der Mitte erklärt. |\n\n**Zur Musterlösung:** Sie geht im Kern denselben Weg wie du. In D betont sie zusätzlich den Verlauf: Bei einer Glockenkurve **wächst** der Anteil mit jedem Band (68,3 % → 95,4 % → 99,7 %), beim Zweipunktmodell bleibt er konstant bei 100 %. Deshalb hilft es auch nicht, dass die Werte beim 3σ-Band fast zusammenpassen, was du richtig erkannt hast.\n\nAls nächstes Thema ist **„Normalverteilung als Approximation binomialer Modelle“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+      "expectedStateVersion": 83,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "44dba16e-2e86-56be-974b-a62093ef9211"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Normalverteilung als Approximation binomialer Modelle (LK)\n\n**Die Idee:** Eine Bäckerei hat 80 Brote, jedes wird unabhängig mit p = 0,5 bis zur Pause verkauft. Die Verkaufszahl X ist binomialverteilt mit μ = n·p = 40 und σ = √(n·p·(1−p)) = √20 ≈ 4,47.\n\n- **Warum eine Glocke passt:** Bei vielen unabhängigen Versuchen, in denen Treffer und Nichttreffer häufig genug vorkommen, wird das Histogramm annähernd glockenförmig. Als Faustregel dient σ > 3. Weit außen kann die Näherung trotzdem ungenau sein.\n- **Halber Schritt:** Die Säule zur Zahl 40 ist 1 breit und reicht von 39,5 bis 40,5. Deshalb nimmt man unter der Glocke die Fläche zwischen den **Säulenkanten** (Stetigkeitskorrektur).\n- **Rechnen:** Man setzt z = (Kante − μ)/σ und liest die Fläche links davon, Φ(z), aus der Tabelle ab.\n\n**Jetzt du:** Bei einem Onlineshop werden n = 150 Bestellungen betrachtet. Jede wird unabhängig mit p = 0,4 per Express verschickt. X ist die Zahl der Expressbestellungen.\n\n| z | Φ(z) |\n|---:|---:|\n| −1,0833 | 0,1393 |\n| −1,0000 | 0,1587 |\n| −0,9167 | 0,1797 |\n| 0,9167 | 0,8203 |\n| 1,0000 | 0,8413 |\n| 1,0833 | 0,8607 |\n\n1. Begründe, ob du X durch eine Normalverteilung annähern darfst, und gib deren Kenngrößen an.\n2. Schätze P(54 ≤ X ≤ 66) und erkläre deine Wahl der Grenzen.\n3. Vergleiche dein Ergebnis mit der passenden Sigma-Regel. Woher kommt ein möglicher Unterschied?\n4. Würdest du dieselbe Näherung auch bei n = 150 und p = 0,02 verwenden? Warum?\n\nDu kannst auch zuerst nachfragen, wenn dir etwas an der Idee noch unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5dbf149c-d335-552c-a918-768a12e09201"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.6
+   }
+  }
+ ]
+}

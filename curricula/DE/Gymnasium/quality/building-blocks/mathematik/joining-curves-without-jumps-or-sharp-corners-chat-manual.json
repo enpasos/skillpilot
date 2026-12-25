@@ -1,0 +1,864 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "07f61693-6509-522c-9dd9-9d551295608e",
+ "label": "joining-curves-without-jumps-or-sharp-corners",
+ "title": "Übergänge ohne Sprung oder Knick",
+ "taskId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+ "contentSha256": "sha256:873632abbabefba5e8980a2eeccd8b2a69638f16c1f51cd7de041f8113e3a12d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 144,
+   "firstGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 143
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+     "completed": true,
+     "turn": 149,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 146,
+   "conversation": 21,
+   "stoppedAtGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 147,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:31a261c633a49def8d58ffdcc0c74a97b1076b03a2575f5e5c46806ca3e941e8",
+    "rubricRevision": "sha256:d9019a486633c5e6d4e32f43aa81e3f8a479ee1f65eb0e5469dc5d5ee1e81658",
+    "fingerprint": "sha256:8711ff46cc9ce9df25635c66f642cdad8bff12e25a7049b4fb3d54ff3319653f",
+    "passedAt": "2026-12-25T17:28:12.197756Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 150,
+   "taskCoverage": 1,
+   "handedInTurn": 151,
+   "evaluatedInTurn": 151,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 151,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 151,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:31a261c633a49def8d58ffdcc0c74a97b1076b03a2575f5e5c46806ca3e941e8",
+    "rubricRevision": "sha256:d9019a486633c5e6d4e32f43aa81e3f8a479ee1f65eb0e5469dc5d5ee1e81658",
+    "fingerprint": "sha256:8711ff46cc9ce9df25635c66f642cdad8bff12e25a7049b4fb3d54ff3319653f",
+    "passedAt": "2026-12-25T17:28:12.197756Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+   "toTitle": "Durchstoßpunkte einer Geraden mit Koordinatenebenen bestimmen",
+   "to": {
+    "block": "where-lines-meet-the-coordinate-planes",
+    "unitId": "286d0478-1ecc-50b6-924a-259af23481b1"
+   },
+   "turn": 152,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 143,
+   "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 150,
+   "goalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 152,
+   "goalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:26:15.962Z",
+   "endedAt": "2026-12-25T17:26:50.254Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:26:50.812Z",
+   "endedAt": "2026-12-25T17:28:28.145Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4b16fce6-84cc-52ae-98ca-f88cc518cc28": "Anschlussbedingungen ohne Sprung und Knick modellieren",
+  "e6ed154f-2332-57e1-9129-cb251adf6471": "Die Oberkante einer Holzverkleidung",
+  "a9fde754-51b4-58d7-85e5-5e36160581e6": "Durchstoßpunkte einer Geraden mit Koordinatenebenen bestimmen",
+  "69beb31d-5d02-4505-9500-3ec81af86f1e": "Lagebeziehungen von Geraden im Raum untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.5084,
+  "learnerUsd": 0.0826,
+  "totalUsd": 0.591
+ },
+ "startedAt": "2026-12-25T17:26:15.962Z",
+ "finishedAt": "2026-12-25T17:28:28.145Z",
+ "transcript": [
+  {
+   "index": 143,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Anschlussbedingungen ohne Sprung und Knick modellieren\n\nBisher hast du eine einzelne Kurve aus Vorgaben gebaut. Jetzt geht es darum, zwei Stücke so aneinanderzusetzen, dass der Übergang sauber ist, etwa bei Straßen, Schienen oder Möbelkanten.\n\n**Eine Naht in der Tischkante**\n\nAuf dem Plan einer Tischkante läuft \\(x\\) waagerecht nach rechts und die Höhe nach oben, beides in Zentimetern.\n\n- Links von der Naht gilt \\(L(x)=23-\\dfrac{x^2}{18}\\).\n- Rechts beginnt ein Stück mit \\(R(x)=a+b(x-9)+\\dfrac{(x-9)^3}{27}\\).\n\n1. Finde \\(a\\) und \\(b\\), damit sich die Stücke bei \\(x=9\\) ohne Sprung und Knick treffen.\n2. Ein Tischler verlangt außerdem identische Kurvenstücke in der Nähe der Naht. Entscheide mit Begründung, ob das nötig ist.\n\nProbier es selbst. Wenn du vorher eine Erklärung an einem Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a9fde754-51b4-58d7-85e5-5e36160581e6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Anschlussbedingungen ohne Sprung und Knick modellieren\n\nDie Leitfrage dabei: Wie müssen zwei Kurvenstücke aneinanderstoßen, damit an der Naht weder eine Stufe noch eine Ecke entsteht? Falls du schon daran gearbeitet hast: Ich sehe frühere Unterhaltungen nicht. Schreib mir dann kurz, was du schon gelöst hast. Sonst leg direkt hier los:\n\n**Eine Naht in der Tischkante**\n\nAuf dem Plan einer Tischkante läuft $x$ waagerecht nach rechts und die Höhe nach oben, beides in Zentimetern.\n\n- Links von der Naht gilt $L(x)=23-\\dfrac{x^2}{18}$.\n- Rechts beginnt ein Stück mit $R(x)=a+b(x-9)+\\dfrac{(x-9)^3}{27}$.\n\n1. Bestimme $a$ und $b$ so, dass sich die Stücke bei $x=9$ ohne Sprung und ohne Knick treffen. Erkläre auch kurz, was deine Bedingungen für die Tischkante bedeuten.\n2. Ein Tischler verlangt außerdem, dass die beiden Kurvenstücke in der Nähe der Naht identisch sind. Ist das nötig? Begründe deine Entscheidung.\n\nSchreib deinen Rechenweg mit auf. Wenn dir der Ansatz noch unklar ist, erkläre ich ihn dir gern zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a9fde754-51b4-58d7-85e5-5e36160581e6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. a und b bestimmen**\n\nOhne Sprung heißt, beide Stücke haben bei $x=9$ dieselbe Höhe: $L(9)=R(9)$.\n\n- $L(9)=23-\\frac{81}{18}=23-4{,}5=18{,}5$\n- $R(9)=a+0+0=a$, also **$a=18{,}5$**\n\nOhne Knick heißt, beide haben dort dieselbe Steigung: $L'(9)=R'(9)$.\n\n- $L'(x)=-\\frac{x}{9}$, also $L'(9)=-1$\n- $R'(x)=b+\\frac{(x-9)^2}{9}$, also $R'(9)=b$, damit **$b=-1$**\n\nFür die Tischkante bedeutet das: An der Naht ist keine Stufe, weil beide Teile auf 18,5 cm Höhe ankommen. Es gibt auch keine Ecke, weil beide dort in dieselbe Richtung laufen (Steigung −1, also 45° nach unten).\n\n**2. Müssen die Stücke nahe der Naht identisch sein?**\n\nNein. Für „kein Sprung und kein Knick“ müssen nur Funktionswert und erste Ableitung genau an der Stelle $x=9$ übereinstimmen. Daneben dürfen die Kurven verschieden verlaufen.\n\nKontrolle bei $x=10$, wenn man beide Formeln dort weiterrechnet:\n- $L(10)=23-\\frac{100}{18}\\approx 17{,}44$\n- $R(10)=18{,}5-1+\\frac{1}{27}\\approx 17{,}54$\n\nDie Werte sind verschieden, trotzdem passt der Anschluss bei $x=9$. Auch die Krümmung ist dort nicht gleich ($L''(9)=-\\frac19$, $R''(9)=0$), aber das war für „ohne Knick“ nicht verlangt.",
+   "coach": [
+    "**Alles richtig.** $a=18{,}5$ und $b=-1$ stimmen. Du hast beide Bedingungen sauber begründet und für die Tischkante gedeutet. Auch deine Entscheidung zum Tischler passt: Dein Vergleich bei $x=10$ zeigt, dass die Kurven trotz passendem Anschluss verschieden verlaufen. Und die Krümmung muss für „ohne Knick“ tatsächlich nicht gleich sein.\n\nIm nächsten Schritt baust du das Anschlussstück selbst und planst dann auch rückwärts.\n\n**Eine Skatebahn**\n\nIm Längsschnitt läuft $x$ waagerecht nach rechts und die Höhe nach oben, beides in Metern. Das linke Stück endet bei $x=6$ auf der Höhe $5$ mit der Steigung $\\frac12$.\n\n1. Rechts soll ein **parabelförmiges** Stück ohne Sprung und Knick anschließen, das bei $x=10$ waagerecht verläuft. Stelle selbst einen passenden Funktionsterm auf.\n2. Von diesem Parabelstück soll irgendwo zwischen $x=6$ und $x=10$ eine **gerade** Rampe ohne Knick abzweigen, die durch den Punkt $P(12\\,|\\,6{,}75)$ geht. An welcher Stelle muss sie abzweigen, und wie lautet ihre Gleichung? Erkläre, was dein Ergebnis für die Bahn bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel ist noch nicht als abgeschlossen gespeichert. Wenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Falls das in einem neuen Chat ist, bring gern die Skatebahn-Aufgabe oder deinen Stand dazu mit.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Anschlussbedingungen ohne Sprung und Knick modellieren\n\nDie Frage dahinter: Wie fügt man zwei Kurvenstücke so zusammen, dass man an der Naht weder eine Stufe noch einen Knick hat?\n\n**Eine Naht in der Tischkante**\n\nAuf dem Plan einer Tischkante läuft $x$ waagerecht nach rechts und die Höhe nach oben, beides in Zentimetern. Links von der Naht gilt\n\n$$L(x)=23-\\frac{x^2}{18}$$\n\nRechts beginnt ein Stück mit\n\n$$R(x)=a+b(x-9)+\\frac{(x-9)^3}{27}$$\n\n1. Finde $a$ und $b$, damit sich die Stücke bei $x=9$ ohne Sprung und ohne Knick treffen.\n2. Ein Tischler verlangt außerdem, dass die beiden Kurvenstücke in der Nähe der Naht identisch sind. Ist das nötig? Begründe deine Entscheidung.\n\nSchreib deinen Rechenweg dazu und erkläre kurz, was deine Bedingungen für die Tischkante bedeuten. Falls dir der Ansatz noch neu ist, sag Bescheid, dann erkläre ich ihn dir zuerst an einem anderen Beispiel.\n\nIch sehe nicht, was du in früheren Gesprächen gemacht hast. Hast du zu diesem Ziel schon etwas gelöst, und wenn ja, was?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a9fde754-51b4-58d7-85e5-5e36160581e6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich habe hier nichts Früheres zu diesem Ziel, was ich dir zeigen könnte. Ich löse die Aufgabe jetzt neu.\n\n**1. a und b bestimmen**\n\nKein Sprung heißt gleiche Höhe bei x = 9, also L(9) = R(9):\n- L(9) = 23 − 81/18 = 18,5\n- R(9) = a, weil die anderen Terme null werden.\n- Also **a = 18,5**.\n\nKein Knick heißt gleiche Steigung bei x = 9, also L′(9) = R′(9):\n- L′(x) = −x/9, also L′(9) = −1\n- R′(x) = b + (x−9)²/9, also R′(9) = b\n- Also **b = −1**.\n\nFür die Tischkante bedeutet das: Beide Stücke kommen an der Naht in 18,5 cm Höhe an, es gibt also keine Stufe. Beide fallen dort mit der Steigung −1 (45° nach unten), die Kante läuft also ohne Ecke weiter.\n\n**2. Müssen die Stücke in der Nähe der Naht identisch sein?**\n\nNein. Für „ohne Sprung und ohne Knick“ müssen nur Funktionswert und erste Ableitung **an der Stelle x = 9** übereinstimmen. Daneben dürfen die Kurven verschieden sein.\n\nProbe bei x = 10, wenn man L einfach weiterzeichnet:\n- L(10) = 23 − 100/18 ≈ 17,44\n- R(10) = 18,5 − 1 + 1/27 ≈ 17,54\n\nDie Stücke sind also nicht identisch, treffen sich bei x = 9 aber trotzdem mit gleicher Höhe und gleicher Steigung. Die Forderung des Tischlers ist strenger als nötig.",
+   "coach": [
+    "**Alles richtig.** Höhe und Steigung an der Naht stimmen, also a = 18,5 und b = −1, und du hast beides an der Tischkante gedeutet.\n\nAuch deine Entscheidung zu Teil 2 trägt: Gleiche Höhe und gleiche Steigung bedeuten eine gemeinsame Tangente an der Naht. Mehr verlangt „ohne Sprung und Knick“ nicht, und dein Vergleich bei x = 10 zeigt, dass die Stücke daneben verschieden verlaufen.\n\nBisher war die Nahtstelle vorgegeben. Jetzt drehen wir das um.\n\n**Eine Rampe planen**\n\nIm Längsschnitt wird eine Rampe durch $k(x)=\\dfrac{x^2}{20}$ für $0\\le x\\le 10$ beschrieben ($x$ waagerecht, $k(x)$ Höhe, beides in Metern). An einer Stelle dieses Bogens soll er ohne Sprung und Knick in ein gerades Stück übergehen. Der Rest des Bogens wird dann nicht gebaut. Die Teile a und b sind zwei getrennte Entwürfe.\n\n- **a)** Das gerade Stück soll die Steigung $0{,}8$ haben. Wo muss es beginnen, und wie lautet seine Gleichung?\n- **b)** Das gerade Stück soll stattdessen durch den Punkt $P(10\\mid 3{,}75)$ führen. Wo muss es jetzt beginnen, und wie lautet seine Gleichung?\n\n**Zwei unbekannte Stücke**\n\n- **c)** Von zwei anderen Kurvenstücken $f$ und $g$ kennst du nur den Höhenunterschied:\n$$d(x)=g(x)-f(x)=\\frac{(x-2)^2\\,(x-6)}{40}$$\nAn welchen Stellen kann man ohne Sprung von $f$ auf $g$ wechseln? Wo gelingt das auch ohne Knick? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Steigung 0,8**\n\nOhne Knick muss die Gerade an der Übergangsstelle dieselbe Steigung haben wie der Bogen:\n- k′(x) = x/10 = 0,8, also **x = 8**\n- Ohne Sprung: k(8) = 64/20 = 3,2\n- Gerade: y = 3,2 + 0,8·(x − 8), also **y = 0,8x − 3,2**\n\nDas gerade Stück beginnt bei (8 | 3,2). Die Stelle liegt zwischen 0 und 10, das passt.\n\n**b) Durch P(10 | 3,75)**\n\nDie Übergangsstelle t ist jetzt unbekannt. Die Gerade ist die Tangente an den Bogen bei t:\n- y = t²/20 + (t/10)·(x − t)\n- P einsetzen: 3,75 = t²/20 + (t/10)·(10 − t) = t − t²/20\n- Mal 20: t² − 20t + 75 = 0\n- t = 10 ± √25, also t = 5 oder t = 15\n\nt = 15 liegt außerhalb des Bogens (0 bis 10) und fällt weg. Also **t = 5**, mit k(5) = 1,25 und k′(5) = 0,5.\n\nGerade: **y = 0,5x − 1,25**, Beginn bei (5 | 1,25).\nProbe: 0,5·10 − 1,25 = 3,75 ✓\n\n**c) Wechsel von f auf g**\n\nOhne Sprung heißt f(x) = g(x), also d(x) = 0. Das gilt bei **x = 2 und x = 6**.\n\nOhne Knick muss zusätzlich f′(x) = g′(x) sein, also d′(x) = 0:\n- d′(x) = [2(x−2)(x−6) + (x−2)²]/40 = (x−2)(3x−14)/40\n- d′(2) = 0\n- d′(6) = 4·4/40 = 0,4 ≠ 0\n\nOhne Sprung und ohne Knick geht es also nur bei **x = 2**. Bei x = 6 treffen sich die Kurven zwar, haben aber verschiedene Steigungen, dort gäbe es einen Knick. Bei x = 14/3 ist zwar auch d′ = 0 (gleiche Steigung), aber d ist dort nicht 0, also gäbe es eine Stufe.",
+   "coach": [
+    "**Alles richtig, in allen drei Teilen.**\n\n- **a)** Du hast aus der vorgegebenen Steigung rückwärts die Nahtstelle gefunden: x = 8, mit y = 0,8x − 3,2.\n- **b)** Du hast die Nahtstelle als Unbekannte t angesetzt, die Tangente durch P gelegt, t = 15 begründet verworfen und die Probe gemacht.\n- **c)** Du hast sauber getrennt: d = 0 heißt kein Sprung, zusätzlich d′ = 0 heißt kein Knick. Gut ist auch dein Hinweis auf x = 14/3, wo die Steigungen gleich sind, aber eine Stufe bleibt.\n\nDamit ist **„Anschlussbedingungen ohne Sprung und Knick modellieren“** nach meiner Einschätzung sicher gekonnt und als gemeistert gespeichert. 🎉\n\nAls Nächstes ist die Prüfungsaufgabe **„Die Oberkante einer Holzverkleidung“** vorgeschlagen. Darin bestimmst du passende Nähte und rekonstruierst ein fehlendes Verbindungsstück. Du bearbeitest sie allein und gibst einmal vollständig ab, ohne Hilfen zwischendurch.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch etwas zum bisherigen Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e6ed154f-2332-57e1-9129-cb251adf6471"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Oberkante einer Holzverkleidung\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal gemeinsam ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\nFür eine Holzverkleidung liegen mehrere Schnitte vor. Auf jedem Plan läuft die Strecke waagerecht nach rechts, die Höhe senkrecht nach oben, beides in Millimetern.\n\n**A.** Wo muss die Naht liegen, wenn eine gerade Oberkante bei $(0\\mid28)$ beginnt und rechts davon ohne Sprung oder Knick in die Kurve $p(x)=73+x^2/20$ übergehen soll? Bestimme auch die Gerade und begründe, ob es rechts vom Anfang weitere Möglichkeiten gibt.\n\n**B.** In einem anderen Schnitt fehlt ein gebogenes Stück. Es beginnt auf Höhe $63$ und soll zwei gerade Kanten mit Steigungen $-1/5$ links und $2/5$ rechts verbinden. Zwischen den Nähten liegen waagerecht $15$ Millimeter. Entwirf eine quadratische Oberkante, die an beiden Enden ohne Sprung und Knick anschließt. Auf welcher Höhe muss dafür die rechte Kante beginnen?\n\n**C.** An einer dritten Naht zählt $z$ als waagerechter Abstand mit Vorzeichen von der Naht. Links gilt $L(z)=37+z/6-z^2/27$. Rechts stehen zwei Zuschnitte bereit, $R(z)=37+z/3$ und $S(z)=38+z/6$. Einer darf zum Einbau ausschließlich senkrecht verschoben werden. Welchen kannst du verwenden, und wie? Begründe auch, warum der andere trotz einer passenden Eigenschaft ausscheidet.\n\n**D.** Zwei weitere Stücke haben für sich genommen nirgends einen Sprung oder Knick. Bekannt ist nur ihr Höhenunterschied, rechte minus linke Höhe: $D(x)=(x-21)^2(x-33)$ für $19\\le x\\le35$. Finde alle Stellen, an denen du die Naht ohne Sprung oder Knick setzen kannst. Begründe aus dem Unterschied, ob es dafür einen ganzen Bereich geben muss, in dem die Stücke auf derselben Höhe verlaufen.\n\n---\n\nSchick mir deine vollständige Lösung mit Rechenweg und Begründungen, getippt oder als gut lesbares Foto."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a9fde754-51b4-58d7-85e5-5e36160581e6"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Naht zwischen Gerade und Kurve**\n\nAnsatz: Die Gerade durch (0 | 28) ist g(x) = 28 + m·x. Die Naht liegt bei t > 0.\n\n- Ohne Knick: m = p′(t) = t/10\n- Ohne Sprung: 28 + (t/10)·t = 73 + t²/20\n- Daraus folgt t²/20 = 45, also t² = 900 und t = ±30.\n\nt = −30 liegt links vom Anfang und fällt weg. **Die Naht liegt bei x = 30**, mit p(30) = 118 und m = 3. **Gerade: g(x) = 28 + 3x.**\n\nProbe: g(30) = 118 ✓\n\nWeitere Möglichkeiten rechts vom Anfang gibt es nicht. Beide Bedingungen führen zwingend auf t² = 900, und davon ist nur t = 30 positiv.\n\n**B. Fehlendes gebogenes Stück**\n\nIch setze x = 0 an die linke Naht, dann liegt die rechte bei x = 15. Ansatz: q(x) = cx² + mx + n.\n\n- q(0) = 63, also n = 63\n- q′(0) = −1/5, also m = −1/5\n- q′(15) = 2/5, also 30c − 1/5 = 2/5 und c = 1/50\n\n**q(x) = x²/50 − x/5 + 63** für 0 ≤ x ≤ 15\n\nq(15) = 4,5 − 3 + 63 = 64,5. **Die rechte Kante muss auf 64,5 mm Höhe beginnen.** Sie ist dort q(15) + (2/5)(x − 15), also ohne Sprung und ohne Knick.\n\n**C. Welcher Zuschnitt?**\n\nAn der Naht z = 0 gilt: L(0) = 37 und L′(z) = 1/6 − 2z/27, also L′(0) = 1/6.\n\n- R: R(0) = 37, R′(0) = 1/3\n- S: S(0) = 38, S′(0) = 1/6\n\n**Verwendbar ist S, um 1 mm nach unten verschoben:** S(z) − 1 = 37 + z/6. Dann stimmen Höhe (37) und Steigung (1/6) überein.\n\nR scheidet aus, obwohl die Höhe schon passt. Die Steigung ist 1/3 statt 1/6, und senkrechtes Verschieben ändert die Steigung nicht. Es bliebe also ein Knick. Zusätzlich würde jede Verschiebung die passende Höhe zerstören.\n\n**D. Nahtstellen aus dem Höhenunterschied**\n\nOhne Sprung und ohne Knick heißt D(x) = 0 und D′(x) = 0.\n\n- D(x) = 0 bei x = 21 und x = 33, beide liegen in [19; 35].\n- D′(x) = 2(x − 21)(x − 33) + (x − 21)² = (x − 21)(3x − 87)\n- D′(21) = 0 ✓\n- D′(33) = 12 · 12 = 144 ≠ 0, dort wäre also ein Knick.\n\n**Die Naht geht nur bei x = 21.** (Bei x = 29 ist zwar D′ = 0, aber D(29) = 64 · (−4) = −256, also gäbe es einen Sprung.)\n\nEinen ganzen Bereich mit gleicher Höhe braucht es nicht. D ist nur an den einzelnen Stellen 21 und 33 null. Direkt neben 21 ist (x − 21)² > 0 und x − 33 < 0, also D(x) < 0. Die Stücke verlaufen dort verschieden. Für den Anschluss zählen nur Höhe und Steigung an der Nahtstelle selbst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Die Prüfung „Die Oberkante einer Holzverkleidung“ ist damit als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast die unbekannte Naht aus Höhe und Steigung bestimmt (x = 30), die Gerade y = 28 + 3x angegeben und t = −30 begründet ausgeschlossen. |\n| **B** | 3 / 3 | Du hast das quadratische Stück aus den Bedingungen an beiden Enden hergeleitet und die Höhe 64,5 mm angegeben. |\n| **C** | 3 / 3 | Du hast S um 1 mm nach unten verschoben und erklärt, warum senkrechtes Verschieben den Knick bei R nicht beseitigt. |\n| **D** | 3 / 3 | Du hast x = 21 als einzige zulässige Naht gefunden und gezeigt, dass sich die Stücke direkt daneben unterscheiden. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt im Wesentlichen damit überein. In D setzt sie u = x − 21, sodass D = u³ − 12u² wird und sich leichter ableiten lässt. Deine Ableitung mit der Produktregel ist genauso gut.\n\nAls Nächstes ist **„Durchstoßpunkte einer Geraden mit Koordinatenebenen bestimmen“** vorgeschlagen, also Geraden im Raum. Ist es okay, damit weiterzumachen, oder möchtest du noch bei den Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+      "expectedStateVersion": 97,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+      "savedMastery": 1,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a9fde754-51b4-58d7-85e5-5e36160581e6"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 12
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Durchstoßpunkte einer Geraden mit Koordinatenebenen bestimmen\n\nDie Frage dahinter: Wo trifft eine Gerade im Raum den Boden oder die Wände? $x$ zeigt nach vorn, $y$ nach rechts und $z$ nach oben. Die $xy$-Ebene kannst du dir als Boden denken, die $xz$- und die $yz$-Ebene als zwei Wände.\n\n**Welche Marke gehört zu welcher Ebene?**\n\nFür eine Gerade gilt\n\n$$K(v)=(15+5v\\mid 8-4v\\mid 6+2v)$$\n\n1. Bestimme ihre Spurpunkte mit allen drei Koordinatenebenen und prüfe sie.\n2. Wie viele verschiedene Orte würdest du markieren? Erkläre deine Anzahl.\n3. Ein gerader Stab beginnt an der Marke am Boden, seine Mitte liegt bei $(10\\mid 12\\mid 4)$. Wo endet er?\n\nProbier es zuerst mit deiner eigenen Idee und schreib deinen Rechenweg dazu. Wenn dir Spurpunkte noch neu sind, erkläre ich sie dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 99
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "69beb31d-5d02-4505-9500-3ec81af86f1e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.5
+   }
+  }
+ ]
+}

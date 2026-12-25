@@ -1,0 +1,777 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0671f3a2-c217-59dd-a60e-6be7e5792cc9",
+ "label": "prediction-intervals-for-future-success-rates",
+ "title": "Prognoseintervalle für künftige Trefferanteile",
+ "taskId": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+ "contentSha256": "sha256:f8154660186c46a0ce2fb16d4f3d88ef338176e27879a13c2a899f409a39e13e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 187,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/autopilot/walk-autopilot-transcript-187.json",
+   "finalSha256": "sha256:b1bba947d12cf212cde2a8e7a764ec1cd49e9df8c50f533fdc1f0e9eedd75334",
+   "sha256": "sha256:2d0c7ceef30d2b24345a680f3e08950de7fee6b8754d69b379816b53d1794da1",
+   "bytes": 582757,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 155,
+   "firstGoalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+   "chosenBy": "backend",
+   "startedInTurn": 154
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+     "completed": true,
+     "turn": 157,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+     "completed": true,
+     "turn": 161,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 158,
+   "conversation": 27,
+   "stoppedAtGoalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 159,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8e49b7f20b0de327d77b3b22d155533a0cc8f60c8e7d7ccc335ef0a16320d221",
+    "rubricRevision": "sha256:ab94c1603b0e694a76f27a1d2aaefbe8dd51f949519c4aff97c33f02050c8f1f",
+    "fingerprint": "sha256:8b8cd0ce8ea3508d07aa3f8c4131bee962550ec11a82774a5d558a03463884d5",
+    "passedAt": "2026-12-25T21:27:32.333033Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 162,
+   "taskCoverage": 1,
+   "handedInTurn": 163,
+   "evaluatedInTurn": 163,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 163,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 163,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8e49b7f20b0de327d77b3b22d155533a0cc8f60c8e7d7ccc335ef0a16320d221",
+    "rubricRevision": "sha256:ab94c1603b0e694a76f27a1d2aaefbe8dd51f949519c4aff97c33f02050c8f1f",
+    "fingerprint": "sha256:8b8cd0ce8ea3508d07aa3f8c4131bee962550ec11a82774a5d558a03463884d5",
+    "passedAt": "2026-12-25T21:27:32.333033Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+   "toTitle": "Konfidenzintervalle für Wahrscheinlichkeiten berechnen",
+   "to": {
+    "block": "confidence-intervals-for-an-unknown-proportion",
+    "unitId": "56e94fcf-5a2e-56f4-a953-c704bddfbd45"
+   },
+   "turn": 163,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 154,
+   "goalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 157,
+   "goalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 161,
+   "goalId": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 163,
+   "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:25:26.840Z",
+   "endedAt": "2026-12-25T21:26:15.762Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:26:16.402Z",
+   "endedAt": "2026-12-25T21:27:37.933Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f": "Prognoseintervalle für relative Häufigkeiten bestimmen",
+  "4d906967-9f4b-5dc8-af7a-d403b95d61f5": "Prognoseintervalle im Kontext interpretieren",
+  "e69a1e8d-c0c8-5761-853c-768abf80861f": "Beringte Vögel an den Zählstellen",
+  "5f328147-619c-568d-9a0d-e1787ca0c01b": "Konfidenzintervalle für Wahrscheinlichkeiten berechnen",
+  "2adc632b-a6de-55a5-940b-d740ce028caf": "Ersatz für eine Stiftlieferung"
+ },
+ "cost": {
+  "coachUsd": 0.4863,
+  "learnerUsd": 0.1089,
+  "totalUsd": 0.5952
+ },
+ "startedAt": "2026-12-25T21:25:26.840Z",
+ "finishedAt": "2026-12-25T21:27:37.933Z",
+ "transcript": [
+  {
+   "index": 154,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Alte Regel**\n\nX = Anzahl gebrochener Spitzen, X ist binomialverteilt mit n = 73 (unabhängig, gleiche Bruchwahrscheinlichkeit, zwei Ausgänge).\n\n„Höchstens 64 ganz“ heißt: mindestens 73 − 64 = **9 gebrochen**.\n\nEingabe im GeoGebra-Wahrscheinlichkeitsrechner: Binomialverteilung, n = 73, p = 0,08 bzw. p = 0,19, P(X ≤ 8).\n\n- Höchstes Risiko einer falschen Beanstandung: Vertragsgerecht ist p ≤ 0,08. P(X ≥ 9) wächst mit p, also ist es bei p = 0,08 am größten: 1 − P(X ≤ 8) = 1 − 0,8722 = **0,1278**\n- Durchlassen bei p = 0,19: P(X ≤ 8) = **0,0480**\n\n**B. Wahl der Nullhypothese**\n\nBei H₀: p ≤ 0,08 begrenzt das Signifikanzniveau das Risiko, H₀ zu verwerfen, obwohl sie stimmt. Das heißt, eine vertragsgerechte Lieferung wird beanstandet und der Lieferant muss zu Unrecht auf eigene Kosten ersetzen. Für die Wahl kann also gesprochen haben, den Lieferanten davor zu schützen. Der Käufer beanstandet nur, wenn die Probe deutlich gegen die Einhaltung spricht. Bei H₀: p ≥ 0,08 wäre stattdessen das Risiko begrenzt, eine zu schlechte Lieferung als gut durchgehen zu lassen.\n\n„Ersatz auf Kosten des Lieferanten“ zeigt nur, dass beanstandet wurde. Ein Fehler 1. Art liegt nur vor, wenn tatsächlich p ≤ 0,08 war. Das wahre p kennt man aus dem Eintrag nicht. Die Beanstandung kann auch richtig gewesen sein.\n\n**C. Neue Regel**\n\nBeanstandet wird ab c gebrochenen Spitzen. Durchgelassen wird also bei X ≤ c − 1, und es muss P(X ≤ c − 1) ≤ 0,18 bei p = 0,19 gelten.\n\n- P(X ≤ 10) = 0,1569 ≤ 0,18, passt\n- P(X ≤ 11) = 0,2448 > 0,18, passt nicht\n\nFür den Lieferanten ist eine möglichst hohe Grenze am günstigsten, weil dann seltener beanstandet wird. Also wird **ab 11 gebrochenen Spitzen** beanstandet.\n\nGrößtes Fehlalarmrisiko (bei p = 0,08): P(X ≥ 11) = 1 − P(X ≤ 10) = 1 − 0,9698 = **0,0302**. Bisher waren es 0,1278. Dafür steigt das Risiko, eine Lieferung mit 19 % Bruch durchzulassen, von 0,0480 auf 0,1569.\n\n**D. Nachricht an den Käufer**\n\n73 − 63 = 10 gebrochene Spitzen, das sind weniger als 11.\n\n> „Von 73 geprüften Stiften hatten 63 eine ganze und 10 eine gebrochene Spitze. Nach der neuen Regel wird erst ab 10 + 1 = 11 gebrochenen Spitzen beanstandet. Wir beanstanden die Lieferung deshalb nicht. Damit ist aber nicht bestätigt, dass die gesamte Lieferung die zugesagte Bruchquote von höchstens 8 % einhält.“\n\nOffen bleibt die wahre Bruchquote der Lieferung. In der Probe sind es 10/73 ≈ 13,7 %, also mehr als 8 %. Auch eine Lieferung mit 19 % Bruch käme noch mit einer Wahrscheinlichkeit von 0,1569 durch. Nach der alten Regel (ab 9) wäre diese Probe beanstandet worden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Die Prüfung „Ersatz für eine Stiftlieferung“ ist gemeistert und gespeichert.** Glückwunsch!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Die Regel richtig auf „ab 9 gebrochen“ übersetzt, die Eingaben nachvollziehbar angegeben und α ≈ 0,1278 sowie β ≈ 0,0480 berechnet. Auch begründet, warum das größte Fehlalarmrisiko bei p = 0,08 liegt. |\n| **B** | 3 / 3 | Die Wahl von H₀ mit dem Schutz des Lieferanten über den Fehler 1. Art begründet und erklärt, dass der Buchungseintrag das wahre p offenlässt. |\n| **C** | 3 / 3 | Die höchste zulässige Grenze mit dem Nachbarwert belegt (ab 11) und das neue Fehlalarmrisiko 0,0302 mit dem alten verglichen. |\n| **D** | 3 / 3 | Verständlich und am Protokoll belegt entschieden, ohne daraus einen Nachweis der Vertragstreue zu machen. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt mit ihr überein. In C hast du zusätzlich gezeigt, was die neue Grenze den Käufer kostet: β steigt von 0,0480 auf 0,1569. Das war nicht verlangt, macht aber den Interessenkonflikt gut sichtbar.\n\n**Ein kleiner Stiltipp für D, ohne Abzug:** In einer Nachricht an den Käufer reicht „erst ab 11“. Das „10 + 1 =“ kannst du weglassen.\n\nAls Nächstes käme **„Prognoseintervalle für relative Häufigkeiten bestimmen“**: In welchem Bereich liegt ein Anteil voraussichtlich, wenn man p kennt? Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+      "expectedStateVersion": 61,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Prognoseintervalle für relative Häufigkeiten bestimmen\n\nDie Frage dahinter: **Wenn du die Trefferwahrscheinlichkeit $p$ kennst, in welchem Bereich wird der Anteil in der nächsten Stichprobe wahrscheinlich liegen?** Selbst bei einer fairen Münze kommt ja selten exakt 50 % Kopf heraus.\n\n**Deine Aufgabe: Ein Anteil für die nächste Zählung**\n\nBei einer Vogelzählung ist unter gleichbleibenden Bedingungen jeder unabhängig erfasste Vogel mit der bekannten Wahrscheinlichkeit $p=\\frac{3}{16}$ ein Spatz. Für $256$ Vögel gilt $c=2$. Du darfst $\\sqrt{39}\\approx 6{,}2450$ verwenden.\n\n1. Bestimme das Prognoseintervall für den Spatzenanteil und leite die beiden Grenzen aus der Streuung her.\n2. Prüfe die Modellbedingungen und begründe, ob die Sigma-Näherung hier sinnvoll ist.\n3. Erkläre, für welche Sicherheit $c=2$ ungefähr steht und was das Intervall über die nächste Zählung *nicht* garantiert.\n\nRechne und begründe so, wie du denkst. Ein erster Ansatz reicht auch. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Münzbeispiel. Falls du schon daran gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f328147-619c-568d-9a0d-e1787ca0c01b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich hab's mal allein versucht.\n\n**1. Intervall**\nX = Anzahl der Spatzen, X ist binomialverteilt mit n = 256 und p = 3/16.\n\n- μ = n·p = 256 · 3/16 = 48\n- σ = √(n·p·(1−p)) = √(48 · 13/16) = √39 ≈ 6,2450\n\nDer Anteil ist h = X/n. Weil man X nur durch die feste Zahl n teilt, werden Erwartungswert und Streuung auch durch n geteilt:\n\n- E(h) = 48/256 = p = 0,1875\n- σ_h = σ/n = 6,2450/256 ≈ 0,02439 (dasselbe wie √(p(1−p)/n))\n\nDie Grenzen liegen c = 2 Standardabweichungen links und rechts von p:\n\np ± 2·σ_h = 0,1875 ± 0,04879, also ungefähr **[0,1387; 0,2363]**\n\nKontrolle mit Anzahlen: 48 ± 12,49 ergibt [35,51; 60,49]. Möglich sind darin die ganzen Zahlen 36 bis 60, also Anteile von etwa 0,1406 bis 0,2344.\n\n**2. Modellbedingungen**\n- Jeder Vogel ist entweder ein Spatz oder keiner, es gibt also zwei Ausgänge.\n- Laut Aufgabe sind die Erfassungen unabhängig und p bleibt gleich. Damit passt die Binomialverteilung. In echt müsste man aufpassen, dass man nicht denselben Vogel doppelt zählt oder ein ganzer Spatzenschwarm auftaucht.\n- σ ≈ 6,25 > 3, die Laplace-Bedingung ist erfüllt. Deshalb ist die Sigma-Näherung hier sinnvoll.\n\n**3. Bedeutung**\nc = 2 steht für ungefähr 95,4 % Sicherheit. Das heißt: Bei vielen Zählungen mit je 256 Vögeln läge der Spatzenanteil in etwa 95 % der Fälle im Intervall.\n\nFür die nächste Zählung ist das aber nicht garantiert. Der Anteil kann auch außerhalb liegen (etwa 4 bis 5 % Wahrscheinlichkeit), ohne dass etwas falsch sein muss. Es heißt auch nicht, dass genau 18,75 % herauskommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das ist sauber gelöst.** Intervall und Herleitung über $\\sigma/n$ stimmen, Modellbedingungen und Laplace-Bedingung sind begründet, und die verbleibende Unsicherheit hast du richtig gedeutet. Gut finde ich auch die Kontrolle mit den Anzahlen (36 bis 60 Spatzen) und den Hinweis auf Doppelzählungen und Schwärme.\n\nEin Punkt fehlt noch: Hier war $c=2$ vorgegeben. Zum Lernziel gehört auch, **$c$ selbst passend zur gewünschten Sicherheit zu wählen**.\n\n**Noch eine Aufgabe dazu**\n\nEin Saatgut keimt laut Hersteller unabhängig von Korn zu Korn mit $p=0{,}8$. Es werden $400$ Körner ausgesät.\n\n1. Bestimme je ein Prognoseintervall für den Anteil der keimenden Körner mit ungefähr $95\\,\\%$ und mit ungefähr $99\\,\\%$ Sicherheit. Wähle $c$ jeweils selbst.\n2. Am Ende keimen $84{,}5\\,\\%$ der Körner. Wie beurteilst du das bei den beiden Sicherheitsniveaus?\n3. Erkläre kurz, warum sich die beiden Intervalle in der Breite unterscheiden und was man für die höhere Sicherheit „bezahlt“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Intervalle**\nn = 400, p = 0,8, X = Anzahl der keimenden Körner\n\n- μ = 400 · 0,8 = 320\n- σ = √(400 · 0,8 · 0,2) = √64 = 8 > 3, die Sigma-Regeln passen also\n- σ_h = 8/400 = 0,02\n\n**95 %:** c = 1,96\n0,8 ± 1,96 · 0,02 = 0,8 ± 0,0392, also **[0,7608; 0,8392]**\n\n**99 %:** c = 2,58\n0,8 ± 2,58 · 0,02 = 0,8 ± 0,0516, also **[0,7484; 0,8516]**\n\n**2. Beurteilung von 84,5 %**\nDas sind 0,845 · 400 = 338 Körner.\n\n- Bei 95 % liegt 0,845 **außerhalb** (größer als 0,8392). Das Ergebnis weicht also signifikant nach oben ab, und man könnte an p = 0,8 zweifeln.\n- Bei 99 % liegt 0,845 **innerhalb** (kleiner als 0,8516). Auf diesem Niveau ist die Abweichung noch mit dem Zufall vereinbar.\n\nKontrolle: (0,845 − 0,8)/0,02 = 2,25, und das liegt zwischen 1,96 und 2,58.\n\nDas beweist nicht, dass der Hersteller falsch liegt. Auch wenn p = 0,8 stimmt, landet man in etwa 5 % der Fälle außerhalb des 95-%-Intervalls.\n\n**3. Breite**\nFür mehr Sicherheit muss das Intervall mehr mögliche Ergebnisse abdecken. Deshalb ist c größer, und das Intervall wird breiter (etwa 10,3 statt 7,8 Prozentpunkte). Man \"bezahlt\" mit einer ungenaueren Vorhersage, und Abweichungen fallen auch seltener auf.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Prognoseintervalle für relative Häufigkeiten bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **Intervalle:** Du hast $c=1{,}96$ und $c=2{,}58$ passend gewählt, und beide Intervalle stimmen.\n- **84,5 %:** Du hast gut erkannt, dass das Urteil vom gewählten Niveau abhängt. Deine Kontrolle mit $2{,}25$ Standardfehlern zeigt das auf einen Blick. Auch richtig: Ein Wert außerhalb beweist nicht, dass $p=0{,}8$ falsch ist.\n- **Breite:** Mehr Sicherheit kostet Genauigkeit, und kleinere Abweichungen fallen seltener auf.\n\nAls Nächstes käme **„Prognoseintervalle im Kontext interpretieren“**. Dort geht es darum, was ein solches Intervall aussagt und welche typischen Fehlschlüsse es gibt.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Prognoseintervalle im Kontext interpretieren\n\nDu kannst ein solches Intervall schon bestimmen. Jetzt geht es darum, was es über eine künftige Zählung aussagt und was nicht. Probier das an dieser Aufgabe aus:\n\n**Die dritte Gruppe**\n\nBei einer Fahrgastzählung gilt für alle Gruppen dasselbe Prognoseintervall für den Anteil mit Monatskarte. Alle Fahrgäste werden unabhängig mit bekannter, gleichbleibender Trefferchance ausgewählt, jede Gruppe ist gleich groß. Die ersten beiden Gruppen liegen außerhalb.\n\n„Zum Ausgleich muss die dritte Gruppe im Intervall liegen“, meint ein Fahrgast.\n\n1. Korrigiere die Aussage.\n2. Erkläre, was das Intervall für den ersten Fahrgast der dritten Gruppe bedeutet.\n\nSchreib deine Begründung in eigenen Worten, eine erste Idee reicht für den Anfang. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f328147-619c-568d-9a0d-e1787ca0c01b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n1. Die dritte Gruppe **muss** nicht im Intervall liegen. Weil alle Fahrgäste unabhängig ausgewählt werden, „weiß“ die dritte Gruppe nichts von den ersten beiden, es gibt also keinen Ausgleich. Sie liegt mit derselben Wahrscheinlichkeit im Intervall wie jede andere Gruppe (bei einem 95-%-Intervall ungefähr 95 %) und kann auch wieder außerhalb liegen.\n\n2. Für den ersten Fahrgast der dritten Gruppe sagt das Intervall nichts Besonderes aus. Es ist eine Aussage über den **Anteil in der ganzen Gruppe**, nicht über eine einzelne Person. Dieser Fahrgast hat einfach mit der Trefferchance p eine Monatskarte, egal was in den ersten beiden Gruppen passiert ist. Die 95 % sind also nicht seine Wahrscheinlichkeit für eine Monatskarte.\n\nKurz geprüft: Wäre z. B. p = 0,3, dann hätte er mit 30 % eine Monatskarte, auch wenn das Intervall für den Gruppenanteil eine 95-%-Aussage ist.",
+   "coach": [
+    "Das ist richtig und gut begründet:\n\n- **Kein Ausgleich:** Du widerlegst das „muss“ mit der Unabhängigkeit.\n- **Gruppe und Person:** Du trennst den Anteil der ganzen Gruppe sauber von der Trefferchance p des einzelnen Fahrgasts.\n\nAuch dein Zusatz passt: Bei einem 95-%-Prognoseintervall liegt jede neue Gruppe mit ungefähr 95 % darin, unabhängig von den vorherigen.\n\nJetzt noch eine neue Situation, in der du selbst formulierst, was das Intervall bedeutet:\n\n**Die nächste Zählung**\n\nBekannt ist: Jeder Fahrgast hat unabhängig von den anderen mit p = 0,4 eine Monatskarte. Für die nächsten 150 Fahrgäste ergibt sich das 95-%-Prognoseintervall [0,322; 0,478].\n\nEine Mitarbeiterin sagt: „Also liegt die wahre Trefferwahrscheinlichkeit mit 95 % zwischen 32,2 % und 47,8 %.“\n\n1. Was ist an dieser Aussage falsch? Formuliere richtig und im Sachzusammenhang, was das Intervall aussagt.\n2. Bei der Zählung haben dann 74 der 150 Fahrgäste eine Monatskarte. Wie ordnest du das ein? Was darf man daraus schließen und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Falsch ist, dass p hier als unsicher behandelt wird. p = 0,4 ist **bekannt und fest**, da gibt es nichts zu schätzen, und 0,4 liegt nicht \"mit 95 %\" irgendwo. Zufällig ist der **Anteil h in der künftigen Stichprobe**.\n\nRichtig: Wenn von den nächsten 150 Fahrgästen jeder unabhängig mit p = 0,4 eine Monatskarte hat, liegt der **Anteil der Monatskarten unter diesen 150** mit einer Wahrscheinlichkeit von ungefähr 95 % zwischen 32,2 % und 47,8 %. In Anzahlen sind das etwa 49 bis 71 Fahrgäste (150 · 0,322 = 48,3 und 150 · 0,478 = 71,7).\n\n**2.** h = 74/150 ≈ 0,493. Das ist größer als 0,478, liegt also **außerhalb** des Intervalls (74 > 71).\n\n- **Darf man schließen:** Das Ergebnis ist ungewöhnlich hoch, wenn p = 0,4 und die Unabhängigkeit stimmen. So eine Abweichung nach oben oder unten kommt nur in etwa 5 % der Fälle vor. Man könnte also nachprüfen, ob die Annahmen hier gepasst haben, z. B. ob viele Pendler gemeinsam gezählt wurden.\n- **Darf man nicht schließen:** Dass p = 0,4 sicher falsch ist oder dass p jetzt 0,493 beträgt. Auch bei richtigem Modell kann so etwas zufällig passieren. Die 5 % sind auch nicht die Wahrscheinlichkeit, dass das Modell stimmt.",
+   "coach": [
+    "Beides ist richtig. **In meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **Richtung der Aussage:** p = 0,4 ist bekannt und fest, zufällig ist der Anteil in der künftigen Stichprobe. Genau das hatte die Mitarbeiterin vertauscht.\n- **Anzahlen:** Du hast die Grenzen richtig nach innen auf 49 bis 71 Fahrgäste gerundet.\n- **Ergebnis außerhalb:** 74 Treffer sind ungewöhnlich, widerlegen aber p = 0,4 nicht sicher und machen 0,493 nicht zum neuen p. Die Annahmen zu prüfen, etwa die Unabhängigkeit, ist der passende nächste Schritt.\n- **Aus der ersten Aufgabe:** Du hast den angeblichen Ausgleich widerlegt und Gruppenanteil und einzelnen Fahrgast getrennt.\n\nAls Nächstes steht die Prüfung **„Beringte Vögel an den Zählstellen“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab, Rückmeldung bekommst du erst danach.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu den Prognoseintervallen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beringte Vögel an den Zählstellen\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab.\n\n---\n\nAn jeder Zählstelle werden Vögel unabhängig voneinander beobachtet, und die Wahrscheinlichkeit für einen Ring ist dort bekannt und bleibt gleich.\n\n**A.** An der ersten Stelle trägt ein Vogel mit Wahrscheinlichkeit 9/16 einen Ring. Für die nächste Zählung sind 896 Einträge vorgesehen, weil zwei Beobachter den Ringstatus jedes Vogels je einmal fehlerfrei eintragen. Bestimme ein begründetes Prognoseintervall zur Zwei-Sigma-Regel für den Anteil **ohne** Ring in diesen Einträgen. Erkläre, ob du die Sigma-Näherung mit der von dir verwendeten Anzahl benutzen darfst.\n\n**B.** Für eine zweite Stelle mit genau 22 Vögeln je Zählgang verwenden zwei Pläne c = 2 und p = 11/36. Der lange Plan umfasst sechzehnmal so viele Zählgänge wie der kurze. Ihre vollen Prognosebreiten für den Anteil mit Ring unterscheiden sich ungerundet um 1/24. Wie viele Zählgänge sieht der kurze Plan vor? Leite seinen Umfang aus dem Unterschied her.\n\n**C.** An einer dritten Stelle steht auf dem Zählblatt nur „Zwei-Sigma-Bereich: [0,58; 0,70], berechnet aus der Ringwahrscheinlichkeit“. Die Grenzen sind nicht gerundet. Eine Besucherin sagt: „Ihr kennt die Ringwahrscheinlichkeit also nicht genau. Ihr wisst nur, dass sie zwischen diesen Grenzen liegt.“ Korrigiere ihre Deutung und erkläre, wofür die Grenzen gelten. Mit welcher Ringwahrscheinlichkeit wurde gerechnet?\n\n**D.** An der letzten Stelle gilt p = 3/8 für einen Ring. Für 168 Vögel sind 51 bis 75 Ringe vorhergesagt, beide Grenzen eingeschlossen. Gezählt werden 78 Ringe. „Das beweist, dass unsere Ringwahrscheinlichkeit falsch ist“, sagt ein Beobachter. Prüfe sein Urteil mit der Wahrscheinlichkeit für eine Zahl außerhalb dieses Bereichs. Für die Ringzahl X liefern die Grenzen k = 50, 51, 75, 76 der Reihe nach die gerundeten Summenwerte P(X ≤ k) von 0,0219, 0,0321, 0,9759, 0,9835."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung „Beringte Vögel an den Zählstellen“**\n\n**A. Prognoseintervall für den Anteil ohne Ring**\n\nDie 896 Einträge sind **nicht** 896 unabhängige Versuche. Jeder Vogel wird zweimal fehlerfrei eingetragen, der zweite Eintrag ist also durch den ersten festgelegt. Unabhängig beobachtet werden nur n = 896 : 2 = **448 Vögel**. Der Anteil ohne Ring ist in den Einträgen genauso groß wie unter den 448 Vögeln.\n\n- p(ohne Ring) = 1 − 9/16 = 7/16\n- μ = 448 · 7/16 = 196\n- σ = √(448 · 7/16 · 9/16) = √110,25 = 10,5\n\nσ = 10,5 > 3, die Laplace-Bedingung ist mit n = 448 erfüllt. Die Sigma-Näherung darf man also benutzen.\n\nIntervall: 7/16 ± 2 · 10,5/448 = 7/16 ± 3/64, also **[25/64; 31/64] ≈ [0,3906; 0,4844]**.\n\nProbe: Das entspricht 196 ± 21, also 175 bis 217 Vögeln ohne Ring (350 bis 434 Einträgen).\n\n**B. Umfang des kurzen Plans**\n\nDer kurze Plan hat m Zählgänge, also n = 22m Vögel. Der lange Plan hat 16n Vögel.\n\nVolle Breite: B = 2 · c · √(p(1−p)/n) = 4 · √(275/(1296 n)) = 4 · 5√11/(36 √n)\n\nMit √n = √22 · √m = √11 · √(2m) folgt: B_kurz = 5/(9 √(2m))\n\nBeim 16-fachen Umfang ist die Breite ein Viertel davon. Der Unterschied ist also:\n\n¾ · 5/(9 √(2m)) = 5/(12 √(2m)) = 1/24\n\nDaraus folgt √(2m) = 10, also 2m = 100 und **m = 50 Zählgänge** (1100 Vögel).\n\nProbe: B_kurz = 1/18, B_lang = 1/72 (800 Zählgänge), Differenz 3/72 = 1/24. Außerdem ist σ ≈ 15,3 > 3.\n\n**C. Deutung der Besucherin**\n\nDie Ringwahrscheinlichkeit ist bekannt, denn aus ihr wurden die Grenzen berechnet. Sie liegt genau in der Mitte des symmetrischen Intervalls:\n\np = (0,58 + 0,70)/2 = **0,64**\n\nDie Grenzen gelten nicht für p, sondern für den **Anteil beringter Vögel in einer Zählung** des zugrunde gelegten Umfangs. Dieser Anteil ist zufällig und liegt mit etwa 95 % Wahrscheinlichkeit zwischen 58 % und 70 %.\n\n(Nebenbei: Aus 2 · √(0,64 · 0,36/n) = 0,06 folgt n = 256.)\n\n**D. Urteil des Beobachters**\n\nAußerhalb von 51 bis 75 heißt X ≤ 50 oder X ≥ 76:\n\nP = P(X ≤ 50) + 1 − P(X ≤ 75) = 0,0219 + (1 − 0,9759) = 0,0219 + 0,0241 = **0,0460**\n\n78 liegt außerhalb des Bereichs und ist damit ein ungewöhnliches Ergebnis. Ein **Beweis ist das aber nicht**: Auch wenn p = 3/8 stimmt, liegt die Ringzahl in etwa 4,6 % der Zählungen außerhalb, also ungefähr in jeder 22. Zählung. Man darf das als Anlass nehmen, p und die Annahmen (Unabhängigkeit, gleichbleibende Wahrscheinlichkeit) zu überprüfen, etwa mit weiteren Zählungen. Die 4,6 % sind auch nicht die Wahrscheinlichkeit, dass p richtig ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Einschätzung beherrschst du „Beringte Vögel an den Zählstellen“, und es ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du hast erkannt, dass nur 448 Vögel unabhängig beobachtet werden, das Intervall für den Anteil ohne Ring richtig bestimmt und die Näherung mit σ = 10,5 > 3 begründet. |\n| **B** | 3/3 | Du hast aus der Viertelung der Breite beim 16-fachen Umfang den Unterschied aufgestellt und richtig auf 50 Zählgänge geschlossen. |\n| **C** | 3/3 | Du hast die Grenzen dem Anteil in einer künftigen Zählung zugeordnet und p = 0,64 aus der Mitte bestimmt. |\n| **D** | 3/3 | Du hast den „Beweis“ widerlegt und die Restwahrscheinlichkeit 0,0460 mit den richtigen Grenzen 50 und 75 berechnet. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. In B geht die Musterlösung etwas anders vor: Der Unterschied ist ¾ der kurzen Breite, also ist diese (4/3) · (1/24) = 1/18. Aus der halben Breite 1/36 folgt direkt n = 1100 Vögel. Damit sparst du dir das Rechnen mit √m, dein Weg ist aber genauso gültig.\n\nAls Nächstes folgt **„Konfidenzintervalle für Wahrscheinlichkeiten berechnen“**. Dabei geht es um die umgekehrte Richtung: p ist unbekannt, und du schließt aus einer Stichprobe darauf.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+      "expectedStateVersion": 64,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 14.4
+   }
+  }
+ ]
+}

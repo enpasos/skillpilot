@@ -1,0 +1,737 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3b2c7b6c-e463-5ef2-9c33-a2b8f991146f",
+ "label": "finding-the-required-number-of-trials",
+ "title": "Die nötige Zahl von Versuchen bestimmen",
+ "taskId": "eabc6f4d-f079-54f8-a278-0abda01247f8",
+ "contentSha256": "sha256:3a5590e7d34022f08539ef80ebf99906b79f294566bf883431fc11092d56282a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:54a24b4ea61702c5f1b18cefd756ccc8cc9e68a484aaaa311ec3e6a482ac0a48"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 22,
+  "sequence": [
+   "antiderivatives-and-their-gradients",
+   "from-changes-over-short-intervals-to-the-integral-of-a-rate",
+   "how-differentiation-and-integration-fit-together",
+   "finding-antiderivatives-when-the-inner-function-is-linear",
+   "distinguishing-area-from-net-change",
+   "lengths-and-angles-using-the-scalar-product",
+   "directions-of-flight-and-angles-between-flight-paths",
+   "planes-and-bounded-regions-in-parametric-form",
+   "the-normal-to-a-plane-and-the-equation-of-the-plane",
+   "finding-a-plane-from-measured-points",
+   "angles-between-lines-and-planes-in-3d",
+   "from-random-outcomes-to-the-distribution-of-winnings",
+   "expected-value-and-spread-in-games-of-chance",
+   "from-trial-sequences-to-the-binomial-probability-formula",
+   "how-likely-is-a-given-range-of-successes",
+   "finding-the-required-number-of-trials",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "seeing-how-a-parameter-affects-a-family-of-curves",
+   "proving-a-statement-by-covering-all-cases",
+   "roots-and-extrema-in-terms-of-a-parameter",
+   "fitting-a-parameter-to-a-requirement",
+   "solutions-of-linear-systems-as-intersections"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 292,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-gk/autopilot/walk-autopilot-transcript-292.json",
+   "finalSha256": "sha256:f1c2b615ff7b7c65bb507d337f39b04057b6c45481f713434c99b8fb35e85901",
+   "sha256": "sha256:1143f6fe343447da21e164578b1ae4193951bb4136a1c92f07633dc6a718004e",
+   "bytes": 914953,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 169,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 207,
+   "firstGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+   "chosenBy": "backend",
+   "startedInTurn": 206
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+     "completed": true,
+     "turn": 213,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 209,
+   "conversation": 31,
+   "stoppedAtGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 210,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "eabc6f4d-f079-54f8-a278-0abda01247f8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f8244deb88d266cea73a838edc66ea4512983797cd7ac28d3841b24907f833c9",
+    "rubricRevision": "sha256:ad5ba0098b8329b5e2b427b19a468cf3934ad95b2d7ed02376652cc75212df70",
+    "fingerprint": "sha256:83a5372f352de72091bd6ce513fdf9029c79b84352bb184972ba4ba529ea46a5",
+    "passedAt": "2026-12-25T19:25:22.389452Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 214,
+   "taskCoverage": 1,
+   "handedInTurn": 215,
+   "evaluatedInTurn": 215,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 215,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 215,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f8244deb88d266cea73a838edc66ea4512983797cd7ac28d3841b24907f833c9",
+    "rubricRevision": "sha256:ad5ba0098b8329b5e2b427b19a468cf3934ad95b2d7ed02376652cc75212df70",
+    "fingerprint": "sha256:83a5372f352de72091bd6ce513fdf9029c79b84352bb184972ba4ba529ea46a5",
+    "passedAt": "2026-12-25T19:25:22.389452Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7d41b805-0fd8-5ac3-980d-79112a27c1b4",
+   "toTitle": "Kenngrößen binomialverteilter Zufallsgrößen",
+   "to": {
+    "block": "how-the-number-of-successes-varies-around-the-mean",
+    "unitId": "7f1f9587-a970-54cc-924b-f899d214c454"
+   },
+   "turn": 215,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 206,
+   "goalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 213,
+   "goalId": "eabc6f4d-f079-54f8-a278-0abda01247f8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 215,
+   "goalId": "7d41b805-0fd8-5ac3-980d-79112a27c1b4",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:23:04.227Z",
+   "endedAt": "2026-12-25T19:23:44.802Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:23:45.458Z",
+   "endedAt": "2026-12-25T19:25:27.702Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9de07e13-6a5f-5b49-a6d4-0decefb95784": "Inverse Fragestellungen zu Binomialverteilungen lösen",
+  "eabc6f4d-f079-54f8-a278-0abda01247f8": "Die nötige Zahl von Versuchen bestimmen",
+  "7d41b805-0fd8-5ac3-980d-79112a27c1b4": "Kenngrößen binomialverteilter Zufallsgrößen",
+  "da541e89-01bf-5d65-895d-c1bb86793e1f": "Trefferbereiche und ihre Wahrscheinlichkeiten"
+ },
+ "cost": {
+  "coachUsd": 0.4859,
+  "learnerUsd": 0.1248,
+  "totalUsd": 0.6107
+ },
+ "startedAt": "2026-12-25T19:23:04.227Z",
+ "finishedAt": "2026-12-25T19:25:27.702Z",
+ "transcript": [
+  {
+   "index": 206,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A** (X = Anzahl verspäteter Pakete, n = 12, p = 0,2, binomialverteilt wegen Unabhängigkeit und gleichem p)\n\n**1) Genau 4 zu spät**, also nur X = 4:\nP(X=4) = (12 über 4) · 0,2⁴ · 0,8⁸ = 495 · 0,2⁴ · 0,8⁸ ≈ **0,1329**\n\n**2) Höchstens 8 pünktlich** heißt 12 − X ≤ 8, also X ≥ 4. Es zählen 4 bis 12 verspätete Pakete. Ich rechne über das Gegenereignis X ≤ 3:\n- P(X=0) = 0,8¹² ≈ 0,0687\n- P(X=1) = 12 · 0,2 · 0,8¹¹ ≈ 0,2062\n- P(X=2) = 66 · 0,2² · 0,8¹⁰ ≈ 0,2835\n- P(X=3) = 220 · 0,2³ · 0,8⁹ ≈ 0,2362\n\nP(X≥4) ≈ 1 − 0,7946 = **0,2054**\n\n**3) 2 bis einschließlich 4 zu spät**, also X = 2, 3, 4:\n0,2835 + 0,2362 + 0,1329 ≈ **0,6526**. Das sind etwa 65,3 % der Tage.\n\n**Vergleich mit 3 bis 5:**\nP(X=5) = 792 · 0,2⁵ · 0,8⁷ ≈ 0,0532\nP(3≤X≤5) ≈ 0,2362 + 0,1329 + 0,0532 = 0,4223\n\nMit der **bisherigen Regel (2 bis 4)** muss das Team häufiger prüfen. X = 3 und X = 4 kommen in beiden Regeln vor, es wird nur X = 2 gegen X = 5 getauscht. Der Erwartungswert ist 12 · 0,2 = 2,4. X = 2 liegt nahe daran und ist sehr wahrscheinlich, X = 5 liegt weiter draußen, wo die Verteilung schon stark abgefallen ist. Der Unterschied ist P(X=2) − P(X=5) ≈ 0,230.\n\n**B** (n = 8, p = ½)\n\nJede Folge hat die Wahrscheinlichkeit 1/256. Also muss die Summe der (8 über k) von k = r bis 6 gleich 210 sein.\nDie Koeffizienten sind 1, 8, 28, 56, 70, 56, 28, 8, 1.\nVon 0 bis 6 ergibt das 256 − 8 − 1 = 247. Zu viel sind 247 − 210 = 37 = 1 + 8 + 28, also fallen k = 0, 1, 2 weg.\n\n**r = 3.** Probe: 56 + 70 + 56 + 28 = 210.\n\nEindeutig: Jeder Summand ist positiv. Wird r größer, wird die Summe also echt kleiner, und wird r kleiner, wird sie echt größer (r = 2 gibt 238, r = 4 gibt 154). Nur r = 3 passt.\n\n**C**\n\n**Experiment:** Eine faire Münze wird 10-mal unabhängig geworfen. Treffer = Kopf, X = Anzahl Kopf.\n**Ereignis:** Es fällt **höchstens 2-mal oder mindestens 8-mal Kopf**.\n\n**Bestandteile:**\n- (½)¹⁰: Wahrscheinlichkeit jeder einzelnen Wurffolge, denn (½)ʲ · (½)¹⁰⁻ʲ = (½)¹⁰.\n- (10 über j): Anzahl der Folgen mit genau j-mal Kopf.\n- Summe von j = 0 bis 2: P(X ≤ 2).\n- Faktor 2: Er steht für den zweiten Bereich X = 8, 9, 10. Weil (10 über j) = (10 über 10−j) ist und p = ½, gilt P(X=j) = P(X=10−j). Also ist P(X≥8) = P(X≤2). Anschaulich vertauscht man in jeder Folge Kopf und Zahl.\n\n**Keine Doppelzählung:** Die Bereiche {0, 1, 2} und {8, 9, 10} haben keine gemeinsame Zahl. Eine Folge hat genau eine Trefferzahl und kann deshalb nicht in beiden liegen.\n\n**Wahrscheinlichkeit:**\n2 · (1 + 10 + 45)/1024 = 112/1024 = 7/64 ≈ **0,1094**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 Punkten.** Aus meiner Sicht ist die Prüfung **„Trefferbereiche und ihre Wahrscheinlichkeiten“** gemeistert, und das ist gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A: genau 4 zu spät und höchstens 8 pünktlich | 4/4 | Beide Ereignisse klar unterschieden, X ≥ 4 hergeleitet, 0,1329 und 0,2054 richtig |\n| A: Regel „2 bis 4“ | 4/4 | Fälle genannt, 0,6526 richtig |\n| A: Regelvergleich | 4/4 | X = 2 gegen X = 5 als entscheidenden Unterschied erkannt und beziffert |\n| B: fehlende Grenze | 4/4 | r = 3 mit Probe, Eindeutigkeit allgemein und mit den Nachbarwerten begründet |\n| C: Geschichte zum Term | 4/4 | Passendes Experiment, Faktor 2 über die Symmetrie erklärt, keine Doppelzählung, 7/64 |\n\n**Zur Musterlösung:** Sie geht im Wesentlichen denselben Weg. In C wählt sie die Formulierung „eine der beiden Seiten fällt höchstens zweimal“. Das beschreibt dasselbe Ereignis wie deine Fassung.\n\nAls Nächstes käme **„Inverse Fragestellungen zu Binomialverteilungen lösen“**. Dabei ist die Wahrscheinlichkeit vorgegeben, und du suchst zum Beispiel die nötige Anzahl von Versuchen. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "da541e89-01bf-5d65-895d-c1bb86793e1f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "da541e89-01bf-5d65-895d-c1bb86793e1f",
+      "expectedStateVersion": 92,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "da541e89-01bf-5d65-895d-c1bb86793e1f",
+      "savedMastery": 1,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Inverse Fragestellungen zu Binomialverteilungen lösen\n\nDu gehst jetzt den umgekehrten Weg: Die Wahrscheinlichkeit ist vorgegeben, und du suchst die kleinste oder größte passende Zahl. Falls du an diesem Ziel schon gearbeitet hast: **Was davon hast du bereits selbst gelöst?**\n\n**Wie viele Schalen kannst du zusagen?**\n\nEine Keramikwerkstatt nimmt einen Auftrag an, wenn sie die bestellte Zahl türkisfarbener Schalen mit mindestens $90\\,\\%$ Wahrscheinlichkeit erreicht oder übertrifft. Die Farben fallen unabhängig voneinander aus. Innerhalb einer Serie hat jede Schale dieselbe Chance auf Türkis. Überschüssige Schalen bleiben im Laden.\n\n1. Für einen Auftrag über eine Schale beträgt die Chance auf Türkis pro Stück $0{,}4$. Wie viele Schalen musst du mindestens brennen?\n2. Für einen anderen Auftrag über eine Schale hast du genau vier Plätze im Ofen. Für jede Glasur steht die Trefferchance pro Stück als ganzer Prozentwert fest. Ab welchem Prozentwert reicht sie aus? Kannst du den Auftrag auch annehmen, wenn du nur Glasuren mit höchstens $35\\,\\%$ Trefferchance auf Lager hast?\n3. Mit einer dritten Glasur brennst du acht Schalen. Pro Stück beträgt die Chance auf Türkis $0{,}75$. Welche Stückzahl kannst du nach der Regel höchstens zusagen?\n\nBegründe bei jeder Entscheidung, warum du die gesuchte Grenze gefunden hast. Prüfe bei ganzzahligen Grenzen auch den entscheidenden Nachbarwert.\n\n4. Bei einem Schreibwettbewerb werden Texte mit höchstens $k$ Tippfehlern gewertet. Für die Fehlerzahl $X$ gilt im Modell $P(X\\le 12)=0{,}82$ und $P(X\\le 13)=0{,}87$. Mindestens $85\\,\\%$ der Texte sollen in die Wertung kommen. Wie streng kann die Grenze höchstens sein? Begründe.\n\nDu darfst deinen Taschenrechner benutzen. Du kannst auch mit nur einem Teil oder einer ersten Idee anfangen. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7d41b805-0fd8-5ac3-980d-79112a27c1b4"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe daran noch nichts gelöst und probiere gleich alle vier.\n\n**1.** X = Anzahl türkiser Schalen, p = 0,4. Gesucht ist das kleinste n mit P(X ≥ 1) ≥ 0,9.\n1 − 0,6ⁿ ≥ 0,9, also 0,6ⁿ ≤ 0,1.\nn = 4: 1 − 0,1296 = 0,8704 < 0,9\nn = 5: 1 − 0,07776 ≈ 0,922 ≥ 0,9\n**Mindestens 5 Schalen.** Mit mehr Schalen steigt die Wahrscheinlichkeit nur, und 4 reichen noch nicht.\n\n**2.** n = 4, p gesucht: 1 − (1 − p)⁴ ≥ 0,9, also (1 − p)⁴ ≤ 0,1.\n1 − p ≤ 0,1^(1/4) ≈ 0,5623, also p ≥ 0,4377.\np = 43 %: 1 − 0,57⁴ ≈ 0,894 < 0,9\np = 44 %: 1 − 0,56⁴ ≈ 0,902 ≥ 0,9\n**Ab 44 %.** Mit höchstens 35 % kann ich den Auftrag nicht annehmen: 1 − 0,65⁴ ≈ 0,821, und bei kleinerem p wird es noch weniger.\n\n**3.** n = 8, p = 0,75. Gesucht ist das größte k mit P(X ≥ k) ≥ 0,9.\nP(X ≥ 4) ≈ 0,973 ≥ 0,9\nP(X ≥ 5) ≈ 0,886 < 0,9\n**Höchstens 4 Schalen.** Wenn k größer wird, kann P(X ≥ k) nur kleiner werden, also klappt auch ab 5 nichts mehr.\n\n**4.** Gesucht ist das kleinste k (strengste Grenze) mit P(X ≤ k) ≥ 0,85.\nP(X ≤ 12) = 0,82 < 0,85\nP(X ≤ 13) = 0,87 ≥ 0,85\n**k = 13**, also höchstens 13 Tippfehler erlaubt. P(X ≤ k) wächst mit k (oder bleibt gleich), deshalb reichen auch alle Werte unter 12 nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Antworten sind richtig und gut begründet.**\n\n1. **5 Schalen:** Du hast gezeigt, dass 5 reicht und 4 noch nicht.\n2. **Ab 44 %:** Der Vergleich mit 43 % sichert die Grenze. Auch richtig erklärt ist, warum bei höchstens 35 % keine Glasur genügt.\n3. **Höchstens 4 Schalen:** Hier suchst du das *größte* k und prüfst deshalb den Nachbarn nach oben.\n4. **k = 13:** Mit 12 wird das Ziel verfehlt, und jede noch strengere Grenze verfehlt es erst recht.\n\nEin Fall fehlt noch: Bisher wurde deine Wahrscheinlichkeit mit mehr Schalen immer günstiger. Das muss nicht so sein. Dazu eine letzte Aufgabe:\n\n**Die Lieferkiste**\n\nBeim Transport geht jede Schale unabhängig von den anderen mit der Wahrscheinlichkeit $0{,}05$ zu Bruch. Mit mindestens $90\\,\\%$ Wahrscheinlichkeit soll in einer Kiste **höchstens eine** Schale zerbrechen.\n\n**Wie viele Schalen darfst du höchstens in eine Kiste packen?** Begründe, warum das die gesuchte Grenze ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 9
+   }
+  },
+  {
+   "index": 209,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch nicht als gemeistert gespeichert, weil die Lieferkiste noch offen ist.\n\nStarte beim nächsten Mal auf skillpilot.com wieder mit „Lernen starten“. Sag dann kurz, dass du die vier Schalen- und Tippfehler-Aufgaben schon gelöst hast und nur noch die gesuchte größte Anzahl fehlt, denn dieses Gespräch sehe ich dann nicht.\n\nSchöne Weihnachtstage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 210,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Inverse Fragestellungen zu Binomialverteilungen lösen\n\nBisher hast du aus $n$, $p$ und $k$ eine Wahrscheinlichkeit berechnet. Jetzt drehst du das um: Die Wahrscheinlichkeit ist vorgegeben, und du suchst eine der Größen.\n\n**Wie viele Schalen kannst du zusagen?**\n\nEine Keramikwerkstatt nimmt einen Auftrag an, wenn sie die bestellte Zahl türkisfarbener Schalen mit mindestens $90\\,\\%$ Wahrscheinlichkeit erreicht oder übertrifft. Die Farben fallen unabhängig voneinander aus. Innerhalb einer Serie hat jede Schale dieselbe Chance auf Türkis. Überschüssige Schalen bleiben im Laden.\n\n1. Für einen Auftrag über eine Schale beträgt die Chance auf Türkis pro Stück $0{,}4$. Wie viele Schalen musst du mindestens brennen?\n2. Für einen anderen Auftrag über eine Schale hast du genau vier Plätze im Ofen. Für jede Glasur steht die Trefferchance pro Stück als ganzer Prozentwert fest. Ab welchem Prozentwert reicht sie aus? Kannst du den Auftrag auch annehmen, wenn du nur Glasuren mit höchstens $35\\,\\%$ Trefferchance auf Lager hast?\n3. Mit einer dritten Glasur brennst du acht Schalen. Pro Stück beträgt die Chance auf Türkis $0{,}75$. Welche Stückzahl kannst du nach der Regel höchstens zusagen?\n4. Bei einem Schreibwettbewerb werden Texte mit höchstens $k$ Tippfehlern gewertet. Für die Fehlerzahl $X$ gilt im Modell $P(X\\le 12)=0{,}82$ und $P(X\\le 13)=0{,}87$. Mindestens $85\\,\\%$ der Texte sollen in die Wertung kommen. Wie streng kann die Grenze höchstens sein?\n\nBegründe bei jeder Entscheidung, warum du die gesuchte Grenze gefunden hast. Prüfe bei ganzzahligen Grenzen auch den entscheidenden Nachbarwert. Deinen Taschenrechner darfst du benutzen.\n\nFalls du an diesem Lernziel schon gearbeitet hast: Ich sehe das frühere Gespräch nicht. **Was hast du dazu schon gelöst?** Dann passe ich die Aufgabe an. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7d41b805-0fd8-5ac3-980d-79112a27c1b4"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Dazu habe ich noch nichts gelöst, das Umdrehen ist neu für mich. Erklär es mir bitte zuerst an einem Beispiel, dann probiere ich deine vier Aufgaben.",
+   "coach": [
+    "Das Umdrehen ist leichter, als es klingt: Du probierst Werte für die gesuchte Größe aus und findest die Stelle, an der die Bedingung **gerade noch oder gerade erst** erfüllt ist.\n\n**Beispiel**\n\nEin Schütze trifft bei jedem Schuss unabhängig mit $p=0{,}25$. Wie oft muss er mindestens schießen, um mit mindestens $90\\,\\%$ Wahrscheinlichkeit **mindestens zwei** Treffer zu haben?\n\n**Schritt 1: Bedingung aufstellen.** $X$ ist die Zahl der Treffer, gesucht ist das kleinste $n$ mit\n\n$$P(X\\ge 2)=1-P(X\\le 1)\\ge 0{,}90$$\n\n**Schritt 2: Richtung überlegen.** Mit jedem weiteren Schuss kann die Trefferzahl nur gleich bleiben oder steigen. $P(X\\ge2)$ wird also mit wachsendem $n$ größer. Wenn die $90\\,\\%$ einmal erreicht sind, bleiben sie erreicht.\n\n**Schritt 3: Grenze mit zwei Nachbarwerten zeigen.** Mit der kumulierten Binomialverteilung am Rechner ergibt sich:\n\n| $n$ | $P(X\\ge2)$ | Mindestens $0{,}90$? |\n|---|---|---|\n| $14$ | $\\approx 0{,}8990$ | nein |\n| $15$ | $\\approx 0{,}9198$ | ja |\n\nEr muss also **mindestens $15$-mal** schießen. $14$ reicht nicht, auch wenn $0{,}8990$ sehr knapp ist. Hier darfst du nicht aufrunden.\n\n**Wenn etwas anderes gesucht ist**\n\nDie drei Schritte bleiben gleich, du veränderst immer nur die gesuchte Größe:\n\n- **$p$ gesucht:** Ein größeres $p$ macht viele Treffer wahrscheinlicher.\n- **$k$ gesucht:** Überlege, ob beim Vergrößern von $k$ Fälle hinzukommen oder wegfallen. Das hängt davon ab, ob $P(X\\le k)$ oder $P(X\\ge k)$ dasteht.\n- **Keine Lösung:** Das passiert, wenn selbst der günstigste erlaubte Wert die geforderte Wahrscheinlichkeit nicht erreicht.\n\nJetzt bist du mit den **vier Aufgaben** von oben dran. Schreib zu jeder dein Ergebnis mit kurzer Begründung. Wenn dir beim Rechnen etwas unklar ist, etwa die Bedienung des Taschenrechners, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Danke, das Beispiel hat geholfen. Hier meine Lösungen:\n\n**1) Wie viele Schalen mindestens?**\nX = Zahl der türkisen Schalen, p = 0,4. Bedingung: P(X ≥ 1) = 1 − 0,6ⁿ ≥ 0,9\n- n = 4: 1 − 0,1296 = 0,8704, reicht nicht\n- n = 5: 1 − 0,07776 ≈ 0,9222, reicht\n\n**Mindestens 5 Schalen.** Mit mehr Schalen wird 0,6ⁿ immer kleiner, also bleibt die Bedingung ab 5 erfüllt.\n\n**2) Welcher Prozentwert bei 4 Plätzen?**\nBedingung: 1 − (1 − p)⁴ ≥ 0,9\n- p = 0,43: 1 − 0,57⁴ ≈ 0,8944, reicht nicht\n- p = 0,44: 1 − 0,56⁴ ≈ 0,9017, reicht\n\n**Ab 44 %.** Ein größeres p macht einen Treffer wahrscheinlicher, also reicht auch alles darüber.\nMit höchstens 35 % geht es **nicht**: Selbst der beste Wert, 35 %, ergibt nur 1 − 0,65⁴ ≈ 0,8215 < 0,9.\n\n**3) Welche Stückzahl höchstens zusagen?**\nn = 8, p = 0,75, gesucht ist das größte k mit P(X ≥ k) ≥ 0,9. Wenn k größer wird, fallen Fälle weg, also sinkt die Wahrscheinlichkeit.\n- P(X ≥ 4) ≈ 0,9727, reicht\n- P(X ≥ 5) ≈ 0,8862, reicht nicht\n\n**Höchstens 4 Schalen.**\n\n**4) Wie streng kann die Grenze sein?**\nBedingung: P(X ≤ k) ≥ 0,85. Wenn k größer wird, kommen Fälle dazu, also steigt die Wahrscheinlichkeit. \"Streng\" heißt, k soll möglichst klein sein.\n- k = 12: 0,82 < 0,85, reicht nicht\n- k = 13: 0,87 ≥ 0,85, reicht\n\n**Die strengste Grenze ist k = 13 Tippfehler.** Die Formulierung \"höchstens so streng\" fand ich erst etwas verwirrend, weil man hier eigentlich das kleinste k sucht.",
+   "coach": [
+    "**Alle vier Lösungen sind richtig**, mit passenden Werten und klaren Begründungen. Besonders gut:\n\n- In Aufgabe 2 hast du mit dem günstigsten Wert, $35\\,\\%$, gezeigt, warum es keine Lösung gibt.\n- In Aufgabe 3 hast du erkannt, dass die Wahrscheinlichkeit mit wachsendem $k$ sinkt, und deshalb das **größte** $k$ gesucht.\n\nDie Formulierung in Aufgabe 4 war tatsächlich verwirrend, und du hast sie richtig gedeutet: Die strengste Grenze ist das **kleinste** $k$, das die $85\\,\\%$ noch erreicht.\n\nEin Fall fehlt noch, deshalb bekommst du eine letzte Aufgabe.\n\n**Die Schraubenpackung**\n\nEine Firma füllt Packungen mit Schrauben. Jede Schraube ist unabhängig von den anderen mit $p=0{,}05$ fehlerhaft. Eine Packung soll mit mindestens $90\\,\\%$ Wahrscheinlichkeit **höchstens eine** fehlerhafte Schraube enthalten.\n\n**Wie viele Schrauben dürfen höchstens in eine Packung?** Begründe mit der Änderungsrichtung, warum du die Grenze gefunden hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 9
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Schraubenpackung**\n\nX = Zahl der fehlerhaften Schrauben, p = 0,05, gesucht ist das **größte** n mit P(X ≤ 1) ≥ 0,9.\n\nP(X ≤ 1) = 0,95ⁿ + n · 0,05 · 0,95ⁿ⁻¹\n\n- n = 10: 0,5987 + 0,3151 ≈ 0,9139, reicht\n- n = 11: 0,5688 + 0,3293 ≈ 0,8981, reicht nicht\n\n**Höchstens 10 Schrauben.**\n\nBegründung: Mit jeder weiteren Schraube kann die Zahl der fehlerhaften nur gleich bleiben oder steigen. P(X ≤ 1) wird also mit wachsendem n kleiner. Wenn die 90 % bei n = 11 unterschritten sind, werden sie auch bei größeren Packungen nicht mehr erreicht.",
+   "coach": [
+    "**Richtig: höchstens 10 Schrauben.** Nach meiner Einschätzung beherrschst du damit das Lernziel „Inverse Fragestellungen zu Binomialverteilungen lösen“, und das ist so gespeichert.\n\nDu hast selbstständig gezeigt, dass du:\n\n- das kleinste $n$ und das kleinste $p$ findest und erkennst, wann es keine Lösung gibt,\n- Grenzen für $k$ in beiden Richtungen bestimmst, also bei $P(X\\ge k)$ und $P(X\\le k)$,\n- auch den umgekehrten Fall beherrschst, in dem die Wahrscheinlichkeit mit wachsendem $n$ sinkt,\n- jede Grenze mit der Änderungsrichtung und den Nachbarwerten begründest.\n\nAls Nächstes steht die **Prüfungsaufgabe „Die nötige Zahl von Versuchen bestimmen“** an (20 Punkte). Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal ab, die Rückmeldung bekommst du danach.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum heutigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eabc6f4d-f079-54f8-a278-0abda01247f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "eabc6f4d-f079-54f8-a278-0abda01247f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die nötige Zahl von Versuchen bestimmen\n\nDas ist die Prüfungsaufgabe mit maximal **20 Punkten**. Bearbeite alle Teile allein und schick mir deine Lösung vollständig in einem Mal.\n\n---\n\n**A** · Für eine Ausstellung braucht die Schulgärtnerei mindestens drei Keimlinge einer seltenen Pflanze. Jeder Samen keimt bis zur Ausstellung mit Wahrscheinlichkeit $0{,}28$, unabhängig von den anderen. Die Gärtnerei möchte mit mindestens 90 Prozent Wahrscheinlichkeit genug Keimlinge haben.\n\nWie viele Samen muss sie mindestens aussäen? Begründe, warum deine Zahl die kleinste mögliche ist. Die Samen sind nur in Tüten zu je fünf Stück erhältlich. Wie viele Tüten sollte die Gärtnerei mindestens kaufen, und wie viele Samen kann sie davon höchstens zurücklegen, ohne die geforderte Wahrscheinlichkeit zu unterschreiten? Begründe beide Zahlen.\n\n**B** · Eine andere Pflanze hat nur sieben Samen geliefert. Für diese sieben Samen kann die Gärtnerei unter mehreren Behandlungen wählen. Jede Behandlung hat eine eigene Keimwahrscheinlichkeit, die als ganzer Prozentwert feststeht. Die Samen keimen bei gleicher Behandlung unabhängig voneinander und alle mit derselben Wahrscheinlichkeit.\n\nAb welchem ganzen Prozentwert genügt eine Behandlung, damit mit mindestens 80 Prozent Wahrscheinlichkeit wenigstens einer dieser sieben Samen keimt? Begründe die Grenze.\n\nEin Lieferant kann diese Woche nur Behandlungen mit 12, 16 oder 19 Prozent Keimwahrscheinlichkeit liefern. Kann die Gärtnerei damit ihr Ziel erreichen? Begründe deine Entscheidung.\n\n**C** · Die Schulgärtnerei prüft eine Stichprobe von 15 Äpfeln auf Schalenflecken. Im Modell hat jeder Apfel unabhängig von den anderen mit Wahrscheinlichkeit $0{,}45$ mindestens einen Fleck. Die Zahl der Äpfel mit Flecken in der Stichprobe heißt $X$. Im Prüfprotokoll steht\n\n$$P(X\\le 9)\\approx 0{,}92307.$$\n\nBei ungewöhnlich vielen Äpfeln mit Flecken wird die Ernte genauer untersucht. Die Gärtnerei legt dazu eine ganze Zahl $k$ fest. Bis einschließlich $k$ Äpfel mit Flecken gibt sie die Ernte direkt frei. Nach dem Modell sollen mindestens 98 Prozent der Stichproben zur direkten Freigabe führen.\n\nDeute den Eintrag im Protokoll. Bestimme die strengste Regel, die das Ziel erreicht. Begründe deine Entscheidung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eabc6f4d-f079-54f8-a278-0abda01247f8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nX = Zahl der Keimlinge, n Samen, p = 0,28. Bedingung: P(X ≥ 3) = 1 − P(X ≤ 2) ≥ 0,90\n\n- n = 17: P(X ≤ 2) ≈ 0,1058, also P(X ≥ 3) ≈ 0,8942. Das reicht nicht.\n- n = 18: P(X ≤ 2) ≈ 0,0842, also P(X ≥ 3) ≈ 0,9158. Das reicht.\n\n**Mindestens 18 Samen.** Mit jedem weiteren Samen kann die Zahl der Keimlinge nur gleich bleiben oder steigen, also wächst P(X ≥ 3) mit n. Weil 17 nicht reicht, reichen auch alle kleineren Zahlen nicht.\n\n**Tüten:** 3 Tüten sind 15 Samen, das ist weniger als 18 und reicht nicht. 4 Tüten sind 20 Samen und reichen. Also **mindestens 4 Tüten**.\n\n**Zurücklegen:** Von den 20 Samen müssen mindestens 18 ausgesät werden, also kann sie **höchstens 2 Samen** zurücklegen. Bei 3 zurückgelegten wären es nur 17, und dann sind es nur 89,42 %.\n\n**Teil B**\n\nY = Zahl der keimenden Samen, n = 7. Bedingung: P(Y ≥ 1) = 1 − (1 − p)⁷ ≥ 0,80\n\n- p = 0,20: 1 − 0,80⁷ ≈ 0,7903, reicht nicht\n- p = 0,21: 1 − 0,79⁷ ≈ 0,8080, reicht\n\n**Ab 21 %.** Ein größeres p macht (1 − p)⁷ kleiner, also steigt die Wahrscheinlichkeit mit p. Alles ab 21 % reicht, alles bis 20 % nicht.\n\n**Lieferant:** Der beste Wert ist 19 %: 1 − 0,81⁷ ≈ 0,7712 < 0,80. Damit kann sie ihr Ziel **nicht** erreichen. 12 % und 16 % sind noch schlechter.\n\n**Teil C**\n\n**Deutung:** Mit etwa 92,3 % Wahrscheinlichkeit haben in der Stichprobe von 15 Äpfeln höchstens 9 Äpfel Flecken. Mit etwa 7,7 % sind es 10 oder mehr.\n\n**Regel:** Gesucht ist das kleinste k mit P(X ≤ k) ≥ 0,98.\n\n- P(X = 10) ≈ 0,05146, also P(X ≤ 10) ≈ 0,92307 + 0,05146 = 0,97453 < 0,98. Das reicht nicht.\n- P(X = 11) ≈ 0,01914, also P(X ≤ 11) ≈ 0,99367 ≥ 0,98. Das reicht.\n\n**k = 11:** Bis 11 Äpfel mit Flecken wird direkt freigegeben, ab 12 wird genauer untersucht.\n\nBegründung: Wenn k größer wird, kommen Fälle dazu, also steigt P(X ≤ k). Die strengste Regel ist die mit dem kleinsten k, weil dann am frühesten untersucht wird. k = 10 verfehlt die 98 % knapp, deshalb ist 11 die Grenze. k = 9 würde erst recht nicht reichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** Nach meiner Einschätzung beherrschst du „Die nötige Zahl von Versuchen bestimmen“, und das ist so gespeichert. Die Bestehensgrenze lag bei 17 Punkten.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Modell | 4 / 4 | Trefferzahl mit $p=0{,}28$ modelliert und $P(X\\ge3)=1-P(X\\le2)$ richtig angesetzt |\n| **A2** Kleinste Samenzahl | 4 / 4 | 18 mit beiden Nachbarwerten und der Monotonie belegt |\n| **A3** Einkauf | 4 / 4 | Mindestens 4 Tüten und höchstens 2 Samen zurück, beides begründet |\n| **B** Behandlungen | 4 / 4 | Grenze von $21\\,\\%$ gezeigt und mit dem besten Angebot, $19\\,\\%$, die Unerreichbarkeit belegt |\n| **C** Äpfel | 4 / 4 | Protokolleintrag gedeutet und $k=11$ mit den Werten für $10$ und $11$ begründet |\n\n**Zum Vergleich mit der Musterlösung**\n\nDeine Ergebnisse und Begründungen stimmen mit ihr überein. Zwei Ergänzungen:\n\n- **Teil A:** Die $90\\,\\%$ beschreiben nur die Chance. Auch mit 18 oder 20 Samen können weniger als drei keimen.\n- **Teil B:** Ohne die Beschränkung auf ganze Prozentwerte läge die Grenze bei $p=1-\\sqrt[7]{0{,}2}\\approx 20{,}54\\,\\%$.\n\nAls Nächstes folgt das Thema **„Kenngrößen binomialverteilter Zufallsgrößen“**: Wie viele Treffer sind im Mittel zu erwarten, und wie stark streuen sie?\n\n**Wollen wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und etwas nachfragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eabc6f4d-f079-54f8-a278-0abda01247f8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eabc6f4d-f079-54f8-a278-0abda01247f8",
+      "expectedStateVersion": 94,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eabc6f4d-f079-54f8-a278-0abda01247f8",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d41b805-0fd8-5ac3-980d-79112a27c1b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d41b805-0fd8-5ac3-980d-79112a27c1b4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 14.4
+   }
+  }
+ ]
+}

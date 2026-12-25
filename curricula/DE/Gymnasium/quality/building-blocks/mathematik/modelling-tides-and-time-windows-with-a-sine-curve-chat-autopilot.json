@@ -1,0 +1,1059 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "155c3fcf-4b9f-5506-aa93-5f080ec0808e",
+ "label": "modelling-tides-and-time-windows-with-a-sine-curve",
+ "title": "Gezeiten und Zeitfenster im Sinusmodell",
+ "taskId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+ "contentSha256": "sha256:1637121aa24c5a168765d480b3f9bf408259a97ce806100523f661b4aee33362",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 37,
+   "firstGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+   "chosenBy": "backend",
+   "startedInTurn": 36
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+     "completed": true,
+     "turn": 39,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ecd13e54-ab0e-550f-9400-66e13306635d",
+     "completed": true,
+     "turn": 42,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+     "completed": true,
+     "turn": 46,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+     "completed": true,
+     "turn": 49,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 43,
+   "conversation": 7,
+   "stoppedAtGoalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 44,
+   "newLearningSession": true,
+   "resumedAtGoalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:849c2fad4dd69a428b920361d9a3e844d1f463f4db89bd67a6b309083a82a488",
+    "rubricRevision": "sha256:9b4cc0b9ee88e3ba21e9a24dd7c68e1c5543f29c54b40d0e2f1bf53ee0da118c",
+    "fingerprint": "sha256:c51ceb855a93b31ad7fec8b1c72bb893d625693a75eda98b13ce5ff6312d4bb4",
+    "passedAt": "2026-12-25T17:05:01.843849Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 50,
+   "taskCoverage": 1,
+   "handedInTurn": 51,
+   "evaluatedInTurn": 51,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 51,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 51,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:849c2fad4dd69a428b920361d9a3e844d1f463f4db89bd67a6b309083a82a488",
+    "rubricRevision": "sha256:9b4cc0b9ee88e3ba21e9a24dd7c68e1c5543f29c54b40d0e2f1bf53ee0da118c",
+    "fingerprint": "sha256:c51ceb855a93b31ad7fec8b1c72bb893d625693a75eda98b13ce5ff6312d4bb4",
+    "passedAt": "2026-12-25T17:05:01.843849Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+   "toTitle": "Transformierte Sinus- und Kosinusfunktionen mit der Kettenregel ableiten",
+   "to": {
+    "block": "the-velocity-of-an-oscillating-object",
+    "unitId": "02d73c26-9dc0-5e9d-9023-9d5dfa7effef"
+   },
+   "turn": 51,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 36,
+   "goalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "ecd13e54-ab0e-550f-9400-66e13306635d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 51,
+   "goalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:01:51.691Z",
+   "endedAt": "2026-12-25T17:02:59.282Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:02:59.946Z",
+   "endedAt": "2026-12-25T17:05:08.374Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7f11ffe0-7c43-4507-9101-50374a60b0e8": "Periodische Realsituationen mit Sinus- und Kosinusfunktionen modellieren und Modelle variieren",
+  "ecd13e54-ab0e-550f-9400-66e13306635d": "Trigonometrische Gleichungen lösen",
+  "56fba457-ab98-5b96-963e-ec284458c17f": "Periodische Prozesse modellieren",
+  "909d8b16-5156-528b-a300-d9aee5405ba0": "Modell gezielt anpassen",
+  "45c54f53-d8c0-5983-a03c-068aea111cdc": "Wann trifft der Strahl den rechten Beetstreifen?",
+  "58d2f963-4fb9-550d-a832-f5ac60808900": "Transformierte Sinus- und Kosinusfunktionen mit der Kettenregel ableiten",
+  "6bce8322-73af-5ff8-a9fc-120262c9daef": "Wie schnell wird der Weg auf der Karte schmaler?"
+ },
+ "cost": {
+  "coachUsd": 0.6307,
+  "learnerUsd": 0.1573,
+  "totalUsd": 0.788
+ },
+ "startedAt": "2026-12-25T17:01:51.691Z",
+ "finishedAt": "2026-12-25T17:05:08.374Z",
+ "transcript": [
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\nAnsatz: B(z) = B₀ · aᶻ = B₀ · e^(z·ln a), also B′(z) = ln(a) · B(z).\n\nAn der Stelle mit 38 Bildpunkten: ln(a) · 38 = −19, also ln(a) = −1/2 und **a = e^(−1/2) ≈ 0,607**.\n\nVerlust beim nächsten ganzen Schritt: 38 − 38 · e^(−1/2) = **38 · (1 − e^(−1/2)) ≈ 14,95 Bildpunkte**.\n\nDas ist weniger als 19, weil −19 nur die momentane Steigung am Anfang des Schritts ist. Während des Schritts wird die Breite kleiner, und da die Steigung immer −1/2 mal die Breite ist, wird auch ihr Betrag kleiner.\n\n**B.**\n\nP′(z) = −5e^(−z/6) und Q′(z) = −18e^(−z/3)\n\nAm Start ist Q breiter (54 gegenüber 30). Q verliert momentan mehr, wenn\n\n18e^(−z/3) > 5e^(−z/6) | · e^(z/3) > 0, : 5\n3,6 > e^(z/6)\nz < 6 · ln(3,6) ≈ 7,69\n\nAlso für **0 ≤ z < 6 · ln(3,6)**. Die Grenze gehört nicht dazu, weil dort beide gleich viel verlieren und keine \"mehr\".\n\nVergleich bei gleicher Breite w: P′ = −P/6, also verliert P dort w/6 je Einstelleinheit. Q′ = −Q/3, also verliert Q dort w/3. Bei jeder gemeinsamen Breite (0 < w ≤ 30) verliert Q doppelt so viel wie P. Die Rangfolge ist also **nicht dieselbe**: Hier gibt es keine Grenze, Q liegt immer vorn. Bei gleicher Einstellung sind die Breiten dagegen verschieden, und ab der Grenze verliert P mehr.\n\n**C.**\n\nC(z) = b(z+1)³ − 6(z+1)² + d\n\nAbleiten summandenweise mit der Potenzregel bei verschobener Basis (innere Steigung 1), Faktoren bleiben stehen, die Konstante d fällt weg:\nC′(z) = 3b(z+1)² − 12(z+1)\n\nÜbergang bei z = 0:\n- Steigung: C′(0) = 3b − 12 = Q′(0) = −18, also **b = −2**\n- Breite: C(0) = b − 6 + d = Q(0) = 54, also −8 + d = 54 und **d = 62**\n\nDie gemeinsame Breite ist **54 Bildpunkte**.\n\n**D.**\n\nAm Start sollen es 21 + 8 = 29 Bildpunkte sein. Ursprüngliche Steigung: D′(z) = −3e^(−z/7).\n\nEntwurf 1: D₁(z) = 21e^(−z/7 + c)\nD₁(0) = 21eᶜ = 29, also **c = ln(29/21) ≈ 0,323**.\nD₁′(z) = −3eᶜ · e^(−z/7) = −(29/7) · e^(−z/7). Die Konstante im Exponenten wirkt als Faktor eᶜ = 29/21 vor dem ganzen Term, also wird auch jede Steigung mit diesem Faktor multipliziert.\n\nEntwurf 2: D₂(z) = 21e^(−z/7) + 8\nD₂(0) = 29 und D₂′(z) = −3e^(−z/7), weil der konstante Summand beim Ableiten wegfällt.\n\n**Nur Entwurf 2 erfüllt die ganze Vorgabe**: Er hat die richtige Startbreite und bei jeder Einstellung dieselbe Steigung wie vorher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nDie Prüfung **„Wie schnell wird der Weg auf der Karte schmaler?“** ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast $a=e^{-1/2}$ aus $B'(z)=\\ln(a)\\cdot B(z)$ hergeleitet, den Verlust von etwa 14,95 Bildpunkten berechnet und den Unterschied zur momentanen Steigung richtig erklärt. |\n| **B** | 3 / 3 | Du hast die Grenze $6\\ln(3{,}6)$ bestimmt, ihren Ausschluss begründet und beide Vergleiche sauber getrennt: Bei gleicher Breite verliert $Q$ immer doppelt so viel. |\n| **C** | 3 / 3 | Du hast $b=-2$ und $d=62$ aus gleicher Steigung und gleicher Breite gewonnen, die Ableitung begründet und die 54 Bildpunkte angegeben. |\n| **D** | 3 / 3 | Du hast $c=\\ln(29/21)$ bestimmt und gezeigt, dass die Konstante im Exponenten alle Steigungen skaliert, der äußere Summand dagegen nicht. |\n\n**Zum Vergleich mit der Musterlösung:** In B betrachtet sie das Verhältnis der Verluste, $\\tfrac{18}{5}e^{-z/6}$. Es fällt streng und erreicht genau an der Grenze den Wert 1. Du hast stattdessen die Ungleichung direkt nach $z$ aufgelöst, was genauso gut ist. In den anderen Teilen stimmt dein Weg im Wesentlichen mit ihr überein.\n\nAls Nächstes folgt **„Periodische Realsituationen mit Sinus- und Kosinusfunktionen modellieren und Modelle variieren“**.\n\nWollen wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und etwas nachfragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Periodische Realsituationen mit Sinus- und Kosinusfunktionen modellieren und Modelle variieren\n\nEs geht darum, aus der Beschreibung einer Auf-und-ab-Bewegung eine Funktion zu machen, sie zu zeichnen, im Zusammenhang zu deuten und anzupassen, wenn sich die Annahmen ändern.\n\n**Zum Einstieg:** Ein Hocker auf einem Kinderkarussell bewegt sich im Modell sinusförmig auf und ab.\n\n- Wenn deine Uhr startet, passiert der Sitz **aufwärts** die mittlere Höhe von 46 cm.\n- Er kommt höchstens 9 cm über diese Mitte.\n- Für eine ganze Schwingung braucht er 28 s.\n\nGesucht ist eine Funktion H(t), die die Sitzhöhe in cm nach t Sekunden angibt.\n\n**Was ist deine erste Idee: Wie sieht der Term aus, und was bedeuten die einzelnen Zahlen darin?**\n\nEin halber Ansatz reicht völlig. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir es zusammen am Beispiel durch. Und falls du zu diesem Ziel früher schon Aufgaben gelöst hast, schreib kurz dazu, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ecd13e54-ab0e-550f-9400-66e13306635d"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee ist H(t) = 46 + 9·sin(2π/28 · t): 46 cm ist die mittlere Höhe, 9 cm die Amplitude, und 2π/28 sorgt dafür, dass eine Schwingung 28 s dauert. Sinus passt, weil der Sitz bei t = 0 gerade aufwärts durch die Mitte geht.",
+   "coach": [
+    "**Das stimmt vollständig.** Du hast alle drei Zahlen richtig gedeutet und auch begründet, warum der Sinus passt: Start in der Mitte, Bewegung nach oben. Kürzer kannst du auch H(t) = 46 + 9·sin(πt/14) schreiben.\n\nJetzt eine neue Situation, in der du auch zeichnen, deuten und das Modell verändern sollst:\n\n**Der Kopf beim Nicken**\nEin Spielzeugvogel nickt im Modell sinusförmig. Zu Beginn ist sein Schnabel am tiefsten, 24 mm über dem Tisch. Er schwingt um die Höhe 34 mm und nickt alle 16 s einmal.\n\n1. Gib einen exakten Term für die Höhe des Schnabels an und begründe ihn.\n2. Zeichne den Graphen für eine Periode, gern als Foto deiner Skizze. Du kannst auch fünf Punkte im Abstand einer Viertelperiode ab dem Start angeben und den Verlauf dazwischen beschreiben.\n3. Was passiert mit dem Schnabel zwischen t = 8 s und t = 12 s?\n4. Der Vogel schlägt nun nur noch halb so weit aus, bei gleichem Takt und gleicher Mitte. Was ändert sich am Term, und was bedeutet das für den höchsten und tiefsten Stand?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Term:** H(t) = 34 − 10·cos(πt/8) (t in s, H in mm)\n\n- Die Mitte ist 34 mm.\n- Die Amplitude ist 34 − 24 = 10 mm.\n- Die Periode ist 16 s, also steht im Argument 2π/16 · t = πt/8.\n- Ich nehme einen Kosinus mit Minus, weil der Schnabel bei t = 0 am tiefsten ist.\n\nProbe: H(0) = 34 − 10 = 24 ✓\n\n**2. Graph (fünf Punkte, alle 4 s):**\n\n| t in s | 0 | 4 | 8 | 12 | 16 |\n|---|---|---|---|---|---|\n| H in mm | 24 | 34 | 44 | 34 | 24 |\n\nDer Graph startet im Tiefpunkt, steigt bis t = 4 s zur Mitte, wo er am steilsten ist, und erreicht bei t = 8 s flach den Hochpunkt. Danach fällt er durch die Mitte bei t = 12 s wieder zum Tiefpunkt bei t = 16 s. Zwischen den Punkten ist es eine glatte Welle ohne Ecken.\n\n**3. Zwischen t = 8 s und t = 12 s:** Der Schnabel bewegt sich vom höchsten Stand (44 mm) abwärts bis zur mittleren Höhe (34 mm). Am Anfang ist er fast in Ruhe und wird dann immer schneller. Bei t = 12 s ist er am schnellsten.\n\n**4. Halber Ausschlag:** Nur die Amplitude ändert sich von 10 auf 5:\nH(t) = 34 − 5·cos(πt/8)\n\nDer höchste Stand ist dann 39 mm statt 44 mm, der tiefste 29 mm statt 24 mm. Mitte und Takt bleiben gleich, also werden Hoch- und Tiefpunkte zu denselben Zeiten erreicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig.**\n\n- **Term:** Mitte, Amplitude und Periode sind sauber begründet, und der Minus-Kosinus passt genau zum Start im Tiefpunkt.\n- **Graph:** Die fünf Punkte stimmen. Auch der Verlauf ist gut beschrieben: flach an Hoch- und Tiefpunkten, am steilsten in der Mitte.\n- **Deutung:** Von t = 8 s bis 12 s sinkt der Schnabel von 44 mm auf 34 mm und wird dabei immer schneller. Genau genommen ruht er bei t = 8 s nur für einen Augenblick.\n- **Variation:** Du hast nur die Amplitude halbiert und die Folgen richtig benannt: 29 mm bis 39 mm bei gleicher Mitte und gleichem Takt.\n\nZusammen mit deinem Sinusmodell für den Hocker ist das Lernziel **erreicht und gespeichert**. Du kannst periodische Vorgänge mit Sinus und Kosinus modellieren, darstellen, deuten und anpassen.\n\nAls Nächstes käme **„Trigonometrische Gleichungen lösen“**. Damit kannst du zum Beispiel berechnen, *wann* der Schnabel eine bestimmte Höhe erreicht.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum Modellieren?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecd13e54-ab0e-550f-9400-66e13306635d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecd13e54-ab0e-550f-9400-66e13306635d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Trigonometrische Gleichungen lösen\n\nBisher hast du zu einem Zeitpunkt die Höhe berechnet. Jetzt geht es umgekehrt: Die Höhe ist vorgegeben, und du suchst **alle** passenden Stellen. Wegen der Wiederholung sind das meist unendlich viele.\n\nDas Werkzeug dafür ist der Einheitskreis. Den Winkel x misst du im Bogenmaß von der positiven waagerechten Achse aus gegen den Uhrzeigersinn. **sin(x) ist die Höhe** des Punkts auf dem Kreis, cos(x) seine waagerechte Koordinate.\n\n**Dein erster Versuch:** Löse für alle reellen x\n\n$$\\sin(x)=\\frac{\\sqrt2}{2}$$\n\nDu darfst verwenden, dass sin(π/4) = √2/2 ist.\n\n- Welche Punkte auf dem Einheitskreis haben diese Höhe?\n- Wie schreibst du alle Lösungen auf?\n\nBeschreib einfach, was du dir überlegst, gern auch mit Skizze. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ecd13e54-ab0e-550f-9400-66e13306635d",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecd13e54-ab0e-550f-9400-66e13306635d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Höhe ist der y-Wert auf dem Einheitskreis. Ich suche also die Punkte, in denen die waagerechte Gerade y = √2/2 den Kreis schneidet. Das sind zwei:\n\n- **Rechts oben:** x = π/4, das ist vorgegeben.\n- **Links oben:** der an der senkrechten Achse gespiegelte Punkt. Er hat dieselbe Höhe, also ist x = π − π/4 = 3π/4.\n\nNach einer vollen Umdrehung (2π) ist man wieder am selben Punkt. Deshalb sind alle Lösungen:\n\n**x = π/4 + 2πk** oder **x = 3π/4 + 2πk**, mit k ∈ ℤ\n\nKurze Probe: sin(3π/4) = sin(π − π/4) = sin(π/4) = √2/2 ✓",
+   "coach": [
+    "**Richtig, und vollständig.** Du hast beide Kreispunkte gefunden, den zweiten mit der Spiegelung an der senkrechten Achse begründet und zu jedem die Periode 2πk ergänzt.\n\nJetzt kommen der Kosinus, ein veränderter innerer Winkel und zwei Sonderfälle dazu:\n\n**Zwei Spuren auf dem Kreis**\n\n1. Löse exakt für alle reellen x:\n$$\\cos(3(x+7))=-\\frac{\\sqrt2}{2}$$\nBeschreibe dabei, wo die Treffer für den inneren Winkel u = 3(x+7) am Einheitskreis liegen. Du darfst cos(3π/4) = −√2/2 verwenden.\n\n2. Wie viele verschiedene Treffer für u gibt es je Umlauf, wenn rechts stattdessen **−1** steht? Und bei **−5/4**? Begründe am Kreis."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecd13e54-ab0e-550f-9400-66e13306635d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. cos(3(x+7)) = −√2/2**\n\nIch setze u = 3(x+7). Der Kosinus ist der waagerechte Wert am Einheitskreis, also suche ich die Schnittpunkte der senkrechten Geraden bei −√2/2 mit dem Kreis. Das sind zwei Punkte auf der linken Seite:\n\n- **Links oben:** u = 3π/4 + 2πk\n- **Links unten** (an der waagerechten Achse gespiegelt): u = −3π/4 + 2πk, das ist dasselbe wie 5π/4 + 2πk\n\nDann löse ich nach x auf, also erst durch 3 teilen und dann 7 abziehen. Dabei wird auch die 2πk durch 3 geteilt:\n\n**x = π/4 − 7 + (2π/3)·k** oder **x = 5π/12 − 7 + (2π/3)·k**, mit k ∈ ℤ\n\nProbe: 3·(π/4 − 7 + 7) = 3π/4 ✓ und 3·(5π/12) = 5π/4 ✓\n\n**2. Sonderfälle**\n\n- **Rechts −1:** Es gibt **einen** Treffer je Umlauf. Die senkrechte Gerade bei −1 berührt den Kreis nur ganz links im Punkt (−1 | 0), also u = π + 2πk. Die beiden Punkte von oben und unten fallen hier zusammen.\n- **Rechts −5/4:** Es gibt **keinen** Treffer. −5/4 liegt links außerhalb des Kreises, weil der Radius 1 ist und der Kosinus deshalb nur Werte von −1 bis 1 annimmt. Die Gleichung hat also keine Lösung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.**\n\n- **Beide Lösungsfamilien:** Die Kreispunkte sind sauber gespiegelt, und du hast auch die Periode durch 3 geteilt. Genau das wird oft vergessen.\n- **Rechts −1:** Es gibt einen Treffer, weil beide Punkte bei u = π zusammenfallen.\n- **Rechts −5/4:** Es gibt keine Lösung, weil der Wert außerhalb von −1 bis 1 liegt.\n\nZusammen mit deiner Sinusgleichung ist **„Trigonometrische Gleichungen lösen“ erreicht und gespeichert**.\n\nAls Nächstes käme **„Periodische Prozesse modellieren“**. Dabei stellst du Modelle aus Messdaten auf, zum Beispiel für Gezeiten, und beurteilst, wie gut sie passen und wo ihre Grenzen liegen.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu den Gleichungen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ecd13e54-ab0e-550f-9400-66e13306635d",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ecd13e54-ab0e-550f-9400-66e13306635d",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden Lernziele von heute sind gespeichert.\n\nWenn du weitermachen willst und dieser Zugang abgelaufen ist (er gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach neu „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Periodische Prozesse modellieren\n\nDie Leitfrage dazu: **Wann reicht das Wasser unter dem Kiel?** Wenn du Ebbe und Flut als Sinus- oder Kosinuskurve beschreibst, kannst du abschätzen, in welchem Zeitfenster ein Schiff fahren kann.\n\n**Die Situation:** An einer festen Stelle im Hafen wird die Wassertiefe gemessen.\n\n- Bei Stunde 6 ist Hochwasser mit 8 m Tiefe.\n- Das nächste Hochwasser folgt bei Stunde 18, wieder mit 8 m.\n- Dazwischen liegt ein Niedrigwasser mit 2 m.\n\nWir nehmen zunächst an, dass sich die Tiefe wie eine gleichmäßige Kosinuswelle ändert:\n\n$$H(t)=d+a\\cdot\\cos\\big(b\\,(t-c)\\big)$$\n\nDabei ist t die Zeit in Stunden und H(t) die Tiefe in Metern.\n\n**Dein erster Versuch:** Wie groß sind d, a, b und c, und wie liest du jeden Wert aus den Messdaten ab?\n\nEine erste Idee reicht. Wenn dir das Modell neu ist, erkläre ich es dir an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "909d8b16-5156-528b-a300-d9aee5405ba0"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n- **d** ist die Mittellinie, also der Durchschnitt aus Hoch- und Niedrigwasser: d = (8 + 2) / 2 = **5** (in m).\n- **a** ist die Amplitude, also die halbe Differenz: a = (8 − 2) / 2 = **3** (in m).\n- **b** kommt aus der Periode. Von Hochwasser zu Hochwasser sind es 18 − 6 = 12 Stunden, also b = 2π / 12 = **π/6** (pro Stunde).\n- **c** ist die Verschiebung. Der Kosinus hat sein Maximum, wenn das Argument 0 ist, und das erste Hochwasser ist bei t = 6, also **c = 6**.\n\nDamit: H(t) = 5 + 3 · cos(π/6 · (t − 6))\n\nProbe:\n- H(6) = 5 + 3 · cos(0) = 8\n- H(12) = 5 + 3 · cos(π) = 2\n- H(18) = 5 + 3 · cos(2π) = 8\n\nDas passt. Dass das Niedrigwasser genau bei t = 12 liegt, stand nicht in den Daten. Es folgt aus der Annahme, dass es eine gleichmäßige Kosinuswelle ist.",
+   "coach": [
+    "Das ist vollständig richtig: alle vier Parameter sind sauber aus den Daten hergeleitet, und deine Probe passt. Besonders gut ist dein letzter Satz. Die 2 m waren gemeldet, der Zeitpunkt t = 12 dagegen kommt nur aus der Annahme einer gleichmäßigen Welle.\n\nJetzt geht es darum, was das Modell aussagt und wie weit man ihm trauen kann. Arbeite mit deiner Funktion H(t).\n\n**a) Zeitfenster:** Ein kleines Boot braucht einschließlich Sicherheitsabstand mindestens **3,5 m** Wassertiefe. In welchen Zeiten zwischen t = 0 und t = 24 kann es an dieser Stelle fahren? Zeig, wie du darauf kommst.\n\n**b) Modellprüfung:** Bei **t = 8** wird zusätzlich eine Tiefe von **6,9 m** gemessen, auf 0,1 m gerundet. Das Modell soll auf **0,3 m** genau sein. Besteht es diese Prüfung? Begründe, und nenne eine Annahme des Modells, die du überprüfen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zeitfenster**\n\nIch setze H(t) ≥ 3,5:\n\n5 + 3 · cos(π/6 · (t − 6)) ≥ 3,5, also cos(π/6 · (t − 6)) ≥ −0,5\n\nDer Kosinus ist mindestens −0,5, wenn das Argument zwischen −2π/3 und 2π/3 liegt, plus Vielfache von 2π. Mit 6/π multipliziert heißt das −4 ≤ t − 6 ≤ 4, jeweils alle 12 Stunden wieder.\n\nAlso kann das Boot **von t = 2 bis t = 10 und von t = 14 bis t = 22** fahren.\n\nProbe: H(2) = 5 + 3 · cos(−2π/3) = 3,5. Bei t = 0 und t = 24 sind es nur 2 m, diese Ränder gehören also nicht dazu.\n\n**b) Modellprüfung**\n\nH(8) = 5 + 3 · cos(π/3) = 6,5 m\n\nDie Abweichung zur Messung ist 6,9 − 6,5 = 0,4 m. Wegen der Rundung liegt der wahre Wert zwischen 6,85 m und 6,95 m, die Abweichung also zwischen 0,35 m und 0,45 m. Das ist in jedem Fall mehr als 0,3 m, **das Modell besteht die Prüfung nicht**.\n\nÜberprüfen würde ich die Annahme, dass die Welle gleichmäßig ist, also Steigen und Fallen je 6 Stunden dauern. Dazu würde ich messen, wann das Niedrigwasser wirklich eintritt. Wenn es nicht bei t = 12 liegt, passt eine einfache Kosinuskurve nicht, und auch die Zeitfenster aus a) wären unsicher.",
+   "coach": [
+    "**Beides ist richtig.** Bei a) hast du die Zeitfenster sauber aus der Ungleichung hergeleitet, beide Perioden erfasst und die Ränder geprüft. Bei b) hast du die Rundung korrekt berücksichtigt: Selbst im günstigsten Fall beträgt die Abweichung 0,35 m.\n\nEine kleine Ergänzung: Weil das Modell die Prüfung schon bei t = 8 nicht besteht, solltest du den Zeitfenstern aus a) bereits jetzt nicht auf die Minute trauen, egal wann das Niedrigwasser tatsächlich eintritt. Deine vorgeschlagene Messung hilft dann, die Ursache zu finden.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Periodische Prozesse modellieren“**, und es ist als gemeistert gespeichert. Du hast die Parameter aus Messdaten bestimmt, die Annahme dahinter erkannt, das Modell im Kontext gedeutet und seine Grenzen beurteilt.\n\nAls Nächstes käme **„Modell gezielt anpassen“**. Passt es, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zu den Gezeiten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "56fba457-ab98-5b96-963e-ec284458c17f",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modell gezielt anpassen\n\nDie Idee dahinter: Wenn sich in der Situation etwas ändert, baust du das Modell nicht neu. Du änderst **gezielt** die passende Stelle und begründest, was dabei gleich bleibt.\n\nWir nehmen dein Hafenmodell als Ausgangspunkt:\n\n$$H(t)=5+3\\cos\\left(\\tfrac{\\pi}{6}\\,(t-6)\\right)$$\n\nBetrachte die beiden folgenden Änderungen **getrennt voneinander**, jeweils ausgehend von diesem Modell:\n\n**a) Ausbaggern:** Der Grund an der Messstelle wird um 1 m tiefer ausgebaggert. Die Gezeiten selbst bleiben wie bisher.\n\n**b) Späterer Eintritt:** An einer anderen Stelle verläuft die Tide genauso, aber jedes Ereignis tritt auf derselben Uhr 1,5 Stunden später ein.\n\nGib jeweils das neue Modell an. Begründe, welchen Parameter du änderst und warum die anderen gleich bleiben, und prüfe deine Änderung an einem passenden Zeitpunkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ausbaggern**\n\nIch ändere nur **d**, von 5 auf 6:\n\nH_a(t) = 6 + 3 · cos(π/6 · (t − 6))\n\nWenn der Grund 1 m tiefer liegt, ist die Tiefe zu jeder Zeit um 1 m größer, die ganze Kurve rutscht also nach oben.\n\n- **a = 3** bleibt, weil Hoch- und Niedrigwasser beide um 1 m steigen (9 m und 3 m) und ihr Abstand weiter 6 m ist.\n- **b = π/6** und **c = 6** bleiben, weil sich an den Gezeiten zeitlich nichts ändert.\n\nProbe beim Niedrigwasser t = 12: H_a(12) = 6 + 3 · cos(π) = 3 m, vorher waren es 2 m. Das passt.\n\n**b) Späterer Eintritt**\n\nIch ändere nur **c**, von 6 auf 7,5:\n\nH_b(t) = 5 + 3 · cos(π/6 · (t − 7,5))\n\nJedes Ereignis kommt 1,5 Stunden später, die Kurve wird also nach rechts verschoben. In der Klammer heißt das t − 1,5 statt t, also t − 1,5 − 6 = t − 7,5.\n\n- **d = 5** und **a = 3** bleiben, weil die Tiefen bei Hoch- und Niedrigwasser gleich sind.\n- **b = π/6** bleibt, weil die Periode weiter 12 Stunden ist.\n\nProbe beim Hochwasser: H_b(7,5) = 5 + 3 · cos(0) = 8 m, also genau der Wert, den das alte Modell bei t = 6 hatte. Beim alten Zeitpunkt ist H_b(6) = 5 + 3 · cos(−π/4) ≈ 7,1 m, das Wasser steigt dort noch. Das passt zu „später“.",
+   "coach": [
+    "**Beide Anpassungen sind richtig und vollständig begründet.** Du hast jeweils genau den passenden Parameter geändert, erklärt, warum die übrigen gleich bleiben, und mit einem geeigneten Zeitpunkt geprüft. Die zusätzliche Probe bei t = 6 in b) zeigt gut, dass die Verschiebung in die richtige Richtung geht.\n\nOffen ist noch, ein Modell an **neue Bedingungen** anzupassen, bei denen du nicht sofort siehst, welche Zahl sich wie ändert.\n\n**Nächste Aufgabe:** Starte wieder mit\n\n$$H(t)=5+3\\cos\\left(\\tfrac{\\pi}{6}\\,(t-6)\\right)$$\n\nIn einer anderen Bucht sind Hochwasser (8 m) und Niedrigwasser (2 m) gleich hoch, und ein Hochwasser ist ebenfalls bei t = 6. Dort wird nach diesem Hochwasser die mittlere Tiefe von 5 m aber erstmals bei **t = 10** erreicht.\n\n**a)** Passe das Modell an. Begründe, was sich ändert und was gleich bleibt, und prüfe dein Ergebnis.\n\n**b)** Zusätzlich zur Mindesttiefe von **3,5 m** gilt jetzt: Das Boot darf nur **zwischen t = 7 und t = 20** fahren. Wann kann es in dieser Bucht fahren?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Modell anpassen**\n\nVom Hochwasser bis zum ersten Erreichen der mittleren Tiefe vergeht eine Viertelperiode. Das sind hier 10 − 6 = 4 Stunden, also ist die Periode 4 · 4 = 16 Stunden (vorher 12). Damit ändert sich nur **b**:\n\nb = 2π / 16 = **π/8**\n\nH(t) = 5 + 3 · cos(π/8 · (t − 6))\n\n- **d = 5** und **a = 3** bleiben, weil Hoch- und Niedrigwasser gleich sind.\n- **c = 6** bleibt, weil bei t = 6 weiterhin Hochwasser ist.\n\nProbe:\n- H(10) = 5 + 3 · cos(π/2) = 5\n- H(14) = 5 + 3 · cos(π) = 2 (Niedrigwasser)\n- H(22) = 5 + 3 · cos(2π) = 8 (nächstes Hochwasser)\n\nDabei nehme ich weiter an, dass es eine gleichmäßige Kosinuswelle ist.\n\n**b) Zeitfenster**\n\n5 + 3 · cos(π/8 · (t − 6)) ≥ 3,5, also cos(π/8 · (t − 6)) ≥ −0,5\n\nDas gilt für −2π/3 ≤ π/8 · (t − 6) ≤ 2π/3, also −16/3 ≤ t − 6 ≤ 16/3, jeweils alle 16 Stunden wieder.\n\nDie Tiefe reicht also von t = 2/3 bis t = 11⅓ und von t = 16⅔ bis t = 27⅓.\n\nMit der Bedingung 7 ≤ t ≤ 20 bleibt:\n\n- **von t = 7 bis t = 11⅓** (bis 11:20 Uhr)\n- **von t = 16⅔ bis t = 20** (ab 16:40 Uhr)\n\nDie Grenzen 7 und 20 zähle ich dabei mit.\n\nProbe: H(7) ≈ 7,8 m und H(20) ≈ 7,1 m reichen aus. H(11⅓) = H(16⅔) = 3,5 m, und dazwischen ist es bei t = 14 mit 2 m zu flach.",
+   "coach": [
+    "**Alles richtig.** In a) hast du aus der Viertelperiode die neue Periode und damit b bestimmt, begründet, warum a, c und d bleiben, und mit drei Zeitpunkten geprüft. In b) hast du die neuen Zeitfenster berechnet und korrekt mit der zusätzlichen Bedingung 7 ≤ t ≤ 20 geschnitten.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Modell gezielt anpassen“**, und es ist als gemeistert gespeichert.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wann trifft der Strahl den rechten Beetstreifen?“** mit maximal 15 Punkten. Sie läuft wie eine Klassenarbeit: Du siehst alle Teile auf einmal, arbeitest ohne Hinweise und gibst einmal vollständig ab. Halte Papier und Stift bereit, weil auch eine Kurve dazugehört.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zu den angepassten Modellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wann trifft der Strahl den rechten Beetstreifen?\n\n**Prüfungsaufgabe, maximal 15 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer vollständigen Abgabe ab, getippt oder als gut lesbares Foto.\n\n---\n\nEin Wasserstrahl schwenkt im Modell sinusförmig über eine Messleiste am Saatbeet. Die Position in Zentimetern wird nach rechts größer, $t$ ist die Zeit in Sekunden.\n\n**A.** Den rechten Umkehrpunkt bei $83\\,\\mathrm{cm}$ erreicht der Strahl zu den Zeiten $17$ und $53$ unmittelbar nacheinander, den linken dazwischen bei $29\\,\\mathrm{cm}$. Welche Positionsfunktion passt zu diesen Daten? Die Zeiten gelten als exakt. Verwende die abgelesenen Positionen als Nennwerte. Gib den Term an und zeichne die Kurve zwischen den beiden rechten Umkehrpunkten. Eine Beschreibung mit Zeitmarken genügt. Begründe den Start deiner Kurve.\n\n**B.** Alle Positionsablesungen haben einen möglichen Fehler von höchstens $0{,}5\\,\\mathrm{cm}$. Unabhängige Kontrollwerte sind $56{,}3\\,\\mathrm{cm}$ bei $t=26$ und $57{,}8\\,\\mathrm{cm}$ bei $t=44$. Taugt dein Modell mit den gewählten Nennwerten für eine Vorhersage auf einen Zentimeter genau an beiden Stellen? Begründe das für jede Messung. Was bleibt über die Zeiten dazwischen offen?\n\n**C.** Für die Planung wird weiter das Nennmodell verwendet. Der rechte Beetstreifen beginnt bei $74\\,\\mathrm{cm}$. Bestimme alle Zeitfenster, in denen der Strahl den Streifen einschließlich Rand trifft, für alle Wiederholungen, auch vor $t=0$. Beschreibe am Einheitskreis die Randpunkte und erkläre, welche Zeit zwischen ihnen zählt. Wann darf die Zugabe von Dünger für $5\\,\\mathrm{s}$ je Fenster spätestens beginnen, damit der gesamte Dünger auf dem Streifen ankommt? Gib die Zeiten exakt oder auf Zehntelsekunden gerundet an.\n\n**D.** Ein Auswerter rechnet für die Mitte $\\arccos(0)=\\pi/2$ und zählt deshalb einen Besuch. Stelle für einen vollständigen Schwenk von $17\\le t<53$ zusammen, welche Positionen wie oft vorkommen, auch außerhalb der beiden Umkehrpunkte. Begründe deine Zählung. Erkläre den Fehler in der Rechnung und gib die fehlende Besuchszeit für die Mitte an.\n\n**E.** Künftig soll der Strahl bei jedem Besuch genau $18\\,\\mathrm{s}$ auf demselben rechten Streifen bleiben. Beide Umkehrpositionen bleiben gleich, der rechte Umkehrpunkt soll weiterhin bei $t=17$ liegen. Stelle das neue Modell auf und begründe, welche einzelne Einstellung die neue Verweildauer erzeugt. Wie lange dauert nun ein ganzer Schwenk? Gib die Ergebnisse exakt oder sinnvoll gerundet an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Modell**\n\n- d = (83 + 29) / 2 = 56 (cm)\n- a = (83 − 29) / 2 = 27 (cm)\n- Periode: 53 − 17 = 36 s, also b = 2π/36 = π/18\n- c = 17 (rechter Umkehrpunkt, also Maximum)\n\n**x(t) = 56 + 27 · cos(π/18 · (t − 17))**\n\nKurve von t = 17 bis 53 (Zeit | Position in cm):\n17 | 83, 20 | 79,4, 23 | 69,5, 26 | 56, 29 | 42,5, 32 | 32,6, 35 | 29, 38 | 32,6, 41 | 42,5, 44 | 56, 47 | 69,5, 50 | 79,4, 53 | 83\n\nDie Kurve startet oben bei (17 | 83) mit waagerechter Tangente, weil der Strahl dort rechts umkehrt. Deshalb passt der Kosinus mit c = 17. Sie fällt bis (35 | 29) und steigt dann wieder bis (53 | 83).\n\n**B. Kontrollwerte**\n\nVerlangt ist eine Abweichung von höchstens 1 cm.\n\n- t = 26: x(26) = 56. Der wahre Wert liegt in [55,8; 56,8], die Abweichung ist also höchstens 0,8 cm. **Erfüllt.**\n- t = 44: x(44) = 56. Der wahre Wert liegt in [57,3; 58,3], die Abweichung ist also mindestens 1,3 cm. **Nicht erfüllt.**\n\nDas Modell taugt also nicht für beide Stellen. Nach dem Modell müssten die Positionen bei 26 und 44 gleich sein (symmetrisch zu t = 35). Die beiden Messbereiche überlappen aber nicht.\n\nFür die Zeiten dazwischen bleibt offen, wie groß die Abweichung ist. Zwei Kontrollpunkte sagen darüber nichts Sicheres, auch die Übereinstimmung bei t = 26 garantiert nichts für die Nachbarzeiten.\n\n**C. Zeitfenster (Nennmodell)**\n\n56 + 27 cos(θ) ≥ 74, also cos(θ) ≥ 2/3, mit θ = π/18 · (t − 17).\n\nAm Einheitskreis sind die Randpunkte die beiden Punkte mit x-Koordinate 2/3, bei den Winkeln ±α mit α = arccos(2/3) ≈ 0,8411. Es zählt der rechte Bogen zwischen ihnen (durch den Winkel 0), denn dort ist der Kosinus mindestens 2/3.\n\nt − 17 liegt zwischen ∓ 18α/π ≈ ∓4,819, dazu kommen Vielfache von 36:\n\n**17 − 18α/π + 36k ≤ t ≤ 17 + 18α/π + 36k, k ∈ ℤ**\n\nGerundet: **[12,2 + 36k; 21,8 + 36k]**, z. B. für k = −1: [−23,8; −14,2].\n\nEin Fenster dauert etwa 9,64 s. Die Zugabe von 5 s muss spätestens bei 21,819 − 5 = 16,819 beginnen, also **spätestens bei t ≈ 16,8 + 36k** (abgerundet). Sie darf auch nicht vor Fensterbeginn (≈ 12,19 + 36k) starten.\n\n**D. Besuche in 17 ≤ t < 53**\n\n- 83 cm: einmal (t = 17; t = 53 gehört nicht mehr dazu)\n- 29 cm: einmal (t = 35)\n- jede Position zwischen 29 und 83 cm: zweimal (einmal auf dem Weg nach links, einmal zurück)\n- Positionen unter 29 oder über 83 cm: nie, weil der Kosinus nur Werte von −1 bis 1 annimmt\n\nDer Fehler: arccos liefert nur **einen** Winkel aus [0; π]. cos(θ) = 0 gilt in einer Periode aber auch bei θ = 3π/2. Die Mitte 56 cm wird also bei t = 26 und zusätzlich bei **t = 44** besucht.\n\n**E. Neues Modell**\n\nDas Fenster soll 18 s dauern, also 9 s auf jeder Seite von t = 17. Am Rand gilt weiter θ = α, also b · 9 = α und damit b = arccos(2/3)/9 ≈ 0,0935.\n\n**x_neu(t) = 56 + 27 · cos(arccos(2/3)/9 · (t − 17))**\n\nGeändert wird nur b. d und a bleiben, weil die Umkehrpositionen gleich sind, c = 17 bleibt, weil dort weiter der rechte Umkehrpunkt liegt. Mit kleinerem b schwenkt der Strahl langsamer und bleibt länger auf dem Streifen.\n\nEin ganzer Schwenk dauert T = 2π/b = 18π/arccos(2/3) ≈ **67,2 s**.\n\nProbe: x_neu(8) = x_neu(26) = 56 + 27 · 2/3 = 74, und 26 − 8 = 18 s.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Nach meiner Einschätzung beherrschst du diese Prüfungsaufgabe, und sie ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was gelungen ist |\n|---|---|---|\n| **A** Modell und Graph | 3 / 3 | Term richtig, Kurve mit Zeitmarken vollständig beschrieben, Start am Maximum mit dem Kosinus begründet. |\n| **B** Modellprüfung | 3 / 3 | Ablesefehler bei beiden Messungen berücksichtigt, klar geurteilt und die Grenze für ungemessene Zeiten benannt. |\n| **C** Zeitfenster | 3 / 3 | Beide Randwinkel und der richtige Bogen, alle Wiederholungen, spätester Beginn bei etwa 16,8 + 36k. |\n| **D** Besuche zählen | 3 / 3 | Null, ein und zwei Treffer unterschieden, den arccos-Fehler erklärt und t = 44 ergänzt. |\n| **E** Neues Modell | 3 / 3 | b aus der Verweildauer hergeleitet, nur diese Einstellung geändert, neue Periode etwa 67,2 s. |\n\n**Kleine Anmerkung ohne Abzug:** In C ist der Fensterbeginn auf zwei Stellen 12,18 und nicht 12,19. Auf Zehntel gerundet stimmt dein Wert 12,2.\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In E erwähnt sie noch eine Alternative: Man kann alle Zeitabstände zum Gipfel bei t = 17 im Verhältnis von neuer zu alter Fensterdauer strecken, also mit 18 / 9,64 ≈ 1,87. Daraus folgt auch die neue Periode: 36 s · 1,87 ≈ 67,2 s.\n\nAls Nächstes käme **„Transformierte Sinus- und Kosinusfunktionen mit der Kettenregel ableiten“**. Passt es, wenn wir damit weitermachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+      "expectedStateVersion": 27,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "45c54f53-d8c0-5983-a03c-068aea111cdc",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 19.6
+   }
+  }
+ ]
+}

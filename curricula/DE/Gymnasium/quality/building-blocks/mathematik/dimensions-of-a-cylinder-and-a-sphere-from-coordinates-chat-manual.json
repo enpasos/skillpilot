@@ -1,0 +1,1404 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "488a1be6-aad3-5637-9bf4-67631d97ae2b",
+ "label": "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+ "title": "Maße von Zylinder und Kugel aus Koordinaten",
+ "taskId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+ "contentSha256": "sha256:793f326e953c5906e762346f07ad60755c8126584965d5305c0ab8b96f00dece",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 155,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/manual/walk-manual-transcript-155.json",
+   "finalSha256": "sha256:c144a2af8b6c7ae758a0a57b0c5aedffa0abdb72486ce707ae2b2f90a39c2641",
+   "sha256": "sha256:7a71ce7bbdb3c76743993ad7e45042be6897ee34982de42ecfe23e3763ed6786",
+   "bytes": 533131,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 19,
+   "firstGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 18
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+     "completed": true,
+     "turn": 21,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda",
+     "completed": true,
+     "turn": 24,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+     "completed": true,
+     "turn": 30,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+     "completed": true,
+     "turn": 34,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 26,
+   "conversation": 3,
+   "stoppedAtGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 27,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:35ef5a83c8453a0cf418ee6e5b97b6dee81523e6bcabb86e69e68d133f70f53e",
+    "rubricRevision": "sha256:6736daa950eb44d13185f3fa40ee96cd31558d608394bd30d05aabf56752c153",
+    "fingerprint": "sha256:6f538f70f85cfc36f9b67ad6da89e115d7c99fbdb904a1aa33c24b865c85644a",
+    "passedAt": "2026-12-25T20:23:12.146737Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 35,
+   "taskCoverage": 1,
+   "handedInTurn": 36,
+   "evaluatedInTurn": 36,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 36,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 36,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:35ef5a83c8453a0cf418ee6e5b97b6dee81523e6bcabb86e69e68d133f70f53e",
+    "rubricRevision": "sha256:6736daa950eb44d13185f3fa40ee96cd31558d608394bd30d05aabf56752c153",
+    "fingerprint": "sha256:6f538f70f85cfc36f9b67ad6da89e115d7c99fbdb904a1aa33c24b865c85644a",
+    "passedAt": "2026-12-25T20:23:12.146737Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+   "toTitle": "Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung anwenden",
+   "to": {
+    "block": "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+    "unitId": "b298cdd4-ae36-5117-9609-81fd868cb949"
+   },
+   "turn": 37,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 18,
+   "goalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 25,
+   "goalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 31,
+   "goalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 35,
+   "goalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:19:34.852Z",
+   "endedAt": "2026-12-25T20:21:00.349Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:21:00.861Z",
+   "endedAt": "2026-12-25T20:23:28.144Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c71ae268-f28e-59f0-982d-91db8f963378": "Volumen von Zylindern aus Radius und Höhe bestimmen",
+  "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda": "Volumen von Kugeln aus dem Radius bestimmen",
+  "5f548596-9bc3-532e-88a0-81d5029809e9": "Volumeninhalte von Körpern berechnen",
+  "9f9c7ece-b81c-55fa-8073-dd816d7d4778": "Oberflächeninhalte von Körpern berechnen",
+  "2a21ac3a-069c-50e4-ac22-9d03fa3d577a": "Eine Verpackung für Kugelseifen",
+  "79c4cd21-af64-5925-968e-9bc1f74cd0ad": "Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung anwenden",
+  "8cb5c712-9c58-5910-8c63-8c3736369b80": "Punkte an Ebenen spiegeln"
+ },
+ "cost": {
+  "coachUsd": 0.8599,
+  "learnerUsd": 0.1556,
+  "totalUsd": 1.0155
+ },
+ "startedAt": "2026-12-25T20:19:34.852Z",
+ "finishedAt": "2026-12-25T20:23:28.144Z",
+ "transcript": [
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Volumen von Zylindern aus Radius und Höhe bestimmen**\n\nDie Formel kennst du schon. Neu ist, dass du Radius und Höhe erst aus Koordinaten herauslesen musst, auch wenn der Zylinder schräg im Raum liegt.\n\n**Die Idee**\n\nJeder Schnitt parallel zum Boden ist derselbe Kreis mit der Fläche $\\pi r^2$. „Grundfläche mal Höhe“ ergibt\n\n$$V=\\pi r^2\\cdot h$$\n\n**Aus Koordinaten (gerader Zylinder)**\n\n- **Höhe $h$:** der Abstand der beiden Kreismittelpunkte. Das ist nicht unbedingt ein Unterschied in der $z$-Richtung.\n- **Radius $r$:** der Abstand von einem Mittelpunkt zu einem Randpunkt **desselben** Kreises.\n- **Kontrolle:** Der Radiuspfeil steht senkrecht auf der Achse.\n\n**Deine Aufgabe: Der richtige Kreis**\n\nEine zylindrische Wachsstange hat die Kreismittelpunkte $M(21\\mid14\\mid13)$ und $N(21\\mid19\\mid25)$. Auf dem Kreis um $M$ liegt $T(29\\mid14\\mid13)$. Alle Koordinaten sind in Millimetern angegeben.\n\n1. Bestimme das Volumen der Wachsstange.\n2. Begründe, welcher Abstand den Radius liefert, und prüfe seine Richtung an der Achse."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Zylindern aus Radius und Höhe bestimmen\n\nDie Idee dahinter: Ein Zylinder ist überall parallel zum Boden gleich „dick“. Deshalb gilt Volumen = Kreisfläche × Höhe, also $V=\\pi r^2 h$. Neu ist hier, dass du $r$ und $h$ aus Koordinaten im Raum gewinnst, auch wenn der Zylinder schräg liegt.\n\n**Aufgabe: Der richtige Kreis**\n\nEine zylindrische Wachsstange hat die Kreismittelpunkte $M(21\\mid14\\mid13)$ und $N(21\\mid19\\mid25)$. Auf dem Kreis um $M$ liegt $T(29\\mid14\\mid13)$. Alle Koordinaten sind in Millimetern angegeben.\n\nBestimme das Volumen und begründe, welcher Abstand den Radius liefert. Prüfe seine Richtung an der Achse.\n\nSchreib deinen Rechenweg mit kurzen Begründungen auf, auch wenn es erst ein Ansatz ist. Wenn du lieber zuerst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Höhe:** Sie ist der Abstand der beiden Kreismittelpunkte.\n$\\overrightarrow{MN}=(0\\mid5\\mid12)$, also $h=\\sqrt{0^2+5^2+12^2}=\\sqrt{169}=13$ mm.\n\n**Radius:** $T$ liegt auf dem Kreis um $M$, also ist der Abstand vom Mittelpunkt $M$ zu $T$ der Radius.\n$\\overrightarrow{MT}=(8\\mid0\\mid0)$, also $r=8$ mm.\n\n**Prüfung der Richtung:** Der Kreis liegt senkrecht zur Achse, also muss auch $\\overrightarrow{MT}$ senkrecht auf $\\overrightarrow{MN}$ stehen.\n$\\overrightarrow{MT}\\cdot\\overrightarrow{MN}=8\\cdot0+0\\cdot5+0\\cdot12=0$ ✓\n\n**Volumen:**\n$V=\\pi r^2h=\\pi\\cdot8^2\\cdot13=832\\pi\\approx2613{,}8$ mm³ (etwa 2,6 cm³)\n\n**Kontrolle:** $64\\cdot13=832$ und $832\\cdot3{,}14\\approx2612$, das passt.",
+   "coach": [
+    "Das ist vollständig richtig. Höhe, Radius und Volumen stimmen, und besonders gut ist, dass du mit dem Skalarprodukt geprüft hast, ob $\\overrightarrow{MT}$ wirklich senkrecht zur Achse steht.\n\nDamit das Lernziel sicher sitzt, drehen wir die Frage noch um:\n\n**Aufgabe: Rückwärts zum Rand**\n\nEin gerader Zylinder hat die Kreismittelpunkte $A(1\\mid2\\mid8)$ und $B(13\\mid6\\mid14)$ und das Volumen $686\\pi\\ \\mathrm{cm^3}$. Alle Koordinaten sind in Zentimetern angegeben.\n\n1. Bestimme den Radius.\n2. Gib einen Punkt $P$ auf dem Rand des Kreises um $B$ an und begründe, warum er dort liegt.\n3. Erkläre in ein bis zwei Sätzen, was $\\pi r^2$ an diesem Körper beschreibt und warum man diesen Wert mit $h$ multiplizieren darf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Radius**\nDie Höhe ist der Abstand der Mittelpunkte:\n$\\overrightarrow{AB}=(12\\mid4\\mid6)$, also $h=\\sqrt{144+16+36}=\\sqrt{196}=14$ cm.\n\n$\\pi r^2\\cdot14=686\\pi$, also $r^2=\\frac{686}{14}=49$ und damit $r=7$ cm (nur die positive Lösung, weil $r$ eine Länge ist).\n\n**2. Punkt auf dem Rand**\nIch brauche einen Vektor, der senkrecht zur Achse steht und die Länge 7 hat. Statt $\\overrightarrow{AB}$ kann ich die gekürzte Richtung $(6\\mid2\\mid3)$ nehmen.\n\nPassend ist $\\vec v=(2\\mid3\\mid-6)$:\n- $\\vec v\\cdot(6\\mid2\\mid3)=12+6-18=0$, also senkrecht zur Achse\n- $|\\vec v|=\\sqrt{4+9+36}=7$\n\nDamit ist $P=B+\\vec v=(15\\mid9\\mid8)$.\n\n$P$ liegt auf dem Rand, weil $\\overrightarrow{BP}$ senkrecht zur Achse ist (also liegt $P$ in der Ebene des Kreises um $B$) und der Abstand zu $B$ genau $r=7$ cm beträgt.\n\n**3. Erklärung**\n$\\pi r^2=49\\pi$ cm² ist der Flächeninhalt der Grundfläche und auch jedes Querschnitts senkrecht zur Achse. Weil dieser Querschnitt überall gleich groß ist und $h=14$ cm senkrecht zu ihm gemessen wird, ist das Volumen Querschnittsfläche mal Höhe: $49\\pi\\cdot14=686\\pi$ cm³ ✓",
+   "coach": [
+    "Stark gelöst, alle drei Teile stimmen:\n\n- **Radius:** Du hast aus $h=14$ cm und dem Volumen richtig auf $r=7$ cm zurückgerechnet.\n- **Randpunkt:** $P=(15\\mid9\\mid8)$ passt, und du hast beides begründet, die Senkrechte zur Achse und den Abstand 7.\n- **Deutung:** $49\\pi$ cm² ist die Fläche jedes Querschnitts senkrecht zur Achse, und die Höhe wird senkrecht dazu gemessen. Genau deshalb darf man multiplizieren.\n\nDamit ist **„Volumen von Zylindern aus Radius und Höhe bestimmen“** aus meiner Sicht gemeistert, und das ist gespeichert.\n\nAls Nächstes käme **„Volumen von Kugeln aus dem Radius bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum Zylinder?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Kugeln aus dem Radius bestimmen\n\nBeim Zylinder hast du Querschnitt mal Höhe gerechnet. Bei der Kugel ändert sich der Querschnitt, deshalb gibt es eine eigene Formel:\n\n$$V=\\tfrac43\\pi r^3 \\qquad\\text{und für die Oberfläche}\\qquad O=4\\pi r^2$$\n\nDer Radius steht beim Volumen in der dritten Potenz. Wird er verdoppelt, wachsen alle drei Raumrichtungen mit, und das Volumen wird $2^3=8$-mal so groß.\n\n**Aufgabe: Wie viele Kugeln aus einem Stück?**\n\nEine Kugel aus Wachs hat die Oberfläche $324\\pi\\,\\mathrm{cm^2}$. Das ganze Wachs wird ohne Verlust zu Kugeln mit Radius $3\\,\\mathrm{cm}$ geformt. Bestimme das ursprüngliche Volumen und die mögliche Stückzahl. Begründe die Stückzahl mit dem Verhältnis der Radien.\n\nWenn du vorher ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f548596-9bc3-532e-88a0-81d5029809e9"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ursprünglicher Radius**\n$4\\pi r^2=324\\pi$, also $r^2=81$ und $r=9$ cm (nur positiv, weil es eine Länge ist).\n\n**Ursprüngliches Volumen**\n$V=\\frac43\\pi\\cdot9^3=\\frac43\\cdot729\\,\\pi=972\\pi\\approx3053{,}6$ cm³\n\n**Stückzahl**\nDas Verhältnis der Radien ist $9:3=3$. Das Volumen wächst mit der dritten Potenz des Radius, also hat die große Kugel $3^3=27$-mal so viel Volumen wie eine kleine. Weil kein Wachs verloren geht, entstehen genau **27 Kugeln**.\n\n**Kontrolle:** Eine kleine Kugel hat $V=\\frac43\\pi\\cdot27=36\\pi$ cm³, und $27\\cdot36\\pi=972\\pi$ ✓",
+   "coach": [
+    "Alles richtig: Radius aus der Oberfläche, Volumen $972\\pi$ cm³ und 27 Kugeln, sauber über das Radienverhältnis begründet und mit Kontrolle.\n\nEin paar Fälle fehlen noch: der Radius aus Koordinaten und der Rückschluss vom Volumen auf den Radius.\n\n**Aufgabe: Die ummantelte Kugel**\n\nDie Punkte $P(2\\mid3\\mid1)$ und $Q(10\\mid7\\mid9)$ liegen auf der Oberfläche einer Kugel genau einander gegenüber. Alle Koordinaten sind in Zentimetern angegeben. Die Kugel bekommt rundum eine gleich dicke Schicht, sodass ihr Volumen danach $\\frac{27}{8}$-mal so groß ist wie vorher.\n\n1. Bestimme das ursprüngliche Volumen.\n2. Wie dick ist die Schicht?\n3. Jemand behauptet: „Dann ist auch der Radius $\\frac{27}{8}$-mal so groß.“ Erkläre, warum das nicht stimmt. Gehe dabei darauf ein, *warum* beim Kugelvolumen die dritte Potenz auftritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ursprüngliches Volumen**\n$P$ und $Q$ liegen sich genau gegenüber, also ist $\\overline{PQ}$ ein Durchmesser.\n$\\overrightarrow{PQ}=(8\\mid4\\mid8)$, also $d=\\sqrt{64+16+64}=\\sqrt{144}=12$ cm und $r=6$ cm.\n$V=\\frac43\\pi\\cdot6^3=288\\pi\\approx904{,}8$ cm³\n\n**2. Dicke der Schicht**\nNeues Volumen: $\\frac{27}{8}\\cdot288\\pi=972\\pi$ cm³\n$\\frac43\\pi R^3=972\\pi$, also $R^3=729$ und $R=9$ cm.\nDie Schichtdicke ist $R-r=9-6=3$ cm.\nKontrolle: $\\frac96=\\frac32$ und $\\left(\\frac32\\right)^3=\\frac{27}{8}$ ✓\n\n**3. Zur Behauptung**\nSie stimmt nicht: $\\frac{27}{8}$ ist der Faktor für das Volumen, der Radius wächst nur mit $\\sqrt[3]{\\frac{27}{8}}=\\frac32$. Wäre der Radius $\\frac{27}{8}$-mal so groß, dann wäre $R=20{,}25$ cm und das Volumen $\\left(\\frac{27}{8}\\right)^3\\approx38{,}4$-mal so groß.\n\nDie dritte Potenz kommt daher, dass eine größere Kugel in alle drei Raumrichtungen gleichzeitig gestreckt wird (Länge, Breite und Höhe). Wird der Radius mit $k$ multipliziert, wird jedes kleine Würfelchen, aus dem man sich die Kugel zusammengesetzt denken kann, in jeder der drei Richtungen $k$-mal so lang. Sein Volumen wird also $k\\cdot k\\cdot k=k^3$-mal so groß und damit auch das der ganzen Kugel.",
+   "coach": [
+    "Auch das ist vollständig richtig:\n\n- **Koordinaten:** Du hast $\\overline{PQ}=12$ cm als Durchmesser erkannt, halbiert und $V=288\\pi$ cm³ berechnet.\n- **Rückwärts:** Aus dem Faktor $\\frac{27}{8}$ folgt $R=9$ cm und damit eine Schicht von 3 cm.\n- **Begründung:** Der Radius wächst nur um $\\frac32$. Dein Würfelchen-Bild erklärt gut, warum beim Volumen $k^3$ entsteht: Jede der drei Richtungen wird um $k$ gestreckt.\n\nDamit ist **„Volumen von Kugeln aus dem Radius bestimmen“** aus meiner Sicht gemeistert, und das ist gespeichert.\n\nAls Nächstes käme **„Volumeninhalte von Körpern berechnen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Kugel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5f548596-9bc3-532e-88a0-81d5029809e9"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumeninhalte von Körpern berechnen\n\nHier kommen die Körper zusammen. Du prüfst zuerst, ob etwas hineinpasst, und berechnest dann, wie viel Raum frei bleibt: Innenraum minus belegte Volumina. Beim Hineinpassen reicht ein Volumenvergleich nicht, die Maße müssen in jeder Richtung stimmen.\n\n**Aufgabe: Zwei Kugeln in einer Schachtel**\n\nEine quaderförmige Schachtel hat innen die Maße $11\\,\\mathrm{cm}$, $5\\,\\mathrm{cm}$ und $6\\,\\mathrm{cm}$. Zwei Seifenkugeln haben je den Radius $2{,}5\\,\\mathrm{cm}$. Zeige, wie beide hineinpassen, und bestimme den freien Rauminhalt.\n\nDu kannst die Lage der Kugeln in Worten beschreiben, zum Beispiel über ihre Mittelpunkte. Wenn du Hilfe brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "79c4cd21-af64-5925-968e-9bc1f74cd0ad"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Aufgabe mit den zwei Kugeln kannst du ein anderes Mal angehen. Starte dafür auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nFrohe Weihnachten und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Volumeninhalte von Körpern berechnen\n\nDie Frage dahinter: Passt ein Körper in einen anderen, und wie viel Platz bleibt dann noch frei? Probier es direkt aus:\n\n**Zwei Kugeln in einer Schachtel**\n\nEine quaderförmige Schachtel hat innen die Maße $11\\,\\mathrm{cm}$, $5\\,\\mathrm{cm}$ und $6\\,\\mathrm{cm}$. Zwei Seifenkugeln haben je den Radius $2{,}5\\,\\mathrm{cm}$. Zeige, wie beide hineinpassen, und bestimme den freien Rauminhalt.\n\nSchreib deinen Rechenweg mit einer kurzen Begründung auf. Eine erste Idee reicht auch für den Anfang.\n\nWenn du lieber zuerst eine Erklärung an einem Beispiel möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "79c4cd21-af64-5925-968e-9bc1f74cd0ad"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee ist, die beiden Kugeln nebeneinander entlang der 11-cm-Seite zu legen.\n\n**Passt das?**\nJede Kugel hat den Durchmesser 2 · 2,5 cm = 5 cm.\n- Länge: 5 cm + 5 cm = 10 cm ≤ 11 cm\n- Breite: 5 cm ≤ 5 cm (passt genau)\n- Höhe: 5 cm ≤ 6 cm\n\nDie Mittelpunkte kann man z. B. bei (2,5 | 2,5 | 2,5) und (7,5 | 2,5 | 2,5) wählen. Ihr Abstand ist 5 cm, also so groß wie beide Radien zusammen. Die Kugeln berühren sich daher nur und überschneiden sich nicht.\n\n**Freier Rauminhalt**\n- Schachtel: V = 11 · 5 · 6 = 330 cm³\n- Eine Kugel: V = 4/3 · π · 2,5³ = 4/3 · π · 15,625 ≈ 65,45 cm³\n- Zwei Kugeln: 125/3 · π ≈ 130,90 cm³\n- Frei: 330 − 125/3 · π ≈ **199,10 cm³**\n\n**Kurze Kontrolle:** Eine Kugel füllt etwas mehr als die Hälfte ihres umschließenden Würfels (125 cm³), also passen die etwa 65 cm³. Frei bleibt damit ungefähr 60 % der Schachtel.",
+   "coach": [
+    "Deine Lösung stimmt vollständig: **Es passen beide Kugeln hinein, und etwa 199,10 cm³ bleiben frei.**\n\nBesonders gut gelungen:\n- Du hast alle drei Richtungen geprüft.\n- Mit den Mittelpunkten und ihrem Abstand von 5 cm hast du begründet, dass sich die Kugeln nur berühren und nicht überschneiden.\n- Du hast beide Kugelvolumina abgezogen und erst am Ende gerundet.\n- Deine Kontrolle über den umschließenden Würfel zeigt, dass die Größenordnung passt.\n\nDamit ist diese Aufgabe erledigt. Für das ganze Lernziel fehlt noch ein Teil: **bei einem Zylinder die Maße aus Koordinaten bestimmen und mit Koordinateneinheiten richtig ins Volumen umrechnen.** Dabei ist wichtig, dass ein Längenmaßstab beim Volumen anders wirkt als bei Längen.\n\nWollen wir dazu mit einer neuen Aufgabe weitermachen? Du kannst dir die Umrechnung auch vorher erklären lassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Zwei Bälle in einer Röhre**\n\nEine Verpackungsröhre ist innen ein gerader Zylinder. In einem räumlichen Koordinatensystem gilt:\n\n- Mittelpunkt des Bodens: $M(2\\mid1\\mid3)$\n- Mittelpunkt des Deckels: $N(2\\mid7\\mid11)$\n- ein Punkt auf dem Rand des Deckels: $P(5\\mid7\\mid11)$\n\nEine Koordinateneinheit entspricht $3\\,\\mathrm{cm}$. In die Röhre sollen zwei Bälle mit dem Radius $6\\,\\mathrm{cm}$.\n\n1. Bestimme Höhe und Radius des Zylinders.\n2. Begründe, ob und wie beide Bälle hineinpassen.\n3. Berechne den freien Rauminhalt **zuerst vollständig in Koordinateneinheiten** und rechne erst das Ergebnis in $\\mathrm{cm^3}$ um."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Höhe und Radius**\n\nDie Höhe ist der Abstand der Mittelpunkte M und N:\nMN = (0 | 6 | 8), also h = √(0² + 6² + 8²) = 10 LE = 30 cm\n\nDer Radius ist der Abstand von N zum Randpunkt P:\nNP = (3 | 0 | 0), also r = 3 LE = 9 cm\n\nKontrolle: NP · MN = 3·0 + 0·6 + 0·8 = 0. NP steht also senkrecht zur Achse.\n\n**2. Passen die Bälle hinein?**\n\nBallradius: 6 cm = 2 LE, Durchmesser 4 LE.\n- In der Breite: 2 LE ≤ 3 LE, ein Ball passt also in die Röhre.\n- Übereinander entlang der Achse: 4 + 4 = 8 LE ≤ 10 LE, also passen beide.\n- Nebeneinander auf gleicher Höhe ginge es nicht, weil 8 LE größer ist als der Röhrendurchmesser von 6 LE.\n\nDie Mittelpunkte lege ich auf die Achse, 2 LE und 6 LE vom Boden entfernt. Mit dem Einheitsvektor (0 | 0,6 | 0,8):\n- K₁ = M + 2 · (0 | 0,6 | 0,8) = (2 | 2,2 | 4,6)\n- K₂ = M + 6 · (0 | 0,6 | 0,8) = (2 | 4,6 | 7,8)\n\nIhr Abstand ist √(2,4² + 3,2²) = 4 LE, also genau die Summe der Radien. Die Bälle berühren sich nur. Oben bleiben 2 LE = 6 cm Luft.\n\n**3. Freier Rauminhalt**\n\nIn Koordinateneinheiten:\n- Zylinder: π · 3² · 10 = 90π VE\n- Zwei Bälle: 2 · 4/3 · π · 2³ = 64π/3 VE\n- Frei: 90π − 64π/3 = 206π/3 VE\n\nUmrechnung: 1 VE = (3 cm)³ = 27 cm³\n\n206π/3 · 27 cm³ = 1854π cm³ ≈ **5824,51 cm³**\n\nKontrolle direkt in cm: π · 9² · 30 − 2 · 4/3 · π · 6³ = 2430π − 576π = 1854π. Das passt.",
+   "coach": [
+    "Alles richtig: **Es bleiben 1854π cm³ ≈ 5824,5 cm³ frei.** Nach meiner Einschätzung beherrschst du das Lernziel **„Volumeninhalte von Körpern berechnen“**, und es ist so gespeichert.\n\nDas hast du gezeigt:\n- **Maße aus Koordinaten:** Höhe und Radius hast du korrekt bestimmt und zusätzlich geprüft, dass der Radius senkrecht zur Achse steht.\n- **Hineinpassen:** Du hast eine konkrete Lage mit Mittelpunkten angegeben und auch erklärt, warum die Bälle nicht nebeneinander liegen können.\n- **Umrechnung:** Aus Koordinateneinheiten hast du mit dem Faktor 3³ = 27 umgerechnet und das Ergebnis direkt in cm gegengeprüft.\n\nAls Nächstes passt **„Oberflächeninhalte von Körpern berechnen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Volumen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f548596-9bc3-532e-88a0-81d5029809e9",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9f9c7ece-b81c-55fa-8073-dd816d7d4778"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Oberflächeninhalte von Körpern berechnen\n\nBeim Volumen ging es darum, wie viel **in** einen Körper passt. Jetzt geht es darum, wie viel Material seine **Außenflächen** brauchen.\n\n**Eine offene Papierhülle**\n\nEine oben offene zylindrische Verpackung hat den Durchmesser $14\\,\\mathrm{cm}$ und die Höhe $16\\,\\mathrm{cm}$. Das Papier ist dünn. Bestimme ohne Verschnitt und ohne Klebelaschen den Flächenbedarf für Mantel und ganze Verpackung. Erkläre, welche Flächen du zählst.\n\nProbier es mit deiner eigenen Idee. Wenn du lieber erst eine Erklärung möchtest, zum Beispiel wie der ausgerollte Mantel aussieht, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "79c4cd21-af64-5925-968e-9bc1f74cd0ad"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Welche Flächen zähle ich?**\nDie Verpackung ist oben offen. Ich zähle also den Mantel und **eine** Kreisfläche (den Boden), aber keinen Deckel.\n\nRadius: r = 14 cm : 2 = 7 cm, Höhe: h = 16 cm\n\n**Mantel**\nAusgerollt ist der Mantel ein Rechteck. Eine Seite ist so lang wie der Kreisumfang, die andere ist die Höhe.\n- Umfang: u = 2 · π · 7 = 14π cm ≈ 43,98 cm\n- M = u · h = 14π · 16 = 224π cm² ≈ **703,72 cm²**\n\n**Boden**\nG = π · 7² = 49π cm² ≈ 153,94 cm²\n\n**Ganze Verpackung**\nO = M + G = 224π + 49π = 273π cm² ≈ **857,65 cm²**\n\n**Kontrolle:** Das Rechteck ist etwa 44 cm mal 16 cm groß, also rund 704 cm². Mit dem Boden (etwa 154 cm²) sind es rund 858 cm². Das passt.",
+   "coach": [
+    "Alles richtig: **Der Mantel braucht 224π cm² ≈ 703,72 cm², die ganze Verpackung 273π cm² ≈ 857,65 cm².**\n\nDu hast klar erklärt, warum nur der Boden und kein Deckel dazukommt, und den Mantel sauber als ausgerolltes Rechteck aus Umfang und Höhe berechnet.\n\nDamit ist diese Aufgabe erledigt. Für das ganze Lernziel fehlt noch, **bei zusammengesetzten Körpern zu entscheiden, welche Flächen außen liegen**, etwa wenn zwei verschieden breite Zylinder aufeinandergeklebt sind.\n\nWollen wir dazu mit einer neuen Aufgabe weitermachen? Ich kann dir den Fall auch vorher erklären."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Ein Sockel mit Aufsatz**\n\nEin Deko-Stück besteht aus zwei massiven Zylindern:\n\n- unten ein Sockel mit Radius $8\\,\\mathrm{cm}$ und Höhe $5\\,\\mathrm{cm}$,\n- darauf mittig ein Aufsatz mit Radius $5\\,\\mathrm{cm}$ und Höhe $9\\,\\mathrm{cm}$.\n\nDer Aufsatz ist mit seiner ganzen Grundfläche auf den Sockel geklebt. Das fertige Stück soll rundum lackiert werden, auch an der Unterseite.\n\n1. Welche Flächen werden lackiert? Begründe, was mit den Flächen an der Klebestelle passiert.\n2. Berechne die gesamten Mantelflächen und den gesamten zu lackierenden Flächeninhalt.\n3. Jemand addiert einfach die vollständigen Oberflächen beider Zylinder. Um wie viel ist das Ergebnis zu groß, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Flächen werden lackiert?**\n- die Unterseite des Sockels (Kreis mit r = 8 cm)\n- der Mantel des Sockels\n- oben auf dem Sockel nur der **Kreisring** um den Aufsatz herum\n- der Mantel des Aufsatzes\n- die Oberseite des Aufsatzes (Kreis mit r = 5 cm)\n\nAn der Klebestelle liegen zwei Kreisflächen mit r = 5 cm aufeinander: die Grundfläche des Aufsatzes und ein gleich großes Stück der Sockeloberseite. Beide liegen innen, man kommt mit Farbe nicht hin, also zählen beide nicht.\n\n**2. Berechnung**\n\nMantelflächen (M = 2πrh):\n- Sockel: 2π · 8 · 5 = 80π cm²\n- Aufsatz: 2π · 5 · 9 = 90π cm²\n- zusammen: 170π cm² ≈ **534,07 cm²**\n\nÜbrige Flächen:\n- Unterseite: π · 8² = 64π cm²\n- Kreisring: π · 8² − π · 5² = 39π cm²\n- Oberseite Aufsatz: π · 5² = 25π cm²\n\nGesamt: 170π + 64π + 39π + 25π = **298π cm² ≈ 936,19 cm²**\n\n**3. Einfach beide Oberflächen addiert**\n- Sockel: 2 · 64π + 80π = 208π cm²\n- Aufsatz: 2 · 25π + 90π = 140π cm²\n- Summe: 348π cm²\n\nDas ist um 348π − 298π = **50π cm² ≈ 157,08 cm²** zu groß. Das sind genau 2 · 25π: Die Klebefläche wurde zweimal mitgezählt, einmal beim Aufsatz (unten) und einmal beim Sockel (oben), obwohl beide verdeckt sind.\n\n**Kontrolle:** Von oben gesehen ergeben Kreisring und Deckel zusammen 39π + 25π = 64π, also genauso viel wie die Unterseite. Das passt.",
+   "coach": [
+    "Alles richtig: **170π cm² ≈ 534,07 cm² Mantelfläche, insgesamt 298π cm² ≈ 936,19 cm² zu lackieren.** Nach meiner Einschätzung beherrschst du das Lernziel **„Oberflächeninhalte von Körpern berechnen“**, und es ist so gespeichert.\n\nDas hast du gezeigt:\n- **Äußere Flächen:** Du hast den Kreisring erkannt und begründet, warum die Klebeflächen nicht zählen.\n- **Berechnung:** Mantelflächen und Kreisflächen stimmen.\n- **Fehleranalyse:** Die zu viel gezählten 50π cm² hast du richtig als die doppelt gezählte Klebefläche erklärt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Eine Verpackung für Kugelseifen“**, die Platzbedarf und Außenflächen verbindet. Du würdest sie wie in einer Klausur allein bearbeiten und einmal vollständig abgeben, Hilfen gibt es dabei nicht.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2a21ac3a-069c-50e4-ac22-9d03fa3d577a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Verpackung für Kugelseifen\n\nDas ist eine Prüfungsaufgabe mit **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen ab.\n\n---\n\nDie Werkstatt plant Verpackungen für Kugelseifen mit idealen Körpern und exakten Maßen in Zentimetern, mit den Achsen $x,y,z$ nach vorn, rechts und oben.\n\n**A.** Eine gerade zylindrische Dose mit den Kreismittelpunkten $M(24\\mid17\\mid21)$ und $N(24\\mid27\\mid45)$ fasst $4394\\pi\\,\\mathrm{cm^3}$. Im Plan fehlt der Rand des Deckels um $N$. Rekonstruiere aus den Angaben seinen Radius und die Koordinaten einer Randmarke, die dieselbe $x$-Koordinate wie der Mittelpunkt hat und höher als er liegt. Begründe, warum die Marke auf diesem Kreis liegt.\n\n**B.** Ein kugelförmiges Seifenstück hat zwei gegenüberliegende Oberflächenpunkte $U(23\\mid31\\mid37)$ und $W(29\\mid39\\mid37)$. Es erhält rundum eine gleich dicke Schicht. Allein diese Schicht enthält das $26$-Fache des ursprünglichen Volumens. Wie dick wird sie? Begründe und gib das Volumen der fertigen Kugel an.\n\n**C.** Für eine andere Bestellung kommen zwei Kugeln mit Radien $4\\,\\mathrm{cm}$ und $9\\,\\mathrm{cm}$ hintereinander auf die Achse der Dose aus A. Für weiteres Material müssen mindestens $3400\\pi\\,\\mathrm{cm^3}$ frei bleiben. Prüfe, ob beide Kugeln hineinpassen und ob genug frei bleibt. Ist die Bestellung so ausführbar? Gib auch den freien Rauminhalt an.\n\n**D.** Ein geschlossener Holzständer für die Ausstellung besteht aus zwei geraden Zylindern übereinander mit gemeinsamer Achse. Unten sind Radius und Höhe $12\\,\\mathrm{cm}$ und $14\\,\\mathrm{cm}$, oben $5\\,\\mathrm{cm}$ und $11\\,\\mathrm{cm}$. Die Berührungsflächen sind verklebt. „Verdoppeln wir alle Längen, verdoppelt sich die zu lackierende Fläche.“ Prüfe das durch Berechnen der gesamten Außenfläche vor und nach der Verdopplung, einschließlich Unterseite. Begründe, welche Flächen dazugehören, und gib die Mantelflächen zusammen für den ursprünglichen Ständer an.\n\n---\n\nDu kannst alles als Text abgeben. Jeder Teil zählt 3 Punkte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "79c4cd21-af64-5925-968e-9bc1f74cd0ad"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Radius und Randmarke** (Koordinaten in cm)\n\nMN = (0 | 10 | 24), also h = √(10² + 24²) = √676 = 26 cm\n\nV = π · r² · h: π · r² · 26 = 4394π, also r² = 169 und **r = 13 cm**\n\nDie Marke R hat dieselbe x-Koordinate wie N, also MR nicht nötig, sondern NR = (0 | a | b). Der Deckelrand liegt in der Ebene durch N senkrecht zur Achse, mit Abstand 13 von N.\n- senkrecht: 10a + 24b = 0, also a = −12/5 · b\n- Länge: a² + b² = 169, also 169/25 · b² = 169 und b = ±5\n- höher als N: b = 5, a = −12\n\n**R(24 | 15 | 50)**\n\nBegründung: NR = (0 | −12 | 5) hat die Länge 13 = r, und NR · MN = 0 − 120 + 120 = 0. R liegt also in der Deckelebene im Abstand r von N und damit auf dem Kreis. Außerdem ist 50 > 45.\n\n**B. Dicke der Schicht**\n\nU und W liegen sich gegenüber, ihr Abstand ist also der Durchmesser:\nUW = √(6² + 8² + 0²) = 10 cm, also r = 5 cm\n\nDie Schicht hat das 26-Fache des alten Volumens V. Die fertige Kugel hat also V + 26V = 27V. Das Volumen wächst mit der dritten Potenz des Radius, deshalb ist R³ = 27r³ und R = 3r = 15 cm.\n\n**Dicke: 15 − 5 = 10 cm**\n\nVolumen der fertigen Kugel: 4/3 · π · 15³ = **4500π cm³ ≈ 14137,17 cm³**\n\nKontrolle: V = 500π/3, und 27 · 500π/3 = 4500π.\n\n**C. Zwei Kugeln in der Dose**\n\nPassen:\n- quer: Die Radien 4 cm und 9 cm sind kleiner als 13 cm.\n- längs: 8 + 18 = 26 cm, das ist genau die Höhe der Dose.\n\nDie Mittelpunkte liegen auf der Achse, z. B. 4 cm und 17 cm von M entfernt. Ihr Abstand ist 13 = 4 + 9, die Kugeln berühren sich also nur. **Beide passen hinein.**\n\nFreier Raum:\n- Kugeln: 4/3 · π · (4³ + 9³) = 4/3 · π · 793 = 3172π/3 cm³\n- frei: 4394π − 3172π/3 = **10010π/3 cm³ ≈ 10482,45 cm³**\n\nVerlangt sind mindestens 3400π = 10200π/3 cm³ ≈ 10681,42 cm³. Es fehlen 190π/3 cm³ ≈ 198,97 cm³.\n\n**Die Bestellung ist so nicht ausführbar:** Die Kugeln passen zwar, aber es bleibt nicht genug frei.\n\n**D. Holzständer**\n\nAußen liegen die Unterseite des großen Zylinders, beide Mäntel, der Kreisring oben auf dem unteren Zylinder und die Deckfläche des oberen. Die beiden verklebten Kreisflächen mit r = 5 cm (Unterseite oben und das gleich große Stück darunter) sind verdeckt und zählen nicht.\n\nUrsprünglich:\n- Mäntel: 2π · 12 · 14 + 2π · 5 · 11 = 336π + 110π = **446π cm² ≈ 1401,15 cm²**\n- Unterseite: 144π\n- Ring: 144π − 25π = 119π\n- Deckfläche: 25π\n- gesamt: 446π + 144π + 119π + 25π = **734π cm² ≈ 2305,93 cm²**\n\nVerdoppelt (r = 24, h = 28 und r = 10, h = 22):\n- Mäntel: 1344π + 440π = 1784π\n- Unterseite: 576π\n- Ring: 576π − 100π = 476π\n- Deckfläche: 100π\n- gesamt: **2936π cm² ≈ 9223,72 cm²**\n\n2936π : 734π = 4. **Die Aussage ist falsch:** Die Fläche vervierfacht sich. In jeder Flächenformel werden zwei Längen multipliziert (r · r oder r · h), und beide verdoppeln sich, also 2 · 2 = 4.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du **„Eine Verpackung für Kugelseifen“**, und es ist so gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Radius und Randmarke | 3/3 | r = 13 cm aus dem Volumen und R(24 \\| 15 \\| 50). Länge und Senkrechtstehen hast du begründet. |\n| **B** Schichtdicke | 3/3 | Volumenfaktor 27, also Längenfaktor 3. Dicke 10 cm, fertiges Volumen 4500π cm³. |\n| **C** Bestellung | 3/3 | Du hast erst das Hineinpassen und dann den freien Raum geprüft: 10010π/3 cm³ sind zu wenig. |\n| **D** Holzständer | 3/3 | Die Klebeflächen hast du richtig ausgeschlossen: 734π → 2936π cm², also das Vierfache. Die Mäntel zusammen sind 446π cm². |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. Nur in A geht die Musterlösung etwas anders vor: Sie halbiert den Achsenpfeil (0 | 10 | 24), vertauscht die letzten beiden Einträge und ändert ein Vorzeichen. So entsteht direkt (0 | −12 | 5), ohne Gleichungssystem. Das geht hier auf, weil der halbe Pfeil genau die Länge 13 hat. Dein Weg funktioniert auch, wenn das nicht so ist.\n\nAls Nächstes wird **„Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung anwenden“** vorgeschlagen. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "79c4cd21-af64-5925-968e-9bc1f74cd0ad"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung anwenden\n\nDie Frage dahinter: Von einem Punkt führen viele Wege zu einer schräg liegenden Ebene. Welcher ist der kürzeste, und wie findest du ihn?\n\n**Abstand zum schrägen Spiegel**\n\nEine Lampe sitzt bei $P(6\\mid 8\\mid 8)$ vor dem Spiegel in $E:3x-4y=11$. Alle Längen sind in Zentimetern angegeben. Wo endet der kürzeste Weg zum Spiegel und wie lang ist er? Begründe, warum eine Strecke parallel zur $x$-Achse hier länger ist.\n\nÜberlege, in welche Richtung der kürzeste Weg laufen muss, und probiere dein Verfahren aus. Wenn du lieber zuerst eine Erklärung an einem Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8cb5c712-9c58-5910-8c63-8c3736369b80"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.4
+   }
+  }
+ ]
+}

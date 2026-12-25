@@ -1,0 +1,838 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "cd687ce1-45e1-53ae-a0e9-bd3b5fcb2a34",
+ "label": "uncertainty-in-position-and-momentum",
+ "title": "Die Unbestimmtheit von Ort und Impuls",
+ "taskId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+ "contentSha256": "sha256:9ec3e1516c0ed90da10e107d151073295de9c84d233c003181bf74a2c014b277",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 112,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/autopilot/walk-autopilot-transcript-112.json",
+   "finalSha256": "sha256:f509dfc44050949aa5b4a9786c02b6346033a51481ca50ce4ad66259e298b0c9",
+   "sha256": "sha256:c2385a8e58ecdfda125e7001479a645a6584dffd8fc77526e9f05897170c3622",
+   "bytes": 352569,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 50,
+   "firstGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+   "chosenBy": "backend",
+   "startedInTurn": 49
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+     "completed": true,
+     "turn": 52,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+     "completed": true,
+     "turn": 57,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 53,
+   "conversation": 11,
+   "stoppedAtGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 54,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f17fb645d90dcab5781128e871d5c8883bd89788b70133e710b4f162117fbc21",
+    "rubricRevision": "sha256:c6aa2782c53dc01b48bb664f8ae0c7e51aef6ee82a9b7400885d821257aa2c91",
+    "fingerprint": "sha256:f966043029c965da4f7d9a54695207f31bab54daf2341f6e1e4e652ec173bc82",
+    "passedAt": "2026-12-25T19:18:38.227321Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 58,
+   "taskCoverage": 1,
+   "handedInTurn": 59,
+   "evaluatedInTurn": 59,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 59,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 59,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f17fb645d90dcab5781128e871d5c8883bd89788b70133e710b4f162117fbc21",
+    "rubricRevision": "sha256:c6aa2782c53dc01b48bb664f8ae0c7e51aef6ee82a9b7400885d821257aa2c91",
+    "fingerprint": "sha256:f966043029c965da4f7d9a54695207f31bab54daf2341f6e1e4e652ec173bc82",
+    "passedAt": "2026-12-25T19:18:38.227321Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+   "toTitle": "Koinzidenznachweis einzelner Photonen",
+   "to": {
+    "block": "single-photons-at-a-beam-splitter",
+    "unitId": "23151b9a-599f-5ebc-8475-9ec00e59b4d2"
+   },
+   "turn": 59,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 49,
+   "goalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 57,
+   "goalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:16:38.218Z",
+   "endedAt": "2026-12-25T19:17:16.703Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:17:17.511Z",
+   "endedAt": "2026-12-25T19:18:43.397Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9e881b3b-68cd-5f52-819f-c2e33b5ba631": "Orts-Impuls-Unbestimmtheit",
+  "f6e5929f-d52a-42a4-a5d2-ff498ee7083f": "Orts-Impuls-Unbestimmtheit und Grenzen des Bahnbegriffs begründen",
+  "3fa17cb1-c008-541c-81e2-f7875e499510": "Der fehlende Eintrag zur Spaltöffnung",
+  "aef1e312-6a0c-5323-9202-c22ae84086f2": "Koinzidenznachweis einzelner Photonen",
+  "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb": "Welche Ortsverteilung passt zur Ausstellung?",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.5194,
+  "learnerUsd": 0.0921,
+  "totalUsd": 0.6115
+ },
+ "startedAt": "2026-12-25T19:16:38.218Z",
+ "finishedAt": "2026-12-25T19:18:43.397Z",
+ "transcript": [
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Dichten aus der Messreihe**\n\nIch nehme die relative Häufigkeit als Schätzwert für die Wahrscheinlichkeit und teile durch die Breite.\n\n- Schmaler Streifen: P₁ = 192/960 = 0,20, also ρ₁ = 0,20 / 8 nm = 0,025 nm⁻¹\n- Breiter Streifen: P₂ = 288/960 = 0,30, also ρ₂ = 0,30 / 24 nm = 0,0125 nm⁻¹\n\nDer schmale Streifen hat die doppelte Dichte, der breite aber mehr Treffer. Das passt zusammen, weil die Trefferzahl von Dichte mal Breite abhängt: Der breite Streifen ist dreimal so breit, bei halber Dichte ergibt das das 1,5-Fache an Treffern (288 = 1,5 · 192).\n\nProbe: 0,025 · 8 = 0,20 und 0,0125 · 24 = 0,30.\n\n**B. Höhe am rechten Rand**\n\nIm Streifen liegt die Wahrscheinlichkeit 1 − 0,28 = 0,72. Die Fläche unter der geradlinigen Dichte ist ein Trapez:\n\n(0,04 nm⁻¹ + h)/2 · 12 nm = 0,72\n0,04 nm⁻¹ + h = 0,12 nm⁻¹\nh = 0,08 nm⁻¹\n\nPrüfung:\n- Die Dichte steigt von 0,04 auf 0,08 nm⁻¹, ist also im ganzen Streifen positiv.\n- Fläche zerlegt: Rechteck 0,04 · 12 = 0,48, Dreieck ½ · 0,04 · 12 = 0,24, zusammen 0,72.\n- Mit dem Anteil außerhalb ergibt sich 0,72 + 0,28 = 1.\n\n**C. Negative Wellenfunktion**\n\nDie Anweisung ist falsch. Die Nachweischance ist P = ∫|ψ(x)|² dx. Weil ψ quadriert wird, ist der Beitrag auch bei negativem ψ nicht negativ. Jeder gemessene Treffer ist ein Elektron, das dort nachgewiesen wurde, und wird ganz normal mitgezählt. Beim Abziehen würden die Anteile aller Bereiche zusammen auch nicht mehr 1 ergeben.\n\nψ und −ψ kann man mit solchen Ortszählungen nicht unterscheiden, denn |−ψ|² = |ψ|². Beide sagen für jeden Streifen dieselbe Chance voraus.\n\n**D. Unterscheidung der beiden Modelle**\n\nDie bisherige Zählung erfasst nur die Fläche unter der Dichte über die ganze Breite. Spiegelt man den Verlauf, bleibt diese Fläche gleich. Beide Modelle sagen also dieselbe Trefferzahl voraus.\n\nMein Entwurf: Ich teile den Streifen in der Mitte und zähle linke und rechte Hälfte getrennt, bei gleicher Vorbereitung der Elektronen und vielen Wiederholungen.\n\nBeim ansteigenden Modell ist die linke Hälfte ein kleines Dreieck mit halber Breite und halber Höhe, also ¼ der Gesamtfläche. Rechts bleiben ¾.\n\n- Ansteigendes Modell: links zu rechts etwa 1 : 3\n- Umgekehrtes Modell: links zu rechts etwa 3 : 1\n\nBeispiel: Bei 400 Treffern im Streifen erwarte ich etwa 100 links und 300 rechts, beim umgekehrten Modell 300 links und 100 rechts. Die Zahlen schwanken zufällig, aber bei so vielen Treffern ist ein Unterschied von 200 viel größer als die übliche Schwankung. Bei nur wenigen Treffern wäre die Entscheidung unsicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du dieses Ziel, und es ist so gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A.** Dichten aus der Messreihe | 3 / 3 | $0{,}025\\,\\mathrm{nm}^{-1}$ und $0{,}0125\\,\\mathrm{nm}^{-1}$ sind richtig aus den Trefferanteilen bestimmt. Den scheinbaren Widerspruch erklärst du über die Fläche: halbe Dichte, aber dreifache Breite. |\n| **B.** Randhöhe | 3 / 3 | Der Trapezansatz liefert $h = 0{,}08\\,\\mathrm{nm}^{-1}$. Du hast ihn mit Rechteck plus Dreieck und der Gesamtwahrscheinlichkeit $1$ geprüft. |\n| **C.** Vorzeichen | 3 / 3 | Du weist das Abziehen mit $\\lvert\\psi\\rvert^2$ zurück und begründest, warum $\\psi$ und $-\\psi$ bei Ortszählungen gleich aussehen. |\n| **D.** Unterscheidende Messung | 3 / 3 | Die getrennte Zählung der Hälften mit $1:3$ gegen $3:1$ ist richtig, ebenso die Begründung, warum die Gesamtzählung nicht reicht. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Kern denselben Weg. In B rechnet sie über die mittlere Höhe $0{,}06\\,\\mathrm{nm}^{-1}$, die genau zwischen den Randhöhen liegen muss, was deiner Trapezgleichung entspricht. In D verlangt sie nur, dass beim Anstieg rechts mehr Treffer zu erwarten sind. Dein Verhältnis und der Hinweis auf zufällige Schwankungen gehen darüber hinaus.\n\nAls Nächstes käme das Thema **Orts-Impuls-Unbestimmtheit**. **Ist es okay, wenn wir damit weitermachen, oder möchtest du erst noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+      "expectedStateVersion": 29,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Orts-Impuls-Unbestimmtheit\n\nIn einem Podcast kommt eine Frage aus dem Publikum:\n\n> **Könnte ein ideales Gerät ein Elektron an genau einem Ort mit genau einem Impuls vorbereiten?**\n\n„Scharf“ heißt dabei: Bei vielen gleich vorbereiteten Elektronen kommt bei der Messung derselben Größe immer derselbe Wert heraus. Wir betrachten nur eine Raumrichtung.\n\nDu kennst schon die De-Broglie-Wellen und die Wahrscheinlichkeitsdeutung der Wellenfunktion. Damit lässt sich die Frage angehen:\n\n**Was vermutest du, und wie sieht die Welle eines Elektrons mit genau einem Impuls aus?**\n\nEine erste Idee reicht, sie muss noch nicht stimmen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest oder an dem Thema schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6e5929f-d52a-42a4-a5d2-ff498ee7083f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, das geht nicht. Ein Elektron mit genau einem Impuls p hätte nach De Broglie genau eine Wellenlänge λ = h/p, also eine unendlich lange Sinuswelle mit überall gleicher Amplitude, und dann wäre es nirgends bevorzugt, der Ort also völlig unbestimmt.",
+   "coach": [
+    "**Das passt.** Aus genau einem Impuls folgt genau eine Wellenlänge, die Welle reicht endlos weit, und kein Ort ist ausgezeichnet.\n\nEine Präzisierung: Die Wellenfunktion ist hier komplex. Du kannst sie dir als Zeiger an jedem Ort vorstellen, der sich von Ort zu Ort dreht, aber immer gleich lang bleibt. Deshalb ist |ψ|² überall gleich. Bei einer gewöhnlichen reellen Sinuskurve gäbe es dagegen Nullstellen. Außerdem ist die endlose Welle ein Grenzfall, dem wirkliche Zustände nur nahekommen.\n\nNun die andere Richtung. Für den Podcast beschreibt jemand ein räumlich begrenztes Elektron so:\n\n> „Sein Impuls ist scharf. Seine eine laufende Welle hört an beiden Enden des Pakets einfach auf.“\n\n**Passt das zusammen? Und was erwartest du bei Impulsmessungen an vielen so begrenzten, gleich vorbereiteten Elektronen?** Begründe mit den Wellenbeiträgen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das passt nicht zusammen. Eine einzige Welle mit nur einer Wellenlänge läuft endlos weiter. Wenn sie an den Enden aufhört, ist sie keine reine Welle mit λ mehr. Um so ein Paket zu bauen, muss man viele Wellen mit etwas verschiedenen Wellenlängen überlagern, die sich im Paket verstärken und außerhalb gegenseitig auslöschen.\n\nJede dieser Wellenlängen gehört nach p = h/λ zu einem anderen Impuls. Bei vielen gleich vorbereiteten Elektronen erwarte ich deshalb nicht immer denselben Messwert, sondern eine Verteilung mit einem Maximum um p₀ = h/λ₀ (λ₀ ist die Wellenlänge, die man im Paket sieht). Jede einzelne Messung liefert einen Wert, erst viele Messungen zeigen die Streuung.\n\nJe kürzer das Paket ist, desto verschiedenere Wellenlängen braucht man, also wird die Impulsverteilung breiter. Grob überlegt: In ein Paket der Länge L passen N = L/λ₀ Wellen. Damit sich eine zweite Welle am Rand merklich auslöschend verschiebt, muss sie auf L etwa eine Schwingung mehr oder weniger haben, also L/λ = N ± 1. Dann ist Δ(1/λ) ≈ 1/L und Δp = h·Δ(1/λ) ≈ h/L. Mit Δx ≈ L folgt Δx·Δp ≈ h. Kurzer Check: Für L gegen unendlich geht Δp gegen 0, das passt zur endlosen Welle von vorhin.",
+   "coach": [
+    "**Richtig, und sauber begründet. Nach meiner Einschätzung beherrschst du die Orts-Impuls-Unbestimmtheit, und das ist gespeichert.**\n\n- **Begrenzung:** Du hast erkannt, dass eine abbrechende Welle keine reine Welle mit nur einem λ mehr ist. Das Paket braucht viele Wellenbeiträge.\n- **Messwerte:** Du hast richtig zwischen der einzelnen Messung, die einen Wert liefert, und der Streuung bei vielen gleich vorbereiteten Elektronen unterschieden.\n- **Abschätzung:** Dein Weg zu Δx·Δp ≈ h ist eine gute Größenordnungsabschätzung, und der Grenzfall für große L passt.\n\nZur Einordnung: Mit Δx und Δp als Standardabweichungen lautet die exakte Schranke Δx·Δp ≥ h/(4π). Der genaue Zahlenfaktor hängt also davon ab, wie man die Breiten definiert. Deine Abschätzung liefert keine Schranke, sondern zeigt, wie beide Breiten zusammenhängen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Orts-Impuls-Unbestimmtheit und Grenzen des Bahnbegriffs begründen“.\n\n**Ist es okay, wenn wir mit der Karte weitermachen, oder möchtest du noch bei Fragen bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Orts-Impuls-Unbestimmtheit ist als beherrscht gespeichert. \n\nWenn du weitermachen möchtest und deine Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“.\n\nSchöne Weihnachtstage und bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Abschnitt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "aef1e312-6a0c-5323-9202-c22ae84086f2"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "cd687ce1-45e1-53ae-a0e9-bd3b5fcb2a34",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 31,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Orts-Impuls-Unbestimmtheit und Grenzen des Bahnbegriffs begründen\n\nEs geht darum, ob man bei einem Elektron überhaupt von einer Bahn sprechen kann, so wie bei einem geworfenen Ball.\n\n**Ein Treffer in der Mitte**\n\nEine Ausstellung zeigt auf einem fernen Schirm die Treffer hinter einem Spalt. Der Elektronenstrahl fällt gleichmäßig ein und hat kaum Querimpulsstreuung. („Querimpuls“ ist der Impulsanteil quer zur Flugrichtung, also in der Richtung, in der der Spalt den Ort begrenzt.)\n\n1. Zwei Elektronen sind genau in der Mitte gelandet. Ein Besucher meint, sie hätten dieselbe gerade Bahn genommen. Stimmt dieser Schluss? Begründe.\n2. Nun wird der Spalt weiter geöffnet, sonst bleibt alles gleich. Wie ändert sich das Bild vieler Treffer, und warum?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "aef1e312-6a0c-5323-9202-c22ae84086f2"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nein, ich glaube nicht: Derselbe Auftreffpunkt sagt nur, wo sie am Schirm angekommen sind, nicht wo sie im Spalt oder dazwischen waren, also kann man daraus keine Bahn ablesen.\n2. Bei breiterem Spalt ist der Ort quer weniger festgelegt (Δx größer), deshalb kann wegen Δx·Δp ≥ h/(4π) die Querimpulsstreuung kleiner sein, und das zentrale Maximum der vielen Treffer wird schmaler.",
+   "coach": [
+    "Beides stimmt.\n\n1. Der Punkt auf dem Schirm gibt nur den Ort beim Nachweis an. Über den Weg davor sagt er nichts.\n2. Die Kette sitzt: größeres Δx, kleinere mögliche Querimpulsstreuung, schmaleres zentrales Maximum. Das „kann“ ist gut gewählt, denn die Ungleichung allein gibt nur eine Untergrenze. Dass das Bild hier wirklich schmaler wird, liegt an der gleichmäßig ausgeleuchteten Welle am Spalt.\n\nZwei Dinge gehören noch zum Lernziel: *warum* es diese Unbestimmtheit gibt, und was sie für den Bahnbegriff bedeutet.\n\n**Elektron und Ball**\n\na) Begründe ohne die Formel, nur mit dem Wellenbild: Warum braucht ein quer eng begrenztes Wellenpaket eine größere Spanne von Querimpulsen?\n\nb) Der Besucher sagt nun: „Gut, am Schirm sieht man die Bahn nicht. Aber jedes Elektron *hat* eine exakte Bahn, die man mit besseren Geräten auch vorbereiten könnte.“ Was hältst du davon?\n\nc) Ein Elektron (m = 9,1·10⁻³¹ kg) und ein Ball (m = 0,1 kg) werden quer jeweils auf Δx = 1 µm eingegrenzt, mit der kleinstmöglichen Impulsstreuung. Das Elektron wird danach 1 µs lang beobachtet, der Ball 10 s. In beiden Fällen soll die Bahn auf 0,01 mm genau vorhersagbar sein. Für wen taugt die klassische Bahn als Näherung? Schätze mit h/(4π) ≈ 5,3·10⁻³⁵ Js ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Ein quer eng begrenztes Paket muss außerhalb eines kleinen Bereichs verschwinden. Das geht nur, wenn man viele ebene Wellen mit verschiedenen Querwellenlängen (also leicht verschiedenen Richtungen) überlagert, die sich in der Mitte verstärken und außen auslöschen. Je enger das Paket, desto größer muss die Spanne sein. Weil zu jeder Querwellenlänge nach de Broglie ein Querimpuls gehört (p = h/λ), ist dann auch die Spanne der Querimpulse größer.\n\nb) Das halte ich für falsch. Es liegt nicht an schlechten Geräten: Es gibt gar keinen Wellenzustand, der gleichzeitig einen scharfen Ort und einen scharfen Querimpuls hat, also lässt sich so etwas auch nicht vorbereiten. Für eine exakte Bahn bräuchte man aber beides.\n\nc) Kleinstmögliche Streuung: Δp = 5,3·10⁻³⁵ Js / 10⁻⁶ m = 5,3·10⁻²⁹ kg·m/s (für beide gleich).\n\nDie Unsicherheit der Position nach der Zeit t ist etwa Δv·t mit Δv = Δp/m.\n\n- Elektron: Δv = 5,3·10⁻²⁹ / 9,1·10⁻³¹ ≈ 58 m/s, Δv·t = 58 m/s · 10⁻⁶ s ≈ 5,8·10⁻⁵ m = 0,058 mm. Das ist mehr als 0,01 mm, also taugt die klassische Bahn hier nicht.\n- Ball: Δv = 5,3·10⁻²⁹ / 0,1 = 5,3·10⁻²⁸ m/s, Δv·t = 5,3·10⁻²⁷ m. Das ist viel kleiner als 0,01 mm, also ist die Bahn eine sehr gute Näherung.\n\nKurzer Check: Die anfängliche Breite von 0,001 mm liegt unter den 0,01 mm, entscheidend ist also das Auseinanderlaufen. Beim Elektron wäre die Grenze schon nach etwa 0,17 µs erreicht.",
+   "coach": [
+    "Stark gelöst. **„Orts-Impuls-Unbestimmtheit und Grenzen des Bahnbegriffs begründen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **a)** Du hast die Unbestimmtheit aus der Überlagerung von Wellen begründet und über p = h/λ mit dem Querimpuls verknüpft.\n- **b)** Du hast den Kern getroffen: Es fehlt nicht an besseren Geräten, sondern es gibt keinen solchen Zustand.\n- **c)** Die Rechnung stimmt, auch die Grenze von etwa 0,17 µs. Gut ist, dass du Anfangsbreite und Auseinanderlaufen getrennt betrachtet hast. Die klassische Bahn ist also eine Näherung, deren Brauchbarkeit von Masse, Beobachtungsdauer und geforderter Genauigkeit abhängt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Der fehlende Eintrag zur Spaltöffnung“** (12 Punkte). Du bearbeitest sie allein und gibst alle Teile zusammen ab, ohne Hinweise von mir.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der fehlende Eintrag zur Spaltöffnung\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Antwort ab.\n\n**A.** Im Laborbuch fehlt die Änderung der Spaltöffnung. Derselbe nahezu parallele Elektronenstrahl leuchtet beide Öffnungen gleichmäßig aus, der ferne Schirm bleibt stehen. In einem mittigen Streifen von $26\\,\\mathrm{mm}$ Breite liegen vor der Änderung $71\\,\\%$ aller Treffer, danach $48\\,\\%$, jeweils auf einen Prozentpunkt genau. Erschließe über die Querimpulse, ob der Spalt enger oder weiter wurde. Was sagt ein einzelner Treffer in der Mitte über die Änderung? Begründe kurz.\n\n**B.** Für einen zweiten Versuch erhält ein Team die Hälfte der gleich vorbereiteten Elektronen, ein anderes Team den Rest. Mit besseren Geräten will das erste Team bei jedem Elektron denselben exakten Ort, das zweite bei jedem denselben exakten Impuls entlang derselben Achse messen. Prüfe anhand der zugehörigen Welle, ob das Aufteilen der Elektronen diesen Plan möglich macht. Welche der beiden Messreihen müsste streuen, wenn man auf enger räumlicher Begrenzung besteht?\n\n**C.** Eine Kollegin will einen viel engeren Spalt einsetzen. Sie sagt: „Dann kenne ich den Startort fast genau. Die Linie vom Spalt zum Treffer ist dann die Bahn des Elektrons, erst der Nachweis stört sie.“ Prüfe, ob der engere Spalt sie einer exakten Bahn näher bringt. Gehe darauf ein, was er für Ort und Impuls quer zur Flugrichtung bedeutet. Nimm auch Stellung zu dem, was sie über den Nachweis sagt.\n\n**D.** Für eine Vorführung mit einem Ball reicht eine Bahnvorhersage innerhalb von $0{,}7\\,\\mathrm{mm}$. Quantenbedingt streuen am Start die Orte um weniger als $2\\,\\mathrm{\\mu m}$ und die Geschwindigkeiten um weniger als $3\\,\\mathrm{\\mu m/s}$. Die Vorführung dauert $4\\,\\mathrm s$, andere Abweichungen sind vernachlässigbar. Beurteile eine klassische Bahn für diesen Zweck. Begründe, weshalb die große Masse des Balls eine solche Näherung begünstigt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nDer Anteil im festen 26-mm-Streifen sinkt von 71 % auf 48 %. Der Unterschied ist viel größer als die Ablesegenauigkeit. Die Treffer sind danach also breiter verteilt.\n\nBeim fernen Schirm gehört zu einem Ort x auf dem Schirm ungefähr der Querimpuls p_q ≈ p·x/L. Strahl und Abstand sind gleich, also entspricht der Streifen beide Male demselben Querimpulsbereich. Danach liegen mehr Elektronen außerhalb dieses Bereichs, die Querimpulsstreuung ist also größer. Bei gleichmäßig ausgeleuchtetem Spalt heißt das, dass der **Spalt enger** geworden ist: Δx ist kleiner, und die Beugung ist breiter. Die Ungleichung Δx·Δp ≥ h/(4π) allein gibt nur eine Untergrenze, der Schluss stützt sich auf das Beugungsbild.\n\nEin einzelner Treffer in der Mitte sagt nicht, ob er vor oder nach der Änderung entstanden ist. Beides ist gut möglich (71 % bzw. 48 % für den Streifen). Die Änderung erkennt man erst an der Verteilung vieler Treffer.\n\n**B.**\nDas Aufteilen hilft nicht. Alle Elektronen sind gleich vorbereitet, also gehört zu jedem in beiden Hälften dieselbe Welle.\n- Für denselben scharfen Ort bei allen müsste die Welle eng auf eine Stelle begrenzt sein. Dafür muss man viele Wellenlängen, also viele Impulse, überlagern.\n- Für denselben scharfen Impuls bei allen bräuchte man eine einzige Wellenlänge. Diese Welle ist aber räumlich weit ausgedehnt.\n\nKeine Welle erfüllt beides. Jedes Team kann seine Größe zwar an jedem Elektron genau messen, aber nicht bei beiden kommt immer derselbe Wert heraus. Besteht man auf enger räumlicher Begrenzung, muss die **Impulsmessreihe** streuen.\n\n**C.**\nDer engere Spalt bringt sie einer exakten Bahn nicht näher. Er macht Δx quer kleiner, der Ort im Spalt ist also genauer festgelegt. Dafür wird die Querimpulsstreuung größer, und damit ist die Richtung nach dem Spalt weniger festgelegt. Für eine Bahn bräuchte man beides gleichzeitig scharf.\n\nDie Linie vom Spalt zum Treffer kann man nachträglich zeichnen. Sie zeigt aber nicht, dass das Elektron diesen Weg genommen hat. Zwischen Spalt und Schirm wird es durch eine ausgebreitete Welle beschrieben, und vorhersagen lässt sich der Treffer damit auch nicht.\n\nDass erst der Nachweis störe, stimmt als Erklärung nicht. Die Unbestimmtheit steckt schon in der Welle, die der Spalt vorbereitet, also vor jedem Nachweis. Es gibt keine exakte Bahn, die der Detektor erst kaputt macht.\n\n**D.**\n- Ortsstreuung am Start: unter 2 µm\n- Beitrag der Geschwindigkeit: unter 3 µm/s · 4 s = 12 µm\n- Zusammen, ungünstig addiert: unter 14 µm = 0,014 mm\n\nDas ist viel kleiner als 0,7 mm (etwa Faktor 50). Die klassische Bahn reicht für diesen Zweck also sehr gut.\n\nZur Masse: Aus Δx·Δp ≥ h/(4π) und Δp = m·Δv folgt Δv ≥ h/(4π·m·Δx). Bei großer m ist die unvermeidbare Geschwindigkeitsstreuung winzig. Zum Beispiel ergibt sich mit m = 0,1 kg (angenommen) und Δx = 2 µm: Δv_min ≈ 5,3·10⁻³⁵ / (0,1 · 2·10⁻⁶) ≈ 2,7·10⁻²⁸ m/s. Ort und Geschwindigkeit können also beide sehr eng festgelegt sein. Die Unbestimmtheit gilt auch für den Ball, sie fällt nur nicht ins Gewicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Der fehlende Eintrag zur Spaltöffnung“** ist nach meiner Bewertung gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Kleinerer Anteil im Streifen, also größere Querimpulsstreuung und engerer Spalt. Ein einzelner mittiger Treffer passt zu beiden Verteilungen. |\n| **B** | 3 / 3 | Beide Teams erhalten denselben Zustand, und keine Welle ist zugleich räumlich eng und hat nur eine Wellenlänge. Die Impulsreihe muss streuen. |\n| **C** | 3 / 3 | Der engere Spalt liefert keine exakte Bahn, und die Streuung gehört schon zum Zustand vor dem Nachweis. |\n| **D** | 3 / 3 | Höchstens 14 µm Streuung gegenüber 0,7 mm erlaubter Abweichung. Den Einfluss der Masse hast du über Δv erklärt. |\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Auch sie kommt in D auf 0,014 mm, also ein Fünfzigstel der Toleranz. Sie begründet die Masse knapper: Bei gleicher Impulsstreuung hat die größere Masse eine kleinere Geschwindigkeitsstreuung. Dein Zahlenbeispiel zeigt genau das. Besonders gut war in A dein Hinweis, dass die Ungleichung nur eine Untergrenze liefert und der Schluss auf dem Beugungsbild beruht.\n\nAls Nächstes käme das Thema **„Koinzidenznachweis einzelner Photonen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+      "expectedStateVersion": 33,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 16
+   }
+  }
+ ]
+}

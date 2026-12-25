@@ -1,0 +1,1090 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "4081f1c6-d5ec-56bb-b698-7a08c2918ee9",
+ "label": "choosing-a-sample-size",
+ "title": "Den Umfang einer Stichprobe planen",
+ "taskId": "2c05d746-9a53-5596-bf69-c8a242f393b8",
+ "contentSha256": "sha256:43835e446d9c2e69de0a8a0c9b033b71b4a62a2d4e66f5fc907a26cf5954ad0d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:c71f12c832126a189c09965f66ab163e8dd96818731217bdc8a48d0ed19e7cc3",
+   "sha256": "sha256:c5e7c1b727682772a8fdeeaf33f88e1f9601884def2f7bc4151670922f890a91",
+   "bytes": 716802,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 205,
+   "firstGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 204
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+     "completed": true,
+     "turn": 207,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+     "completed": true,
+     "turn": 212,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 209,
+   "conversation": 31,
+   "stoppedAtGoalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 210,
+   "newLearningSession": true,
+   "resumedAtGoalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2c05d746-9a53-5596-bf69-c8a242f393b8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba8da5f8360b774b3a51cb6ec08e0b9c8ed15fd65868e32e74a2d3cba1eaf2d5",
+    "rubricRevision": "sha256:2fecb9b05197283f4eb7f3351eb566f2815e14a2964aba340db87b1e3c6f2813",
+    "fingerprint": "sha256:8359ca158f68676ea1365f7d8feac2c807ab75ae064a8f14129c7014ad6087d6",
+    "passedAt": "2026-12-25T21:39:38.368005Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 213,
+   "taskCoverage": 1,
+   "handedInTurn": 214,
+   "evaluatedInTurn": 214,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 214,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 214,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba8da5f8360b774b3a51cb6ec08e0b9c8ed15fd65868e32e74a2d3cba1eaf2d5",
+    "rubricRevision": "sha256:2fecb9b05197283f4eb7f3351eb566f2815e14a2964aba340db87b1e3c6f2813",
+    "fingerprint": "sha256:8359ca158f68676ea1365f7d8feac2c807ab75ae064a8f14129c7014ad6087d6",
+    "passedAt": "2026-12-25T21:39:38.368005Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+   "toTitle": "Einfache geometrische Körper im Raum beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 217,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 204,
+   "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 208,
+   "goalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 213,
+   "goalId": "2c05d746-9a53-5596-bf69-c8a242f393b8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 217,
+   "goalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:37:12.892Z",
+   "endedAt": "2026-12-25T21:38:21.751Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T21:38:22.389Z",
+   "endedAt": "2026-12-25T21:40:17.825Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "77d607e0-0244-55ca-ba0f-214baa94b8de": "Konfidenzdiagramme deuten (LK)",
+  "410221ed-540c-5daf-8c42-d8dd12e9100a": "Stichprobenumfang für vorgegebene Konfidenzniveaus planen (LK)",
+  "2c05d746-9a53-5596-bf69-c8a242f393b8": "Zwei Pläne für die Fahrgastzählung",
+  "d379e28b-d9d5-5cab-b383-318e0499c0c7": "Einfache geometrische Körper im Raum beschreiben",
+  "491e0858-e977-516e-a339-1cc2f9e9690f": "Flächenformeln ebener Figuren durch Zerlegen und Ergänzen herleiten"
+ },
+ "cost": {
+  "coachUsd": 0.7062,
+  "learnerUsd": 0.1246,
+  "totalUsd": 0.8308
+ },
+ "startedAt": "2026-12-25T21:37:12.892Z",
+ "finishedAt": "2026-12-25T21:40:17.825Z",
+ "transcript": [
+  {
+   "index": 204,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konfidenzdiagramme deuten (LK)\n\nEin Konfidenzdiagramm zeigt viele Intervalle in einem Bild:\n\n- **Waagerecht** steht die mögliche Trefferwahrscheinlichkeit p, **senkrecht** ein möglicher beobachteter Anteil h.\n- Ein Punkt (p, h) gehört zum Bereich, wenn |h − p| ≤ c · √(p(1−p)/n).\n- Die beiden Randkurven bilden zusammen eine **schräg liegende Ellipse** um die Gerade h = p.\n\n**Aufgabe: Eine Höhe, zwei Senkrechte**\n\nFür n = 144 und c = 1,96 gilt in einem solchen Diagramm:\n\n| senkrechter Schnitt bei | unterer Rand h | oberer Rand h |\n|---|---|---|\n| p = 0,24 | 0,1702 | 0,3098 |\n| p = 0,50 | 0,4183 | 0,5817 |\n\nVon 144 unabhängig ausgewählten Fahrgästen haben 44 eine Monatskarte.\n\n1. Welcher der beiden Anteile p ist mit der Zählung verträglich? Erkläre, wie du im Diagramm liest.\n2. Reichen die Angaben, um beide Grenzen des Konfidenzintervalls zu bestimmen? Wie würdest du sie im Diagramm finden?\n3. Eine zweite Zählung hat n = 324 und verwendet c = 2,5. Ist ihre Ellipse enger oder weiter als die erste? Was bedeutet das für die Aussagekraft bei gleichem beobachtetem Anteil?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 124
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 205,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Konfidenzdiagramme deuten (LK)**\n\nEin Konfidenzdiagramm zeigt auf einen Blick, welche Trefferwahrscheinlichkeiten p zu einem Stichprobenergebnis passen und wie genau eine Stichprobe p eingrenzt.\n\nWaagerecht steht die mögliche Trefferwahrscheinlichkeit p, senkrecht ein möglicher beobachteter Anteil h. Zum Bereich gehören alle Punkte mit\n\n$$|h-p|\\le c\\sqrt{\\frac{p(1-p)}{n}}$$\n\nSein Rand ist eine schräg liegende Ellipse.\n\n**Aufgabe: Eine Höhe, zwei Senkrechte**\n\nFür n = 144 und c = 1,96 reicht der senkrechte Abschnitt des Bereichs\n\n| bei p | von h | bis h |\n|---|---|---|\n| 0,24 | 0,1702 | 0,3098 |\n| 0,50 | 0,4183 | 0,5817 |\n\nVon 144 unabhängig ausgewählten Fahrgästen haben 44 eine Monatskarte.\n\n1. Welcher der beiden Anteile p ist mit der Zählung verträglich?\n2. Erkläre, wie du im Diagramm liest.\n3. Reichen die Angaben, um beide Grenzen des Konfidenzintervalls zu bestimmen? Begründe.\n\nSchreib deine Überlegung in eigenen Worten, auch wenn du noch unsicher bist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Anteil in der Stichprobe:** h = 44/144 ≈ 0,3056\n\n**1.** Bei p = 0,24 reicht der Abschnitt von 0,1702 bis 0,3098. 0,3056 liegt darin (knapp unter der oberen Grenze), also ist p = 0,24 mit der Zählung verträglich. Bei p = 0,50 reicht er von 0,4183 bis 0,5817. 0,3056 liegt darunter, also ist p = 0,50 nicht verträglich.\n\n**2.** Ich gehe auf der p-Achse zu dem vermuteten p, dort senkrecht nach oben und schaue, ob mein h = 0,3056 innerhalb der Ellipse liegt. Für das Konfidenzintervall lese ich andersherum: Ich zeichne eine waagerechte Linie bei h = 0,3056. Alle p, bei denen diese Linie in der Ellipse liegt, gehören zum Intervall. Die Grenzen sind die p-Werte der beiden Schnittpunkte mit dem Rand.\n\n**3.** Nein, die Angaben reichen nicht. Zwei senkrechte Abschnitte sagen nur etwas über p = 0,24 und p = 0,50. Ich weiß damit, dass 0,24 im Intervall liegt und 0,50 nicht. Die obere Grenze liegt also zwischen 0,24 und 0,50, vermutlich nah bei 0,24 bis 0,4, und die untere irgendwo unter 0,24. Genau bekäme man beide, indem man |0,3056 − p| = 1,96 · √(p(1−p)/144) nach p löst, also quadriert und die quadratische Gleichung löst.",
+   "coach": [
+    "**Alles richtig.** Du hast beide Werte sauber geprüft, die Leserichtungen klar unterschieden und erkannt, dass die Tabelle die Grenzen nicht festlegt.\n\nDie obere Grenze kannst du noch enger fassen: p = h liegt immer im Bereich. Sie liegt also zwischen 0,3056 und 0,50.\n\nOffen ist noch, wie Umfang und Niveau die Genauigkeit verändern.\n\n**Neue Aufgabe: Zwei Zählungen**\n\nIn beiden Zählungen haben rund 30,56 % der Fahrgäste eine Monatskarte.\n\n| Zählung | n | c | Abschnitt bei p = 0,38 |\n|---|---|---|---|\n| A | 144 | 1,96 | 0,3007 bis 0,4593 |\n| B | 576 | 2,58 (höheres Niveau) | 0,3278 bis 0,4322 |\n\n1. Wie verändert sich die Ellipse von A, wenn man **nur** n auf 576 erhöht? Und wie, wenn man **nur** c auf 2,58 erhöht?\n2. In B ist beides geändert. Welches Konfidenzintervall ist schmaler, das von A oder das von B? Begründe, ohne die Grenzen auszurechnen.\n3. Jemand behauptet: „Der Anteil der Monatskarten liegt unter 38 %.“ Wie gut stützt jede der beiden Zählungen diese Aussage?\n4. Eine dritte Zählung hat nur n = 25, und 1 Person hat eine Monatskarte. Wie sehr würdest du hier einer Ablesung aus dem Diagramm trauen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die halbe Höhe der Ellipse an der Stelle p ist c · √(p(1−p)/n).\n- **Nur n auf 576:** n ist vervierfacht, wegen der Wurzel halbiert sich die Höhe. Die Ellipse wird also überall halb so dick, das Intervall wird schmaler (genauer).\n- **Nur c auf 2,58:** Die Höhe wächst mit dem Faktor 2,58/1,96 ≈ 1,32. Die Ellipse wird dicker, das Intervall breiter. Dafür ist das Niveau höher.\n\nDie Enden bei p = 0 und p = 1 bleiben jeweils gleich.\n\n**2.** Ich vergleiche den Faktor c/√n:\n- A: 1,96/12 ≈ 0,163\n- B: 2,58/24 ≈ 0,108\n\nB ist bei jedem p dünner (etwa 0,66-mal so dick). Da h in beiden Zählungen gleich ist, ist das Intervall von B schmaler, trotz des höheren Niveaus.\n\n**3.** Ich prüfe, ob h ≈ 0,3056 bei p = 0,38 im Abschnitt liegt.\n- **A:** 0,3007 ≤ 0,3056 ≤ 0,4593, also ist p = 0,38 noch verträglich (ganz knapp). Das Intervall reicht etwas über 0,38 hinaus. A stützt die Behauptung deshalb nicht ausreichend. Widerlegt ist sie aber auch nicht.\n- **B:** 0,3056 < 0,3278, also ist p = 0,38 nicht verträglich. Größere p passen erst recht nicht, das ganze Intervall liegt unter 0,38. B stützt die Behauptung, und das sogar auf dem höheren Niveau. Ein Beweis ist es trotzdem nicht.\n\n**4.** Hier würde ich der Ablesung kaum trauen. h = 1/25 = 0,04. Die Ellipse beruht auf der Näherung durch die Normalverteilung, und als Faustregel braucht man σ = √(n·p·(1−p)) > 3. Mit p ≈ 0,04 ist σ = √(25 · 0,04 · 0,96) ≈ 0,98, also viel zu klein. Die Binomialverteilung ist dann deutlich schief. Außerdem liest man ganz am Rand bei p nahe 0 sehr ungenau ab. Ich würde stattdessen direkt mit der Binomialverteilung rechnen.",
+   "coach": [
+    "**Sehr gut, alle vier Teile stimmen. „Konfidenzdiagramme deuten (LK)“ hast du aus meiner Sicht gemeistert, und das ist gespeichert.**\n\n- **Umfang und Niveau:** Du hast beide Einflüsse einzeln richtig beschrieben und dann über c/√n zusammengeführt.\n- **Behauptung:** Du hast sauber getrennt zwischen „A stützt sie nicht ausreichend“ und „A widerlegt sie nicht“. Auch dass B kein Beweis ist, stimmt.\n- **Kleine Stichprobe:** Du hast die Grenze der Näherung mit σ begründet, nicht nur mit dem Bauchgefühl.\n\nEine kleine Präzisierung zu Teil 1: Die Halbierung gilt exakt für die **senkrechte** Dicke der Ellipse. Das waagerechte Konfidenzintervall für p wird dabei nur ungefähr halb so breit.\n\nAls Nächstes käme **„Stichprobenumfang für vorgegebene Konfidenzniveaus planen (LK)“**. Dabei drehst du die Frage um: Wie groß muss n sein, damit das Intervall genau genug wird?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Diagrammen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+      "savedMastery": 1,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "410221ed-540c-5daf-8c42-d8dd12e9100a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Stichprobenumfang für vorgegebene Konfidenzniveaus planen (LK)**\n\nBisher war n gegeben, und du hast gefragt, wie genau das Ergebnis ist. Jetzt gibst du die Genauigkeit vor und suchst das kleinste n, das dafür reicht. Dein Ausdruck c · √(p(1−p)/n) ist dafür der Ausgangspunkt.\n\n**Aufgabe: Wie viele Antworten fehlen noch?**\n\nEin Verein führt eine unabhängige Zufallsbefragung mit Zurücklegen durch und hat schon **318 Antworten**. Über den gesuchten Anteil im Verein ist vorab nichts bekannt. Beim Faktor **c = 1,96** soll die **volle Breite** der symmetrischen Näherung höchstens **0,074** betragen.\n\nWie viele zusätzliche Antworten braucht der Verein mindestens? Begründe deinen Ansatz und auch, warum es wirklich das Minimum ist.\n\nProbier es mit deiner ersten Idee. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 126
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 209,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Konfidenzdiagramme deuten“ ist als gemeistert gespeichert. Die neue Aufgabe zum Stichprobenumfang ist noch offen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 210,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stichprobenumfang für vorgegebene Konfidenzniveaus planen (LK)\n\nDie Leitfrage dahinter ist: **Wie viele Menschen musst du befragen, damit deine Schätzung eines Anteils genau genug wird?** Das planst du, *bevor* du die erste Antwort hast.\n\nProbier es mit einer ersten Idee:\n\n> Eine Schule will schätzen, welcher Anteil aller Jugendlichen in der Stadt mit dem Rad zur Schule fährt. Befragt wird zufällig und unabhängig. Über den Anteil ist vorab nichts bekannt.\n> Beim Konfidenzniveau 95 % (c = 1,96) soll die Fehlerspanne, also die **halbe** Intervallbreite, höchstens ε = 0,04 sein.\n\n**Wie würdest du den nötigen Stichprobenumfang n bestimmen?** Schreib deinen Ansatz auf und begründe, was du für den unbekannten Anteil p einsetzt. Ein halber Gedanke reicht für den Anfang.\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „erklär mal“. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Die halbe Breite ist c·√(p(1−p)/n), und die soll höchstens ε sein. Weil p unbekannt ist, setze ich p = 0,5 ein, denn dort ist p(1−p) mit 0,25 am größten, also reicht n dann für jeden möglichen Anteil.\n\nRechnung:\n1,96 · √(0,25/n) ≤ 0,04\n√n ≥ 1,96 · 0,5 / 0,04 = 24,5\nn ≥ 600,25\n\nAlso muss man mindestens n = 601 Jugendliche befragen. Ich runde auf, weil bei 600 die Spanne noch knapp zu groß wäre.\n\nProbe: 1,96 · √(0,25/601) ≈ 0,03998 ≤ 0,04, das passt.",
+   "coach": [
+    "**Das stimmt vollständig.** Du hast den ungünstigsten Fall p = 0,5 richtig begründet, die Ungleichung sauber umgestellt und erklärt, warum du aufrundest. Deine Probe passt auch.\n\nJetzt drehen wir an den Bedingungen. Löse die Teile selbstständig und begründe jeweils kurz.\n\n**a) Mit Vorwissen**\nEin Verein befragt zufällig und unabhängig, mit Zurücklegen. Es ist gesichert, dass der gesuchte Anteil zwischen 0,62 und 0,75 liegt. Beim Faktor c = 2,58 (etwa 99 %) soll die **volle** Breite des Intervalls höchstens 0,08 sein. 400 Antworten liegen nach demselben Plan schon vor.\nWie viele Antworten fehlen mindestens noch?\n\n**b) Umgekehrt gefragt**\nJetzt stehen genau n = 525 Antworten fest, mit c = 2. Für welche Anteile p bleibt die **halbe** Breite höchstens 0,04?\n\n**c) Genauer werden**\nBei deiner Fahrradbefragung soll die Fehlerspanne nun halb so groß sein, also 0,02. Wie verändert sich der nötige Umfang ungefähr, und woran in der Formel liegt das?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Mit Vorwissen**\n\nDie volle Breite soll höchstens 0,08 sein, also die halbe höchstens ε = 0,04.\n\np(1−p) wird kleiner, je weiter p von 0,5 entfernt ist. Im Bereich von 0,62 bis 0,75 ist der ungünstigste Fall deshalb p = 0,62, mit p(1−p) = 0,62 · 0,38 = 0,2356.\n\n2,58 · √(0,2356/n) ≤ 0,04\nn ≥ 2,58² · 0,2356 / 0,04² ≈ 980,2\n\nMan braucht also mindestens n = 981. Da 400 Antworten schon vorliegen, **fehlen noch mindestens 581**.\n\n**b) Umgekehrt gefragt**\n\n2 · √(p(1−p)/525) ≤ 0,04\np(1−p)/525 ≤ 0,0004\np(1−p) ≤ 0,21\n\nDie Gleichung p² − p + 0,21 = 0 hat die Lösungen p = 0,5 ± 0,2, also 0,3 und 0,7. Die linke Seite p(1−p) ist eine nach unten geöffnete Parabel, in der Mitte also zu groß.\n\nDie Bedingung gilt daher für **0 ≤ p ≤ 0,3 oder 0,7 ≤ p ≤ 1**.\n\nProbe: Bei p = 0,5 ist die halbe Breite 2 · √(0,25/525) ≈ 0,044, also zu groß. Das passt.\n\n**c) Genauer werden**\n\nDer Umfang wird **ungefähr viermal so groß**. Aus der Ungleichung folgt n ≥ c² · p(1−p) / ε². Das ε steht quadratisch im Nenner, weil n in der Formel für die Breite unter der Wurzel steht. Halbiert man ε, vervierfacht sich also n.\n\nKontrolle: n ≥ (1,96 · 0,5 / 0,02)² = 49² = 2401, und das ist genau 4 · 600,25. Gerundet sind es 2401 statt 601, also nicht ganz exakt das Vierfache.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle drei Teile sind richtig. Das Lernziel „Stichprobenumfang für vorgegebene Konfidenzniveaus planen (LK)“ ist damit gemeistert und gespeichert.**\n\n- **a)** Du hast die volle in die halbe Breite umgerechnet, mit 0,62 den ungünstigsten Anteil im Bereich gewählt und die vorhandenen Antworten abgezogen. Die 581 stimmen.\n- **b)** Beide Bereiche, p ≤ 0,3 und p ≥ 0,7, sind richtig, auch mit den Grenzen 0 und 1.\n- **c)** Die Vervierfachung hast du richtig mit dem quadratischen ε begründet. Du hast auch sauber getrennt: Ungerundet ist es genau das Vierfache (2401 = 4 · 600,25), bei den gerundeten Umfängen 601 und 2401 nur ungefähr.\n\nAls Nächstes käme die Abschlussaufgabe zu dieser Einheit, **„Zwei Pläne für die Fahrgastzählung“**. Das ist eine Prüfung: Du bearbeitest sie allein und gibst einmal vollständig ab, die Rückmeldung kommt danach.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen zum Stichprobenumfang klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+      "savedMastery": 1,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2c05d746-9a53-5596-bf69-c8a242f393b8"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 8
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Pläne für die Fahrgastzählung\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in **einer** Abgabe ab. Rückmeldung bekommst du erst danach.\n\n---\n\nFahrgäste mit Monatskarte zählen als Treffer, wobei für jede Zählung unabhängige Beobachtungen mit gleichbleibender Trefferwahrscheinlichkeit angenommen werden.\n\n**A.** Zur Wahl standen drei Pläne: $n=576$ mit $c=1{,}96$, $n=784$ mit $c=2{,}58$ und $n=1600$ mit $c=2{,}58$. Nach zweien davon wurde je einmal gezählt. Die Tabelle nennt zu ihren Konfidenzellipsen U und V die unteren und oberen Grenzen für $h$ bei festem $p$, auf vier Stellen gerundet. Ordne U und V ihren Plänen zu und begründe, wie Umfang und Niveau dabei zusammenwirken. Belege die Zuordnung an einer Zeile.\n\n| $p$ | U unten | U oben | V unten | V oben |\n|---|---|---|---|---|\n| $0{,}288$ | $0{,}2510$ | $0{,}3250$ | $0{,}2463$ | $0{,}3297$ |\n| $0{,}417$ | $0{,}3767$ | $0{,}4573$ | $0{,}3716$ | $0{,}4624$ |\n| $0{,}564$ | $0{,}5235$ | $0{,}6045$ | $0{,}5183$ | $0{,}6097$ |\n\n**B.** Die Zählungen nach den Plänen zu U und V ergeben denselben Anteil $h_n=3/8$. Eine Mitarbeiterin will aus beiden Zählungen denselben Schluss über die Behauptung $p=0{,}417$ ziehen. Prüfe ihren Vorschlag anhand der Tabelle. Im Konfidenzdiagramm stehen $p$ waagerecht und $h$ senkrecht. Erkläre, in welcher Richtung du liest, wenn du vom gemessenen Anteil ausgehst.\n\n**C.** Für eine weitere Zählung liegt eine vollständige Liste vor. Bei einigen Einträgen ist der Kartenstatus ungeklärt, daher ist nur gesichert, dass $0{,}62\\le p\\le0{,}81$ gilt. Wie viele unabhängige Beobachtungen sind bei $c=1{,}96$ mindestens nötig, damit die berechnete Fehlerspanne für **jeden Anteil in diesem Bereich** höchstens $0{,}041$ beträgt? Begründe, welcher Anteil die Planung bestimmt und weshalb eine Beobachtung weniger nicht reicht.\n\n**D.** An einer anderen Stelle sind genau $819$ Beobachtungen möglich. Der bisherige Anteil beträgt $0{,}58$, nach einer Tarifänderung bleibt er im Bereich $0{,}12\\le p\\le0{,}88$. Bei $c=2{,}5$ darf die Fehlerspanne höchstens $1/24$ betragen. Um wie viele Prozentpunkte müsste der bisherige Anteil mindestens steigen, damit die $819$ Beobachtungen dafür reichen? Um wie viele müsste er stattdessen mindestens fallen? Begründe beide Mindeständerungen und entscheide, ob der Anteil genau nach einer solchen Änderung schon genügt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2c05d746-9a53-5596-bf69-c8a242f393b8",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 128
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 128,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c05d746-9a53-5596-bf69-c8a242f393b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c05d746-9a53-5596-bf69-c8a242f393b8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuordnung**\n\nDie halbe Breite in h-Richtung ist c·√(p(1−p)/n). Bei festem p hängt sie nur vom Faktor c/√n ab:\n\n- n = 576, c = 1,96: 1,96/24 ≈ 0,0817\n- n = 784, c = 2,58: 2,58/28 ≈ 0,0921\n- n = 1600, c = 2,58: 2,58/40 = 0,0645\n\nBeleg an der Zeile p = 0,417 (√(0,417·0,583) ≈ 0,4931):\n\n- U: halbe Breite (0,4573 − 0,3767)/2 = 0,0403. Das passt zu 0,0817·0,4931 ≈ 0,0403.\n- V: halbe Breite (0,4624 − 0,3716)/2 = 0,0454. Das passt zu 0,0921·0,4931 ≈ 0,0454.\n- Der dritte Plan ergäbe etwa 0,0318 und passt zu keiner Spalte.\n\nAlso gehört **U zu n = 576, c = 1,96** und **V zu n = 784, c = 2,58**.\n\nEin größeres n macht die Ellipse schmaler, ein höheres Niveau (größeres c) macht sie breiter. V ist trotz mehr Beobachtungen breiter als U: c wächst etwa um den Faktor 1,32, √n nur um 28/24 ≈ 1,17.\n\n**B. Schluss über p = 0,417**\n\nh = 3/8 = 0,375.\n\n- U: Bei p = 0,417 reicht der Bereich von 0,3767 bis 0,4573. 0,375 liegt knapp darunter, also ist p = 0,417 nicht mit der Zählung verträglich.\n- V: Der Bereich reicht von 0,3716 bis 0,4624. 0,375 liegt darin, also ist p = 0,417 verträglich.\n\nDer Vorschlag, aus beiden Zählungen denselben Schluss zu ziehen, ist deshalb falsch. Bei V ist damit auch nicht bewiesen, dass p = 0,417 gilt. Der Wert wird nur nicht ausgeschlossen.\n\nLeserichtung: Vom gemessenen Anteil ausgehend gehe ich bei h = 0,375 auf der senkrechten Achse **waagerecht** durch die Ellipse. Alle p-Werte zwischen den beiden Schnittpunkten mit dem Rand bilden das Konfidenzintervall. Die Tabelle wird dagegen senkrecht gelesen (p fest, Bereich für h).\n\n**C. Mindestumfang**\n\np(1−p) fällt für p > 0,5, im Bereich 0,62 bis 0,81 ist es also bei p = 0,62 am größten: 0,2356. Dieser Anteil bestimmt die Planung. Reicht n für ihn, dann reicht es für alle anderen auch.\n\n1,96·√(0,2356/n) ≤ 0,041\nn ≥ 1,96²·0,2356/0,041² ≈ 538,4\n\nMan braucht **mindestens 539 Beobachtungen**.\n\n- n = 538: 1,96·√(0,2356/538) ≈ 0,04102 > 0,041, reicht nicht.\n- n = 539: ≈ 0,04098 ≤ 0,041, reicht.\n\n**D. Mindeständerungen**\n\n2,5·√(p(1−p)/819) ≤ 1/24\np(1−p) ≤ 819/(24²·2,5²) = 819/3600 = 0,2275\n\np² − p + 0,2275 = 0 hat die Lösungen p = 0,5 ± 0,15, also 0,35 und 0,65. Weil p(1−p) eine nach unten geöffnete Parabel ist, gilt die Bedingung für p ≤ 0,35 oder p ≥ 0,65. Im möglichen Bereich heißt das 0,12 ≤ p ≤ 0,35 oder 0,65 ≤ p ≤ 0,88.\n\nDer bisherige Anteil 0,58 liegt dazwischen und erfüllt die Bedingung nicht.\n\n- Steigen: mindestens auf 0,65, also um **7 Prozentpunkte**.\n- Fallen: mindestens auf 0,35, also um **23 Prozentpunkte**.\n\nGenau nach dieser Änderung **genügt** der Anteil schon, denn dort ist die Fehlerspanne genau 1/24, und „höchstens“ erlaubt Gleichheit. Probe: 2,5·√(0,2275/819) = 2,5·(1/60) = 1/24.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfung „Zwei Pläne für die Fahrgastzählung“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Zuordnung | 3 / 3 | U und V richtig zugeordnet, mit c/√n begründet und an der Zeile p = 0,417 belegt. Auch den dritten Plan hast du ausgeschlossen. |\n| **B** Behauptung p = 0,417 | 3 / 3 | An beiden Ellipsen bei festem h = 0,375 geprüft, nur V ist verträglich. Die waagerechte Leserichtung hast du erklärt. |\n| **C** Mindestumfang | 3 / 3 | Mit p = 0,62 geplant, auf 539 aufgerundet und gezeigt, dass 538 nicht reicht. |\n| **D** Mindeständerungen | 3 / 3 | Beide Richtungen (+7 und −23 Prozentpunkte) hergeleitet und begründet, dass der Grenzfall genügt. |\n\nDeine Lösung stimmt in den Wegen und Ergebnissen mit der Musterlösung überein. Sie ergänzt in B nur einen Punkt: 0,375 liegt sehr knapp unter der Grenze 0,3767. Der Abstand von 0,0017 ist aber deutlich größer als die mögliche Rundungsabweichung der Tabelle (höchstens 0,00005), der Schluss ist also sicher.\n\nDu hast damit im aktuellen Lernbereich alle 58 Ziele geschafft. Als Nächstes kannst du einen neuen Lernbereich wählen.\n\n**Möchtest du jetzt die Bereiche zur Auswahl sehen, oder erst noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2c05d746-9a53-5596-bf69-c8a242f393b8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c05d746-9a53-5596-bf69-c8a242f393b8",
+      "expectedStateVersion": 128,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c05d746-9a53-5596-bf69-c8a242f393b8",
+      "savedMastery": 1,
+      "stateVersion": 129,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 15.2
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung! Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die Bereiche zur Auswahl.",
+   "coach": [
+    "Diese Bereiche stehen zur Auswahl:\n\n1. **Halbjahr Q3:** Du bleibst im aktuellen Halbjahr. Hier sind noch Abschlussaufgaben offen, zum Beispiel „Die Lampe am Klappspiegel“ oder „Eine Verpackung für Kugelseifen“.\n2. **Entscheiden unter Unsicherheit:** ein engerer Stochastik-Bereich. Dort ist noch „Die Wahl unter verdeckten Bechern“ offen.\n3. **Sekundarstufe II:** die gesamte Oberstufe, über Q3 hinaus.\n4. **Mathematik:** das ganze Fach als weitester Rahmen.\n\nIch würde dir **Halbjahr Q3** empfehlen. So schließt du zuerst das Halbjahr ab, an dem du gerade arbeitest.\n\n**Welchen Bereich möchtest du?** Die Nummer oder der Name reicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 129
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme den Bereich **Halbjahr Q3**, so wie du es empfiehlst.",
+   "coach": [
+    "Dein Bereich ist jetzt **Halbjahr Q3**. Darin hast du 61 von 105 Zielen geschafft.\n\n**Mein Vorschlag: „Einfache geometrische Körper im Raum beschreiben“.** Du beschreibst Würfel, Quader, Prismen und Pyramiden fachsprachlich und erkennst sie in räumlichen Darstellungen. Damit geht es in der laufenden Einheit weiter.\n\nDu kannst auch etwas anderes wählen, zum Beispiel:\n- **Stochastik:** „Laplace-Wahrscheinlichkeiten ohne Zurücklegen (hypergeometrisch)“\n- **Geometrie:** „Teilungsverhältnisse bei Strecken untersuchen“\n- **Prüfung:** „Die Lampe am Klappspiegel“ oder „Die Wahl unter verdeckten Bechern“\n\n**Sollen wir mit dem Vorschlag starten?** Ein „weiter“ genügt, oder nenn mir ein anderes Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-math-lk:structure:math-q3"
+      ],
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 130
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 130,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d379e28b-d9d5-5cab-b383-318e0499c0c7"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache geometrische Körper im Raum beschreiben\n\nAm Anfang steht eine einfache Frage: **Wie entsteht der Körper aus seiner Grundfläche?**\n\n- **Prisma:** Du verschiebst ein Vieleck, und jede Ecke wandert entlang *desselben* Vektors. Grund- und Deckfläche sind deckungsgleich und parallel.\n  - Bei rechteckiger Grundfläche und senkrechter Verschiebung ist es ein **Quader**, bei drei gleich langen Kanten ein **Würfel**.\n  - Ist die Grundfläche ein Parallelogramm, heißt das Prisma auch **Spat**.\n- **Pyramide:** Alle Seitenkanten laufen von der Grundfläche in *einer* Spitze zusammen. Die Seitenflächen sind Dreiecke.\n- **Gerade oder schief:** Beim Prisma zählt, ob die Seitenkanten senkrecht auf der Grundfläche stehen. Bei einer Pyramide über einem Rechteck zählt, ob die Spitze senkrecht über dem Diagonalenschnittpunkt liegt.\n\n**Beispiel:** Verschiebst du ein waagerecht liegendes Rechteck um $(0\\,|\\,0\\,|\\,9)$, entsteht ein gerades Prisma, nämlich ein Quader.\n\n**Jetzt du:**\n\n> Ein Seifenstück hat zwei waagerechte dreieckige Endflächen. Jede obere Ecke entsteht aus ihrer unteren durch $\\begin{pmatrix}3\\\\-1\\\\6\\end{pmatrix}$.\n> Bei einem zweiten Stück ist die Grundfläche ein waagerechtes Quadrat. Seine Seitenkanten enden alle in derselben Spitze senkrecht über dem Schnittpunkt der Diagonalen.\n\n**Welche Körper sind das?** Begründe jeweils auch, warum sie gerade oder schief sind. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+      "expectedStateVersion": 130,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 131
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 131,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "491e0858-e977-516e-a339-1cc2f9e9690f"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+      "expectedStateVersion": 131,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.5
+   }
+  }
+ ]
+}

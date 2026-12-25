@@ -1,0 +1,718 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "1825b759-cb0b-5d78-995f-56fb5137c8eb",
+ "label": "estimating-a-probability-by-simulation",
+ "title": "Eine Wahrscheinlichkeit mit einer Simulation schätzen",
+ "taskId": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+ "contentSha256": "sha256:20119f08ac5457eca2102e638afea4ef8d57d18d5867d660b871657514089bed",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 251,
+   "firstGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+   "chosenBy": "backend",
+   "startedInTurn": 250
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+     "completed": true,
+     "turn": 256,
+     "conversation": 42,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 253,
+   "conversation": 41,
+   "stoppedAtGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 42,
+   "turn": 254,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba5d01f89b9ab1ab0f01a68299e63321d386661f81d1e71f3ea8f38781b920e0",
+    "rubricRevision": "sha256:7beaca4e5c398f3449701549fc8ab98c5b618e918056beec95a06a2f9e028fef",
+    "fingerprint": "sha256:c3f79d9dd6f99a3e9d61de36a252c6b33b31d473b136e3a1b6acabd035dc1e7c",
+    "passedAt": "2026-12-25T17:48:26.066504Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 257,
+   "taskCoverage": 1,
+   "handedInTurn": 258,
+   "evaluatedInTurn": 258,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 258,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 258,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba5d01f89b9ab1ab0f01a68299e63321d386661f81d1e71f3ea8f38781b920e0",
+    "rubricRevision": "sha256:7beaca4e5c398f3449701549fc8ab98c5b618e918056beec95a06a2f9e028fef",
+    "fingerprint": "sha256:c3f79d9dd6f99a3e9d61de36a252c6b33b31d473b136e3a1b6acabd035dc1e7c",
+    "passedAt": "2026-12-25T17:48:26.066504Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+   "toTitle": "Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen",
+   "to": {
+    "block": "symmetry-of-a-translated-curve-and-its-derivative",
+    "unitId": "bfd9feba-d96e-5ca2-aa4f-3cc54e767b47"
+   },
+   "turn": 258,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 250,
+   "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 256,
+   "goalId": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 258,
+   "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 41,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:46:56.732Z",
+   "endedAt": "2026-12-25T17:47:20.097Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 42,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:47:20.623Z",
+   "endedAt": "2026-12-25T17:48:31.489Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e55edcb9-2184-4a24-890e-70cc91028990": "Stochastische Simulationen und Monte-Carlo-Verfahren deuten",
+  "fbe2acd2-0182-514c-8b02-7cad1ded4be0": "Zurück auf dem Startfeld",
+  "62a1c6f2-1775-5a19-98e0-ed3dd722039f": "Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen",
+  "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a": "Welche Griffe zählen?"
+ },
+ "cost": {
+  "coachUsd": 0.3835,
+  "learnerUsd": 0.0822,
+  "totalUsd": 0.4657
+ },
+ "startedAt": "2026-12-25T17:46:56.732Z",
+ "finishedAt": "2026-12-25T17:48:31.489Z",
+ "transcript": [
+  {
+   "index": 250,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Start und Ziel**\n\nNein, ein ungeordnetes Paar reicht nicht. Start und Ziel haben verschiedene Rollen: „Start an Griff 1, Ziel an Griff 2“ ist eine andere Route als „Start an Griff 2, Ziel an Griff 1“. Das ungeordnete Paar \\(\\{1,2\\}\\) kann beide nicht unterscheiden. Deshalb zähle ich geordnet.\n\n- Freies Klettern (Ziel darf Start sein): \\(18\\cdot 18=324\\)\n- Wettkampf (Ziel muss ein anderer Griff sein): \\(18\\cdot 17=306\\)\n- Differenz: \\(324-306=18\\). Das sind genau die 18 Routen, bei denen Start und Ziel derselbe Griff sind.\n\n**B. Riss vor Farbfleck**\n\nAlle Anordnungen: \\(9!=362\\,880\\).\n\nIn jeder Reihe liegt entweder der Rissgriff vor dem Farbfleckgriff oder umgekehrt. Vertausche ich nur diese beiden, wird aus jeder zulässigen Reihe genau eine unzulässige und umgekehrt. Beide Gruppen sind also gleich groß, und die Vorgabe lässt den Anteil \\(\\tfrac12\\) zu:\n\n\\[\\frac{9!}{2}=181\\,440\\]\n\nDie beiden Griffe müssen dabei nicht direkt nebeneinander liegen.\n\n**C. Griffsätze mit \\(H\\)**\n\nDie Liste: \\(H\\) kann an 3 Stellen stehen. Die beiden anderen Stellen fülle ich aus \\(J,K,L,M\\) mit \\(4\\cdot 3=12\\) Möglichkeiten. Die Liste hat also \\(3\\cdot 12=36\\) Einträge.\n\nJeder Griffsatz aus 3 Griffen steht darin in allen \\(3!=6\\) Reihenfolgen. Also gibt es \\(36:6=6\\) verschiedene Sätze. Das passt zu \\(\\binom{4}{2}=6\\), weil neben \\(H\\) noch 2 aus 4 Griffen gewählt werden.\n\nKontrolle: \\(\\{H,J,K\\},\\{H,J,L\\},\\{H,J,M\\},\\{H,K,L\\},\\{H,K,M\\},\\{H,L,M\\}\\).\n\n**D. Unlesbare Kiste**\n\n- Auswahl an der Wand: \\(\\binom{n}{n-2}=253\\)\n- Auswahl in der Kiste: \\(\\binom{n}{2}=253\\)\n\nBeide meinen dieselbe Anzahl, denn wer festlegt, welche 2 Griffe in der Kiste bleiben, legt damit auch fest, welche \\(n-2\\) an die Wand kommen, und umgekehrt.\n\n\\[\\frac{n(n-1)}{2}=253 \\Rightarrow n(n-1)=506=23\\cdot 22\\]\n\nAlso \\(n=23\\). Die andere Lösung der quadratischen Gleichung wäre \\(-22\\) und scheidet als Anzahl aus.\n\nBliebe nur ein Griff in der Kiste, gäbe es \\(\\binom{23}{1}=23\\) Möglichkeiten.\n\n**E. Wandsatz**\n\nInsgesamt sind es \\(7+9=16\\) Griffe: \\(\\binom{16}{4}=1820\\) gleich wahrscheinliche Auswahlen.\n\nBeide Oberflächen heißt: 1, 2 oder 3 gerippte Griffe und der Rest glatt.\n\n- 1 gerippt, 3 glatt: \\(\\binom71\\binom93=7\\cdot 84=588\\)\n- 2 gerippt, 2 glatt: \\(\\binom72\\binom92=21\\cdot 36=756\\)\n- 3 gerippt, 1 glatt: \\(\\binom73\\binom91=35\\cdot 9=315\\)\n\nZusammen sind das \\(1659\\).\n\nJeder zulässige Satz wird genau einmal erfasst: Er hat eine eindeutige Anzahl gerippter Griffe und liegt damit in genau einem der drei Fälle. Innerhalb des Falls ist er durch seine gerippte und seine glatte Teilauswahl eindeutig festgelegt.\n\n\\[P(\\text{Montage})=\\frac{1659}{1820}=\\frac{237}{260}\\approx 0{,}912\\]\n\nNicht montiert werden die Sätze, die nur gerippt oder nur glatt sind: \\(\\binom74+\\binom94=35+126=161\\).\n\nProbe: \\(1659+161=1820\\).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Nach meiner Einschätzung beherrschst du das, und das Ergebnis ist gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Start und Ziel | 3 / 3 | Verschiedene Rollen begründet; 324, 306 und die Differenz 18 stimmen und sind gedeutet. |\n| **B** Riss vor Farbfleck | 3 / 3 | Der Tausch ordnet jeder zulässigen Reihe genau eine unzulässige zu; Anteil \\(\\tfrac12\\), also 181 440 Reihen. |\n| **C** Griffsätze mit \\(H\\) | 3 / 3 | 36 Listeneinträge, jeder Satz 6-mal, und alle 6 Sätze korrekt aufgezählt. |\n| **D** Unlesbare Kiste | 3 / 3 | Beide Schreibweisen, die Zuordnung in beide Richtungen, \\(n=23\\) und 23 Möglichkeiten. |\n| **E** Wandsatz | 3 / 3 | \\(\\tfrac{237}{260}\\), 161 nicht montierte Sätze und begründet, warum jeder Satz genau einmal zählt. |\n\n**Zum Vergleich mit der Musterlösung:** In zwei Teilen geht sie etwas anders vor, deine Wege zählen genauso.\n- **C:** Als Alternative kann man \\(H\\) festhalten und direkt \\(\\binom{4}{2}=6\\) zählen. Das hast du als Kontrolle selbst angemerkt.\n- **E:** Sie rechnet über das Gegenereignis: \\(1-\\frac{161}{1820}=\\frac{237}{260}\\). Das ist kürzer als deine drei Fälle. Du hattest es als Probe ohnehin schon dastehen.\n\nAls Nächstes folgt das Thema **Stochastische Simulationen und Monte-Carlo-Verfahren**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+      "expectedStateVersion": 99,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+      "savedMastery": 1,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 13
+   }
+  },
+  {
+   "index": 251,
+   "conversation": 41,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stochastische Simulationen und Monte-Carlo-Verfahren deuten\n\nEs geht darum, eine Wahrscheinlichkeit durch viele Zufallsversuche zu **schätzen**, statt sie exakt auszurechnen.\n\nEin Beispiel: **Wie wahrscheinlich ist es, dass unter 25 Kindern mindestens zwei am gleichen Tag Geburtstag haben?** Nimm an, dass alle 365 Tage gleich wahrscheinlich sind und die Geburtstage nicht voneinander abhängen.\n\n**Wie würdest du das mit Zufallszahlen nachspielen?** Überlege, was ein einzelner Durchgang ist, wann er als Treffer zählt und wie du daraus einen Schätzwert bekommst.\n\nEine erste Idee reicht, sie muss noch nicht perfekt sein. Wenn dir das Verfahren neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "62a1c6f2-1775-5a19-98e0-ed3dd722039f"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 252,
+   "conversation": 41,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Ein Durchgang ist eine Gruppe von 25 Kindern, also ziehe ich 25 Zufallszahlen von 1 bis 365, und als Treffer zählt der Durchgang, wenn mindestens eine Zahl doppelt vorkommt. Das wiederhole ich sehr oft, z. B. 1000-mal, und schätze die Wahrscheinlichkeit durch die relative Häufigkeit, also Anzahl Treffer durch Anzahl Durchgänge.",
+   "coach": [
+    "Deine Idee passt genau. Du hast klar getrennt, was ein **Durchgang** ist (eine ganze Gruppe, nicht ein einzelnes Kind), wann er ein **Treffer** ist und wie daraus der Schätzwert entsteht.\n\nJetzt führst du selbst eine Simulation durch, mit einem neuen Spiel:\n\n**Wo landet der zweite Stein?**\nEin Spielbogen hat von links nach rechts vier gleich breite Streifen. Bei jedem Wurf landet ein Stein gleichwahrscheinlich in einem der Streifen, unabhängig von früheren Würfen. Zwei Würfe bilden einen Durchgang. Gesucht ist die Chance, dass der zweite Stein in einem weiter rechts gelegenen Streifen landet als der erste.\n\nNutze der Reihe nach diese unabhängigen Zufallszahlen von 1 bis 4:\n\n$$2,4,3,3,4,1,1,3,2,1,3,4,4,2$$\n\n1. Gib für jeden Durchgang Treffer oder Fehlschlag an und schätze die Wahrscheinlichkeit.\n2. Beschreibe, wie du die Simulation mit einer Tabellenkalkulation oder auf Papier wiederholen würdest.\n3. Weshalb liefert auch eine viel längere Liste keinen garantiert exakten Wert? Und was bringt die längere Liste trotzdem?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 253,
+   "conversation": 41,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Deine Idee zur Geburtstagssimulation war richtig. Das Lernziel ist noch nicht als erreicht gespeichert, weil das Durchführen und das Deuten der Schwankung noch fehlen.\n\nWenn du weitermachst, starte auf skillpilot.com wieder mit „Lernen starten“. Schreib dann kurz dazu, dass du den Aufbau der Simulation schon erklärt hast, dann knüpfen wir dort an.\n\nBis bald und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 254,
+   "conversation": 42,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stochastische Simulationen und Monte-Carlo-Verfahren deuten\n\nManche Wahrscheinlichkeiten sind mühsam auszurechnen. Man kann sie aber **schätzen**, indem man den Zufall viele Male nachspielt.\n\n**Die Frage:** In einer Klasse sind 25 Kinder. Wie wahrscheinlich ist es, dass mindestens zwei am gleichen Tag Geburtstag haben? Wir nehmen an, dass alle 365 Tage gleich wahrscheinlich sind und die Geburtstage unabhängig voneinander.\n\n**Deine erste Idee:** Du sollst das nicht berechnen, sondern mit Zufallszahlen simulieren, etwa in einer Tabellenkalkulation.\n\n1. Wie würdest du **eine** Klasse nachspielen?\n2. Wie kämst du von dort zu einem Schätzwert für die Wahrscheinlichkeit?\n\nEine grobe Idee reicht. Wenn dir Simulationen noch neu sind, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "62a1c6f2-1775-5a19-98e0-ed3dd722039f"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 255,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Für eine Klasse erzeuge ich 25 ganze Zufallszahlen von 1 bis 365 (z. B. mit =ZUFALLSBEREICH(1;365)) und schaue, ob mindestens eine Zahl doppelt vorkommt. Das wiederhole ich sehr oft, etwa 1000-mal, und der Anteil der Klassen mit einem Doppelten ist mein Schätzwert für die Wahrscheinlichkeit.",
+   "coach": [
+    "Das passt genau. Jedes Kind bekommt seine eigene Zufallszahl, jede Klasse zählt nur als „Treffer“ oder „kein Treffer“, und der Trefferanteil ist dein Schätzwert. Dieses Vorgehen heißt **Monte-Carlo-Verfahren**.\n\nJetzt wertest du selbst eine Simulation aus, in einer neuen Situation.\n\n**Wo landet der zweite Stein?**\n\nEin Spielbogen hat von links nach rechts vier gleich breite Streifen. Bei jedem Wurf landet ein Stein gleichwahrscheinlich in einem der Streifen, unabhängig von früheren Würfen. Zwei Würfe bilden einen Durchgang. Gesucht ist die Chance, dass der zweite Stein in einem weiter rechts gelegenen Streifen landet als der erste.\n\nNutze der Reihe nach diese unabhängigen Zufallszahlen von 1 bis 4:\n\n$$2,\\,4,\\,3,\\,3,\\,4,\\,1,\\,1,\\,3,\\,2,\\,1,\\,3,\\,4,\\,4,\\,2$$\n\n1. Gib für jeden Durchgang „Treffer“ oder „Fehlschlag“ an.\n2. Schätze die Wahrscheinlichkeit.\n3. Beschreibe, wie man die Simulation mit einer Tabellenkalkulation oder auf Papier wiederholen kann.\n4. Warum liefert auch eine viel längere Liste keinen garantiert exakten Wert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 256,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Durchgänge** (je zwei Zahlen, Treffer, wenn die zweite größer ist als die erste):\n\n| Durchgang | Zahlen | Ergebnis |\n|---|---|---|\n| 1 | (2, 4) | Treffer |\n| 2 | (3, 3) | Fehlschlag (gleicher Streifen) |\n| 3 | (4, 1) | Fehlschlag |\n| 4 | (1, 3) | Treffer |\n| 5 | (2, 1) | Fehlschlag |\n| 6 | (3, 4) | Treffer |\n| 7 | (4, 2) | Fehlschlag |\n\n**2. Schätzwert:** 3 Treffer bei 7 Durchgängen, also P ≈ 3/7 ≈ 0,43.\n\n**3. Wiederholen:**\n- **Tabellenkalkulation:** In A1 und B1 jeweils =ZUFALLSBEREICH(1;4), in C1 =WENN(B1>A1;1;0). Die Zeile ziehe ich z. B. bis Zeile 1000 herunter. Der Schätzwert ist dann =SUMME(C1:C1000)/1000.\n- **Auf Papier:** Vier gleiche Zettel mit 1 bis 4 beschriften, einen ziehen, notieren, **zurücklegen**, mischen und noch einmal ziehen. Das mache ich viele Male und teile die Anzahl der Treffer durch die Anzahl der Durchgänge.\n\n**4. Warum nicht exakt:** Die Zahlen sind zufällig, deshalb schwankt der Trefferanteil von Simulation zu Simulation. Bei vielen Durchgängen liegt er *meistens* näher an der wahren Wahrscheinlichkeit, aber garantiert ist das nicht. Zufällig können auch mal ungewöhnlich viele oder wenige Treffer kommen.\n\nZur Kontrolle habe ich abgezählt: Es gibt 4 · 4 = 16 gleich wahrscheinliche Paare, und bei 6 davon ist die zweite Zahl größer. Exakt ist also P = 6/16 = 0,375. Meine 0,43 aus nur 7 Durchgängen weicht davon etwas ab, was bei so wenigen Versuchen normal ist.",
+   "coach": [
+    "**Alles richtig, und das Lernziel „Stochastische Simulationen und Monte-Carlo-Verfahren deuten“ ist damit erreicht und gespeichert.**\n\n- **Auswertung:** Alle sieben Durchgänge stimmen, auch (3, 3) als Fehlschlag. 3/7 ≈ 0,43 ist der passende Schätzwert.\n- **Wiederholung:** Beide Verfahren sind korrekt. Beim Ziehen ist das **Zurücklegen** entscheidend, weil sonst die beiden Würfe nicht unabhängig wären.\n- **Schwankung:** Du hast richtig gesagt, dass mehr Versuche *meistens*, aber nicht garantiert, näher an den wahren Wert führen. Als Faustregel gilt: Bei viermal so vielen Durchgängen ist die typische Schwankung etwa halb so groß.\n- **Kontrolle:** Deine exakte Rechnung mit 6/16 = 0,375 stimmt ebenfalls.\n\nAls Nächstes käme die Prüfungsaufgabe **„Zurück auf dem Startfeld“**, die du allein bearbeitest und am Stück abgibst. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+      "savedMastery": 1,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 257,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zurück auf dem Startfeld\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile **zusammen in einer Abgabe** ab. Vorher kommentiere ich keine Teillösungen.\n\n---\n\nBei einem Brettspiel beginnt jeder Zug auf demselben Startfeld mit mindestens acht freien Feldern auf jeder Seite. Die Figur macht zwei gleich lange Schritte von je einem Feld, jeden unabhängig und gleich wahrscheinlich nach links oder rechts.\n\n**A.** Schätze, wie wahrscheinlich die Rückkehr zum Startfeld am Ende eines Zugs ist. Eine Rückkehr zählt als Treffer. Führe dazu eine Simulation mit diesen unabhängigen, gleichverteilten Zufallsziffern aus, von links nach rechts:\n\n$$9,5,2,8,1,5,7,1,6,9,3,4,7,6,2,4,9,8,6,6,4,3,8,5$$\n\nLege vor der Auswertung eine faire Zuordnung der Ziffern zu den Richtungen fest. Beschreibe deinen Ablauf so, dass jemand ihn mit weiteren Ziffern fortsetzen kann. Gib für jeden Zug Rückkehr oder keine Rückkehr und deinen Schätzwert an.\n\n**B.** Eine zweite Simulation liest für jeden Zug nur eine frische Ziffer. Bei einer geraden Ziffer geht die Figur erst links, dann rechts, bei einer ungeraden erst rechts, dann links. Die Autorin verteidigt das Verfahren: „Bei jedem der beiden Schritte ist links genauso wahrscheinlich wie rechts.“ Beurteile, ob ihre Simulation die Rückkehrchance des Brettspiels schätzen kann. Belege dein Urteil an möglichen Zügen und gib den Anteil an, auf den ihr Verfahren kommt.\n\n**C.** Ein korrektes Programm führt 384 Züge durch. Für eine genauere Schätzung will Jo dieselbe Zahl von Zügen mit acht Schritten statt zwei spielen. Kim will bei zwei Schritten bleiben und 1536 Züge spielen. Beurteile beide Vorschläge für die ursprüngliche Frage. Wie ändert sich bei Kims Vorschlag die typische Schwankung, und was kannst du über die Genauigkeit eines einzelnen Ergebnisses sagen?\n\n**D.** Eine Spielvariante schaltet bei einem unbekannten Anteil der Züge eine Hilfe ein. Mit Hilfe kehrt die Figur sicher zurück. Ohne Hilfe gilt die ursprüngliche Spielregel. Ihre Rückkehrchance kannst du genau berechnen. In 1625 unabhängig gespielten Zügen der Variante gab es 1105 Treffer. Schätze den Anteil der Züge mit Hilfe und gib ihn in Prozent an. Begründe, wie du die Treffer ohne Hilfe berücksichtigst. Kann der beobachtete Anteil allein belegen, dass die Hilfe verwendet wurde? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 258,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Simulation**\n\n*Zuordnung (vorab):* Gerade Ziffer (0, 2, 4, 6, 8) = Schritt nach rechts, ungerade Ziffer (1, 3, 5, 7, 9) = Schritt nach links. Beides sind je 5 von 10 Ziffern, also fair.\n\n*Ablauf:* Ich lese die Ziffern von links nach rechts, immer zwei neue pro Zug, und keine wird doppelt verwendet. Eine Rückkehr liegt vor, wenn die beiden Schritte entgegengesetzt sind (eine Ziffer gerade, eine ungerade). Mit weiteren Ziffern macht man genauso weiter. Am Ende teilt man die Anzahl der Rückkehren durch die Anzahl der Züge.\n\n| Zug | Ziffern | Schritte | Rückkehr? |\n|---|---|---|---|\n| 1 | 9, 5 | L, L | nein |\n| 2 | 2, 8 | R, R | nein |\n| 3 | 1, 5 | L, L | nein |\n| 4 | 7, 1 | L, L | nein |\n| 5 | 6, 9 | R, L | ja |\n| 6 | 3, 4 | L, R | ja |\n| 7 | 7, 6 | L, R | ja |\n| 8 | 2, 4 | R, R | nein |\n| 9 | 9, 8 | L, R | ja |\n| 10 | 6, 6 | R, R | nein |\n| 11 | 4, 3 | R, L | ja |\n| 12 | 8, 5 | R, L | ja |\n\n**Schätzwert:** 6/12 = 0,5 = 50 %\n\n**B. Verfahren mit einer Ziffer**\n\nDas Verfahren kann die Rückkehrchance **nicht** schätzen. Es erzeugt nur die Züge LR (gerade Ziffer) und RL (ungerade Ziffer), und beide führen zum Start zurück. Sein Anteil ist deshalb immer **100 %**.\n\nIm Brettspiel gibt es vier gleich wahrscheinliche Züge: LL, LR, RL, RR. Die Rückkehrchance ist also 2/4 = 50 %. LL und RR kommen bei ihr nie vor.\n\nIhr Argument reicht nicht: Jeder Schritt für sich ist zwar fair, aber die Schritte sind nicht unabhängig. Der zweite ist durch den ersten festgelegt.\n\n**C. Vorschläge**\n\n*Jo (8 Schritte):* Ungeeignet, denn das ist eine andere Frage. Bei 8 Schritten braucht man für die Rückkehr genau 4 mal links und 4 mal rechts: (8 über 4)/2⁸ = 70/256 ≈ 27 %, nicht 50 %. Mehr Schritte machen die Schätzung für das 2-Schritte-Spiel nicht genauer.\n\n*Kim (1536 Züge):* Sinnvoll, weil das Spiel gleich bleibt und 1536 = 4 · 384 ist. Die typische Schwankung des Trefferanteils wird wegen 1/√4 = 1/2 ungefähr **halb so groß** (von etwa 2,6 auf etwa 1,3 Prozentpunkte, √(0,25/n)).\n\nEin einzelnes Ergebnis ist damit aber nicht garantiert genauer. Ein bestimmter Lauf mit 384 Zügen kann zufällig näher an 50 % liegen als ein bestimmter Lauf mit 1536 Zügen, und exakt 50 % ist auch nicht sicher.\n\n**D. Spielvariante**\n\nSei h der Anteil der Züge mit Hilfe. Mit Hilfe ist die Rückkehr sicher. Ohne Hilfe (Anteil 1 − h) gelingt sie trotzdem mit 0,5. Diese Treffer muss man mitzählen, sonst hält man alle Treffer für eine Wirkung der Hilfe.\n\nBeobachteter Anteil: 1105/1625 = 0,68\n\nh · 1 + (1 − h) · 0,5 = 0,68\n0,5 + 0,5h = 0,68\nh = 0,36\n\n**Geschätzter Anteil mit Hilfe: 36 %** (Probe: 0,36 + 0,64 · 0,5 = 0,68)\n\n**Beleg?** Streng beweisen kann der Anteil allein die Hilfe nicht, denn auch ohne Hilfe sind 1105 Treffer durch Zufall möglich. Er ist aber ein sehr starkes Indiz: Ohne Hilfe erwartet man etwa 812,5 Treffer mit einer typischen Schwankung von √(1625 · 0,25) ≈ 20. Die beobachteten 1105 liegen rund 14 solche Schwankungen darüber, das wäre also äußerst unwahrscheinlich. Auch die 36 % sind nur ein Schätzwert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Zurück auf dem Startfeld“ ist damit nach meiner Bewertung erreicht und gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A | 3/3 | Deine Zuordnung ist fair und vorab festgelegt, das Verfahren lässt sich fortsetzen, alle 12 Züge sind richtig ausgewertet, Schätzwert 6/12. |\n| B | 3/3 | Du hast die fehlenden Züge LL und RR benannt, die Kopplung der Schritte als Ursache erkannt und den Anteil 100 % angegeben. |\n| C | 3/3 | Jo untersucht ein anderes Ereignis. Bei Kim halbiert sich die typische Schwankung ungefähr, ohne Genauigkeitsgarantie für einen einzelnen Lauf. |\n| D | 3/3 | Du hast die Treffer ohne Hilfe berücksichtigt, 36 % bestimmt und begründet, warum das kein Beweis ist. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Dort gehen die Ziffern 0–4 nach links und 5–9 nach rechts. Mit denselben Ziffern kommt so 3/12 = 0,25 heraus, bei dir 0,5. Beides ist richtig. Bei nur 12 Zügen kann der Schätzwert so stark schwanken.\n- **D, eine Ergänzung ohne Punktabzug:** Die vielen Treffer sprechen deutlich gegen die ursprüngliche Regel allein, aber nicht unbedingt für *die Hilfe*. Auch eine andere Regel könnte mehr Rückkehren erzeugen, etwa wenn der zweite Schritt häufiger zurück als weiter führt.\n\nAls Nächstes käme das Thema **„Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+      "expectedStateVersion": 101,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 14.5
+   }
+  }
+ ]
+}

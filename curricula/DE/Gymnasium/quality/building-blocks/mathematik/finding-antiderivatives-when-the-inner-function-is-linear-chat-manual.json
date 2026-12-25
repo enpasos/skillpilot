@@ -1,0 +1,1104 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "9a8f56eb-6d69-5968-9ce5-debad20a24c9",
+ "label": "finding-antiderivatives-when-the-inner-function-is-linear",
+ "title": "Stammfunktionen bei linearer innerer Funktion",
+ "taskId": "e501704e-d55a-5118-b21a-f016fa03be3f",
+ "contentSha256": "sha256:746caf1e975f5fa088a451d07774209bce996ea88a1ad08d488f2e0ad5b4c2e6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:54a24b4ea61702c5f1b18cefd756ccc8cc9e68a484aaaa311ec3e6a482ac0a48"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 22,
+  "sequence": [
+   "antiderivatives-and-their-gradients",
+   "from-changes-over-short-intervals-to-the-integral-of-a-rate",
+   "how-differentiation-and-integration-fit-together",
+   "finding-antiderivatives-when-the-inner-function-is-linear",
+   "distinguishing-area-from-net-change",
+   "lengths-and-angles-using-the-scalar-product",
+   "directions-of-flight-and-angles-between-flight-paths",
+   "planes-and-bounded-regions-in-parametric-form",
+   "the-normal-to-a-plane-and-the-equation-of-the-plane",
+   "finding-a-plane-from-measured-points",
+   "angles-between-lines-and-planes-in-3d",
+   "from-random-outcomes-to-the-distribution-of-winnings",
+   "expected-value-and-spread-in-games-of-chance",
+   "from-trial-sequences-to-the-binomial-probability-formula",
+   "how-likely-is-a-given-range-of-successes",
+   "finding-the-required-number-of-trials",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "seeing-how-a-parameter-affects-a-family-of-curves",
+   "proving-a-statement-by-covering-all-cases",
+   "roots-and-extrema-in-terms-of-a-parameter",
+   "fitting-a-parameter-to-a-requirement",
+   "solutions-of-linear-systems-as-intersections"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 320,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-gk/manual/walk-manual-transcript-320.json",
+   "finalSha256": "sha256:71bd33721ffb3a7f18cf378427a3b039bd0db703e09556b755d4a70735d0077c",
+   "sha256": "sha256:23a349f9d8922831c1e3e6c178526955c19489fe625f799cbff9ab2bae028cac",
+   "bytes": 1105325,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 169,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 58,
+   "firstGoalId": "23589682-2028-54cb-9034-b468b42688f1",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 57
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "23589682-2028-54cb-9034-b468b42688f1",
+     "completed": true,
+     "turn": 61,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+     "completed": true,
+     "turn": 66,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 63,
+   "conversation": 7,
+   "stoppedAtGoalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 64,
+   "newLearningSession": true,
+   "resumedAtGoalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e501704e-d55a-5118-b21a-f016fa03be3f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b4a4d2835c0c395862ec697ed4151a9a91a6b997cda4eabad5aac29810cbbf98",
+    "rubricRevision": "sha256:6c2bdbb5af53fc2c3f455f310a9f6630882051840b83fe4bc8cd99f14cf5226b",
+    "fingerprint": "sha256:1875b1ef42f2a60c7a01d995c749da4a75ceae8166060e0650ad25e570705fbc",
+    "passedAt": "2026-12-25T18:53:41.565861Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 68,
+   "taskCoverage": 1,
+   "handedInTurn": 69,
+   "evaluatedInTurn": 69,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 69,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 69,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b4a4d2835c0c395862ec697ed4151a9a91a6b997cda4eabad5aac29810cbbf98",
+    "rubricRevision": "sha256:6c2bdbb5af53fc2c3f455f310a9f6630882051840b83fe4bc8cd99f14cf5226b",
+    "fingerprint": "sha256:1875b1ef42f2a60c7a01d995c749da4a75ceae8166060e0650ad25e570705fbc",
+    "passedAt": "2026-12-25T18:53:41.565861Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+   "toTitle": "Graphen von Integrand und Integralfunktion wechselseitig deuten",
+   "to": {
+    "block": "distinguishing-area-from-net-change",
+    "unitId": "ddbee8bc-ade6-5eda-b1e8-04cd1734e765"
+   },
+   "turn": 70,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 57,
+   "goalId": "23589682-2028-54cb-9034-b468b42688f1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 62,
+   "goalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 68,
+   "goalId": "e501704e-d55a-5118-b21a-f016fa03be3f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 70,
+   "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:51:14.877Z",
+   "endedAt": "2026-12-25T18:52:16.208Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:52:17.074Z",
+   "endedAt": "2026-12-25T18:54:01.554Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "23589682-2028-54cb-9034-b468b42688f1": "Transformierte Exponential- und trigonometrische Funktionen integrieren",
+  "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4": "Stammfunktionen durch Ableiten nachweisen",
+  "e501704e-d55a-5118-b21a-f016fa03be3f": "Welche Kurve passt zur Steigung?",
+  "5042fd2b-bab2-50be-8144-c9ccf5618615": "Graphen von Integrand und Integralfunktion wechselseitig deuten",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln",
+  "9441bb35-2a2f-4edc-9d8a-bc58c257054d": "Graphen von Flächeninhaltsfunktionen skizzieren"
+ },
+ "cost": {
+  "coachUsd": 0.6798,
+  "learnerUsd": 0.1034,
+  "totalUsd": 0.7832
+ },
+ "startedAt": "2026-12-25T18:51:14.877Z",
+ "finishedAt": "2026-12-25T18:54:01.554Z",
+ "transcript": [
+  {
+   "index": 57,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Transformierte Exponential- und trigonometrische Funktionen integrieren\n\nHier steht im Argument mehr als nur $x$, nämlich ein linearer Ausdruck wie $3x-2$. Die Frage ist, was dieser „innere“ Teil mit der Stammfunktion macht.\n\n**Aufgabe: Ein Vorzeichen im Argument**\n\nGesucht ist eine Stammfunktion von\n\n$$h(x)=\\sin\\big(7(9-x)\\big)+e^{-5x+8}$$\n\nBestimme sie und prüfe die beiden Vorfaktoren durch Ableiten.\n\nWenn du vorher ein erklärtes Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "23589682-2028-54cb-9034-b468b42688f1",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "23589682-2028-54cb-9034-b468b42688f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "23589682-2028-54cb-9034-b468b42688f1",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23589682-2028-54cb-9034-b468b42688f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Transformierte Exponential- und trigonometrische Funktionen integrieren\n\nWomit möchtest du weitermachen?\n\n1. **Lernkarten:** In dieser Einheit sind 2 Lernkarten fällig.\n2. **Aktives Lernziel:** Wir steigen direkt in das Integrieren ein. Als Einstieg: Warum ist $\\sin(3x)$ noch keine Stammfunktion von $\\cos(3x)$? Schreib deine Idee auf, oder sag mir, dass ich es dir zuerst an einem Beispiel erklären soll."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "23589682-2028-54cb-9034-b468b42688f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "23589682-2028-54cb-9034-b468b42688f1",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23589682-2028-54cb-9034-b468b42688f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann steigen wir ins Lernziel ein.\n\n**Die Idee:** Eine Stammfunktion $F$ muss beim Ableiten wieder genau $f$ ergeben. Probieren wir es bei $f(x)=\\cos(3x)$ mit $\\sin(3x)$:\n\n$$\\big(\\sin(3x)\\big)' = 3\\cos(3x)$$\n\nDurch die Kettenregel entsteht ein Faktor $3$ zu viel. Den gleichst du vorab mit $\\frac13$ aus:\n\n$$F(x)=\\tfrac13\\sin(3x)+C \\quad\\Rightarrow\\quad F'(x)=\\tfrac13\\cdot 3\\cos(3x)=\\cos(3x)$$\n\n**Die Regel:** Ist das Innere linear, also $mx+d$ mit $m\\neq 0$, dann integrierst du die äußere Funktion und **teilst durch die innere Steigung $m$**.\n\n| äußere Funktion | ihre Stammfunktion |\n|---|---|\n| $e^u$ | $e^u$ |\n| $\\cos(u)$ | $\\sin(u)$ |\n| $\\sin(u)$ | $-\\cos(u)$ |\n\nZum Beispiel hat $e^{2x+1}$ die Stammfunktion $\\tfrac12 e^{2x+1}+C$.\n\n**Jetzt du:** Bestimme eine Stammfunktion von\n\n$$h(x)=\\sin\\big(7(9-x)\\big)+e^{-5x+8}$$\n\nPrüfe dann beide Vorfaktoren, einschließlich der Vorzeichen, durch Ableiten. Schreib deinen Rechenweg auf. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23589682-2028-54cb-9034-b468b42688f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg:**\n\nZuerst die inneren Funktionen ansehen:\n- $7(9-x) = 63-7x$, also ist die innere Steigung $m=-7$.\n- Bei $-5x+8$ ist die innere Steigung $m=-5$.\n\nDann die äußere Funktion integrieren und durch $m$ teilen:\n- $\\sin(u)$ hat die Stammfunktion $-\\cos(u)$. Geteilt durch $-7$ ergibt das $+\\tfrac17\\cos(63-7x)$.\n- $e^u$ bleibt $e^u$. Geteilt durch $-5$ ergibt das $-\\tfrac15 e^{-5x+8}$.\n\n$$H(x)=\\tfrac17\\cos\\big(7(9-x)\\big)-\\tfrac15 e^{-5x+8}+C$$\n\n**Probe durch Ableiten:**\n- $\\big(\\tfrac17\\cos(63-7x)\\big)' = \\tfrac17\\cdot\\big(-\\sin(63-7x)\\big)\\cdot(-7) = \\sin(63-7x)$ ✓\n- $\\big(-\\tfrac15 e^{-5x+8}\\big)' = -\\tfrac15\\cdot(-5)\\,e^{-5x+8} = e^{-5x+8}$ ✓\n\nZusammen ergibt das wieder $h(x)$. Beim Sinus heben sich die beiden Minuszeichen auf, deshalb steht vor dem Kosinus ein Plus.",
+   "coach": [
+    "**Alles richtig.** Du hast beide inneren Steigungen mit Vorzeichen erkannt, korrekt durch sie geteilt und beide Terme durch Ableiten bestätigt. Auch das $+C$ ist dabei.\n\nFür das ganze Lernziel fehlen noch der Kosinus und ein paar Sonderfälle:\n\n**1. Eine bestimmte Kurve**\nFür $F$ gilt $F'(x)=\\cos\\big(4(x-2)\\big)$ und $F(2)=5$.\na) Bestimme $F(x)$.\nb) Berechne damit $\\displaystyle\\int_2^3 \\cos\\big(4(x-2)\\big)\\,dx$. Was passiert dabei mit der Konstante?\n\n**2. Rückwärts gedacht**\na) $q\\,e^{mx+1}$ soll eine Stammfunktion von $e^{mx+1}$ sein, und es ist $q=-\\tfrac38$. Wie groß ist $m$?\nb) Wie sieht eine Stammfunktion von $e^{mx+1}$ im Fall $m=0$ aus?\n\n**3. Fehlersuche**\nJemand behauptet: „$\\dfrac{e^{x^2}}{2x}$ ist für $x>0$ eine Stammfunktion von $e^{x^2}$, ich habe einfach durch die innere Ableitung geteilt.“ Prüfe das durch Ableiten und erkläre, warum der Trick hier klappt oder nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23589682-2028-54cb-9034-b468b42688f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bestimmte Kurve**\n\na) Die innere Steigung ist 4, also teile ich durch 4:\n$$F(x)=\\tfrac14\\sin\\big(4(x-2)\\big)+C$$\nMit $F(2)=\\tfrac14\\sin(0)+C=5$ folgt $C=5$, also $F(x)=\\tfrac14\\sin\\big(4(x-2)\\big)+5$.\n\nProbe: $F'(x)=\\tfrac14\\cdot 4\\cos\\big(4(x-2)\\big)=\\cos\\big(4(x-2)\\big)$ ✓\n\nb)\n$$\\int_2^3\\cos\\big(4(x-2)\\big)\\,dx=F(3)-F(2)=\\big(\\tfrac14\\sin 4+5\\big)-(0+5)=\\tfrac14\\sin 4\\approx -0{,}189$$\nDie Konstante fällt beim Subtrahieren weg. Das negative Ergebnis passt, weil 4 im Bogenmaß größer als $\\pi$ ist und der Sinus dort negativ ist.\n\n**2. Rückwärts**\n\na) Ableiten ergibt $(q\\,e^{mx+1})'=q\\,m\\,e^{mx+1}$. Das soll $e^{mx+1}$ sein, also muss $q\\cdot m=1$ gelten. Daraus folgt $m=\\dfrac1q=-\\dfrac83$.\n\nb) Für $m=0$ ist $e^{mx+1}=e^1=e$, also eine Konstante. Eine Stammfunktion ist $e\\cdot x+C$. Durch $m$ teilen geht hier nicht.\n\n**3. Fehlersuche**\n\nIch leite mit der Quotientenregel ab:\n$$\\left(\\frac{e^{x^2}}{2x}\\right)'=\\frac{2x\\,e^{x^2}\\cdot 2x-e^{x^2}\\cdot 2}{4x^2}=e^{x^2}\\left(1-\\frac{1}{2x^2}\\right)$$\n\nDas ist nicht $e^{x^2}$, weil der Zusatzterm $-\\dfrac{e^{x^2}}{2x^2}$ übrig bleibt. Die Behauptung ist also falsch.\n\nDer Trick klappt nur bei linearem Inneren. Dann ist die innere Ableitung eine Konstante $m$, und $\\tfrac1m$ bleibt beim Ableiten einfach als Faktor stehen. Hier hängt $2x$ selbst von $x$ ab und muss deshalb mit abgeleitet werden.",
+   "coach": [
+    "**Sehr gut, alles richtig.** Nach meiner Einschätzung beherrschst du das Lernziel „Transformierte Exponential- und trigonometrische Funktionen integrieren“, und es ist so gespeichert.\n\n- **Bestimmte Kurve:** $C=5$ und das Integral $\\tfrac14\\sin 4\\approx-0{,}189$ stimmen. Du hast auch begründet, warum die Konstante wegfällt und das Ergebnis negativ ist.\n- **Rückwärts:** $m=-\\tfrac83$ stimmt, und den Sonderfall $m=0$ hast du sauber getrennt behandelt.\n- **Fehlersuche:** Du hast den Zusatzterm gefunden und erklärt, warum das Teilen nur bei linearem Inneren funktioniert.\n\nIn dieser Einheit sind **2 Lernkarten fällig**, die kannst du zuerst wiederholen. Danach folgt das Thema **„Stammfunktionen durch Ableiten nachweisen“**.\n\nIst es okay, so weiterzumachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "23589682-2028-54cb-9034-b468b42688f1",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "23589682-2028-54cb-9034-b468b42688f1",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stammfunktionen durch Ableiten nachweisen\n\n**Die Idee:** Ob $F$ eine Stammfunktion von $f$ ist, prüfst du, ohne zu integrieren. Du leitest $F$ ab und zeigst, dass $F'(x)=f(x)$ **für alle $x$ im betrachteten Bereich** gilt. Eine einzelne passende Stelle reicht nicht.\n\nBei Produkten brauchst du die Produktregel $(uv)'=u'v+uv'$.\n\n**Beispiel:** Ist $F(x)=(2x-1)e^{3x}$ eine Stammfunktion von $f(x)=(6x-1)e^{3x}$?\n\n$$F'(x)=2e^{3x}+(2x-1)\\cdot 3e^{3x}=(6x-1)e^{3x}=f(x)$$\n\nDie Terme stimmen für jedes reelle $x$ überein, also ja.\n\n**Jetzt du:** Im Ausdruck $F(x)=(x^2+d)e^{-x}$ ist $d$ unleserlich. Die zugehörige Ableitung soll $f(x)=(-x^2+2x+17)e^{-x}$ sein. Rekonstruiere die Zahl und weise nach, dass dein Ausdruck auf ganz $\\mathbb R$ passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5042fd2b-bab2-50be-8144-c9ccf5618615"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die Aufgabe zu $d$ kannst du beim nächsten Mal noch bearbeiten. Falls der Zugang dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“.\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stammfunktionen durch Ableiten nachweisen\n\n**Zuerst zur Wahl:** In dieser Einheit sind 2 Lernkarten fällig. Wenn du mit ihnen beginnen möchtest, sag einfach „Karten“. Sonst geht es direkt hier weiter.\n\n**Die Idee:** Um zu zeigen, dass $F$ eine Stammfunktion von $f$ ist, musst du nicht integrieren. Du leitest $F$ ab und prüfst, ob auf dem ganzen angegebenen Bereich $F'(x) = f(x)$ gilt. Bei Produkten hilft die Produktregel $(uv)' = u'v + uv'$.\n\n**Deine Aufgabe: Ein fehlender Summand**\n\nIm Ausdruck $F(x) = (x^2 + d)\\,e^{-x}$ ist die Zahl $d$ unleserlich. $F$ soll eine Stammfunktion von\n\n$$f(x) = (-x^2 + 2x + 17)\\,e^{-x}$$\n\nsein.\n\n1. Bestimme $d$ und leite den Wert aus der Bedingung an die Ableitung her.\n2. Weise nach, dass dein Ausdruck auf ganz $\\mathbb{R}$ passt.\n\nSchreib deinen Rechenweg auf, auch wenn er noch unfertig ist. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5042fd2b-bab2-50be-8144-c9ccf5618615"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich mache direkt mit der Aufgabe weiter.\n\n**1. d bestimmen**\n\nIch leite F mit der Produktregel ab, mit u = x² + d, u' = 2x, v = e^(−x) und v' = −e^(−x):\n\nF'(x) = 2x·e^(−x) − (x² + d)·e^(−x) = (−x² + 2x − d)·e^(−x)\n\nEs soll F'(x) = f(x) gelten, also\n\n(−x² + 2x − d)·e^(−x) = (−x² + 2x + 17)·e^(−x)\n\nWeil e^(−x) nie 0 ist, darf ich dadurch teilen: −x² + 2x − d = −x² + 2x + 17. Daraus folgt −d = 17, also **d = −17**.\n\n**2. Nachweis**\n\nMit F(x) = (x² − 17)·e^(−x) ist\n\nF'(x) = 2x·e^(−x) − (x² − 17)·e^(−x) = (−x² + 2x + 17)·e^(−x) = f(x)\n\nDas gilt für jedes x aus ℝ, weil x² − 17 und e^(−x) überall ableitbar sind und ich beim Umformen nichts ausschließen musste. Also ist F auf ganz ℝ eine Stammfunktion von f.\n\nKurze Probe bei x = 0: F'(0) = 0 − (−17) = 17 und f(0) = 17. Das passt.",
+   "coach": [
+    "**Deine Lösung ist vollständig richtig.** Du hast $d = -17$ sauber aus $F'(x) = f(x)$ hergeleitet und begründet, warum du durch $e^{-x}$ teilen darfst. Der Nachweis gilt für alle $x$. Deine Probe bei $x = 0$ ist eine gute Kontrolle, und den Beweis hast du richtigerweise allgemein geführt.\n\nZum Lernziel fehlt noch, unbekannte Zahlen aus **einzelnen Werten der Ableitung** zu bestimmen.\n\n**Nächste Aufgabe**\n\nGegeben ist der Ansatz $H(x) = (ax + b)\\,e^{2x}$. Bekannt ist:\n\n$$H'(0) = -1 \\qquad\\text{und}\\qquad H'(1) = 5e^2$$\n\n1. Bestimme $a$ und $b$.\n2. Prüfe, ob dein $H$ auf ganz $\\mathbb{R}$ eine Stammfunktion von $h(x) = (6x - 1)\\,e^{2x}$ ist. Erkläre dabei, warum die beiden Werte bei $0$ und $1$ allein dafür noch kein Nachweis sind.\n3. Ist auch $K(x) = H(x) + 4$ eine Stammfunktion von $h$? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. a und b bestimmen**\n\nMit der Produktregel und der Kettenregel (die Ableitung von e^(2x) ist 2e^(2x)):\n\nH'(x) = a·e^(2x) + (ax + b)·2e^(2x) = (2ax + a + 2b)·e^(2x)\n\n- H'(0) = −1 ergibt a + 2b = −1\n- H'(1) = 5e² ergibt (3a + 2b)·e² = 5e², also 3a + 2b = 5\n\nIch ziehe die erste Gleichung von der zweiten ab: 2a = 6, also **a = 3**. Dann ist 3 + 2b = −1, also **b = −2**.\n\n**2. Nachweis**\n\nH(x) = (3x − 2)·e^(2x)\n\nH'(x) = 3·e^(2x) + (3x − 2)·2e^(2x) = (6x − 1)·e^(2x) = h(x)\n\nDas gilt für alle x aus ℝ, also ist H auf ganz ℝ eine Stammfunktion von h.\n\nDie Werte bei 0 und 1 allein reichen nicht, weil sie nur zwei Stellen prüfen. Eine Stammfunktion braucht H'(x) = h(x) an *jeder* Stelle. Zwei Funktionen können an zwei Stellen übereinstimmen und sonst verschieden sein, zum Beispiel h(x) und h(x) + x(x − 1).\n\nHier legen die zwei Werte zwar a und b fest, weil der Ansatz schon vorgegeben ist. Ob H' dann wirklich überall gleich h ist, sieht man aber erst durch den Vergleich der ganzen Terme.\n\n**3. K(x) = H(x) + 4**\n\nJa. Die 4 fällt beim Ableiten weg, also ist K'(x) = H'(x) = h(x) für alle x. K ist damit auch eine Stammfunktion von h. Der Graph ist nur um 4 nach oben verschoben, die Steigungen bleiben gleich.",
+   "coach": [
+    "**Alles richtig, und deine Begründungen sitzen.** Du hast $a = 3$ und $b = -2$ aus den beiden Ableitungswerten bestimmt und $H' = h$ für alle $x$ nachgewiesen. Dein Gegenbeispiel $h(x) + x(x-1)$ zeigt genau, warum zwei passende Stellen allein kein Beweis sind. Auch bei $K = H + 4$ stimmt deine Begründung.\n\nDas Lernziel **„Stammfunktionen durch Ableiten nachweisen“ ist damit gemeistert und gespeichert.**\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach käme als Nächstes die Prüfungsaufgabe **„Welche Kurve passt zur Steigung?“**, die zu dieser Einheit gehört.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e501704e-d55a-5118-b21a-f016fa03be3f"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet: **2 Karten sind heute fällig.** Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit der Prüfungsaufgabe **„Welche Kurve passt zur Steigung?“** weiter. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-q2",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 50,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Kurve passt zur Steigung?\n\nDas ist eine **Prüfungsaufgabe** mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Nachricht** ab. Vorher gebe ich keine Hinweise und prüfe keine Teilergebnisse.\n\n**A.** Eine Kurve soll bei $x=17$ die Höhe $19$ haben. Ihre Steigung ist überall $f(x)=\\sin(11(x-17))+\\cos(11(x-17))$. Bestimme die Gleichung der Kurve und erkläre, wie die innere Steigung in dein Ergebnis eingeht.\n\n**B.** Bei einer fallenden Exponentialfunktion $g(x)=e^{-kx+29}$ mit $k>0$ ist auf jedem Intervall die Fläche unter dem Graphen genau $7/11$ mal so groß wie der Höhenverlust zwischen den Endpunkten. Welche Steigung hat die Gerade, die den Exponenten beschreibt? Leite sie aus der Flächenangabe für beliebige Endpunkte her.\n\n**C.** Zu $h(x)=(13x^2+2x+13)\\,e^{13x}$ schlägt jemand $H(x)=x^2e^{13x}+13x$ als Stammfunktion vor. Als Beleg nennt er $H'(0)=h(0)$. Prüfe den Ansatz auf ganz $\\mathbb{R}$ und erkläre, weshalb die angegebene Stelle täuscht.\n\n**D.** In einer anderen Rechnung geht es um $P(x)=L(x)\\,e^{-6x}$. Der ganze lineare Faktor $L(x)$ fehlt. Bekannt sind nur zwei Steigungen: $P'(0)=-61$ und $P'(1)=-19e^{-6}$. Rekonstruiere den Faktor und begründe, ob ein zweiter linearer Faktor dieselbe Ableitung liefern könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e501704e-d55a-5118-b21a-f016fa03be3f"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e501704e-d55a-5118-b21a-f016fa03be3f",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e501704e-d55a-5118-b21a-f016fa03be3f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5042fd2b-bab2-50be-8144-c9ccf5618615"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e501704e-d55a-5118-b21a-f016fa03be3f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Ich suche eine Stammfunktion von f und passe dann die Konstante an. Die innere Funktion 11(x − 17) hat die Ableitung 11, deshalb muss ich beim Aufleiten durch 11 teilen:\n\nF(x) = −(1/11)·cos(11(x − 17)) + (1/11)·sin(11(x − 17)) + C\n\nBedingung F(17) = 19: Wegen cos 0 = 1 und sin 0 = 0 gilt −1/11 + C = 19, also C = 210/11.\n\n**F(x) = (1/11)·(sin(11(x − 17)) − cos(11(x − 17))) + 210/11**\n\nProbe: Beim Ableiten liefert die Kettenregel den Faktor 11, der sich mit 1/11 aufhebt. So ergibt sich F′ = cos(…) + sin(…) = f.\n\n**B.** Die Endpunkte seien p < q. Eine Stammfunktion von g ist G(x) = −(1/k)·e^(−kx+29). Weil g positiv ist, gilt für die Fläche:\n\nA = G(q) − G(p) = (1/k)·(g(p) − g(q))\n\nDer Höhenverlust ist g(p) − g(q). Er ist positiv, weil g fällt. Verlangt ist für alle p < q:\n\n(1/k)·(g(p) − g(q)) = (7/11)·(g(p) − g(q))\n\nDurch g(p) − g(q) ≠ 0 darf ich teilen. Also ist 1/k = 7/11 und k = 11/7.\n\nDie Gerade im Exponenten ist y = −(11/7)x + 29, ihre **Steigung ist −11/7**.\n\n**C.** Mit der Produktregel:\n\nH′(x) = 2x·e^(13x) + 13x²·e^(13x) + 13 = (13x² + 2x)·e^(13x) + 13\n\nDagegen ist h(x) = (13x² + 2x)·e^(13x) + 13·e^(13x).\n\nDie Differenz ist H′(x) − h(x) = 13·(1 − e^(13x)). Sie ist nur für x = 0 gleich null. **H ist also keine Stammfunktion von h auf ℝ.**\n\nDie Stelle 0 täuscht, weil dort e^(13·0) = 1 ist. Der falsche Summand 13 stimmt genau dort mit dem richtigen 13·e^(13x) überein. Ein einzelner Punkt sagt nichts über alle anderen Stellen.\n\n(Richtig wäre (x² + 1)·e^(13x), denn die Ableitung davon ist (13x² + 2x + 13)·e^(13x).)\n\n**D.** Ansatz L(x) = ax + b:\n\nP′(x) = a·e^(−6x) − 6(ax + b)·e^(−6x) = (−6ax + a − 6b)·e^(−6x)\n\n- P′(0) = −61 ergibt a − 6b = −61\n- P′(1) = −19e^(−6) ergibt −5a − 6b = −19\n\nErste minus zweite Gleichung: 6a = −42, also a = −7. Dann ist −7 − 6b = −61, also b = 9.\n\n**L(x) = −7x + 9**\n\nProbe: P′(x) = (42x − 61)·e^(−6x), also P′(0) = −61 und P′(1) = −19e^(−6). Beides passt.\n\nEin zweiter linearer Faktor mit derselben Ableitung ist nicht möglich. Hätten L und M dieselbe Ableitung auf ℝ, dann wäre die Ableitung von (L − M)·e^(−6x) überall null. Also wäre (L(x) − M(x))·e^(−6x) = c konstant und damit L(x) − M(x) = c·e^(6x). Links steht ein höchstens linearer Term, das geht nur für c = 0. Also ist M = L. Auch die beiden Steigungswerte allein legen a und b schon eindeutig fest, weil das Gleichungssystem genau eine Lösung hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nZum Bestehen waren 10 Punkte nötig. **„Welche Kurve passt zur Steigung?“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kurve aus der Steigung | 3/3 | Beide Schwingungen mit richtigen Vorzeichen und dem Faktor $\\frac{1}{11}$ integriert, $C = \\frac{210}{11}$ bestimmt und erklärt, wie sich die innere Ableitung aufhebt. |\n| **B** Steigung im Exponenten | 3/3 | Für beliebige Endpunkte hergeleitet, dass $\\frac1k = \\frac{7}{11}$ ist, und die Steigung $-\\frac{11}{7}$ mit Vorzeichen angegeben. |\n| **C** Stammfunktion prüfen | 3/3 | Den Ansatz auf ganz $\\mathbb R$ widerlegt und erklärt, warum er bei $x=0$ zufällig passt. |\n| **D** Linearen Faktor rekonstruieren | 3/3 | $L(x) = -7x+9$ bestimmt und die Eindeutigkeit begründet. |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **A, B und D:** Deine Wege und Ergebnisse stimmen mit ihr überein.\n- **C:** Die Musterlösung betont, dass der Summand $13x$ überall die konstante Ableitung $13$ liefert, während im Integranden $13e^{13x}$ stehen müsste. Das hast du genauso erkannt. Deine richtige Stammfunktion $(x^2+1)\\,e^{13x}$ war nicht verlangt, stimmt aber.\n- **D:** Dein Argument mit $L(x) - M(x) = c\\,e^{6x}$ geht über die Musterlösung hinaus. Es zeigt, dass schon die Ableitung auf ganz $\\mathbb R$ den linearen Faktor festlegt, unabhängig von den beiden Zahlenwerten.\n\nAls Nächstes wäre **„Graphen von Integrand und Integralfunktion wechselseitig deuten“** dran. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e501704e-d55a-5118-b21a-f016fa03be3f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e501704e-d55a-5118-b21a-f016fa03be3f",
+      "expectedStateVersion": 53,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e501704e-d55a-5118-b21a-f016fa03be3f",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5042fd2b-bab2-50be-8144-c9ccf5618615"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Graphen von Integrand und Integralfunktion wechselseitig deuten\n\n**Die Idee:** Die Integralfunktion $I_a(x)=\\int_a^x f(t)\\,\\mathrm dt$ führt ab der Startstelle $a$ eine **Bilanz** über die orientierte Fläche unter $f$. Bei stetigem $f$ verbinden zwei Regeln die beiden Graphen:\n\n- **$I_a' = f$:** Die Höhe von $f$ ist die Steigung der Bilanzkurve. Ist $f>0$, steigt die Bilanz. Ist $f<0$, fällt sie.\n- **$I_a(a)=0$:** An der Startstelle steht die Bilanz auf null.\n\nSo kannst du in beide Richtungen lesen: von $f$ zur Bilanzkurve und von der Bilanzkurve zurück zu $f$.\n\n**Deine Aufgabe: Eine Bilanz mit zwei Nullstellen**\n\nEine Integralfunktion hat die Gleichung\n\n$$J(x)=(x-12)^2-16$$\n\n1. Rekonstruiere den Graphen des stetigen Integranden $f$. Skizziere ihn oder beschreibe ihn mit Form, Steigung und Achsenschnittpunkten.\n2. Begründe aus dem Verlauf von $f$, wo die Bilanz fällt und wo sie steigt.\n3. Gib alle möglichen Startstellen an und zeige, warum jede passt.\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9441bb35-2a2f-4edc-9d8a-bc58c257054d"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.5
+   }
+  }
+ ]
+}

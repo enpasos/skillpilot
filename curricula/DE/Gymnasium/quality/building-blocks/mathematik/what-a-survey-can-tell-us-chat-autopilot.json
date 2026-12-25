@@ -1,0 +1,740 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "e2bd3daf-656a-5bad-bd43-ff2bb2ce0841",
+ "label": "what-a-survey-can-tell-us",
+ "title": "Die Aussagekraft einer Erhebung",
+ "taskId": "2cd2f06a-8c2c-5e4b-a28b-798568d26940",
+ "contentSha256": "sha256:8cfe8786794865e133a20be14d795371ec4289b987b90865d071b75533e10750",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:7432c3811427e31c62eb2c466c9999e69317936b11e3d396d873ba5c9eff6979",
+   "sha256": "sha256:b94bd9cfa9fba07ce2e0bbdcbb15aec10021103d9290047d8393b7408f3ce3bc",
+   "bytes": 429950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 94,
+   "firstGoalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+   "chosenBy": "backend",
+   "startedInTurn": 93
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+     "completed": true,
+     "turn": 95,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+     "completed": true,
+     "turn": 99,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 96,
+   "conversation": 17,
+   "stoppedAtGoalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 97,
+   "newLearningSession": true,
+   "resumedAtGoalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2cd2f06a-8c2c-5e4b-a28b-798568d26940",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ca0a04f6cd8483880bc1efc01a16066fcae83751fcbca399bb3debe8b8fe422",
+    "rubricRevision": "sha256:4427b4882f2cab25955d4d95ff01f5e8164ab5be542c60b805304d3bc52be423",
+    "fingerprint": "sha256:5d6dcacf33e80167e31071b9d6bda79c0ee6d97bab9e2051db5144b91731e52b",
+    "passedAt": "2026-12-25T20:37:20.552281Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 100,
+   "taskCoverage": 1,
+   "handedInTurn": 101,
+   "evaluatedInTurn": 101,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 101,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 101,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ca0a04f6cd8483880bc1efc01a16066fcae83751fcbca399bb3debe8b8fe422",
+    "rubricRevision": "sha256:4427b4882f2cab25955d4d95ff01f5e8164ab5be542c60b805304d3bc52be423",
+    "fingerprint": "sha256:5d6dcacf33e80167e31071b9d6bda79c0ee6d97bab9e2051db5144b91731e52b",
+    "passedAt": "2026-12-25T20:37:20.552281Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+   "toTitle": "Einen unbekannten Anteil aus einer Stichprobe schätzen",
+   "to": {
+    "block": "estimating-a-proportion-from-a-sample",
+    "unitId": "b18c180c-76d2-573f-a038-1c9c54ba2bab"
+   },
+   "turn": 101,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 93,
+   "goalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 95,
+   "goalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 99,
+   "goalId": "2cd2f06a-8c2c-5e4b-a28b-798568d26940",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 101,
+   "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:35:18.783Z",
+   "endedAt": "2026-12-25T20:35:57.416Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:35:57.928Z",
+   "endedAt": "2026-12-25T20:37:26.303Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "18293a33-a5ff-4a0f-9b6a-085f171cbffe": "Statistische Erhebungen exemplarisch planen und dokumentieren",
+  "75efcc7c-3c96-47c6-a681-1e9337862a20": "Veröffentlichte Erhebungen kritisch beurteilen",
+  "2cd2f06a-8c2c-5e4b-a28b-798568d26940": "Eine zusätzliche Stunde im Schwimmbad",
+  "e712d450-9fd7-5f99-8148-4ae27f4f777e": "Einen unbekannten Anteil aus einer Stichprobe schätzen",
+  "00951487-9942-502e-95e4-f871ac09e360": "Unterbrechungen beim Streaming",
+  "dc12f281-f161-572b-a973-8405ae9b2498": "Differentialrechnung in Sachzusammenhängen auswählen und anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.402,
+  "learnerUsd": 0.1089,
+  "totalUsd": 0.5109
+ },
+ "startedAt": "2026-12-25T20:35:18.783Z",
+ "finishedAt": "2026-12-25T20:37:26.303Z",
+ "transcript": [
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Trefferwahrscheinlichkeit**\n\nDie Tabelle zählt „mindestens“, deshalb bilde ich zuerst Differenzen:\n\n| betroffene Videos k | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| Sitzungen | 125 − 82 = 43 | 82 − 46 = 36 | 46 − 22 = 24 | 22 |\n\nProbe: 43 + 36 + 24 + 22 = 125 ✓\n\n- Beobachtete Videos: 125 · 3 = **375**\n- Videos mit Unterbrechung: 36 · 1 + 24 · 2 + 22 · 3 = 150 (auch 82 + 46 + 22 = 150 ✓)\n- **p ≈ 150/375 = 0,4**, also der Anteil der betroffenen Videos an allen Videos.\n\n**B. Beobachtung und Modell**\n\nX ist im Modell binomialverteilt mit n = 3 und p = 0,4.\n\n| betroffene Videos k | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| beobachtete Sitzungen | 43 | 36 | 24 | 22 |\n| erwartet im Modell | 27 | 54 | 36 | 8 |\n| beobachtet − Modell | +16 | −18 | −12 | +14 |\n\nRechnung: 125 · 0,6³ = 27; 125 · 3 · 0,4 · 0,6² = 54; 125 · 3 · 0,4² · 0,6 = 36; 125 · 0,4³ = 8. Summe 125 ✓\n\nZum Balken für genau 2: Zwei bestimmte Videos stocken und das dritte nicht, das hat wegen der Unabhängigkeit die Wahrscheinlichkeit 0,4 · 0,4 · 0,6 = 0,096. Das störungsfreie Video kann das erste, zweite oder dritte sein, also gibt es 3 Möglichkeiten: 3 · 0,096 = 0,288. Bei 125 Sitzungen sind das 125 · 0,288 = **36**.\n\n**C. Prüfung der Aussage**\n\nDaten:\n- Mittelwert: 150/125 = **1,2**\n- Varianz: (43·1,2² + 36·0,2² + 24·0,8² + 22·1,8²)/125 = (61,92 + 1,44 + 15,36 + 71,28)/125 = 150/125 = 1,2\n- Standardabweichung: √1,2 ≈ **1,095**\n\nModell:\n- Erwartungswert: 3 · 0,4 = **1,2**\n- Standardabweichung: √(3 · 0,4 · 0,6) = √0,72 ≈ **0,849**\n\n**Die Aussage ist falsch.** Die Streuung der Daten ist deutlich größer als im Modell. Die Ränder (0 und 3) kommen viel häufiger vor, die Mitte (1 und 2) seltener. Gerade Sitzungen mit 3 betroffenen Videos gibt es 22 statt 8, also fast dreimal so oft. Das Modell unterschätzt diese Fälle stark.\n\nAufpassen muss man bei „mindestens 2“: Da stehen 46 beobachtete gegen 44 erwartete Sitzungen. Das sieht gut aus, aber nur, weil sich −12 und +14 fast aufheben.\n\n**Die gleichen Mittelwerte zählen als Beleg gar nichts.** Ich habe p = 0,4 aus genau diesen Daten berechnet (p = Mittelwert/3), also muss 3 · p wieder 1,2 ergeben, egal wie die Verteilung aussieht. Und selbst ein gut passendes Modell wäre damit nicht bewiesen, sondern nur mit den Daten verträglich.\n\n**D. Gemeinsame Ursache und Prüfung**\n\n*Mögliche Ursache:* Die Verbindung ist während einer ganzen Sitzung schlecht (z. B. schwaches WLAN). Dann stocken eher alle drei Videos, bei guter Verbindung eher keines.\n\n*Beobachtung:* In neuen Sitzungen wird vor dem ersten Video die Verbindungsgeschwindigkeit gemessen, unabhängig davon, ob später etwas stockt. Die Sitzungen werden in Gruppen mit ähnlicher Geschwindigkeit eingeteilt (z. B. langsam und schnell). In jeder Gruppe schätzt man p neu und vergleicht die Häufigkeiten für 0 bis 3 mit dem zugehörigen Binomialmodell.\n\n- **Dafür spricht:** p ist in der langsamen Gruppe deutlich höher als in der schnellen, und innerhalb jeder Gruppe passt das Binomialmodell viel besser als vorher.\n- **Dagegen spricht:** p ist in beiden Gruppen etwa gleich, oder die Häufung von 0 und 3 bleibt innerhalb der Gruppen genauso stark.\n\nAuch bei einem Ergebnis dafür wäre die Ursache noch nicht bewiesen, weil die langsamen Verbindungen sich noch in anderem unterscheiden könnten (Gerät, Uhrzeit). Sicherer wäre ein Versuch mit Testgeräten, bei dem die Geschwindigkeit zufällig gedrosselt wird.\n\n*Was die Tabelle offen lässt:* Sie zeigt nicht, warum die Häufung entsteht. Man sieht auch nicht, welche Videos gestockt haben und in welcher Reihenfolge. Deshalb bleibt offen, ob es eine gemeinsame Ursache ist, ob eine Unterbrechung die nächste begünstigt oder ob einfach verschiedene Nutzer verschieden hohe Chancen haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze: 10). Die Prüfung **„Unterbrechungen beim Streaming“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Trefferwahrscheinlichkeit | 3 / 3 | Du hast p = 150/375 = 0,4 aus den überlappenden Angaben richtig hergeleitet und die 375 Videos ausgewiesen. |\n| **B** Modellvergleich | 3 / 3 | Du hast alle vier Klassen richtig gebildet, die erwarteten Anzahlen berechnet und die drei Anordnungen bei zwei Treffern begründet. |\n| **C** Prüfung der Aussage | 3 / 3 | Du hast den „Beweis“ anhand von Streuung und Balken zurückgewiesen und erklärt, warum die gleichen Mittelwerte nichts belegen. |\n| **D** Ursache prüfen | 3 / 3 | Du hast eine Ursache genannt, eine Beobachtung mit Ergebnissen dafür und dagegen entworfen und die Lücken der Tabelle benannt. |\n\n**Vergleich mit der Musterlösung:** Deine Zahlen stimmen überein (43, 36, 24, 22 gegenüber 27, 54, 36, 8; Standardabweichungen etwa 1,10 und 0,85).\n\nIn **D** gehst du über die Musterlösung hinaus. Sie vergleicht Sitzungen bei hoher und niedriger Auslastung. Du prüfst zusätzlich, ob das Binomialmodell innerhalb der Gruppen besser passt, und schlägst einen Versuch mit zufälliger Drosselung vor. Stark ist auch dein Hinweis in **C**, dass „mindestens 2“ (46 gegenüber 44) die Abweichungen verdeckt.\n\nAls Nächstes käme **„Statistische Erhebungen exemplarisch planen und dokumentieren“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "00951487-9942-502e-95e4-f871ac09e360",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "00951487-9942-502e-95e4-f871ac09e360",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "00951487-9942-502e-95e4-f871ac09e360",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 16.9
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Statistische Erhebungen exemplarisch planen und dokumentieren\n\n**Worum geht's?** Die Schule kann den Ruheraum an einem weiteren Nachmittag öffnen, am Dienstag oder am Donnerstag. Wen fragst du, was fragst du, und wie hältst du es fest, damit die Entscheidung nachvollziehbar ist?\n\nEine Falle: Fragst du nur die, die heute schon in den Ruheraum kommen, fehlen genau die, denen die bisherigen Zeiten nicht passen.\n\nEine gute Planung klärt deshalb vier Dinge:\n\n1. **Merkmale:** Was erfasst du bei allen auf dieselbe Weise, und wozu? Hier zum Beispiel die Verfügbarkeit („nur Di“, „nur Do“, „beide“, „keiner“) und die Jahrgangsstufe.\n2. **Auswahl und Umfang:** Wer wird gefragt, und wie viele? Du könntest zum Beispiel aus jeder Stufe per Los ein Viertel ziehen.\n3. **Schutz:** Namen gehören nicht auf den Bogen, und veröffentlicht werden nur zusammengefasste Zahlen.\n4. **Dokumentation:** Du notierst Frage, Auswahl, Zeitraum, Zahl der Eingeladenen und der gültigen Antworten sowie die fehlenden. Ein leerer Bogen zählt als „fehlend“, nicht als „keiner“.\n\n**Jetzt du, mit einem neuen Fall:**\n\n> **Ein Schließfach für den Schultag**\n> Die Schule will wissen, in welchen Jahrgangsstufen Tagesfächer gebraucht werden. Entwirf eine kurze Erhebung. Begründe die Merkmale und beschreibe Auswahl, Umfang, Schutz der Antworten und den Protokolleintrag für einen ausgegebenen, aber leeren Bogen.\n\nStichpunkte reichen, und du kannst auch erst mit einer Idee anfangen. Wenn etwas unklar ist, frag einfach. Falls du zu diesem Ziel schon etwas bearbeitet hast, sag mir kurz, was. Dann setze ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "75efcc7c-3c96-47c6-a681-1e9337862a20"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Dazu habe ich noch nichts bearbeitet. Hier ist mein Entwurf:\n\n**Frage:** „Brauchst du an einem normalen Schultag ein Tagesfach?“ (ja / nein)\n\n**Merkmale**\n- Jahrgangsstufe, weil die Schule wissen will, *in welchen Stufen* Fächer gebraucht werden.\n- Bedarf: „nie“, „an 1–2 Tagen pro Woche“ oder „an 3–5 Tagen“. So sieht man nicht nur, ob jemand ein Fach braucht, sondern auch wie oft. Alle bekommen dieselben Antwortmöglichkeiten.\n\n**Auswahl und Umfang**\n- Aus jeder Stufe werden per Los aus der Schülerliste 25 % gezogen. Bei etwa 100 Leuten pro Stufe wären das 25.\n- So kommt jede Stufe vor, und man fragt nicht nur die, die sich sowieso schon über schwere Taschen beschweren.\n- Weil die Stufen verschieden groß sein können, vergleiche ich Anteile und nicht Anzahlen. Zum Beispiel wären 10 von 25 = 40 % und 10 von 20 = 50 %.\n\n**Schutz**\n- Kein Name und keine Klasse auf dem Bogen, nur die Stufe.\n- Die Teilnahme ist freiwillig, die Bögen kommen gefaltet in eine Box.\n- Veröffentlicht werden nur die zusammengefassten Zahlen je Stufe.\n\n**Protokoll**\n- Allgemein: Frage, Losverfahren, Zeitraum (z. B. eine Woche), pro Stufe die Zahl der ausgegebenen, gültigen und fehlenden Bögen.\n- Leerer Bogen: Er zählt bei „ausgegeben“ mit und wird als „fehlend (leer zurück)“ notiert, **nicht** als „nie“. Sonst würde der Bedarf kleiner aussehen, als man es wirklich weiß.\n- Beispiel Stufe 7: ausgegeben 25, gültig 22, fehlend 3 (davon 1 leer, 2 nicht zurück). Probe: 22 + 3 = 25.\n\nEine Frage habe ich noch: Wenn die Stufe auf einem leeren Bogen nicht angekreuzt ist, weiß ich ja nicht, zu welcher Stufe er gehört. Sollte man die Stufe vor dem Austeilen schon auf den Bogen drucken?",
+   "coach": [
+    "**Sehr gut, das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- **Merkmale und Auswahl:** Du begründest beide Merkmale mit dem Zweck der Erhebung. Die Losziehung in jeder Stufe passt, und du nennst den Umfang.\n- **Vergleich:** Anteile statt Anzahlen zu vergleichen ist genau richtig, wenn die Stufen verschieden groß sind.\n- **Schutz und Protokoll:** Du führst leere und nicht zurückgegebene Bögen getrennt als „fehlend“ und machst sogar die Probe.\n\n**Ein Punkt zum Nachschärfen:** Deine Frage verlangt „ja / nein“, deine Antwortmöglichkeiten fragen aber nach der Häufigkeit. Besser passt beides so zusammen: „An wie vielen Tagen pro Woche brauchst du ein Tagesfach?“ mit „an keinem“, „an 1–2“ oder „an 3–5“.\n\n**Zu deiner Frage:** Ja, die Stufe vorher aufzudrucken ist eine gute Lösung. Dann lässt sich auch ein leer abgegebener Bogen seiner Stufe zuordnen, und niemand kann die Angabe vergessen oder falsch ankreuzen. Die Anonymität bleibt gewahrt, solange pro Stufe viele befragt werden und auf dem Bogen nichts steht, was einzelne Personen erkennbar macht, etwa eine laufende Nummer, die mit der Namensliste verknüpft ist. Für nicht zurückgegebene Bögen ergibt sich die Zahl je Stufe aus „ausgegeben minus zurück“.\n\nAls Nächstes käme **„Veröffentlichte Erhebungen kritisch beurteilen“**. Du wechselst dann von der Planung zur Prüfung fremder Umfragen. Wollen wir weitermachen, oder hast du noch Fragen zu deinem Entwurf?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Lernziel zum Planen und Dokumentieren von Erhebungen ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nSchöne Feiertage und bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Veröffentlichte Erhebungen kritisch beurteilen\n\nDie Leitfrage ist: **Was darf man aus einer Umfrage wirklich schließen, auch wenn viele geantwortet haben?** Dafür lohnt der Blick darauf, wer gefragt wurde, wer geantwortet hat, wie gefragt wurde und wie die Ergebnisse dargestellt sind.\n\n**Zum Einstieg: Wer liest die Schülerzeitung?**\n\nEine Schule hat 540 Lernende. Auf der Internetseite der Schülerzeitung gehen 360 freiwillige Antworten ein, jede Person konnte nur einmal antworten. 225 der Antwortenden lesen die Zeitung. Ein Bericht schreibt: „Die Mehrheit an unserer Schule liest die Schülerzeitung.“\n\n1. Wie viele Lernende der ganzen Schule lesen die Zeitung nach diesen Zahlen mindestens, wie viele höchstens? Begründe beide Grenzen.\n2. Wie viele Leserinnen und Leser müssten unter den Nicht-Antwortenden mindestens sein, damit es eine strikte Mehrheit ist?\n3. Wie begrenzt der Zugang über die Zeitungsseite die Aussage des Berichts?\n\nSchreib deinen Lösungsweg auf, auch wenn du noch unsicher bist. Wenn du lieber erst ein erklärtes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc12f281-f161-572b-a973-8405ae9b2498"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grenzen**\nInsgesamt sind es 540 Lernende, 360 haben geantwortet, also haben 540 − 360 = 180 nicht geantwortet.\n- **Mindestens 225:** So viele haben angegeben, die Zeitung zu lesen. Im ungünstigsten Fall liest von den 180 anderen niemand. Das sind 225/540 ≈ 41,7 %.\n- **Höchstens 405:** Im anderen Extremfall lesen alle 180 Nicht-Antwortenden, also 225 + 180 = 405. Das sind 405/540 = 75 %.\n\nDabei nehme ich an, dass alle ehrlich geantwortet haben und nur Lernende der Schule teilgenommen haben.\n\n**2. Strikte Mehrheit**\nDie Hälfte von 540 ist 270, für eine strikte Mehrheit braucht man also mindestens 271. 271 − 225 = **46** der 180 Nicht-Antwortenden müssten die Zeitung lesen (etwa 25,6 %).\nProbe: Mit 45 wären es genau 270, also nur die Hälfte.\n\n**3. Zugang über die Zeitungsseite**\nAuf die Internetseite der Schülerzeitung kommen vor allem Leute, die die Zeitung sowieso lesen. Außerdem konnte jede Person selbst entscheiden, ob sie mitmacht. Deshalb sind die Antwortenden wahrscheinlich nicht repräsentativ. Die 225/360 = 62,5 % gelten nur für die Antwortenden und nicht für die ganze Schule. Weil die Anzahl auch zwischen 41,7 % und 75 % liegen kann, ist die Aussage „Die Mehrheit liest die Zeitung“ nicht belegt. Sie ist aber auch nicht widerlegt. Dass 360 viele Antworten sind, ändert daran nichts.",
+   "coach": [
+    "**Das ist vollständig richtig und gut begründet.** Du hast beide Grenzen hergeleitet, die 46 mit einer Probe abgesichert und klar getrennt, was „nicht belegt“ und was „widerlegt“ ist. Auch deine Annahme zu ehrlichen Antworten und zum Teilnehmerkreis ist sinnvoll.\n\nEine kleine Präzisierung: Dass vor allem Zeitungsleser antworten, ist sehr plausibel, aber durch die Zahlen nicht bewiesen. Du hast das mit „wahrscheinlich“ passend formuliert.\n\nStichprobe und Schlussfolgerung hast du damit gezeigt. Jetzt fehlen noch Fragestellung, Darstellung und Kennzahlen.\n\n**Neue Aufgabe: Der Mensa-Bericht**\n\nEine Schülergruppe befragt Lernende in der Warteschlange der Mensa: *„Findest du nicht auch, dass die langen Wartezeiten endlich verkürzt werden müssen?“*\n\nDazu zeigt sie ein Säulendiagramm:\n- Auf der waagerechten Achse stehen „Ja“ und „Nein“.\n- Die senkrechte Achse zeigt den Anteil der Antworten und reicht von **30 % bis 70 %**.\n- Die Ja-Säule endet bei 66 %, die Nein-Säule bei 34 %.\n\nAußerdem wurden sieben Wartezeiten in Minuten gemessen: **2, 3, 3, 4, 4, 5, 28**. Im Bericht steht: „Normalerweise wartet man hier 7 Minuten.“\n\n1. Beurteile die Frageformulierung und schlage eine bessere vor.\n2. Welchen Eindruck erweckt das Diagramm, und wie passt er zu den tatsächlichen Anteilen? Rechne nach und beschreibe eine faire Darstellung.\n3. Prüfe die Aussage zur Wartezeit. Welche Kennzahl wurde verwendet, und welche passt hier besser?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 6
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Frageformulierung**\nDie Frage ist suggestiv:\n- „Findest du nicht auch“ legt nahe, dass man zustimmen soll.\n- „lange Wartezeiten“ setzt schon voraus, dass sie lang sind.\n- „endlich“ klingt, als sei das längst überfällig.\n\nBesser wäre: *„Wie beurteilst du die Wartezeit in der Mensa?“* mit den Antworten „viel zu lang / eher zu lang / angemessen / kurz / weiß nicht“.\n\nAußerdem wurde nur in der Warteschlange gefragt. Wer die Mensa wegen der Wartezeit meidet oder selten dort ist, fehlt. Das Ergebnis gilt also nicht einfach für alle Lernenden.\n\n**2. Diagramm**\nWeil die Achse bei 30 % beginnt, sind die sichtbaren Säulen so hoch:\n- Ja: 66 − 30 = 36 Prozentpunkte\n- Nein: 34 − 30 = 4 Prozentpunkte\n\n36 : 4 = 9, die Ja-Säule sieht also neunmal so hoch aus. Tatsächlich ist 66 : 34 ≈ 1,94, also nur knapp doppelt so viel. Das Diagramm übertreibt den Unterschied stark.\n\nFair wäre eine Achse ab 0 % (z. B. bis 100 %), mit beschrifteten Werten und der Anzahl der Befragten.\n\n**3. Wartezeit**\nSumme: 2 + 3 + 3 + 4 + 4 + 5 + 28 = 49, und 49 : 7 = 7. Verwendet wurde also das arithmetische Mittel.\n\nDer Ausreißer 28 zieht es stark nach oben: 6 der 7 Werte liegen unter 7 Minuten. Ohne die 28 wäre das Mittel 21 : 6 = 3,5 Minuten.\n\nBesser passt der Median: Der 4. Wert der geordneten Liste ist **4 Minuten**. „Normalerweise“ wartet man also eher etwa 4 Minuten. Die 28 sollte man nicht einfach streichen, sondern zusätzlich nennen (Spannweite 2 bis 28 Minuten). Bei nur sieben Messungen ist die Aussage aber ohnehin unsicher, vor allem wenn man nicht weiß, wann gemessen wurde.",
+   "coach": [
+    "**Sehr stark gelöst. Das Lernziel „Veröffentlichte Erhebungen kritisch beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **Frage:** Du hast die suggestiven Formulierungen genau benannt und auch die einseitige Auswahl in der Warteschlange erkannt.\n- **Diagramm:** 9 : 1 optisch gegenüber etwa 1,94 : 1 tatsächlich ist richtig, ebenso dein Vorschlag für eine faire Darstellung.\n- **Wartezeit:** Mittelwert und Median stimmen, und du hast den Ausreißer sinnvoll eingeordnet, statt ihn einfach zu streichen.\n\nEin kleiner Feinschliff: Deine Antwortskala hat zwei Stufen für „zu lang“, aber nur eine für „kurz“. Ausgewogener wäre „viel zu lang / eher zu lang / angemessen / eher kurz / sehr kurz“, dazu „weiß nicht“.\n\nAls Nächstes steht die Prüfungsaufgabe **„Eine zusätzliche Stunde im Schwimmbad“** an (12 Punkte). Du bearbeitest sie selbstständig ohne Hinweise und gibst einmal vollständig ab.\n\nMöchtest du jetzt damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2cd2f06a-8c2c-5e4b-a28b-798568d26940",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cd2f06a-8c2c-5e4b-a28b-798568d26940",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine zusätzliche Stunde im Schwimmbad\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nEin Schwimmbad möchte wissen, ob seine Mitglieder am Wochenende lieber früher oder später schwimmen würden und ob sich der Wunsch nach Altersgruppe unterscheidet.\n\n**A.** Dem Bad liegt eine vollständige Mitgliederliste vor. Entwirf eine Erhebung, in der auch seltene Badegäste zu Wort kommen. Begründe die Wahl der Merkmale und lege eine neutrale Frage mit Antwortmöglichkeiten, die Auswahl und den Umfang fest.\n\n**B.** Eine zweite Person soll deine Erhebung später wiederholen und die Zahlen überprüfen können. Schreibe dafür einen kurzen Protokolleintrag mit einer beispielhaften ausgefüllten Zählzeile. Berücksichtige darin, dass ein Teil der Eingeladenen nicht antwortet. Wie schützt du die einzelnen Antworten?\n\n**C.** Eine frühere Veröffentlichung behandelt nur die Frage „Soll das Bad am Wochenende früher öffnen?“ Von $624$ Mitgliedern antworteten $416$ freiwillig über einen Link am Morgeneingang, jede Person höchstens einmal. Es gab $252$ Ja und $164$ Nein. In der Grafik mit gleichmäßig geteilter Achse ist die Säule für Ja $10{,}2$ Zentimeter hoch, die für Nein $1{,}4$ Zentimeter. Die Bildunterschrift lautet „Mehr als siebenmal so viel Zustimmung wie Ablehnung unter den Antwortenden“. Prüfe diese Lesart, erkläre, wie die Grafik den Eindruck erzeugt, und beschreibe eine sachgerechte Darstellung.\n\n**D.** Der Bericht folgert außerdem: „Zwei Drittel der Mitglieder haben geantwortet, also ist die Mehrheit aller Mitglieder für eine frühere Öffnung.“ Beurteile diesen Schluss und gehe darauf ein, wie die Antwortenden erreicht wurden. Nimm nun an, jedes Mitglied hat genau eine Meinung, Ja oder Nein. Wie viele der Nichtantwortenden müssten mindestens dagegen sein, damit sogar eine strikte Mehrheit aller Mitglieder dagegen wäre? Begründe die Grenze.\n\nBearbeite alle Teile selbstständig und gib sie möglichst zusammen ab. Du kannst deinen Text schreiben oder ein gut lesbares Foto schicken. Die Bewertung folgt erst nach der vollständigen Abgabe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cd2f06a-8c2c-5e4b-a28b-798568d26940",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erhebung planen**\n\n- **Merkmale:** der Zeitwunsch fürs Wochenende, weil danach gefragt ist, und die Altersgruppe (unter 18, 18–39, 40–64, ab 65), um Unterschiede zu vergleichen. Zusätzlich die Besuchshäufigkeit, um zu sehen, ob auch seltene Badegäste dabei sind.\n- **Frage:** „Wann würden Sie am Wochenende am liebsten schwimmen?“\n  Antworten: früher als bisher / zu den bisherigen Zeiten / später als bisher / keine Präferenz / ich schwimme nicht am Wochenende.\n- **Auswahl:** Aus der vollständigen Mitgliederliste wird in jeder Altersgruppe zufällig ein Drittel gezogen. So hat jedes Mitglied etwa dieselbe Chance, egal wie oft es kommt.\n- **Umfang:** bei 624 Mitgliedern (Zahl aus C) etwa 208 Personen.\n- **Durchführung:** Einladung per E-Mail oder Brief, auch mit Papierbogen, zwei Wochen Zeit, eine Erinnerung, jede Person antwortet nur einmal.\n\n**B. Protokoll**\n\nStand der Mitgliederliste: 04.01. Befragung: 11.01. bis 25.01. Ziehung je Altersgruppe mit Zufallszahlen in einer Tabellenkalkulation; die gezogenen Nummern werden gespeichert. Fragewortlaut und Antwortmöglichkeiten wie in A, eine Erinnerung am 18.01.\n\nBeispielzeile (erfundene Zahlen):\n\n| Gruppe | eingeladen | geantwortet | keine Antwort | früher | bisher | später | keine Präf. | nicht am WE |\n|---|---|---|---|---|---|---|---|---|\n| 18–39 | 60 | 42 | 18 | 15 | 9 | 14 | 3 | 1 |\n\nProbe: 42 + 18 = 60 und 15 + 9 + 14 + 3 + 1 = 42. Rücklauf: 42/60 = 70 %.\n\nNichtantworten werden getrennt gezählt und keiner Antwort zugeschlagen. Zum Überprüfen bleiben die anonymen Einzelantworten erhalten. Eine neue Befragung könnte trotzdem etwas andere Zahlen liefern.\n\n**Schutz:** Teilnahme freiwillig, keine Namen auf den Antworten. Die Liste mit Namen und Nummern wird getrennt aufbewahrt, nur eine zuständige Person hat Zugriff, und sie wird nach Abschluss gelöscht. Sehr kleine Gruppen werden nur zusammengefasst veröffentlicht.\n\n**C. Grafik**\n\nProbe: 252 + 164 = 416.\nTatsächlich ist 252 : 164 ≈ 1,54. Die Säulenhöhen ergeben 10,2 : 1,4 ≈ 7,29. „Mehr als siebenmal so viel Zustimmung“ ist also **falsch**. Es ist nur gut anderthalbmal so viel (60,6 % gegen 39,4 % der Antwortenden).\n\nUrsache ist eine Achse, die nicht bei 0 beginnt. Beginnt sie bei a, gilt:\n(252 − a)/(164 − a) = 10,2/1,4 = 51/7\n1764 − 7a = 8364 − 51a\n44a = 6600, also a = 150.\nProbe: 252 − 150 = 102 und 164 − 150 = 14. Bei 10 Personen je cm sind das genau 10,2 cm und 1,4 cm. Die ersten 150 Stimmen jeder Säule sind also abgeschnitten.\n\n**Sachgerecht:** Achse ab 0, z. B. 25 Personen je cm (Ja 10,08 cm, Nein 6,56 cm), mit den Anzahlen 252 und 164 an den Säulen und dem Hinweis „416 von 624 haben freiwillig geantwortet“.\n\n**D. Schluss auf alle Mitglieder**\n\n416/624 = 2/3 stimmt, aber Ja haben nur 252 gesagt, das sind 252/624 ≈ 40,4 % aller Mitglieder. Für eine strikte Mehrheit braucht man 313. Es müssten also noch mindestens 61 der 208 Nichtantwortenden dafür sein. Das weiß man nicht, der Schluss ist **nicht belegt** (aber auch nicht widerlegt).\n\nDer Link am Morgeneingang erreicht vor allem Leute, die ohnehin früh kommen. Die wollen vermutlich eher eine frühere Öffnung. Seltene Gäste und Leute, die später kommen, fehlen eher, und außerdem war die Teilnahme freiwillig. Eine hohe Antwortquote behebt das nicht.\n\n**Mehrheit dagegen:** nötig sind mindestens 313 Nein. 313 − 164 = **149** der 208 Nichtantwortenden müssten dagegen sein.\nBegründung der Grenze: Mit 148 wären es 312 Nein, also genau die Hälfte und keine strikte Mehrheit. Mit 149 sind es 313 Nein und 311 Ja.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe „Eine zusätzliche Stunde im Schwimmbad“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| **A** Erhebung | 3 / 3 | Die Auslosung aus der Mitgliederliste erreicht auch seltene Gäste. Merkmale begründet, Frage neutral, Auswahlregel und Umfang angegeben. |\n| **B** Protokoll | 3 / 3 | Der Ablauf ist wiederholbar, die Zählzeile geht auf, Ausfälle stehen getrennt, der Datenschutz ist konkret beschrieben. |\n| **C** Grafik | 3 / 3 | Bildunterschrift mit den Stimmenzahlen widerlegt, abgeschnittene Achse erkannt, faire Darstellung beschrieben. |\n| **D** Schluss | 3 / 3 | Einseitigen Zugang als Grund genannt und die Grenze 149 mit dem Gleichstandsfall begründet. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Die Musterlösung kommt mit zwei Altersgruppen (unter und ab 30) aus. Deine vier Gruppen vergleichen feiner, dafür werden die einzelnen Gruppen kleiner.\n- **A, Antwortmöglichkeiten:** Die Musterlösung fragt nach dem bevorzugten *zusätzlichen* Zeitangebot (früher, später, beide gleich gut, keines). Deine Variante mit „zu den bisherigen Zeiten“ ist ebenfalls neutral.\n- **C:** Du hast den Achsenbeginn bei 150 Stimmen sauber berechnet, die Musterlösung kommt auf anderem Weg zum selben Wert.\n\nEin kleiner Hinweis für die Praxis, ohne Punktabzug: Wenn du an Nichtantwortende eine Erinnerung schickst, halte fest, wie du sie erkennst, ohne Antworten mit Namen zu verknüpfen, etwa über eine getrennt geführte Rücklaufliste.\n\nAls Nächstes folgt **„Einen unbekannten Anteil aus einer Stichprobe schätzen“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2cd2f06a-8c2c-5e4b-a28b-798568d26940",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2cd2f06a-8c2c-5e4b-a28b-798568d26940",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2cd2f06a-8c2c-5e4b-a28b-798568d26940",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 18.4
+   }
+  }
+ ]
+}

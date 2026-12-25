@@ -1,0 +1,1198 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "9ff50bfa-68ca-5e6c-b4b7-b46a7a56e99b",
+ "label": "exponential-growth-and-its-instantaneous-rate",
+ "title": "Exponentielles Wachstum und seine momentane Rate",
+ "taskId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+ "contentSha256": "sha256:d11fb860382d9475263cc01a1682526d61f81c5f45ea37b38c4197628cd16605",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+     "completed": true,
+     "turn": 13,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+     "completed": true,
+     "turn": 16,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:47e2001577d7637aa64db8a83aa53dee76ba6b1fc06a23fbb8a5439debde6c23",
+    "rubricRevision": "sha256:17c2cee57063462ce79fe385c8454b3a68323b397f726c9a482cf222a4cbf156",
+    "fingerprint": "sha256:345ac97dcdbfb0a68f6d2e060dd277a777c6c64a6d5589605a24cb4e82b9d09d",
+    "passedAt": "2026-12-25T16:57:29.463812Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 17,
+   "taskCoverage": 1,
+   "handedInTurn": 18,
+   "evaluatedInTurn": 18,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 18,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 18,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:47e2001577d7637aa64db8a83aa53dee76ba6b1fc06a23fbb8a5439debde6c23",
+    "rubricRevision": "sha256:17c2cee57063462ce79fe385c8454b3a68323b397f726c9a482cf222a4cbf156",
+    "fingerprint": "sha256:345ac97dcdbfb0a68f6d2e060dd277a777c6c64a6d5589605a24cb4e82b9d09d",
+    "passedAt": "2026-12-25T16:57:29.463812Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+   "toTitle": "Umkehrbarkeit untersuchen und Umkehrfunktionen bestimmen",
+   "to": {
+    "block": "finding-an-inverse-function-on-part-of-a-graph",
+    "unitId": "8453e54e-8b8b-5bcd-a62e-1062ce725027"
+   },
+   "turn": 18,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:53:40.029Z",
+   "endedAt": "2026-12-25T16:54:51.069Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:54:51.706Z",
+   "endedAt": "2026-12-25T16:57:34.739Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ccd47872-4d9d-44db-8c8d-eda24019b502": "Eulersche Zahl e näherungsweise bestimmen",
+  "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb": "Besonderheit der natürlichen Exponentialfunktion erläutern",
+  "628928a6-4f48-54dc-952d-dec0e69dc856": "Eigenschaften der natürlichen Exponentialfunktion begründen",
+  "9db266a2-1889-5792-82b0-a7463f0832f1": "Exponentialfunktionen in e-Schreibweise umformen",
+  "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad": "Natürliche Exponentialfunktion für kontinuierliche Prozesse verwenden",
+  "e44319d8-c8f9-5903-bb39-e68e18e84361": "Wie viel Schall lässt ein Vlies durch?",
+  "c15fe32d-1c83-4127-b1a4-9125af3d8f5d": "Umkehrbarkeit untersuchen und Umkehrfunktionen bestimmen",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.6839,
+  "learnerUsd": 0.1503,
+  "totalUsd": 0.8342
+ },
+ "startedAt": "2026-12-25T16:53:40.029Z",
+ "finishedAt": "2026-12-25T16:57:34.739Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Halbjahr ist **1 Lernkarte** fällig. Übe sie bitte zuerst in der Kartenansicht.\n\nSag danach „weiter“, dann geht es mit deinem Lernziel zur natürlichen Exponentialfunktion weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ccd47872-4d9d-44db-8c8d-eda24019b502"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "math-q1",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Besonderheit der natürlichen Exponentialfunktion erläutern\n\nDie Leitfrage dahinter: Muss man an jeder Stelle einer Exponentialkurve neu eine Tangente untersuchen, oder reicht eine einzige Stelle, um alle Steigungen zu kennen?\n\n**Wie wird aus einer Steigung eine ganze Kurve?**\n\nBei $f(x)=e^x$ hat die Tangente an der Stelle $0$ die Steigung $1$. Für gleiche Schritte $h$ gilt $f(2+h)=e^2 f(h)$.\n\n1. Vergleiche die Sekanten mit Schrittweite $h \\neq 0$ von den Stellen $0$ und $2$ aus.\n2. Wie hängen die Tangentensteigungen an diesen beiden Stellen zusammen?\n3. Funktioniert deine Überlegung auch für eine beliebige Stelle $x$?\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unfertig ist. Ein guter Anfang ist der Höhenunterschied bei jeder der beiden Sekanten. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ccd47872-4d9d-44db-8c8d-eda24019b502"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n**1. Sekanten**\n- Bei 0: m₀ = (f(h) − f(0))/h = (e^h − 1)/h\n- Bei 2: m₂ = (f(2+h) − f(2))/h = (e²·e^h − e²)/h = e²·(e^h − 1)/h\n\nDie Sekante bei 2 ist also immer e²-mal so steil wie die bei 0.\n\n**2. Tangenten**\nFür h → 0 geht (e^h − 1)/h gegen 1, weil die Tangente bei 0 die Steigung 1 hat. Dann geht m₂ gegen e² · 1. Die Steigung bei 2 ist also f'(2) = e² ≈ 7,39, das ist genau der Funktionswert dort.\n\n**3. Beliebige Stelle x**\nEs gilt e^(x+h) = e^x · e^h, also\n(e^(x+h) − e^x)/h = e^x · (e^h − 1)/h → e^x · 1 = e^x.\n\nDamit ist f'(x) = e^x = f(x). Es reicht also die eine Stelle 0: Die Steigung an jeder Stelle ist so groß wie der Funktionswert dort.\n\nKurz geprüft mit h = 0,001 bei x = 2: (e^2,001 − e^2)/0,001 ≈ 7,393, und e² ≈ 7,389. Das passt.",
+   "coach": [
+    "Das ist richtig und vollständig begründet:\n\n- **Sekanten:** Du hast $e^2$ ausgeklammert und damit gezeigt, dass für jedes $h \\neq 0$ gilt: $m_2 = e^2 \\cdot m_0$.\n- **Tangenten:** Du hast diesen Zusammenhang mit $h \\to 0$ auf die Tangenten übertragen und $f'(2) = e^2 = f(2)$ erhalten.\n- **Allgemein:** Dein Argument für beliebiges $x$ ist der entscheidende Schritt. Die Steigung $1$ an der Stelle $0$ und das Potenzgesetz genügen für $f'(x) = f(x)$.\n\nDeine Probe mit $h = 0{,}001$ passt auch: Sie stützt das Ergebnis, der Beweis steckt aber in deiner Grenzwertrechnung.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\nAls Nächstes käme **„Eulersche Zahl e näherungsweise bestimmen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eulersche Zahl e näherungsweise bestimmen\n\nDu hast eben benutzt, dass $e^x$ an der Stelle $0$ die Steigung $1$ hat. Jetzt geht es darum, welche Zahl dieses $e$ eigentlich ist. Ein Zugang führt über Wachstum in immer kleineren Schritten.\n\n**Immer kleinere Schritte**\n\nDu startest mit $1$ und verteilst ein Wachstum von $100\\,\\%$ pro Jahr auf $n$ gleich lange Schritte. In jedem Schritt kommt der Anteil $1/n$ des gerade vorhandenen Betrags hinzu. Die Endwerte nähern sich der natürlichen Basis $e$.\n\n1. Stelle den Term für den Betrag am Jahresende auf.\n2. Was ergibt sich für $n=1$, $n=10$ und $n=10\\,000$? Ein Taschenrechner ist erlaubt.\n3. Gib eine Näherung für $e$ an.\n4. Erkläre, warum der Betrag am Ende bei mehreren Schritten größer als $2$ ist.\n\nSchreib auf, wie weit du kommst. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Term**\nIn jedem Schritt wird der Betrag mit (1 + 1/n) multipliziert. Nach n Schritten ist er also B(n) = (1 + 1/n)ⁿ.\n\n**2. Werte**\n- n = 1: (1 + 1)¹ = 2\n- n = 10: 1,1¹⁰ ≈ 2,5937\n- n = 10 000: 1,0001^10000 ≈ 2,7181\n\n**3. Näherung**\ne ≈ 2,718. Bei n = 10 000 stimmen wohl erst etwa drei Nachkommastellen, weil die Werte mit größerem n noch ein bisschen wachsen.\n\n**4. Warum mehr als 2?**\nBei nur einem Schritt kommen auf die 1 einmal 100 % dazu, das gibt 2. Bei n Schritten kommt im ersten Schritt 1/n dazu. In jedem späteren Schritt ist schon mehr als 1 vorhanden, der Zuwachs ist dann also größer als 1/n. Das ist wie Zinseszins. Die n Zuwächse sind zusammen größer als n · 1/n = 1, der Endbetrag ist für n ≥ 2 also größer als 1 + 1 = 2.\n\nKurze Kontrolle mit n = 2: 1,5² = 2,25 > 2. Das passt.",
+   "coach": [
+    "Diese Aufgabe hast du richtig gelöst. Dein Term und alle drei Werte stimmen, und $e \\approx 2{,}718$ passt. Auch dein Zinseszins-Argument trägt: Der erste Zuwachs ist genau $1/n$ und jeder spätere größer, deshalb liegt der Endbetrag für $n \\ge 2$ über $2$.\n\nFür das Lernziel fehlt noch ein Punkt: was diese Zahl mit der Exponentialfunktion zu tun hat.\n\n**Warum gerade diese Basis?**\n\nBetrachte $g(x)=a^x$ für die Basen $a=2$, $a=2{,}718$ und $a=3$.\n\n1. Schätze für jede Basis die Tangentensteigung an der Stelle $0$ mit dem Quotienten $\\dfrac{a^h-1}{h}$ und $h=0{,}001$.\n2. Erkläre mit deinen Ergebnissen, was die Zahl $e$ unter allen Basen besonders macht und was das für $f(x)=e^x$ an einer beliebigen Stelle bedeutet.\n3. Ist $2{,}718$ genau die Zahl $e$? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Steigungen an der Stelle 0 (h = 0,001)**\n- a = 2: (2^0,001 − 1)/0,001 ≈ 0,6934\n- a = 2,718: (2,718^0,001 − 1)/0,001 ≈ 1,0004\n- a = 3: (3^0,001 − 1)/0,001 ≈ 1,0992\n\n**2. Was ist an e besonders?**\nBei Basis 2 ist die Steigung bei 0 kleiner als 1, bei Basis 3 größer als 1. Dazwischen muss die Basis liegen, bei der sie genau 1 ist, und das ist e. Bei 2,718 kommt schon fast 1 heraus.\n\nFür eine beliebige Stelle gilt wie vorhin:\n(a^(x+h) − a^x)/h = a^x · (a^h − 1)/h.\n\nDie Steigung ist also immer der Funktionswert mal die Steigung bei 0. Bei e ist dieser Faktor genau 1, deshalb ist f'(x) = e^x. Bei 2 wäre es nur etwa das 0,69-Fache des Funktionswerts und bei 3 etwa das 1,10-Fache.\n\n**3. Ist 2,718 genau e?**\nNein, das ist nur ein gerundeter Wert. e hat unendlich viele Nachkommastellen (e = 2,71828…) und ist irrational, das weiß ich aus der Schule, bewiesen habe ich es nicht. 2,718 ist also etwas kleiner als e, die genaue Steigung bei 0 ist dort ganz knapp unter 1. Dass ich 1,0004 bekommen habe, also über 1, liegt am h = 0,001: Die Sekante nach rechts ist bei dieser gekrümmten Kurve etwas steiler als die Tangente.",
+   "coach": [
+    "Das ist vollständig richtig:\n\n- **Steigungen:** Deine drei Werte stimmen. Die gesuchte Basis mit der Steigung $1$ bei $0$ liegt zwischen $2$ und $3$, nahe bei $2{,}718$.\n- **Bedeutung von $e$:** Mit $a^x \\cdot \\frac{a^h-1}{h}$ hast du gezeigt, dass nur bei $e$ der Faktor vor dem Funktionswert genau $1$ ist. Deshalb gilt $f'(x)=f(x)$.\n- **Rundung:** Du trennst den Näherungswert sauber von der exakten Zahl. Auch deine Erklärung für die $1{,}0004$ trifft zu: Die Sekante nach rechts ist hier steiler als die Tangente.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel „Eulersche Zahl e näherungsweise bestimmen“, und es ist gespeichert.\n\nAls Nächstes käme **„Eigenschaften der natürlichen Exponentialfunktion begründen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine beiden Lernziele von heute sind gespeichert: die Besonderheit der natürlichen Exponentialfunktion und die Näherung der eulerschen Zahl $e$. Gute Arbeit!\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften der natürlichen Exponentialfunktion begründen\n\nDie Leitfrage dazu: **Wie sieht eine Kurve aus, deren Höhe dir an jeder Stelle zugleich die Steigung verrät?** Genau das leistet $f(x)=e^x$.\n\n**Zwei Punkte mit gleichem Abstand zur Mitte**\n\nDer Graph von $f(x)=e^x$ verläuft durch $(0\\mid1)$.\n\n1. Wo liegen die Punkte bei $x=3$ und $x=-3$? Erkläre, wie ihre Höhen zusammenhängen.\n2. Nutze das Muster, um den Verlauf auf der ganzen Zahlengeraden zu begründen.\n3. Bei dieser Kurve ist die Steigung überall so groß wie der Funktionswert. Was folgt daraus?\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unfertig ist. Wenn dir das Thema neu ist oder du hängst, erkläre ich es dir erst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hattest du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c15fe32d-1c83-4127-b1a4-9125af3d8f5d"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei x=3 ist die Höhe e³ ≈ 20,1 und bei x=−3 ist sie e⁻³ = 1/e³ ≈ 0,05, also sind es Kehrwerte, und deshalb bleibt die Kurve immer über der x-Achse, wird nach rechts riesig und nähert sich nach links der 0. Weil die Steigung gleich dem Funktionswert ist und der immer positiv ist, steigt der Graph überall, und zwar immer steiler (Linkskurve).",
+   "coach": [
+    "Das ist ein guter Start:\n\n- **Werte:** $e^3\\approx 20{,}1$ und $e^{-3}=\\frac{1}{e^3}\\approx 0{,}05$ stimmen, und du hast die Kehrwertbeziehung erkannt.\n- **Steigung:** Aus „Steigung = Funktionswert > 0“ folgt, dass der Graph überall steigt. Weil die Werte dabei wachsen, wächst auch die Steigung, also ist es eine Linkskurve. Das ist sauber begründet.\n\nEine Lücke gibt es noch beim Verlauf: Dass die Kurve überall positiv ist, rechts riesig wird und sich links der 0 nähert, ist richtig, aber bisher eher behauptet als begründet. Zwei Punkte allein könnten das auch bei einer Kurve zeigen, die später wieder umkehrt oder bei einer Grenze stehen bleibt.\n\n**Begründe deshalb für die ganze Zahlengerade:**\n\n1. Warum wird $e^x$ nach rechts **größer als jede noch so große Zahl**, statt sich zum Beispiel einer Grenze anzunähern?\n2. Was folgt daraus für die linke Seite, und warum wird die 0 dort trotzdem **nie erreicht**?\n\nNutze dafür gern, was beim Weitergehen in gleich großen Schritten mit der Höhe passiert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechts:** Bei einem Schritt um 1 nach rechts gilt e^(x+1) = e · e^x. Die Höhe wird also jedes Mal mit e ≈ 2,72 multipliziert. Von e⁰ = 1 aus ist nach n Schritten die Höhe eⁿ, und wegen e > 2 ist eⁿ > 2ⁿ. 2ⁿ wird durch ständiges Verdoppeln größer als jede Zahl S, also eⁿ erst recht. Weil der Graph überall steigt, bleibt er auch danach und zwischen den ganzen Zahlen über S. Deshalb kann es keine Grenze geben.\n\nProbe mit S = 1000: 2¹⁰ = 1024 und e¹⁰ ≈ 22026, beides ist größer als 1000.\n\n**2. Links:** Es gilt e^(−x) = 1/e^x. Wenn e^x rechts beliebig groß wird, wird der Kehrwert beliebig klein, die Höhe links kommt also der 0 beliebig nahe. Weil der Graph steigt, bleibt er weiter links auch so klein. Die 0 wird aber nie erreicht, weil 1 geteilt durch eine positive Zahl nie 0 ergibt. Die x-Achse ist also eine waagerechte Asymptote nach links.",
+   "coach": [
+    "Beides ist vollständig begründet. Der Vergleich $e^n>2^n$ zeigt, dass es rechts keine Grenze geben kann, und du hast auch an die Stellen zwischen den ganzen Zahlen gedacht. Links folgt alles sauber aus dem Kehrwert. Damit ist auch klar, dass $e^x$ überall positiv ist: rechts von 0 mindestens 1, links davon Kehrwert einer positiven Zahl.\n\nEin Punkt fehlt noch. Dass die Steigung gleich dem Funktionswert ist, war bisher vorgegeben. **Warum ist das so, und warum nimmt man dafür ausgerechnet die krumme Zahl $e$?**\n\nUntersuche dazu eine Exponentialfunktion $g(x)=a^x$ mit $a>0$:\n\n1. Stelle für eine beliebige Stelle $x$ den Differenzenquotienten auf und forme ihn so um, dass du siehst, wie die Steigung bei $x$ mit der Steigung bei $0$ zusammenhängt.\n2. Für $a=2$ ist die Steigung bei $0$ etwa $0{,}69$, für $a=3$ etwa $1{,}10$. Erkläre damit, was das Besondere an $e$ ist und warum daraus $(e^x)'=e^x$ folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Für g(x) = aˣ:\n\n(g(x+h) − g(x)) / h = (a^(x+h) − aˣ) / h = (aˣ·a^h − aˣ) / h = aˣ · (a^h − 1)/h\n\nDer Bruch (a^h − 1)/h = (a^(0+h) − a⁰)/h ist genau der Differenzenquotient an der Stelle 0. Für h → 0 gilt also g′(x) = aˣ · g′(0). Die Steigung an jeder Stelle ist der Funktionswert mal die Steigung bei 0.\n\n**2.** Für a = 2 ist g′(x) ≈ 0,69 · 2ˣ, die Steigung ist also etwas kleiner als der Funktionswert. Für a = 3 ist g′(x) ≈ 1,10 · 3ˣ, also etwas größer. Dazwischen muss es eine Basis geben, bei der der Faktor genau 1 ist, und diese Basis ist e ≈ 2,718. Weil bei e die Steigung bei 0 gleich 1 ist, folgt (eˣ)′ = eˣ · 1 = eˣ.\n\nProbe mit h = 0,001: (e^0,001 − 1)/0,001 ≈ 1,0005, das ist fast 1.\n\nDass es so eine Basis zwischen 2 und 3 gibt, nehme ich an, weil der Faktor mit wachsendem a wohl ohne Sprung größer wird. Streng bewiesen habe ich das nicht. Ich verstehe es so, dass man e gerade dadurch festlegt, dass die Steigung bei 0 gleich 1 ist. Stimmt das?",
+   "coach": [
+    "**Ja, das stimmt.** $e$ kann man genau so festlegen: als die Basis, bei der die Exponentialfunktion an der Stelle 0 die Steigung 1 hat. Dass es so eine Basis zwischen 2 und 3 gibt, hast du richtig als Annahme gekennzeichnet. Den strengen Beweis brauchst du für dieses Ziel nicht. Deine Rechnung mit $h=0{,}001$ stützt den Wert, beweist ihn aber nicht.\n\nDeine Herleitung trägt: Du hast $a^x$ ausgeklammert, den Restbruch als Steigung bei 0 erkannt und daraus $(e^x)'=e^x$ gefolgert. Zusammen mit deiner Begründung zum Verhalten nach beiden Seiten ist das Ziel **„Eigenschaften der natürlichen Exponentialfunktion begründen“ aus meiner Sicht erreicht und gespeichert**. 🎉\n\nAls Nächstes käme das Umformen von Exponentialfunktionen in die $e$-Schreibweise und zurück. Ist es für dich okay weiterzugehen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Exponentialfunktionen in e-Schreibweise umformen\n\nEin und derselbe Verlauf lässt sich auf zwei Arten schreiben: mit einem **Wachstumsfaktor** $a$ als $a^t$ oder mit einem **Wachstumsparameter** $k$ als $e^{kt}$. Dabei hilft der natürliche Logarithmus: $\\ln(a)$ ist für $a>0$ der Exponent, mit dem $e$ den Wert $a$ ergibt.\n\n**Zwei Geräte, ein Verlauf**\n\nEin Gerät verwendet den Faktor $a$ pro Minute, das andere den Parameter $k$ in $e^{kt}$, mit $t$ in Minuten.\n\n1. Welche Einstellung braucht das zweite Gerät für $12\\cdot 0{,}81^t$?\n2. Welchen Faktor stellst du am ersten Gerät für $12e^{-0{,}6t}$ ein?\n3. Begründe, warum die Umrechnung auch bei einer halben Minute passt.\n\nProbier es einfach, ein erster Ansatz reicht. Wenn du lieber zuerst ein erklärtes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich will 0,81 als e-Potenz schreiben: 0,81 = e^(ln 0,81). Damit ist\n\n12 · 0,81^t = 12 · (e^(ln 0,81))^t = 12 · e^(ln(0,81) · t)\n\nAlso ist k = ln(0,81) ≈ −0,211 (pro Minute). Das Minus passt, weil der Wert abnimmt.\n\n**2.** 12 · e^(−0,6t) = 12 · (e^(−0,6))^t, also a = e^(−0,6) ≈ 0,549 pro Minute. Der Wert sinkt pro Minute auf etwa 54,9 %.\n\n**3.** Die Potenzregel (e^k)^t = e^(k·t) gilt nicht nur für ganze Zahlen, sondern für jedes reelle t. Wenn also a = e^k ist, stimmen a^t und e^(kt) zu jedem Zeitpunkt überein, auch bei t = 0,5.\n\nProbe mit t = 0,5:\n- 12 · 0,81^0,5 = 12 · 0,9 = 10,8 und 12 · e^(−0,10536) ≈ 10,8\n- 12 · e^(−0,3) ≈ 8,89 und 12 · √0,5488 ≈ 8,89\n\nEine halbe Minute bedeutet dabei nicht den halben Faktor, sondern die Wurzel aus a, denn zwei halbe Minuten hintereinander müssen wieder den Faktor a ergeben.",
+   "coach": [
+    "Alles stimmt, und sauber begründet:\n\n- **Beide Richtungen:** $k=\\ln(0{,}81)\\approx -0{,}211$ und $a=e^{-0{,}6}\\approx 0{,}549$. Du hast klar getrennt, dass der Faktor positiv bleibt und der Parameter bei Abnahme negativ ist.\n- **Halbe Minute:** Das Potenzgesetz und deine Erklärung mit der Wurzel treffen genau den Punkt.\n\nBisher kam der Faktor immer direkt für eine Zeiteinheit vor, und du hast nur abnehmende Verläufe umgerechnet. Deshalb noch eine Aufgabe dazu:\n\n**Zwei Messreihen** (beide exponentiell, $t$ in Stunden)\n\n1. Messreihe A wächst in jeweils drei Stunden auf das $3{,}375$-Fache. Gib den Verlauf mit Faktor $a$ und in $e$-Schreibweise an.\n2. Bei A wird nach 5 Stunden der Wert $607{,}5$ gemessen. Wie groß war er zu Beginn?\n3. Messreihe B sinkt in jeweils drei Stunden auf das $0{,}512$-Fache. In der ersten Stunde gehen dabei 30 Einheiten verloren. Wie groß war der Anfangswert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Messreihe A:** In 3 Stunden gilt der Faktor dreimal, also a³ = 3,375. Damit ist a = ∛3,375 = 1,5 pro Stunde (nicht 3,375 : 3).\n\nk = ln(1,5) ≈ 0,405 pro Stunde\n\nA(t) = A₀ · 1,5^t = A₀ · e^(ln(1,5)·t) ≈ A₀ · e^(0,405t)\n\n**2. Anfangswert von A:** A₀ · 1,5⁵ = 607,5. Mit 1,5⁵ = 7,59375 folgt A₀ = 607,5 / 7,59375 = 80.\n\nProbe: 80 → 120 → 180 → 270 → 405 → 607,5 ✓\n\n**3. Messreihe B:** b³ = 0,512, also b = 0,8 pro Stunde und k = ln(0,8) ≈ −0,223.\n\nIn der ersten Stunde bleiben 80 % übrig, es gehen also 20 % vom Anfangswert verloren: 0,2 · B₀ = 30, also B₀ = 150.\n\nB(t) = 150 · 0,8^t ≈ 150 · e^(−0,223t)\n\nProbe: 150 → 120 (30 weniger) → 96 → 76,8, und 76,8 / 150 = 0,512 ✓",
+   "coach": [
+    "Alle drei Teile sind richtig:\n\n- **Messreihe A:** Du hast die dritte Wurzel gezogen statt zu teilen. Daraus folgen $a=1{,}5$ und $k=\\ln(1{,}5)\\approx 0{,}405$, und weil A wächst, ist $k$ positiv.\n- **Rückwärts rechnen:** $A_0=80$ stimmt, und deine Probe Schritt für Schritt bestätigt es.\n- **Messreihe B:** Du hast erkannt, dass die 30 Einheiten 20 % des Anfangswerts sind, also $B_0=150$.\n\nDamit ist **„Exponentialfunktionen in e-Schreibweise umformen“ aus meiner Sicht erreicht und gespeichert**. 🎉\n\nAls Nächstes geht es darum, mit der natürlichen Exponentialfunktion kontinuierliche Wachstums- und Zerfallsprozesse zu beschreiben. Ist es für dich okay weiterzugehen, oder möchtest du noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Natürliche Exponentialfunktion für kontinuierliche Prozesse verwenden\n\nViele Vorgänge laufen nicht in Stufen ab, sondern in jedem Augenblick: Die momentane Änderung ist stets derselbe Anteil der gerade vorhandenen Menge. Dafür nimmt man das Modell $N(t)=N_0\\,e^{kt}$. Dabei ist die momentane Änderung pro Zeiteinheit das $k$-Fache der jeweiligen Menge.\n\n**Wie viel Duftstoff bleibt?**\n\nIn einem Duftspender sind zu Beginn $30\\,\\mathrm{g}$. In diesem Augenblick verliert er $6\\,\\mathrm{g}$ je Stunde. Die relative Rate bleibt konstant.\n\n1. Bestimme das Modell.\n2. Wie viel Prozent gehen in der ersten Stunde verloren? Erkläre, wie das zur anfänglichen Rate passt.\n3. Nach zwei Stunden misst die Waage $20\\,\\mathrm{g}$ mit höchstens $0{,}2\\,\\mathrm{g}$ Abweichung. Passt das zur Prognose?\n4. Reicht dieser Messwert als Beweis für das Modell?\n\nSchreib deinen Ansatz auf, auch wenn du noch nicht alles weißt. Wenn du lieber erst ein erklärtes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Modell:** Am Anfang sind N₀ = 30 g, und die momentane Änderung ist −6 g pro Stunde. Wegen N′(0) = k · N₀ gilt −6 = k · 30, also k = −0,2 pro Stunde.\n\nN(t) = 30 · e^(−0,2t) (t in Stunden, N in g)\n\n**2. Erste Stunde:** N(1) = 30 · e^(−0,2) ≈ 24,56 g. Es gehen also etwa 5,44 g verloren, das sind 1 − e^(−0,2) ≈ 18,1 %.\n\nDas sind weniger als die 20 % (6 g), die zur Anfangsrate gehören. Die −0,2 pro Stunde gelten nur im jeweiligen Augenblick. Weil die Menge sofort abnimmt, wird auch der Verlust in g pro Stunde kleiner. Nach einer Stunde sind es nur noch 0,2 · 24,56 ≈ 4,9 g pro Stunde.\n\n**3. Messung:** N(2) = 30 · e^(−0,4) ≈ 20,11 g. Die Messung erlaubt 19,8 g bis 20,2 g. Die Prognose liegt darin, also passt der Wert zum Modell.\n\n**4. Beweis?** Nein. Ein einzelner Messwert kann auch zu anderen Modellen passen. Bei einem linearen Verlust von 5 g pro Stunde, also L(t) = 30 − 5t, wäre L(2) = 20 g, das passt genauso. L startet zwar nur mit 5 g pro Stunde, aber auch 30 − 6t + 0,5t² hat am Anfang die Rate −6 und ergibt bei t = 2 genau 20 g.\n\nMan bräuchte mehrere Messungen zu verschiedenen Zeiten. Bei t = 5 sagt mein Modell zum Beispiel 30 · e^(−1) ≈ 11,0 g voraus, das lineare nur 5 g. Auch viele passende Werte würden das Modell nur stützen und nicht streng beweisen.",
+   "coach": [
+    "Alle vier Punkte stimmen:\n\n- **Modell:** $k=\\frac{-6}{30}=-0{,}2$ pro Stunde, also $N(t)=30e^{-0{,}2t}$.\n- **Erste Stunde:** Du hast die 18,1 % Verlust klar von der momentanen Rate getrennt und erklärt, warum weniger als 6 g verschwinden.\n- **Messung:** 20,11 g liegt im Messbereich.\n- **Beweiskraft:** Dein quadratisches Gegenbeispiel ist stark, weil es sogar die Anfangsrate erfüllt.\n\nBisher ging es um einen Zerfall, bei dem die Anfangsrate gegeben war. Deshalb noch ein Fall mit anderen Angaben:\n\n**Eine Algenkultur**\n\nDie Fläche einer Algenkultur wächst kontinuierlich mit konstanter relativer Rate. Gemessen werden nach 2 Stunden $720\\,\\mathrm{cm^2}$ und nach 5 Stunden $1244{,}16\\,\\mathrm{cm^2}$.\n\n1. Bestimme das Modell $N(t)=N_0e^{kt}$.\n2. Um wie viel Prozent wächst die Fläche je Stunde, und wie groß ist die momentane relative Rate? Erkläre den Unterschied.\n3. Wie groß ist die Fläche in dem Moment, in dem sie gerade um $300\\,\\mathrm{cm^2}$ je Stunde wächst? Geht das, ohne den Zeitpunkt zu berechnen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Modell:** Zwischen t = 2 und t = 5 liegen 3 Stunden. In dieser Zeit gilt:\n\ne^(3k) = 1244,16 / 720 = 1,728\n\nDer Faktor pro Stunde ist also e^k = ∛1,728 = 1,2 und damit k = ln(1,2) ≈ 0,1823 pro Stunde.\n\nAnfangswert: N₀ · 1,2² = 720, also N₀ = 720 / 1,44 = 500 cm².\n\nN(t) = 500 · e^(ln(1,2)·t) ≈ 500 · e^(0,1823t)\n\nProbe: 500 · 1,2⁵ = 500 · 2,48832 = 1244,16 ✓\n\n**2. Prozent und Rate:** Je Stunde wächst die Fläche um **20 %**, weil N(t+1) = 1,2 · N(t) ist. Die momentane relative Rate ist N′(t)/N(t) = k ≈ **18,23 % pro Stunde**.\n\nDer Unterschied: Die 18,23 % beschreiben das Tempo in einem Augenblick, bezogen auf die gerade vorhandene Fläche. Innerhalb der Stunde wird die Fläche aber größer und damit auch der Zuwachs in cm² pro Stunde. Deshalb kommen nach einer ganzen Stunde 20 % heraus, also mehr als 18,23 %. Beim Duftspender war es umgekehrt, weil dort die Menge abgenommen hat.\n\n**3. Fläche bei 300 cm² je Stunde:** Es gilt N′(t) = k · N(t). Also ist\n\n300 = ln(1,2) · N, und damit N = 300 / ln(1,2) ≈ **1645 cm²**.\n\nDen Zeitpunkt braucht man dafür nicht, weil die momentane Änderung nur von der gerade vorhandenen Fläche abhängt.\n\nProbe: 0,18232 · 1645,4 ≈ 300 ✓",
+   "coach": [
+    "Das ist vollständig richtig:\n\n- **Modell:** Aus zwei Messwerten hast du über $e^{3k}=1{,}728$ sauber $a=1{,}2$, $k=\\ln(1{,}2)$ und $N_0=500$ bestimmt.\n- **Prozent und Rate:** Du unterscheidest 20 % pro ganzer Stunde von der momentanen relativen Rate 18,23 % und hast auch den Unterschied zum Zerfall richtig erklärt.\n- **Rate und Bestand:** $N=\\frac{300}{\\ln(1{,}2)}\\approx 1645\\,\\mathrm{cm^2}$ folgt direkt aus $N'=kN$, ganz ohne Zeitpunkt.\n\nDamit ist **„Natürliche Exponentialfunktion für kontinuierliche Prozesse verwenden“ aus meiner Sicht erreicht und gespeichert**. 🎉\n\nAls Nächstes käme eine **Prüfung: „Wie viel Schall lässt ein Vlies durch?“** (15 Punkte). Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal gesammelt ab, ohne Hilfen oder Zwischenkontrolle. Nimm dir dafür also etwas ruhige Zeit.\n\nMöchtest du jetzt weitergehen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Schall lässt ein Vlies durch?\n\n**Prüfung, 15 Punkte.** Bearbeite alle Teile allein und gib einmal gesammelt ab.\n\n---\n\nEin Akustiklabor prüft die Skala seines Messgeräts und ein schalldämpfendes Vlies. Bei den Rechnungen genügen exakte Terme.\n\n**A.** Zwischen welchen benachbarten Testbasen der Skala $y=11a^x$ liegt die natürliche Basis?\n\n| Basis $a$ | Tangentensteigung bei null (gerundet) |\n| --- | --- |\n| $2{,}715$ | $10{,}987$ |\n| $2{,}717$ | $10{,}995$ |\n| $2{,}721$ | $11{,}011$ |\n| $2{,}725$ | $11{,}027$ |\n\nBegründe die Wahl an der vergrößerten Skala und gib die natürliche Basis auf zwei Nachkommastellen an.\n\n**B.** Nun läuft die Skala mit der natürlichen Basis. Eine Tangente berührt ihre Kurve bei der beliebigen Eingabe $s$. Wo trifft diese Tangente die waagerechte Achse? Begründe, warum der waagerechte Abstand von der Berührstelle bei jeder Eingabe gleich ist. Gib dazu die Tangentengleichung oder eine entsprechende Beschreibung an.\n\n**C.** Bei einem anderen Test zeigt das Gerät $Y(x)=11+e^{-x}$ für beliebige reelle Eingaben. Welche waagerechten Geraden $y=c$ schneidet der Graph genau einmal, welche nie? Begründe deine Einteilung, zum Beispiel mit dem Verlauf nach beiden Seiten, und gib die Anzeige bei null an.\n\n**D.** Im idealisierten Vlies nimmt die Schallintensität mit konstanter relativer Rate über die Dicke $x$ in Millimetern ab. Drei Millimeter lassen $34{,}3\\,\\%$ der einfallenden Intensität durch. Im ersten Millimeter gehen $17{,}1$ Milliwatt je Quadratmeter verloren. Behandle beide Angaben als exakt. Wie hoch ist die einfallende Intensität? Bestimme denselben Verlauf mit dem Faktor je Millimeter und zur natürlichen Basis. Was bleibt über den Verlauf zwischen den Messstellen eine Annahme?\n\n**E.** Ein Techniker setzt für dieses Vlies den Exponenten pro Millimeter gleich dem negativen Verlustanteil eines ganzen Millimeters. Prüfe, ob dieser Exponent zu dem Verlauf aus D passt. Wie groß ist die Schallintensität dort, wo sie gerade um $5{,}7$ Milliwatt je Quadratmeter pro Millimeter abnimmt? Begründe. In welcher Tiefe ist das der Fall?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Natürliche Basis**\n\nFür y = 11·aˣ ist die Steigung bei 0 gleich 11 mal die Steigung von aˣ bei 0. Bei der natürlichen Basis ist dieser Faktor genau 1, die Tangentensteigung muss also **11** sein.\n\nIn der Tabelle gilt 10,995 < 11 < 11,011. Die Steigung wächst mit a, also liegt die natürliche Basis **zwischen 2,717 und 2,721**. Beide Werte runden auf 2,72, also **e ≈ 2,72**.\n\n**B. Tangente**\n\nf(s) = 11eˢ und f′(s) = 11eˢ\n\nTangente: t(x) = 11eˢ + 11eˢ·(x − s) = 11eˢ·(x − s + 1)\n\nNullstelle: Wegen 11eˢ > 0 muss x − s + 1 = 0 sein, also **x = s − 1**. Die Tangente trifft die Achse bei (s − 1 | 0).\n\nDer waagerechte Abstand zur Berührstelle ist s − (s − 1) = **1**, für jedes s. Der Grund: Höhe und Steigung sind gleich groß, also ist Höhe geteilt durch Steigung immer 1.\n\n**C. Y(x) = 11 + e^(−x)**\n\n- Es ist e^(−x) > 0, also immer Y(x) > 11.\n- Y′(x) = −e^(−x) < 0, der Graph fällt überall.\n- Für x → ∞ geht e^(−x) → 0, also Y → 11 (wird nie erreicht).\n- Für x → −∞ wird e^(−x) beliebig groß, also Y → ∞.\n\nDer Graph ist ohne Sprünge und nimmt daher jeden Wert über 11 an, wegen des ständigen Fallens nur einmal.\n\n- **Genau ein Schnittpunkt für c > 11** (bei x = −ln(c − 11))\n- **Kein Schnittpunkt für c ≤ 11**\n\nAnzeige bei null: **Y(0) = 12**\n\n**D. Vlies**\n\nI(x) = I₀·aˣ (x in mm, I in mW/m²)\n\na³ = 0,343, also a = 0,7 je Millimeter.\n\nIm ersten Millimeter gehen 30 % verloren: 0,3·I₀ = 17,1, also **I₀ = 57 mW/m²**.\n\n**I(x) = 57·0,7ˣ = 57·e^(ln(0,7)·x)** mit k = ln(0,7) ≈ −0,3567 pro mm\n\nProbe: I(1) = 39,9 (Verlust 17,1) und I(3) = 19,551 = 34,3 % von 57 ✓\n\nAnnahme: Gegeben sind nur Werte bei 0, 1 und 3 mm. Dass die relative Rate auch dazwischen überall konstant ist (das Vlies also gleichmäßig wirkt), wird im Modell vorausgesetzt und ist durch die Angaben nicht bewiesen.\n\n**E. Exponent des Technikers**\n\nEr nimmt k = −0,3. Das passt **nicht**: e^(−0,3) ≈ 0,741, also blieben nach 1 mm etwa 74,1 % statt 70 % übrig (nach 3 mm 40,7 % statt 34,3 %). Die 30 % sind der Verlust über einen ganzen Millimeter, k ist dagegen die momentane relative Rate. Richtig ist k = ln(0,7).\n\nIntensität bei einer Abnahme von 5,7 mW/m² pro mm:\n\nI′(x) = ln(0,7)·I(x) = −5,7, also **I = 5,7 / (−ln 0,7) ≈ 15,98 mW/m²**\n\nDas folgt, weil die momentane Änderung immer das k-Fache der vorhandenen Intensität ist.\n\nTiefe:\n\n57·0,7ˣ = 5,7 / (−ln 0,7)\n0,7ˣ = 0,1 / (−ln 0,7) ≈ 0,2804\n**x = ln(0,1 / (−ln 0,7)) / ln(0,7) ≈ 3,57 mm**\n\nProbe: 57·0,7^3,57 ≈ 15,96, und mal 0,3567 ergibt etwa 5,69 ✓ (Abweichung durch das Runden von x)\n\nDiese Tiefe liegt hinter den 3 mm aus den Angaben. Sie gilt also nur, wenn das Vlies dick genug ist und sich dort genauso verhält.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 15 von 15 Punkten.** Die Prüfung „Wie viel Schall lässt ein Vlies durch?“ ist aus meiner Sicht erreicht und gespeichert. 🎉\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| **A** Natürliche Basis | 3 / 3 | Du hast die Einheitssteigung auf 11 übertragen, zwischen 2,717 und 2,721 eingegrenzt und die gemeinsame Rundung 2,72 angegeben. |\n| **B** Tangente | 3 / 3 | Die Gleichung ist richtig, der Schnitt liegt bei $s-1$, und du hast den festen Abstand 1 allgemein aus „Höhe = Steigung“ begründet. |\n| **C** Waagerechte Geraden | 3 / 3 | Die Einteilung $c>11$ und $c\\le 11$ ist vollständig begründet, auch für die Grenzhöhe 11, und $Y(0)=12$ stimmt. |\n| **D** Vlies | 3 / 3 | $a=0{,}7$, $I_0=57$ und beide Darstellungen sind richtig, die Annahme ist klar benannt. |\n| **E** Exponent des Technikers | 3 / 3 | Du hast den Fehler widerlegt, $I\\approx 15{,}98$ aus $I'=kI$ bestimmt und die Tiefe $x\\approx 3{,}57\\,\\mathrm{mm}$ gefunden. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. Zwei Dinge gehen sogar darüber hinaus:\n- In C hast du die Schnittstelle $x=-\\ln(c-11)$ angegeben.\n- In E hast du bemerkt, dass 3,57 mm hinter dem durch die Angaben erfassten Bereich liegen.\n\nAls Nächstes käme das Thema **Umkehrbarkeit und Umkehrfunktionen**. Ist es für dich okay weiterzugehen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+      "expectedStateVersion": 14,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 15.6
+   }
+  }
+ ]
+}

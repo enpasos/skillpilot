@@ -1,0 +1,692 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0754ca83-096a-5f07-a3ae-a6215e94292c",
+ "label": "when-comparisons-between-groups-are-misleading",
+ "title": "Wenn Gruppenvergleiche täuschen",
+ "taskId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+ "contentSha256": "sha256:c829cf29d8112b87e5dc0de28ec33bf565bb282d3e98bf5fa82a840b69375e54",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:7432c3811427e31c62eb2c466c9999e69317936b11e3d396d873ba5c9eff6979",
+   "sha256": "sha256:b94bd9cfa9fba07ce2e0bbdcbb15aec10021103d9290047d8393b7408f3ce3bc",
+   "bytes": 429950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 78,
+   "firstGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+   "chosenBy": "backend",
+   "startedInTurn": 77
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+     "completed": true,
+     "turn": 83,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 80,
+   "conversation": 13,
+   "stoppedAtGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 81,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:92b31492359ed4750709082308787d823a56157a37c9c0b977afcf49689d4084",
+    "rubricRevision": "sha256:3986e98cf2da1a4c558d95a9f6a510322db33bcf1d6dd6eb28fe492ba83c16a4",
+    "fingerprint": "sha256:ef7e3e879d2db2604613e36155703a5a854b799924e99efd729acb0ecb292f9a",
+    "passedAt": "2026-12-25T20:33:21.534349Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 84,
+   "taskCoverage": 1,
+   "handedInTurn": 85,
+   "evaluatedInTurn": 85,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 85,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 85,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:92b31492359ed4750709082308787d823a56157a37c9c0b977afcf49689d4084",
+    "rubricRevision": "sha256:3986e98cf2da1a4c558d95a9f6a510322db33bcf1d6dd6eb28fe492ba83c16a4",
+    "fingerprint": "sha256:ef7e3e879d2db2604613e36155703a5a854b799924e99efd729acb0ecb292f9a",
+    "passedAt": "2026-12-25T20:33:21.534349Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+   "toTitle": "Daten mit Verteilungen vergleichen",
+   "to": {
+    "block": "comparing-observed-frequencies-with-a-model",
+    "unitId": "e5f6d4e3-74b8-58ac-a345-7b1350ea4379"
+   },
+   "turn": 85,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 77,
+   "goalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 83,
+   "goalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 85,
+   "goalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:31:40.214Z",
+   "endedAt": "2026-12-25T20:32:09.434Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:32:09.952Z",
+   "endedAt": "2026-12-25T20:33:27.983Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3e974075-b2fd-43e6-88d9-5f596ad053ec": "Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen",
+  "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873": "Zwei Schalter im Fundbüro",
+  "84069c5e-5526-57c1-9417-a886ccfd3f66": "Daten mit Verteilungen vergleichen",
+  "9b23ec69-4ab8-56f5-9708-cade407440a8": "Schlüsselmarken für die Bibliothek"
+ },
+ "cost": {
+  "coachUsd": 0.3671,
+  "learnerUsd": 0.0923,
+  "totalUsd": 0.4594
+ },
+ "startedAt": "2026-12-25T20:31:40.214Z",
+ "finishedAt": "2026-12-25T20:33:27.983Z",
+ "transcript": [
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anzahl der roten Marken**\n\nEs seien r rote Marken unter 23. Das Gegenereignis zu „mindestens eine graue“ ist „zwei rote“:\n\nP(RR) = 1 − 217/253 = 36/253\n\nOhne Zurücklegen gilt:\n\nr/23 · (r−1)/22 = 36/253\n\nWegen 23 · 22 = 506 und 36/253 = 72/506 folgt r(r−1) = 72, also r² − r − 72 = 0. Die Lösungen sind r = 9 und r = −8.\n\n**Es sind 9 rote Marken** (und 14 graue). Die Anzahl ist eindeutig, weil −8 als Anzahl nicht möglich ist. Außerdem wird r(r−1) für r ≥ 1 mit wachsendem r immer größer und trifft die 72 nur einmal.\n\nProbe: 1 − 9/23 · 8/22 = 1 − 36/253 = 217/253 ✓\n\n**B. Genau eine rote Marke bei vier**\n\nIch zähle Vierergruppen von Marken, bei denen die Reihenfolge egal ist. Jede Marke denke ich mir einzeln unterscheidbar.\n\n- Alle Gruppen: C(23,4) = 8855\n- Günstige Gruppen: 1 rote aus 9 und 3 graue aus 14, also C(9,1) · C(14,3) = 9 · 364 = 3276\n\nP = 3276/8855 = 468/1265 ≈ **0,370 (37,0 %)**\n\nGleich wahrscheinlich sind die Gruppen, weil bei jedem Griff jede verbliebene Marke dieselbe Chance hat. Jede bestimmte Reihenfolge von vier Marken hat deshalb die Chance 1/(23 · 22 · 21 · 20), und jede Vierergruppe kann in genau 4! = 24 Reihenfolgen entstehen.\n\n**C. Aushang** (7 rote, 11 graue, zusammen 18)\n\n- Ohne Zurücklegen (so wird hier gezogen): 11/18 · 10/17 = 55/153 ≈ **35,9 %**\n- Rechnung mit dem Quadrat: (11/18)² = 121/324 ≈ **37,3 %**\n\n**Es wird kein Warnaushang angebracht**, denn 35,9 % liegt nicht über 37 %.\n\nDas Quadrat beschreibt Ziehen mit Zurücklegen: Die erste Marke käme zurück, es würde neu gemischt, und die Chance auf Grau wäre wieder 11/18. Hier bleibt die Marke aber draußen, sodass nach Grau nur noch 10 von 17 grau sind. Mit dem Quadrat käme man zur falschen Entscheidung.\n\n**D. Zentrallager** (161 rote, 253 graue, zusammen 414)\n\nDie ursprüngliche Rotchance ist 161/414 = 7/18 ≈ 38,889 %.\n\n- Erste Marke rot: 160/413 ≈ 38,741 %. Die Abweichung ist 7/18 − 160/413 = 11/7434, also etwa **0,148 Prozentpunkte** nach unten.\n- Erste Marke grau: 161/413 ≈ 38,983 %. Die Abweichung ist 161/413 − 7/18 = 7/7434, also etwa **0,094 Prozentpunkte** nach oben.\n\nBeide Abweichungen sind kleiner als 0,2 Prozentpunkte, also **reicht die Genauigkeit aus**.\n\nZur Rolle des Anteils: Vor der zweiten Entnahme fehlt nur 1 von 414 Marken, also etwa 0,24 % des Bestands. Deshalb ändert sich die Zusammensetzung kaum. In C fehlt dagegen 1 von 18 Marken (etwa 5,6 %), und der Unterschied ist deutlich spürbar. Ob eine geforderte Genauigkeit erreicht wird, zeigt aber erst der Vergleich der Abweichungen. Eine feste Grenze für den Anteil gibt es nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3/3 | Du hast 9 rote Marken richtig aus der Chance für zwei rote hergeleitet. Die Eindeutigkeit ist begründet: Die negative Lösung scheidet aus, und r(r−1) wächst streng. |\n| **B** | 3/3 | 3276/8855 ≈ 37,0 % stimmt. Du hast die Gruppen klar benannt und ihre Gleichwahrscheinlichkeit über die 24 Reihenfolgen begründet. |\n| **C** | 3/3 | Du hast beide Chancen mit der 37-%-Grenze verglichen, richtig entschieden und das Quadrat als Ziehen mit Zurücklegen gedeutet. |\n| **D** | 3/3 | Beide Abweichungen (0,148 und 0,094 Prozentpunkte) stimmen, ebenso das Urteil und die Erklärung zum entnommenen Anteil. |\n\n**Zum Vergleich mit der Musterlösung:** In A rechnet sie mit ungeordneten Paaren: 253 − 217 = 36 rote Paare, also r(r−1)/2 = 36. Du hast mit der Zugreihenfolge gerechnet, das ist gleichwertig. In C zeigt sich, warum die Modellwahl zählt: Die Grenze von 37 % liegt genau zwischen 35,9 % und 37,3 %. Mit dem falschen Modell wäre der Aushang ausgelöst worden.\n\nDie Prüfung **„Schlüsselmarken für die Bibliothek“ ist damit gemeistert und gespeichert**.\n\nAls nächstes Thema folgt **„Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen**\n\nEine Zahl kann stimmen und trotzdem zu einem falschen Schluss führen, etwa beim Vergleich zweier Gruppen, die ganz unterschiedlich zusammengesetzt sind. Probier das an einem Beispiel aus:\n\n**Zwei Ausgaben in der Mensa**\n\n| Wartet lange | kurze Bestellungen | große Bestellungen |\n|---|---|---|\n| Linke Ausgabe | 2 von 40 Gästen | 12 von 30 Gästen |\n| Rechte Ausgabe | 4 von 80 Gästen | 4 von 10 Gästen |\n\nNach dieser einen Mittagspause heißt es: „Die linke Ausgabe macht langsam.“\n\n1. Prüfe die Aussage anhand der Teilquoten (je Bestellart) und der Gesamtquoten.\n2. Welche Beobachtung fehlt für ein Urteil über die ganze Woche?\n\nSchreib mir deinen Ansatz, auch wenn er noch unfertig ist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "84069c5e-5526-57c1-9417-a886ccfd3f66"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Teilquoten (Anteil „wartet lange“ je Bestellart)**\n- Kurze Bestellungen: links 2/40 = 5 %, rechts 4/80 = 5 %\n- Große Bestellungen: links 12/30 = 40 %, rechts 4/10 = 40 %\n\n**Gesamtquoten**\n- Links: (2 + 12) / (40 + 30) = 14/70 = 20 %\n- Rechts: (4 + 4) / (80 + 10) = 8/90 ≈ 8,9 %\n\nInsgesamt sieht links viel schlechter aus, aber bei jeder Bestellart sind beide Ausgaben gleich. Der Unterschied kommt von der Zusammensetzung: Links sind 30/70 ≈ 43 % große Bestellungen, rechts nur 10/90 ≈ 11 %. Große Bestellungen führen öfter zu langem Warten.\n\nProbe für links: 40/70 · 5 % + 30/70 · 40 % ≈ 2,9 % + 17,1 % = 20 % ✓\n\nDie Aussage „Die linke Ausgabe macht langsam“ ist mit diesen Daten also nicht belegt.\n\n**2. Was für die ganze Woche fehlt**\nWir haben nur eine Mittagspause. Man bräuchte dieselben Zahlen (lange Wartende und alle Gäste, getrennt nach Ausgabe und Bestellart) auch für die anderen Tage. Dann sieht man, ob die Teilquoten gleich bleiben und ob links immer mehr große Bestellungen ankommen oder ob das Zufall war. Vielleicht wechselt ja auch das Personal.",
+   "coach": [
+    "Das ist vollständig und richtig. Du hast Teil- und Gesamtquoten mit den passenden Bezugsgruppen berechnet, den Unterschied durch die Zusammensetzung erklärt und den Schluss aus nur einer Mittagspause begrenzt.\n\nJetzt kommen die übrigen Seiten des Themas in zwei neuen Situationen. Versuch es wieder allein.\n\n**A. Der Akkutest**\nEine Verleihfirma prüft 1000 E-Bike-Akkus, von denen 20 defekt sind. Ein Schnelltest meldet 18 der 20 defekten Akkus, schlägt aber auch bei 5 % der intakten Akkus an.\n\nEin Mitarbeiter sagt: „Der Test erkennt 90 % der Defekte. Ein gemeldeter Akku ist also zu 90 % kaputt.“\n\nPrüfe das mit einer Rechnung und erkläre, woran das Ergebnis liegt.\n\n**B. Die Lern-App**\nEin Anbieter befragt in seiner App 15 Nutzer, die freiwillig teilnehmen: „Findest du nicht auch, dass unsere App deine Noten verbessert hat?“ Außerdem zeigt er, dass Schüler, die die App häufiger nutzen, im Schnitt bessere Noten haben. Seine Schlagzeile lautet: „Unsere App macht Schüler besser!“\n\nWas spricht gegen diesen Schluss? Geh sowohl auf die Umfrage als auch auf den Zusammenhang zwischen Nutzung und Noten ein. Wie müsste man vorgehen, um mehr zu erfahren?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Lösung zur Mensa war richtig.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert, weil Basisrate, Erhebung sowie Korrelation und Ursache noch offen sind. In einem neuen Chat sehe ich unser Gespräch nicht. Sag mir dann einfach, dass du die Mensa-Aufgabe schon gelöst hast, oder heb dir die Aufgaben A und B auf.\n\nZum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen\n\nEs geht darum, wann ein Gruppenvergleich täuscht: Eine Gesamtquote kann etwas nahelegen, das beim genaueren Blick in die Teilgruppen so nicht stimmt. Probier es an diesem Fall aus:\n\n**Zwei Ausgaben in der Mensa**\n\nAn der **linken** Ausgabe warten bei kurzen Bestellungen 2 von 40 Gästen lange, bei großen 12 von 30.\n**Rechts** sind es bei kurzen Bestellungen 4 von 80 und bei großen 4 von 10.\n\nNach dieser einen Mittagspause heißt es: **„Die linke Ausgabe macht langsam.“**\n\n1. Prüfe die Aussage anhand der Teilquoten und der Gesamtquoten.\n2. Welche Beobachtung fehlt für ein Urteil über die ganze Woche?\n\nSchreib ruhig erst deine Idee oder einen Teil der Rechnung. Wenn du lieber vorher eine Erklärung mit Beispiel möchtest, sag Bescheid.\n\nFalls du an diesem Lernziel schon gearbeitet hast: Was hast du dazu bereits gelöst? Frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "84069c5e-5526-57c1-9417-a886ccfd3f66"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es direkt.\n\n**1. Teilquoten (Anteil „wartet lange“ je Bestellart)**\n\n| | links | rechts |\n|---|---|---|\n| kurz | 2/40 = 5 % | 4/80 = 5 % |\n| groß | 12/30 = 40 % | 4/10 = 40 % |\n| gesamt | 14/70 = 20 % | 8/90 ≈ 8,9 % |\n\nInsgesamt sieht links viel schlechter aus (20 % gegen etwa 8,9 %). Bei gleicher Bestellart wartet man aber an beiden Ausgaben gleich oft lange.\n\nDer Unterschied kommt von der Mischung: Links sind 30 von 70 Bestellungen groß (ca. 43 %), rechts nur 10 von 90 (ca. 11 %). Große Bestellungen führen öfter zu langem Warten. Deshalb ist die Aussage „Die linke Ausgabe macht langsam“ durch diese Daten nicht gestützt.\n\nKontrolle: Hätte rechts dieselbe Mischung wie links (40 kurz, 30 groß), wären es 0,05 · 40 + 0,4 · 30 = 14 lange Wartende von 70, also auch 20 %.\n\n**2. Was für die ganze Woche fehlt**\n\nMan hat nur eine Mittagspause. Man müsste an mehreren Tagen für beide Ausgaben nach kurzen und großen Bestellungen getrennt zählen, wie viele lange warten. Die Quoten könnten an anderen Tagen anders sein, zum Beispiel wegen anderem Essen, anderem Personal oder mehr Andrang.",
+   "coach": [
+    "**Das ist richtig und sauber begründet.** Du hast Teil- und Gesamtquoten mit den passenden Bezugsgruppen verglichen, den Unterschied durch die Mischung erklärt und das mit deiner Umrechnung bestätigt. Auch bei der ganzen Woche trennst du richtig nach Ausgabe und Bestellart.\n\nZum Lernziel fehlen noch ein paar Prüffragen. Die kommen jetzt in einem neuen Fall:\n\n**Der Fahrradverleih**\n\n**a) Die Prüfsoftware**\nVon 1000 Leihrädern haben 20 wirklich einen Bremsdefekt. Die Software meldet 18 dieser 20 Räder, aber auch 5 % der 980 intakten. Jemand sagt: „Die Software findet 90 % der Defekte. Also ist ein gemeldetes Rad mit 90 % Wahrscheinlichkeit defekt.“ Stimmt das? Rechne nach und erkläre das Ergebnis.\n\n**b) Der Korb**\nRäder mit Korb müssen häufiger an den Bremsen repariert werden als Räder ohne Korb. Folgt daraus, dass der Korb die Bremsen verschleißt? Begründe und beschreibe, wie man das genauer untersuchen könnte.\n\n**c) Die Umfrage**\nAn einem Vormittag werden 8 Personen, die sich gerade am Schalter beschweren, gefragt: „Finden Sie nicht auch, dass unsere Räder unsicher sind?“ 6 sagen Ja. Daraus wird die Schlagzeile: „75 % unserer Kundschaft halten die Räder für unsicher.“ Was ist daran problematisch, und wie würdest du es besser machen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Prüfsoftware**\n\n| | gemeldet | nicht gemeldet | Summe |\n|---|---|---|---|\n| defekt | 18 | 2 | 20 |\n| intakt | 49 (5 % von 980) | 931 | 980 |\n| Summe | 67 | 933 | 1000 |\n\nP(defekt | gemeldet) = 18/67 ≈ 26,9 %\n\nDie Aussage stimmt also nicht. Die 90 % sind P(gemeldet | defekt) = 18/20, gefragt ist aber die umgekehrte Richtung. Weil es viel mehr intakte als defekte Räder gibt, ergeben schon 5 % Fehlalarme 49 Meldungen, also deutlich mehr als die 18 richtigen. Ein gemeldetes Rad ist nur mit etwa 27 % wirklich defekt. Kontrolle: 18 + 2 + 49 + 931 = 1000.\n\n**b) Korb**\n\nNein, das folgt nicht. Die Daten zeigen nur einen Zusammenhang, keine Ursache. Räder mit Korb könnten zum Beispiel öfter zum Einkaufen genutzt und schwerer beladen werden, öfter in der Stadt mit viel Bremsen fahren oder insgesamt mehr Kilometer haben (oder älter sein).\n\nGenauer untersuchen: Man nimmt gleichartige, gleich alte Räder, verteilt die Körbe per Los auf die Hälfte davon und vergleicht nach einigen Monaten die Bremsreparaturen, auch bezogen auf die gefahrenen Kilometer. Wenn das nicht geht, vergleicht man mit den vorhandenen Daten nur Räder mit ähnlicher Kilometerzahl, ähnlichem Alter und ähnlicher Nutzung.\n\n**c) Umfrage**\n\nProbleme:\n- Befragt wurden nur Leute, die sich gerade beschweren. Die sind wahrscheinlich unzufriedener als die übrige Kundschaft.\n- Die Frage „Finden Sie nicht auch …“ drängt zum Ja.\n- 8 Personen an einem Vormittag sind sehr wenig.\n\n6/8 = 75 % stimmt nur für diese 8 Personen, nicht für „unsere Kundschaft“.\n\nBesser: über mehrere Tage und Uhrzeiten zufällig ausgewählte Kundinnen und Kunden befragen, deutlich mehr als 8, und neutral fragen, zum Beispiel: „Wie sicher finden Sie unsere Räder?“ mit Antworten von „sehr unsicher“ bis „sehr sicher“. Außerdem sollte man angeben, wie viele befragt wurden und wie viele nicht geantwortet haben.",
+   "coach": [
+    "**Alle drei Teile stimmen.** Damit ist „Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen“ aus meiner Sicht sicher beherrscht und gespeichert.\n\n- **a)** Du hast die beiden Richtungen sauber getrennt: 18/20 ist nicht dasselbe wie 18/67 ≈ 26,9 %. Die vielen Fehlalarme hast du richtig mit der Basisrate erklärt.\n- **b)** Du hast Zusammenhang und Ursache unterschieden, plausible andere Erklärungen genannt und mit der Zuteilung per Los einen guten Weg vorgeschlagen, die Ursache zu prüfen.\n- **c)** Auswahl, Suggestivfrage und Umfang hast du alle erkannt und eine bessere Erhebung beschrieben.\n\nAls Nächstes steht die Prüfungsaufgabe **„Zwei Schalter im Fundbüro“** an (12 Punkte). Die bearbeitest du allein und gibst sie einmal vollständig ab. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Schalter im Fundbüro\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen ab. Hinweise und Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\nDas Fundbüro erfasst an einem Vormittag, ob jemand einen gesuchten Gegenstand zurückbekommt. Die Tabelle zeigt erfolgreiche Rückgaben je Anfrage.\n\n**A.** Die Anfragen verteilen sich so:\n\n| Schalter | Mit Foto | Ohne Foto |\n|---|---:|---:|\n| Ost | 18/72 | 1/24 |\n| West | 8/24 | 7/72 |\n\nWelcher Schalter hat insgesamt die höhere Rückgabequote? Erkläre anhand der Teilquoten und der Zusammensetzung, weshalb der Vergleich innerhalb der beiden Gruppen anders ausfällt. Belege auch die Zusammensetzung an beiden Schaltern mit Zahlen.\n\n**B.** Für eine Planung rechnet Ost mit seinen bisherigen Teilquoten und diesmal 160 Anfragen. Wie müssten sich die Anfragen auf beide Gruppen verteilen, damit Ost im Mittel genau die Gesamtquote von West am erfassten Vormittag erreicht? Leite die Verteilung her und prüfe sie.\n\n**C.** „Der Schalter Ost sorgt das ganze Jahr für mehr Rückgaben“, titelt die Zeitung. Liegt der Unterschied am Schalter? Nenne für deine Antwort mindestens einen konkreten Grund. Erkläre außerdem, für welche Frage Umfang und Auswahl der Erhebung ausreichen.\n\n**D.** Das Fundbüro prüft auch eine Meldung für doppelte Anfragen. Von 840 überprüften Anfragen waren 14 tatsächlich doppelt. Das System meldete 12 dieser doppelten und 42 der übrigen Anfragen. Jemand will jede gemeldete Anfrage löschen, weil „die meisten doppelten erkannt werden“. Beurteile die Begründung für das Löschen anhand der Basisrate. Gib die Basisrate und den Anteil der echten Doppelungen unter den Meldungen an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich der Schalter**\n\n| Schalter | mit Foto | ohne Foto | gesamt |\n|---|---|---|---|\n| Ost | 18/72 = 25 % | 1/24 ≈ 4,2 % | 19/96 ≈ 19,8 % |\n| West | 8/24 ≈ 33,3 % | 7/72 ≈ 9,7 % | 15/96 ≈ 15,6 % |\n\nInsgesamt hat **Ost** die höhere Rückgabequote. In beiden Teilgruppen liegt aber **West** vorne.\n\nDas liegt an der Zusammensetzung:\n- Ost: 72/96 = 75 % mit Foto, 24/96 = 25 % ohne\n- West: 24/96 = 25 % mit Foto, 72/96 = 75 % ohne\n\nMit Foto ist die Rückgabe an beiden Schaltern deutlich häufiger. Ost hat viel mehr Anfragen aus dieser Gruppe, deshalb ist seine Gesamtquote höher, obwohl er in jeder Gruppe schlechter abschneidet.\n\n**B. Verteilung für 160 Anfragen bei Ost**\n\nZiel ist die Quote von West: 15/96 = 5/32. Bei 160 Anfragen sind das im Mittel 160 · 5/32 = 25 Rückgaben.\n\nx = Anzahl mit Foto, 160 − x = Anzahl ohne Foto. Die Teilquoten von Ost sind 1/4 und 1/24.\n\nx/4 + (160 − x)/24 = 25 | · 24\n6x + 160 − x = 600\n5x = 440\nx = 88\n\nAlso **88 Anfragen mit Foto und 72 ohne Foto**.\n\nProbe: 88 · 1/4 = 22 und 72 · 1/24 = 3, zusammen 25. 25/160 = 15,625 % = 15/96. Passt.\n\n**C. Liegt es am Schalter?**\n\nDas lässt sich aus den Daten nicht schließen. Bei gleicher Gruppe (mit bzw. ohne Foto) ist die Quote bei West sogar höher. Der Gesamtvorsprung von Ost kommt durch den größeren Anteil an Anfragen mit Foto zustande. Außerdem wurden die Anfragen nicht zufällig auf die Schalter verteilt, sodass auch anderes eine Rolle spielen kann, zum Beispiel die Art der gesuchten Gegenstände. Und ein Vormittag sagt nichts über das ganze Jahr.\n\nDie Erhebung reicht für die Frage: „Wie hoch waren die Rückgabequoten an den beiden Schaltern bei den an diesem Vormittag erfassten Anfragen?“ Für das ganze Jahr oder für eine Ursache reicht sie nicht. Dafür müsste man an vielen, zufällig ausgewählten Tagen erheben und die Gruppen getrennt vergleichen. Für die Ursache wäre zusätzlich eine zufällige Zuteilung auf die Schalter sinnvoll.\n\n**D. Doppelte Anfragen**\n\n| | gemeldet | nicht gemeldet | Summe |\n|---|---|---|---|\n| doppelt | 12 | 2 | 14 |\n| nicht doppelt | 42 | 784 | 826 |\n| Summe | 54 | 786 | 840 |\n\n- Basisrate: 14/840 = 1/60 ≈ **1,7 %**\n- Anteil echter Doppelungen unter den Meldungen: 12/54 = 2/9 ≈ **22,2 %**\n\nEs stimmt, dass die meisten Doppelten erkannt werden: 12/14 ≈ 85,7 %. Das ist aber P(gemeldet | doppelt). Für das Löschen zählt P(doppelt | gemeldet). Weil Doppelungen sehr selten sind, machen schon etwa 5 % Fehlalarme (42/826) viel mehr Meldungen aus als die echten Fälle. Wenn man alle gemeldeten löscht, wären 42 von 54, also etwa 77,8 %, zu Unrecht gelöscht. Die Begründung trägt das Löschen daher nicht. Man sollte die gemeldeten Anfragen erst einzeln prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Aufgabe „Zwei Schalter im Fundbüro“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Ost liegt insgesamt vorn (19/96 gegen 15/96), West in beiden Gruppen. Du hast das mit der Zusammensetzung (75 % gegen 25 % mit Foto) erklärt und belegt. |\n| **B** | 3/3 | Du hast aus der Quote von West rückwärts gerechnet, 88 mit und 72 ohne Foto erhalten und die Probe gemacht. |\n| **C** | 3/3 | Du hast begründet, dass der Unterschied nicht am Schalter liegen muss, und die Aussagekraft auf die Anfragen dieses Vormittags begrenzt. |\n| **D** | 3/3 | Du hast Erkennungsquote (12/14) und Anteil echter Doppelungen unter den Meldungen (2/9) sauber getrennt und die Basisrate (14/840) angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein. Nur eine Formulierung in C würde ich schärfen. Du schreibst, die Anfragen seien „nicht zufällig auf die Schalter verteilt“ worden. Das sagt die Aufgabe nicht. Genauer ist: Es geht aus der Erhebung nicht hervor, *ob* sie zufällig verteilt wurden. Das kostet keine Punkte.\n\nAls Nächstes kommt **„Daten mit Verteilungen vergleichen“**: Passt ein theoretisches Modell zu dem, was man tatsächlich beobachtet? Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 12.3
+   }
+  }
+ ]
+}

@@ -1,0 +1,839 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "cbd48bdd-ac69-5bed-be54-a430a5c20987",
+ "label": "delayed-choice-in-an-interferometer",
+ "title": "Die späte Wahl im Interferometer",
+ "taskId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+ "contentSha256": "sha256:28f6edd211c6c20030ad277b483d18613cda64047bf8a14045903557f1648e98",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:e7b0f6050e6a595e49c69add1d4bb83891c62d4dc61e073faf8808e58822e1ae",
+   "sha256": "sha256:53bf29a1bd404ee44ae2ad308551587140621b68df205b08db5500bdd86e29d2",
+   "bytes": 385822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 35,
+   "firstGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 34
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+     "completed": true,
+     "turn": 40,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 7,
+   "stoppedAtGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:621efe639f147620a042d6e781622af222da9eef5c879ad710e24c6e30743bfc",
+    "rubricRevision": "sha256:464440257e9931fe3e375b1af7a248584a0aa7a359a270c0d7b9e2721067475f",
+    "fingerprint": "sha256:4bb5a009ec801c2b2a8356ec2b46e66d9d72662af588475922b848186a7bf7c4",
+    "passedAt": "2026-12-25T19:13:58.363354Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 0.821,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:621efe639f147620a042d6e781622af222da9eef5c879ad710e24c6e30743bfc",
+    "rubricRevision": "sha256:464440257e9931fe3e375b1af7a248584a0aa7a359a270c0d7b9e2721067475f",
+    "fingerprint": "sha256:4bb5a009ec801c2b2a8356ec2b46e66d9d72662af588475922b848186a7bf7c4",
+    "passedAt": "2026-12-25T19:13:58.363354Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+   "toTitle": "Wellenfunktion und Wahrscheinlichkeitsdeutung",
+   "to": {
+    "block": "finding-detection-probabilities-from-the-wave-function",
+    "unitId": "c1f3840f-7194-5d0a-9f60-7053eee55aa4"
+   },
+   "turn": 43,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 34,
+   "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 43,
+   "goalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:12:15.454Z",
+   "endedAt": "2026-12-25T19:12:41.057Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:12:41.842Z",
+   "endedAt": "2026-12-25T19:14:18.355Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8c97c234-a932-5e84-aed5-237b4e2a8336": "Delayed-Choice-Experimente messkontextbezogen deuten",
+  "0efff197-a406-5fb6-b5cb-847e03db5e0b": "Der verdeckte Schalter beim Besuchertag",
+  "51bc5513-6879-548f-b19a-9746b667f1a3": "Wellenfunktion und Wahrscheinlichkeitsdeutung",
+  "f6e5929f-d52a-42a4-a5d2-ff498ee7083f": "Orts-Impuls-Unbestimmtheit und Grenzen des Bahnbegriffs begründen"
+ },
+ "cost": {
+  "coachUsd": 0.5216,
+  "learnerUsd": 0.0695,
+  "totalUsd": 0.5911
+ },
+ "startedAt": "2026-12-25T19:12:15.454Z",
+ "finishedAt": "2026-12-25T19:14:18.355Z",
+ "transcript": [
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Delayed-Choice-Experimente messkontextbezogen deuten\n\nDu hast schon nachgewiesen, dass sich Interferenz und Welcher-Weg-Information gegenseitig begrenzen. Jetzt kommt die Zuspitzung: **Was passiert, wenn man erst entscheidet, was gemessen wird, während das Photon schon unterwegs ist?**\n\n**Der Aufbau:** Einzelne Photonen treffen auf einen ersten Strahlteiler. Spiegel führen die beiden möglichen Wege wieder zu einer Stelle zusammen, dahinter stehen zwei Detektoren. An dieser Stelle kann man einen **zweiten Strahlteiler** einsetzen oder weglassen. Diese Entscheidung fällt erst, **nachdem** das Photon den ersten Strahlteiler passiert hat.\n\n**Deine erste Idee:** Was erwartest du an den Detektoren mit dem zweiten Strahlteiler und was ohne ihn? Und was würdest du jemandem antworten, der sagt: „Dann ändert die späte Wahl rückwirkend, welchen Weg das Photon genommen hat“?\n\nEine Vermutung genügt. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bc5513-6879-548f-b19a-9746b667f1a3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Delayed-Choice-Experimente messkontextbezogen deuten**\n\nDu kennst schon den Zusammenhang zwischen Interferenz und Welcher-Weg-Information. Neu ist jetzt die Frage, was passiert, wenn man sich **erst spät** für eine der beiden Messungen entscheidet.\n\n**Der Aufbau**\n- Ein einzelnes Photon trifft auf einen ausgeglichenen Strahlteiler. Dahinter gibt es zwei Wege, die Spiegel an einer Stelle zusammenführen.\n- Dort kann man einen **zweiten Strahlteiler** einsetzen oder weglassen. Dahinter stehen zwei Detektoren, links und rechts.\n- Entschieden wird das erst, **nachdem** das Photon den ersten Strahlteiler passiert hat, aber bevor es am zweiten ankommen würde.\n\nDer Wegunterschied ist so eingestellt, dass **mit** zweitem Strahlteiler alle Photonen links ankommen.\n\n**Deine erste Idee:** Was erwartest du bei vielen Photonen an den beiden Detektoren, wenn der zweite Strahlteiler spät eingesetzt wird, und was, wenn er spät weggelassen wird? Und in welchem der beiden Fälle kannst du aus einem Klick auf den Weg schließen?\n\nEine Vermutung reicht völlig. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach „Erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bc5513-6879-548f-b19a-9746b667f1a3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Mit spät eingesetztem zweiten Strahlteiler klicken bei vielen Photonen alle links (Interferenz), ohne ihn links und rechts je etwa zur Hälfte. Nur ohne den zweiten Strahlteiler kann ich aus einem Klick auf den Weg schließen, weil dann jeder Detektor zu genau einem Weg gehört. Dass spät entschieden wird, sollte daran nichts ändern.",
+   "coach": [
+    "Deine Vorhersage stimmt. Du hast richtig getrennt: Mit zweitem Strahlteiler zeigt sich Interferenz, ohne ihn gehört jeder Detektor zu genau einem Weg. Auch dass der späte Zeitpunkt an der Verteilung nichts ändert, ist richtig.\n\nJetzt zum kniffligen Teil, dem **Warum**. Eine Besucherin sagt:\n\n> „Jedes Photon nimmt schon am ersten Strahlteiler genau einen der beiden Wege. Wird danach der zweite Strahlteiler eingesetzt, kommen trotzdem alle links an. Also muss die späte Wahl rückwirkend ändern, was das Photon am Anfang getan hat.“\n\n**Prüfe ihre Argumentation:**\n1. Passt ihre Annahme eines festen Wegs zu dem Ergebnis, dass bei 200 Photonen alle 200 links ankommen? Begründe mit dem, was der zweite Strahlteiler tut.\n2. Braucht man eine rückwirkende Ursache, um das Experiment zu erklären? Wenn nicht, was legt die späte Wahl dann fest?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Delayed-Choice-Experimente messkontextbezogen deuten\n\n**Der Aufbau:** Einzelne Photonen treffen auf einen ausgeglichenen ersten Strahlteiler. Spiegel führen die beiden möglichen Wege an einer Stelle zusammen, an der ein zweiter Strahlteiler stehen kann, dahinter liegen zwei Detektoren (links und rechts). Bei der **späten Wahl** wird erst dann entschieden, ob der zweite Strahlteiler eingesetzt wird, wenn das Photon den ersten schon passiert hat, aber noch bevor es am zweiten ankommt. Bei der frühen Wahl steht das schon vorher fest.\n\n**Zwei Aufzeichnungen für denselben Ausgang**\n\nIm Laborbuch steht für einen festen Wegunterschied:\n- Bei **früher** Wahl des zweiten Strahlteilers gab es links 156 von 156 Treffern.\n- Bei **später** Wahl mit demselben Strahlteiler waren es links 143 von 143.\n\nEine Besucherin meint, die späte Wahl mache den linken Ausgang weniger wahrscheinlich.\n\n1. Prüfe ihren Vergleich.\n2. Kann sie für einen der linken Treffer den Weg nennen? Begründe.\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn dir das Experiment neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bc5513-6879-548f-b19a-9746b667f1a3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ihr Vergleich stimmt nicht, denn links kamen beide Male alle Treffer an (156/156 = 143/143 = 100 %), es wurden bei später Wahl nur insgesamt weniger Photonen gezählt. Den Weg kann sie für keinen Treffer nennen, weil der zweite Strahlteiler beide Wege überlagert und das „immer links“ durch Interferenz beider Möglichkeiten entsteht, also keine Weginformation vorhanden ist.",
+   "coach": [
+    "**Beides richtig.** Entscheidend ist der Anteil, nicht die Anzahl: Links kamen beide Male alle Treffer an, bei der späten Wahl wurden nur weniger Photonen gezählt. Und mit dem zweiten Strahlteiler tragen beide Wege zum Ergebnis bei, deshalb lässt sich keinem Treffer ein Weg zuordnen.\n\n**Nächste Aufgabe: der offene Aufbau**\n\nJetzt wird erst spät entschieden, den zweiten Strahlteiler **wegzulassen**. Jeder Weg führt dann zu seinem eigenen Detektor. Es werden 200 Photonen nachgewiesen.\n\n1. Welche Verteilung auf links und rechts erwartest du, und was verrät dir ein einzelner Klick?\n2. Ein Besucher sagt: „Jedes Photon hat sich schon am ersten Strahlteiler für einen Weg entschieden. Wird dann doch der zweite Strahlteiler eingesetzt, ändert es rückwirkend seine Entscheidung.“ Was spricht dagegen, dass die Versuche so etwas belegen? Gehe auf beide Behauptungen ein, den festen Weg und die rückwirkende Änderung, und nutze dafür auch die Beobachtung „alle Treffer links“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Offener Aufbau**\n\nIch erwarte eine Verteilung von 50 : 50, also bei 200 Photonen ungefähr 100 links und 100 rechts (mit zufälligen Schwankungen, nicht unbedingt genau). Der erste Strahlteiler ist ausgeglichen, und jeder Weg führt zu seinem eigenen Detektor. Kontrolle: 0,5 · 200 = 100.\n\nEin einzelner Klick verrät mir, zu welchem Weg der Detektor gehört. In diesem Aufbau kann ich dem Photon also den Weg zuordnen. Vorhersagen kann ich den Klick vorher aber nicht.\n\n**2. Aussage des Besuchers**\n\n*Fester Weg:* Angenommen, jedes Photon nimmt schon am ersten Strahlteiler genau einen Weg. Dann kommt es am zweiten Strahlteiler nur von einer Seite an und wird dort wieder zu 50 % nach links und zu 50 % nach rechts geleitet. Das gilt für beide Wege, also müsste insgesamt 50 : 50 herauskommen. Beobachtet werden aber alle Treffer links (156/156 und 143/143). Das passt nur dazu, dass beide Möglichkeiten interferieren.\n\n*Rückwirkende Änderung:* Die braucht man nur, wenn man vorher annimmt, dass es schon eine Entscheidung gab, die geändert werden könnte. Vor dem Nachweis wurde aber kein Weg gemessen oder aufgezeichnet. Außerdem liefern frühe und späte Wahl dasselbe Ergebnis. Die Quantenphysik beschreibt das Photon bis zum Nachweis als Überlagerung beider Wege, und für die Vorhersage zählt, welcher Aufbau beim Ankommen tatsächlich dasteht. Die Versuche belegen also nicht, dass etwas in der Vergangenheit verändert wurde.",
+   "coach": [
+    "**Sehr gut, in beiden Teilen.**\n\n- **Offener Aufbau:** Du erwartest im Mittel 100 : 100 mit Schwankungen und ordnest dem Klick einen Weg zu.\n- **Fester Weg:** Dein Widerspruchsargument trägt. Käme jedes Photon nur über einen Weg an, müsste 50 : 50 herauskommen, beobachtet wurde aber „alle links“.\n- **Rückwirkung:** Du hast richtig erkannt, dass sie eine frühere Entscheidung voraussetzt, die der Befund gar nicht belegt. Entscheidend ist der Aufbau, der beim Ankommen des Photons dasteht.\n\nDamit ist **„Delayed-Choice-Experimente messkontextbezogen deuten“** aus meiner Sicht gemeistert und gespeichert.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Möchtest du sie jetzt üben? Danach käme als Nächstes die Prüfungsaufgabe „Der verdeckte Schalter beim Besuchertag“. Du kannst auch erst noch Fragen zum Experiment stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0efff197-a406-5fb6-b5cb-847e03db5e0b"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der verdeckte Schalter beim Besuchertag\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Abgabe** ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Teilergebnisse.\n\n---\n\n**A.** Beim Besuchertag steht ein ideales Interferometer mit ausgeglichenem erstem Strahlteiler. Ein Schalter am Ausgang hat zwei Stellungen, Rot und Grau. Was sie bewirken, ist nicht beschriftet. Erst nach Eintritt jedes Photons wird geschaltet. Gemessen wird bei zwei Einstellungen des Wegunterschieds.\n\n| Stellung | Einstellung | Treffer links | Treffer rechts |\n|---|---|---|---|\n| Rot | erste | 432 | 0 |\n| Rot | zweite | 0 | 432 |\n| Grau | erste | 215 | 217 |\n| Grau | zweite | 219 | 213 |\n\nRekonstruiere aus der Änderung der Zählungen den Aufbau am Ausgang in beiden Stellungen. In welcher Stellung kann ein einzelner Klick den Weg verraten und warum?\n\n**B.** Ein Besucher behauptet: „Jedes Photon wählt am ersten Strahlteiler zufällig einen Weg und bleibt auf dieser festen Bahn.“ Zwischen den beiden Einstellungen aus Teil A wurde nur einer der Wege etwas verlängert, der andere blieb unverändert. Wie viele der 432 Photonen wären bei Rot nach dieser Vorstellung auf dem unveränderten Weg? Prüfe damit die Behauptung am Wechsel der Zählungen bei Rot.\n\n**C.** Eine Besucherin deutet den Unterschied zwischen Rot und Grau so: „Der Schalter muss rückwirkend die frühere Wegwahl geändert haben.“ Das Protokoll vom Eingang enthält für jedes Photon nur die Meldung „eingetreten“. Prüfe, ob ihr Schluss aus diesem Protokoll und den Zählungen folgt. An welcher Stelle wird ein Unterschied tatsächlich messbar?\n\n**D.** Zum Schluss bleibt der Wegunterschied auf der zweiten Einstellung. Die Schaltung wählt in jedem Durchgang zufällig Rot mit Wahrscheinlichkeit 5/7, sonst Grau. Sage für viele Durchgänge die Links- und Rechtsanteile voraus, einmal nach Stellung sortiert und einmal für die gemeinsame Liste. Begründe, wie die gemeinsame Verteilung entsteht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bc5513-6879-548f-b19a-9746b667f1a3"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aufbau am Ausgang**\n\n- **Rot:** Alle 432 Treffer gehen bei der ersten Einstellung nach links und bei der zweiten nach rechts. Die Verteilung hängt also vom Wegunterschied ab, das ist Interferenz. Der **zweite Strahlteiler ist eingesetzt** und überlagert beide Wege. Der Wechsel von „alles links“ zu „alles rechts“ passt zu einer Änderung des Wegunterschieds um eine halbe Wellenlänge (bzw. ein ungerades Vielfaches davon).\n- **Grau:** 215/217 und 219/213 sind im Rahmen der Zufallsschwankungen jeweils 50 : 50 (erwartet 216 : 216) und hängen nicht von der Einstellung ab. Der **zweite Strahlteiler fehlt**, jeder Weg führt zu seinem eigenen Detektor.\n\nDen Weg kann ein Klick nur bei **Grau** verraten, weil jeder Detektor dort nur von einem Weg erreicht wird. Bei Rot tragen beide Wege zu jedem Detektor bei.\n\n**B. Feste Bahn**\n\nDer erste Strahlteiler ist ausgeglichen, also wären etwa 0,5 · 432 = **216 Photonen** auf dem unveränderten Weg (mit Zufallsschwankungen).\n\nFür diese Photonen hätte sich zwischen den Einstellungen nichts geändert. Sie müssten sich also statistisch genauso verhalten wie vorher. Bei Rot wechseln aber alle 432 von links nach rechts, auch die angeblich rund 216 vom unveränderten Weg. Außerdem käme jedes Photon nur von einer Seite am zweiten Strahlteiler an und würde dort 50 : 50 verteilt. Man müsste also bei beiden Einstellungen etwa 216 : 216 sehen, beobachtet wird aber 432 : 0 und 0 : 432. Die Behauptung in dieser Form ist damit widerlegt.\n\n**C. Rückwirkende Änderung?**\n\nDer Schluss folgt nicht. Das Eingangsprotokoll sagt nur „eingetreten“ und enthält keinen Weg. Es gibt also keine dokumentierte frühere Wegwahl, deren Änderung man feststellen könnte. Die Zählungen stammen vom Ausgang und zeigen nur, wie die Verteilung vom dort vorhandenen Aufbau abhängt. Dass es vorher eine Wahl gab, setzt die Besucherin einfach voraus, und das passt nach B auch nicht zu den Daten bei Rot.\n\nMessbar wird der Unterschied **erst an den Detektoren am Ausgang**, und zwar in der Verteilung vieler Treffer: Bei Rot hängt sie vom Wegunterschied ab, bei Grau nicht. Am Eingang ist kein Unterschied zu sehen.\n\n**D. Zufällige Schaltung, zweite Einstellung**\n\nNach Stellung sortiert:\n- Rot: links 0, rechts 1 (100 %)\n- Grau: links 1/2, rechts 1/2\n\nGemeinsame Liste:\n- links: 5/7 · 0 + 2/7 · 1/2 = **1/7** (ca. 14,3 %)\n- rechts: 5/7 · 1 + 2/7 · 1/2 = **6/7** (ca. 85,7 %)\n\nDie gemeinsame Verteilung ist eine gewichtete Mischung: Jeder Durchgang läuft entweder mit Rot oder mit Grau, und die Wahrscheinlichkeiten der beiden Fälle werden mit ihren Häufigkeiten gewichtet addiert. Zwischen Rot- und Grau-Durchgängen gibt es keine Interferenz. Die 1/7 links stammen allein aus den Grau-Durchgängen.\n\nKontrolle: 1/7 + 6/7 = 1. Bei 700 Durchgängen wären es im Mittel 500-mal Rot (0 links, 500 rechts) und 200-mal Grau (100 links, 100 rechts), zusammen 100 : 600.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Der verdeckte Schalter beim Besuchertag“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Aufbau am Ausgang | 3 / 3 | Du hast aus der Reaktion auf den Wegunterschied erschlossen, dass Rot die Wege zusammenführt. Du hast auch begründet, dass nur bei Grau jeder Detektor zu genau einem Weg gehört. |\n| **B** Feste Bahn | 3 / 3 | Du hast die rund 216 Photonen auf dem unveränderten Weg genannt und gezeigt, dass sie den Wechsel von links nach rechts nicht mitmachen könnten. Dein zweites Argument (216 : 216 statt 432 : 0) trägt ebenfalls. |\n| **C** Rückwirkung | 3 / 3 | Du hast erkannt, dass kein früherer Weg aufgezeichnet wurde und sich der Unterschied erst in den nach Stellung verglichenen Ausgangszählungen zeigt. |\n| **D** Gemischte Verteilung | 3 / 3 | Beide sortierten Verteilungen sind angegeben, richtig gewichtet ergeben sich 1/7 links und 6/7 rechts. |\n\n**Zum Vergleich mit der Musterlösung:** Sie argumentiert im Wesentlichen wie du. In B benennt sie zusätzlich die Erklärung für den Wechsel: Bei jedem Photon wirken die Beiträge **beider** Wege zusammen.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Möchtest du sie jetzt üben, bevor es mit „Wellenfunktion und Wahrscheinlichkeitsdeutung“ weitergeht? Du kannst auch erst noch Fragen zur Prüfung stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "51bc5513-6879-548f-b19a-9746b667f1a3"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wellenfunktion und Wahrscheinlichkeitsdeutung\n\n**Die Grundidee:** Der Zustand eines Elektrons wird durch eine Wellenfunktion ψ(x) beschrieben, x ist dabei der Ort. Das **Betragsquadrat |ψ(x)|²** ist die **Wahrscheinlichkeitsdichte**. Sie gibt an, wie viel Wahrscheinlichkeit an einer Stelle auf eine Längeneinheit kommt.\n\nDie Nachweiswahrscheinlichkeit für einen Bereich ist die **Fläche unter der Dichte** über diesem Bereich. Alle Bereiche zusammen haben die Fläche 1.\n\n**Beispiel:** Ist die Dichte auf einem 4 nm breiten Streifen konstant 0,10 pro nm, dann beträgt die Fläche 4 · 0,10 = 0,40. Bei sehr vielen gleich vorbereiteten Elektronen erwartest du also 40 % der Treffer in diesem Streifen.\n\n**Jetzt du: Was ein breiter Streifen mitzählt**\n\nIn einem Laborbuch stehen mittlere Dichten für zwei benachbarte Streifen:\n\n| Streifen | Mittlere Dichte | Breite |\n|---|---|---|\n| links | 0,09 pro nm | 6 nm |\n| rechts | 0,23 pro nm | 2 nm |\n\n1. Wo erwartest du mehr Elektronen? Begründe mit den Nachweischancen.\n2. Könnte die reelle Wellenfunktion im rechten Streifen überall negativ sein? Begründe.\n\nWenn dir etwas an der Grundidee noch unklar ist, frag gern zuerst nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6e5929f-d52a-42a4-a5d2-ff498ee7083f"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2.3
+   }
+  }
+ ]
+}

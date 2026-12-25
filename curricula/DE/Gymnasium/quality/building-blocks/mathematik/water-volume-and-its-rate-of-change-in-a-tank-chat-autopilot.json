@@ -1,0 +1,846 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "1b8ff538-90c1-5a7e-be20-f7485d7acdd9",
+ "label": "water-volume-and-its-rate-of-change-in-a-tank",
+ "title": "Bestand und Änderungsrate an einer Zisterne",
+ "taskId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+ "contentSha256": "sha256:2eed084b1211fc1f25c15c2840ad3c35c869db69f213583b1428dc484dd92529",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:7432c3811427e31c62eb2c466c9999e69317936b11e3d396d873ba5c9eff6979",
+   "sha256": "sha256:b94bd9cfa9fba07ce2e0bbdcbb15aec10021103d9290047d8393b7408f3ce3bc",
+   "bytes": 429950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 112,
+   "firstGoalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+   "chosenBy": "backend",
+   "startedInTurn": 111
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+     "completed": true,
+     "turn": 113,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+     "completed": true,
+     "turn": 116,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2",
+     "completed": true,
+     "turn": 119,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 114,
+   "conversation": 21,
+   "stoppedAtGoalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 115,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:03c7d184a6d2cd132992534bd1c0151349f39943a3dd5bd1fbf9130998a25761",
+    "rubricRevision": "sha256:e1201aca8ce98b3683f20214bbf698d921cbc1f34bff96f2e463672ff088e89a",
+    "fingerprint": "sha256:77b1092a08031592f3378230cc1d5b15ab2efc840c202c227bb2a127246e50da",
+    "passedAt": "2026-12-25T20:41:33.890969Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 120,
+   "taskCoverage": 0.983,
+   "handedInTurn": 121,
+   "evaluatedInTurn": 121,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 121,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 121,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:03c7d184a6d2cd132992534bd1c0151349f39943a3dd5bd1fbf9130998a25761",
+    "rubricRevision": "sha256:e1201aca8ce98b3683f20214bbf698d921cbc1f34bff96f2e463672ff088e89a",
+    "fingerprint": "sha256:77b1092a08031592f3378230cc1d5b15ab2efc840c202c227bb2a127246e50da",
+    "passedAt": "2026-12-25T20:41:33.890969Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "toTitle": "Argumentationsmuster von Hypothesentests erläutern",
+   "to": {
+    "block": "testing-a-hypothesis-using-a-given-decision-rule",
+    "unitId": "e72dcb0e-1191-5822-9f75-5989dd2bd618"
+   },
+   "turn": 121,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 111,
+   "goalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 113,
+   "goalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 116,
+   "goalId": "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 119,
+   "goalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 121,
+   "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:39:28.499Z",
+   "endedAt": "2026-12-25T20:39:56.679Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:39:57.191Z",
+   "endedAt": "2026-12-25T20:41:38.920Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dc12f281-f161-572b-a973-8405ae9b2498": "Differentialrechnung in Sachzusammenhängen auswählen und anwenden",
+  "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35": "Integralrechnung in Sachzusammenhängen auswählen und anwenden",
+  "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2": "Analysis-Modelle in Sachzusammenhängen validieren",
+  "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c": "Wie lange reicht der Speicher der Ladestation?",
+  "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b": "Argumentationsmuster von Hypothesentests erläutern",
+  "791584aa-f641-50bf-96fc-e886bd6af99d": "Seegras in der Bucht"
+ },
+ "cost": {
+  "coachUsd": 0.4623,
+  "learnerUsd": 0.1088,
+  "totalUsd": 0.5711
+ },
+ "startedAt": "2026-12-25T20:39:28.499Z",
+ "finishedAt": "2026-12-25T20:41:38.920Z",
+ "transcript": [
+  {
+   "index": 111,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zur Prüfung „Seegras in der Bucht“**\n\n**A.**\nHochgerechnet wird mit (Anzahl Fotos mit Seegras / n) · 90 000. Zwei Fotos mehr erhöhen die Hochrechnung um 20 520 − 19 800 = 720.\n\n(2/n) · 90 000 = 720, also n = 180 000/720 = **250 ausgeloste Quadrate**.\n\nNeuer Schätzwert für den Anteil: 20 520/90 000 = **0,228 = 22,8 %**.\n\nProbe: 19 800/90 000 = 0,22 und 0,22 · 250 = 55 Fotos. Mit 2 mehr sind es 57, und 57/250 = 0,228. Passt.\n\n**B.**\nDie Schätzung ist **nicht gerechtfertigt**, weil nicht jedes Quadrat die gleiche Chance hatte, gezogen zu werden:\n\n- flache Zone: 150/18 000 = 1/120\n- tiefe Zone: 150/72 000 = 1/480\n\nDie flache Zone ist nur 20 % der Bucht, stellt aber 50 % der Stichprobe. Dort gibt es viel mehr Seegras (90/150 = 60 %, tief 21/150 = 14 %), deshalb ist 37 % zu hoch.\n\nSo wäre die Rechnung in Ordnung: Die 300 Quadrate zufällig aus allen 90 000 auslosen, sodass jedes die gleiche Chance hat. Alternativ im Verhältnis der Zonen: 20 % von 300 = **60 flach** und **240 tief**, innerhalb jeder Zone ausgelost. Dann ist die Chance überall 1/300.\n\nZum Vergleich kann man die jetzigen Daten nach Zonen getrennt hochrechnen: 0,6 · 18 000 + 0,14 · 72 000 = 10 800 + 10 080 = 20 880 Quadrate (23,2 %).\n\n**C.**\nAnteile: 17 280/90 000 = 0,192 und 18 720/90 000 = 0,208. Das sind 120 und 130 Fotos von 625.\n\n625 von 90 000 sind unter 1 %, also ist X ungefähr binomialverteilt. p kenne ich nicht, ich nehme die Mitte p = 0,2 an.\n\n- σ(X) = √(625 · 0,2 · 0,8) = √100 = 10 Fotos\n- σ(h) = 10/625 = 0,016, das sind 0,016 · 90 000 = 1 440 Quadrate\n\nDer Unterschied ist also nur so groß wie eine Standardabweichung. Jede Gruppe liegt nur eine halbe Standardabweichung von 0,2 weg. Solche Unterschiede sind bei richtigem Zählen normal. **Der Schluss ist nicht gerechtfertigt.** Das beweist zwar nicht, dass beide richtig gezählt haben, aber der Unterschied ist kein Hinweis auf einen Fehler.\n\nWelche Gruppe näher am wahren Anteil liegt, **lässt sich nicht sagen**, weil p unbekannt ist. Beide haben gleich viele Quadrate zufällig gezogen, keine ist also von vornherein verlässlicher.\n\n**D.**\nσ(h) = σ(X)/n = √(n · p · (1 − p))/n = √(p · (1 − p)/n)\n\nEs soll gelten: √(p(1 − p)/n_neu) = 2/3 · √(p(1 − p)/280)\n\nQuadrieren: 1/n_neu = 4/9 · 1/280, also n_neu = 280 · 9/4 = **630 Quadrate**.\n\nWarum das so ist: X ist die Summe von n (fast) unabhängigen Zügen. Dabei addieren sich die Varianzen, also wächst σ(X) nur mit √n. Für den Anteil teilt man durch n, deshalb sinkt σ(h) mit 1/√n.\n\nDie **Anzahl** der Fotos mit Seegras schwankt dann **stärker**: n wird 2,25-mal so groß, also wird σ(X) √2,25 = 1,5-mal so groß. σ(h) wird trotzdem 1,5/2,25 = 2/3 so groß. Das passt. 630 von 90 000 sind 0,7 %, das Binomialmodell ist also weiter in Ordnung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Aus 2 Fotos ≙ 720 Quadrate hast du n = 250 hergeleitet und den neuen Anteil 22,8 % angegeben. |\n| **B** | 3/3 | Du hast die Schätzung wegen der ungleichen Chancen (1/120 gegen 1/480) verworfen und eine passende Auslosung beschrieben. |\n| **C** | 3/3 | Mit σ(h) = 0,016 (1 440 Quadrate) hast du den Schluss widerlegt und offengelassen, wer näher am wahren Anteil liegt. |\n| **D** | 3/3 | Du hast n = 630 mit 1/√n begründet und die stärker schwankende Anzahl erklärt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern mit ihr überein. In A rechnet sie über „1 Treffer ≙ 360 Quadrate“, also 90 000/360 = 250. Das ist gleichwertig mit deiner Gleichung.\n\nEine kleine Feinheit zu C: Die eine Standardabweichung von 1 440 Quadraten gilt für **eine** Schätzung. Der *Unterschied* zweier unabhängiger Schätzungen streut sogar um das √2-Fache, also etwa 2 040 Quadrate. Das stützt dein Urteil zusätzlich und hat keinen Einfluss auf die Punkte.\n\nAls nächstes Thema steht „Differentialrechnung in Sachzusammenhängen auswählen und anwenden“ an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+      "expectedStateVersion": 45,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Differentialrechnung in Sachzusammenhängen auswählen und anwenden\n\nDabei geht es um **Bestand und Änderungsrate**: Wann ist etwas am größten, und wann ändert es sich am schnellsten? Das klingt ähnlich, sind aber zwei verschiedene Fragen. Probier es hier aus:\n\n**Wann füllt sich der Saal am schnellsten?**\n\nFür einen Ausstellungsraum beschreibt\n$$N(t)=90+24t-3t^2,\\qquad 0\\le t\\le 5$$\ndie modellierte Besucherzahl, mit $t$ in Stunden.\n\nWann sind die meisten Menschen im Raum, und wann nimmt ihre Zahl am schnellsten zu? Begründe und gib jeweils die Anzahl bzw. die Rate an.\n\nSchreib einfach deinen Ansatz auf, auch wenn er noch nicht fertig ist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst? Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meiste Menschen (größter Wert von N):**\nN'(t) = 24 − 6t = 0 ⇒ t = 4\nN''(t) = −6 < 0, also ein Maximum.\nN(4) = 90 + 96 − 48 = 138\nRandwerte: N(0) = 90 und N(5) = 90 + 120 − 75 = 135, beide kleiner als 138.\n⇒ Nach **4 Stunden** sind die meisten Menschen im Raum, nämlich **138**.\n\n**Schnellste Zunahme (größter Wert von N'):**\nHier muss ich die Änderungsrate N'(t) = 24 − 6t maximieren, nicht N selbst. Ihre Ableitung ist N''(t) = −6 < 0, also fällt N' die ganze Zeit. Deshalb liegt der größte Wert am linken Rand bei t = 0:\nN'(0) = 24\n⇒ **Ganz am Anfang (t = 0)** nimmt die Zahl am schnellsten zu, mit **24 Personen pro Stunde**.\n\nKurze Probe: N'(1) = 18 und N'(4) = 0, die Zunahme wird also wirklich immer langsamer. Nach t = 4 ist N' negativ, und es gehen mehr Leute, als kommen.",
+   "coach": [
+    "**Alles richtig, stark gelöst.** Ich sehe das Lernziel „Differentialrechnung in Sachzusammenhängen“ als erreicht an, und es ist so gespeichert.\n\n- **Größter Bestand:** Du hast die Nullstelle von $N'$ bestimmt, das Maximum abgesichert und auch die Randwerte verglichen. 138 Personen nach 4 Stunden stimmt.\n- **Schnellste Zunahme:** Du hast erkannt, dass hier $N'$ maximiert werden muss und nicht $N$. Weil $N'$ durchgehend fällt, liegt der größte Wert am Rand: 24 Personen pro Stunde bei $t=0$. Genau da passiert leicht ein Fehler, weil es im Inneren keine passende Stelle gibt.\n\nAls Nächstes käme die Gegenrichtung: **Integralrechnung in Sachzusammenhängen**, also von der Änderungsrate zurück zum Bestand. Wollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg von heute ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Integralrechnung in Sachzusammenhängen auswählen und anwenden\n\nDie Grundidee: Kennst du die **Änderungsrate** eines Bestands, liefert das Integral darüber, **um wie viel** sich der Bestand in einem Zeitraum geändert hat. Fließt gleichzeitig etwas zu und ab, zählt die Nettorate (Zufluss minus Abfluss).\n\n**Deine Aufgabe: Ladestand vor der Ablesung**\n\nEin Speicher erhält konstant $19\\,\\mathrm{kW}$ und gibt zur Zeit $t$ die Leistung $(8+4t)\\,\\mathrm{kW}$ ab. Die Zeit $t$ läuft in Stunden seit dem Start. Nach vier Stunden sind $47\\,\\mathrm{kWh}$ gespeichert. Keine Kapazitätsgrenze wurde erreicht.\n\n**Wie viel war nach einer Stunde gespeichert?** Begründe, welchen Integranden und welche Grenzen du wählst und wie du zurückrechnest. Deute auch dein Ergebnis im Sachzusammenhang.\n\nSchreib deinen Lösungsweg oder auch nur deinen ersten Ansatz. Wenn du lieber erst ein Beispiel erklärt haben möchtest oder an diesem Ziel schon etwas gelöst hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Integrand:** Gefragt ist, wie sich der Speicherinhalt ändert, also nehme ich die Nettoleistung (Zufluss minus Abfluss):\n\nn(t) = 19 − (8 + 4t) = 11 − 4t (in kW)\n\n**Grenzen:** von 1 bis 4, weil ich den Stand nach 4 h kenne und den nach 1 h suche.\n\n**Rechnung:**\n∫₁⁴ (11 − 4t) dt = [11t − 2t²]₁⁴ = (44 − 32) − (11 − 2) = 12 − 9 = 3 kWh\n\nDas Integral ist die Änderung: B(4) − B(1) = 3.\nZurückgerechnet: B(1) = 47 − 3 = **44 kWh**\n\n**Deutung:** Nach einer Stunde waren 44 kWh gespeichert, und von Stunde 1 bis 4 sind unterm Strich 3 kWh dazugekommen. Der Speicher ist aber nicht die ganze Zeit voller geworden: n(t) = 0 bei t = 2,75. Davor lädt er, danach entlädt er.\n\n**Probe:** B(2,75) = 44 + [11t − 2t²]₁^2,75 = 44 + (15,125 − 9) = 50,125 kWh. Danach von 2,75 bis 4: 12 − 15,125 = −3,125, also 50,125 − 3,125 = 47 kWh. Das passt.",
+   "coach": [
+    "**Richtig, und sehr sauber begründet: Zu Stunde 1 waren 44 kWh gespeichert.** Meiner Einschätzung nach beherrschst du das Lernziel; es ist als gemeistert gespeichert.\n\n- **Ansatz:** Du hast die Nettoleistung als Integranden gewählt und die Grenzen 1 und 4 aus den beiden Zeitpunkten begründet.\n- **Rückrechnung:** $B(1)=B(4)-3=47-3=44\\,\\mathrm{kWh}$ stimmt.\n- **Deutung:** Stark ist, dass du den Vorzeichenwechsel bei $t=2{,}75$ erkannt hast. Die 3 kWh sind nur die Bilanz: Erst lädt der Speicher, dann entlädt er sich.\n- **Probe:** Auch $50{,}125\\,\\mathrm{kWh}$ als höchster Stand im Zeitraum von 1 bis 4 Stunden stimmt.\n\nAls Nächstes käme **„Analysis-Modelle in Sachzusammenhängen validieren“**: Passt ein Modell zu Messwerten, und bis wann gilt es überhaupt?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b162cb0-8507-5ac2-b9d6-57f40f4d3f35",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Analysis-Modelle in Sachzusammenhängen validieren\n\nEin Modell kann richtig gerechnet sein und trotzdem nicht zur Wirklichkeit passen. Deshalb prüft man: Stimmen die Annahmen, passt das Ergebnis zu den Daten, ist es im Sachzusammenhang überhaupt möglich, und bis wann gilt das Modell?\n\n**Deine Aufgabe: Ein Speicher kurz vor dem Abschalten**\n\nEin Speicher liefert ohne Nachladung konstant $7\\,\\mathrm{kW}$, bis er leer ist. Sein genauer Startwert ist $39\\,\\mathrm{kWh}$. Nach vier Stunden zeigt er $12\\pm2\\,\\mathrm{kWh}$ an.\n\n1. Stelle das Modell für den Speicherstand auf und prüfe, ob die Messung dazu passt.\n2. Jemand sagt für den Zeitpunkt nach sechs Stunden $-3\\,\\mathrm{kWh}$ voraus. Beurteile diese Vorhersage.\n3. Bis wann gilt die ursprüngliche Kurve, und wie sieht der Bestand danach aus?\n\nBegründe jeweils kurz. Du kannst auch erst einen Ansatz schicken oder nachfragen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Modell und Messung**\n\nOhne Nachladung gehen konstant 7 kW raus, also (t in h, B in kWh):\n\nB(t) = 39 − 7t\n\nNach 4 h: B(4) = 39 − 28 = 11 kWh.\nDie Messung 12 ± 2 kWh bedeutet 10 bis 14 kWh. 11 liegt darin, das Modell **passt also zur Messung** (Abweichung 1 kWh, kleiner als die Toleranz von 2 kWh).\n\nDas beweist aber nicht, dass das Modell stimmt. Es ist nur ein Messpunkt, und er widerspricht dem Modell nicht.\n\n**2. Vorhersage für t = 6**\n\nB(6) = 39 − 42 = −3 kWh. Das ist richtig in die Formel eingesetzt, aber **im Sachzusammenhang unmöglich**, weil ein Speicher keinen negativen Inhalt haben kann. Die Formel wird hier außerhalb ihres Gültigkeitsbereichs benutzt. Nach 6 h sind 0 kWh gespeichert.\n\n**3. Gültigkeit**\n\nLeer ist der Speicher bei 39 − 7t = 0, also t = 39/7 ≈ 5,57 h (ungefähr 5 h 34 min).\n\n- Für 0 ≤ t ≤ 39/7 gilt B(t) = 39 − 7t.\n- Für t > 39/7 gilt B(t) = 0, solange nicht nachgeladen wird.\n\nDer Graph fällt also als Gerade von 39 auf 0, hat dort einen Knick und läuft dann waagerecht auf der t-Achse weiter. Er macht keinen Sprung, denn 39 − 7 · 39/7 = 0. Auch die abgegebene Leistung ist danach 0 kW und nicht mehr 7 kW.",
+   "coach": [
+    "**Alle drei Teile sind richtig.**\n\n- **Messung:** Dein Vergleich stimmt, und du hast richtig eingeschränkt, dass ein passender Messpunkt das Modell nicht beweist.\n- **Vorhersage:** Du hast klar getrennt: richtig eingesetzt, aber außerhalb des Gültigkeitsbereichs.\n- **Grenze:** $t=\\tfrac{39}{7}\\,\\mathrm h$ und der abschnittsweise Verlauf mit 0 kWh danach stimmen.\n\nZum Abschluss des Ziels fehlt mir noch ein Fall, in dem das Modell **über ein Integral** aus einer veränderlichen Rate entsteht und du seine **Annahmen** hinterfragst.\n\n**Neue Aufgabe: Der Wasserbehälter**\n\nEin Behälter fasst $30\\,\\mathrm L$ und enthält anfangs $10\\,\\mathrm L$. Zufluss minus Abfluss wird durch $r(t)=12-3t$ in Litern pro Minute beschrieben ($t$ in Minuten, $0\\le t\\le 6$). Überschüssiges Wasser läuft oben frei über.\n\nJemand rechnet:\n\n$$B(6)=10+\\int_0^6(12-3t)\\,\\mathrm dt=28\\,\\mathrm L$$\n\nGemessen werden nach sechs Minuten aber $24\\pm1\\,\\mathrm L$.\n\nPrüfe diese Vorhersage. Welche Annahme steckt in der Rechnung, stimmt sie, und wie groß ist der Stand nach deinem Modell? Nenne auch, was die Messung danach über dein Modell aussagt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Welche Annahme steckt in der Rechnung?**\nSie nimmt an, dass alles, was netto zufließt, auch im Behälter bleibt, er also beliebig viel fassen kann. Ohne Überlauf wäre der Stand V(t) = 10 + 12t − 1,5t².\n\n**Stimmt sie?**\nr(t) = 12 − 3t ist bis t = 4 positiv, der Stand steigt also bis dahin. Ohne Grenze wäre V(4) = 10 + 48 − 24 = 34 L. Das sind mehr als 30 L, also stimmt die Annahme **nicht**. Die 28 L liegen zwar unter 30 L, aber zwischendurch ist Wasser übergelaufen, das in der Rechnung noch mitgezählt wird.\n\n**Wann ist der Behälter voll?**\n10 + 12t − 1,5t² = 30\nt² − 8t + 40/3 = 0\nt = 4 − √(8/3) ≈ 2,37 min (die zweite Lösung liegt nach t = 4 und gilt nicht mehr)\n\n**Mein Modell**\n- 0 ≤ t ≤ 2,37: B(t) = 10 + 12t − 1,5t²\n- 2,37 < t ≤ 4: B(t) = 30 (der Nettozufluss läuft oben über)\n- 4 < t ≤ 6: r ist negativ, der Stand sinkt von 30 L aus:\n\nB(t) = 30 + ∫₄ᵗ (12 − 3x) dx\n\nB(6) = 30 + [12x − 1,5x²]₄⁶ = 30 + (18 − 24) = **24 L**\n\n**Probe:** Übergelaufen sind 34 − 30 = 4 L, und 28 − 4 = 24 L.\n\n**Was sagt die Messung?**\n24 ± 1 L heißt 23 bis 25 L. Die 28 L liegen außerhalb, die erste Vorhersage passt also nicht. Meine 24 L passen dazu. Das stützt mein Modell, beweist es aber nicht, weil es nur ein Messwert ist. Ob der Behälter wirklich ab etwa 2,37 min voll war, könnte man z. B. mit einer Messung bei t = 3 prüfen (erwartet: 30 L).\n\nDabei nehme ich auch an, dass r(t) für den Zufluss und den normalen Abfluss auch bei vollem Behälter gilt und der Überlauf nicht schon in r enthalten ist.",
+   "coach": [
+    "**Sehr starke Lösung: Dein Modell mit 24 L ist richtig.** Meiner Einschätzung nach beherrschst du das Lernziel; es ist als gemeistert gespeichert.\n\n- **Annahme:** Du hast die stillschweigend angenommene unbegrenzte Kapazität aufgedeckt und gezeigt, dass 28 L trotz Werts unter 30 L falsch sind, weil zwischendurch Wasser überläuft.\n- **Modell:** Der Überlauf ab $t\\approx2{,}37$ und das Weiterrechnen ab $t=4$ von 30 L aus stimmen. Deine Probe $28-4=24$ bestätigt das.\n- **Grenzen der Aussage:** Die Messung stützt dein Modell, beweist es aber nicht. Dein Vorschlag, bei $t=3$ nachzumessen, testet genau die kritische Stelle.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Wie lange reicht der Speicher der Ladestation?“**. Sie hat 4 Teile mit insgesamt 12 Punkten. Du bearbeitest sie allein und gibst einmal vollständig ab. Vorher gibt es von mir keine Hinweise oder Zwischenkontrollen.\n\nMöchtest du jetzt damit starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71fe4a39-38e8-5c6a-8eef-ff4783fe70c2",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie lange reicht der Speicher der Ladestation?\n\n**Prüfungsaufgabe (maximal 12 Punkte, je Teil 3)**\n\nAn einer Ladestation bezeichnet $t$ die Stunden seit Betriebsbeginn, mit $0\\le t\\le12$. Auch unerfüllte Anfragen zählen zur seit Beginn angeforderten Energie $Q(t)=60t+9t^2-t^3/3$ in Kilowattstunden.\n\n**A.** Für die Planung braucht die Station ihre Spitzenleistung. Wann ist die momentan angeforderte Leistung im gesamten Zeitraum am größten, und wie hoch ist sie? Begründe, warum dies der größte Wert im betrachteten Zeitraum ist.\n\n**B.** Die Zuleitung liefert $p(t)=53+16t-t^2$ Kilowatt. Die Station nutzt zuerst diese Leistung und deckt den restlichen Bedarf verlustfrei aus dem Speicher, solange er Energie enthält. Nach drei Stunden sind laut exaktem Betriebsprotokoll noch $68\\,\\mathrm{kWh}$ gespeichert. Wie hoch war der Anfangsbestand in Kilowattstunden? Begründe, welche Rate und welcher Zeitraum zur Rückrechnung passen.\n\n**C.** Ein unabhängiges Messgerät meldet für den Speicher einen Ladestand von $(28\\pm1{,}5)\\,\\mathrm{kWh}$. Die Messung erfolgte frühestens fünf und spätestens sechs Stunden nach Betriebsbeginn, also bei $5\\le t\\le6$. Prüfe, ob Messung und Ladekurve vereinbar sind. Gib zum Vergleich die Modellwerte an beiden Zeitgrenzen an. Was belegt die Messung über den Verlauf bis dahin?\n\n**D.** Für die Prognose nach elf Stunden will ein Mitarbeiter jede weiter angeforderte Kilowattstunde oberhalb der Zuleitung auch dann noch vom Ladestand abziehen, wenn der Speicher leer ist. Ab wann versagt diese Fortschreibung erstmals? Begründe den Zeitpunkt und zeige, dass der Speicher nicht schon vorher leer war. Gib den tatsächlichen Ladestand nach elf Stunden unter den genannten Betriebsbedingungen an und begründe ihn.\n\nDu kannst alles als Text abgeben. Schick deine Lösung zu allen vier Teilen am besten in einer Nachricht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Spitzenleistung**\n\nDie momentan angeforderte Leistung ist die Ableitung von Q:\n\nq(t) = Q'(t) = 60 + 18t − t² (in kW)\n\nq'(t) = 18 − 2t = 0 ergibt t = 9.\n\nFür t < 9 ist q' > 0 (q steigt), für t > 9 ist q' < 0 (q fällt). Also ist t = 9 das Maximum auf dem ganzen Intervall [0; 12].\n\nq(9) = 60 + 162 − 81 = **141 kW, neun Stunden nach Betriebsbeginn**\n\nKontrolle der Ränder: q(0) = 60 kW und q(12) = 132 kW, beide sind kleiner.\n\n**B. Anfangsbestand**\n\nDer Speicher deckt nur den Rest, seine Entladerate ist also\n\nq(t) − p(t) = (60 + 18t − t²) − (53 + 16t − t²) = 7 + 2t (in kW)\n\nDas ist immer positiv, der Speicher wird also nur entladen. Der Zeitraum ist [0; 3], weil der Anfangsbestand gesucht und der Stand bei t = 3 bekannt ist.\n\n∫₀³ (7 + 2t) dt = [7t + t²]₀³ = 30 kWh\n\nAnfangsbestand: 68 + 30 = **98 kWh**\n\nDer Speicher war in dieser Zeit nie leer, denn der Stand ist nur gefallen und beträgt am Ende noch 68 kWh.\n\n**C. Messung**\n\nLadekurve (solange S ≥ 0): S(t) = 98 − 7t − t²\n\nS(5) = 38 kWh und S(6) = 20 kWh\n\nDie Messung bedeutet 26,5 bis 29,5 kWh. S ist stetig und fällt von 38 auf 20, nimmt also jeden Wert dazwischen an. **Messung und Kurve sind daher vereinbar.** Nach dem Modell müsste die Messung ungefähr bei 5,49 ≤ t ≤ 5,65 stattgefunden haben (aus S(t) = 29,5 und S(t) = 26,5).\n\nDass 28 nicht an einer der Zeitgrenzen liegt, ist kein Widerspruch, weil der genaue Messzeitpunkt nicht bekannt ist.\n\nWas belegt die Messung? Nur, dass dieser eine Wert zum Modell passen kann. Sie beweist nicht, dass der Speicher bis dahin genau dieser Kurve gefolgt ist. Ein anderer Verlauf könnte auch bei etwa 28 kWh ankommen, und ohne genauen Zeitpunkt ist der Test noch schwächer.\n\n**D. Ab wann versagt die Fortschreibung?**\n\nS(t) = 0: t² + 7t − 98 = 0\n\nt = (−7 + √(49 + 392)) / 2 = (−7 + 21) / 2 = 7 (die Lösung −14 entfällt)\n\nVorher war der Speicher nicht leer: S'(t) = −7 − 2t < 0, S fällt also streng, und damit ist S(t) > 0 für alle t < 7.\n\n**Bei t = 7 ist der Speicher leer, für t > 7 versagt die Fortschreibung.** Sie würde negative Bestände liefern, zum Beispiel S(11) = 98 − 77 − 121 = −100 kWh.\n\n**Tatsächlicher Stand nach 11 h: 0 kWh.** Auch nach t = 7 ist der Bedarf höher als die Zuleitung (q − p = 7 + 2t > 0). Es gibt also keinen Überschuss, mit dem der Speicher wieder geladen werden könnte. Die 100 kWh sind Bedarf, der nicht erfüllt wurde: ∫₇¹¹ (7 + 2t) dt = 176 − 98 = 78 kWh wäre der Anteil nach t = 7.\n\nKorrektur zum letzten Satz: [7t + t²]₇¹¹ = 198 − 98 = 100 kWh. Die unerfüllte Energie zwischen 7 h und 11 h ist also **100 kWh**, nicht 78 kWh. Das passt auch zu S(11) = −100.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Wie lange reicht der Speicher der Ladestation?“ nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Spitzenleistung | 3/3 | Leistung als $Q'(t)$ gebildet, Maximum über den Vorzeichenwechsel von $q'$ begründet, 141 kW bei $t=9$ |\n| **B** Anfangsbestand | 3/3 | Nettorate und Zeitraum begründet, 30 kWh zurückgerechnet, 98 kWh |\n| **C** Messung | 3/3 | Vereinbarkeit mit der Stetigkeit gezeigt, Werte 38 und 20 kWh an den Zeitgrenzen, Aussagekraft richtig begrenzt |\n| **D** Gültigkeitsgrenze | 3/3 | $t=7$ als ersten Leerstand über die strenge Monotonie begründet, tatsächlicher Stand 0 kWh |\n\n**Zum Vergleich mit der Musterlösung**\n- Dein Weg stimmt im Kern mit ihr überein. In B rechnet sie mit der Änderung $p-Q'=-7-2t$, du mit der Entladerate $7+2t$. Beides ist gleichwertig.\n- In C nennt sie als Beispiel $B(5{,}5)=29{,}25$. Du hast sogar das passende Zeitfenster von etwa 5,49 h bis 5,65 h bestimmt.\n- Deine Korrektur in D von 78 auf 100 kWh ist richtig und zählt in der Endfassung. Dass du das selbst bemerkt hast, ist gut.\n\nAls Nächstes käme **„Argumentationsmuster von Hypothesentests erläutern“**. Dort geht es darum, wie man anhand einer vorher festgelegten Regel über eine Annahme entscheidet.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 14.4
+   }
+  }
+ ]
+}

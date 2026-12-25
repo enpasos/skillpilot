@@ -1,0 +1,936 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "d14403b3-0f49-5713-b76b-0d59e0195757",
+ "label": "seeing-how-a-parameter-affects-a-family-of-curves",
+ "title": "Den Einfluss eines Parameters auf eine Kurvenschar lesen",
+ "taskId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+ "contentSha256": "sha256:8c478698f6422ee23d054df4456ba8210511f6556e0f62099f3e8c809a68dd1b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:54a24b4ea61702c5f1b18cefd756ccc8cc9e68a484aaaa311ec3e6a482ac0a48"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 22,
+  "sequence": [
+   "antiderivatives-and-their-gradients",
+   "from-changes-over-short-intervals-to-the-integral-of-a-rate",
+   "how-differentiation-and-integration-fit-together",
+   "finding-antiderivatives-when-the-inner-function-is-linear",
+   "distinguishing-area-from-net-change",
+   "lengths-and-angles-using-the-scalar-product",
+   "directions-of-flight-and-angles-between-flight-paths",
+   "planes-and-bounded-regions-in-parametric-form",
+   "the-normal-to-a-plane-and-the-equation-of-the-plane",
+   "finding-a-plane-from-measured-points",
+   "angles-between-lines-and-planes-in-3d",
+   "from-random-outcomes-to-the-distribution-of-winnings",
+   "expected-value-and-spread-in-games-of-chance",
+   "from-trial-sequences-to-the-binomial-probability-formula",
+   "how-likely-is-a-given-range-of-successes",
+   "finding-the-required-number-of-trials",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "seeing-how-a-parameter-affects-a-family-of-curves",
+   "proving-a-statement-by-covering-all-cases",
+   "roots-and-extrema-in-terms-of-a-parameter",
+   "fitting-a-parameter-to-a-requirement",
+   "solutions-of-linear-systems-as-intersections"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 292,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-gk/autopilot/walk-autopilot-transcript-292.json",
+   "finalSha256": "sha256:f1c2b615ff7b7c65bb507d337f39b04057b6c45481f713434c99b8fb35e85901",
+   "sha256": "sha256:1143f6fe343447da21e164578b1ae4193951bb4136a1c92f07633dc6a718004e",
+   "bytes": 914953,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 169,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 237,
+   "firstGoalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+   "chosenBy": "backend",
+   "startedInTurn": 236
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+     "completed": true,
+     "turn": 238,
+     "conversation": 35,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+     "completed": true,
+     "turn": 242,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+     "completed": true,
+     "turn": 247,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 239,
+   "conversation": 35,
+   "stoppedAtGoalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 36,
+   "turn": 240,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:01e968cdd1cc75fc6aa504d4349f60f19f2c432311c7fa6448d9f6561dea4846",
+    "rubricRevision": "sha256:2ae900578a84e9e4a9bb0ef16095612963e8c05e1f4a07fc5b07c3ac3a9b57a3",
+    "fingerprint": "sha256:4b37daf6a6191d94b54fa856325776ea84067f889f9571999c792a251a4e25ab",
+    "passedAt": "2026-12-25T19:32:17.488562Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 248,
+   "taskCoverage": 1,
+   "handedInTurn": 249,
+   "evaluatedInTurn": 249,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 249,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 249,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:01e968cdd1cc75fc6aa504d4349f60f19f2c432311c7fa6448d9f6561dea4846",
+    "rubricRevision": "sha256:2ae900578a84e9e4a9bb0ef16095612963e8c05e1f4a07fc5b07c3ac3a9b57a3",
+    "fingerprint": "sha256:4b37daf6a6191d94b54fa856325776ea84067f889f9571999c792a251a4e25ab",
+    "passedAt": "2026-12-25T19:32:17.488562Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+   "toTitle": "Beweis mit Fallunterscheidung",
+   "to": {
+    "block": "proving-a-statement-by-covering-all-cases",
+    "unitId": "3559c062-e7cd-54ce-99a0-07e36a14c57d"
+   },
+   "turn": 249,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 236,
+   "goalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 238,
+   "goalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 242,
+   "goalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 247,
+   "goalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 249,
+   "goalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 35,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:29:52.640Z",
+   "endedAt": "2026-12-25T19:30:19.981Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 36,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:30:20.567Z",
+   "endedAt": "2026-12-25T19:32:23.182Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "993a14e8-60f0-5764-9340-b2447a5fa84b": "Parameter in Funktionenscharen deuten",
+  "bfa2351c-735e-56eb-a778-2413aa68db42": "Parameterwirkung auf Schargraphen beschreiben",
+  "e33e75e3-eae5-5a09-862f-d1a11176373f": "Transformationsscharen bekannter Funktionsklassen untersuchen",
+  "2380ed20-64ac-57dc-98ed-05ac35ae6813": "Die Mittellinie einer Klangspur",
+  "9ea981ed-8b78-502c-b316-01d8cb885814": "Beweis mit Fallunterscheidung",
+  "7a05e306-6609-556f-a74f-b417a4bdcdad": "Was verrät der Spielbericht?"
+ },
+ "cost": {
+  "coachUsd": 0.5267,
+  "learnerUsd": 0.1358,
+  "totalUsd": 0.6625
+ },
+ "startedAt": "2026-12-25T19:29:52.640Z",
+ "finishedAt": "2026-12-25T19:32:23.182Z",
+ "transcript": [
+  {
+   "index": 236,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einzelne Runde**\n\nEine Runde ist B(n; p)-verteilt. Zwei unabhängige Runden mit gleichem n und p ergeben zusammen S ~ B(2n; p).\n\n- μ(S) = 2np = 48\n- V(S) = 2np(1−p) = (√30)² = 30\n\nTeilen ergibt 1−p = 30/48 = 5/8, also **p = 3/8**. Aus 2n · 3/8 = 48 folgt 2n = 128, also **n = 64**.\n\nFür eine Runde ist σ² = 64 · 3/8 · 5/8 = 15, also **σ = √15 ≈ 3,87**.\nProbe: 2 · 15 = 30 ✓ (bei unabhängigen Runden addieren sich die Varianzen, nicht die Standardabweichungen).\n\n**B. Zusatzzeit**\n\nX ~ B(17; 0,3), Zusatzzeit T = 2X (in Minuten).\n\n- μ(X) = 17 · 0,3 = 5,1, also μ(T) = 10,2 min\n- σ(X) = √(17 · 0,3 · 0,7) = √3,57 ≈ 1,89, also σ(T) = 2σ(X) ≈ 3,78 min\n\nFür die Gäste: Auf lange Sicht gibt es im Schnitt etwa 10,2 Minuten zusätzlich pro Runde. Die Zeiten streuen typischerweise um etwa 3,8 Minuten um diesen Wert. Einzelne Runden können auch weiter abweichen, und möglich sind nur gerade Minutenzahlen.\n\nBehauptung: V(X) = 17p(1−p) = 17 · (0,25 − (p−0,5)²)\n\nDie Varianz wächst nur bis p = 0,5 und fällt danach wieder. **Die Behauptung ist also falsch.** Gegenbeispiel: Bei p = 0,5 ist V = 4,25, bei p = 0,9 nur 1,53. Für die Zeit ist V(T) = 4 · V(X), der Verlauf ist also derselbe.\n\n**C. Bonusspiel**\n\n- P(X=0) = 8/15\n- P(X=1) = 3/5 − 8/15 = 1/15\n- P(X=2) + P(X=3) = 2/5 mit P(X=2) = 2 · P(X=3), also P(X=3) = 2/15 und P(X=2) = 4/15\n\n| k | Säule von … bis | Höhe | Skizze |\n|---|---|---|---|\n| 0 | −0,5 bis 0,5 | 8/15 | ████████ |\n| 1 | 0,5 bis 1,5 | 1/15 | █ ▲ Schwerpunkt bei 1 |\n| 2 | 1,5 bis 2,5 | 4/15 | ████ |\n| 3 | 2,5 bis 3,5 | 2/15 | ██ |\n\nμ = (0·8 + 1·1 + 2·4 + 3·2)/15 = 1. Der Schwerpunkt liegt auf der x-Achse bei 1.\n\nV(X) = 1²·8/15 + 0²·1/15 + 1²·4/15 + 2²·2/15 = 20/15 = **4/3**\n\nProbe: Die Summe der Höhen ist (8+1+4+2)/15 = 1 ✓\n\n**D. Zwei Binomialhistogramme**\n\nWegen 0 < p < 1 hat k = n eine positive Höhe, die letzte Säule gibt also n an. Außerdem ist p = μ/n.\n\n- Erstes: n = 26, p = 19,5/26 = 3/4, V = 26 · 3/4 · 1/4 = **39/8 = 4,875**\n- Zweites: n = 39, p = 19,5/39 = 1/2, V = 39 · 1/2 · 1/2 = **39/4 = 9,75**\n\n**Das zweite streut stärker** (doppelte Varianz, σ ≈ 3,12 gegenüber 2,21).\n\n**Das zweite ist symmetrisch:** Bei p = 1/2 haben Trefferzahl und Nietenzahl 39 − X dieselbe Verteilung, also P(X=k) = P(X=39−k). Das erste ist nicht symmetrisch, denn P(X=26) = (3/4)²⁶ ist viel größer als P(X=0) = (1/4)²⁶.\n\n**E. Werberunde**\n\nDas vorgeschlagene Modell ist B(6; 0,5).\n\nBedingungen:\n- Zwei Ausgänge je Feld (Gewinn oder kein Gewinn): erfüllt.\n- Feste Versuchszahl 6: erfüllt.\n- Gleiche Trefferchance: erfüllt, jedes Feld gewinnt mit 1/2.\n- Unabhängigkeit: **verletzt**. Beide Felder eines Paares haben dieselbe Farbe. Gewinnt das erste, gewinnt das zweite mit Wahrscheinlichkeit 1 statt 1/2.\n\n**Das Modell ist also ungeeignet.**\n\nGegenprobe mit 96 Runden. Passend ist X = 2Y mit Y ~ B(3; 0,5), weil die drei Paare unabhängig sind.\n\n| Gewinne | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|---|\n| beobachtet | 11 | 0 | 38 | 0 | 34 | 0 | 13 |\n| B(6; 0,5) | 1,5 | 9 | 22,5 | 30 | 22,5 | 9 | 1,5 |\n| Paarmodell | 12 | 0 | 36 | 0 | 36 | 0 | 12 |\n\nB(6; 0,5) erwartet in der Hälfte der Runden (48) eine ungerade Zahl, beobachtet wurde keine. Auch die Ränder 0 und 6 kommen viel häufiger vor als erwartet.\n\nDer Mittelwert passt bei beiden Modellen (beobachtet 290/96 ≈ 3,02, Modell 3). Die Streuung passt aber nicht zum Modell mit sechs Versuchen: B(6; 0,5) hat V = 1,5, das Paarmodell V = 4 · 3/4 = 3, und die Daten ergeben etwa 3,0.\n\nFür künftige Runden sollte man deshalb das Paarmodell verwenden. Es folgt aus der Spielregel, und die Daten sind damit gut verträglich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Nach meiner Einschätzung beherrschst du „Was verrät der Spielbericht?“, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A | 3/3 | n = 64, p = 3/8 und σ = √15. Du hast richtig die Varianzen addiert, nicht die Standardabweichungen. |\n| B | 3/3 | 10,2 min als langfristigen Durchschnitt und etwa 3,8 min als Streuung gedeutet, die Behauptung mit Gegenbeispiel widerlegt. |\n| C | 3/3 | Säulen 8/15, 1/15, 4/15, 2/15, Schwerpunkt bei 1 und Varianz 4/3. |\n| D | 3/3 | Die Parameter aus den Rändern erschlossen, Breite und Symmetrie begründet, Varianzen 39/8 und 39/4. |\n| E | 3/3 | Die Abhängigkeit innerhalb der Paare erkannt und am Säulenmuster gegengeprüft. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein. In E gehst du mit dem Paarmodell X = 2Y und dem Varianzvergleich sogar darüber hinaus. Merken solltest du dir dort, dass die leeren Säulen allein auch Zufall sein könnten. Gegen das Modell entscheidet die feste Paarung.\n\nAls Nächstes käme **„Parameter in Funktionenscharen deuten“**. Damit wechseln wir von der Stochastik zu Funktionen, bei denen ein Parameter eine ganze Kurvenschar erzeugt. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7a05e306-6609-556f-a74f-b417a4bdcdad",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a05e306-6609-556f-a74f-b417a4bdcdad",
+      "expectedStateVersion": 102,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a05e306-6609-556f-a74f-b417a4bdcdad",
+      "savedMastery": 1,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 20.7
+   }
+  },
+  {
+   "index": 237,
+   "conversation": 35,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameter in Funktionenscharen deuten\n\nEs geht darum, was in einem Term wie $f_a(x)$ die Eingabe $x$ und was der Parameter $a$ bewirkt. Jeder feste Wert von $a$ wählt eine Funktion aus der Schar aus. Spannend ist dann, wie sich der Graph ändert, wenn du $a$ wechselst.\n\n**Probier es an diesem Beispiel.** Für $x, a \\in \\mathbb{R}$ gilt\n\n$$f_a(x) = 8 + a\\,(x+3)$$\n\n1. Erkläre für die Stelle $x=-3$, was beim Wechsel der Kurve fest bleibt und warum.\n2. Woran erkennst du bei $x=-5$, in welche Richtung sich die Höhe ändert, wenn $a$ wächst?\n\nUnterscheide dabei die Rollen von Eingabe und Parameter.\n\nEine erste Idee reicht völlig. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9ea981ed-8b78-502c-b316-01d8cb885814"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 238,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stelle x = −3:**\nf_a(−3) = 8 + a·(−3+3) = 8 + a·0 = 8.\nDie Höhe bleibt immer 8, weil die Klammer null wird und a dadurch nichts mehr bewirkt. Alle Graphen der Schar gehen also durch den Punkt (−3 | 8).\n\n**2. Stelle x = −5:**\nf_a(−5) = 8 + a·(−2) = 8 − 2a.\nVor a steht hier ein negativer Faktor (die Klammer x+3 = −2). Wenn a wächst, sinkt deshalb die Höhe, und zwar um 2 pro Erhöhung von a um 1. Kontrolle: a = 0 gibt 8, a = 1 gibt 6.\n\n**Rollen:** x ist die Eingabe und legt fest, an welcher Stelle ich schaue. a wählt aus, welche Gerade der Schar ich betrachte. Ich glaube, a ist dabei die Steigung, sodass sich die Geraden um den Punkt (−3 | 8) drehen.",
+   "coach": [
+    "**Alles richtig, und gut begründet.** Aus meiner Sicht beherrschst du das Lernziel „Parameter in Funktionenscharen deuten“, und es ist als gemeistert gespeichert.\n\n- **x = −3:** Die Klammer wird null, deshalb fällt $a$ weg. Alle Graphen gehen durch $(-3 \\mid 8)$.\n- **x = −5:** Aus $8-2a$ liest du richtig ab, dass die Höhe um 2 sinkt, wenn $a$ um 1 wächst.\n- **Rollen:** $x$ legt die Stelle fest, $a$ wählt die Funktion aus.\n\nAuch deine Vermutung stimmt: Ausmultipliziert ist $f_a(x) = a\\,x + (8+3a)$. Also ist $a$ die Steigung, und die Geraden drehen sich um $(-3 \\mid 8)$. Der y-Achsenabschnitt $8+3a$ ändert sich dabei mit. Die senkrechte Gerade $x=-3$ gehört nicht zur Schar, weil es dafür keinen Wert von $a$ gibt.\n\nAls Nächstes käme „Parameterwirkung auf Schargraphen beschreiben“, also wie ein Parameter Lage und Form von Graphen verändert. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "993a14e8-60f0-5764-9340-b2447a5fa84b",
+      "savedMastery": 1,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 239,
+   "conversation": 35,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis dann und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 240,
+   "conversation": 36,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameterwirkung auf Schargraphen beschreiben\n\nDie Frage dahinter: **Was macht ein Parameter mit einem Graphen? Verschiebt er ihn oder verändert er seine Form?**\n\nZum Einstieg nehmen wir die Schar $f_a(x)=(x-a)^2+6$. Die Tabelle zeigt die Funktionswerte für drei Werte von $a$:\n\n| $x$ | $-1$ | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|---|\n| $a=-1$ | 6 | 7 | 10 | 15 | 22 |\n| $a=0$ | 7 | 6 | 7 | 10 | 15 |\n| $a=2$ | 15 | 10 | 7 | 6 | 7 |\n\n**Was passiert mit dem Graphen, wenn $a$ größer wird? Und woran am Funktionsterm liegt das?**\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag es, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e33e75e3-eae5-5a09-862f-d1a11176373f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 241,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, wenn $a$ größer wird, wandert der Graph nach rechts, ohne seine Form zu ändern: Der Tiefpunkt liegt in der Tabelle immer bei $x=a$ mit dem Wert 6. Das liegt daran, dass $(x-a)^2$ genau bei $x=a$ null und damit am kleinsten wird.",
+   "coach": [
+    "Ja, das stimmt. Du hast nicht nur aus der Tabelle abgelesen, sondern am Term begründet, warum der Tiefpunkt $(a\\,|\\,6)$ ist.\n\nZur Form noch der letzte Baustein: Gehst du vom Tiefpunkt um $u$ nach rechts oder links, also zu $x=a+u$ oder $x=a-u$, ist der Funktionswert immer $u^2+6$. Darin kommt $a$ nicht mehr vor. Deshalb wird die Parabel nur verschoben.\n\nEin Parameter kann aber auch anders wirken. Probier das selbst:\n\n**Drei Zeilen einer Schar**\n\nDie Schar $f_a(x)=a(x-4)^2$ ist für reelle $a,x$ gegeben. Die Spalten gehören zu $x=2,4,6$:\n\n| | $x=2$ | $x=4$ | $x=6$ |\n|---|---|---|---|\n| $a=-3$ | $-12$ | $0$ | $-12$ |\n| $a=\\tfrac12$ | $2$ | $0$ | $2$ |\n| $a=5$ | $20$ | $0$ | $20$ |\n\n1. Beschreibe anhand der Zeilen die Lage und die Öffnung der drei Parabeln: Was haben sie gemeinsam, und worin unterscheiden sie sich in Öffnungsrichtung und Breite?\n2. Entscheide mit Begründung am Term, welche Symmetrie für die ganze Schar gilt.\n3. Was entsteht bei $a=0$?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 242,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Alle drei Parabeln haben den Scheitel bei $(4\\,|\\,0)$. Bei $a=-3$ ist sie nach unten geöffnet, der Scheitel ist also ein Hochpunkt. Bei $a=\\tfrac12$ und $a=5$ ist sie nach oben geöffnet, der Scheitel ist ein Tiefpunkt. Die Breite hängt von $|a|$ ab: Geht man vom Scheitel 2 nach rechts oder links, ändert sich der Wert um $4a$, also um $-12$, $2$ bzw. $20$. Damit ist $a=5$ am schmalsten, dann kommt $a=-3$, und $a=\\tfrac12$ ist am breitesten (breiter als die Normalparabel, die anderen beiden sind schmaler).\n\n2. Die ganze Schar ist achsensymmetrisch zur Geraden $x=4$, denn $f_a(4+u)=a\\cdot u^2$ und $f_a(4-u)=a\\cdot(-u)^2=a\\cdot u^2$. Beides ist für jedes $a$ gleich.\n\n3. Bei $a=0$ ist $f_0(x)=0$ für alle $x$. Das ist keine Parabel mehr, sondern die x-Achse. Sie ist auch symmetrisch zu $x=4$.\n\nDer Parameter $a$ verschiebt hier also nichts, sondern ändert die Form: Er streckt oder staucht den Graphen in y-Richtung und spiegelt ihn bei negativem Vorzeichen an der x-Achse.",
+   "coach": [
+    "**Alles richtig, und sauber begründet.**\n\n- **Lage und Form:** Du hast den gemeinsamen Scheitel, die Öffnungsrichtung und die Breite mit $|a|$ richtig beschrieben und aus den Tabellenwerten belegt.\n- **Symmetrie:** Mit $f_a(4+u)=f_a(4-u)$ hast du sie für die ganze Schar bewiesen, nicht nur für die drei Beispiele.\n- **Sonderfall:** Bei $a=0$ entsteht die x-Achse.\n\nZusammen mit deiner ersten Antwort hast du damit gezeigt, wie ein Parameter die Lage eines Graphen ändern kann und wie seine Form. **Aus meiner Sicht beherrschst du dieses Lernziel, und es ist gespeichert.**\n\nAls Nächstes käme „Transformationsscharen bekannter Funktionsklassen untersuchen“, also Verschieben, Strecken und Stauchen auch bei anderen Funktionstypen. **Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bfa2351c-735e-56eb-a778-2413aa68db42",
+      "savedMastery": 1,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 243,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Transformationsscharen bekannter Funktionsklassen untersuchen\n\nBisher ging es um Parabeln. Jetzt kommt die Frage: **Wie wirkt ein Parameter auf andere Funktionen, und woran erkennst du am Term, ob sich waagerecht oder senkrecht etwas ändert?**\n\nNimm als Grundfunktion $g(x)=\\sin(x)$ und vergleiche zwei Scharen:\n\n- $p_a(x)=a\\cdot\\sin(x)$, der Faktor steht **außen**.\n- $q_a(x)=\\sin(a\\cdot x)$, der Faktor steht **innen**.\n\n**Was passiert jeweils mit dem Graphen bei $a=2$, verglichen mit der normalen Sinuskurve? Und warum?** Ein Tipp zum Vorgehen: Überlege, wo der erste Hochpunkt rechts vom Ursprung landet und wie hoch er ist.\n\nEine Vermutung genügt für den Anfang. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 244,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Bei $p_2$ wird der Graph in y-Richtung mit Faktor 2 gestreckt (erster Hochpunkt $(\\tfrac{\\pi}{2}\\,|\\,2)$), weil jeder Funktionswert verdoppelt wird. Bei $q_2$ wird er in x-Richtung auf die Hälfte gestaucht (erster Hochpunkt $(\\tfrac{\\pi}{4}\\,|\\,1)$, Periode $\\pi$), weil das Argument $2x$ den Wert $\\tfrac{\\pi}{2}$ schon bei $x=\\tfrac{\\pi}{4}$ erreicht.",
+   "coach": [
+    "Beides stimmt, und du hast es richtig begründet: Außen ändern sich die **Höhen**. Innen ändert sich die **Stelle**, an der eine Höhe erreicht wird, und deshalb wirkt der Faktor dort „umgekehrt“.\n\nJetzt andersherum, bei einer anderen Funktion und mit einem Vorzeichen, das du noch klären musst:\n\n**Die linke Seite erkennen**\n\nDie Grundfunktion $g(x)=x^3+x$ ist streng steigend. Bei $f_a(x)=g(ax)$ sind $a,x$ reell. Auf dem neuen Graphen steht die Höhe $30$ an der Stelle $x=-6$.\n\n**Bestimme den Parameter und beschreibe die Umformung des Graphen am Term. Welche Rolle spielt das Vorzeichen?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 245,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Parameter:** $f_a(-6)=g(-6a)=30$. Durch Probieren finde ich $g(3)=27+3=30$. Weil $g$ streng steigend ist, ist das die einzige Stelle mit diesem Wert. Also gilt $-6a=3$ und damit $a=-\\tfrac12$.\n\n**Term:** $f_{-1/2}(x)=g(-\\tfrac x2)=-\\tfrac{x^3}{8}-\\tfrac x2$\n\n**Umformung:** Der Graph von $g$ wird in x-Richtung mit dem Faktor 2 gestreckt und an der y-Achse gespiegelt. Aus dem Punkt $(3\\,|\\,30)$ wird so $(-6\\,|\\,30)$.\n\n**Vorzeichen:** Das Minus sorgt für die Spiegelung an der y-Achse, deshalb ist der neue Graph streng fallend statt steigend. Der Betrag $\\tfrac12$ bestimmt nur die Streckung. Weil $g(-x)=-g(x)$ gilt, könnte man die Spiegelung hier auch als Spiegelung an der x-Achse sehen.\n\n**Probe:** $f(-6)=-\\tfrac{-216}{8}-\\tfrac{-6}{2}=27+3=30$ ✓",
+   "coach": [
+    "Vollständig richtig. Du hast den Parameter rückwärts bestimmt, die Eindeutigkeit mit der Monotonie begründet und Streckung und Spiegelung sauber getrennt. Auch deine Anmerkung zur Symmetrie von $g$ stimmt.\n\nDamit sind Faktoren außen und innen abgedeckt. Es fehlen noch die **Verschiebungen**:\n\n**Zwei Wurzelscharen**\n\nDie Grundfunktion ist $g(x)=\\sqrt{x}$ für $x\\ge 0$. Daraus entstehen zwei Scharen mit reellen Parametern:\n\n- $r_c(x)=\\sqrt{x-c}$\n- $s_d(x)=\\sqrt{x}+d$\n\nDer Graph von $r_c$ geht durch $(1\\,|\\,2)$, der Graph von $s_d$ durch $(9\\,|\\,1)$.\n\n1. Bestimme $c$ und $d$.\n2. Beschreibe jeweils, wie der Graph aus dem von $g$ entsteht. Begründe am Term, **warum** er sich in diese Richtung bewegt, vor allem beim Vorzeichen von $c$.\n3. Was passiert dabei jeweils mit dem Startpunkt $(0\\,|\\,0)$ und dem Definitionsbereich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5
+   }
+  },
+  {
+   "index": 246,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Parameter bestimmen**\n\n- $r_c(1)=\\sqrt{1-c}=2$, also $1-c=4$ und damit $c=-3$. Also ist $r_{-3}(x)=\\sqrt{x+3}$.\n- $s_d(9)=\\sqrt9+d=3+d=1$, also $d=-2$. Also ist $s_{-2}(x)=\\sqrt x-2$.\n\n**2. Umformung**\n\n- $r_{-3}$: Der Graph von $g$ wird um 3 nach **links** verschoben. Das Argument $x+3$ nimmt jeden Wert schon 3 Einheiten früher an als $x$. Zum Beispiel wird $\\sqrt4=2$ bei $g$ erst bei $x=4$ erreicht, bei $r_{-3}$ schon bei $x=1$. Allgemein gilt $r_c(u+c)=\\sqrt u=g(u)$. Jeder Punkt wandert also um $c$ in x-Richtung: bei $c>0$ nach rechts, bei $c<0$ nach links.\n- $s_{-2}$: Der Graph wird um 2 nach **unten** verschoben, weil $d=-2$ außen zu jedem Funktionswert addiert wird. Bei $d>0$ ginge es nach oben.\n\n**3. Startpunkt und Definitionsbereich**\n\n- $r_{-3}$: Der Startpunkt wird $(-3\\,|\\,0)$. Unter der Wurzel muss $x+3\\ge0$ sein, also ist $D=[-3;\\infty)$. Allgemein: Startpunkt $(c\\,|\\,0)$ und $x\\ge c$.\n- $s_{-2}$: Der Startpunkt wird $(0\\,|\\,-2)$. Der Definitionsbereich bleibt $D=[0;\\infty)$, weil sich am Argument nichts ändert.\n\n**Probe:** $\\sqrt{1+3}=2$ ✓ und $\\sqrt9-2=1$ ✓",
+   "coach": [
+    "Auch das stimmt alles. Du hast beide Verschiebungsrichtungen am Term begründet, das Vorzeichen bei $c$ richtig erklärt und die Folgen für Startpunkt und Definitionsbereich sauber getrennt.\n\nEin Aspekt fehlt noch: bei **periodischen Funktionen** von den Eigenschaften des Graphen auf den Parameter zurückzuschließen.\n\n**Die gesuchte Sinuskurve**\n\nGegeben ist die Schar $f_b(x)=\\sin(bx)$ mit reellem $b\\neq0$. Eine Kurve der Schar hat die kleinste Periode $4\\pi$ und **fällt** am Ursprung, wenn man nach rechts geht.\n\n1. Bestimme $b$. Begründe dabei, wie die Periode mit $b$ zusammenhängt und woran du das Vorzeichen erkennst.\n2. Beschreibe, wie diese Kurve aus der normalen Sinuskurve entsteht.\n3. Wo liegt ihr erster Hochpunkt rechts vom Ursprung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 247,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. $b$ bestimmen**\n\nDie Sinuskurve ist einmal durchlaufen, wenn das Argument um $2\\pi$ gewachsen oder gefallen ist. Also muss $|b|\\cdot T=2\\pi$ sein, das heißt $T=\\frac{2\\pi}{|b|}$. Mit $T=4\\pi$ folgt $|b|=\\tfrac12$.\n\nFür das Vorzeichen schaue ich auf die Steigung am Ursprung: $f_b'(x)=b\\cos(bx)$, also $f_b'(0)=b$. Die Kurve fällt dort, also ist $b<0$ und damit $b=-\\tfrac12$.\n\n**2. Entstehung aus der Sinuskurve**\n\n$f_{-1/2}(x)=\\sin(-\\tfrac x2)=-\\sin(\\tfrac x2)$\n\nDie Sinuskurve wird in x-Richtung mit dem Faktor 2 gestreckt und an der y-Achse gespiegelt. Weil der Sinus punktsymmetrisch ist, kann man stattdessen auch an der x-Achse spiegeln. Die Höhen bleiben zwischen $-1$ und $1$.\n\n**3. Erster Hochpunkt rechts vom Ursprung**\n\nEs muss $-\\sin(\\tfrac x2)=1$ gelten, also $\\sin(\\tfrac x2)=-1$. Das ist für $x>0$ zuerst bei $\\tfrac x2=\\tfrac{3\\pi}{2}$ der Fall, also bei $x=3\\pi$. Der Hochpunkt ist $(3\\pi\\,|\\,1)$.\n\n**Probe:** $f(3\\pi)=\\sin(-\\tfrac{3\\pi}{2})=1$ ✓. Die Kurve fällt zuerst, hat bei $x=\\pi$ den Tiefpunkt und steigt danach bis $3\\pi$, das passt.",
+   "coach": [
+    "**Richtig, einschließlich Begründung.** Du hast $T=\\frac{2\\pi}{|b|}$ hergeleitet, das Vorzeichen über die Steigung $f_b'(0)=b$ bestimmt und den Hochpunkt bei $(3\\pi\\,|\\,1)$ korrekt gefunden.\n\nIn diesem Lernziel hast du Strecken, Stauchen, Spiegeln und Verschieben an verschiedenen Funktionstypen am Term begründet und auch rückwärts auf die Parameter geschlossen. **Aus meiner Sicht beherrschst du es, und es ist gespeichert.**\n\nAls Nächstes kommt eine **Prüfungsaufgabe: „Die Mittellinie einer Klangspur“** mit maximal 12 Punkten. Sie läuft wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal, bearbeitest sie allein und gibst einmal vollständig ab. Hinweise und Rückmeldung gibt es erst nach der Abgabe.\n\n**Möchtest du die Prüfung jetzt beginnen, oder hast du vorher noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e33e75e3-eae5-5a09-862f-d1a11176373f",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 248,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Mittellinie einer Klangspur\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer vollständigen Antwort ab.\n\n---\n\n**A.** Bei einem synthetischen Klang beschreibt $g(x)$ eine periodische Grundkurve über der waagerechten Zeitachse. Für $a,x\\in\\mathbb R$ hat die Spur die Höhe $f_a(x)=13+a\\,g(x)$. Wie ändern sich die Höhen relativ zur Linie $y=13$ beim Wechsel zwischen den drei Zeilen dieser exakten Wertetabelle? Belege deine Beschreibung an den Daten und sage, was die Tabelle über den Verlauf zwischen den Spalten offenlässt.\n\nZeitpunkte der Spalten: $x=-6,7,11$.\n\n| | $x=-6$ | $x=7$ | $x=11$ |\n|---|---|---|---|\n| $a=-3$ | $19$ | $10$ | $4$ |\n| $a=2$ | $9$ | $15$ | $19$ |\n| $a=6$ | $1$ | $19$ | $31$ |\n\n**B.** Zu einem weiteren Zeitpunkt $s$ haben die Spuren mit $a=22$ und $a=37$ exakt dieselbe Höhe. Jemand meint, ein dritter Wert von $a$ könnte dann eine andere Höhe liefern. Entscheide das für diese Schar, begründe dein Urteil und gib die Höhe an.\n\n**C.** Von einer weiteren Spur derselben Schar ist nur bekannt, dass ihre Höhe von der mittleren zur rechten Spalte um $11$ Einheiten abnimmt. Bestimme mit der Tabelle aus A ihren Parameter und ihre Höhe in der rechten Spalte.\n\n**D.** Die Grundkurve hat die kürzeste positive Periode $18$. Für eine andere Wiedergabe wird $h_b(x)=g(bx)$ mit reellem $b\\neq0$ verwendet. Zu $b=-3$ steht im Entwurf: „Die neue Periode ist dreimal so lang.“ Prüfe das am Term. Zu welchem Zeitpunkt erscheint jetzt der Punkt, der auf der Grundkurve bei $x=11$ liegt? Eine weitere Wiedergabe verschiebt die Grundkurve nur waagerecht. Dort liegt derselbe Punkt bei $x=6$. Gib den Term dieser Wiedergabe mit $g$ an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 249,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Höhen relativ zur Linie $y=13$**\n\nIch ziehe von jedem Tabellenwert 13 ab, also $f_a(x)-13=a\\,g(x)$:\n\n| | $x=-6$ | $x=7$ | $x=11$ |\n|---|---|---|---|\n| $a=-3$ | $6$ | $-3$ | $-9$ |\n| $a=2$ | $-4$ | $2$ | $6$ |\n| $a=6$ | $-12$ | $6$ | $18$ |\n\nTeilt man jede Zeile durch ihr $a$, kommt immer dasselbe heraus: $g(-6)=-2$, $g(7)=1$, $g(11)=3$.\n\nDie Abstände zur Linie $y=13$ sind also in jeder Spalte proportional zu $a$:\n\n- Von $a=2$ zu $a=6$ werden sie verdreifacht. Die Punkte bleiben auf derselben Seite der Linie.\n- Von $a=-3$ zu $a=2$ werden sie mit $-\\tfrac23$ multipliziert. Die Abstände werden kleiner und die Punkte wechseln die Seite, sie werden also an $y=13$ gespiegelt.\n- Von $a=-3$ zu $a=6$ werden sie mit $-2$ multipliziert, also gespiegelt und verdoppelt.\n\nDer Parameter streckt oder staucht demnach senkrecht von der Linie $y=13$ aus.\n\n**Offen bleibt:** Die Tabelle zeigt nur drei Zeitpunkte. Wie die Kurve dazwischen verläuft, wo ihre Hoch- und Tiefpunkte liegen, wie groß die Amplitude ist und wo sie die Linie $y=13$ schneidet, lässt sich daraus nicht ablesen.\n\n**B. Gleiche Höhe bei $a=22$ und $a=37$**\n\n$13+22\\,g(s)=13+37\\,g(s)$, also $15\\,g(s)=0$ und damit $g(s)=0$.\n\nDann ist $f_a(s)=13+a\\cdot 0=13$ für **jedes** $a$. Ein dritter Wert von $a$ kann keine andere Höhe liefern. Die Höhe ist $13$.\n\n**C. Abnahme um 11**\n\n$f_a(11)-f_a(7)=a\\,(g(11)-g(7))=a\\,(3-1)=2a$\n\nEine Abnahme um 11 bedeutet $2a=-11$, also $a=-5{,}5$.\n\nHöhe rechts: $f_{-5,5}(11)=13-5{,}5\\cdot 3=-3{,}5$\n\nProbe: $f_{-5,5}(7)=13-5{,}5=7{,}5$ und $7{,}5-(-3{,}5)=11$ ✓\n\n**D. Andere Wiedergaben**\n\n**Periode:** $h_{-3}(x)=g(-3x)$. Es gilt $h_{-3}(x+T)=g(-3x-3T)$. Das Argument muss sich um eine Periode von $g$ ändern, und die kleinste ist 18. Also ist $3T=18$ und $T=6$.\n\nDer Entwurf ist falsch: Die neue Periode ist nicht dreimal so lang, sondern **ein Drittel** so lang. Der Graph wird in x-Richtung auf $\\tfrac13$ gestaucht und wegen des Minus an der y-Achse gespiegelt.\n\n**Zeitpunkt:** Der Punkt $(11\\,|\\,3)$ der Grundkurve erscheint dort, wo $-3x=11$ ist, also bei $x=-\\tfrac{11}{3}$. Wegen der Periode 6 wiederholt sich diese Höhe auch bei $-\\tfrac{11}{3}+6k$ mit $k\\in\\mathbb Z$.\n\n**Verschiebung:** Der Punkt wandert von $x=11$ nach $x=6$, also um 5 nach links. Der Term ist $k(x)=g(x+5)$.\n\nProbe: $k(6)=g(11)$ ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist dieses Lernziel erreicht, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Seitenwechsel beim Vorzeichenwechsel und Skalierung der Abstände an den Werten belegt. Du hast auch gesagt, was zwischen den Spalten offenbleibt. |\n| **B** | 3 / 3 | Aus der Gleichheit $g(s)=0$ gefolgert und damit für **jedes** $a$ die Höhe $13$ begründet. |\n| **C** | 3 / 3 | $a=-\\tfrac{11}{2}$ mit richtigem Vorzeichen hergeleitet, Höhe $-\\tfrac72$. |\n| **D** | 3 / 3 | Periode $6$ statt der behaupteten Verdreifachung am Term begründet, Zeitpunkt $-\\tfrac{11}{3}$ und Term $g(x+5)$ richtig. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Sie vergleicht die erste Zeile direkt mit der mittleren: andere Seite der Linie, Abstände anderthalbmal so groß. Du hast dieselbe Beziehung in der Gegenrichtung mit $-\\tfrac23$ angegeben.\n- **C:** Sie bestimmt die Änderung der Grundkurve aus der Zeile $a=2$, also $4/2=2$. Du hast zuerst alle Werte von $g$ berechnet. Beide Wege sind gleichwertig.\n\nAls Nächstes käme **„Beweis mit Fallunterscheidung“**: Aussagen beweisen, bei denen man mehrere Fälle trennen und alle abdecken muss. **Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+      "expectedStateVersion": 106,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+      "savedMastery": 1,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 13.9
+   }
+  }
+ ]
+}

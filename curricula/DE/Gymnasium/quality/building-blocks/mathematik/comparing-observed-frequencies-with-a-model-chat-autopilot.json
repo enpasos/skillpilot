@@ -1,0 +1,692 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "e5f6d4e3-74b8-58ac-a345-7b1350ea4379",
+ "label": "comparing-observed-frequencies-with-a-model",
+ "title": "Beobachtete Häufigkeiten und Modell vergleichen",
+ "taskId": "00951487-9942-502e-95e4-f871ac09e360",
+ "contentSha256": "sha256:6732e1e42e664c0d5e6bbd281f69b7fe2dd9325f8bdea770494072c81da5d4f1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:7432c3811427e31c62eb2c466c9999e69317936b11e3d396d873ba5c9eff6979",
+   "sha256": "sha256:b94bd9cfa9fba07ce2e0bbdcbb15aec10021103d9290047d8393b7408f3ce3bc",
+   "bytes": 429950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 86,
+   "firstGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+   "chosenBy": "backend",
+   "startedInTurn": 85
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+     "completed": true,
+     "turn": 91,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 88,
+   "conversation": 15,
+   "stoppedAtGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 89,
+   "newLearningSession": true,
+   "resumedAtGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "00951487-9942-502e-95e4-f871ac09e360",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8df99d77e4ae78295c5c99a217c472d95529b14331d988c90bf9aac425887635",
+    "rubricRevision": "sha256:55e3e9c9d07dd95f741abb1c803d4812fd58a3e9045f9d22fa24ed89e509e99e",
+    "fingerprint": "sha256:7a55d2aae2e42b34e25b381395db2eb44e92370b0b5f646bcfcfd8595748919e",
+    "passedAt": "2026-12-25T20:35:12.374973Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 92,
+   "taskCoverage": 1,
+   "handedInTurn": 93,
+   "evaluatedInTurn": 93,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 93,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 93,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8df99d77e4ae78295c5c99a217c472d95529b14331d988c90bf9aac425887635",
+    "rubricRevision": "sha256:55e3e9c9d07dd95f741abb1c803d4812fd58a3e9045f9d22fa24ed89e509e99e",
+    "fingerprint": "sha256:7a55d2aae2e42b34e25b381395db2eb44e92370b0b5f646bcfcfd8595748919e",
+    "passedAt": "2026-12-25T20:35:12.374973Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+   "toTitle": "Statistische Erhebungen exemplarisch planen und dokumentieren",
+   "to": {
+    "block": "what-a-survey-can-tell-us",
+    "unitId": "e2bd3daf-656a-5bad-bd43-ff2bb2ce0841"
+   },
+   "turn": 93,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 85,
+   "goalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 91,
+   "goalId": "00951487-9942-502e-95e4-f871ac09e360",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 93,
+   "goalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:33:28.523Z",
+   "endedAt": "2026-12-25T20:33:56.074Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:33:56.585Z",
+   "endedAt": "2026-12-25T20:35:18.273Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "84069c5e-5526-57c1-9417-a886ccfd3f66": "Daten mit Verteilungen vergleichen",
+  "00951487-9942-502e-95e4-f871ac09e360": "Unterbrechungen beim Streaming",
+  "18293a33-a5ff-4a0f-9b6a-085f171cbffe": "Statistische Erhebungen exemplarisch planen und dokumentieren",
+  "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873": "Zwei Schalter im Fundbüro"
+ },
+ "cost": {
+  "coachUsd": 0.3606,
+  "learnerUsd": 0.0972,
+  "totalUsd": 0.4578
+ },
+ "startedAt": "2026-12-25T20:33:28.523Z",
+ "finishedAt": "2026-12-25T20:35:18.273Z",
+ "transcript": [
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich der Schalter**\n\n| Schalter | mit Foto | ohne Foto | gesamt |\n|---|---|---|---|\n| Ost | 18/72 = 25 % | 1/24 ≈ 4,2 % | 19/96 ≈ 19,8 % |\n| West | 8/24 ≈ 33,3 % | 7/72 ≈ 9,7 % | 15/96 ≈ 15,6 % |\n\nInsgesamt hat **Ost** die höhere Rückgabequote. In beiden Teilgruppen liegt aber **West** vorne.\n\nDas liegt an der Zusammensetzung:\n- Ost: 72/96 = 75 % mit Foto, 24/96 = 25 % ohne\n- West: 24/96 = 25 % mit Foto, 72/96 = 75 % ohne\n\nMit Foto ist die Rückgabe an beiden Schaltern deutlich häufiger. Ost hat viel mehr Anfragen aus dieser Gruppe, deshalb ist seine Gesamtquote höher, obwohl er in jeder Gruppe schlechter abschneidet.\n\n**B. Verteilung für 160 Anfragen bei Ost**\n\nZiel ist die Quote von West: 15/96 = 5/32. Bei 160 Anfragen sind das im Mittel 160 · 5/32 = 25 Rückgaben.\n\nx = Anzahl mit Foto, 160 − x = Anzahl ohne Foto. Die Teilquoten von Ost sind 1/4 und 1/24.\n\nx/4 + (160 − x)/24 = 25 | · 24\n6x + 160 − x = 600\n5x = 440\nx = 88\n\nAlso **88 Anfragen mit Foto und 72 ohne Foto**.\n\nProbe: 88 · 1/4 = 22 und 72 · 1/24 = 3, zusammen 25. 25/160 = 15,625 % = 15/96. Passt.\n\n**C. Liegt es am Schalter?**\n\nDas lässt sich aus den Daten nicht schließen. Bei gleicher Gruppe (mit bzw. ohne Foto) ist die Quote bei West sogar höher. Der Gesamtvorsprung von Ost kommt durch den größeren Anteil an Anfragen mit Foto zustande. Außerdem wurden die Anfragen nicht zufällig auf die Schalter verteilt, sodass auch anderes eine Rolle spielen kann, zum Beispiel die Art der gesuchten Gegenstände. Und ein Vormittag sagt nichts über das ganze Jahr.\n\nDie Erhebung reicht für die Frage: „Wie hoch waren die Rückgabequoten an den beiden Schaltern bei den an diesem Vormittag erfassten Anfragen?“ Für das ganze Jahr oder für eine Ursache reicht sie nicht. Dafür müsste man an vielen, zufällig ausgewählten Tagen erheben und die Gruppen getrennt vergleichen. Für die Ursache wäre zusätzlich eine zufällige Zuteilung auf die Schalter sinnvoll.\n\n**D. Doppelte Anfragen**\n\n| | gemeldet | nicht gemeldet | Summe |\n|---|---|---|---|\n| doppelt | 12 | 2 | 14 |\n| nicht doppelt | 42 | 784 | 826 |\n| Summe | 54 | 786 | 840 |\n\n- Basisrate: 14/840 = 1/60 ≈ **1,7 %**\n- Anteil echter Doppelungen unter den Meldungen: 12/54 = 2/9 ≈ **22,2 %**\n\nEs stimmt, dass die meisten Doppelten erkannt werden: 12/14 ≈ 85,7 %. Das ist aber P(gemeldet | doppelt). Für das Löschen zählt P(doppelt | gemeldet). Weil Doppelungen sehr selten sind, machen schon etwa 5 % Fehlalarme (42/826) viel mehr Meldungen aus als die echten Fälle. Wenn man alle gemeldeten löscht, wären 42 von 54, also etwa 77,8 %, zu Unrecht gelöscht. Die Begründung trägt das Löschen daher nicht. Man sollte die gemeldeten Anfragen erst einzeln prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Aufgabe „Zwei Schalter im Fundbüro“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Ost liegt insgesamt vorn (19/96 gegen 15/96), West in beiden Gruppen. Du hast das mit der Zusammensetzung (75 % gegen 25 % mit Foto) erklärt und belegt. |\n| **B** | 3/3 | Du hast aus der Quote von West rückwärts gerechnet, 88 mit und 72 ohne Foto erhalten und die Probe gemacht. |\n| **C** | 3/3 | Du hast begründet, dass der Unterschied nicht am Schalter liegen muss, und die Aussagekraft auf die Anfragen dieses Vormittags begrenzt. |\n| **D** | 3/3 | Du hast Erkennungsquote (12/14) und Anteil echter Doppelungen unter den Meldungen (2/9) sauber getrennt und die Basisrate (14/840) angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein. Nur eine Formulierung in C würde ich schärfen. Du schreibst, die Anfragen seien „nicht zufällig auf die Schalter verteilt“ worden. Das sagt die Aufgabe nicht. Genauer ist: Es geht aus der Erhebung nicht hervor, *ob* sie zufällig verteilt wurden. Das kostet keine Punkte.\n\nAls Nächstes kommt **„Daten mit Verteilungen vergleichen“**: Passt ein theoretisches Modell zu dem, was man tatsächlich beobachtet? Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "83cdf4fb-8c8e-5b8d-a6a8-a6d156adc873",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Daten mit Verteilungen vergleichen\n\nDie Leitfrage dabei: **Passt ein einfaches Zufallsmodell zu dem, was man tatsächlich beobachtet?** Dafür schätzt du aus den Daten eine Wahrscheinlichkeit, berechnest, was das Modell erwarten lässt, und vergleichst beides.\n\n**Aufgabe: Radlampen paarweise prüfen**\n\nBei 75 Fahrrädern wird festgehalten, wie viele der beiden Lampen leuchten:\n\n| Leuchtende Lampen | 0 | 1 | 2 |\n|---|---|---|---|\n| Anzahl der Räder | 15 | 20 | 40 |\n\n1. Schätze die Chance, dass eine Lampe leuchtet.\n2. Vergleiche die drei Balkenhöhen mit denen, die sich bei unabhängigen Lampen mit gleicher Chance ergäben.\n3. Beurteile anhand des Musters, wie gut das Modell die Paare beschreibt.\n\nSchreib deinen Rechenweg und deine Begründung dazu, gern auch nur deine erste Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "18293a33-a5ff-4a0f-9b6a-085f171cbffe"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Chance schätzen**\nEs sind 75 · 2 = 150 Lampen. Davon leuchten 20 · 1 + 40 · 2 = 100.\np ≈ 100/150 = 2/3\n\n**2. Vergleich mit dem Modell (unabhängige Lampen, p = 2/3)**\n- P(0) = 1/3 · 1/3 = 1/9, also 75 · 1/9 ≈ 8,3 Räder\n- P(1) = 2 · 2/3 · 1/3 = 4/9, also 75 · 4/9 ≈ 33,3 Räder\n- P(2) = 2/3 · 2/3 = 4/9, also ≈ 33,3 Räder\n\n| Leuchtende Lampen | 0 | 1 | 2 |\n|---|---|---|---|\n| beobachtet | 15 | 20 | 40 |\n| Modell | 8,3 | 33,3 | 33,3 |\n| Differenz | +6,7 | −13,3 | +6,7 |\n\nProbe: 8,3 + 33,3 + 33,3 ≈ 75, und die Differenzen ergeben zusammen 0.\n\n**3. Beurteilung**\nIch finde, das Modell passt schlecht. \"Keine\" und \"beide\" kommen deutlich öfter vor als erwartet, \"genau eine\" viel seltener (20 statt etwa 33). Die beiden Lampen an einem Rad sind also anscheinend oft im gleichen Zustand und damit nicht unabhängig. Ein möglicher Grund wäre, dass beide am selben Dynamo oder Akku hängen. Das ist aber nur eine Vermutung, aus den Zahlen allein kann man die Ursache nicht ablesen.",
+   "coach": [
+    "**Das ist alles richtig.** Du hast p aus den Lampen statt aus den Rädern geschätzt, die erwarteten Anzahlen korrekt berechnet und das Muster klar benannt: Die Ränder sind häufiger, die Mitte ist seltener als im Modell. Gut ist auch, dass du die Ursache ausdrücklich als Vermutung kennzeichnest.\n\nZum Lernziel fehlt noch der Vergleich über **Kennwerte**. Dafür eine neue Situation:\n\n**Aufgabe: Zwei Freiwürfe**\n\n80 Personen werfen je zweimal auf den Korb. Gezählt werden die Treffer pro Person:\n\n| Treffer | 0 | 1 | 2 |\n|---|---|---|---|\n| Anzahl der Personen | 8 | 64 | 8 |\n\n1. Berechne den Mittelwert und die Standardabweichung der Daten.\n2. Berechne Erwartungswert und Standardabweichung eines passenden Binomialmodells.\n3. Vergleiche die Werte. Was sagen sie darüber, ob das Modell geeignet ist?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert. Dein Vergleich bei den Radlampen war richtig, offen ist nur noch der Vergleich über Mittelwert und Standardabweichung.\n\nWenn du weitermachst, starte über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/). In einem neuen Gespräch sehe ich deine heutige Lösung nicht, sag mir dann also kurz, dass nur noch die Kennwerte fehlen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Daten mit Verteilungen vergleichen\n\nDie Leitfrage lautet: **Passt ein einfaches Zufallsmodell zu dem, was man tatsächlich beobachtet?** Dazu schätzt du aus den Daten eine Wahrscheinlichkeit, berechnest, was das Modell erwarten würde, und vergleichst beides.\n\n**Deine erste Aufgabe: Radlampen paarweise prüfen**\n\nBei 75 Fahrrädern wird festgehalten, wie viele der beiden Lampen leuchten:\n\n| leuchtende Lampen | 0 | 1 | 2 |\n|---|---|---|---|\n| Anzahl der Räder | 15 | 20 | 40 |\n\n1. Schätze die Chance, dass eine einzelne Lampe leuchtet.\n2. Berechne, wie hoch die drei Balken wären, wenn die Lampen unabhängig voneinander mit dieser Chance leuchten würden.\n3. Vergleiche die Balken und beurteile anhand des Musters, wie gut das Modell die Lampenpaare beschreibt.\n\nProbier es erst einmal selbst, auch ein erster Ansatz reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel.\n\nFalls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "18293a33-a5ff-4a0f-9b6a-085f171cbffe"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe es selbst probiert.\n\n**1. Chance für eine einzelne Lampe**\nInsgesamt gibt es 75 · 2 = 150 Lampen. Davon leuchten 20 · 1 + 40 · 2 = 100.\nAlso p ≈ 100/150 = 2/3.\n\n**2. Erwartete Balken, wenn die Lampen unabhängig sind**\n- 0 Lampen: (1/3)² = 1/9, also 75 · 1/9 ≈ 8,3\n- 1 Lampe: 2 · 2/3 · 1/3 = 4/9, also 75 · 4/9 ≈ 33,3 (mal 2, weil entweder die vordere oder die hintere leuchten kann)\n- 2 Lampen: (2/3)² = 4/9, also 75 · 4/9 ≈ 33,3\n\nProbe: 8,3 + 33,3 + 33,3 ≈ 75 ✓\n\n**3. Vergleich**\n\n| leuchtende Lampen | 0 | 1 | 2 |\n|---|---|---|---|\n| beobachtet | 15 | 20 | 40 |\n| Modell | 8,3 | 33,3 | 33,3 |\n| Unterschied | +6,7 | −13,3 | +6,7 |\n\nDas Modell passt nicht gut. Es gibt viel weniger Räder mit genau einer Lampe als erwartet und dafür mehr mit keiner oder mit beiden. Die beiden Lampen scheinen also oft gemeinsam zu leuchten oder gemeinsam aus zu sein, sind also wohl nicht unabhängig. Vielleicht hängen sie am selben Dynamo oder manche Leute schalten einfach beide nicht ein. Das ist aber nur eine Vermutung, die Zahlen allein zeigen die Ursache nicht.",
+   "coach": [
+    "**Das ist vollständig richtig.** Du hast p aus allen 150 Lampen geschätzt, die Modellhöhen korrekt berechnet und das Muster erkannt: Die Ränder sind häufiger und die Mitte ist seltener, als es bei Unabhängigkeit zu erwarten wäre. Gut ist auch, dass du die Ursache nur als Vermutung formulierst.\n\nZum Lernziel gehört außerdem der Vergleich über **Kennwerte**. Darum geht es jetzt.\n\n**Aufgabe 2: Glühlampen im Doppelpack**\n\nIn 160 Doppelpacks wird gezählt, wie viele der zwei Lampen defekt sind. Die Tabelle ist diesmal zusammengefasst:\n\n| defekte Lampen | höchstens 0 | höchstens 1 | höchstens 2 |\n|---|---|---|---|\n| Anzahl der Packs | 92 | 148 | 160 |\n\n1. Berechne für die Daten den Mittelwert und die Standardabweichung der Zahl defekter Lampen je Pack.\n2. Vergleiche beide mit dem Erwartungswert und der Standardabweichung eines passenden Binomialmodells.\n3. Vergleiche auch die Häufigkeiten mit dem Modell und beurteile, wie gut es geeignet ist. Was lässt sich aus deinem Ergebnis schließen und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zuerst die Tabelle zurückrechnen.** Die Angaben sind aufsummiert, also:\n\n| defekte Lampen | 0 | 1 | 2 |\n|---|---|---|---|\n| Anzahl der Packs | 92 | 148 − 92 = 56 | 160 − 148 = 12 |\n\nProbe: 92 + 56 + 12 = 160 ✓\n\n**1. Kennwerte der Daten**\n- Mittelwert: (0·92 + 1·56 + 2·12) / 160 = 80/160 = **0,5**\n- Varianz: (92·0,5² + 56·0,5² + 12·1,5²) / 160 = (23 + 14 + 27)/160 = 64/160 = 0,4\n- Standardabweichung: √0,4 ≈ **0,632**\n\nIch habe durch n = 160 geteilt, weil ich die vorliegenden Daten beschreibe.\n\n**2. Binomialmodell**\nEs sind n = 2 Lampen je Pack. p schätze ich aus allen Lampen: 80/320 = 0,25.\n- Erwartungswert: 2 · 0,25 = **0,5**\n- Standardabweichung: √(2 · 0,25 · 0,75) = √0,375 ≈ **0,612**\n\nDer Mittelwert stimmt genau überein. Das muss aber so sein, weil ich p aus diesem Mittelwert bestimmt habe, also spricht es nicht für das Modell. Die Standardabweichung der Daten ist nur etwas größer (etwa 0,02).\n\n**3. Häufigkeiten**\n\n| defekte Lampen | 0 | 1 | 2 |\n|---|---|---|---|\n| beobachtet | 92 | 56 | 12 |\n| Modell | 160 · 0,75² = 90 | 160 · 2 · 0,25 · 0,75 = 60 | 160 · 0,25² = 10 |\n| Unterschied | +2 | −4 | +2 |\n\nDas Modell passt gut. Die Abweichungen sind klein und könnten gut durch Zufall entstehen. Das Muster geht zwar in dieselbe Richtung wie bei den Radlampen (Ränder etwas höher, Mitte niedriger), ist aber viel schwächer.\n\n**Was man schließen kann:** Die Daten sind mit dem Modell verträglich, man kann es also zur Beschreibung benutzen.\n\n**Was man nicht schließen kann:** Es ist damit nicht bewiesen, dass die Defekte wirklich unabhängig sind oder dass p genau 0,25 ist. Ein anderes Modell könnte genauso gut oder besser passen. Und wo genau die Grenze zwischen „Zufall“ und „passt nicht“ liegt, habe ich hier nur nach Augenmaß beurteilt.",
+   "coach": [
+    "**Richtig gelöst, auch diesmal ganz selbstständig.**\n\n- Du hast die zusammengefasste Tabelle korrekt zurückgerechnet.\n- Mittelwert, Standardabweichung und erwartete Häufigkeiten stimmen.\n- Du hast erkannt, dass der gleiche Mittelwert hier nicht für das Modell spricht, weil p aus denselben Daten geschätzt wurde.\n- Dein Urteil ist angemessen vorsichtig: Die Daten sind mit dem Modell verträglich, bewiesen ist es damit nicht.\n\n**„Daten mit Verteilungen vergleichen“ ist nach meiner Einschätzung damit gemeistert und gespeichert.**\n\nAls Nächstes käme die Prüfungsaufgabe **„Unterbrechungen beim Streaming“**. Du bearbeitest sie allein und gibst sie einmal vollständig ab, ohne Hinweise zwischendurch.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "00951487-9942-502e-95e4-f871ac09e360",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00951487-9942-502e-95e4-f871ac09e360",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Unterbrechungen beim Streaming\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nBearbeite alle Teile allein und gib sie **einmal vollständig** ab.\n\nBei einem Streamingdienst starten in jeder der 125 untersuchten Sitzungen genau drei Videos nacheinander. Je Video wird nur gezählt, ob es mindestens einmal stockt.\n\n**A.** Die Zufallsgröße X zählt Videos mit Unterbrechung je Sitzung.\n\n| Mindestens so viele betroffene Videos | 1 | 2 | 3 |\n|---|---:|---:|---:|\n| Anzahl Sitzungen | 82 | 46 | 22 |\n\nWelche Trefferwahrscheinlichkeit für ein einzelnes Video würdest du aus diesen Daten für das Modell verwenden? Leite den Schätzwert her und gib die Zahl der beobachteten Videos an.\n\n**B.** Der Dienst nimmt an, dass alle Videos unabhängig voneinander mit der geschätzten Chance stocken. Stelle für jede Trefferzahl die beobachtete und die im Modell erwartete Anzahl der Sitzungen als Balkenpaar dar. Eine beschriftete Wertetabelle genügt. Begründe die Höhe des Modellbalkens für genau zwei betroffene Videos.\n\n**C.** „Der Mittelwert passt, damit ist unser Modell für Sitzungen mit vielen betroffenen Videos bewiesen.“ Prüfe diese Aussage anhand von Mittelwert, Standardabweichung und Balken. Teile bei der beobachteten Standardabweichung durch alle 125 Sitzungen. Wie viel zählt es als Beleg, dass die beiden Mittelwerte sogar genau gleich sind? Begründe.\n\n**D.** Der Dienst will klären, wie die Abweichung zustande kommt. Nenne eine mögliche gemeinsame Ursache innerhalb einer Sitzung und entwirf eine Beobachtung, die diese Erklärung prüft. Gib an, welches Ergebnis dafür und welches dagegen sprechen würde. Was lässt die bisherige Tabelle offen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00951487-9942-502e-95e4-f871ac09e360",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Trefferwahrscheinlichkeit**\n\nDie Tabelle zählt „mindestens“, deshalb bilde ich zuerst Differenzen:\n\n| betroffene Videos k | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| Sitzungen | 125 − 82 = 43 | 82 − 46 = 36 | 46 − 22 = 24 | 22 |\n\nProbe: 43 + 36 + 24 + 22 = 125 ✓\n\n- Beobachtete Videos: 125 · 3 = **375**\n- Videos mit Unterbrechung: 36 · 1 + 24 · 2 + 22 · 3 = 150 (auch 82 + 46 + 22 = 150 ✓)\n- **p ≈ 150/375 = 0,4**, also der Anteil der betroffenen Videos an allen Videos.\n\n**B. Beobachtung und Modell**\n\nX ist im Modell binomialverteilt mit n = 3 und p = 0,4.\n\n| betroffene Videos k | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| beobachtete Sitzungen | 43 | 36 | 24 | 22 |\n| erwartet im Modell | 27 | 54 | 36 | 8 |\n| beobachtet − Modell | +16 | −18 | −12 | +14 |\n\nRechnung: 125 · 0,6³ = 27; 125 · 3 · 0,4 · 0,6² = 54; 125 · 3 · 0,4² · 0,6 = 36; 125 · 0,4³ = 8. Summe 125 ✓\n\nZum Balken für genau 2: Zwei bestimmte Videos stocken und das dritte nicht, das hat wegen der Unabhängigkeit die Wahrscheinlichkeit 0,4 · 0,4 · 0,6 = 0,096. Das störungsfreie Video kann das erste, zweite oder dritte sein, also gibt es 3 Möglichkeiten: 3 · 0,096 = 0,288. Bei 125 Sitzungen sind das 125 · 0,288 = **36**.\n\n**C. Prüfung der Aussage**\n\nDaten:\n- Mittelwert: 150/125 = **1,2**\n- Varianz: (43·1,2² + 36·0,2² + 24·0,8² + 22·1,8²)/125 = (61,92 + 1,44 + 15,36 + 71,28)/125 = 150/125 = 1,2\n- Standardabweichung: √1,2 ≈ **1,095**\n\nModell:\n- Erwartungswert: 3 · 0,4 = **1,2**\n- Standardabweichung: √(3 · 0,4 · 0,6) = √0,72 ≈ **0,849**\n\n**Die Aussage ist falsch.** Die Streuung der Daten ist deutlich größer als im Modell. Die Ränder (0 und 3) kommen viel häufiger vor, die Mitte (1 und 2) seltener. Gerade Sitzungen mit 3 betroffenen Videos gibt es 22 statt 8, also fast dreimal so oft. Das Modell unterschätzt diese Fälle stark.\n\nAufpassen muss man bei „mindestens 2“: Da stehen 46 beobachtete gegen 44 erwartete Sitzungen. Das sieht gut aus, aber nur, weil sich −12 und +14 fast aufheben.\n\n**Die gleichen Mittelwerte zählen als Beleg gar nichts.** Ich habe p = 0,4 aus genau diesen Daten berechnet (p = Mittelwert/3), also muss 3 · p wieder 1,2 ergeben, egal wie die Verteilung aussieht. Und selbst ein gut passendes Modell wäre damit nicht bewiesen, sondern nur mit den Daten verträglich.\n\n**D. Gemeinsame Ursache und Prüfung**\n\n*Mögliche Ursache:* Die Verbindung ist während einer ganzen Sitzung schlecht (z. B. schwaches WLAN). Dann stocken eher alle drei Videos, bei guter Verbindung eher keines.\n\n*Beobachtung:* In neuen Sitzungen wird vor dem ersten Video die Verbindungsgeschwindigkeit gemessen, unabhängig davon, ob später etwas stockt. Die Sitzungen werden in Gruppen mit ähnlicher Geschwindigkeit eingeteilt (z. B. langsam und schnell). In jeder Gruppe schätzt man p neu und vergleicht die Häufigkeiten für 0 bis 3 mit dem zugehörigen Binomialmodell.\n\n- **Dafür spricht:** p ist in der langsamen Gruppe deutlich höher als in der schnellen, und innerhalb jeder Gruppe passt das Binomialmodell viel besser als vorher.\n- **Dagegen spricht:** p ist in beiden Gruppen etwa gleich, oder die Häufung von 0 und 3 bleibt innerhalb der Gruppen genauso stark.\n\nAuch bei einem Ergebnis dafür wäre die Ursache noch nicht bewiesen, weil die langsamen Verbindungen sich noch in anderem unterscheiden könnten (Gerät, Uhrzeit). Sicherer wäre ein Versuch mit Testgeräten, bei dem die Geschwindigkeit zufällig gedrosselt wird.\n\n*Was die Tabelle offen lässt:* Sie zeigt nicht, warum die Häufung entsteht. Man sieht auch nicht, welche Videos gestockt haben und in welcher Reihenfolge. Deshalb bleibt offen, ob es eine gemeinsame Ursache ist, ob eine Unterbrechung die nächste begünstigt oder ob einfach verschiedene Nutzer verschieden hohe Chancen haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze: 10). Die Prüfung **„Unterbrechungen beim Streaming“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Trefferwahrscheinlichkeit | 3 / 3 | Du hast p = 150/375 = 0,4 aus den überlappenden Angaben richtig hergeleitet und die 375 Videos ausgewiesen. |\n| **B** Modellvergleich | 3 / 3 | Du hast alle vier Klassen richtig gebildet, die erwarteten Anzahlen berechnet und die drei Anordnungen bei zwei Treffern begründet. |\n| **C** Prüfung der Aussage | 3 / 3 | Du hast den „Beweis“ anhand von Streuung und Balken zurückgewiesen und erklärt, warum die gleichen Mittelwerte nichts belegen. |\n| **D** Ursache prüfen | 3 / 3 | Du hast eine Ursache genannt, eine Beobachtung mit Ergebnissen dafür und dagegen entworfen und die Lücken der Tabelle benannt. |\n\n**Vergleich mit der Musterlösung:** Deine Zahlen stimmen überein (43, 36, 24, 22 gegenüber 27, 54, 36, 8; Standardabweichungen etwa 1,10 und 0,85).\n\nIn **D** gehst du über die Musterlösung hinaus. Sie vergleicht Sitzungen bei hoher und niedriger Auslastung. Du prüfst zusätzlich, ob das Binomialmodell innerhalb der Gruppen besser passt, und schlägst einen Versuch mit zufälliger Drosselung vor. Stark ist auch dein Hinweis in **C**, dass „mindestens 2“ (46 gegenüber 44) die Abweichungen verdeckt.\n\nAls Nächstes käme **„Statistische Erhebungen exemplarisch planen und dokumentieren“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "00951487-9942-502e-95e4-f871ac09e360",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "00951487-9942-502e-95e4-f871ac09e360",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "00951487-9942-502e-95e4-f871ac09e360",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 16.9
+   }
+  }
+ ]
+}

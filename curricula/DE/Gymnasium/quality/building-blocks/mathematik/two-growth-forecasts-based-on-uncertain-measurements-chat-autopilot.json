@@ -1,0 +1,977 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "196d3780-a3a9-5011-b39b-5609f4de1340",
+ "label": "two-growth-forecasts-based-on-uncertain-measurements",
+ "title": "Zwei Wachstumsprognosen bei unsicheren Messwerten",
+ "taskId": "f4a61216-0a92-5a36-a250-0357b061a49f",
+ "contentSha256": "sha256:d3624a19900d6e73f77ca644f082b5e91b66bead9fd0d3eefe1e7434b1e66f6b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7fbe87646182825923431d5aeec4a1989cd710a6e191668457d4aba828921ff4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "long-term-behaviour-of-exponential-and-power-functions",
+   "stationary-distributions-and-limits-of-matrix-powers",
+   "reading-sums-and-products-from-two-graphs",
+   "the-chain-rule-when-the-inner-derivative-varies",
+   "linear-independence-of-vectors",
+   "the-centroid-as-the-average-of-three-vertex-positions",
+   "the-natural-logarithm-and-the-boundary-of-its-domain",
+   "strictly-increasing-functions-and-horizontal-tangents",
+   "two-growth-forecasts-based-on-uncertain-measurements"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 115,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-lk/autopilot/walk-autopilot-transcript-115.json",
+   "finalSha256": "sha256:3b256c35169ebf38225b32182174eaf2c9d5465003f69543b24e08eca84c8744",
+   "sha256": "sha256:ca24d6a49a18bcebcb84521c82d1529b62274343ee2e8fbe0be9e514135d7fa8",
+   "bytes": 362561,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 135,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 103,
+   "firstGoalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+   "chosenBy": "backend",
+   "startedInTurn": 102
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+     "completed": true,
+     "turn": 105,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "163dd583-8308-53f0-b60d-34588787988d",
+     "completed": true,
+     "turn": 108,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "519660d0-85e5-57a6-a219-d0a253336649",
+     "completed": true,
+     "turn": 111,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 106,
+   "conversation": 17,
+   "stoppedAtGoalId": "163dd583-8308-53f0-b60d-34588787988d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 107,
+   "newLearningSession": true,
+   "resumedAtGoalId": "163dd583-8308-53f0-b60d-34588787988d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f4a61216-0a92-5a36-a250-0357b061a49f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:898a2fd521ecdbfe70ff90a4a8fc9afef7d7078682614beea212e934bbdc6004",
+    "rubricRevision": "sha256:78e71f3a490e785159a1ef052124fd59821d31d3d03a51508604bd436fb748f1",
+    "fingerprint": "sha256:450912a6d2bfc77355ca17fb3d009cb4134f10b940859b8997f4f6a3270b7524",
+    "passedAt": "2026-12-25T18:32:08.295039Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 112,
+   "taskCoverage": 1,
+   "handedInTurn": 113,
+   "evaluatedInTurn": 113,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 113,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 113,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:898a2fd521ecdbfe70ff90a4a8fc9afef7d7078682614beea212e934bbdc6004",
+    "rubricRevision": "sha256:78e71f3a490e785159a1ef052124fd59821d31d3d03a51508604bd436fb748f1",
+    "fingerprint": "sha256:450912a6d2bfc77355ca17fb3d009cb4134f10b940859b8997f4f6a3270b7524",
+    "passedAt": "2026-12-25T18:32:08.295039Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+   "toTitle": "Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 114,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 102,
+   "goalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 105,
+   "goalId": "163dd583-8308-53f0-b60d-34588787988d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 108,
+   "goalId": "519660d0-85e5-57a6-a219-d0a253336649",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 111,
+   "goalId": "f4a61216-0a92-5a36-a250-0357b061a49f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 114,
+   "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:29:26.493Z",
+   "endedAt": "2026-12-25T18:30:08.725Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T18:30:09.567Z",
+   "endedAt": "2026-12-25T18:32:36.590Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "74f28ce7-e568-5d6e-b946-17445b344fcc": "Alternative Modelle entwickeln (LK)",
+  "163dd583-8308-53f0-b60d-34588787988d": "Modelle nach Kriterien vergleichen (LK)",
+  "519660d0-85e5-57a6-a219-d0a253336649": "Modellentscheidung begründen (LK)",
+  "f4a61216-0a92-5a36-a250-0357b061a49f": "Speicher für ein Aussprachewörterbuch",
+  "4ae9e316-509f-517d-bd94-a165817af24f": "Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren",
+  "3a9d8e9e-01a0-5b2b-bf36-61ebb796306e": "Eine Regel auf dem Prüfstand",
+  "cf48c918-f6c1-5429-8da6-14df43f2f550": "Produktregel beim Ableiten anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.616,
+  "learnerUsd": 0.1694,
+  "totalUsd": 0.7854
+ },
+ "startedAt": "2026-12-25T18:29:26.493Z",
+ "finishedAt": "2026-12-25T18:32:36.590Z",
+ "transcript": [
+  {
+   "index": 102,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n**Ersatzabsatz:** „Wenn f auf [61; 73] stetig und auf (61; 73) differenzierbar ist und f′(x) < 0 für alle x ∈ (61; 67) gilt, dann ist f auf [61; 67] streng monoton fallend. Für den Abschnitt von 67 bis 73 ist nur f′(69) < 0 bekannt. Daraus folgt nichts über die Monotonie auf [67; 73] oder auf [61; 73].“\n\nDie 67 gehört zum Intervall, weil f dort stetig ist. „Genau dann“ streiche ich, denn es würde auch die Umkehrung behaupten.\n\n**Änderung:** Ich wähle f(x) = −x für x ≤ 70 und f(x) = −x + (x − 70)² für x > 70.\n- Bei 70 haben beide Teile den Wert −70 und die Steigung −1, also ist f dort differenzierbar.\n- Auf (61; 67) ist f′ = −1 < 0, und f′(69) = −1 < 0. Alle Befunde sind also erfüllt.\n- Für x > 70 ist f′(x) = −1 + 2(x − 70), also f′(73) = 5 > 0. Außerdem ist f(70,5) = −70,25 < f(73) = −64.\n\nf fällt also nicht auf der ganzen Strecke. Eine einzelne Tangente bei 69 trägt keinen Schluss auf ein Intervall.\n\n**B.**\nf(x) = 31 − (x + 13)³, auf ganz ℝ differenzierbar.\n- f(−13) = 31, der Punkt liegt also auf dem Graphen.\n- f′(x) = −3(x + 13)², also f′(−13) = 0. Die Tangente dort ist waagerecht.\n- f′(x) < 0 für alle x ≠ −13. Nach dem Monotoniesatz fällt f streng auf (−∞; −13] und auf [−13; ∞). Beide Intervalle haben den Punkt −13 gemeinsam: Für a < −13 < b gilt f(a) > f(−13) > f(b). Also fällt f auf ganz ℝ streng.\n\nDamit ist die Behauptung widerlegt: f fällt streng, aber die Tangente bei −13 ist nicht abwärts geneigt.\n\n**C.**\nPₖ′(x) = 3x² + 2kx + 147.\nGenau eine waagerechte Tangente heißt, dass Pₖ′ genau eine Nullstelle hat. Die Diskriminante muss also null sein:\n4k² − 4 · 3 · 147 = 0, also k² = 441. Wegen k > 0 ist **k = 21**.\n\n**Eindeutigkeit:** Für 0 < k < 21 ist die Diskriminante negativ, es gibt also keine waagerechte Tangente. Für k > 21 ist sie positiv, es gibt also zwei.\n\n**Kontrolle:** P₂₁′(x) = 3(x + 7)² ≥ 0, mit Null nur bei x = −7. Wie in B steigt P₂₁ deshalb links und rechts von −7 streng, einschließlich der Stelle −7, also auf ganz ℝ.\n\nDie waagerechte Tangente liegt bei **x = −7**. Wegen P₂₁(−7) = −343 + 1029 − 1029 = −343 ist sie y = −343.\n\n**D.**\nDie Aussage ist für diese Funktion **falsch**. Die Steigung ist auf beiden Ästen 1.\n\n- **Vergleiche innerhalb eines Astes:** (−∞; 53) und (57; ∞) sind jeweils Intervalle, und dort ist f′(x) = 1 > 0. Nach dem Monotoniesatz wächst f auf jedem der beiden streng.\n- **Vergleiche über die Lücke:** Hier gilt der Satz nicht, weil die Definitionsmenge kein Intervall ist. Ich vergleiche deshalb die Werte direkt. Für a < 53 ist f(a) = a − 53 < 0. Für b > 57 ist f(b) = b − 57 > 0. Also gilt f(a) < f(b).\n\nDamit ist f auf der gesamten Definitionsmenge streng monoton wachsend.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\nDie Prüfung „Eine Regel auf dem Prüfstand“ ist nach meiner Bewertung gemeistert und gespeichert. Zum Bestehen hätten 10 Punkte gereicht.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Ersatzabsatz | 3 / 3 | Dein Schluss auf strenges Fallen reicht genau von 61 bis 67, und du sagst ausdrücklich, dass für den Rest nichts folgt. Du erklärst auch, warum „genau dann“ weg muss. |\n| **B** Gegenbeispiel | 3 / 3 | Punkt, waagerechte Tangente und strenges Fallen auf ganz ℝ sind belegt, auch der Übergang bei −13. |\n| **C** Parameter | 3 / 3 | k = 21 ist sauber hergeleitet, die anderen Werte sind ausgeschlossen, und die Stelle x = −7 ist angegeben. |\n| **D** Lücke | 3 / 3 | Du wendest den Monotoniesatz nur auf die einzelnen Intervalle an und vergleichst über die Lücke direkt die Werte. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Dein zusammengesetztes Gegenbeispiel geht über die Musterlösung hinaus. Es zeigt konkret, dass alle Befunde erfüllt sein können und die Funktion trotzdem nicht auf der ganzen Strecke fällt.\n- **B:** Die Musterlösung nimmt 31 − (x + 13)⁵. Deine dritte Potenz ist genauso gut.\n- **C:** Die Musterlösung arbeitet mit der Scheitelform, du mit der Diskriminante. Beide Wege sind gleichwertig.\n- **D:** Deine Argumentation entspricht der Musterlösung: links sind alle Werte negativ, rechts alle positiv.\n\nIst es für dich in Ordnung, zum nächsten Thema weiterzugehen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3a9d8e9e-01a0-5b2b-bf36-61ebb796306e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3a9d8e9e-01a0-5b2b-bf36-61ebb796306e",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3a9d8e9e-01a0-5b2b-bf36-61ebb796306e",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alternative Modelle entwickeln (LK)\n\nEs geht um die Frage, wie zwei Zahlenwerte zustande gekommen sein könnten. Dieselben Daten passen oft zu verschiedenen Modellen, und jedes beruht auf eigenen Annahmen.\n\n**Das wachsende Wortregister**\n\nEin Wortregister enthält an zwei aufeinanderfolgenden Stichtagen $72$ und $81$ Einträge. Die Stichtage liegen eine Woche auseinander.\n\n1. Entwickle zwei unterschiedliche Modelle für die Anzahl der Einträge nach weiteren Wochen.\n2. Erkläre zu jedem Modell, welche Annahme über die Arbeit der Redaktion dahinterstecken könnte.\n\nProbier es einfach, auch eine erste Idee reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich setze t = 0 beim ersten Stichtag (72 Einträge), t in Wochen. Dann ist t = 1 der zweite Stichtag (81 Einträge).\n\n**Modell 1: linear**\nZuwachs pro Woche: 81 − 72 = 9\nL(t) = 72 + 9t\nProbe: L(0) = 72, L(1) = 81 ✓\nDie nächsten Wochen wären L(2) = 90 und L(3) = 99.\nAnnahme: Die Redaktion schafft jede Woche gleich viele neue Einträge, nämlich 9, zum Beispiel weil immer gleich viele Leute gleich viel Zeit dafür haben. Wie groß das Register schon ist, spielt dabei keine Rolle.\n\n**Modell 2: exponentiell**\nWachstumsfaktor pro Woche: 81 / 72 = 1,125, also +12,5 %\nE(t) = 72 · 1,125^t\nProbe: E(0) = 72, E(1) = 81 ✓\nDie nächsten Wochen wären E(2) ≈ 91,1 und E(3) ≈ 102,5, gerundet etwa 91 und 103 Einträge.\nAnnahme: Der Zuwachs ist proportional zum Bestand. Das könnte sein, wenn jeder vorhandene Eintrag neue nach sich zieht, etwa durch Verweise auf Wörter, die noch fehlen, und die Redaktion mit dem Register mitwächst, sodass sie das auch abarbeiten kann.\n\nMit nur zwei Werten kann man nicht entscheiden, welches Modell besser passt, weil beide sie genau treffen. Dafür bräuchte man mindestens einen dritten Stichtag, wobei sich die Modelle bei t = 2 nur um etwa 1 unterscheiden. Auf lange Sicht ist das exponentielle Modell wahrscheinlich unrealistisch, weil es ja nicht unbegrenzt viele Wörter und Bearbeiter gibt.",
+   "coach": [
+    "Das ist richtig und sauber gelöst. Beide Modelle passen zu den Daten, und du hast zu jedem eine nachvollziehbare Annahme genannt. Gut ist auch, dass du erkannt hast, dass zwei Werte nicht zwischen den Modellen entscheiden und dass exponentielles Wachstum auf Dauer an Grenzen stößt.\n\nEin Punkt fehlt noch, nämlich was passiert, wenn zwischen den Beobachtungen **mehr als ein Zeitschritt** liegt.\n\n**Neue Aufgabe**\n\nEine Bilddatenbank enthält zu Beginn $128$ Bilder und **drei Wochen später** $250$ Bilder. Dazwischen wurde nicht gezählt.\n\n1. Stelle ein lineares und ein exponentielles Modell auf ($t$ in Wochen).\n2. Berechne mit beiden den Bestand nach einer Woche.\n3. Erkläre kurz, wie du auf den Zuwachs beziehungsweise den Faktor pro Woche gekommen bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich setze t = 0 beim Start mit 128 Bildern, dann ist t = 3 der Zeitpunkt mit 250 Bildern.\n\n**Linear:**\nDer Zuwachs in 3 Wochen ist 250 − 128 = 122. Linear heißt, jede Woche kommt gleich viel dazu, also teile ich durch 3: 122 / 3 = 40⅔.\nL(t) = 128 + (122/3)·t\nL(1) = 128 + 40⅔ = 168⅔, also etwa **169 Bilder**.\nProbe: L(3) = 128 + 122 = 250 ✓\n\n**Exponentiell:**\nHier wird jede Woche mit demselben Faktor q multipliziert, in 3 Wochen also dreimal. Deshalb darf ich nicht durch 3 teilen, sondern muss die dritte Wurzel ziehen:\n128 · q³ = 250\nq³ = 250/128 = 125/64\nq = 5/4 = 1,25 (also +25 % pro Woche)\nE(t) = 128 · 1,25^t\nE(1) = **160 Bilder**\nProbe: 128 → 160 → 200 → 250 ✓\n\nNach einer Woche liegt das exponentielle Modell also unter dem linearen (160 gegenüber etwa 169), obwohl beide bei t = 0 und t = 3 übereinstimmen. Das passt, weil die exponentielle Kurve zwischen den beiden Punkten unterhalb der Geraden verläuft. Die 168⅔ sind nur ein Modellwert, in echt gibt es natürlich nur ganze Bilder.",
+   "coach": [
+    "Stark, alles stimmt. Du hast den linearen Zuwachs auf drei Wochen verteilt und beim exponentiellen Modell die dritte Wurzel gezogen, weil sich die Faktoren multiplizieren und nicht addieren. Auch deine Beobachtung ist richtig: Zwischen den beiden gemeinsamen Punkten verläuft die Exponentialkurve unterhalb der Geraden.\n\n**„Alternative Modelle entwickeln“ ist damit gemeistert und gespeichert.** 🎉\n\nAls Nächstes käme **„Modelle nach Kriterien vergleichen“**: Welches Modell eignet sich wofür, gemessen an Einfachheit, Passung zu den Daten und Deutbarkeit? Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "163dd583-8308-53f0-b60d-34588787988d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "163dd583-8308-53f0-b60d-34588787988d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann bis zum nächsten Mal. Dein Erfolg von heute ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "163dd583-8308-53f0-b60d-34588787988d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Modelle nach Kriterien vergleichen (LK)\n\nEs geht darum: Wenn zwei Modelle beide zu den Daten passen könnten, welches nimmst du für deine Frage, und warum?\n\n**Aufgabe: Ein Belag breitet sich aus**\n\nEin Belag bedeckt zu Beginn $45\\ \\text{cm}^2$. Zwei feste Modelle beschreiben seine Fläche nach $t$ Tagen (in $\\text{cm}^2$):\n\n$$L(t)=45+15t \\qquad E(t)=45\\cdot\\left(\\tfrac{4}{3}\\right)^t$$\n\nNach zwei Tagen werden $78\\ \\text{cm}^2$ abgelesen, mit einem Fehler von höchstens $4\\ \\text{cm}^2$.\n\nVergleiche die beiden Modelle für eine Prognose, bis der Belag den Rand der Unterlage erreicht:\n\n1. **Datenpassung:** Wie gut passt jedes Modell zur Messung?\n2. **Einfachheit:** Wie aufwendig ist es, mit jedem Modell weiterzurechnen?\n3. **Deutbarkeit:** Was sagen die Parameter über den Belag aus?\n4. **Fazit:** Welche Vor- und Nachteile hat jedes Modell für diese Prognose? Begründe, ob du eines bevorzugst.\n\nSchreib deine Gedanken einfach so auf, wie sie kommen, auch unfertig. Wenn du lieber erst eine Erklärung mit einem anderen Beispiel möchtest, sag Bescheid.\n\nFrühere Unterhaltungen kann ich nicht sehen: Hast du zu diesem Lernziel schon etwas bearbeitet, und wenn ja, was?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "163dd583-8308-53f0-b60d-34588787988d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "163dd583-8308-53f0-b60d-34588787988d",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "163dd583-8308-53f0-b60d-34588787988d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, zu diesem Lernziel habe ich noch nichts bearbeitet. Hier meine Gedanken:\n\n**1. Datenpassung**\nL(2) = 45 + 15·2 = 75, Abweichung von 78 ist 3 cm².\nE(2) = 45·(4/3)² = 45·16/9 = 80, Abweichung 2 cm².\nBeide liegen innerhalb von 4 cm², also passen beide zur Messung (erlaubt ist 74 bis 82). Dass E etwas näher dran ist, entscheidet bei dem Messfehler nichts, finde ich. Bei t = 0 stimmen sowieso beide mit 45 überein.\n\n**2. Einfachheit**\nL ist einfacher: pro Tag +15, und für eine Randfläche A ist t = (A − 45)/15.\nBei E muss man pro Tag mit 4/3 multiplizieren, und zum Auflösen braucht man den Logarithmus: t = ln(A/45) / ln(4/3). Mit dem Taschenrechner ist das aber auch kein großes Problem.\n\n**3. Deutbarkeit**\nIn beiden ist 45 die Anfangsfläche in cm².\nBei L heißt 15: Jeden Tag kommen 15 cm² dazu, egal wie groß der Belag schon ist.\nBei E heißt 4/3: Die Fläche wächst jeden Tag um ein Drittel (ca. 33 %), also wird der Zuwachs umso größer, je größer der Belag ist.\n\n**4. Fazit**\nL: Vorteil ist, dass es einfach ist. Nachteil: Falls sich der Belag überall vermehrt, unterschätzt es die Fläche, und man wäre zu spät dran.\nE: Vorteil ist, dass es zu so einer Vermehrung passt. Nachteil: Es wächst immer schneller, und das kann nicht ewig so gehen.\n\nFür die Prognose macht es viel aus: Nach 6 Tagen ist L(6) = 135, aber E(6) = 45·4096/729 ≈ 253.\n\nIch würde nach den Daten keines klar bevorzugen. Vom Gefühl her eher E, weil Beläge ja durch Vermehrung wachsen. Wenn er aber nur am äußeren Rand wächst, bin ich mir da nicht sicher. Man bräuchte eigentlich eine spätere Messung, z. B. nach 4 Tagen: L(4) = 105 und E(4) ≈ 142, das könnte man bei ±4 gut unterscheiden.",
+   "coach": [
+    "**Das Lernziel „Modelle nach Kriterien vergleichen (LK)“ ist gemeistert und gespeichert.**\n\nDas hat mich überzeugt:\n- **Datenpassung:** Du hast richtig gerechnet und die Abweichungen an der Messunsicherheit gemessen. 2 statt 3 cm² macht E nicht „richtiger“.\n- **Einfachheit und Deutbarkeit:** Du hast den Rechenaufwand beider Modelle verglichen und 15 als festen Zuwachs und 4/3 als Wachstumsfaktor gedeutet.\n- **Fazit:** Du hast Vor- und Nachteile auf die Prognose bezogen, die Wahl begründet offengelassen und eine passende Messung nach 4 Tagen vorgeschlagen.\n\nZu deinem Zweifel beim Randwachstum: Er ist berechtigt. Wächst ein kreisförmiger Belag nur außen und wird sein Radius dabei gleichmäßig größer, dann wächst die Fläche quadratisch. Das wäre weder linear noch exponentiell. Die Annahme über den Wachstumsvorgang entscheidet also mit, welches Modell überhaupt infrage kommt.\n\nAls Nächstes käme **„Modellentscheidung begründen (LK)“**. Dort geht es darum, wie stabil eine Modellwahl ist, wenn die Daten unsicher sind oder sich Annahmen ändern.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Belag?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "163dd583-8308-53f0-b60d-34588787988d",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "163dd583-8308-53f0-b60d-34588787988d",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "519660d0-85e5-57a6-a219-d0a253336649",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "519660d0-85e5-57a6-a219-d0a253336649",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modellentscheidung begründen (LK)\n\nBeim Belag hast du eine Messung nach 4 Tagen vorgeschlagen, um die Modelle zu trennen. Jetzt geht es darum, wie genau so eine Messung sein muss und wie sicher die Entscheidung danach ist.\n\n**Aufgabe: Die nächste Wägung**\n\nZwei feste Modelle für die Masse eines wachsenden Kristalls passen zu den bisherigen Messungen. Für die nächste Wägung sagen sie $92$ und $107$ Milligramm voraus. Die Waage kann nach oben oder unten abweichen.\n\n1. Welche maximale Messabweichung erlaubt eine sichere Unterscheidung, falls eines der Modelle genau zutrifft? Begründe auch, was genau an der Grenze passiert.\n2. Gib eine mögliche Anzeige mit Fehlergrenze an und begründe, wie du dich bei dieser Wägung entscheiden würdest.\n\nProbier es einfach mit deiner ersten Idee. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "519660d0-85e5-57a6-a219-d0a253336649",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "519660d0-85e5-57a6-a219-d0a253336649",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Maximale Messabweichung**\nDie Vorhersagen liegen 107 − 92 = 15 mg auseinander. Wenn die Waage höchstens um d abweicht, kann die Anzeige so liegen:\n\n- Modell A (92): zwischen 92 − d und 92 + d\n- Modell B (107): zwischen 107 − d und 107 + d\n\nSicher unterscheiden kann man nur, wenn sich die Bereiche nicht überschneiden, also wenn 92 + d < 107 − d, und damit **d < 7,5 mg**.\n\nGenau bei d = 7,5 berühren sich die Bereiche in 99,5 mg. Zeigt die Waage 99,5, könnte A zutreffen (7,5 zu wenig vorhergesagt) oder B (7,5 zu viel). Dann kann man nicht entscheiden. Bei allen anderen Anzeigen ginge es noch, aber eben nicht garantiert bei jeder. Deshalb muss es „kleiner als“ heißen und nicht „höchstens“.\n\n**2. Beispiel**\nAnzeige 104 mg, Fehler höchstens 3 mg. Die wahre Masse liegt dann zwischen 101 und 107 mg. 107 passt dazu (Abweichung 3, gerade noch), 92 nicht (Abweichung 12). Ich würde mich also für das Modell mit 107 mg entscheiden.\n\nSicher ist das aber nur, wenn die Fehlergrenze wirklich stimmt und eines der beiden Modelle richtig ist. Bei einer Anzeige wie 99 ± 3 (also 96 bis 102) würde keines passen, dann müsste ich die Messung oder beide Modelle überprüfen. Und auch bei 104 heißt es nur, dass B zu dieser Messung passt und A nicht, bewiesen ist B damit für spätere Zeiten nicht.",
+   "coach": [
+    "Das war stark und ganz selbstständig:\n\n- Die Grenze $d<7{,}5$ mg stimmt, und du hast erklärt, warum bei $99{,}5$ mg keine Entscheidung möglich ist.\n- Mit $104 \\pm 3$ mg entscheidest du richtig und nennst auch die Bedingungen dafür.\n- Du hast von dir aus den Fall betrachtet, dass keines der Modelle passt.\n\nFür das Lernziel fehlt noch, wie deine Entscheidung reagiert, wenn sich **Annahmen ändern**. Dazu eine zweite Aufgabe.\n\n**Aufgabe: Wie wackelig ist die Entscheidung?**\n\n**a) Andere Waage.** Beim Kristall (Vorhersagen $92$ und $107$ mg) zeigt die Waage wegen anhaftender Feuchtigkeit nie zu wenig an, aber bis zu $d$ mg zu viel. Für welche $d$ kann man jetzt sicher unterscheiden?\n\n**b) Geschätzte Parameter.** Eine andere Probe wiegt zu Beginn genau $20$ mg. Nach einem Tag liest man $30$ mg ab, mit höchstens $2$ mg Fehler (nach oben oder unten). Daraus werden ein lineares und ein exponentielles Modell neu bestimmt. Wie stark können sich die beiden Prognosen für Tag 4 durch den Messfehler verschieben? Was folgt daraus?\n\n**c) Andere Bedingungen.** Angenommen, ab Tag 2 werden die Nährstoffe knapp. Was bedeutet das für die beiden Modelle und für deine Wahl?\n\n**d) Entscheidung.** Du sollst für Tag 4 ein Gefäß auswählen, in das die Probe aus b) sicher passt. Mit welchem Modell planst du? Begründe mit passenden Vergleichskriterien und sag, was deine Entscheidung kippen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "519660d0-85e5-57a6-a219-d0a253336649",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Waage zeigt nie zu wenig an**\nA kann jetzt Anzeigen von 92 bis 92 + d liefern, B von 107 bis 107 + d. Die Bereiche überschneiden sich nicht, wenn 92 + d < 107, also **d < 15 mg**. Bei d = 15 könnte die Anzeige 107 von A oder von B kommen. Man darf doppelt so viel Abweichung haben wie vorher, weil man die Richtung des Fehlers kennt.\n\n**b) Geschätzte Parameter** (wahre Masse an Tag 1 zwischen 28 und 32 mg)\n\n- Linear: L(t) = 20 + (w − 20)·t, also L(4) = 52 / **60** / 68 für w = 28 / 30 / 32. Verschiebung ±8 mg.\n- Exponentiell: E(t) = 20·(w/20)^t, also E(4) = 20·1,4⁴ ≈ 76,8 / 20·1,5⁴ ≈ **101,3** / 20·1,6⁴ ≈ 131,1. Verschiebung ca. 24 mg nach unten und 30 mg nach oben.\n\nFolgerung: Der kleine Fehler von 2 mg wird bei der Prognose stark vergrößert, beim exponentiellen Modell viel mehr als beim linearen. Die beiden Bereiche (52 bis 68 und 77 bis 131) überschneiden sich trotzdem nicht, die Modellwahl macht also wirklich etwas aus. Die bisherigen Daten helfen dabei nicht, weil beide Modelle genau durch die Werte gelegt werden.\n\n**c) Nährstoffe knapp ab Tag 2**\nDann wird das Wachstum vermutlich langsamer. E überschätzt dann wahrscheinlich deutlich. L kann auch zu hoch liegen, falls weniger als der bisherige Zuwachs pro Tag dazukommt. Keines der Modelle enthält eine Begrenzung, eigentlich bräuchte man ein anderes Modell, z. B. beschränktes Wachstum.\n\n**d) Entscheidung**\nIch plane mit **E und dem ungünstigsten Wert**, also einem Gefäß für mindestens ca. **132 mg**.\n\n- Datenpassung: entscheidet nichts, beide passen.\n- Einfachheit: L ist einfacher, das ist hier aber nicht wichtig.\n- Deutbarkeit: Ob E oder L stimmt, hängt davon ab, wie die Probe wächst. Das weiß ich nicht.\n- Zweck: Ein zu kleines Gefäß ist schlimmer als ein zu großes. E liefert die höhere Prognose, und bei knappen Nährstoffen liegt man damit erst recht auf der sicheren Seite.\n\n„Sicher“ gilt aber nur, wenn die Fehlergrenze stimmt und der Wachstumsfaktor pro Tag nie über 1,6 steigt.\n\nKippen würde die Entscheidung, wenn man weiß, dass pro Tag höchstens ein fester Betrag dazukommt (höchstens 12 mg, dann reichen 68 mg), oder wenn ein großes Gefäß ein Problem ist und spätere Messungen klar für L sprechen. Eine Messung an Tag 2 reicht dafür nicht unbedingt, denn L(2) liegt zwischen 36 und 44 und E(2) zwischen 39,2 und 51,2, das überschneidet sich.",
+   "coach": [
+    "**Auch „Modellentscheidung begründen (LK)“ ist gemeistert und gespeichert.**\n\n- **a)** $d<15$ mg stimmt, samt Grenzfall und dem Grund, warum jetzt doppelt so viel Abweichung erlaubt ist.\n- **b)** Alle Werte stimmen. Du hast gesehen, dass 2 mg Messfehler die Prognose stark verschieben, exponentiell viel stärker als linear.\n- **c)** Du hast erkannt, dass knappe Nährstoffe beiden Modellen die Grundlage nehmen können, vor allem E.\n- **d)** Die Wahl von E mit mindestens 132 mg ist gut begründet: Ein zu kleines Gefäß wäre schlimmer. Du nennst auch, unter welchen Bedingungen das gilt und was die Entscheidung kippen würde.\n\nAls Nächstes käme die Prüfungsaufgabe **„Speicher für ein Aussprachewörterbuch“** (12 Punkte). Sie läuft wie eine kleine Klausur: Du bekommst alle Teile auf einmal, bearbeitest sie allein ohne Hinweise und gibst einmal vollständig ab. Danach bewerte ich sie.\n\nMöchtest du die Prüfung jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "519660d0-85e5-57a6-a219-d0a253336649",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "519660d0-85e5-57a6-a219-d0a253336649",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4a61216-0a92-5a36-a250-0357b061a49f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4a61216-0a92-5a36-a250-0357b061a49f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Speicher für ein Aussprachewörterbuch\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nFür ein digitales Aussprachewörterbuch plant eine Redaktion den Speicherbedarf ihrer Tondateien. Zwei feste Planungsmodelle sollen bei Beginn genau $192$ und zwei Wochen später genau $300$ Megabyte ansetzen. Es geht um die gesamte Dateigröße am jeweiligen Wochenende.\n\n**A.** Entwickle ein lineares und ein exponentielles Modell für dieselbe Sammlung. Beide sollen die Planwerte treffen. Welche Annahme über die Arbeitsweise der Redaktion könnte die jeweilige Wochenregel erklären?\n\n**B.** Eine unabhängige Messung am Ende der ersten Woche ergab $242$ Megabyte mit einem Fehler von höchstens $6$ Megabyte. Die Redaktion möchte das Modell mit der kleinsten Abweichung für die Speicherplanung übernehmen. Vergleiche deine Modelle nach Messverträglichkeit, Einfachheit und Bedeutung der Parameter. Trägt die Messung den Vorschlag?\n\n**C.** Am Ende der vierten Woche stehen $448$ Megabyte zur Verfügung. Soll die Redaktion damit fest planen oder zusätzlichen Speicher vorsehen, wenn Platzmangel unbedingt vermieden werden soll? Begründe die Entscheidung und prüfe, ob sie sich bei einer verbindlichen Obergrenze von $45$ Megabyte neuer Daten pro Woche ab Ende der zweiten Woche ändert. Rechne dabei ab dem zweiten Planwert.\n\n**D.** Ohne die neue Obergrenze kann die Redaktion am Ende der dritten Woche nachmessen. Das Messgerät zeigt wegen mitgezählter Verwaltungsdaten entweder die tatsächliche Dateigröße oder einen zu großen Wert an. Bestimme, wie groß der maximale Messfehler sein darf, damit sich die beiden festen Prognosen sicher unterscheiden lassen, sofern eine davon genau eintritt. Gib eine mögliche Anzeige samt Fehlergrenze an, die nur für eines der Modelle spricht.\n\nBearbeite alle Teile allein und schick mir deine Lösung am Ende vollständig, als Text oder als gut lesbares Foto. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4a61216-0a92-5a36-a250-0357b061a49f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Modelle** (t in Wochen ab Beginn, Größe in MB)\n\n*Linear:* Zuwachs pro Woche (300 − 192)/2 = 54, also **L(t) = 192 + 54t**.\n\n*Exponentiell:* q² = 300/192 = 1,5625, also q = 1,25 und **E(t) = 192 · 1,25^t**.\n\nProbe: L(0) = E(0) = 192, L(2) = 300, E(2) = 192 · 1,5625 = 300.\n\nMögliche Annahmen:\n- L: Ein gleich großes Team nimmt jede Woche gleich viel auf (54 MB neu), und nichts wird gelöscht.\n- E: Die Wochenproduktion wächst mit dem Bestand, z. B. weil immer mehr Mitwirkende dazukommen, sodass die Sammlung jede Woche um 25 % größer wird.\n\n**B. Vergleich mit der Messung** (242 ± 6, also 236 bis 248)\n\n- Messverträglichkeit: L(1) = 246, Abweichung 4. E(1) = 240, Abweichung 2. Beide liegen im Fehlerbereich.\n- Einfachheit: L ist einfacher (fester Zuwachs, lineare Gleichung). Bei E braucht man Potenzen und zum Auflösen den Logarithmus.\n- Parameter: Bei beiden ist 192 die Anfangsgröße in MB. 54 ist der feste Zuwachs in MB pro Woche, 1,25 der Wachstumsfaktor pro Woche (+25 %).\n\n**Die Messung trägt den Vorschlag nicht.** E hat zwar die kleinere Abweichung, aber der Unterschied von 2 MB liegt innerhalb der Messunsicherheit. Die wahre Größe könnte z. B. 246 sein, dann läge L genau richtig.\n\n**C. Speicher am Ende der vierten Woche**\n\nL(4) = 408, E(4) = 192 · 1,25⁴ = 468,75.\n\n448 MB reichen bei L (40 MB übrig), bei E aber nicht (20,75 MB fehlen). Da die Daten E nicht ausschließen und Platzmangel unbedingt vermieden werden soll, sollte die Redaktion **zusätzlichen Speicher vorsehen**, mindestens 20,75 MB, also z. B. 21 MB (insgesamt 469 MB). Das deckt nur diese beiden Modelle ab. Bei noch schnellerem Wachstum könnte auch das nicht reichen.\n\n*Mit Obergrenze:* Ab Ende Woche 2 kommen höchstens 2 · 45 = 90 MB dazu, also höchstens 300 + 90 = 390 MB. Das ist kleiner als 448, **die Entscheidung ändert sich: 448 MB reichen**, mit mindestens 58 MB Reserve.\n\nDas setzt voraus, dass am Ende von Woche 2 wirklich höchstens 300 MB da sind (Planwert) und die Grenze eingehalten wird. Beide Modelle passen dann ab Woche 2 nicht mehr: L hätte 54 MB pro Woche, E sogar 75 und 93,75 MB.\n\n**D. Nachmessung am Ende der dritten Woche**\n\nL(3) = 354, E(3) = 375, Abstand 21 MB.\n\nDas Gerät zeigt nie zu wenig an, bei maximalem Fehler d also:\n- wenn L eintritt: Anzeige in [354; 354 + d]\n- wenn E eintritt: Anzeige in [375; 375 + d]\n\nDie Bereiche überschneiden sich nicht, wenn 354 + d < 375, also **d < 21 MB**. Bei d = 21 könnte die Anzeige 375 von L (21 zu viel) oder von E (exakt) stammen.\n\n*Beispiel:* Anzeige **360 MB bei höchstens 10 MB zu viel**. Die wahre Größe liegt dann zwischen 350 und 360 MB. 354 liegt darin, 375 nicht. Das spricht nur für L. Bewiesen ist L damit aber nicht für spätere Wochen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** „Speicher für ein Aussprachewörterbuch“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| **A. Modelle** | 3/3 | $L(t)=192+54t$ und $E(t)=192\\cdot1{,}25^t$ sind aus den Planwerten hergeleitet, und zu jedem passt eine eigene Annahme zur Arbeitsweise. |\n| **B. Messung** | 3/3 | Du hast gezeigt, dass die Messung kein Modell ausschließt und den Vorschlag deshalb nicht trägt. Einfachheit und Parameter sind verglichen. |\n| **C. Speicher** | 3/3 | Zusätzlicher Speicher ist mit $468{,}75>448$ MB begründet. Mit der Obergrenze sind es höchstens 390 MB, dann reicht der Platz. |\n| **D. Nachmessung** | 3/3 | $d<21$ MB ist unter Beachtung der einseitigen Abweichung hergeleitet, samt Grenzfall. Deine Anzeige $360$ MB mit höchstens $10$ MB spricht nur für L. |\n\n**Zur Musterlösung:** Dein Weg stimmt inhaltlich mit ihr überein. Als Beispiel in D nennt sie $379$ MB mit höchstens $6$ MB Fehler, was nur für E spricht. Dein Beispiel für L ist genauso gültig.\n\nBesonders gut war, dass du die Voraussetzungen deiner Aussagen genannt hast, etwa dass die 390 MB nur gelten, wenn nach Woche 2 höchstens 300 MB da sind.\n\nDamit ist in deinem aktuellen Lernbereich kein Ziel mehr offen. Möchtest du dir jetzt die nächsten Lernbereiche ansehen und einen auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f4a61216-0a92-5a36-a250-0357b061a49f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f4a61216-0a92-5a36-a250-0357b061a49f",
+      "expectedStateVersion": 46,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f4a61216-0a92-5a36-a250-0357b061a49f",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 18,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich! Zur Prüfung habe ich keine Fragen. Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die nächsten Lernbereiche, dann nehme ich den, den du empfiehlst.",
+   "coach": [
+    "Zur Auswahl standen:\n- **Wachstum und Dämpfung** (meine Empfehlung)\n- **Funktionen verbinden**\n- **Wechsel zwischen Gruppen**\n- größer gefasst: **Halbjahr Q1**, **Sekundarstufe II** oder die ganze **Mathematik**\n\nIch habe **Wachstum und Dämpfung** eingestellt. Es passt gut an deine Überlegung an, dass bei knappen Nährstoffen ein Modell mit Begrenzung nötig wäre.\n\nDein aktives Lernziel: Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren\n\nDie Frage dahinter: Wie erkennst du aus wenigen Messwerten, auf welchen Wert ein Vorgang zusteuert?\n\n**Aufgabe: Die fehlende Zeile im Wiegeprotokoll**\n\nWie viel Masse behält trocknendes Papier bei gleichbleibender Luftfeuchte auf Dauer? In drei aufeinanderfolgenden Viertelstunden verliert es $7{,}5$, $4{,}5$ und $2{,}7$ Gramm. Am Ende der ersten Viertelstunde wiegt das Papier $39{,}25$ Gramm. Die Verluste sind auf Zehntelgramm gerundet, die Wägung auf Hundertstelgramm. Nutze die Anzeigen als Modellwerte.\n\n1. Bestimme das begrenzte Zerfallsmodell in Abhängigkeit von der Zahl der Viertelstunden seit Beginn.\n2. Welche Annahme über das Trocknen machst du?\n3. Ein Randvermerk nennt $36$ Gramm als endgültige Masse. Prüfe ihn.\n\nVersuch es gern direkt. Falls dir begrenztes Wachstum noch neu ist, erkläre ich es dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-math-lk:structure:f48b5d47-136a-5e9e-8eaa-eb7506fafce5",
+       "composition:de-de-gym-sekii-math-lk:structure:c667e107-2e83-5983-a410-f1ae78e047a1",
+       "composition:de-de-gym-sekii-math-lk:structure:196d3780-a3a9-5011-b39b-5609f4de1340",
+       "composition:de-de-gym-sekii-math-lk:structure:1c2e1d12-829f-588d-83c9-14acc7fda03b",
+       "composition:de-de-gym-sekii-math-lk:structure:926b24dd-9c28-56b9-9e62-d126f9c8d2b3",
+       "composition:de-de-gym-sekii-math-lk:structure:b82ce573-cdd7-5cca-bc64-02bf6f5200fe",
+       "composition:de-de-gym-sekii-math-lk:structure:45b58180-f33e-56d6-b833-fcfed5cfaa66",
+       "composition:de-de-gym-sekii-math-lk:structure:0d0bbc62-03f5-519c-8487-e1a1cfaf0a82",
+       "composition:de-de-gym-sekii-math-lk:structure:ca710fe1-b73d-50c4-a6f9-599b334bcd6d"
+      ],
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cf48c918-f6c1-5429-8da6-14df43f2f550"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 2.4
+   }
+  }
+ ]
+}

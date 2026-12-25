@@ -1,0 +1,969 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "cadd1c25-1dc6-57c4-ba48-d555b5aedb69",
+ "label": "finding-charge-from-a-capacitor-s-current-time-graph",
+ "title": "Ladung aus der Stromkurve eines Kondensators",
+ "taskId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+ "contentSha256": "sha256:69b18ac193a5f6c805283a3bff687c75f016333dedb6e00b283cdf46a0e6d3ab",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0acb60be05cc3255227294d246099ebead18df1f0659d2265d461daa325d477b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 7,
+  "sequence": [
+   "electric-fields-and-superposition",
+   "work-and-potential-difference-between-parallel-plates",
+   "storing-energy-in-a-parallel-plate-capacitor",
+   "particles-in-longitudinal-and-transverse-electric-fields",
+   "finding-charge-from-a-capacitor-s-current-time-graph",
+   "measuring-the-magnetic-field-of-a-coil",
+   "particle-paths-in-a-magnetic-field"
+  ],
+  "leftOpen": [
+   "Lernkarten zur Ladung aus Strommessungen"
+  ],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-gk/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:3b58b48af2d8b7cfc6483f9f104cb5ee1d05d72e4e778796b1e6be7cd22c715d",
+   "sha256": "sha256:bd453e72e008bc1a636962b5ac6c1b65e4165db1b36b1d63156e640b8ba0c44a",
+   "bytes": 280938,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 54,
+   "firstGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+   "chosenBy": "backend",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+     "completed": true,
+     "turn": 57,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+     "completed": true,
+     "turn": 62,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 58,
+   "conversation": 9,
+   "stoppedAtGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 59,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:0b1f522ce2c57bee89fa38a182919cb99d38c30366bdde78ac20e666083d0610",
+    "rubricRevision": "sha256:176449f11eeec2898e7fafe215163ce277ce603cddcf5bc2ec2c633ee3f3bc02",
+    "fingerprint": "sha256:2378583e7ed4330c4c7b71e11b9857070e07adb6f2f8945ad97d442596169cb7",
+    "passedAt": "2026-12-25T17:07:12.832992Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 64,
+   "taskCoverage": 1,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:0b1f522ce2c57bee89fa38a182919cb99d38c30366bdde78ac20e666083d0610",
+    "rubricRevision": "sha256:176449f11eeec2898e7fafe215163ce277ce603cddcf5bc2ec2c633ee3f3bc02",
+    "fingerprint": "sha256:2378583e7ed4330c4c7b71e11b9857070e07adb6f2f8945ad97d442596169cb7",
+    "passedAt": "2026-12-25T17:07:12.832992Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+   "toTitle": "Kraft auf stromdurchflossene Leiter",
+   "to": {
+    "block": "measuring-the-magnetic-field-of-a-coil",
+    "unitId": "7c91de25-d641-52d7-a28e-786e44898da8"
+   },
+   "turn": 65,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 57,
+   "goalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 64,
+   "goalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 65,
+   "goalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:04:33.545Z",
+   "endedAt": "2026-12-25T17:05:14.880Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:05:15.422Z",
+   "endedAt": "2026-12-25T17:07:19.344Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0b4f2020-8486-5372-9cb9-6e59f698ac2d": "Auf- und Entladen eines Kondensators",
+  "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e": "Die Ladung aus einer Stromkurve schätzen",
+  "a0f09cc1-3aff-54dc-a1be-f19dbdf10419": "Was verrät der Strom über den alten Kamerablitz?",
+  "c6355a22-24cf-5d8b-88af-ea11711460fb": "Kraft auf stromdurchflossene Leiter",
+  "9f19b31f-a07a-5903-bab8-ba337d6088de": "Was verrät der Flug der Öltröpfchen?",
+  "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c": "Lernkarten zur Ladung aus Strommessungen"
+ },
+ "cost": {
+  "coachUsd": 0.6065,
+  "learnerUsd": 0.1288,
+  "totalUsd": 0.7353
+ },
+ "startedAt": "2026-12-25T17:04:33.545Z",
+ "finishedAt": "2026-12-25T17:07:19.344Z",
+ "transcript": [
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Verlauf der Bahn und Vorzeichen**\n\n- **Waagerecht:** In gleichen Zeitabständen kommt das Tröpfchen immer 12 mm weiter. In dieser Richtung wirkt keine Kraft, denn das Feld zeigt senkrecht nach unten. Die Bewegung ist also gleichförmig.\n- **Senkrecht:** Die Höhen 0; 0,5; 2,0; 4,5 mm verhalten sich wie 0 : 1 : 4 : 9, wachsen also mit t². Das ist eine gleichmäßig beschleunigte Bewegung aus der senkrechten Geschwindigkeit null. Sie passt dazu, dass im homogenen Feld die Kraft F = q·E überall gleich groß ist.\n- Beides zusammen ergibt eine **Parabel**.\n- **Vorzeichen:** Das Tröpfchen wird nach oben abgelenkt, das Feld zeigt nach unten. Die Kraft wirkt also entgegen der Feldrichtung, daher ist die Ladung **negativ**.\n\n**B. Prüfung der Protokollbehauptung**\n\nDie Behauptung ist **falsch**. Die Kraft steht nur an der Eintrittsstelle quer zur Flugrichtung. Danach hat die Geschwindigkeit auch einen Anteil nach oben, also in Kraftrichtung. Für die Arbeit zählt der Weg in Kraftrichtung, hier s = 4,5 mm.\n\nF = |q|·E = 1,0·10⁻¹² C · 4,0·10⁴ N/C = 4,0·10⁻⁸ N\nW = F·s = 4,0·10⁻⁸ N · 4,5·10⁻³ m = 1,8·10⁻¹⁰ J\n\n- Bewegungsenergie: **ΔE_kin = +1,8·10⁻¹⁰ J** (nimmt zu)\n- Potenzielle Energie: **ΔE_pot = −1,8·10⁻¹⁰ J** (nimmt ab)\n\nZusammenhang: Die Arbeit, die das Feld verrichtet, wird der potenziellen Energie entnommen und als Bewegungsenergie dem Tröpfchen gegeben. Da nur die Feldkraft wirkt, bleibt die Summe gleich: ΔE_kin = −ΔE_pot.\n\n**C. Gewölbtes Blech**\n\nDie Behauptung ist **falsch**. Die Elektronen kommen in der Mitte und am Rand **gleich schnell** an. Sie starten aus der Ruhe und durchlaufen überall dieselbe Spannung U, also gilt überall ½·mₑ·v² = e·U. Damit ist v = √(2eU/mₑ).\n\nDie größere Kraft in der Mitte gibt es tatsächlich, weil dieselbe Spannung dort auf einem kürzeren Abstand liegt und das Feld stärker ist. Sie wirkt aber nur auf einem kürzeren Weg. Die Arbeit (Kraft entlang des Weges zusammengenommen) ist dieselbe. Die größere Kraft bewirkt eine größere Beschleunigung und eine kürzere Flugzeit, aber keine größere Endgeschwindigkeit.\n\n**D. Zwei Beschleunigungsabschnitte**\n\nIm zweiten Abschnitt kommen e·190 V = 190 eV dazu:\n\nE_kin = 110 eV + 190 eV = **300 eV**\nE_kin = 300 · 1,60·10⁻¹⁹ J = **4,8·10⁻¹⁷ J**\nv = √(2·E_kin/mₑ) = √(2 · 4,8·10⁻¹⁷ J / 9,11·10⁻³¹ kg) = √(1,054·10¹⁴ m²/s²) ≈ **1,03·10⁷ m/s**\n\nPrüfung: Das sind etwa 3 % der Lichtgeschwindigkeit, also darf man ohne Relativitätstheorie rechnen.\n\n**E. Nötige Spannung für die Tröpfchen**\n\nEs gilt |q|·U = ½·m·v², also U = m·v²/(2|q|). Weil m und q bei allen Tröpfchen gleich sind, ist U proportional zu v²:\n\nU₂/U₁ = (v₂/v₁)² = (9,0/6,0)² = 2,25\nU₂ = 2,25 · 900 V = 2025 V ≈ **2,0 kV**\n\nLadung und Masse muss man nicht kennen, weil der Faktor m/(2|q|) in beiden Fällen derselbe ist und sich beim Teilen herauskürzt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 15 von 15 Punkten\n\n**Die Prüfungsaufgabe ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was deine Antwort zeigt |\n|---|---:|---|\n| **A** Bahn und Vorzeichen | 3 / 3 | Du hast waagerechte und senkrechte Bewegung getrennt und aus der Kraft entgegen der Feldrichtung auf eine negative Ladung geschlossen. |\n| **B** Energien | 3 / 3 | Du hast die Behauptung widerlegt, die Arbeit mit dem Weg nach oben berechnet und beide Änderungen mit $\\pm1{,}8\\cdot10^{-10}\\,\\mathrm J$ richtig verknüpft. |\n| **C** Gewölbtes Blech | 3 / 3 | Gleiche Spannung bedeutet gleiche Energie und damit gleiche Geschwindigkeit. Die größere Kraft wirkt nur auf kürzerem Weg. |\n| **D** Zwei Abschnitte | 3 / 3 | $300\\,\\mathrm{eV} = 4{,}8\\cdot10^{-17}\\,\\mathrm J$ und $v\\approx1{,}03\\cdot10^7\\,\\mathrm{m/s}$ stimmen. |\n| **E** Nötige Spannung | 3 / 3 | Du hast $U\\sim v^2$ genutzt, $2025\\,\\mathrm V$ erhalten und begründet, warum sich Ladung und Masse herauskürzen. |\n\n**Zur Musterlösung:** Sie geht im Kern denselben Weg. In A argumentiert sie mit den immer größeren Höhenzuwächsen (0,5; 1,5; 2,5 mm), du mit dem Verhältnis 0 : 1 : 4 : 9. Beides ist richtig. Bemerkenswert an B: Die potenzielle Energie **sinkt**, obwohl das Tröpfchen **steigt**, denn hier geht es um die elektrische Energie und nicht um die Höhe.\n\nAls Nächstes steht **„Auf- und Entladen eines Kondensators“** an.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+      "expectedStateVersion": 31,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 14
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Auf- und Entladen eines Kondensators\n\nEin Klingelknopf leuchtet noch kurz nach, weil ein Kondensator Energie gespeichert hat. Wir schauen uns an, was dabei mit dem Strom passiert.\n\n**Stell dir vor:** Eine Spannungsquelle, ein Widerstand und ein leerer Kondensator liegen hintereinander in einem Stromkreis. Du schließt den Schalter, und der Kondensator lädt sich auf.\n\n**Was vermutest du:** Bleibt der Ladestrom gleich, wird er stärker oder schwächer? Und warum?\n\nEine erste Idee reicht, sie muss nicht stimmen. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir es zusammen an einem Beispiel durch. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c6355a22-24cf-5d8b-88af-ea11711460fb"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Strom wird mit der Zeit schwächer. Auf dem Kondensator sammelt sich Ladung, dadurch steigt seine Spannung und wirkt der Quelle entgegen, sodass für den Widerstand immer weniger Spannung übrig bleibt.",
+   "coach": [
+    "Genau, das passt. Die Kette ist vollständig: Mehr Ladung bedeutet mehr Spannung am Kondensator, für den Widerstand bleibt weniger übrig, und wegen \\(I = U_R/R\\) sinkt damit der Strom.\n\n**Jetzt andersherum:** Der Kondensator ist geladen, Platte a ist positiv. Nun wird die Quelle durch einen Draht ersetzt, und der Kondensator entlädt sich über den Widerstand. Ein Strom **zu** Platte a zählt positiv.\n\nIn den ersten \\(4\\,\\mathrm{ms}\\) verliert Platte a netto \\(12\\,\\mathrm{\\mu C}\\).\n\n1. Wie groß ist der mittlere Strom in dieser Zeit, und was sagt sein Vorzeichen aus?\n2. Wie verändert sich der Betrag des Stroms danach beim weiteren Entladen, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Ladung auf Platte a nimmt ab, also ist ΔQ = −12 µC.\nI = ΔQ/Δt = (−12 · 10⁻⁶ C) / (4 · 10⁻³ s) = −3 · 10⁻³ A = −3 mA.\nDas Minuszeichen heißt, dass der Strom von Platte a wegfließt, also entgegengesetzt zur Richtung beim Laden.\n\n2. Der Betrag wird immer kleiner. Mit der abfließenden Ladung sinkt die Kondensatorspannung (U = Q/C). Ohne Quelle liegt genau diese Spannung am Widerstand, also ist |I| = U_C/R. Weniger Ladung bedeutet damit weniger Strom, und die Ladung fließt immer langsamer ab. Der Strom nähert sich null, ich glaube exponentiell.",
+   "coach": [
+    "Alles richtig: Rechnung, Vorzeichen und Begründung. Auch deine Vermutung stimmt, der Strom klingt exponentiell ab.\n\n**Letzter Schritt: Was bestimmen die Bauteile?**\n\nZwei Kondensatoren sind jeweils auf \\(6\\,\\mathrm{V}\\) geladen und werden über einen Widerstand entladen:\n\n| | Widerstand | Kapazität |\n|---|---|---|\n| Aufbau A | \\(2\\,\\mathrm{k\\Omega}\\) | \\(500\\,\\mathrm{\\mu F}\\) |\n| Aufbau B | \\(6\\,\\mathrm{k\\Omega}\\) | \\(250\\,\\mathrm{\\mu F}\\) |\n\n1. Bei welchem Aufbau ist der Betrag des Anfangsstroms größer, und um welchen Faktor?\n2. Bei welchem Aufbau dauert es länger, bis der Strom auf denselben Bruchteil seines jeweiligen Anfangswerts gefallen ist? Berechne dafür die Zeitkonstanten.\n3. Erkläre kurz, warum die Kapazität bei der einen Frage eine Rolle spielt und bei der anderen nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anfangsstrom**\nDirekt am Anfang liegt die volle Kondensatorspannung von 6 V am Widerstand, also |I₀| = U₀/R.\nA: 6 V / 2000 Ω = 3 mA\nB: 6 V / 6000 Ω = 1 mA\nBei A ist der Anfangsstrom 3-mal so groß.\n\n**2. Zeitkonstanten**\nτ = R · C\nA: 2000 Ω · 500 · 10⁻⁶ F = 1,0 s\nB: 6000 Ω · 250 · 10⁻⁶ F = 1,5 s\nBei B dauert es länger, um den Faktor 1,5. Nach einer Zeit τ ist der Strom jeweils auf etwa 37 % seines Anfangswerts gefallen, bei A also nach 1,0 s und bei B nach 1,5 s.\n\n**3. Rolle der Kapazität**\nDer Anfangsstrom hängt nur davon ab, welche Spannung am Anfang am Widerstand liegt und wie groß dieser ist. Die Spannung ist bei beiden 6 V, deshalb spielt C dort keine Rolle.\nWie lange das Entladen dauert, hängt auch davon ab, wie viel Ladung abfließen muss, und das ist Q = C · U. A speichert 3 mC und B nur 1,5 mC. A hat also doppelt so viel Ladung, aber den dreifachen Strom, und ist deshalb trotzdem schneller.",
+   "coach": [
+    "Sehr gut, das sitzt. Nach meiner Einschätzung beherrschst du **„Auf- und Entladen eines Kondensators“**, und das Ziel ist jetzt als gemeistert gespeichert.\n\n- **Laden und Entladen:** Du hast den abnehmenden Strom beide Male sauber über die Spannung am Widerstand begründet.\n- **Mittlerer Strom:** −3 mA stimmt, auch die Deutung des Vorzeichens.\n- **Bauteile:** Anfangsströme und Zeitkonstanten sind richtig. Stark ist dein Vergleich bei Frage 3: A muss doppelt so viel Ladung loswerden, hat aber den dreifachen Anfangsstrom und ist deshalb schneller.\n\nAls Nächstes käme **„Die Ladung aus einer Stromkurve schätzen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum Kondensator?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Ergebnis zum Kondensator ist gespeichert. Wenn du wiederkommst, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn eine Sitzung gilt nur 24 Stunden.\n\nSchöne Weihnachtstage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Ladung aus einer Stromkurve schätzen\n\nStell dir eine Fotofalle vor, also eine Kamera im Wald, die von allein auslöst. Zum Prüfen entlädt sich ihr Blitzkondensator über einen festen Widerstand. Aufgezeichnet wird nur die Stromstärke. Platte a ist anfangs positiv geladen, und Strom zu a zählt positiv.\n\n| Zeit in s | 0 | 5 | 10 | 15 |\n|---|---:|---:|---:|---:|\n| Stromstärke in mA | −12,0 | −8,0 | −5,3 | −3,6 |\n\nDie spannende Frage ist: **Wie viel Ladung war anfangs auf der Platte, wenn man nur den Strom gemessen hat?**\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Frühere Gespräche kann ich nicht sehen.\n\nFalls nicht, starte mit deiner ersten Idee: **Wo steckt die Ladung in einem Diagramm, das die Stromstärke über der Zeit zeigt?** Du darfst gern raten. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c6355a22-24cf-5d8b-88af-ea11711460fb"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Ladung steckt in der Fläche zwischen der Stromkurve und der Zeitachse, weil Ladung ja Strom mal Zeit ist (Q = I · t). Weil der Strom sich hier ändert, müsste man die Fläche wohl stückweise schätzen. Kannst du mir das an einem Beispiel zeigen?",
+   "coach": [
+    "Deine Idee stimmt: Die Ladung steckt in der Fläche zwischen Kurve und Zeitachse. Und weil sich der Strom ändert, gilt Q = I · t immer nur näherungsweise für kurze Abschnitte: ΔQ ≈ I · Δt.\n\n**Beispiel mit anderen Zahlen** (Platte a anfangs positiv, Strom zu a zählt positiv):\n\n| Zeit in s | 0 | 2 | 4 |\n|---|---:|---:|---:|\n| Stromstärke in mA | −10,0 | −6,0 | −3,6 |\n\nIm Diagramm liegen die Punkte **unter** der Zeitachse und rücken mit der Zeit näher an sie heran.\n\n**Stückweise schätzen:** Verbinde benachbarte Punkte mit geraden Strecken. So entsteht in jedem Abschnitt ein Trapez. Seine Fläche ist der Mittelwert der beiden Ströme mal die Zeitdauer. Dabei gilt 1 mA · 1 s = 1 mC.\n\n- 0 bis 2 s: (10,0 + 6,0) / 2 mA · 2 s = 16,0 mC\n- 2 bis 4 s: (6,0 + 3,6) / 2 mA · 2 s = 9,6 mC\n\n**Vorzeichen:** Die Fläche liegt unter der Achse und zählt deshalb negativ. Die Ladung auf a ändert sich bis 4 s also um etwa **ΔQ ≈ −25,6 mC**. Die Platte *verliert* diese Ladung.\n\n**Jetzt du, mit den Daten der Fotofalle:**\n\n| Zeit in s | 0 | 5 | 10 | 15 |\n|---|---:|---:|---:|---:|\n| Stromstärke in mA | −12,0 | −8,0 | −5,3 | −3,6 |\n\n1. Zeichne die Stromkurve und schick mir am besten ein Foto davon.\n2. Schätze, wie sich die Ladung auf a bis 15 s ändert.\n3. Ist dein Ergebnis schon die Anfangsladung der Platte? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich gerade nicht schicken, deshalb beschreibe ich meine Skizze: t-Achse von 0 bis 15 s, I-Achse nach unten bis −12 mA, Punkte bei (0 | −12), (5 | −8), (10 | −5,3) und (15 | −3,6). Die Kurve liegt ganz unter der Achse und nähert sich ihr immer flacher an.\n\n**2. Schätzung mit Trapezen:**\n- 0 bis 5 s: (12,0 + 8,0)/2 mA · 5 s = 50,0 mC\n- 5 bis 10 s: (8,0 + 5,3)/2 mA · 5 s = 33,25 mC\n- 10 bis 15 s: (5,3 + 3,6)/2 mA · 5 s = 22,25 mC\n\nZusammen sind das 105,5 mC. Weil die Fläche unter der Achse liegt, ist **ΔQ ≈ −106 mC**.\n\nKurze Kontrolle: Der Betrag muss zwischen 3,6 mA · 15 s = 54 mC und 12 mA · 15 s = 180 mC liegen, das passt. Weil die Kurve durchhängt, liegen die geraden Strecken etwas weiter von der Achse weg als die Kurve. Der Betrag ist also wahrscheinlich ein bisschen zu groß.\n\n**3.** Nein, das ist noch nicht die Anfangsladung. Bei 15 s fließen noch 3,6 mA, also ist noch Ladung auf der Platte. Die 106 mC sind nur das, was bis dahin abgeflossen ist. Die Anfangsladung muss größer sein.\n\nIch habe noch eine Vermutung: Der Strom sinkt alle 5 s auf etwa 2/3. Wenn das so weitergeht, werden auch die Flächen jedes Mal auf 2/3 kleiner (ungefähr 14,8 + 9,9 + …). Dann käme noch etwa 2 · 22 mC ≈ 44 mC dazu, und die Anfangsladung wäre rund 150 mC. Darf man das so fortsetzen?",
+   "coach": [
+    "Deine Lösung stimmt. Die drei Trapeze sind richtig berechnet, und deine Begründung, warum der Betrag etwas zu groß ausfällt, ist sehr gut. Du hast auch richtig erkannt, dass die Restladung noch fehlt.\n\n**Zu deiner Frage:** Ja, man darf so fortsetzen, wenn der Strom in *gleich langen* Zeitabschnitten immer ungefähr um denselben Faktor sinkt. Das ist das Kennzeichen eines exponentiellen Abfalls. Die Fortsetzung ist dann eine begründete Annahme, aber nicht gemessen. Deine Rechnung mit rund 150 mC passt dazu.\n\nOb du das selbst beurteilen kannst, zeigt sich am besten an neuen Daten. Zwei andere Kondensatoren werden entladen (Platte a wieder anfangs positiv):\n\n| Zeit in s | 0 | 3 | 6 | 9 |\n|---|---:|---:|---:|---:|\n| Messreihe A, I in mA | −20,0 | −14,0 | −9,8 | −6,9 |\n| Messreihe B, I in mA | −20,0 | −15,0 | −10,0 | −5,0 |\n\n1. Bei welcher Messreihe ist eine exponentielle Fortsetzung plausibel? Begründe mit den Messwerten.\n2. Schätze für diese Reihe die Anfangsladung auf a.\n3. Was kannst du bei der anderen Reihe trotzdem über die Anfangsladung sagen, und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Reihe passt?**\nIch vergleiche jeweils die Quotienten aufeinanderfolgender Werte (gleiche Abstände von 3 s):\n- A: 14,0/20,0 = 0,70; 9,8/14,0 = 0,70; 6,9/9,8 ≈ 0,70\n- B: 15/20 = 0,75; 10/15 ≈ 0,67; 5/10 = 0,50\n\nBei **A** ist der Faktor praktisch konstant, also ist eine exponentielle Fortsetzung plausibel. Bei B wird der Faktor immer kleiner. Dort sinkt der Strom stattdessen um gleiche Beträge (5 mA je 3 s), also linear.\n\n**2. Anfangsladung bei A**\nTrapeze:\n- 0 bis 3 s: (20,0 + 14,0)/2 · 3 = 51,0 mC\n- 3 bis 6 s: (14,0 + 9,8)/2 · 3 = 35,7 mC\n- 6 bis 9 s: (9,8 + 6,9)/2 · 3 = 25,05 mC\n\nGemessen sind das zusammen etwa 111,8 mC.\n\nFür den Rest werden die Flächen jedes Mal mit 0,7 multipliziert: 25,05 · (0,7 + 0,7² + …) = 25,05 · 0,7/0,3 ≈ 58,5 mC.\n\nInsgesamt sind das etwa 170 mC. Der Strom zu a ist negativ, die Ladung fließt also von a ab. Wenn a am Ende ungeladen ist, war **Q₀ ≈ +170 mC**. Wegen der geraden Trapezseiten ist das eher ein bisschen zu groß.\n\n**3. Reihe B**\n- 0 bis 3 s: 17,5 · 3 = 52,5 mC\n- 3 bis 6 s: 12,5 · 3 = 37,5 mC\n- 6 bis 9 s: 7,5 · 3 = 22,5 mC\n\nZusammen sind das 112,5 mC. Man kann sagen, dass am Anfang **mindestens etwa 112,5 mC** auf a waren, sofern der Strom zwischen den Messpunkten glatt verläuft und später nicht die Richtung wechselt.\n\nDen genauen Wert kann man nicht angeben, weil bei 9 s noch 5 mA fließen und wir nicht wissen, wie es weitergeht. Falls es linear weitergeht, wäre der Strom bei 12 s null. Dann kämen 7,5 mC dazu, also 120 mC insgesamt. Das ist aber nur eine Annahme.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark, alles richtig.** Nach meiner Einschätzung beherrschst du das Lernziel „Die Ladung aus einer Stromkurve schätzen“ jetzt, und das ist **gespeichert**.\n\n- **Reihe A und B:** Du hast die Fortsetzung mit den Faktoren begründet und bei B richtig erkannt, dass der Strom linear abnimmt.\n- **Anfangsladung bei A:** Die rund 170 mC stimmen, ebenso das Vorzeichen und dein Hinweis, dass die Trapeze etwas zu viel liefern.\n- **Reihe B:** Du hast sauber getrennt zwischen dem, was die Messung zeigt (mindestens etwa 112,5 mC), und dem, was nur eine Annahme ist (120 mC bei linearer Fortsetzung).\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du zum Beispiel mit der Prüfungsaufgabe „Was verrät der Strom über den alten Kamerablitz?“ weitermachen oder mit „Kraft auf stromdurchflossene Leiter“.\n\n**Wollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zur Stromkurve?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a0f09cc1-3aff-54dc-a1be-f19dbdf10419"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 34,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, eine Prüfung. Hier ist sie vollständig.\n\nDein aktives Lernziel: Was verrät der Strom über den alten Kamerablitz?\n\n**Höchstpunktzahl: 15.** Bearbeite alle Teile allein und gib sie in **einer vollständigen Abgabe** ab. Vorher gebe ich keine Hinweise und prüfe keine Teilergebnisse. Bewertet wird danach.\n\n---\n\n**A.** Im Theaterfundus prüft eine Technikerin die Kondensatoren alter Kamerablitze. Platte a ist immer die positive Platte, und Strom zu a zählt positiv. Der erste Kondensator entlädt sich über einen festen Widerstand, dabei sinkt die Ladung auf a in 4,0 s von +84 mC auf +60 mC. Bestimme die mittlere Stromstärke in dieser Zeit mit Vorzeichen. Ein Kollege hält sie für positiv, weil a die ganze Zeit positiv geladen ist. Prüfe seine Begründung. War der Strom zu Beginn dieser 4,0 s stärker oder schwächer als der Mittelwert? Begründe.\n\n**B.** Den zweiten Kondensator lädt eine Quelle mit 20 V über einen Widerstand von 2,5 kΩ. Als nur noch +1,4 mA fließen, ersetzt die Technikerin die Quelle durch einen Draht. Der Kollege erwartet, dass auch danach nur ein schwacher Strom fließt, weil vorher kaum noch Strom floss. Prüfe seine Erwartung. Sage dazu die Stromstärke unmittelbar nach dem Umschalten mit Vorzeichen voraus.\n\n**C.** Den dritten und den vierten Kondensator, beide zuerst leer, lädt sie nacheinander mit 24 V, jeden über einen eigenen Widerstand. Beim dritten sinkt der Strom in 9,0 s von anfangs 8,0 mA auf rund 37 % davon, beim vierten in 54 s von anfangs 4,0 mA auf rund 14 % davon. Bestimme beide Kapazitäten. Der Kollege meint, nach dem vollständigen Aufladen sitze im dritten mehr Ladung, weil dort der stärkere Strom floss. Prüfe das.\n\n**D.** Der fünfte Kondensator entlädt sich über einen festen Widerstand, und der Strom wird ständig schwächer. Gespeichert sind nur diese Stromstärken:\n\n| Zeit in s | 0 | 2 | 4 | 8 | 12 |\n|---|---:|---:|---:|---:|---:|\n| Stromstärke in mA | −10,0 | −9,1 | −8,2 | −6,7 | −5,5 |\n\nZeichne die Stromkurve oder beschreibe ihren Verlauf. Schätze damit, wie sich die Ladung auf a in diesen 12 s geändert hat. Zwischen welchen beiden Werten liegt der Verlust?\n\n**E.** Zur Aufzeichnung aus D steht auf dem Prüfzettel: „Zu Beginn saßen 10,0 mA · 12 s = 120 mC auf a.“ Prüfe den Eintrag, indem du die Anfangsladung selbst schätzt. Begründe deine Annahmen mit den Messwerten und sage, wie sicher dein Ergebnis ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a0f09cc1-3aff-54dc-a1be-f19dbdf10419"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a0f09cc1-3aff-54dc-a1be-f19dbdf10419"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c6355a22-24cf-5d8b-88af-ea11711460fb"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe\n\n## A. Mittlere Stromstärke\n\n**Rechnung:** I = ΔQ/Δt = (60 mC − 84 mC) / 4,0 s = **−6,0 mA**\n\n**Zum Kollegen:** Seine Begründung stimmt nicht. Das Vorzeichen des Stroms hängt nicht davon ab, ob a positiv geladen ist, sondern davon, ob die Ladung auf a zu- oder abnimmt. Sie nimmt ab, also ist der Strom negativ.\n\n**Zu Beginn:** Der Strom war betragsmäßig **stärker** als 6,0 mA. Am Anfang ist mehr Ladung auf a, damit ist die Spannung größer (U = Q/C) und auch der Strom (I = U/R). Danach wird er immer schwächer, der Mittelwert liegt also zwischen Anfangs- und Endwert.\n\n## B. Umschalten\n\n- Spannung am Widerstand vor dem Umschalten: 2,5 kΩ · 1,4 mA = 3,5 V\n- Spannung am Kondensator: 20 V − 3,5 V = 16,5 V\n- Direkt nach dem Umschalten liegt diese Spannung am Widerstand, weil sich die Ladung nicht sprunghaft ändert: I = −16,5 V / 2,5 kΩ = **−6,6 mA**\n\nDie Erwartung des Kollegen ist **falsch**. Vorher floss wenig Strom, *weil* der Kondensator schon fast voll war und die Quellenspannung fast ausgeglichen hat. Ohne Quelle treibt die große Kondensatorspannung den Strom allein, in umgekehrter Richtung.\n\n## C. Kapazitäten\n\nIch nutze I₀ = U/R und τ = R·C. Nach t = τ ist der Strom auf etwa 37 % gesunken, nach 2τ auf etwa 14 % (0,37² ≈ 0,14).\n\n- **Dritter:** R = 24 V / 8,0 mA = 3,0 kΩ; τ = 9,0 s; C = 9,0 s / 3,0 kΩ = **3,0 mF**\n- **Vierter:** R = 24 V / 4,0 mA = 6,0 kΩ; 2τ = 54 s, also τ = 27 s; C = 27 s / 6,0 kΩ = **4,5 mF**\n\n**Zum Kollegen:** Q = C·U ergibt beim dritten 72 mC und beim vierten 108 mC. Er hat **unrecht**, im vierten sitzt mehr Ladung. Der Anfangsstrom hängt nur vom Widerstand ab. Die Ladung ist die ganze Fläche unter der Kurve, und beim vierten fließt der Strom viel länger.\n\n## D. Ladungsänderung in 12 s\n\n**Verlauf:** Die Kurve liegt unter der t-Achse. Sie beginnt bei −10,0 mA, steigt zur Achse hin an und wird dabei immer flacher. Bei 12 s ist sie bei −5,5 mA.\n\n**Trapeze** (die Abschnitte sind erst 2 s, dann 4 s lang):\n- 0 bis 2 s: 9,55 mA · 2 s = 19,1 mC\n- 2 bis 4 s: 8,65 mA · 2 s = 17,3 mC\n- 4 bis 8 s: 7,45 mA · 4 s = 29,8 mC\n- 8 bis 12 s: 6,1 mA · 4 s = 24,4 mC\n\nDie Summe ist 90,6 mC, also **ΔQ ≈ −91 mC**.\n\n**Grenzen für den Verlust** (der Betrag des Stroms fällt ständig):\n- mindestens, mit dem jeweils rechten Wert: 18,2 + 16,4 + 26,8 + 22,0 = **83,4 mC**\n- höchstens, mit dem jeweils linken Wert: 20,0 + 18,2 + 32,8 + 26,8 = **97,8 mC**\n\n## E. Prüfzettel\n\nDer Eintrag ist **falsch**. 10,0 mA · 12 s setzt voraus, dass der Strom 12 s lang gleich stark bleibt und a danach leer ist. Er sinkt aber, und bei 12 s fließen noch 5,5 mA.\n\n**Faktoren in gleichen Abständen von 4 s:**\n- 8,2 / 10,0 = 0,820\n- 6,7 / 8,2 ≈ 0,817\n- 5,5 / 6,7 ≈ 0,821\n\nDer Faktor ist praktisch konstant, deshalb nehme ich an, dass der Strom exponentiell weiter abfällt.\n\n**Restladung nach 12 s:** 24,4 mC · (0,82 + 0,82² + …) = 24,4 mC · 0,82/0,18 ≈ 111 mC\n\n**Anfangsladung:** 90,6 mC + 111 mC, also **Q₀ ≈ +200 mC**\n\n**Kontrolle:** Aus e^(−4 s/τ) = 0,82 folgt τ ≈ 20 s, und Q₀ = I₀·τ = 10 mA · 20 s ≈ 200 mC. Das passt.\n\n**Wie sicher?** Sicher ist nur, dass mindestens etwa 83 mC auf a waren. Die 200 mC hängen davon ab, dass der Widerstand gleich bleibt, der Abfall so weitergeht und a am Ende leer ist. Mehr als die Hälfte davon ist nicht gemessen. Schon ein Faktor von 0,81 oder 0,83 statt 0,82 verschiebt das Ergebnis auf etwa 195 bzw. 210 mC. Ich würde also „rund 200 mC, geschätzt“ auf den Zettel schreiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 15 von 15 Punkten\n\nNach meiner Bewertung hast du „Was verrät der Strom über den alten Kamerablitz?“ gemeistert, und das ist **gespeichert**. Zum Bestehen waren 12,5 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** Mittlere Stromstärke | 3/3 | −6,0 mA, Vorzeichen aus der *Änderung* der Ladung begründet, stärkerer Anfangsstrom erklärt |\n| **B** Umschalten | 3/3 | Aus 3,5 V am Widerstand auf 16,5 V am Kondensator geschlossen, −6,6 mA mit Vorzeichen |\n| **C** Kapazitäten | 3/3 | 3,0 mF und 4,5 mF, zwei Zeitkonstanten erkannt, Kollege mit 72 mC gegen 108 mC widerlegt |\n| **D** Ladungsänderung | 3/3 | Verlauf beschrieben, ungleiche Abschnitte beachtet, −91 mC, Grenzen 83,4 und 97,8 mC |\n| **E** Prüfzettel | 3/3 | Rund 200 mC mit geprüftem konstanten Faktor, Annahmen klar von Messwerten getrennt |\n\n**Zwei Anmerkungen ohne Punktabzug:**\n- In C schreibst du, der Anfangsstrom hänge nur vom Widerstand ab. Genauer ist I₀ = U/R. Er hängt also nur deshalb allein vom Widerstand ab, weil beide mit denselben 24 V geladen werden.\n- In E geht die Musterlösung einen kürzeren Weg: Nach 12 s fließen noch 55 % des Anfangsstroms, also sind auch noch 55 % der Anfangsladung da. Die abgeflossenen 90,6 mC sind dann 45 %, und 90,6 mC / 0,45 ≈ 201 mC. Dein Weg und deine Kontrolle mit τ führen zum selben Ergebnis. Deine Überlegung, wie empfindlich das Ergebnis auf den Faktor reagiert, ging über das Verlangte hinaus.\n\nAls Nächstes kommt **„Kraft auf stromdurchflossene Leiter“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+      "expectedStateVersion": 36,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 18.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,948 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "79e98b87-9568-5df6-83dd-58be6ad7a5a3",
+ "label": "instantaneous-induced-emf",
+ "title": "Die momentane Induktionsspannung",
+ "taskId": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+ "contentSha256": "sha256:44cecc3cc03fccbe6a31e6d1cd5fbf15fc05f4395c98c9dade226ab9b4622da0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2fe33613c71f18999bbe04df047413124fa0defa0cd9503ae5a7f743a4ebb897"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 17,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "total-momentum-during-a-collision",
+   "instantaneous-induced-emf",
+   "self-induction-and-energy-stored-in-a-coil",
+   "limits-of-the-simple-harmonic-model-of-a-pendulum",
+   "damping-and-resonance",
+   "a-trolley-on-a-spring-and-a-circuit-oscillating-in-step",
+   "a-wave-as-a-function-of-position-and-time",
+   "notes-produced-by-a-stretched-string"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 97,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q2-lk/autopilot/walk-autopilot-transcript-97.json",
+   "finalSha256": "sha256:71819edfe97e6fa794f9166dc4728dedef33dde277f4250cc060389ea7b3c70f",
+   "sha256": "sha256:2e114009db1eed1445026f8d83543e21b9d5d54c169dbe4e2bfb35f79836451d",
+   "bytes": 316631,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 191,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+   "chosenBy": "backend",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f658da5e1c76a9d8ebbad6704e74d33b58679b7d2ed2208bd3273fb8ec920818",
+    "rubricRevision": "sha256:b9817792732298a78051f613181b940dbd9b7d9bf5dc7946f4b04035f9b239b5",
+    "fingerprint": "sha256:2d91005db3597a809d790842c58aca0d79a19a2485a8f4ecb139820de7be3977",
+    "passedAt": "2026-12-25T18:17:51.281909Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 22,
+   "taskCoverage": 1,
+   "handedInTurn": 23,
+   "evaluatedInTurn": 23,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 23,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 23,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f658da5e1c76a9d8ebbad6704e74d33b58679b7d2ed2208bd3273fb8ec920818",
+    "rubricRevision": "sha256:b9817792732298a78051f613181b940dbd9b7d9bf5dc7946f4b04035f9b239b5",
+    "fingerprint": "sha256:2d91005db3597a809d790842c58aca0d79a19a2485a8f4ecb139820de7be3977",
+    "passedAt": "2026-12-25T18:17:51.281909Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "37f28bc4-def2-57cf-a06b-191dfd228205",
+   "toTitle": "Selbstinduktion und Induktivität",
+   "to": {
+    "block": "self-induction-and-energy-stored-in-a-coil",
+    "unitId": "b610f256-e38f-5525-9d94-4cfd9bdbaaf2"
+   },
+   "turn": 23,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "37f28bc4-def2-57cf-a06b-191dfd228205",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:14:57.666Z",
+   "endedAt": "2026-12-25T18:15:43.563Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:15:44.866Z",
+   "endedAt": "2026-12-25T18:17:57.120Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d18d4190-ddc1-5181-b1b6-e79947b737c2": "Induktionsgesetz in Ableitungsform anwenden",
+  "4f164ff4-dc86-5d59-9a24-04bf6d29394a": "Was verrät die Spannung im Windgenerator?",
+  "37f28bc4-def2-57cf-a06b-191dfd228205": "Selbstinduktion und Induktivität",
+  "a2fe6bb2-47e6-549b-89f6-925dbc2d154b": "Was lässt sich beim Kuppeln aus den Impulsen lesen?",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2"
+ },
+ "cost": {
+  "coachUsd": 0.6179,
+  "learnerUsd": 0.1354,
+  "totalUsd": 0.7533
+ },
+ "startedAt": "2026-12-25T18:14:57.666Z",
+ "finishedAt": "2026-12-25T18:17:57.120Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Meldung beim markierten Zeitpunkt**\n\nAus dp₁/dt = F_res,1 folgt, dass die Kraft auf den ersten Wagen die Steigung der Tangente ist:\n\nF₁ = (172 − 268) kg·m/s / (0,54 s − 0,42 s) = −96 / 0,12 N = **−800 N**\n\nAblesefehler: Jede Höhe hat ±5, die Differenz liegt im ungünstigsten Fall also zwischen −106 und −86 kg·m/s. Damit liegt F₁ zwischen **−883 N und −717 N** (etwa −800 ± 83 N).\n\nFür das Paar heben sich die Kupplungskräfte nach Newton III auf. Die resultierende äußere Kraft ist deshalb die Summe der beiden resultierenden Kräfte auf die Wagen:\n\nF = F₁ + 105 N = **−695 N**, möglicher Bereich **−778 N bis −612 N**\n\nDie westwärts gerichtete Kraft liegt also zwischen 612 N und 778 N. Die Schwelle von 685 N liegt in diesem Bereich. **Die Meldung ist nicht sicher fällig.** Der Schätzwert 695 N liegt zwar darüber, die Ablesung lässt aber auch Werte darunter zu. Dabei nehme ich die +105 N als exakt an und die Tangente als richtig gezeichnet.\n\n**B. Nur äußere Kräfte?**\n\nF₁ und F₂ sind hier die äußeren Kräfte auf die Wagen, K die Kraft vom ersten auf den zweiten Wagen.\n\n- dp₁/dt = F₁ − K\n- dp₂/dt = F₂ + K (Newton III: die Gegenkraft −K wirkt in jedem Moment auf Wagen 1)\n\nAddiert: dp_ges/dt = F₁ + F₂\n\nIntegriert über die Kontaktzeit: **Δp_ges = ∫(F₁ + F₂) dt**\n\nJa, das geht, auch ohne K zu kennen. Voraussetzungen sind feste Massen, ein Inertialsystem und dass die äußeren Kräfte über die ganze Kontaktzeit bekannt sind (Verlauf oder Mittelwert).\n\nFür einen einzelnen Wagen geht das nicht, denn dort ist Δp₁ = ∫(F₁ − K) dt. Die Kupplung kann den Impuls eines Wagens stark vergrößern oder verkleinern. Was sie dem einen durch ihre Kraft zuführt, entzieht sie aber dem anderen. Sie verteilt den Impuls nur um.\n\n**C. Kräfte aus dem Modell**\n\nF = Δp/Δt auf jedem geraden Stück:\n\n- 0,00 bis 0,18 s: (326 − 326)/0,18 = **0 N**\n- 0,18 bis 0,46 s: (270 − 326)/0,28 = **−200 N** (200 N nach Westen)\n- 0,46 bis 0,81 s: (291 − 270)/0,35 = **+60 N** (60 N nach Osten)\n\nAn den Knicken bei 0,18 s und 0,46 s springt die Kraft im Modell, dort ist sie nicht festgelegt.\n\nProbe: 0 − 56 + 21 = −35 = 291 − 326. Passt.\n\nWären nur die vier Punkte gemessen, wären 0 N, −200 N und +60 N nur die **mittleren** Kräfte in den drei Abschnitten. Wann welche Momentankraft wirkte, wüsste man nicht. Auch im ersten Abschnitt könnte p_ges zwischendurch geschwankt haben.\n\n**D. Protokoll**\n\nAus zwei gleichen Werten folgt nur Δp_ges = ∫F dt = 0.\n\n*Kraft in beide Richtungen:* Das Argument ist falsch. Gegenbeispiel: erst +100 N für 1 s, dann −100 N für 1 s. Der Impuls steigt um 100 kg·m/s und fällt wieder auf den Anfangswert. Er war also nicht fortlaufend erhalten.\n\n*Kraft ohne Sprünge und immer F ≤ 0:* Hier stimmt der Schluss. Angenommen, zu irgendeinem Zeitpunkt wäre F < 0. Ohne Sprünge bliebe F dann auch in einer kleinen Zeitspanne darum negativ, und das Integral bekäme einen negativen Beitrag. Ausgleichen kann ihn nichts, weil F nie positiv ist. Das widerspricht ∫F dt = 0. Also ist F im ganzen Zeitraum null und p_ges konstant.\n\n*Unterschied:* Bei wechselndem Vorzeichen können sich Beiträge gegenseitig aufheben, bei einem festen Vorzeichen nicht. Die Bedingung „ohne Sprünge“ sorgt dafür, dass die Kraft nirgends nur in einem einzelnen Zeitpunkt von null abweicht. Die beiden Messwerte allein reichen also nicht, erst mit dem Zusatzwissen über die Kraft folgt die Erhaltung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du „Was lässt sich beim Kuppeln aus den Impulsen lesen?“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | $-800\\,\\mathrm N$ mit Bereich, den zweiten Wagen einbezogen und richtig geschlossen: Die Meldung ist nicht sicher fällig. |\n| **B** | 3/3 | $\\Delta p_\\text{ges}=\\int(F_1+F_2)\\,\\mathrm dt$ aus beiden Einzelbilanzen hergeleitet und die Wirkung der Kupplung auf einen einzelnen Wagen gedeutet. |\n| **C** | 3/3 | $0$, $-200$ und $+60\\,\\mathrm N$ den richtigen Zeitabschnitten zugeordnet. Aus vier Messpunkten folgen nur mittlere Kräfte. |\n| **D** | 3/3 | Gegenbeispiel für wechselnde Richtung und schlüssiger Beweis für die einseitige Kraft. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein.\n- In **A** ist der entscheidende Punkt, dass der Schätzwert von 695 N die Schwelle zwar überschreitet, aber auch 612 N möglich sind.\n- In **D** folgt wie bei dir: Weil die Kraft keine Sprünge macht, war sie sogar durchgehend null.\n\nAls Nächstes sind **10 Lernkarten** fällig. Danach folgt das Thema „Induktionsgesetz in Ableitungsform anwenden“.\n\nWollen wir mit den Lernkarten weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 10,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **10 Lernkarten** fällig. Übe sie jetzt in der Kartenansicht und melde dich danach, dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 10,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "37f28bc4-def2-57cf-a06b-191dfd228205"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-q2",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe in der Kartenansicht erst eine der Karten geübt und bewertet. Ich würde jetzt gern mit dem Lernziel weitermachen.",
+   "coach": [
+    "Klar, die übrigen Karten kannst du auch später üben.\n\n**Dein aktives Lernziel: Induktionsgesetz in Ableitungsform anwenden**\n\nDie Leitfrage ist, wie groß die Induktionsspannung **in genau einem Augenblick** ist. Die mittlere Spannung $-N\\cdot\\Delta\\Phi/\\Delta t$ sagt nur etwas über ein ganzes Zeitintervall. Probier dazu diese Aufgabe:\n\n**Eine Windung oder die ganze Wicklung?**\n\nAn einem Fahrraddynamo mit $315$ gleichartigen Windungen wurde der Fluss je Windung für ein kurzes Zeitfenster modelliert. Mit der dimensionslosen Zeit $x=t/(6\\,\\mathrm{ms})$ gilt\n\n$$\\Phi=(0{,}84-0{,}21x^2)\\,\\mathrm{mWb}\\quad\\text{für } -1<x<1.$$\n\nDas Messgerät ist passend zum positiven Wicklungssinn gepolt.\n\n1. Gib den Spannungsverlauf an.\n2. Vergleiche die Spannungen bei $x=-0{,}5$ und $x=+0{,}5$, obwohl die Flusswerte dort gleich sind.\n\nSchreib deinen Rechenweg und eine kurze Begründung auf, auch erste Ideen sind willkommen. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "37f28bc4-def2-57cf-a06b-191dfd228205"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Spannungsverlauf**\n\nIch nehme U(t) = −N · dΦ/dt. Weil Φ von x abhängt und x = t/(6 ms) ist, brauche ich die Kettenregel:\n\ndΦ/dt = dΦ/dx · dx/dt = (−0,42x mWb) · 1/(6 ms) = −0,07x V (mWb/ms ergibt V)\n\nU = −315 · (−0,07x V) = **22,05 V · x** für −1 < x < 1\n\nIn Abhängigkeit von t ist das U(t) = 22,05 V · t/(6 ms), also eine Gerade durch den Ursprung.\n\n**2. Vergleich**\n\n- x = −0,5 (t = −3 ms): U ≈ −11,0 V\n- x = +0,5 (t = +3 ms): U ≈ +11,0 V\n\nDer Fluss ist beide Male gleich: (0,84 − 0,21 · 0,25) mWb = 0,7875 mWb. Die Spannungen sind gleich groß, haben aber entgegengesetzte Vorzeichen.\n\n**Begründung:** Die Spannung hängt nicht davon ab, wie groß der Fluss gerade ist, sondern wie schnell und in welche Richtung er sich ändert. Bei x = −0,5 nimmt der Fluss noch zu, also ist U wegen des Minuszeichens negativ. Bei x = +0,5 nimmt er gleich schnell ab, also ist U positiv.\n\n**Kurze Prüfung:** Bei x = 0 ist der Fluss maximal und U = 0, das passt. Die 315 gehört dazu, weil sich die Spannungen aller Windungen addieren. Eine Windung allein hätte nur 0,035 V bei x = 0,5.",
+   "coach": [
+    "**Alles richtig, damit ist diese Aufgabe gelöst.**\n\n- Du hast mit der Kettenregel nach der physikalischen Zeit abgeleitet, und die Einheit $\\mathrm{mWb/ms}=\\mathrm V$ stimmt.\n- $U=22{,}05\\,\\mathrm V\\cdot x$ ist korrekt, also rund $\\mp 11{,}0\\,\\mathrm V$ bei $x=\\mp 0{,}5$.\n- Deine Begründung trifft den Kern: Entscheidend ist die Steigung des Flusses, nicht sein Wert.\n\nFür das ganze Lernziel fehlt noch etwas:\n\n- **Rotierende Spule:** den sinusförmigen Spannungsverlauf herleiten und deuten, mit Scheitelspannung und Drehfrequenz.\n- **Rückwärts denken:** aus einer gegebenen Spannung auf den Fluss schließen.\n\nWollen wir als Nächstes mit einer Aufgabe zur rotierenden Spule weitermachen? Du kannst vorher auch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die Dynamo-Aufgabe hast du sauber gelöst.\n\nDas Lernziel ist noch offen und deshalb nicht als beherrscht gespeichert. Beim nächsten Mal starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Sag mir dann kurz, dass du die Dynamo-Aufgabe schon gelöst hast, denn in einem neuen Gespräch sehe ich deine Rechnung nicht. Weiter geht es mit der rotierenden Spule.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **9 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du zurück bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "37f28bc4-def2-57cf-a06b-191dfd228205"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "physics-q2",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 9,
+    "storedRatings": 9,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Induktionsgesetz in Ableitungsform anwenden\n\nDie Leitfrage der Einheit ist: **Was verrät die Spannung im Windgenerator?** Heute geht es darum, wie aus dem Verlauf des magnetischen Flusses die Spannung in jedem einzelnen Moment wird:\n\n$$U_\\text{ind}(t)=-N\\cdot\\frac{\\mathrm d\\Phi(t)}{\\mathrm dt}$$\n\nDabei ist $\\Phi$ der Fluss **je Windung** und $N$ die Windungszahl. Es zählt also, wie schnell sich der Fluss gerade ändert, nicht wie groß er ist.\n\n**Eine Windung oder die ganze Wicklung?**\n\nAn einem Fahrraddynamo mit $315$ gleichartigen Windungen wurde der Fluss je Windung für ein kurzes Zeitfenster modelliert. Mit der dimensionslosen Zeit $x=t/(6\\,\\mathrm{ms})$ gilt\n\n$$\\Phi=(0{,}84-0{,}21x^2)\\,\\mathrm{mWb}\\qquad\\text{für } -1<x<1.$$\n\nDas Messgerät ist passend zum positiven Wicklungssinn gepolt.\n\n1. Gib den Spannungsverlauf an.\n2. Vergleiche die Spannungen bei $x=-0{,}5$ und $x=+0{,}5$, obwohl die Flusswerte dort gleich sind. Erkläre den Unterschied.\n\nProbier es einfach, auch ein erster Ansatz hilft. Wenn du lieber zuerst ein erklärtes Beispiel möchtest oder etwas unklar ist, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "37f28bc4-def2-57cf-a06b-191dfd228205"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Spannungsverlauf**\n\nIch leite nach t ab. Wegen x = t/6 ms kommt durch die Kettenregel noch der Faktor 1/(6 ms) dazu:\n\ndΦ/dt = dΦ/dx · dx/dt = (−0,42x mWb) / (6 ms) = −0,07x Wb/s = −0,07x V\n\nU_ind = −N · dΦ/dt = −315 · (−0,07x V) = **22,05 V · x**\n\nMit der Zeit geschrieben: U_ind(t) = 22,05 V · t/(6 ms), gültig für −6 ms < t < 6 ms. Die Spannung steigt also linear an.\n\n**2. Vergleich**\n\n- x = −0,5 (t = −3 ms): U ≈ −11,0 V\n- x = +0,5 (t = +3 ms): U ≈ +11,0 V\n\nDie Flusswerte sind beide gleich: Φ = 0,84 − 0,21 · 0,25 ≈ 0,79 mWb. Die Spannung hängt aber nicht vom Wert des Flusses ab, sondern von seiner Änderungsrate. Bei x = −0,5 nimmt der Fluss gerade zu (dΦ/dt > 0), deshalb ist U negativ. Bei x = +0,5 nimmt er gleich schnell ab, deshalb ist U positiv. Der Betrag ist gleich, nur das Vorzeichen ist umgekehrt.\n\nKurze Probe: Bei x = 0 ist der Fluss maximal, die Steigung also null, und damit auch U = 0. Das passt zur Formel.",
+   "coach": [
+    "Alles richtig, diese Aufgabe ist gelöst. 👍\n\n- **Ableitung:** Du hast nach der physikalischen Zeit abgeleitet, den Faktor $1/(6\\,\\mathrm{ms})$ mitgenommen und mit $315$ Windungen multipliziert. $U_\\text{ind}(t)=22{,}05\\,\\mathrm V\\cdot t/(6\\,\\mathrm{ms})$ stimmt.\n- **Deutung:** Du hast klar getrennt zwischen dem Wert des Flusses und seiner Änderungsrate. Gleicher Fluss, aber entgegengesetzte Steigung ergibt entgegengesetzte Spannung.\n\nFür das ganze Lernziel fehlt noch etwas: vor allem die **rotierende Spule** wie im Windgenerator, und danach der **Rückweg** von der Spannung zum Fluss.\n\nWollen wir mit der rotierenden Spule weitermachen? Du kannst auch vorher noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Die rotierende Spule im Windgenerator**\n\nEine Spule mit $N=200$ Windungen und der Windungsfläche $A=30\\,\\mathrm{cm^2}$ dreht sich gleichmäßig in einem homogenen Magnetfeld. Die Drehachse liegt in der Windungsebene quer zum Feld. Bei $t=0$ zeigt die Flächennormale in Feldrichtung. Das Messgerät ist passend zum positiven Wicklungssinn gepolt.\n\nAm Messgerät liest man ab:\n- Die größte positive Spannung beträgt $6{,}0\\,\\mathrm V$.\n- Von diesem positiven Scheitel bis zum nächsten negativen Scheitel vergehen $25\\,\\mathrm{ms}$.\n\n1. Stelle $\\Phi(t)$ je Windung mit $B$, $A$ und $\\omega$ auf und leite daraus $U_\\text{ind}(t)$ her.\n2. Bestimme $\\omega$ und die Flussdichte $B$.\n3. Wie groß ist der Fluss in dem Moment, in dem die Spannung ihren größten Betrag hat? Begründe das.\n4. Die Spule dreht sich nun doppelt so schnell. Was ändert sich am Spannungsverlauf, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Fluss und Spannung**\n\nDie Flächennormale dreht sich mit dem Winkel α = ωt gegen das Feld, bei t = 0 ist α = 0. Damit gilt je Windung:\n\nΦ(t) = B · A · cos(ωt)\n\nBeim Ableiten kommt durch die Kettenregel der Faktor ω dazu: dΦ/dt = −B·A·ω·sin(ωt)\n\nU_ind(t) = −N · dΦ/dt = **N·B·A·ω·sin(ωt)**\n\n**2. ω und B**\n\nVom positiven zum nächsten negativen Scheitel ist es eine halbe Periode, also T = 50 ms.\n\nω = 2π/T = 2π/0,050 s ≈ **126 s⁻¹**\n\nDer Scheitelwert ist Û = N·B·A·ω, und A = 30 cm² = 3,0·10⁻³ m².\n\nB = Û/(N·A·ω) = 6,0 V / (200 · 3,0·10⁻³ m² · 126 s⁻¹) ≈ **0,080 T = 80 mT**\n\nProbe: 200 · 0,080 · 0,003 · 125,7 ≈ 6,03 V, passt.\n\n**3. Fluss bei größtem Spannungsbetrag**\n\nDer Betrag ist am größten, wenn sin(ωt) = ±1 ist. Dann ist cos(ωt) = 0, also **Φ = 0**. Die Spule steht dann so, dass die Normale senkrecht zum Feld ist, die Feldlinien laufen also parallel zur Spulenfläche. In diesem Moment geht zwar kein Fluss durch die Spule, er ändert sich aber am schnellsten (die cos-Kurve ist im Nulldurchgang am steilsten).\n\n**4. Doppelte Drehgeschwindigkeit**\n\nω wird zu 2ω:\n- Die Periode halbiert sich von 50 ms auf 25 ms, die Frequenz steigt von 20 Hz auf 40 Hz.\n- Der Scheitelwert verdoppelt sich von 6,0 V auf 12 V, weil Û proportional zu ω ist.\n\nDer maximale Fluss B·A bleibt gleich. Er wird aber in der halben Zeit durchlaufen, deshalb ist die Änderungsrate doppelt so groß. Neuer Verlauf: U(t) = 12 V · sin(251 s⁻¹ · t)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind richtig, auch diese Aufgabe ist damit gelöst.\n\n- **Herleitung:** Ansatz, innere Ableitung und Vorzeichen stimmen.\n- **Werte:** Du hast die halbe Periode richtig erkannt und kommst auf $\\omega\\approx126\\,\\mathrm{s^{-1}}$ und $B\\approx80\\,\\mathrm{mT}$.\n- **Deutung:** Die Spannung ist am größten, wenn der Fluss null ist, weil er sich dann am schnellsten ändert.\n- **Doppelte Drehgeschwindigkeit:** Die halbe Periode und die doppelte Scheitelspannung hast du gut begründet.\n\nFürs ganze Lernziel bleibt noch ein letzter Block: der **Rückweg** von der Spannung zum Fluss, ein **Fluss aus mehreren Anteilen** und die **Umpolung des Messgeräts**. Das passt in eine einzige Aufgabe.\n\nWollen wir die angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Die Prüfspule mit $N=150$ Windungen**\n\nDas Messgerät ist zunächst passend zum positiven Wicklungssinn gepolt. $\\Phi$ ist der Fluss je Windung.\n\n**A) Von der Spannung zum Fluss**\nZu Beginn ist $\\Phi=-0{,}05\\,\\mathrm{mWb}$. Dann zeigt das Messgerät:\n- $20\\,\\mathrm{ms}$ lang konstant $-1{,}2\\,\\mathrm V$,\n- danach $10\\,\\mathrm{ms}$ lang $0\\,\\mathrm V$.\n\nBestimme den Fluss am Ende und beschreibe, wie er in beiden Abschnitten verläuft. Begründe das.\n\n**B) Fluss aus zwei Anteilen**\nIn einem zweiten Versuch gilt\n\n$$\\Phi(t)=0{,}40\\,\\mathrm{mWb}\\cdot\\cos(\\omega t)+0{,}050\\,\\mathrm{mWb}\\cdot\\sin(3\\omega t),\\qquad \\omega=100\\,\\mathrm{s^{-1}}.$$\n\nBestimme $U_\\text{ind}(t)$ und die Spannung bei $t=0$.\n\n**C) Vertauschte Anschlüsse**\nNun werden die beiden Anschlüsse des Messgeräts vertauscht, sonst bleibt alles gleich. Was zeigt es im ersten Abschnitt von A an, und wie lautet dann der Term aus B? Ändert sich dadurch auch der Fluss?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Von der Spannung zum Fluss**\n\nAus U = −N · dΦ/dt folgt dΦ/dt = −U/N, also ist ΔΦ = −U · Δt / N, solange U konstant ist.\n\n- **Abschnitt 1 (0 bis 20 ms):** ΔΦ = −(−1,2 V) · 0,020 s / 150 = 1,6·10⁻⁴ Wb = +0,16 mWb. Der Fluss steigt **linear** von −0,05 mWb auf +0,11 mWb, weil die Spannung konstant ist und damit auch die Änderungsrate (+8 mWb/s). Bei t = 6,25 ms geht er durch null.\n- **Abschnitt 2 (20 bis 30 ms):** U = 0, also dΦ/dt = 0. Der Fluss **bleibt konstant** bei 0,11 mWb. Er ist also nicht null, er ändert sich nur nicht.\n\n**Fluss am Ende: +0,11 mWb**\n\nProbe: −150 · 0,16 mWb / 20 ms = −1,2 V, passt.\n\n**B) Fluss aus zwei Anteilen**\n\nIch leite jeden Summanden einzeln ab, mit der inneren Ableitung ω bzw. 3ω:\n\ndΦ/dt = −0,40 mWb · 100 s⁻¹ · sin(ωt) + 0,050 mWb · 300 s⁻¹ · cos(3ωt)\n= −40 mWb/s · sin(ωt) + 15 mWb/s · cos(3ωt)\n\nMit −150 multipliziert:\n\n**U_ind(t) = 6,0 V · sin(ωt) − 2,25 V · cos(3ωt)**\n\nBei t = 0 ist sin = 0 und cos = 1, also **U_ind(0) = −2,25 V**.\n\nDer zweite Anteil ist beim Fluss nur 1/8 so groß wie der erste, bei der Spannung aber 3/8. Das liegt daran, dass er sich dreimal so schnell ändert.\n\n**C) Vertauschte Anschlüsse**\n\nDas Messgerät zeigt jetzt überall das umgekehrte Vorzeichen:\n\n- Im ersten Abschnitt von A: **+1,2 V**\n- Term aus B: **U(t) = −6,0 V · sin(ωt) + 2,25 V · cos(3ωt)**, bei t = 0 also +2,25 V\n\nDer **Fluss ändert sich dadurch nicht**. Er hängt nur vom Magnetfeld, der Spule und dem festgelegten Wicklungssinn ab. Vertauscht wird nur, wie das Messgerät die Spannung abgreift. Wer dann aus der Anzeige den Fluss zurückrechnet, muss U = +N · dΦ/dt verwenden, sonst bekäme er fälschlich einen fallenden Fluss.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Richtig gelöst, alle drei Teile stimmen. Nach meiner Einschätzung beherrschst du damit das Lernziel **„Induktionsgesetz in Ableitungsform anwenden“**, und es ist so gespeichert. 🎉\n\n- **Rückweg:** Du hast den Fluss aus der Spannung bestimmt, mit linearem Anstieg und anschließend konstantem Wert. Gut erkannt: $U=0$ heißt nicht $\\Phi=0$.\n- **Zwei Anteile:** Du hast summandenweise abgeleitet, den Faktor $3\\omega$ beachtet und erklärt, warum der schnellere Anteil in der Spannung stärker hervortritt.\n- **Umpolung:** Das Vorzeichen der Anzeige kehrt sich um, der Fluss bleibt gleich. Dein Hinweis zum Zurückrechnen ist genau richtig.\n\nAls Nächstes wäre die Prüfungsaufgabe **„Was verrät die Spannung im Windgenerator?“** dran (12 Punkte). Die bearbeitest du allein und gibst sie einmal vollständig ab, ohne Hilfen zwischendurch.\n\nIst es okay, damit weiterzumachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was verrät die Spannung im Windgenerator?\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n**A.** Im Windgenerator erfasst eine unbelastete Wicklung mit $145$ gleichartigen Windungen ein ungleichmäßiges Feld. Ihr Fluss je Windung ist\n\n$$\\Phi(t)=0{,}72\\,\\mathrm{mWb}\\,\\sin(\\omega t)+0{,}09\\,\\mathrm{mWb}\\,\\sin(2\\omega t)$$\n\nmit $\\omega=38\\,\\mathrm{s^{-1}}$. Bestimme für ein zum positiven Wicklungssinn gepoltes Messgerät die momentane Spannung als Funktion der Zeit. Welches Vorzeichen hat die Spannung bei $t=0$, und warum?\n\n**B.** Ein zweiter Rotor ist eine ebene Spule, die sich gleichmäßig in einem homogenen Feld dreht. Die Drehachse liegt in der Windungsebene und steht senkrecht zum Feld. Stelle den Fluss $\\Phi(t)$ je Windung als Term auf und leite daraus einen Term für die Scheitelspannung her. Den Zeitnullpunkt darfst du selbst wählen. Das Spannungsprotokoll nennt einen positiven Scheitel bei $13\\,\\mathrm{ms}$ und den unmittelbar folgenden negativen bei $57\\,\\mathrm{ms}$. Die Scheitelspannung beträgt $3{,}85\\,\\mathrm V$. Erschließe die magnetische Flussdichte für $187$ Windungen mit je $0{,}0022\\,\\mathrm{m^2}$ Fläche. Begründe, welche Zeitspanne du für eine Umdrehung verwendest. Du kannst $\\pi\\approx3{,}142$ verwenden.\n\n**C.** Eine weitere Wicklung mit $165$ Windungen liefert im Modell erst $+3{,}3\\,\\mathrm V$ für $16\\,\\mathrm{ms}$, unmittelbar darauf $-1{,}65\\,\\mathrm V$ für $26\\,\\mathrm{ms}$. Die Polung bleibt gleich. Rekonstruiere für die Zeitachse von links nach rechts einen möglichen Flussverlauf je Windung, der keine Sprünge macht. Gib auch die Höhen an den drei Abschnittsgrenzen an. Eine Beschreibung genügt. Lässt sich die Anfangshöhe so wählen, dass der Fluss am Ende zum Ausgangswert zurückkehrt? Begründe.\n\n**D.** Eine Werkstatt lässt eine Spule wie in Teil B rotieren und möchte den Augenblick des größten positiven Flusses markieren. Sie will die Markierung beim positiven Scheitel der Anzeige setzen. Die Anschlüsse des Messgeräts sind hier gegenüber Teil A vertauscht. Skizziere oder beschreibe die Anzeige für eine volle Umdrehung, die beim größten positiven Fluss beginnt. Prüfe damit den Vorschlag und gib mit Begründung ein Merkmal der Anzeige an, das den gesuchten Augenblick eindeutig trifft. Gilt es auch bei doppelter Drehfrequenz?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Spannung der ersten Wicklung**\n\nIch leite summandenweise ab, mit den inneren Ableitungen ω und 2ω:\n\ndΦ/dt = 0,72 mWb · 38 s⁻¹ · cos(ωt) + 0,09 mWb · 76 s⁻¹ · cos(2ωt)\n= 27,36 mWb/s · cos(ωt) + 6,84 mWb/s · cos(2ωt)\n\nMit U = −N · dΦ/dt und N = 145:\n\n**U(t) = −3,97 V · cos(38 s⁻¹ · t) − 0,99 V · cos(76 s⁻¹ · t)**\n\nBei t = 0 sind beide Kosinus gleich 1, also U(0) ≈ **−4,96 V**. Das Vorzeichen ist **negativ**, weil beide Flussanteile dort gerade zunehmen (dΦ/dt > 0) und im Induktionsgesetz ein Minus steht. Der Fluss selbst ist in diesem Moment null.\n\n**B. Zweiter Rotor**\n\nIch wähle t = 0 so, dass die Flächennormale in Feldrichtung zeigt:\n\nΦ(t) = B · A · cos(ωt)\nU(t) = −N · dΦ/dt = N·B·A·ω · sin(ωt), also **Û = N·B·A·ω**\n\nVom positiven Scheitel zum unmittelbar folgenden negativen vergeht eine **halbe** Umdrehung, weil der Sinus dabei von +1 auf −1 geht. Also ist T/2 = 57 ms − 13 ms = 44 ms und **T = 88 ms**.\n\nω = 2π/T = 6,284 / 0,088 s ≈ 71,4 s⁻¹\n\nB = Û/(N·A·ω) = 3,85 V / (187 · 0,0022 m² · 71,4 s⁻¹) = 3,85 V / 29,38 m²/s ≈ **0,131 T**\n\n**C. Flussverlauf der dritten Wicklung**\n\nEs gilt dΦ/dt = −U/N, bei konstanter Spannung also ΔΦ = −U·Δt/N.\n\n- Abschnitt 1 (0 bis 16 ms): ΔΦ = −3,3 V · 0,016 s / 165 = −0,32 mWb\n- Abschnitt 2 (16 bis 42 ms): ΔΦ = +1,65 V · 0,026 s / 165 = +0,26 mWb\n\nIch wähle als Anfangshöhe Φ₀ = 0. Die Höhen an den drei Grenzen sind dann:\n\n| t | Φ |\n|---|---|\n| 0 ms | 0 |\n| 16 ms | −0,32 mWb |\n| 42 ms | −0,06 mWb |\n\nDer Fluss fällt zuerst linear (−20 mWb/s) und steigt dann linear, aber nur halb so steil (+10 mWb/s). Bei 16 ms hat er einen Knick, aber keinen Sprung.\n\n**Rückkehr zum Ausgangswert: nicht möglich.** Die Gesamtänderung ist −0,32 mWb + 0,26 mWb = −0,06 mWb, unabhängig von Φ₀. Eine andere Anfangshöhe verschiebt nur den ganzen Verlauf nach oben oder unten.\n\n**D. Markierung in der Werkstatt**\n\nDer Start liegt beim größten positiven Fluss, also Φ = B·A·cos(ωt). Wegen der vertauschten Anschlüsse zeigt das Gerät\n\nU_Anzeige = +N · dΦ/dt = **−Û · sin(ωt)**\n\nVerlauf für eine Umdrehung:\n\n| t | Anzeige | Fluss |\n|---|---|---|\n| 0 | 0, von + nach − | größter positiver |\n| T/4 | −Û (negativer Scheitel) | 0 |\n| T/2 | 0, von − nach + | größter negativer |\n| 3T/4 | +Û (positiver Scheitel) | 0 |\n| T | 0, von + nach − | größter positiver |\n\n**Der Vorschlag ist falsch.** Beim positiven Scheitel ist der Fluss null, er nimmt dort nur am schnellsten zu. Die Markierung käme eine Viertelperiode zu früh.\n\n**Richtiges Merkmal:** der **Nulldurchgang der Anzeige von Plus nach Minus**. Null allein reicht nicht, denn dann ist der Fluss nur extremal, also größter positiver oder größter negativer. Davor ist die Anzeige positiv, der Fluss nimmt also zu (bei dieser Polung). Danach ist sie negativ, der Fluss nimmt ab. Das ist genau ein Maximum.\n\n**Bei doppelter Drehfrequenz** gilt das Merkmal weiterhin. Û verdoppelt sich und T halbiert sich, aber die Zuordnung zwischen Nulldurchgang, Richtung des Vorzeichenwechsels und Flussmaximum bleibt gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** 🎉 Nach meiner Einschätzung beherrschst du dieses Lernziel, **„Was verrät die Spannung im Windgenerator?“**, und es ist so gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | Beide Anteile mit $\\omega$ und $2\\omega$ abgeleitet, mit $145$ Windungen multipliziert, $U(0)\\approx-4{,}96\\,\\mathrm V$. Das Vorzeichen hast du mit dem anfangs steigenden Fluss begründet. |\n| **B** | 3 / 3 | $\\hat U=NBA\\omega$ hergeleitet, die halbe Umdrehung erkannt ($T=88\\,\\mathrm{ms}$), $B\\approx0{,}131\\,\\mathrm T$. |\n| **C** | 3 / 3 | Verlauf mit $0\\to-0{,}32\\to-0{,}06\\,\\mathrm{mWb}$ richtig. Die Kurve schließt sich für keine Anfangshöhe. |\n| **D** | 3 / 3 | Anzeige für eine Umdrehung angegeben, den Vorschlag widerlegt, den Nulldurchgang von Plus nach Minus gefunden und auf die doppelte Frequenz übertragen. |\n\n**Zur Musterlösung:** Sie geht denselben Weg und kommt auf dieselben Ergebnisse. Stark war in D dein Hinweis, dass „Anzeige null“ allein nicht reicht, weil das auch beim kleinsten Fluss passiert. Erst die Richtung des Vorzeichenwechsels macht den Zeitpunkt eindeutig.\n\nAls Nächstes käme **„Selbstinduktion und Induktivität“**: Was passiert, wenn der sich ändernde Fluss vom Strom der Spule selbst stammt?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37f28bc4-def2-57cf-a06b-191dfd228205",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37f28bc4-def2-57cf-a06b-191dfd228205",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 15.9
+   }
+  }
+ ]
+}

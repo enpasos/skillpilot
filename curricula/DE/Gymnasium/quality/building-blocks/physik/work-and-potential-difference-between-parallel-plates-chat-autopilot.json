@@ -1,0 +1,699 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "26ac87c3-2aee-5144-b969-176dfef45ece",
+ "label": "work-and-potential-difference-between-parallel-plates",
+ "title": "Arbeit und Spannung im Plattenfeld",
+ "taskId": "b856ec38-fea0-5494-ac4b-c5ab54e25951",
+ "contentSha256": "sha256:150e72f6504981d6a2d7d92f88aca5e8075058f12e77ca57f891717bec6c5b7e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0acb60be05cc3255227294d246099ebead18df1f0659d2265d461daa325d477b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 7,
+  "sequence": [
+   "electric-fields-and-superposition",
+   "work-and-potential-difference-between-parallel-plates",
+   "storing-energy-in-a-parallel-plate-capacitor",
+   "particles-in-longitudinal-and-transverse-electric-fields",
+   "finding-charge-from-a-capacitor-s-current-time-graph",
+   "measuring-the-magnetic-field-of-a-coil",
+   "particle-paths-in-a-magnetic-field"
+  ],
+  "leftOpen": [
+   "Lernkarten zur Ladung aus Strommessungen"
+  ],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-gk/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:3b58b48af2d8b7cfc6483f9f104cb5ee1d05d72e4e778796b1e6be7cd22c715d",
+   "sha256": "sha256:bd453e72e008bc1a636962b5ac6c1b65e4165db1b36b1d63156e640b8ba0c44a",
+   "bytes": 280938,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 15,
+   "firstGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+   "chosenBy": "backend",
+   "startedInTurn": 14
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b856ec38-fea0-5494-ac4b-c5ab54e25951",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0436a3c2faf17b3ab285c5844088eb920bcaff3585237965413705f9af266fb3",
+    "rubricRevision": "sha256:e95f99f6076fc1a7576faf42aec178f5bb2f34940fad7bd8b90e9dc5ed1f73a0",
+    "fingerprint": "sha256:520b4d307bebd811c490d8bf5f32a6efb72bd892526e8a694bce1fdb8163dc13",
+    "passedAt": "2026-12-25T16:58:13.406551Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0436a3c2faf17b3ab285c5844088eb920bcaff3585237965413705f9af266fb3",
+    "rubricRevision": "sha256:e95f99f6076fc1a7576faf42aec178f5bb2f34940fad7bd8b90e9dc5ed1f73a0",
+    "fingerprint": "sha256:520b4d307bebd811c490d8bf5f32a6efb72bd892526e8a694bce1fdb8163dc13",
+    "passedAt": "2026-12-25T16:58:13.406551Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+   "toTitle": "Elektrische Leitfähigkeit von Stoffen untersuchen",
+   "to": {
+    "outside": true
+   },
+   "turn": 22,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 14,
+   "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "b856ec38-fea0-5494-ac4b-c5ab54e25951",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:56:40.152Z",
+   "endedAt": "2026-12-25T16:57:03.998Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:57:04.568Z",
+   "endedAt": "2026-12-25T16:58:18.581Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1730c01d-8c85-57df-b031-c11e2a0511b1": "Arbeit, Spannung und Potenzial im E-Feld",
+  "b856ec38-fea0-5494-ac4b-c5ab54e25951": "Welche Einträge fehlen im Flugprotokoll?",
+  "baa2bf3c-798a-5ec3-a667-031bf062d96c": "Elektrische Leitfähigkeit von Stoffen untersuchen",
+  "e7e55310-0f96-5da5-812d-ecbc1025b756": "Welche Kraft meldet die Feldsonde?"
+ },
+ "cost": {
+  "coachUsd": 0.4009,
+  "learnerUsd": 0.0864,
+  "totalUsd": 0.4873
+ },
+ "startedAt": "2026-12-25T16:56:40.152Z",
+ "finishedAt": "2026-12-25T16:58:18.581Z",
+ "transcript": [
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Abstand und Vorzeichen**\n\nFeld bei 28 mm:\nE₁ = F / |q| = 1080 nN / 7,5 nC = 144 N/C\n\nAußerhalb der Kugel laufen die Feldlinien radial und gleichmäßig in alle Richtungen. Dieselbe Anzahl Linien verteilt sich auf eine Kugelfläche 4πr², die mit r² wächst. Die Liniendichte und damit E nehmen also mit 1/r² ab:\n\n144 / 64 = (r / 28 mm)² = 2,25, also r / 28 mm = 1,5 und **r = 42 mm**\n\nProbe: 144 N/C / 1,5² = 64 N/C ✓\n\n**Vorzeichen:** Die negative Probeladung wird nach außen gedrückt, also abgestoßen. Die **Kugel ist negativ** geladen. Das Feld zeigt radial nach innen, entgegen der Kraft auf die negative Probe.\n\n**B. Konstruktion in P**\n\nIch setze P = (0 | 0), rechts und oben sind positiv. Die positive Kugel liegt bei (−4 | −3), die negative bei (4 | −3). Beide sind 5 Ortskästchen von P entfernt.\n\n- **Beitrag der positiven Kugel** (von ihr weg, also nach rechts oben): 65 / 13 = 5 Pfeilkästchen. Der Pfeil beginnt in P und endet bei (4 | 3).\n- **Beitrag der negativen Kugel** (zu ihr hin, also nach rechts unten): 130 / 13 = 10 Pfeilkästchen. Der Pfeil beginnt in P und endet bei (8 | −6).\n- **Gesamtfeld** (Diagonale des Parallelogramms): Der Pfeil beginnt in P und endet bei (4 | 3) + (8 | −6) = **(12 | −3)**.\n\nE = 13 N/C · √(12² + 3²) = 13 · √153 N/C ≈ **161 N/C**, nach rechts und etwas nach unten (etwa 14° unter der Waagerechten).\n\n- Kraft auf eine **positive** Probe: in Feldrichtung (12 rechts, 3 unten).\n- Kraft auf eine **negative** Probe: entgegengesetzt (12 links, 3 oben).\n\n**C. Elektron bei H und K**\n\n- **Bei H:** Das Feld zeigt tangential steil nach links oben. Die Kraft auf das Elektron zeigt entgegengesetzt, also steil nach rechts unten.\n- **Bei K:** Das Feld zeigt fast waagerecht nach links, die Kraft also fast waagerecht nach rechts. Weil die Linien dort weiter auseinander liegen, ist das Feld schwächer und die Kraft auf dasselbe Elektron (F = e · E) **kleiner als bei H**.\n\n**Die Vorhersage ist falsch.** Eine Feldlinie zeigt die Richtung der Kraft an jedem Ort, sie ist keine Flugbahn. Das Elektron fliegt bei H nach rechts, also schon nicht entlang der Linie. Die Kraft nach rechts unten lenkt es nach unten ab, weg von der Linie nach links oben. Es läuft also nicht auf ihr bis K.\n\n**D. Metallhülle (Beschreibung, Querschnitt als Kreis)**\n\n- **Ladungen:** Die Elektronen werden entgegen dem Feld nach links verschoben. Die **linke Seite ist negativ (− − −)**, die **rechte positiv (+ + +)**, insgesamt bleibt die Hülle ungeladen. Ganz oben und unten ist die Ladungsdichte etwa null.\n- **Außen, weit weg:** parallele, gleich weit entfernte Linien nach rechts.\n- **Außen, nahe der Hülle:** Die von links kommenden Linien biegen zur Hülle hin und **enden senkrecht** auf der linken, negativen Seite. Rechts **beginnen** Linien senkrecht auf der positiven Seite und gehen nach rechts wieder in parallele Linien über. Die Linien weiter oben und unten laufen leicht gebogen an der Hülle vorbei. Das Bild ist oben und unten spiegelgleich.\n- **In der Wand und im Hohlraum:** keine Linien, E = 0.\n\n**Schutz:** Ja, die Hülle schützt den Messpunkt. Die Elektronen verschieben sich so lange, bis das Feld der Ladungen links (−) und rechts (+) das äußere Feld im Metall genau aufhebt. Bei einer geschlossenen Hülle ohne Ladung im Hohlraum ist dann auch innen E = 0.\n\n**Zeichenregeln:**\n1. Linien treffen senkrecht auf die Metalloberfläche. Ein schräges Streifen wie im Entwurf würde die Elektronen längs der Oberfläche weiter verschieben, es wäre noch kein Gleichgewicht.\n2. Linien kreuzen sich nicht.\n\n**E. Spitze oder Wölbung**\n\n- Spitze: 7 / 0,30 mm² ≈ 23,3 Linien je mm²\n- Wölbung: 14 / 1,20 mm² ≈ 11,7 Linien je mm²\n\nEntscheidend ist nicht die Anzahl der Linien, sondern die **Anzahl pro Fläche**. An der Spitze ist die Dichte doppelt so groß. Bei gleicher Zeichenregel ist dort also das Feld und damit die Kraft auf dieselbe Probe **doppelt so groß**. **Die Empfehlung ist falsch.** Für eine möglichst kleine Kraft sollte man die breite Wölbung wählen.\n\n**Kraftrichtung** auf eine positive Probe an der positiven Spitze: **von der Spitze weg**, senkrecht zur Metalloberfläche nach außen (an der äußersten Stelle in Verlängerung der Spitze).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten** (Bestehensgrenze 12,5). Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | 144 N/C aus der Kraft je Ladung, 42 mm über die auf r² wachsende Kugelfläche, negative Kugel begründet |\n| **B** | 3/3 | Beide Pfeile in P mit 5 und 10 Kästchen, Gesamtfeld (12 rechts, 3 unten), entgegengesetzte Kräfte |\n| **C** | 3/3 | Bahnvorhersage mit Flugrichtung und Kraft widerlegt, Kräfte bei H und K nach Richtung und Stärke verglichen |\n| **D** | 3/3 | Linien senkrecht an der Oberfläche, Wand und Hohlraum feldfrei, Ladungsvorzeichen, Abschirmung begründet, zwei Regeln |\n| **E** | 3/3 | Linien je Fläche verglichen (Faktor 2), Empfehlung korrigiert, Kraft senkrecht von der Oberfläche weg |\n\n**Zum Vergleich mit der Musterlösung:** Deine Lösungswege stimmen inhaltlich mit ihr überein. Zusätzlich hast du in B den Gesamtbetrag (ca. 161 N/C) berechnet, obwohl er nicht verlangt war.\n\nEin Gedanke zum Merken aus C: Eine Feldlinie gibt die Richtung der **Kraft auf eine positive Ladung** an. Bei deinem Satz „Eine Feldlinie zeigt die Richtung der Kraft an jedem Ort“ gehört für das Elektron also dazu: entlang der Tangente, aber **entgegengesetzt**. Angewendet hast du das richtig.\n\nAls Nächstes käme „Arbeit, Spannung und Potenzial im E-Feld“. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Arbeit, Spannung und Potenzial im E-Feld\n\nEs geht darum, was die Spannung zwischen zwei Orten über die Energie einer Ladung verrät, die sich dort bewegt.\n\n**Zum Einstieg:** Stell dir zwei große, entgegengesetzt geladene Platten vor. Das Feld zwischen ihnen zeigt von der linken, positiven Platte zur rechten, negativen. Du lässt ein positiv geladenes Teilchen in der Nähe der linken Platte aus der Ruhe los.\n\n**Was passiert mit seiner Bewegungsenergie und seiner potenziellen Energie, und woher kommt das deiner Meinung nach?**\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du schon an diesem Ziel gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "baa2bf3c-798a-5ec3-a667-031bf062d96c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das Teilchen wird nach rechts zur negativen Platte beschleunigt, seine Bewegungsenergie nimmt also zu und seine potenzielle Energie im gleichen Maß ab. Das kommt daher, dass das Feld mit der Kraft F = q·E Arbeit an ihm verrichtet, ähnlich wie die Schwerkraft an einem fallenden Ball.",
+   "coach": [
+    "Das stimmt genau, auch der Vergleich mit dem fallenden Ball: Das Feld verrichtet positive Arbeit, und was an potenzieller Energie verloren geht, kommt als Bewegungsenergie an (wenn nur das Feld wirkt).\n\n**Der nächste Schritt:** Die Energie hängt davon ab, wie groß die Ladung ist. Teilt man sie durch die Ladung, erhält man eine Größe, die nur noch zum Ort gehört, das **Potenzial** φ. Die **Spannung** ist der Potenzialunterschied zwischen zwei Orten. Für den Weg von A nach B rechnen wir „Ende minus Anfang“:\n\n$$U_{BA}=\\varphi_B-\\varphi_A=\\frac{\\Delta E_\\text{pot}}{q}$$\n\nIn Feldrichtung sinkt das Potenzial. Im homogenen Feld gilt für einen Abstand d parallel zu den Feldlinien außerdem |U| = E · d.\n\n**Jetzt du, mit ein paar Haken:**\nIn einem homogenen Feld mit E = 400 V/m zeigen die Feldlinien nach rechts. Ein **Elektron** (q = −1,6 · 10⁻¹⁹ C) fliegt von A nach B. B liegt 5 cm weiter rechts und 3 cm höher als A. Nur das Feld wirkt.\n\n1. Wie groß ist die Spannung U_BA, mit Vorzeichen?\n2. Wie ändert sich die potenzielle Energie, und welche Arbeit verrichtet das Feld?\n3. Wird das Elektron schneller oder langsamer?\n\nSchreib jeweils kurz dazu, warum, besonders was du mit den 3 cm machst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Die Aufgabe ist noch offen, das Lernziel habe ich deshalb noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Arbeit, Spannung und Potenzial im E-Feld\n\nDie Frage dahinter: **Woher bekommt eine Ladung im elektrischen Feld ihre Bewegungsenergie, und was hat die Spannung damit zu tun?**\n\nStell dir zwei große, parallele Platten vor, links positiv und rechts negativ geladen. Dazwischen lässt du ein kleines, positiv geladenes Teilchen aus der Ruhe los, und nur das elektrische Feld wirkt auf es.\n\n**Was passiert mit dem Teilchen, und woher kommt seine Bewegungsenergie?**\n\nEine erste Vermutung in deinen eigenen Worten reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "baa2bf3c-798a-5ec3-a667-031bf062d96c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das positive Teilchen wird von der positiven Platte abgestoßen und von der negativen angezogen und deshalb nach rechts immer schneller. Die Bewegungsenergie kommt aus dem elektrischen Feld, das Arbeit am Teilchen verrichtet, und die Spannung gibt wohl an, wie viel Energie pro Ladung dabei frei wird, also W = q·U.",
+   "coach": [
+    "Deine Vermutung trägt: Das Feld zeigt von der positiven zur negativen Platte, also nach rechts. Es schiebt das Teilchen in diese Richtung, verrichtet Arbeit an ihm, und das Teilchen wird schneller. Auch „Energie pro Ladung“ ist genau der Kern der Spannung.\n\nSchärfen müssen wir noch das **Vorzeichen**:\n\n- Das **Potenzial** $\\varphi$ ist die potenzielle Energie pro Ladung, bezogen auf einen gewählten Nullpunkt. In Feldrichtung sinkt es.\n- Die **Spannung** von A nach B rechnen wir als Ende minus Anfang: $U_{BA}=\\varphi_B-\\varphi_A$.\n- Die potenzielle Energie ändert sich um $\\Delta E_\\text{pot}=q\\,U_{BA}$. Die Arbeit des Feldes ist das Gegenstück dazu: $W=-q\\,U_{BA}$.\n\n**Beispiel:** Dein Teilchen fliegt von $+8\\,\\mathrm V$ nach $+3\\,\\mathrm V$. Dann ist $U_{BA}=-5\\,\\mathrm V$. Seine potenzielle Energie nimmt ab, die Feldarbeit ist positiv, und genau um diesen Betrag wächst die Bewegungsenergie.\n\nIm **homogenen Feld** wirkt überall dieselbe Kraft vom Betrag $|q|E$. Über eine Strecke $d$ parallel zu den Feldlinien ist der Betrag der Arbeit also $|q|E\\,d$. Teilt man durch $|q|$, bleibt $|U|=E\\cdot d$.\n\n**Jetzt du, in einer neuen Situation:**\n\nIn einem homogenen Plattenfeld zeigt das Feld nach **unten**. Beim Flug von einem Startpunkt zum $17\\,\\mathrm{mm}$ höher gelegenen Endpunkt **verliert** ein positives Ion $5{,}44\\cdot10^{-18}\\,\\mathrm J$ Bewegungsenergie. Nur das Feld arbeitet, die Ladung ist $+3{,}20\\cdot10^{-19}\\,\\mathrm C$.\n\n1. Bestimme die Spannung (Ende minus Anfang) mit Vorzeichen und die Feldstärke.\n2. Was ändert sich an der Energiebilanz, wenn der Endpunkt bei gleicher Höhe weiter rechts liegt? Begründe.\n\nSchreib deinen Rechenweg kurz mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Nur das Feld arbeitet, deshalb ist die Arbeit des Feldes gleich der Änderung der Bewegungsenergie: W = −5,44·10⁻¹⁸ J. Die potenzielle Energie nimmt also um ΔE_pot = +5,44·10⁻¹⁸ J zu.\n\nU = ΔE_pot / q = 5,44·10⁻¹⁸ J / 3,20·10⁻¹⁹ C = **+17,0 V** (Ende minus Anfang)\n\nE = |U| / d = 17,0 V / 0,017 m = **1000 V/m = 1,00 kV/m**\n\nKontrolle: Das Feld zeigt nach unten und das Ion fliegt nach oben, also gegen das Feld. Dabei muss das Potenzial steigen und das positive Ion langsamer werden. Das passt zum positiven Vorzeichen.\n\n**2.** An der Energiebilanz ändert sich nichts. Die Kraft zeigt senkrecht nach unten, und bei einer Verschiebung nach rechts steht sie senkrecht zum Weg, verrichtet also keine Arbeit. Es zählt nur der Höhenunterschied in Feldrichtung, also die 17 mm. Waagerechte Linien sind hier Linien gleichen Potenzials. Damit bleiben U = +17,0 V und der Verlust an Bewegungsenergie gleich, solange der Punkt noch im homogenen Bereich des Feldes liegt.",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung beherrschst du das Lernziel „Arbeit, Spannung und Potenzial im E-Feld“, und es ist gespeichert.\n\n- **Vorzeichen:** Aus dem Verlust an Bewegungsenergie hast du sauber auf $\\Delta E_\\text{pot}>0$ und $U=+17{,}0\\,\\mathrm V$ geschlossen. Deine Kontrolle über die Flugrichtung gegen das Feld war eine gute Gegenprobe.\n- **Feldstärke:** $E=|U|/d=1{,}00\\,\\mathrm{kV/m}$ stimmt.\n- **Versetzter Endpunkt:** Deine Begründung trifft es. Quer zum Feld wird keine Arbeit verrichtet, und waagerechte Linien liegen auf gleichem Potenzial.\n\nAls Nächstes steht eine **Prüfungsaufgabe** an: „Welche Einträge fehlen im Flugprotokoll?“ (maximal 12 Punkte). Du bearbeitest sie ohne Hilfen und gibst alle Teile zusammen ab.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du erst noch Fragen zum Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b856ec38-fea0-5494-ac4b-c5ab54e25951",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b856ec38-fea0-5494-ac4b-c5ab54e25951",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Einträge fehlen im Flugprotokoll?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab.\n\n---\n\nIn einer Simulation wirkt fern vom Rand großer Platten nur das homogene elektrostatische Feld nach rechts. Die Elektronenladung ist $-e$ mit $e=1{,}60\\cdot10^{-19}\\,\\mathrm C$.\n\n**A.** Beim Flug von $A$ nach $B$ verliert ein Elektron $4{,}32\\cdot10^{-18}\\,\\mathrm J$ Bewegungsenergie. Welches Endpotenzial gehört zum Startwert $\\varphi_A=+9\\,\\mathrm V$? Gib die geordnete Spannung mit ihrer Reihenfolge an und erkläre, was ihr Vorzeichen für die Lage des Endpunkts bedeutet.\n\n**B.** Für einen anderen Flug ist das Feld auf $2250\\,\\mathrm{V/m}$ eingestellt. Die $x$-Achse zeigt nach rechts. Ein Elektron startet bei der waagerechten Koordinate $x=-24\\,\\mathrm{mm}$ und gewinnt $1{,}944\\cdot10^{-17}\\,\\mathrm J$ Bewegungsenergie. Welche Endpunkte sind mit diesem Energiegewinn vereinbar? Bestimme ihre waagerechte Koordinate und erkläre, welche Ortsangabe der Energiegewinn offenlässt. Die Platten sind groß genug.\n\n**C.** Zwei Elektronen starten am selben Ort mit gleichem Tempo, aber verschiedenen Richtungen schräg nach rechts. Beide kehren später zur Senkrechten durch den Start zurück, eines deutlich höher als das andere. Für den längeren Flugweg sagt das Protokoll dort mehr Bewegungsenergie als beim Start voraus. Prüfe die Vorhersage. Erkläre dabei, was auf dem Hinweg und nach der Umkehr der waagerechten Bewegung mit der Energie geschieht.\n\n**D.** Ein Elektron fliegt von $S$ nach $T$ und gewinnt Bewegungsenergie. Ein positives Ion mit dem doppelten Ladungsbetrag fliegt von $T$ nach $S$. Jemand behauptet, die Spannung wechsle beim Tausch der Ladung das Vorzeichen, deshalb müsse das Ion Energie verlieren. Prüfe die Begründung und vergleiche die beiden Änderungen der Bewegungsenergie quantitativ."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b856ec38-fea0-5494-ac4b-c5ab54e25951",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nNur das Feld arbeitet, also ist ΔE_kin = −4,32·10⁻¹⁸ J und damit ΔE_pot = +4,32·10⁻¹⁸ J.\nMit ΔE_pot = q·U_BA und q = −e gilt:\nU_BA = φ_B − φ_A = 4,32·10⁻¹⁸ J / (−1,60·10⁻¹⁹ C) = **−27 V**\nφ_B = +9 V − 27 V = **−18 V**\n\nDas negative Vorzeichen heißt, dass das Potenzial von A nach B sinkt. Da es in Feldrichtung sinkt, liegt B in Feldrichtung verschoben, also 27 V \"weiter rechts\" als A. Das passt: Die Kraft auf das Elektron zeigt nach links, beim Weg nach rechts wird es langsamer.\n\n**B.**\nΔE_pot = −1,944·10⁻¹⁷ J\nU = ΔE_pot / (−e) = +121,5 V (Ende minus Anfang)\nDas Potenzial steigt, also liegt der Endpunkt links vom Start, gegen die Feldrichtung.\n|Δx| = U/E = 121,5 V / 2250 V/m = 0,054 m = 54 mm\nx_Ende = −24 mm − 54 mm = **−78 mm**\n\nProbe: e·E·|Δx| = 1,60·10⁻¹⁹ C · 2250 V/m · 0,054 m = 1,944·10⁻¹⁷ J ✓\n\nOffen bleibt die Lage quer zum Feld, also die Höhe (und auch die Tiefe). Alle Punkte mit x = −78 mm liegen auf gleichem Potenzial und ergeben denselben Energiegewinn.\n\n**C.**\nDie Vorhersage ist **falsch**. Beide Elektronen sind am Ende wieder auf der Senkrechten durch den Start, also beim gleichen x und damit auf gleichem Potenzial wie am Anfang. Daher ist U = 0 und ΔE_kin = 0. Beide haben dort wieder das Starttempo, egal wie lang der Weg oder wie groß die Höhe ist.\n\n- Hinweg: Die Kraft zeigt nach links, gegen die waagerechte Bewegung. Das Feld verrichtet negative Arbeit, E_kin sinkt und E_pot steigt.\n- Umkehr: Die waagerechte Geschwindigkeit ist null. E_kin ist aber nicht null, weil die senkrechte Geschwindigkeit erhalten bleibt (keine Kraft in dieser Richtung).\n- Rückweg: Das Elektron wird nach links beschleunigt und bekommt genau die vorher abgegebene Energie zurück.\n\nDie unterschiedlichen Startrichtungen ändern nur, wie weit die Elektronen nach rechts und oben kommen und wie viel Energie zwischenzeitlich in E_pot steckt, nicht die Bilanz am Ende.\n\n**D.**\nElektron S→T: ΔE_kin,e = −(−e)·U_TS = e·U_TS. Weil es Energie gewinnt, ist U_TS = φ_T − φ_S > 0.\n\nIon T→S (q = +2e): U_ST = φ_S − φ_T = −U_TS\nΔE_kin,Ion = −q·U_ST = −2e·(−U_TS) = 2e·U_TS = **2·ΔE_kin,e**\n\nDie Begründung ist falsch. Die Spannung hängt nur vom Feld und von Start- und Endpunkt ab, nicht von der Ladung, die fliegt. Ihr Vorzeichen wechselt hier, weil Start und Ziel vertauscht sind. Zusätzlich wechselt das Vorzeichen der Ladung. Beide Wechsel heben sich auf. Das Ion **gewinnt** also Bewegungsenergie, und zwar doppelt so viel wie das Elektron (vorausgesetzt, auch beim Ion wirkt nur das Feld).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Nach meiner Einschätzung ist diese Prüfungsaufgabe damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Endpotenzial | 3/3 | $U_{BA}=-27\\,\\mathrm V$, $\\varphi_B=-18\\,\\mathrm V$, B liegt rechts von A. |\n| **B** Endpunkte | 3/3 | $x=-78\\,\\mathrm{mm}$ mit richtiger Richtung; die Lage quer zum Feld bleibt offen. |\n| **C** Zwei Elektronen | 3/3 | Vorhersage widerlegt und die Energie auf Hinweg, Umkehr und Rückweg beschrieben. |\n| **D** Ion | 3/3 | Die beiden Vorzeichenwechsel erkannt; das Ion gewinnt doppelt so viel Energie. |\n\n**Ein Hinweis zur Formulierung in A, ohne Abzug:** „B liegt 27 V weiter rechts“ vermischt Potenzial und Strecke. Besser: „B liegt weiter rechts, und sein Potenzial ist um 27 V niedriger.“ Wie weit rechts B liegt, wüsstest du erst mit der Feldstärke.\n\nDeine Lösung deckt sich mit der Musterlösung. Die Probe in B und dein Hinweis in C, dass am Umkehrpunkt wegen der senkrechten Geschwindigkeit noch Bewegungsenergie vorhanden ist, waren besonders gut.\n\nAls Nächstes käme das Thema **„Elektrische Leitfähigkeit von Stoffen untersuchen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b856ec38-fea0-5494-ac4b-c5ab54e25951",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b856ec38-fea0-5494-ac4b-c5ab54e25951",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b856ec38-fea0-5494-ac4b-c5ab54e25951",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 14.3
+   }
+  }
+ ]
+}

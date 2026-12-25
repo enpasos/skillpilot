@@ -1,0 +1,848 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "89751933-8d20-53f8-8aec-5f22d2afbbf3",
+ "label": "deflecting-an-electron-beam",
+ "title": "Die Ablenkung des Elektronenstrahls",
+ "taskId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+ "contentSha256": "sha256:5d81a8c08a58e05ece37b06fce4b32e805931c7ab49d4cfb65b5ab03019e85e1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/autopilot/walk-autopilot-transcript-107.json",
+   "finalSha256": "sha256:3ef4add5c31932646c6024f1717107ca555f4a4b0d734eda81532d0a3874e824",
+   "sha256": "sha256:c661410dec1ae8e83221815e0eec4a941443e97c8bf8190ec4a4df34d73c2481",
+   "bytes": 367672,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 57,
+   "firstGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+   "chosenBy": "backend",
+   "startedInTurn": 56
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+     "completed": true,
+     "turn": 59,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+     "completed": true,
+     "turn": 64,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 60,
+   "conversation": 11,
+   "stoppedAtGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 61,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:c842f9a316a6eeec487ff218f34553c149bcd099324630a0453a3bcaeb62c1b7",
+    "rubricRevision": "sha256:a9568037f5769e72737530efc613e2f65616792138b22879cc24cffc93281f77",
+    "fingerprint": "sha256:ba65bed29417a0f3426d2ae3bebead48138c3e67b7155c81361817f182542edd",
+    "passedAt": "2026-12-25T17:28:55.843184Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 65,
+   "taskCoverage": 1,
+   "handedInTurn": 66,
+   "evaluatedInTurn": 66,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 66,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 66,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:c842f9a316a6eeec487ff218f34553c149bcd099324630a0453a3bcaeb62c1b7",
+    "rubricRevision": "sha256:a9568037f5769e72737530efc613e2f65616792138b22879cc24cffc93281f77",
+    "fingerprint": "sha256:ba65bed29417a0f3426d2ae3bebead48138c3e67b7155c81361817f182542edd",
+    "passedAt": "2026-12-25T17:28:55.843184Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+   "toTitle": "Magnetfeldmodelle für geraden Leiter und lange Spule auswählen und anwenden",
+   "to": {
+    "block": "magnetic-fields-of-a-wire-and-a-coil",
+    "unitId": "23a1820e-1e4e-5b41-8df5-6e821ba6b171"
+   },
+   "turn": 66,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 56,
+   "goalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 64,
+   "goalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 66,
+   "goalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:26:39.187Z",
+   "endedAt": "2026-12-25T17:27:20.577Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:27:21.238Z",
+   "endedAt": "2026-12-25T17:29:02.197Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f76f047b-afb1-579e-8701-4a58a498ca65": "Die Ablenkung eines Elektronenstrahls im Querfeld berechnen",
+  "5fda8623-69e0-5503-9c6d-86d054a8cf91": "Braunsche Röhre (Oszilloskop)",
+  "63d52b12-a2d1-5de0-8dec-80d590a15802": "Was stimmt in den alten Röhren nicht?",
+  "106417ed-80db-5490-a1ee-bb4160d3f2b4": "Magnetfeldmodelle für geraden Leiter und lange Spule auswählen und anwenden",
+  "d027ce60-830b-526a-b7ab-0e2a556fd0d0": "Wann lief das Tier vor die Fotofalle?",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1"
+ },
+ "cost": {
+  "coachUsd": 0.5774,
+  "learnerUsd": 0.1151,
+  "totalUsd": 0.6925
+ },
+ "startedAt": "2026-12-25T17:26:39.187Z",
+ "finishedAt": "2026-12-25T17:29:02.197Z",
+ "transcript": [
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wann lief das Tier vor die Falle?**\n\nModell für das Laden: Die Differenz zur Quellenspannung, $18{,}0\\,\\text V - U_C$, fällt exponentiell.\n\n| $t$ in s | 0 | 2 | 4 | 8 |\n|---|---|---|---|---|\n| $18 - U_C$ in V | 6,0 | 4,2 | 3,0 | 1,5 |\n\nDie Differenz halbiert sich von 0 s bis 4 s und wieder von 4 s bis 8 s, die Halbwertszeit ist also 4 s. Bei 2 s erwartet man $6/\\sqrt2 \\approx 4{,}24$ V, also $U_C \\approx 13{,}8$ V ✓.\n\n$$U_C(t) = 18\\,\\text V - 6\\,\\text V \\cdot 2^{-t/(4\\,\\text s)}$$\n\nBeim Auslösen war $U_C = 0$:\n$18 = 6 \\cdot 2^{-t/4} \\Rightarrow 2^{-t/4} = 3 \\Rightarrow t = -4\\,\\text s \\cdot \\frac{\\ln 3}{\\ln 2} \\approx -6{,}34\\,\\text s$\n\n**Das Bild entstand etwa 6,34 s vor der ersten Messung.**\n\n**B. Ladestrom**\n\n$I(t) = I_0 e^{-t/(RC)}$, also $e^{-9\\,\\text s/(RC)} = \\frac18$ und damit $RC = \\frac{9\\,\\text s}{\\ln 8} = \\frac{3\\,\\text s}{\\ln 2} \\approx 4{,}33$ s.\n\nBeim Laden ist $U_C/U_0 = 1 - e^{-t/(RC)} = 1 - \\frac18 = \\frac78$.\n\nDie Försterin hat nicht recht. Beim Entladen über denselben Widerstand ist $RC$ gleich, und $U_C = U_0 e^{-t/(RC)}$. Die halbe Spannung liegt an bei $t = RC \\cdot \\ln 2 = 3{,}0$ s. Eine neue Messung ist nicht nötig.\n\n**C. Feuchte Platine**\n\nVon Platte a fließt Ladung über beide Widerstände ab:\n$Q' = -(I_1 + I_2) = -\\left(\\frac{U_C}{R} + \\frac{U_C}{R_2}\\right)$\n\nMit $Q' = C \\cdot U_C'$ folgt:\n$$U_C'(t) = -\\frac1C\\left(\\frac1R + \\frac1{R_2}\\right) U_C(t)$$\n\nDie Spannung fällt **schneller**. Der Faktor vor $U_C$ ist im Betrag um $\\frac{1}{R_2 C}$ größer als bei trockener Platine. Bei gleicher Spannung ist die Änderungsrate also steiler und die Zeitkonstante kleiner.\n\n**D. Datenblatt**\n\nDGL-Probe: Links steht $U_C' = 3{,}0\\,e^{-0{,}2t}$. Rechts steht $3{,}0 - 0{,}2 \\cdot 15(1 - e^{-0{,}2t}) = 3{,}0\\,e^{-0{,}2t}$ ✓\n\nAnfangsbedingung: $U_C(0) = 0$ V, verlangt sind aber 4,0 V ✗\n\nDie Funktion erfüllt also die DGL und hat den richtigen Endwert 15 V, beschreibt aber das Laden eines leeren Kondensators. Richtig ist:\n$$U_C(t) = 15 - 11\\,e^{-0{,}2t}$$\n\nNachweis: $U_C' = 2{,}2\\,e^{-0{,}2t}$, und $3 - 0{,}2(15 - 11e^{-0{,}2t}) = 2{,}2\\,e^{-0{,}2t}$ ✓. Außerdem $U_C(0) = 15 - 11 = 4$ V ✓\n\n**E. Handbuch**\n\n- $Q = CU = 4{,}0\\,\\text{mF} \\cdot 18\\,\\text V = 72$ mC ✓\n- $I_0 = 18\\,\\text V / 3{,}0\\,\\text k\\Omega = 6{,}0$ mA ✓\n- $Q/I_0 = 12$ s ist rechnerisch richtig, aber der Schluss „leer“ ist falsch. Die Rechnung setzt voraus, dass der Strom konstant 6,0 mA bleibt. Er sinkt aber mit der Spannung. 12 s ist nur die Zeitkonstante $RC$.\n\nNach 12 s ist $U_C = 18\\,\\text V / e \\approx 6{,}6$ V. Das ist mehr als 2,0 V, man darf also **nicht öffnen**. Mit 3,0 kΩ müsste man $12\\,\\text s \\cdot \\ln 9 \\approx 26{,}4$ s warten.\n\nHöchster Widerstand für 12 s:\n$18\\,e^{-12\\,\\text s/(RC)} \\le 2 \\Rightarrow \\frac{12\\,\\text s}{RC} \\ge \\ln 9$\n\n$$R \\le \\frac{12\\,\\text s}{4{,}0\\,\\text{mF} \\cdot \\ln 9} = \\frac{3000}{\\ln 9}\\,\\Omega \\approx 1{,}365\\,\\text k\\Omega$$\n\nCheck: Mit diesem $R$ ist $RC \\approx 5{,}46$ s und $18\\,e^{-12/5{,}46} \\approx 2{,}0$ V ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Nach meiner Einschätzung ist dieses Lernziel damit erreicht und gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** Zeitpunkt des Bildes | 3 / 3 | Du hast den Abstand zur Quellenspannung betrachtet statt der Spannung selbst, die Halbwertszeit 4 s an zwei Abschnitten belegt und auf rund 6,3 s zurückgerechnet. |\n| **B** Ladestrom | 3 / 3 | $\\frac78$ der Quellenspannung und 3,0 s bis zur halben Spannung, begründet mit demselben $RC$. |\n| **C** Feuchte Platine | 3 / 3 | Du hast beide Ströme bilanziert, das Vorzeichen stimmt und das schnellere Fallen ist begründet. |\n| **D** Datenblatt | 3 / 3 | Du hast erkannt, dass die Differenzialgleichung erfüllt ist und nur die Anfangsbedingung scheitert, und die richtige Funktion nachgewiesen. |\n| **E** Handbuch | 3 / 3 | Du hast den Denkfehler mit dem konstanten Strom benannt, etwa 6,6 V nach 12 s berechnet und $R \\le 1{,}365\\ \\mathrm{k\\Omega}$ bestimmt. |\n\n**Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg. In B argumentiert sie nur mit Halbierungen: Ein Achtel sind drei Halbierungen in 9,0 s, also dauert eine 3,0 s. Damit kommt man ohne Logarithmus aus.\n\nAls Nächstes folgt **„Die Ablenkung eines Elektronenstrahls im Querfeld berechnen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+      "expectedStateVersion": 36,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d027ce60-830b-526a-b7ab-0e2a556fd0d0",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 16.9
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Die Ablenkung eines Elektronenstrahls im Querfeld berechnen**\n\nDie Frage dahinter: **Wo trifft ein Elektronenstrahl auf den Leuchtschirm, und wovon hängt das ab?**\n\nElektronen werden aus der Ruhe mit der Spannung $U_B$ beschleunigt. Dann fliegen sie waagerecht in der Mitte zwischen zwei waagerechte Platten, an denen die Ablenkspannung $U_y$ liegt. Die obere Platte ist positiv. Hinter den Platten steht in einigem Abstand ein Leuchtschirm.\n\nDu kennst dafür schon zwei Bausteine: den waagerechten Wurf und die Geschwindigkeit nach einer Beschleunigungsspannung.\n\n**Was vermutest du?**\n1. Wie bewegt sich ein Elektron **zwischen den Platten** in waagerechter und in senkrechter Richtung, und warum?\n2. Wie fliegt es **hinter den Platten** weiter?\n\nEine erste Idee in eigenen Worten reicht, sie muss noch nicht stimmen. Wenn du lieber erst eine Erklärung mit Beispielrechnung möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5fda8623-69e0-5503-9c6d-86d054a8cf91"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Zwischen den Platten bewegt sich das Elektron waagerecht gleichförmig und wird senkrecht nach oben zur positiven Platte hin gleichmäßig beschleunigt, weil das Feld dort eine konstante Kraft ausübt, also wie beim waagerechten Wurf eine Parabel. Hinter den Platten wirkt kein Feld mehr (die Schwerkraft ist vernachlässigbar), deshalb fliegt es geradlinig in der Richtung weiter, die es am Plattenende hat.",
+   "coach": [
+    "Das passt genau, einschließlich der Begründung: Zwischen den Platten wirkt eine konstante Kraft senkrecht zur Eintrittsrichtung, dahinter keine mehr. Jetzt wird daraus eine Rechnung.\n\n**Wie stark ist der Sender?**\n\nEin altes Röhrenradio zeigt mit einer kleinen Elektronenstrahlröhre an, wie stark ein Sender ist: Je stärker der Sender, desto größer ist die Ablenkspannung $U_y$. Die Elektronen fliegen nach der Beschleunigungsspannung $U_B = 600\\,\\mathrm{V}$ waagerecht in der Mitte zwischen zwei waagerechte Platten, die obere ist positiv.\n\n- Plattenlänge: $\\ell = 30\\,\\mathrm{mm}$\n- Plattenabstand: $d = 10\\,\\mathrm{mm}$\n- Abstand vom Plattenende zum Leuchtschirm: $s = 135\\,\\mathrm{mm}$\n- Ablenkspannung: $U_y = 32\\,\\mathrm{V}$\n\n1. Bestimme die **Ablenkung** und die **Flugrichtung** am Plattenende.\n2. Wie hoch über der Mitte liegt der **Leuchtpunkt**?\n3. Mit den Jahren sinkt $U_B$ auf $450\\,\\mathrm{V}$. Wo liegt der Leuchtpunkt dann beim selben Sender, und warum?\n4. Ein anderer Sender sorgt bei $450\\,\\mathrm{V}$ dafür, dass der Leuchtpunkt nur halb so hoch liegt wie in Aufgabe 3. Wie groß ist seine Ablenkspannung, und warum?\n\nSchreib deinen Rechenweg mit auf und geh dabei von den beiden Teilbewegungen aus."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Am Plattenende**\n\nWaagerecht ist die Bewegung gleichförmig: t = ℓ/v₀.\nSenkrecht ist sie gleichmäßig beschleunigt: a = F/m = e·U_y/(m·d).\nAus der Beschleunigung folgt e·U_B = ½·m·v₀², also v₀² = 2e·U_B/m.\n\nAblenkung: y₁ = ½·a·t² = ½ · e·U_y/(m·d) · ℓ²/v₀² = U_y·ℓ²/(4·d·U_B)\ny₁ = 32 V · (30 mm)² / (4 · 10 mm · 600 V) = **1,2 mm**\n\nRichtung: tan α = v_y/v₀ = a·t/v₀ = U_y·ℓ/(2·d·U_B) = 32·30/(2·10·600) = 0,080, also **α ≈ 4,6°** nach oben.\n\nKontrolle: 1,2 mm < d/2 = 5 mm, das Elektron stößt also nicht an die Platte.\n\n**2. Leuchtpunkt**\n\nHinter den Platten fliegt es geradlinig: y₂ = s·tan α = 135 mm · 0,080 = 10,8 mm\ny = y₁ + y₂ = 1,2 mm + 10,8 mm = **12,0 mm** über der Mitte\n\n**3. U_B = 450 V**\n\ny₁ und tan α sind beide proportional zu 1/U_B, also ist auch y proportional zu 1/U_B:\ny = 12,0 mm · 600/450 = **16 mm**\n\nDer Punkt liegt höher, weil die Elektronen langsamer sind. Sie sind länger zwischen den Platten und bekommen dort mehr Quergeschwindigkeit, die im Verhältnis zum kleineren v₀ auch stärker ins Gewicht fällt. e und m kürzen sich heraus.\n\n**4. Halb so hoch (8 mm) bei 450 V**\n\nBei festem U_B ist y proportional zu U_y, denn Kraft und Beschleunigung sind proportional zu U_y, während die Flugzeit gleich bleibt. Also ist U_y = 32 V / 2 = **16 V**.",
+   "coach": [
+    "**Alles richtig, in allen vier Teilen.**\n\n- Du hast die Bewegung sauber zerlegt und Ablenkung (1,2 mm) und Flugrichtung (4,6°) bestimmt. Die Kontrolle, dass der Strahl nicht an die Platte stößt, war ein guter Zusatz.\n- Den geraden Weg hinter den Platten hast du richtig angeschlossen: Der Leuchtpunkt liegt bei 12,0 mm.\n- Du hast die Wirkung beider Spannungen richtig begründet: Es gilt $y \\sim U_y/U_B$, also 16 mm bei 450 V und dafür 16 V für die halbe Höhe. Langsamere Elektronen zählen dabei doppelt: längere Flugzeit und damit mehr Quergeschwindigkeit, die zudem auf ein kleineres $v_0$ trifft.\n\nNur eine Formulierung: Bei $e\\,U_B = \\tfrac12 m v_0^2$ meintest du „aus der Beschleunigungs**spannung** folgt“, nicht „aus der Beschleunigung“.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist **als erreicht gespeichert**.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig, danach folgt die **Braunsche Röhre (Oszilloskop)**. Ist es okay, wenn wir so weitermachen, oder möchtest du noch bei Fragen zur Ablenkung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f76f047b-afb1-579e-8701-4a58a498ca65",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Die Ablenkung des Elektronenstrahls ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Lernkarten-Ansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "106417ed-80db-5490-a1ee-bb4160d3f2b4"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "89751933-8d20-53f8-8aec-5f22d2afbbf3",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Braunsche Röhre (Oszilloskop)**\n\nEin altes Röhrenradio spielt einen gleichbleibenden Ton. Ein Oszilloskop soll zeigen, wie sich die Spannung dazu im Lauf der Zeit ändert. In seiner Braunschen Röhre fliegt ein Elektronenstrahl auf einen Leuchtschirm und erzeugt dort einen Leuchtpunkt. Unterwegs läuft er durch zwei Plattenpaare: Bei einem liegen die Platten oben und unten, beim anderen links und rechts.\n\n**Was meinst du:** Wie muss man den Punkt mit diesen beiden Plattenpaaren bewegen, damit auf dem Schirm der zeitliche Verlauf der Spannung erscheint? Und wozu braucht es jedes der beiden Paare?\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "106417ed-80db-5490-a1ee-bb4160d3f2b4"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das links-rechts-Plattenpaar schiebt den Punkt gleichmäßig von links nach rechts und lässt ihn dann schnell zurückspringen, das ist sozusagen die Zeitachse. An das oben-unten-Paar legt man die Spannung vom Radio, sodass der Punkt je nach Spannung höher oder tiefer ist und zusammen eine Kurve entsteht.",
+   "coach": [
+    "Deine Vermutung stimmt. Das linke und rechte Paar bildet die **Zeitbasis**, das obere und untere macht die Höhe zur Spannung. Zusammen entsteht die Kurve.\n\nErgänzen möchte ich, **warum** sich der Punkt verschiebt: Zwischen geladenen Platten herrscht ein elektrisches Feld. Es zieht die negativen Elektronen zur positiven Platte, bei doppelter Spannung doppelt so stark. Die Feldlinien zeigen von Plus nach Minus, die Kraft auf Elektronen wirkt also **gegen** die Feldrichtung.\n\nAuch ein Magnet kann den Strahl ablenken. Das Magnetfeld zeigt dorthin, wohin das Nordende einer Kompassnadel weist. Die Kraft auf Elektronen findest du mit der **linken Hand**:\n- Daumen in Flugrichtung\n- Zeigefinger in Richtung des Magnetfelds\n- der rechtwinklig abgespreizte Mittelfinger zeigt die Kraftrichtung\n\n**Jetzt du: Was brummt im Radio?**\nEin altes Röhrenradio brummt. Auf dem Oszilloskop wiederholt sich die Brummspannung alle 2,5 Kästchen, die Zeitbasis steht auf 4,0 ms je Kästchen.\n\n1. Bestimme die Frequenz.\n2. Nun sollen genau zwei Perioden die ganze Breite von 10 Kästchen füllen. Wie stellst du die Zeitbasis ein? Wie muss die Spannung an den Platten links und rechts dafür wachsen, und warum?\n3. Danach stellt jemand einen Lautsprecher mit einem starken Magneten neben die Röhre, und die ganze Kurve rückt nach links. Du sitzt vor dem Schirm, die Elektronen fliegen auf dich zu. Wohin zeigt das Magnetfeld in der Röhre?\n4. Wohin müsste ein elektrisches Feld zeigen, das dieselbe Wirkung hat? Worin unterscheiden sich die beiden Kräfte in ihrer Richtung zum jeweiligen Feld?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Frequenz**\nT = 2,5 Kästchen · 4,0 ms/Kästchen = 10 ms\nf = 1/T = 1/0,010 s = **100 Hz**\nKontrolle: Das ist doppelt so viel wie die 50 Hz Netzfrequenz, was zu einem Netzbrummen gut passen würde.\n\n**2. Zeitbasis**\nZwei Perioden sind 20 ms, verteilt auf 10 Kästchen: **2,0 ms je Kästchen**. Dann ist eine Periode 5 Kästchen breit.\n\nDie Spannung an den linken und rechten Platten muss **gleichmäßig (linear) mit der Zeit wachsen**, und zwar in 20 ms von ganz links bis ganz rechts. Danach springt sie schnell zurück (Sägezahn). Die Ablenkung ist proportional zur Spannung, und der Punkt soll in gleichen Zeiten gleich weit wandern. Nur dann ist die waagrechte Achse eine richtige Zeitachse.\n\n**3. Magnetfeld**\nDie Elektronen fliegen auf mich zu, also zeigt mein linker Daumen zu mir. Die Kraft zeigt nach links, also muss der Mittelfinger nach links zeigen. Dafür muss ich die Hand so drehen, dass der Zeigefinger nach unten zeigt. Das **Magnetfeld zeigt also nach unten**.\n\n**4. Elektrisches Feld**\nDie Kraft auf Elektronen wirkt gegen die Feldrichtung. Für eine Kraft nach links muss das **E-Feld nach rechts** zeigen (die rechte Platte ist positiv geladen, wenn man von der Feldrichtung ausgeht: nein, Feldlinien gehen von Plus nach Minus, also ist die **linke** Platte positiv und zieht die Elektronen an).\n\nUnterschied: Die elektrische Kraft liegt **parallel** zur Feldlinie (bei Elektronen entgegengesetzt). Die magnetische Kraft steht **senkrecht** zum Magnetfeld und auch senkrecht zur Flugrichtung.",
+   "coach": [
+    "Alles richtig. **Braunsche Röhre (Oszilloskop) ist gemeistert und gespeichert.** 🎉\n\n- **Frequenz und Zeitbasis:** 100 Hz und 2,0 ms je Kästchen stimmen. Deine Begründung mit der linear wachsenden Spannung trägt. Ergänzung: Gegenüber den vorherigen 4,0 ms je Kästchen wächst die Spannung jetzt doppelt so schnell.\n- **Magnetfeld:** „Nach unten“ ist richtig, sauber mit der linken Hand hergeleitet.\n- **Elektrisches Feld:** Es zeigt nach rechts, die linke Platte ist positiv. Du hast dich selbst korrigiert, und die Korrektur stimmt.\n- **Unterschied:** Die elektrische Kraft liegt längs des Feldes, die magnetische senkrecht zum Magnetfeld und zur Flugrichtung. Genau das ist der Kern.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Was stimmt in den alten Röhren nicht?“** (15 Punkte). Du bearbeitest sie allein und ohne Hinweise und gibst alle Teile gemeinsam ab.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zum Oszilloskop?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Was stimmt in den alten Röhren nicht?**\n\nPrüfungsaufgabe, **maximal 15 Punkte**. Bearbeite alle Teile allein und gib sie gemeinsam in einem Mal ab.\n\n---\n\n**A.** Im Museum für Fernsehtechnik fliegt ein Elektronenstrahl waagerecht nach rechts durch zwei gleiche Paare waagerechter Platten, die direkt hintereinander stehen. Im ersten Paar steigt er um 1,4 mm, am zweiten liegt die gleiche Ablenkspannung mit vertauschtem Plus und Minus. Auf der Tafel daneben steht: „Die beiden Felder heben sich auf. Der Strahl verlässt das zweite Paar genau so, wie er in das erste eingetreten ist.“\nIn welcher Höhe über der Eintrittsstelle und in welcher Richtung verlässt der Strahl das zweite Paar, wenn beide Felder homogen sind und außerhalb der Platten kein Feld herrscht? Begründe und beurteile damit den Text der Tafel.\n\n**B.** In einer Vorführröhre treten Elektronen nach der Beschleunigungsspannung U_B = 1,5 kV waagerecht in der Mitte zwischen zwei Platten mit ℓ = 40 mm und d = 16 mm ein. Der Leuchtschirm dahinter lässt sich verschieben:\n\n| Abstand des Schirms vom Plattenende in mm | 130 | 230 | 330 |\n|---|---:|---:|---:|\n| Höhe des Leuchtpunkts über der Mitte in mm | 27 | 45 | 63 |\n\nIm Protokoll steht: „Der Strahl krümmt sich auch hinter den Platten immer weiter.“ Prüfe diese Behauptung mit den Messwerten und bestimme die Ablenkspannung U_y.\n\n**C.** Der Schirm der Röhre aus B bleibt jetzt stehen. Für ein helleres Bild wird die Beschleunigungsspannung von 1,5 kV auf 2,4 kV erhöht, die Elektronen sind dadurch 1,26-mal so schnell. Damit der Leuchtpunkt seine Höhe behält, vergrößert jemand auch die Ablenkspannung um den Faktor 1,26. Liegt der Leuchtpunkt danach höher, tiefer oder genauso hoch wie vorher? Begründe. Um welchen Faktor muss man die Ablenkspannung vergrößern, damit er seine Höhe behält?\n\n**D.** Ein Oszilloskop aus dem Lager zeigt eine Spannung mit der Frequenz 50 Hz, deren Verlauf sich immer gleich wiederholt. Auf dem Schirm sind die drei Perioden der Kurve gleich hoch, aber von links nach rechts 4,0, 3,2 und 2,6 Kästchen breit. Welche Spannung im Gerät ändert sich anders als vorgesehen, und wie ändert sie sich während eines Durchlaufs wirklich? Begründe mit dem Bild. Wie viele Millisekunden entsprechen im Mittel einem Kästchen in der ersten und in der dritten Periode?\n\n**E.** Du siehst zwei gleiche Röhren von der Seite, in der ersten fliegen die Elektronen nach rechts, in der zweiten nach links. Ein unbekanntes homogenes Feld durchsetzt beide Röhren quer zur Flugrichtung. Es lenkt den ersten Strahl nach unten und den zweiten nach oben ab. Auf einem alten Zettel steht: „Das ist ein elektrisches Feld, das nach oben zeigt.“ Prüfe diese Behauptung und begründe, welche Art von Feld es ist. Wohin zeigt das Feld von deinem Platz aus?\nFür die magnetische Kraft auf Elektronen gilt: Zeigt der Daumen der linken Hand in Flugrichtung und der Zeigefinger in Richtung des Magnetfelds, dann zeigt der rechtwinklig abgespreizte Mittelfinger in Kraftrichtung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zwei Plattenpaare**\n\n- **Erstes Paar:** Waagerecht bewegt sich das Elektron gleichförmig, senkrecht wird es mit a nach oben beschleunigt. Nach der Zeit t ist es um ½·a·t² = 1,4 mm gestiegen und hat v_y = a·t.\n- **Zweites Paar:** Es ist gleich lang und v_x ist unverändert, also dauert der Durchflug wieder t. Die Beschleunigung ist jetzt −a. Am Ende gilt v_y = a·t − a·t = 0.\n- **Höhe darin:** v_y·t − ½·a·t² = a·t² − ½·a·t² = ½·a·t² = 1,4 mm. Der Strahl steigt also noch weiter.\n\n**Ergebnis:** Er verlässt das zweite Paar **2,8 mm über der Eintrittshöhe** und fliegt wieder **waagerecht nach rechts**.\n\n**Urteil zur Tafel:** Sie stimmt nur für die Richtung und die Geschwindigkeit, nicht für die Höhe. Das zweite Feld bremst die Aufwärtsbewegung nur ab, macht den schon gewonnenen Höhenunterschied aber nicht rückgängig.\n\n**B. Verschiebbarer Schirm**\n\nJe 100 mm mehr Abstand steigt der Punkt um 45 − 27 = 18 mm und 63 − 45 = 18 mm. Die Höhe wächst also linear, der Strahl ist hinter den Platten **gerade**. Die Behauptung ist falsch: Dort ist kein Feld, also wirkt keine ablenkende Kraft.\n\nSteigung: tan α = 18/100 = 0,18\n\nHöhe am Plattenende: 27 mm − 0,18·130 mm = 3,6 mm\n\nIn den Platten gilt: a = e·U_y/(m·d), t = ℓ/v und e·U_B = ½·m·v². Daraus folgt\ntan α = a·t/v = U_y·ℓ/(2·U_B·d)\n\nU_y = 0,18 · 2 · 1500 V · 16 mm / 40 mm = **216 V**\n\nKontrolle: y am Plattenende = U_y·ℓ²/(4·U_B·d) = 216·40²/(4·1500·16) mm = 3,6 mm. Das passt und ist kleiner als d/2 = 8 mm, der Strahl stößt also nicht an.\n\n**C. Höhere Beschleunigungsspannung**\n\nDie Höhe auf dem Schirm ist proportional zu tan α und damit zu U_y/U_B (ℓ, d und der Schirmabstand bleiben gleich).\n\nU_B wächst um 2,4/1,5 = 1,6, U_y nur um 1,26. Die Höhe ändert sich um 1,26/1,6 ≈ 0,79. Der Punkt liegt also **tiefer**.\n\nGrund: Die schnelleren Elektronen sind kürzer zwischen den Platten und bekommen weniger v_y. Außerdem ist v_x größer, sodass der Winkel doppelt von der höheren Geschwindigkeit betroffen ist (tan α ~ U_y/v²).\n\nDamit die Höhe bleibt, muss U_y **um den Faktor 1,6** größer werden (≈ 1,26²).\n\n**D. Oszilloskop aus dem Lager**\n\nBei 50 Hz dauert jede Periode 20 ms. Die Perioden werden aber immer schmaler, also wandert der Punkt in gleichen Zeiten immer weniger weit nach rechts: Er wird langsamer.\n\nFalsch ist deshalb die **Spannung der Zeitbasis** an den linken und rechten Platten. Sie soll linear wachsen, **wächst aber immer langsamer** (die Kurve flacht ab). Die Messspannung ist nicht das Problem, denn die drei Perioden sind gleich hoch.\n\n- 1. Periode: 20 ms / 4,0 = **5,0 ms je Kästchen**\n- 3. Periode: 20 ms / 2,6 ≈ **7,7 ms je Kästchen**\n\n**E. Unbekanntes Feld**\n\nBei einem elektrischen Feld hängt die Kraft nicht von der Flugrichtung ab. Zeigte es nach oben, würden **beide** Strahlen nach unten abgelenkt. Der zweite geht aber nach oben, also ist die Behauptung falsch.\n\nEs ist ein **Magnetfeld**, denn die magnetische Kraft kehrt sich um, wenn sich die Flugrichtung umkehrt.\n\nRichtung mit der linken Hand: Beim ersten Strahl zeigt der Daumen nach rechts und der Mittelfinger nach unten. Dann zeigt der Zeigefinger **von mir weg, in die Bildebene hinein**.\nKontrolle am zweiten Strahl: Daumen nach links und Zeigefinger von mir weg ergibt den Mittelfinger nach oben. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Die Prüfung **„Was stimmt in den alten Röhren nicht?“** ist gemeistert und gespeichert. Starke Arbeit! 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** Zwei Plattenpaare | 3/3 | v_y sinkt im zweiten Paar erst allmählich auf null, daher 2,8 mm, und der Strahl fliegt wieder waagerecht. |\n| **B** Verschiebbarer Schirm | 3/3 | Gleiche Zuwächse zeigen den geraden Flug. 216 V sind richtig, mit sinnvoller Kontrolle. |\n| **C** Höhere Beschleunigung | 3/3 | Der Punkt liegt tiefer, weil die Höhe von U_y/U_B abhängt. Faktor 1,6 stimmt. |\n| **D** Oszilloskop | 3/3 | Die Zeitbasisspannung wächst immer langsamer. 5,0 und 7,7 ms je Kästchen stimmen. |\n| **E** Unbekanntes Feld | 3/3 | Mit beiden Strahlen begründet: Es ist ein Magnetfeld, das von dir weg zeigt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Im Zeit-Geschwindigkeits-Diagramm sieht man zwei gleich große Dreiecke, je eines für 1,4 mm. Das ist eine schnelle Probe für dein Ergebnis.\n- **B:** Aus tan α = 2y/ℓ bekommt man die 3,6 mm am Plattenende direkt, ohne eine Messung zurückzurechnen.\n- **D:** Entscheidend ist, dass die gezeigte Spannung nur die Höhe des Punkts bestimmt. Die waagerechte Lage kommt allein von der Zeitbasis. Deine gleich hohen Perioden sind dafür nur ein Nebenindiz.\n\nAls Nächstes folgt **„Magnetfeldmodelle für geraden Leiter und lange Spule auswählen und anwenden“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+      "expectedStateVersion": 40,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "63d52b12-a2d1-5de0-8dec-80d590a15802",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 18.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,887 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "c667e107-2e83-5983-a410-f1ae78e047a1",
+ "label": "linear-independence-of-vectors",
+ "title": "Lineare Unabhängigkeit von Vektoren",
+ "taskId": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+ "contentSha256": "sha256:54be022d8a5d87c41b005d9b138ff42a22468d1ad34f6767b9f28093a56c3960",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback linear-independence-of-vectors: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7fbe87646182825923431d5aeec4a1989cd710a6e191668457d4aba828921ff4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "long-term-behaviour-of-exponential-and-power-functions",
+   "stationary-distributions-and-limits-of-matrix-powers",
+   "reading-sums-and-products-from-two-graphs",
+   "the-chain-rule-when-the-inner-derivative-varies",
+   "linear-independence-of-vectors",
+   "the-centroid-as-the-average-of-three-vertex-positions",
+   "the-natural-logarithm-and-the-boundary-of-its-domain",
+   "strictly-increasing-functions-and-horizontal-tangents",
+   "two-growth-forecasts-based-on-uncertain-measurements"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 131,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-lk/manual/walk-manual-transcript-131.json",
+   "finalSha256": "sha256:e530029b87af3a33234207351bc31519b27772a9e01ff45fc9fd11a67eb7675a",
+   "sha256": "sha256:0b664c37d25df501e84db08bde42c57312b9f18f51b6d6df8a56995ebe2eacc7",
+   "bytes": 450012,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 135,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 66,
+   "firstGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 65
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+     "completed": true,
+     "turn": 73,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 69,
+   "conversation": 9,
+   "stoppedAtGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 70,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:710a1507fa5021b4a22933630a541514d70c68c56593bccf3d84ecc08ee9d700",
+    "rubricRevision": "sha256:7ba3884e32ae0b5c558e903b76f0ad0be8ca945b2b0b3a84e3e6ddff32c43787",
+    "fingerprint": "sha256:af08f105eadd01d237a642a99c0e11d40b6deebaa206861a412ad205145ec523",
+    "passedAt": "2026-12-25T18:25:01.983362Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 74,
+   "taskCoverage": 1,
+   "handedInTurn": 75,
+   "evaluatedInTurn": 75,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 75,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 75,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:710a1507fa5021b4a22933630a541514d70c68c56593bccf3d84ecc08ee9d700",
+    "rubricRevision": "sha256:7ba3884e32ae0b5c558e903b76f0ad0be8ca945b2b0b3a84e3e6ddff32c43787",
+    "fingerprint": "sha256:af08f105eadd01d237a642a99c0e11d40b6deebaa206861a412ad205145ec523",
+    "passedAt": "2026-12-25T18:25:01.983362Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f257b71b-0250-5b4b-86bb-f317f79c355a",
+   "toTitle": "Die Schwerpunktformel eines Dreiecks mit Ortsvektoren herleiten (LK)",
+   "to": {
+    "block": "the-centroid-as-the-average-of-three-vertex-positions",
+    "unitId": "0d0bbc62-03f5-519c-8487-e1a1cfaf0a82"
+   },
+   "turn": 76,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 65,
+   "goalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 76,
+   "goalId": "f257b71b-0250-5b4b-86bb-f317f79c355a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:22:45.647Z",
+   "endedAt": "2026-12-25T18:23:22.950Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:23:23.756Z",
+   "endedAt": "2026-12-25T18:25:23.226Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6fc9246a-9448-4cdb-b627-cf20ea1c65d3": "Lineare Abhängigkeit und Unabhängigkeit von Vektoren prüfen",
+  "3d68edb5-a647-57ab-b653-7b202bf742ef": "Die Regler eines Zeichenprogramms",
+  "f257b71b-0250-5b4b-86bb-f317f79c355a": "Die Schwerpunktformel eines Dreiecks mit Ortsvektoren herleiten (LK)",
+  "33f2da84-d6ac-54d2-931a-76aed5cbc0c2": "Schriftliche Ausarbeitung strukturieren (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.5372,
+  "learnerUsd": 0.1055,
+  "totalUsd": 0.6427
+ },
+ "startedAt": "2026-12-25T18:22:45.647Z",
+ "finishedAt": "2026-12-25T18:25:23.226Z",
+ "transcript": [
+  {
+   "index": 65,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Bevor es losgeht: In dieser Einheit ist **1 Lernkarte** fällig.\n\nMöchtest du sie zuerst wiederholen, oder direkt mit **„Lineare Abhängigkeit und Unabhängigkeit von Vektoren prüfen“** weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f257b71b-0250-5b4b-86bb-f317f79c355a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Abhängigkeit und Unabhängigkeit von Vektoren prüfen\n\n**Wie möchtest du weitermachen?**\n\n1. **Lernkarten:** 1 Lernkarte dieser Einheit ist fällig.\n2. **Am Lernziel arbeiten:** Die Leitfrage ist, wann ein dritter Vektor wirklich eine neue Richtung bringt und wann er nichts Neues beiträgt.\n\nWenn du 2 wählst, starte gern mit deiner ersten Idee: Nimm u = (1, 0, 0) und v = (0, 1, 0). **Welchen dritten Vektor w könntest du wählen, der keine neue Richtung bringt, und woran erkennst du das?**\n\nDu kannst dir das Thema auch erst an einem Beispiel erklären lassen. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f257b71b-0250-5b4b-86bb-f317f79c355a"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Frage ist, ob \"1. Lernkarten\" oder \"2. Am Lernziel arbeiten\" gemeint ist. Ich nehme das Lernziel.\n\nMeine erste Idee: Ich würde w = (2, 3, 0) wählen, weil w = 2u + 3v gilt. Man kommt also schon mit u und v dorthin, und w bleibt in der xy-Ebene und bringt keine neue Richtung.",
+   "coach": [
+    "Richtig. Aus w = 2u + 3v folgt durch Subtraktion:\n\n**2u + 3v − w = (0, 0, 0)**\n\nDer Nullvektor entsteht also, obwohl nicht alle Faktoren null sind. Genau das heißt **linear abhängig**. Bei **linear unabhängigen** Vektoren geht das nur, wenn alle Faktoren null sind.\n\nJetzt eine Aufgabe, bei der man den dritten Vektor nicht so direkt durchschaut:\n\n**Der gesperrte Regler**\n\nDrei Richtungen haben die Vektoren\n\n- a = (2, 0, 1)\n- b = (0, 3, −2)\n- c = (4, k, 6)\n\nFür welche Einstellung k geht eine unabhängige Richtung verloren? Begründe rechnerisch und beschreibe alle Ziele, die du bei dieser Einstellung vom Ursprung aus erreichst.\n\nRechne so weit, wie du kommst, und schreib deinen Weg mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Eine Richtung geht verloren, wenn c schon aus a und b zusammengesetzt werden kann, also c = r·a + s·b.\n\n(4, k, 6) = r·(2, 0, 1) + s·(0, 3, −2)\n\n- x: 4 = 2r, also r = 2\n- y: k = 3s\n- z: 6 = r − 2s = 2 − 2s, also s = −2\n\nDamit ist **k = −6**.\n\n**Probe:** 2a − 2b = (4, −6, 6) = c. Also ist 2a − 2b − c = (0, 0, 0), obwohl die Faktoren nicht null sind. Die drei Vektoren sind dann linear abhängig. Für jedes andere k passt die y-Gleichung nicht zu s = −2, und sie sind unabhängig.\n\n**Erreichbare Ziele bei k = −6:** c bringt nichts Neues, man erreicht also nur Punkte der Form r·a + s·b = (2r, 3s, r − 2s) mit beliebigen reellen r und s. a und b sind keine Vielfachen voneinander, deshalb ist das eine Ebene durch den Ursprung.\n\nAls Gleichung: Aus r = x/2 und s = y/3 folgt z = x/2 − 2y/3, also **3x − 4y − 6z = 0**.\n\nKurzer Check mit c: 12 + 24 − 36 = 0, das passt.",
+   "coach": [
+    "**Alles richtig, und sauber begründet.** Du hast k = −6 aus den Komponenten hergeleitet, mit der Nullkombination bestätigt und die erreichbare Ebene 3x − 4y − 6z = 0 bestimmt. Auch dein Argument für alle anderen k trägt.\n\nOffen ist noch, was Unabhängigkeit geometrisch bedeutet, und ein Sonderfall der Abhängigkeit. Deshalb eine letzte Aufgabe:\n\n**Ein Regler wird ausgetauscht**\n\nGegeben sind\n\n- p = (1, 1, 0)\n- q = (−2, −2, 0)\n- v = (0, 1, 1)\n\n1. Ist das System {p, q, v} abhängig oder unabhängig? Kann man **jeden beliebigen** der drei Vektoren weglassen, ohne erreichbare Ziele zu verlieren? Begründe.\n2. Nun wird q durch w = (0, 0, 1) ersetzt. Prüfe rechnerisch, ob p, w und v linear unabhängig sind.\n3. Was bedeutet dein Ergebnis aus 2 geometrisch: Welche Ziele erreichst du vom Ursprung aus, und auf wie viele Arten jeweils?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel ist noch nicht als gemeistert gespeichert. Wenn du weitermachst, sag kurz, dass du die Aufgabe mit dem gesperrten Regler (k = −6 und die Ebene) schon gelöst hast, denn in einem neuen Gespräch sehe ich das nicht.\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Abhängigkeit und Unabhängigkeit von Vektoren prüfen\n\n**1 Lernkarte dieser Einheit ist fällig.** Du kannst zuerst die Karte machen oder direkt mit dem Lernziel weitermachen.\n\nBeim Lernziel geht es um die Frage: Wann bringt dir ein dritter Vektor wirklich eine neue Richtung, und wann lässt er sich schon aus den anderen beiden zusammensetzen?\n\n**Was möchtest du: Karte oder Lernziel?** Falls du zu diesem Ziel schon Aufgaben gelöst hast, schreib mir kurz dazu, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f257b71b-0250-5b4b-86bb-f317f79c355a"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann machen wir mit dem Lernziel weiter.\n\n**Die Kernidee:** Vektoren sind **linear unabhängig**, wenn die Gleichung\n\n$$r\\,\\vec a+s\\,\\vec b+t\\,\\vec c=\\vec 0$$\n\nnur mit $r=s=t=0$ aufgeht. Gibt es noch eine andere Lösung, sind sie **linear abhängig**. Dann lässt sich mindestens einer aus den anderen zusammensetzen und bringt keine neue Richtung.\n\n**Deine Aufgabe: Der gesperrte Regler**\n\nDrei Richtungen haben die Vektoren\n\n$$\\vec a=\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix},\\quad \\vec b=\\begin{pmatrix}0\\\\3\\\\-2\\end{pmatrix},\\quad \\vec c=\\begin{pmatrix}4\\\\k\\\\6\\end{pmatrix}.$$\n\n1. Für welche Einstellung $k$ geht eine unabhängige Richtung verloren? Begründe rechnerisch.\n2. Beschreibe alle Ziele, die du bei dieser Einstellung vom Ursprung aus erreichst, und erkläre, was das geometrisch bedeutet.\n\nSchreib deinen Rechenweg auf, auch wenn er noch nicht fertig ist. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag es einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 10,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe überlegt: Eine Richtung geht verloren, wenn sich c aus a und b zusammensetzen lässt. a und b sind keine Vielfachen voneinander (a hat bei y eine 0, b nicht), also sind die beiden allein unabhängig.\n\n**1.** Ansatz c = r·a + s·b:\n\n- x: 4 = 2r, also r = 2\n- z: 6 = r − 2s = 2 − 2s, also s = −2\n- y: k = 3s = −6\n\nAlso **k = −6**. Probe: 2a − 2b = (4 | −6 | 6) = c ✓\n\nDamit ist 2a − 2b − c = 0 eine Lösung, bei der nicht alle Koeffizienten null sind, also sind die Vektoren linear abhängig. Für jedes andere k widersprechen sich die drei Gleichungen. Dann sind sie unabhängig.\n\n**2.** Bei k = −6 erreiche ich mit r·a + s·b + t·c nur das, was ich auch mit a und b allein schaffe, weil c = 2a − 2b ist:\n\nx = (r + 2t)·a + (s − 2t)·b\n\nDas sind alle Punkte (2u | 3v | u − 2v) mit beliebigen u, v. Geometrisch ist das eine **Ebene durch den Ursprung**, die von a und b aufgespannt wird. c liegt in dieser Ebene. Punkte außerhalb der Ebene erreiche ich nicht.\n\nAls Koordinatengleichung habe ich über das Kreuzprodukt a × b = (−3 | 4 | 6) raus: **−3x + 4y + 6z = 0**. Probe mit c: −12 − 24 + 36 = 0 ✓",
+   "coach": [
+    "**Das stimmt alles, und du hast es selbstständig gelöst.** Du hast k = −6 sauber hergeleitet, begründet, warum es der einzige Wert ist, und die erreichbaren Punkte als Ebene beschrieben. Auch die Koordinatengleichung −3x + 4y + 6z = 0 ist richtig.\n\nZwei Dinge möchte ich noch sehen: andere geometrische Lagen und einen Fall, den du direkt auf Unabhängigkeit prüfst.\n\n**Teil A: Start nicht im Ursprung**\n\nDu startest im Punkt $P=(1\\,|\\,2\\,|\\,3)$ und darfst dich beliebig weit in diese Richtungen bewegen, auch rückwärts:\n\n$$\\vec u=\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix},\\quad \\vec v=\\begin{pmatrix}-2\\\\2\\\\-4\\end{pmatrix},\\quad \\vec w=\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}$$\n\n1. Sind die drei Vektoren linear abhängig? Welche geometrische Figur bilden die erreichbaren Punkte?\n2. Welche der drei Vektoren kannst du einzeln weglassen, ohne ein Ziel zu verlieren, und welche nicht? Begründe.\n3. Erreichst du $Q=(3\\,|\\,1\\,|\\,8)$?\n\n**Teil B**\n\n$$\\vec p=\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix},\\quad \\vec q=\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix},\\quad \\vec m=\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$$\n\nPrüfe rechnerisch, ob sie linear abhängig oder unabhängig sind. Was bedeutet dein Ergebnis dafür, welche Punkte du erreichst und auf wie viele Arten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 10,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1.** v = (−2 | 2 | −4) = −2·u, also gilt 2u + v + 0·w = 0. Das ist eine Lösung, bei der nicht alle Koeffizienten null sind, also sind die drei **linear abhängig**.\n\nu und w sind keine Vielfachen voneinander (w hat bei x eine 0, u nicht). Erreichbar ist also X = P + r·u + t·w, das ist eine **Ebene durch P**.\n\nMit u × w = (−3 | −1 | 1) und P eingesetzt komme ich auf **3x + y − z = 2**. Der Ursprung erfüllt das nicht (0 ≠ 2), die Ebene geht also nicht durch den Ursprung.\n\n**2.** u oder v kann ich jeweils einzeln weglassen, weil jeder ein Vielfaches des anderen ist und der übrige dieselbe Richtung liefert (rückwärts darf ich ja auch).\n\nw kann ich nicht weglassen: u und v allein ergeben nur die Gerade X = P + r·u, und z. B. P + w liegt nicht darauf, weil w kein Vielfaches von u ist.\n\n**3.** Q − P = (2 | −1 | 5) = r·u + t·w\n- x: r = 2\n- y: −r + t = −1, also t = 1\n- z: 2r + t = 5 ✓\n\n**Ja**, Q = P + 2u + w. Probe in der Ebene: 9 + 1 − 8 = 2 ✓\n\n**Teil B**\n\nr·p + s·q + t·m = 0 ergibt:\n- r + t = 0\n- r + s = 0\n- s + t = 0\n\nAus den ersten beiden folgt t = −r und s = −r. In die dritte eingesetzt: −2r = 0, also r = s = t = 0. Die Vektoren sind **linear unabhängig**.\n\nDas heißt, ich erreiche **jeden Punkt im Raum, und zwar auf genau eine Art** (vom Ursprung oder auch von jedem anderen Startpunkt aus). Für ein beliebiges Ziel (x | y | z) kann ich r + t = x, r + s = y, s + t = z immer lösen:\n\nr = (x + y − z)/2, s = (−x + y + z)/2, t = (x − y + z)/2\n\nProbe: r + t = 2x/2 = x ✓, r + s = y ✓, s + t = z ✓\n\nEindeutig ist es, weil die Differenz von zwei verschiedenen Darstellungen desselben Punktes eine Kombination für den Nullvektor wäre, und da geht nur 0, 0, 0.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, alles richtig.** Das Ziel „Lineare Abhängigkeit und Unabhängigkeit von Vektoren prüfen“ ist gemeistert und gespeichert.\n\n- **Abhängigkeit und Figur:** Du hast die Nullkombination 2u + v = 0 direkt gesehen und die Ebene durch P samt Gleichung bestimmt.\n- **Weglassen:** Du hast richtig unterschieden, dass u oder v entbehrlich ist, w aber nicht. Abhängig heißt also nicht, dass man *jeden* Vektor streichen kann.\n- **Punkt Q:** Du hast korrekt mit Q − P gerechnet.\n- **Unabhängigkeit:** Du hast nicht nur gezeigt, dass jeder Punkt erreichbar ist, sondern auch die Eindeutigkeit sauber begründet.\n\n**1 Lernkarte dieser Einheit ist fällig.** Danach wäre die Prüfungsaufgabe „Die Regler eines Zeichenprogramms“ dran, die die Einheit abschließt.\n\n**Möchtest du jetzt die Karte machen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3d68edb5-a647-57ab-b653-7b202bf742ef"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Regler eines Zeichenprogramms\n\nDas ist eine **Prüfungsaufgabe mit 12 Punkten**. Du bearbeitest sie allein und gibst alle Teile zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nIn einem Zeichenprogramm verschieben drei Regler einen Griffpunkt von $P=(9\\mid-6\\mid8)$ aus. Steht genau ein Regler auf eins und stehen die übrigen auf null, erreicht der Griffpunkt je nach Regler einen dieser Punkte: $(10\\mid-5\\mid10)$, $(9\\mid-5\\mid7)$ und $(9+h\\mid1\\mid13+h)$. Bei fester Einstellung $h$ lassen sich die drei Probeverschiebungen mit beliebigen reellen Faktoren kombinieren.\n\n**A.** Der Hersteller sucht die Einstellung, bei der eine Belegung mit mindestens einem Reglerwert ungleich null den Griffpunkt an seinen Ausgangsort zurückbringt. Bestimme alle solchen Einstellungen und alle zugehörigen Belegungen.\n\n**B.** Für die gefundene Einstellung soll das Programm beliebige Zielpunkte $(x,y,z)$ als erreichbar oder unerreichbar kennzeichnen. Entwickle ein vollständiges Kriterium und gib für erreichbare Punkte eine mögliche Reglerbelegung an.\n\n**C.** Bei der Abnahme heißt es: „Keine zwei Regler zeigen parallel. Das garantiert in jeder Einstellung, dass es zu jedem Ziel genau eine Belegung gibt.“ Prüfe das Argument an der Einstellung, die du in A gefunden hast. Begründe außerdem, ob die Garantie für alle übrigen Einstellungen gilt.\n\n**D.** Eine zweite Version besitzt die Richtungen $\\vec u=(2,-3,4)$, $\\vec v=(-6,9,-12)$ und $\\vec w=(5,2,-1)$. Ein Entwickler will bei dieser abhängigen Familie einen beliebigen der drei Regler entfernen, ohne erreichbare Punkte zu verlieren. Entscheide für jeden Regler und begründe deine Empfehlung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f257b71b-0250-5b4b-86bb-f317f79c355a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gesuchte Einstellung**\n\nDie Probeverschiebungen sind „Zielpunkt minus P“:\n\na = (1 | 1 | 2), b = (0 | 1 | −1), c = (h | 7 | 5+h)\n\nGesucht sind Lösungen von r·a + s·b + t·c = 0, die nicht nur aus Nullen bestehen. a und b sind nicht parallel, also geht das nur, wenn c = m·a + n·b ist:\n\n- x: m = h\n- y: m + n = 7, also n = 7 − h\n- z: 2m − n = 5 + h, also 3h − 7 = 5 + h, also h = 6\n\nDamit ist **h = 6** die einzige Einstellung, mit c = (6 | 7 | 11) = 6a + b.\n\nAlle zugehörigen Belegungen sind **(r, s, t) = t·(−6, −1, 1) mit t ≠ 0**.\nProbe: −6a − b + c = 0 ✓\n\n**B. Erreichbarkeit bei h = 6**\n\nWeil c aus a und b zusammengesetzt ist, sind genau die Punkte X = P + r·a + s·b erreichbar, also eine Ebene. Ein Normalenvektor ist a × b = (−3 | 1 | 1). Mit P ergibt sich:\n\n**(x | y | z) ist genau dann erreichbar, wenn 3x − y − z = 25 gilt.**\n\nDass die Bedingung auch ausreicht, zeigt die Belegung r = x − 9, s = y − x + 15, t = 0:\n\n- x: 9 + r = x ✓\n- y: −6 + r + s = y ✓\n- z: 8 + 2r − s = 3x − y − 25, und das ist gleich z, wenn die Bedingung gilt ✓\n\nAlle möglichen Belegungen sind (x − 9 − 6t, y − x + 15 − t, t) mit beliebigem t.\n\n**C. Das Argument der Abnahme**\n\n*h = 6:* a, b und c = (6 | 7 | 11) sind paarweise nicht parallel, die Voraussetzung ist also erfüllt. Die Behauptung ist trotzdem falsch:\n\n- (6 | −5 | 9) ist nicht erreichbar, denn 18 + 5 − 9 = 14 ≠ 25.\n- P selbst ist auf unendlich viele Arten erreichbar (siehe A).\n\n„Paarweise nicht parallel“ heißt also nicht „linear unabhängig“. Das Argument ist ungültig.\n\n*h ≠ 6:* Hier gibt es die Garantie. Für die Verschiebung (d₁ | d₂ | d₃) vom Punkt P zum Ziel gilt:\n\n- r + h·t = d₁\n- r + s + 7t = d₂\n- 2r − s + (5+h)·t = d₃\n\nAddiert man die 2. und 3. Gleichung und zieht dreimal die 1. ab, bleibt (12 − 2h)·t = d₂ + d₃ − 3d₁. Für h ≠ 6 ist t damit eindeutig, und dann auch r = d₁ − h·t und s = d₂ − r − 7t. Diese Werte erfüllen alle drei Gleichungen. Es gibt also zu jedem Ziel genau eine Belegung.\n\nDas folgt aber aus der linearen Unabhängigkeit und nicht daraus, dass keine zwei Regler parallel sind.\n\n**D. Zweite Version**\n\nv = −3u, also 3u + v + 0·w = 0. w ist kein Vielfaches von u, denn aus x folgt der Faktor 5/2, aus y der Faktor −2/3.\n\n- **u entfernen: möglich**, weil u = −⅓·v ist. v und w erreichen dasselbe.\n- **v entfernen: möglich**, weil v = −3u ist. u und w erreichen dasselbe.\n- **w entfernen: nicht möglich.** u und v liefern zusammen nur eine Gerade. Die Verschiebung um w ginge verloren.\n\n**Empfehlung:** v entfernen und u und w behalten. „Abhängig“ erlaubt nicht, einen beliebigen Regler zu streichen. Von u und v darf auch nur einer weg, nicht beide. Mit u und w erreicht man weiterhin eine Ebene, und jede Belegung darin ist eindeutig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 11,5 von 12 Punkten.** Die Prüfungsaufgabe „Die Regler eines Zeichenprogramms“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3 / 3 | h = 6 sauber aus der nichttrivialen Nullkombination hergeleitet und alle Belegungen t·(−6, −1, 1) mit t ≠ 0 angegeben. |\n| **B** | 3 / 3 | 3x − y − z = 25 ist richtig, als notwendig und hinreichend begründet, mit passender Belegung. |\n| **C** | 2,5 / 3 | Die Begründung über die Abhängigkeit und der Fall h ≠ 6 sind vollständig. Dass a, b und c paarweise nicht parallel sind, hast du aber nur behauptet. |\n| **D** | 3 / 3 | Jeder Regler richtig beurteilt und an den Komponenten begründet. |\n\n**Zum halben Punkt in C:** Ein kurzer Vergleich der Komponenten hätte gereicht:\n- **a = (1, 1, 2) und b = (0, 1, −1):** Die x-Komponente 0 würde bei b = λ·a den Faktor λ = 0 verlangen, aber b ist nicht der Nullvektor.\n- **c = (6, 7, 11) und a:** Aus x folgt der Faktor 6, aber 6·1 ≠ 7 in der y-Komponente.\n- **c und b:** Jedes Vielfache von b hat die x-Komponente 0, c hat 6.\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In B beschreibt sie dieselbe Ebene als z − 8 = 3(x − 9) − (y + 6). Du hast zusätzlich alle möglichen Belegungen mit freiem t angegeben, was nicht verlangt war.\n\n**1 Lernkarte dieser Einheit ist fällig.** Danach wäre als Nächstes „Die Schwerpunktformel eines Dreiecks mit Ortsvektoren herleiten“ dran.\n\n**Möchtest du mit der Karte weitermachen, oder hast du noch Fragen zur Bewertung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+      "expectedStateVersion": 53,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f257b71b-0250-5b4b-86bb-f317f79c355a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Schwerpunktformel eines Dreiecks mit Ortsvektoren herleiten (LK)\n\nDie Leitfrage lautet: Wo liegt der gemeinsame Punkt der drei Seitenhalbierenden, und wie berechnest du ihn allein aus den Ecken? Eine **Seitenhalbierende** verbindet eine Ecke mit der Mitte der gegenüberliegenden Seite.\n\n**Deine Aufgabe**\n\n**1. Herleiten:** Gegeben ist ein beliebiges Dreieck $ABC$ im Raum, dessen Ecken nicht auf einer Geraden liegen, mit den Ortsvektoren $\\vec a, \\vec b, \\vec c$. Leite über Seitenmitten und Seitenhalbierende eine Formel für den Ortsvektor des Schwerpunkts $S$ her. Prüfe, dass $S$ wirklich auf allen drei Seitenhalbierenden liegt.\n\n**2. Anwenden:** Von einem dreieckigen Aufkleber kennst du die Ortsvektoren zweier Ecken, $(7,-3,6)$ und $(-2,4,8)$, sowie den Schwerpunkt $(3,2,7)$. Rekonstruiere die dritte Ecke. Begründe aus den Seitenhalbierenden, warum die Rückrechnung gilt.\n\nDu kannst mit einer ersten Idee anfangen. Wenn du einen Einstieg oder eine Erklärung brauchst, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f257b71b-0250-5b4b-86bb-f317f79c355a",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f257b71b-0250-5b4b-86bb-f317f79c355a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "33f2da84-d6ac-54d2-931a-76aed5cbc0c2"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f257b71b-0250-5b4b-86bb-f317f79c355a",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f257b71b-0250-5b4b-86bb-f317f79c355a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,918 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "c7f5a5cf-700f-504f-aed3-f98dc5a3bbd1",
+ "label": "antiderivatives-and-their-gradients",
+ "title": "Stammfunktionen und ihre Steigungen",
+ "taskId": "07991822-433c-5643-8098-8056343ba63e",
+ "contentSha256": "sha256:b14cb3d4f2a392192b4bd13480412b11eab6fa7e58a03680e495b6fbd05e8bf7",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:54a24b4ea61702c5f1b18cefd756ccc8cc9e68a484aaaa311ec3e6a482ac0a48"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 22,
+  "sequence": [
+   "antiderivatives-and-their-gradients",
+   "from-changes-over-short-intervals-to-the-integral-of-a-rate",
+   "how-differentiation-and-integration-fit-together",
+   "finding-antiderivatives-when-the-inner-function-is-linear",
+   "distinguishing-area-from-net-change",
+   "lengths-and-angles-using-the-scalar-product",
+   "directions-of-flight-and-angles-between-flight-paths",
+   "planes-and-bounded-regions-in-parametric-form",
+   "the-normal-to-a-plane-and-the-equation-of-the-plane",
+   "finding-a-plane-from-measured-points",
+   "angles-between-lines-and-planes-in-3d",
+   "from-random-outcomes-to-the-distribution-of-winnings",
+   "expected-value-and-spread-in-games-of-chance",
+   "from-trial-sequences-to-the-binomial-probability-formula",
+   "how-likely-is-a-given-range-of-successes",
+   "finding-the-required-number-of-trials",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "seeing-how-a-parameter-affects-a-family-of-curves",
+   "proving-a-statement-by-covering-all-cases",
+   "roots-and-extrema-in-terms-of-a-parameter",
+   "fitting-a-parameter-to-a-requirement",
+   "solutions-of-linear-systems-as-intersections"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 292,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-gk/autopilot/walk-autopilot-transcript-292.json",
+   "finalSha256": "sha256:f1c2b615ff7b7c65bb507d337f39b04057b6c45481f713434c99b8fb35e85901",
+   "sha256": "sha256:1143f6fe343447da21e164578b1ae4193951bb4136a1c92f07633dc6a718004e",
+   "bytes": 914953,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 169,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "85eda551-cfc1-52c6-a252-4c7394c1f7e6",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "07991822-433c-5643-8098-8056343ba63e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7c0cc89ab521159661d258d5420cd615139801c62cce5ffa91613df1d3c5580f",
+    "rubricRevision": "sha256:9edd9ee09b9df683e5a254f445f0935f6aa7962927c694cc52d3b9472164323e",
+    "fingerprint": "sha256:3ff1e3d789e014dc6d91c987ced21f9fe25bfeea1f0a705a7870124c93514b5b",
+    "passedAt": "2026-12-25T18:41:23.161555Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 1,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7c0cc89ab521159661d258d5420cd615139801c62cce5ffa91613df1d3c5580f",
+    "rubricRevision": "sha256:9edd9ee09b9df683e5a254f445f0935f6aa7962927c694cc52d3b9472164323e",
+    "fingerprint": "sha256:3ff1e3d789e014dc6d91c987ced21f9fe25bfeea1f0a705a7870124c93514b5b",
+    "passedAt": "2026-12-25T18:41:23.161555Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2afba4a2-287d-5e8f-aeee-a3bcf8652236",
+   "toTitle": "Integral als Bestand und Flächeninhalt verstehen",
+   "to": {
+    "block": "from-changes-over-short-intervals-to-the-integral-of-a-rate",
+    "unitId": "efff336c-edb8-55ac-8647-3363c87be710"
+   },
+   "turn": 12,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "85eda551-cfc1-52c6-a252-4c7394c1f7e6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "07991822-433c-5643-8098-8056343ba63e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "2afba4a2-287d-5e8f-aeee-a3bcf8652236",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:38:52.489Z",
+   "endedAt": "2026-12-25T18:39:52.882Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:39:53.635Z",
+   "endedAt": "2026-12-25T18:41:30.082Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae": "Begriff der Stammfunktion verstehen",
+  "31be24f0-3ab1-54d2-856d-fa9b7f36552f": "Stammfunktionen ganzrationaler Funktionen ohne Hilfsmittel bestimmen",
+  "21676dae-8619-59d1-89e3-a35bb2297e2c": "Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren",
+  "85eda551-cfc1-52c6-a252-4c7394c1f7e6": "Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren",
+  "07991822-433c-5643-8098-8056343ba63e": "Was verrät die Steigung eines Bergpfads?",
+  "2afba4a2-287d-5e8f-aeee-a3bcf8652236": "Integral als Bestand und Flächeninhalt verstehen"
+ },
+ "cost": {
+  "coachUsd": 0.4616,
+  "learnerUsd": 0.0902,
+  "totalUsd": 0.5518
+ },
+ "startedAt": "2026-12-25T18:38:52.489Z",
+ "finishedAt": "2026-12-25T18:41:30.082Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Begriff der Stammfunktion verstehen\n\nBisher ging es vom Bestand zur Änderungsrate, also ums Ableiten. Jetzt drehen wir die Richtung um.\n\n**Das Beispiel:** Ein junger Bambushalm wächst. Seine Wachstumsgeschwindigkeit nach t Tagen ist f(t) = 12t² (in Millimetern pro Tag).\n\n**Deine erste Idee:** Welche Funktion F(t) könnte die Höhe des Halms in Millimetern beschreiben? Und woran prüfst du, ob dein Vorschlag passt?\n\nDu darfst einfach raten und ausprobieren. Wenn dir das Thema noch neu ist, sag „erklär mal“, dann zeige ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2afba4a2-287d-5e8f-aeee-a3bcf8652236"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee ist F(t) = 4t³. Wenn ich das ableite, bekomme ich F'(t) = 4 · 3t² = 12t², also genau die Wachstumsgeschwindigkeit f(t). Deshalb passt es.\n\nIch frage mich aber, ob auch 4t³ + 50 passen würde, weil die 50 beim Ableiten wegfällt. Das wäre dann vielleicht die Höhe, die der Halm am Anfang schon hatte.",
+   "coach": [
+    "Ja, beides stimmt. Du hast deinen Vorschlag genau richtig geprüft, nämlich durch Ableiten.\n\nAuch 4t³ + 50 passt, denn (4t³ + 50)' = 12t². Deine Deutung der 50 ist richtig: Für t = 0 bleibt nur die 50 übrig, der Halm wäre also zu Beginn 50 mm hoch gewesen. Der Fachbegriff dafür: 4t³ und 4t³ + 50 sind beide **Stammfunktionen** von f.\n\n**Jetzt ohne Bambus.** Gegeben sind drei Funktionen:\n\n- g(x) = 6x² − 4\n- A(x) = 2x³ − 4x + 1\n- B(x) = 12x\n\n1. Welche dieser Beziehungen kannst du zwischen g und A sowie zwischen g und B feststellen: Wer ist Stammfunktion von wem? Begründe es in ganzen Sätzen mit den Begriffen „Stammfunktion“ und „Ableitung“.\n2. Gib eine Stammfunktion von g an, die an der Stelle x = 0 den Wert 10 hat. Wie viele Stammfunktionen hat g insgesamt, und worin unterscheiden sie sich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich leite A ab: A'(x) = 6x² − 4 = g(x). Also ist **A eine Stammfunktion von g**, und g ist die Ableitung von A.\n\nBei B ist es andersherum. B'(x) = 12, das ist nicht g(x), also ist B keine Stammfunktion von g. Aber g'(x) = 12x = B(x). Deshalb ist B die Ableitung von g, und **g ist eine Stammfunktion von B**.\n\n**2.** Gesucht ist F(x) = 2x³ − 4x + 10.\nProbe: F'(x) = 6x² − 4 = g(x), und F(0) = 10.\n\ng hat unendlich viele Stammfunktionen, nämlich alle der Form 2x³ − 4x + c mit einer beliebigen Zahl c. Sie unterscheiden sich nur in dieser Konstante, weil die beim Ableiten wegfällt. Die Graphen sind also nur nach oben oder unten gegeneinander verschoben.",
+   "coach": [
+    "Alles richtig. **„Begriff der Stammfunktion verstehen“ ist damit aus meiner Sicht sicher gekonnt und gespeichert.**\n\n- Du hast beide Richtungen sauber auseinandergehalten: A ist eine Stammfunktion von g, und g ist eine Stammfunktion von B. Jedes Mal hast du das durch Ableiten begründet.\n- Deine Funktion 2x³ − 4x + 10 erfüllt beide Bedingungen.\n- Du hast erklärt, dass es unendlich viele Stammfunktionen gibt, die sich nur um eine Konstante unterscheiden, und was das für die Graphen bedeutet.\n\nAls Nächstes käme **„Stammfunktionen ganzrationaler Funktionen ohne Hilfsmittel bestimmen“**. Dabei geht es darum, wie du solche Funktionen wie 2x³ − 4x systematisch findest, statt sie zu erraten.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stammfunktionen ganzrationaler Funktionen ohne Hilfsmittel bestimmen\n\nVorhin waren die Stammfunktionen vorgegeben oder gut zu erraten. Jetzt suchen wir eine **Regel**, mit der du sie ohne Hilfsmittel findest. Ganzrationale Funktionen sind Summen von Potenzen mit Vorfaktoren, deshalb fangen wir bei einer einzelnen Potenz an.\n\nBeim Ableiten wird der Exponent um eins kleiner, und der alte Exponent kommt als Faktor nach vorn. Wie machst du das rückgängig?\n\n**Probier es an diesen drei Funktionen:**\n\n1. f(x) = x⁴\n2. g(x) = 5x²\n3. h(x) = x⁴ + 5x² − 3\n\nGib jeweils eine Stammfunktion an und prüfe bei h dein Ergebnis durch Ableiten. Beschreibe außerdem in einem Satz, nach welcher Regel du vorgegangen bist.\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** F(x) = (1/5)x⁵\nProbe: F'(x) = (1/5) · 5x⁴ = x⁴\n\n**2.** G(x) = (5/3)x³\nProbe: G'(x) = (5/3) · 3x² = 5x²\n\n**3.** H(x) = (1/5)x⁵ + (5/3)x³ − 3x\nProbe: H'(x) = x⁴ + 5x² − 3 = h(x), passt.\n\n**Regel:** Ich erhöhe den Exponenten um eins und teile durch den neuen Exponenten. Vorfaktoren bleiben stehen, bei Summen mache ich das Glied für Glied, und aus der Zahl −3 wird −3x. Am Ende kann man noch eine beliebige Konstante + c dazuschreiben.",
+   "coach": [
+    "Alle drei Stammfunktionen stimmen, die Probe bei h ebenfalls, und deine Regel ist genau richtig formuliert.\n\n**Zwei Situationen fehlen noch**, in denen man die Regel nicht ganz so direkt anwenden kann:\n\n**A)** Bestimme ohne Hilfsmittel eine Stammfunktion von\np(x) = (x + 3)(x − 2)\nund prüfe sie durch Ableiten.\n\n**B)** Gegeben ist g(x) = 6x + k, wobei die Zahl k unbekannt ist. Von einer Stammfunktion G weißt du nur: Von x = 1 bis x = 3 steigt ihr Wert um 34. Wie groß ist k?\n\nSchreib bei beiden deinen Rechenweg dazu. Wenn du bei B nicht weiterkommst, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A)** Für das Produkt habe ich keine direkte Regel, deshalb multipliziere ich zuerst aus:\np(x) = (x + 3)(x − 2) = x² − 2x + 3x − 6 = x² + x − 6\n\nDann gehe ich Glied für Glied vor:\nP(x) = (1/3)x³ + (1/2)x² − 6x\n\nProbe: P'(x) = x² + x − 6 = p(x), passt.\n\n**B)** Eine Stammfunktion von g(x) = 6x + k ist\nG(x) = 3x² + kx + c\n\n„Von x = 1 bis x = 3 steigt der Wert um 34“ heißt G(3) − G(1) = 34.\n\nG(3) = 27 + 3k + c\nG(1) = 3 + k + c\nG(3) − G(1) = 24 + 2k\n\nDas c fällt dabei weg. Also gilt 24 + 2k = 34, 2k = 10 und damit **k = 5**.\n\nProbe: G(x) = 3x² + 5x, G(3) = 42, G(1) = 8, und 42 − 8 = 34.",
+   "coach": [
+    "Beides ist richtig. **„Stammfunktionen ganzrationaler Funktionen ohne Hilfsmittel bestimmen“ ist damit aus meiner Sicht sicher gekonnt und gespeichert.**\n\n- **Produkt:** Du hast erst ausmultipliziert und dann Glied für Glied gerechnet. Das ist wichtig, denn Stammfunktionen der einzelnen Faktoren zu multiplizieren würde nicht funktionieren.\n- **Unbekanntes k:** Du hast die Differenz G(3) − G(1) gebildet, sodass c wegfällt, und k = 5 richtig bestimmt und geprüft.\n\nAls Nächstes käme **„Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren“**. Dabei liest du am Graphen von f ab, wo F fällt, steigt oder waagerecht verläuft, ganz ohne Funktionsterm.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zum bisherigen Thema stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren**\n\nEs geht darum, von der Steigung auf den Höhenverlauf zu schließen. Du kennst also $f$ und suchst ein passendes $F$ mit $F' = f$.\n\n**Ein Bachbett mit flacher Stelle**\n\nDie waagerechte Strecke entlang eines Bachbetts wächst nach rechts. Der Graph seiner Steigung liegt zunächst unter der Achse, steigt bei der ersten Markierung bis auf null, fällt wieder bis zu einem negativen Tiefpunkt und steigt dann durch null bis über die Achse.\n\n1. Skizziere in Worten eine mögliche Höhe des Bachbetts.\n2. Begründe den Unterschied zwischen den beiden Stellen mit Steigung null.\n3. Wie ändert sich deine Skizze, wenn du den Anfangswert um $16$ Zentimeter erhöhst?\n\nProbier es einfach mit deiner ersten Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "85eda551-cfc1-52c6-a252-4c7394c1f7e6"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich versuche es mal.\n\n**1. Skizze in Worten** (F ist die Höhe, f = F′ die Steigung)\n- Am Anfang ist f < 0, also geht es bergab.\n- Bis zur ersten Markierung wird das Gefälle schwächer, die Kurve wird flacher (linksgekrümmt).\n- An der Markierung ist sie kurz waagerecht.\n- Danach geht es wieder bergab, erst immer steiler (rechtsgekrümmt).\n- Beim Tiefpunkt von f ist das Gefälle dort am größten. Das ist ein Wendepunkt, danach wird es wieder flacher.\n- Wo f durch null geht, hat das Bachbett seinen tiefsten Punkt, danach steigt es an.\n\n**2. Unterschied der beiden Nullstellen**\n- Erste Stelle: f ist davor und danach negativ, es gibt also keinen Vorzeichenwechsel. F fällt, ist kurz waagerecht und fällt weiter. Das ist ein Sattelpunkt, kein Hoch- oder Tiefpunkt.\n- Zweite Stelle: f wechselt von minus nach plus. F fällt erst und steigt dann, also ist dort ein Tiefpunkt.\n\n**3. Anfangswert um 16 cm höher**\nDie ganze Kurve rutscht um 16 cm nach oben. Die Form und die besonderen Stellen bleiben an denselben Orten, weil (F + 16)′ = F′ = f ist.\n\nKurze Probe: Beim Ableiten meiner Kurve kommt wieder dieser Verlauf raus (negativ, null, negativ, null, positiv).",
+   "coach": [
+    "**Alles richtig. Das Lernziel ist geschafft und gespeichert.** 🎉\n\n- **Verlauf:** Du hast aus dem Vorzeichen von $f$ abgeleitet, wo $F$ fällt oder steigt, und aus dem Steigen oder Fallen von $f$ die Krümmung.\n- **Die zwei Nullstellen:** Du hast sauber unterschieden. Ohne Vorzeichenwechsel entsteht ein Sattelpunkt, beim Wechsel von minus nach plus ein Tiefpunkt. Eine Nullstelle von $f$ allein reicht also nicht für ein Extremum.\n- **Verschiebung:** $(F+16)' = F'$ ist genau das richtige Argument. Die Steigungen bleiben gleich, nur die Höhe ändert sich.\n\nAls Nächstes käme die umgekehrte Richtung: **Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren.** Du siehst dann den Höhenverlauf und schließt auf die Steigung.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum Bachbett?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85eda551-cfc1-52c6-a252-4c7394c1f7e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85eda551-cfc1-52c6-a252-4c7394c1f7e6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren**\n\nJetzt geht es andersherum: Du kennst das Höhenprofil $F$ und suchst den Graphen der Steigung $f = F'$.\n\n**Der Tauchbogen eines Eisvogels**\n\nEin glattes Höhenprofil beschreibt den Flug eines Eisvogels. Die waagerechte Entfernung nach rechts und die Höhe nach oben sind in Metern angegeben.\n\n- Links fällt der Vogel zunächst immer steiler, dann immer flacher bis zur waagerechten Tangente.\n- Anschließend steigt er immer steiler.\n- Am steilsten Punkt des Abstiegs fällt die Tangente um $9$ Zentimeter je $20$ Zentimeter nach rechts.\n- Rechts am Ende steigt sie um $7$ Zentimeter je $20$ Zentimeter nach rechts.\n\n**Beschreibe den Graphen der Steigung** mit seinen Vorzeichen, seiner Nullstelle und den beiden zahlenmäßig bekannten Werten. Begründe aus dem Flugprofil.\n\nVersuch es wieder mit eigenen Worten. Wenn du lieber erst ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "85eda551-cfc1-52c6-a252-4c7394c1f7e6",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85eda551-cfc1-52c6-a252-4c7394c1f7e6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich lese aus dem Flugprofil ab, wie steil F an jeder Stelle ist. Das ergibt den Graphen von f = F′.\n\n**Die bekannten Werte** (Steigung = Höhenänderung durch waagerechte Strecke):\n- steilster Abstieg: f = −9/20 = −0,45\n- rechtes Ende: f = +7/20 = +0,35\n\nBeide Werte haben keine Einheit, weil cm durch cm geteilt wird.\n\n**Verlauf von f:**\n1. Links liegt f unter der x-Achse, weil der Vogel sinkt. Da er immer steiler sinkt, fällt f.\n2. Am steilsten Punkt hat f seinen Tiefpunkt mit dem Wert −0,45. Dort hat F einen Wendepunkt.\n3. Danach wird der Abstieg flacher. f steigt, bleibt aber noch negativ.\n4. Bei der waagerechten Tangente ist f = 0. f wechselt dort von minus nach plus, also hat F an dieser Stelle einen Tiefpunkt.\n5. Danach steigt der Vogel immer steiler. f ist positiv und wächst bis +0,35 am rechten Ende.\n\nDer Graph von f geht also erst nach unten bis −0,45, dann nach oben durch die Null bis +0,35.\n\n**Nicht bestimmbar:** Den Startwert von f ganz links und die genauen x-Stellen kenne ich aus der Beschreibung nicht. Ich weiß nur, dass der Startwert zwischen −0,45 und 0 liegen muss: Er ist negativ und größer als der Tiefstwert.\n\n**Probe:** f ist genau dort negativ, wo F fällt, und genau dort positiv, wo F steigt.",
+   "coach": [
+    "**Sehr gut gelöst. Auch dieses Lernziel ist geschafft und gespeichert.** 🎉\n\n- **Werte:** $-\\tfrac{9}{20} = -0{,}45$ und $+\\tfrac{7}{20} = +0{,}35$ stimmen samt Vorzeichen, und du hast richtig erkannt, dass sie keine Einheit haben.\n- **Verlauf:** Du hast sauber getrennt, ob $F$ fällt (Vorzeichen von $f$) und ob das Gefälle zu- oder abnimmt ($f$ fällt oder steigt).\n- **Nullstelle:** Du hast sie mit der waagerechten Tangente begründet.\n- **Grenzen der Angaben:** Gut, dass du benannt hast, was sich aus der Beschreibung nicht bestimmen lässt.\n\nAls Nächstes käme eine **Prüfungsaufgabe: „Was verrät die Steigung eines Bergpfads?“** (12 Punkte). Sie funktioniert wie eine kleine Klausur: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfen und gibst einmal komplett ab. Die Rückmeldung kommt danach.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "85eda551-cfc1-52c6-a252-4c7394c1f7e6",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "85eda551-cfc1-52c6-a252-4c7394c1f7e6",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07991822-433c-5643-8098-8056343ba63e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07991822-433c-5643-8098-8056343ba63e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Was verrät die Steigung eines Bergpfads?**\n\n**Prüfungsaufgabe · 12 Punkte**\n\nEine Wanderkarte stellt die waagerechte Strecke nach rechts und die Höhe nach oben dar. Die unabhängigen Ausschnitte lassen sich in Worten skizzieren.\n\n**A.** Zwei Pfade haben vor und hinter einer Schlucht jeweils dieselbe Steigung $f$ an jeder entsprechenden Stelle; in der Schlucht fehlen die Angaben. Am Beginn des ersten Abschnitts liegt der Ostpfad $37$ Meter höher. Welchen Höhenunterschied kannst du für das Ende des ersten Abschnitts und für den Beginn des zweiten vorhersagen? Begründe mit der Bedeutung von Stammfunktion.\n\n**B.** Für einen anderen Pfad zählt $u$ die waagerechte Strecke ab einer Marke in Hundertmeterschritten. Die Höhe wird in Metern angegeben. Die Steigung in Metern je hundert Meter lautet $3u^2+k$ mit unbekanntem konstantem $k$. Bei $u=-2$ und $u=2$ liegen die Pfadpunkte gleich hoch. Bei $u=1$ beträgt die Höhe $129$ Meter. Gewinne ohne Hilfsmittel die Höhenfunktion zurück und prüfe sie durch Ableiten.\n\n**C.** Im dritten Ausschnitt steigt der Steigungsgraph von einem negativen Wert bis auf null, bleibt zwischen zwei Marken auf null, steigt dann bis zu einem positiven Gipfel und fällt anschließend, ohne null zu erreichen. Ein Entwurf zeichnet das ganze Mittelstück des Höhenprofils auf Meereshöhe, weil dort die Steigung null ist. Beschreibe eine begründete Höhenskizze für den gesamten Ausschnitt mit der Stelle des steilsten Anstiegs und entscheide, ob die Höhenlage des Mittelstücks feststeht.\n\n**D.** Im letzten Höhenprofil schneidet ein gerader Abstieg die waagerechte Achse (Höhe null). Seine Tangente fällt um $14$ Meter je $200$ Meter nach rechts. Danach biegt der Pfad glatt in einen geraden Anstieg ein, der um $33$ Meter je $300$ Meter nach rechts steigt. Im Bogen nimmt die Tangentensteigung durchgehend streng zu. Skizziere den Steigungsgraphen einschließlich seiner Werte auf den Geraden. Begründe, wo seine Nullstelle im Vergleich zum Schnittpunkt des Abstiegs mit der waagerechten Achse liegt.\n\n---\n\nBearbeite alles selbstständig und schick deine Lösung **einmal vollständig**. Für die Skizze in **D** brauche ich eine echte Zeichnung, zum Beispiel als gut lesbares Foto. Die übrigen Erklärungen kannst du einfach schreiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07991822-433c-5643-8098-8056343ba63e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zwei Pfade mit gleicher Steigung**\n\nBeide Höhenfunktionen sind Stammfunktionen desselben f. Daher ist (F_Ost − F_West)′ = f − f = 0, der Unterschied ist also auf einem zusammenhängenden Abschnitt konstant.\n\n- **Ende des ersten Abschnitts:** Der Ostpfad liegt weiterhin 37 m höher.\n- **Beginn des zweiten Abschnitts:** Hier ist keine Vorhersage möglich. In der Schlucht fehlen die Angaben, die Pfade können sich dort verschieden ändern. Im zweiten Abschnitt ist der Unterschied wieder konstant, kann aber einen anderen Wert haben.\n\n**B. Höhenfunktion**\n\n- Aufleiten: H(u) = u³ + ku + C\n- H(−2) = H(2): −8 − 2k + C = 8 + 2k + C, also 4k = −16 und **k = −4**\n- H(1) = 129: 1 − 4 + C = 129, also **C = 132**\n- **H(u) = u³ − 4u + 132**\n\nProbe: H′(u) = 3u² − 4 passt. H(−2) = −8 + 8 + 132 = 132, H(2) = 8 − 8 + 132 = 132 und H(1) = 129.\n\n**C. Höhenskizze**\n\n- Solange f < 0 ist, fällt der Pfad. Weil f dabei gegen null steigt, wird er immer flacher (linksgekrümmt).\n- Zwischen den beiden Marken ist f = 0, die Höhe bleibt konstant: ein waagerechtes, gerades Stück.\n- Danach steigt der Pfad immer steiler (linksgekrümmt).\n- Beim Gipfel von f ist der **steilste Anstieg**, dort hat das Höhenprofil einen Wendepunkt.\n- Danach steigt er weiter, aber flacher (rechtsgekrümmt), weil f fällt und positiv bleibt.\n\nDie Höhenlage des Mittelstücks steht **nicht fest**. f = 0 sagt nur, dass sich die Höhe nicht ändert, nicht, dass sie null ist. F + C hat für jedes C dieselbe Steigung. Meereshöhe wäre erlaubt, ist aber nicht zwingend.\n\n**D. Steigungsgraph**\n\nWerte: Abstieg f = −14/200 = **−0,07**, Anstieg f = 33/300 = **+0,11**.\n\nEin Foto kann ich hier nicht schicken. Ich habe den Graphen in GeoGebra gezeichnet, mit selbst gewählten Stellen (Bogen von x = 2 bis x = 5):\n\n`f(x) = Wenn(x<2, -0.07, Wenn(x<5, -0.07+0.06(x-2), 0.11))`\n\nDie y-Achse habe ich stark gestreckt, sonst sah alles fast wie die x-Achse aus. Der Schnittpunkt mit der x-Achse liegt bei x ≈ 3,17. Die Gerade im Bogen ist nur ein Beispiel, verlangt ist bloß \"streng steigend\".\n\nAls Textzeichnung (x₀ = Stelle, an der der Abstieg die Höhe null schneidet):\n\n```\n    f\n 0,11 |                          ___________\n      |                      .-''\n      |                   .-'\n    0 +-----x0---------o-'-------------------> x\n      |             .-'\n-0,07 |__________.-'\n      | gerader    |    Bogen     | gerader\n      | Abstieg    |              | Anstieg\n```\n\n**Lage der Nullstelle:** Sie liegt **rechts** vom Schnittpunkt x₀. x₀ liegt auf dem geraden Abstieg, dort ist f = −0,07 und nicht null. Der Pfad fällt also noch weiter. Erst im Bogen wächst f von −0,07 auf 0,11 und wird dabei genau einmal null, weil f stetig ist (glatter Übergang) und streng zunimmt. Dort ist der tiefste Punkt des Pfads, und er liegt unterhalb der Höhe null.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Die Prüfung ist als gemeistert gespeichert.** 🎉 Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du hast den konstanten Unterschied über $(F_\\text{Ost} - F_\\text{West})' = 0$ begründet: Am Ende des ersten Abschnitts liegt der Ostpfad 37 m höher. Über die Schlucht hinweg hast du den Abstand zu Recht nicht übertragen. |\n| **B** | 3/3 | $k=-4$, $C=132$ und $H(u)=u^3-4u+132$ sind richtig, samt Probe durch Ableiten. |\n| **C** | 3/3 | Der Verlauf stimmt vollständig, der steilste Anstieg liegt beim Gipfel von $f$, und die Höhe des Mittelstücks bleibt offen. |\n| **D** | 3/3 | Die Werte $-0{,}07$ und $+0{,}11$ stimmen, der Nulldurchgang liegt im Bogen, und du hast begründet, warum er rechts von $x_0$ liegt. |\n\n**Zum Vergleich mit der Musterlösung**\n- Deine Ergebnisse und Begründungen entsprechen ihr inhaltlich.\n- In **C** nennt sie das waagerechte Stück eine *ebene Talsohle*. Davor fällt der Pfad, danach steigt er. Diesen Begriff kannst du in einer Klausur gut verwenden.\n- In **D** lässt sie die genaue Form des Übergangs offen. Deine Gerade im Bogen ist als Beispiel also in Ordnung, und du hast das selbst richtig eingeordnet.\n- Deine Textzeichnung habe ich als Skizze gewertet. In einer echten Klausur zeichnest du sie auf Papier und beschriftest die Werte genauso.\n\nAls Nächstes käme **„Integral als Bestand und Flächeninhalt verstehen“**. Dort geht es darum, wie man aus einer Änderungsrate berechnet, wie viel sich insgesamt verändert hat.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "07991822-433c-5643-8098-8056343ba63e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "07991822-433c-5643-8098-8056343ba63e",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "07991822-433c-5643-8098-8056343ba63e",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2afba4a2-287d-5e8f-aeee-a3bcf8652236",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2afba4a2-287d-5e8f-aeee-a3bcf8652236",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 18.5
+   }
+  }
+ ]
+}
